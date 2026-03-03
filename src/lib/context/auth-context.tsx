@@ -30,18 +30,26 @@ export interface ActiveUpgrade {
   purchasedAt: string;
 }
 
+export interface InventoryItem {
+  itemId: string;
+  name: string;
+  purchasedAt: string;
+}
+
 // 🛡️ NEW: Deployment State Interface
 export interface DeploymentState {
-  step: number;
-  brandData: {
+  step?: number;
+  brandData?: {
     name: string;
     mission: string;
     colors: string;
   };
-  selectedUpgrades: string[];
-  selectedMarketing: string[];
-  paymentStatus: "idle" | "pending_verification" | "verified";
-  totalCredits: number;
+  selectedUpgrades?: string[];
+  selectedMarketing?: string[];
+  paymentStatus?: "idle" | "pending_verification" | "verified";
+  status?: string; // Tracks 'live' vs 'pending'
+  vercelUrl?: string; // The URL you hand over in Overseer
+  totalCredits?: number;
   txnRef?: string;
   deployedAt?: string;
   startTime?: number;
@@ -54,7 +62,14 @@ export interface UserData {
   brandName?: string; 
   mission?: string;
   aesthetic?: string;
+  preferredFoundation?: string; // Saved from Signup
   avatar?: string;
+  
+  // Additions to fix TypeScript Build Errors
+  instagramHandle?: string; 
+  inventory?: InventoryItem[]; 
+  websiteStatus?: string;
+  prDistributions?: any[];
   
   // Persistence for the Dashboard Build Engine
   deployment?: DeploymentState;
