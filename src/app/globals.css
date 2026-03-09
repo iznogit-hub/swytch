@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* --- HIDE ONLY LIVEBLOCKS BADGE --- */
+/* --- 1. THIRD-PARTY CLEANUP --- */
 a[href*="liveblocks.io"] {
   display: none !important;
   opacity: 0 !important;
@@ -10,39 +10,40 @@ a[href*="liveblocks.io"] {
   height: 0 !important;
 }
 
-/* Backup: Target by ID if it exists */
 #liveblocks-badge {
   display: none !important;
 }
 
+/* --- 2. CORE BASE STYLES --- */
 @layer base {
+  :root {
+    /* Set default canvas to dark to prevent white flash during navigation */
+    color-scheme: dark;
+  }
+
   html,
   body {
-    /* 1. bg-background: Sets color to your theme's dark gray/black (matches your custom bg).
-      2. overflow-x-hidden: Prevents horizontal scrollbars during animations.
-    */
-    @apply text-foreground overflow-x-hidden;
-
-    /* 3. color-scheme: dark; tells the browser "this is a dark site".
-      The browser's default canvas will now be black, not white. 
-      This is the true fix for the flash. 
-    */
+    @apply text-foreground overflow-x-hidden bg-background;
+    /* Native browser background set to Deep Black */
+    background-color: oklch(0.12 0.01 250); 
     color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   /* WebKit Browsers (Chrome, Edge, Safari) */
   ::-webkit-scrollbar {
-    width: 6px; /* Slim width for a "terminal" feel */
-    height: 6px; /* Slim height for horizontal scrolling */
+    width: 6px;
+    height: 6px;
   }
 
   ::-webkit-scrollbar-track {
-    background: transparent; /* Seamless integration */
+    background: transparent;
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-primary/20 hover:bg-primary/80 transition-colors;
-    border-radius: 2px; /* Slight rounding, not fully round */
+    @apply bg-primary/30 hover:bg-primary/80 transition-colors;
+    border-radius: 2px;
   }
 
   /* Firefox Support */
@@ -50,41 +51,61 @@ a[href*="liveblocks.io"] {
     scrollbar-width: thin;
     scrollbar-color: var(--primary) transparent;
   }
+
+  ::selection {
+    @apply bg-primary/30 text-primary-foreground;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+  }
+
+  /* Custom Cursor Logic */
+  @media (min-width: 768px) {
+    :root, html, body, *, *::before, *::after {
+      cursor: none !important;
+    }
+  }
 }
 
+/* --- 3. TRANSITION UTILITIES --- */
 @layer utilities {
-  /* --- SCROLLBAR UTILITIES --- */
-  /* Hide scrollbar for Chrome, Safari and Opera */
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
 
-  /* Hide scrollbar for IE, Edge and Firefox */
   .scrollbar-hide {
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* ⚡ THE HOLDING PATTERN: 
+     Ensures page content is 100% hidden until animatePageIn triggers.
+  */
+  .invisible-hold {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 
   @keyframes scanline {
-    0% {
-      top: 0%;
-    }
-    100% {
-      top: 100%;
-    }
+    0% { top: 0%; }
+    100% { top: 100%; }
   }
   .animate-scanline {
     animation: scanline 3s linear infinite;
   }
-  /* ⚡ FORCE HIDDEN: Guarantees content is invisible until GSAP removes this class */
-  .invisible-hold {
-    opacity: 0 !important;
-    visibility: hidden !important;
+
+  .animate-marquee {
+    animation: marquee 20s linear infinite;
   }
 }
 
-@custom-variant dark (&:is(.dark *));
-
+/* --- 4. THEME VARIABLES (SHADCN / TAILWIND 4) --- */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -127,131 +148,110 @@ a[href*="liveblocks.io"] {
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Dark Black Foundation with a microscopic cool tint */
+  --background: oklch(0.12 0.01 250); 
+  --foreground: oklch(0.96 0.01 250); /* Icy White */
+  
+  --card: oklch(0.16 0.02 250);       /* Slightly raised dark blue-black for cards */
+  --card-foreground: oklch(0.96 0.01 250);
+
+  --popover: oklch(0.16 0.02 250);
+  --popover-foreground: oklch(0.96 0.01 250);
+
+  /* The Neon Cyber Blue */
+  --primary: oklch(0.70 0.18 250);     /* Striking Neon Blue */
+  --primary-foreground: oklch(0.12 0.01 250); /* Dark text on neon blue buttons */
+
+  /* The Light Blue Hue */
+  --secondary: oklch(0.22 0.05 250);   /* Dark Steel Blue for secondary buttons/surfaces */
+  --secondary-foreground: oklch(0.90 0.05 250); /* Soft Light Blue text */
+
+  --muted: oklch(0.20 0.03 250);
+  --muted-foreground: oklch(0.65 0.05 250); /* Muted Light Blue */
+
+  --accent: oklch(0.85 0.10 250);      /* Bright Light Blue for accents/hover states */
+  --accent-foreground: oklch(0.12 0.01 250);
+
+  --destructive: oklch(0.62 0.24 25);
+  --destructive-foreground: oklch(0.98 0.01 0);
+
+  /* Subtle icy borders */
+  --border: oklch(0.85 0.05 250 / 0.12);
+  --input: oklch(0.85 0.05 250 / 0.08);
+  --ring: oklch(0.70 0.18 250);        /* Neon Blue Focus Ring */
+
+  --chart-1: oklch(0.70 0.18 250);
+  --chart-2: oklch(0.85 0.10 250);
+  --chart-3: oklch(0.50 0.15 260);
+  --chart-4: oklch(0.60 0.15 230);
+  --chart-5: oklch(0.40 0.10 270);
+
+  --sidebar: oklch(0.12 0.01 250);
+  --sidebar-foreground: oklch(0.96 0.01 250);
+  --sidebar-primary: oklch(0.70 0.18 250);
+  --sidebar-primary-foreground: oklch(0.12 0.01 250);
+  --sidebar-accent: oklch(0.22 0.05 250);
+  --sidebar-accent-foreground: oklch(0.90 0.05 250);
+  --sidebar-border: oklch(0.85 0.05 250 / 0.12);
+  --sidebar-ring: oklch(0.70 0.18 250);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.75 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* ⚡ DEFAULT DARK THEME (The Core OS Aesthetic) */
+.dark, :root[class~="dark"] {
+  --background: oklch(0.12 0.01 250); 
+  --foreground: oklch(0.96 0.01 250); 
+  
+  --card: oklch(0.16 0.02 250);       
+  --card-foreground: oklch(0.96 0.01 250);
+
+  --popover: oklch(0.16 0.02 250);
+  --popover-foreground: oklch(0.96 0.01 250);
+
+  --primary: oklch(0.70 0.18 250);     
+  --primary-foreground: oklch(0.12 0.01 250); 
+
+  --secondary: oklch(0.22 0.05 250);   
+  --secondary-foreground: oklch(0.90 0.05 250); 
+
+  --muted: oklch(0.20 0.03 250);
+  --muted-foreground: oklch(0.65 0.05 250); 
+
+  --accent: oklch(0.85 0.10 250);      
+  --accent-foreground: oklch(0.12 0.01 250);
+
+  --destructive: oklch(0.62 0.24 25);
+  --destructive-foreground: oklch(0.98 0.01 0);
+
+  --border: oklch(0.85 0.05 250 / 0.12);
+  --input: oklch(0.85 0.05 250 / 0.08);
+  --ring: oklch(0.70 0.18 250);        
+
+  --chart-1: oklch(0.70 0.18 250);
+  --chart-2: oklch(0.85 0.10 250);
+  --chart-3: oklch(0.50 0.15 260);
+  --chart-4: oklch(0.60 0.15 230);
+  --chart-5: oklch(0.40 0.10 270);
+
+  --sidebar: oklch(0.12 0.01 250);
+  --sidebar-foreground: oklch(0.96 0.01 250);
+  --sidebar-primary: oklch(0.70 0.18 250);
+  --sidebar-primary-foreground: oklch(0.12 0.01 250);
+  --sidebar-accent: oklch(0.22 0.05 250);
+  --sidebar-accent-foreground: oklch(0.90 0.05 250);
+  --sidebar-border: oklch(0.85 0.05 250 / 0.12);
+  --sidebar-ring: oklch(0.70 0.18 250);
 }
 
-@layer base {
-  ::selection {
-    @apply bg-primary/30 text-primary-foreground;
-  }
-
-  * {
-    @apply border-border outline-ring/50;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-    transition:
-      background-color 0.3s ease-in-out,
-      color 0.3s ease-in-out;
-  }
-
-  /* UPDATED: Only hide the cursor on larger screens where the custom cursor exists */
-  @media (min-width: 768px) {
-    :root,
-    html,
-    body,
-    *,
-    *::before,
-    *::after {
-      cursor: none !important;
-    }
-  }
+/* --- 5. ANIMATION DEFINITIONS --- */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
 }
 
-/* --- VIEW TRANSITIONS API OVERRIDES --- */
-
-::view-transition-group(root),
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none !important;
-  mix-blend-mode: normal !important;
-}
-
-::view-transition-new(root) {
-  z-index: 9999;
-  clip-path: circle(0px at 50% 50%);
-}
-
-::view-transition-old(root) {
-  z-index: 1;
-  opacity: 1;
-}
-
-/* ANIMATIONS */
 @keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fade-in {
@@ -259,13 +259,8 @@ a[href*="liveblocks.io"] {
 }
 
 @keyframes gradient-xy {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 .animate-gradient-xy {
@@ -273,20 +268,10 @@ a[href*="liveblocks.io"] {
   animation: gradient-xy 6s ease infinite;
 }
 
+/* Accessibility */
 .reduce-motion * {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
-}
-
-@layer utilities {
-  .animate-marquee {
-    animation: marquee 20s linear infinite;
-  }
-}
-
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-100%); }
 }

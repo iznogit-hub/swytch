@@ -22,6 +22,7 @@ const lockBody = (locked: boolean) => {
       height: "100vh",
     });
   } else {
+    // 🛡️ Use clearProps to ensure styles don't stick after navigation
     gsap.set([body, html], { clearProps: "all" });
   }
 };
@@ -35,23 +36,21 @@ export const animatePageIn = (container: HTMLElement) => {
     }
     window.scrollTo(0, 0);
 
-    // 1. Set Initial GSAP State (Inline styles)
+    // 1. Set Initial GSAP State (Force visibility so we can see it animate)
     gsap.set(container, {
       autoAlpha: 0,
-      scale: 0.95,
-      filter: "blur(20px) grayscale(100%) brightness(0)",
+      scale: 0.98,
+      filter: "blur(10px) brightness(0.5)",
       x: 0,
     });
 
-    // ⚡ CRITICAL: Remove the CSS lock class so GSAP can take over
     container.classList.remove("invisible-hold");
 
     const tl = gsap.timeline({
       defaults: { ease: "power3.out" },
-      delay: 0.1,
       onComplete: () => {
         lockBody(false);
-        gsap.set(container, { clearProps: "transform,filter,scale,x" });
+        gsap.set(container, { clearProps: "all" });
 
         if (typeof window !== "undefined" && window.history.scrollRestoration) {
           window.history.scrollRestoration = "auto";
@@ -61,9 +60,9 @@ export const animatePageIn = (container: HTMLElement) => {
 
     // 2. Animate In
     tl.to(container, {
-      duration: 0.6,
+      duration: 0.5,
       autoAlpha: 1,
-      filter: "blur(0px) grayscale(0%) brightness(1)",
+      filter: "blur(0px) brightness(1)",
       scale: 1,
     });
   }
@@ -77,16 +76,23 @@ export const animatePageOut = (href: string, router: AppRouterInstance) => {
 
     const tl = gsap.timeline({
       onComplete: () => {
+        // 🛡️ Navigation logic
         router.push(href, { scroll: false });
+        
+        // ⚡ THE FIX: We refresh the router to ensure the Next.js router cache 
+        // doesn't serve a 'stale' or 'hidden' version of the next page.
+        setTimeout(() => {
+          router.refresh();
+        }, 100);
       },
     });
 
     tl.to(container, {
-      duration: 0.4,
+      duration: 0.3,
       autoAlpha: 0,
-      filter: "blur(15px) grayscale(100%)",
-      scale: 0.95,
-      ease: "power3.in",
+      filter: "blur(10px) grayscale(100%)",
+      scale: 0.98,
+      ease: "power2.in",
     });
   } else {
     router.push(href, { scroll: false });

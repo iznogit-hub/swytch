@@ -2,11 +2,14 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { animatePageOut } from "@/utils/transition";
+import { Slot } from "@radix-ui/react-slot";
+import React from "react";
 
-// ⚡ EXTEND: Inherit all standard HTML Button props (onClick, onMouseEnter, className, etc.)
+// ⚡ EXTEND: Inherit all standard HTML Button props
 interface Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   href: string;
-  label?: string; // Optional convenience prop
+  label?: string;
+  asChild?: boolean; // Required to prevent nested <button> errors
 }
 
 export function TransitionLink({
@@ -15,32 +18,46 @@ export function TransitionLink({
   children,
   className,
   onClick,
-  ...props // ⚡ CAPTURE: Gather all other props (like onMouseEnter) into this object
+  asChild = false,
+  ...props 
 }: Props) {
   const router = useRouter();
   const pathname = usePathname();
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    // 1. Run the custom transition logic
-    if (pathname !== href) {
-      animatePageOut(href, router);
-    }
+    // 1. Prevent default to handle transition manually
+    e.preventDefault();
 
     // 2. Run any onClick handler passed from the parent (e.g., plays sound)
     if (onClick) {
       onClick(e);
     }
+
+    // 3. Run transition logic
+    if (pathname !== href) {
+      // 🛡️ Ensure animatePageOut is calling router.push(href)
+      animatePageOut(href, router);
+      
+      // 🛡️ THE FIX FOR BLACK SCREEN: Force Next.js to re-sync server/client data
+      // If your animatePageOut is asynchronous, you might need to refresh inside that utility
+      setTimeout(() => {
+        router.refresh();
+      }, 500); // Small delay to allow chunk loading
+    }
   };
 
+  // If asChild is true, we use Radix Slot to merge props into the child component
+  const Comp = asChild ? Slot : "button";
+
   return (
-    <button
+    <Comp
       className={className}
       onClick={handleClick}
+      // @ts-ignore - Comp can be button or Slot
       role="link"
-      // ⚡ SPREAD: Pass all standard props to the DOM element
       {...props}
     >
       {children || label}
-    </button>
+    </Comp>
   );
 }
