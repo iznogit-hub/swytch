@@ -35,62 +35,85 @@ export function HeroTicker() {
   );
 }
 
-interface ClientLoginButtonProps {
+// 🛡️ UPGRADE: Extends native Button HTML attributes so you can pass onClick, disabled, type, etc.
+interface ClientLoginButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "outline";
   label?: string;
   className?: string;
-  children?: React.ReactNode; // FIX: Added children so it accepts text between the tags
+  children?: React.ReactNode; 
 }
 
 export function ClientLoginButton({ 
   variant = "primary", 
   label, 
   className,
-  children
+  children,
+  onClick,
+  disabled,
+  ...props
 }: ClientLoginButtonProps) {
   const router = useRouter();
   const { play } = useSfx();
 
-  const handleLogin = () => {
+  // 🛡️ UPGRADE: Respects custom onClick events (like Payments/Deployments) 
+  // but defaults to Signup routing if no onClick is provided.
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (disabled) return;
     play("click");
-    router.push("/auth/signup"); 
+    
+    if (onClick) {
+      onClick(e);
+    } else {
+      router.push("/auth/signup"); 
+    }
   };
 
-  // Allow it to use the label prop OR the children passed inside it
   const displayText = children || label || "CLAIM FREE SITE";
 
   if (variant === "outline") {
     return (
-      <MagneticWrapper className={className}>
+      <MagneticWrapper>
         <button 
-          onClick={handleLogin} 
-          onMouseEnter={() => play("hover")}
+          onClick={handleClick} 
+          onMouseEnter={() => !disabled && play("hover")}
+          disabled={disabled}
           className={cn(
-            "group relative px-6 md:px-8 py-4 border-2 border-cyan-500 text-cyan-400 font-black text-sm uppercase tracking-[0.15em] hover:bg-cyan-950/30 transition-all flex items-center justify-center gap-3 rounded-none w-full",
+            "group relative px-6 md:px-8 py-4 border-2 border-cyan-500 text-cyan-400 font-black text-sm uppercase tracking-[0.15em] transition-all flex items-center justify-center gap-3 rounded-none w-full overflow-hidden",
+            disabled ? "opacity-50 cursor-not-allowed border-neutral-700 text-neutral-500" : "hover:bg-cyan-950/30 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)]",
             className
           )}
+          {...props}
         >
-          <Globe size={18} className="shrink-0" /> 
-          <span>{displayText}</span> 
-          <ArrowRight className="group-hover:translate-x-2 transition-transform shrink-0" />
+          {/* Magical Sweep Effect */}
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-500/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
+          
+          <Globe size={18} className="shrink-0 relative z-10" /> 
+          <span className="relative z-10">{displayText}</span> 
+          <ArrowRight className="group-hover:translate-x-2 transition-transform shrink-0 relative z-10" />
         </button>
       </MagneticWrapper>
     );
   }
 
   return (
-    <MagneticWrapper className={className}>
+    <MagneticWrapper>
       <button 
-        onClick={handleLogin} 
-        onMouseEnter={() => play("hover")}
+        onClick={handleClick} 
+        onMouseEnter={() => !disabled && play("hover")}
+        disabled={disabled}
         className={cn(
-          "group relative px-8 md:px-12 py-5 bg-cyan-600 text-black font-black text-lg md:text-xl uppercase tracking-[0.15em] hover:bg-cyan-500 transition-all flex items-center justify-center gap-4 border-2 border-cyan-400 shadow-[0_0_40px_rgba(8,145,178,0.4)] w-full rounded-none",
+          "group relative px-8 md:px-12 py-5 bg-cyan-600 text-black font-black text-lg md:text-xl uppercase tracking-[0.15em] transition-all flex items-center justify-center gap-4 border-2 border-cyan-400 shadow-[0_0_40px_rgba(8,145,178,0.4)] w-full rounded-none overflow-hidden",
+          disabled ? "opacity-50 cursor-not-allowed bg-neutral-800 border-neutral-600" : "hover:bg-cyan-400 hover:scale-105",
           className
         )}
+        {...props}
       >
-        <Globe size={24} className="shrink-0 group-hover:animate-pulse" /> 
-        <span>{displayText}</span> 
-        <ArrowRight className="group-hover:translate-x-2 transition-transform shrink-0" />
+        {/* Expanding Light Effect */}
+        <div className="absolute inset-0 bg-white/20 scale-0 origin-center group-hover:scale-150 rounded-full transition-transform duration-500" />
+        
+        <Globe size={24} className="shrink-0 group-hover:animate-pulse relative z-10" /> 
+        <span className="relative z-10">{displayText}</span> 
+        <ArrowRight className="group-hover:translate-x-2 transition-transform shrink-0 relative z-10" />
       </button>
     </MagneticWrapper>
   );
