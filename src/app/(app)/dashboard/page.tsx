@@ -112,7 +112,7 @@ export default function Dashboard() {
       startTime: Date.now(),
     });
 
-    toast.success("PAYMENT SENT", { description: "We are verifying your payment now." });
+    toast.success("PAYMENT SUBMITTED", { description: "We are verifying your payment now." });
   };
 
   const handleSubmitFeedback = async () => {
@@ -170,7 +170,7 @@ export default function Dashboard() {
             <textarea 
               value={feedback}
               onChange={(e) => setFeedback(e.target.value)}
-              placeholder="Need help with your website or have a custom request? Send a message..."
+              placeholder="Need help with your website or have a custom request? Send a message here..."
               className="w-full bg-black border border-white/5 p-3 text-xs font-mono text-white focus:border-cyan-500 outline-none h-32 resize-none"
             />
             <Button onClick={handleSubmitFeedback} disabled={isSubmittingFeedback || !feedback.trim()} className="w-full mt-4 bg-white text-black hover:bg-cyan-400 font-bold uppercase tracking-widest text-[10px] h-10 rounded-none transition-all">
@@ -218,7 +218,6 @@ export default function Dashboard() {
                 <div className="bg-black p-8 md:p-12 rounded-xl relative overflow-hidden">
                   <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                     <div className="w-32 h-32 md:w-48 md:h-48 shrink-0 relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
-                      {/* UPDATED: Using Video instead of Image for Active Deployment */}
                       <video 
                         src={ownedNicheData.videoSrc} 
                         autoPlay 
@@ -289,7 +288,6 @@ export default function Dashboard() {
                 return (
                   <div key={nicheId} className="group relative flex flex-col bg-neutral-950 border border-white/10 overflow-hidden hover:border-cyan-500/50 transition-all duration-500 rounded-2xl shadow-[0_0_15px_rgba(0,0,0,0.5)]">
                     <div className="relative h-48 w-full overflow-hidden border-b border-white/5">
-                      {/* UPDATED: Using Video instead of Image for Armory Grid */}
                       <video 
                         src={niche.videoSrc} 
                         autoPlay 
@@ -348,92 +346,109 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* --- CHECKOUT MODAL --- */}
+      {/* --- CHECKOUT MODAL (TOP-ALIGNED CARD) --- */}
       {checkoutNiche && activeNicheData && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-end bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="w-full max-w-xl h-full bg-neutral-950 border-l border-white/10 flex flex-col shadow-2xl animate-in slide-in-from-right overflow-y-auto">
-            <div className="p-6 border-b border-white/10 flex justify-between items-center sticky top-0 bg-neutral-950/90 backdrop-blur-md z-20">
-              <div className="font-black text-xl uppercase text-white flex items-center gap-3">
-                 <ShoppingCart className="text-cyan-500" /> Secure Checkout
+        // ALIGNMENT FIX: Changed `items-center` to `items-start` and added `pt-16 md:pt-24` padding
+        <div className="fixed inset-0 z-[100] flex items-start justify-center pt-16 md:pt-24 px-4 pb-10 sm:px-6 bg-black/80 backdrop-blur-sm animate-in fade-in duration-300">
+          
+          {/* SLIGHTLY REDUCED MAX HEIGHT AND ADDED SLIDE DOWN ANIMATION */}
+          <div className="w-full max-w-lg bg-neutral-950 border border-white/10 rounded-[2rem] flex flex-col shadow-2xl overflow-hidden max-h-[80dvh] animate-in slide-in-from-top-8 zoom-in-95 duration-300">
+            
+            {/* HEADER - Locked to Top */}
+            <div className="p-5 md:p-6 border-b border-white/10 flex justify-between items-center bg-black shrink-0">
+              <div className="font-black text-lg uppercase text-white flex items-center gap-3">
+                 {showQR ? <QrCode className="text-cyan-500" size={20} /> : <ShoppingCart className="text-cyan-500" size={20} />}
+                 {showQR ? "Scan to Pay" : "Secure Checkout"}
               </div>
-              <button onClick={() => setCheckoutNiche(null)} className="text-neutral-500 hover:text-white font-mono text-xl px-2">✕</button>
+              <button onClick={() => setCheckoutNiche(null)} className="text-neutral-500 hover:text-white p-1">✕</button>
             </div>
 
-            <div className="p-6 md:p-8 flex-1 space-y-8">
-               <div className="space-y-4">
-                 <div className="text-[10px] font-mono text-cyan-500 uppercase tracking-widest flex justify-between">
-                   <span>Base Template</span>
-                   {basePriceOriginal === 19999 && <span className="text-destructive font-bold animate-pulse">20% DISCOUNT APPLIED</span>}
-                 </div>
-                 <div className="bg-black border border-white/10 p-4 rounded-xl flex items-center gap-4">
-                   <div className="w-16 h-16 relative rounded-lg overflow-hidden shrink-0 border border-white/10">
-                      {/* UPDATED: Using Video in Checkout Preview */}
-                      <video src={activeNicheData.videoSrc} autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-80" />
-                   </div>
-                   <div className="flex-1">
-                     <div className="font-bold text-white uppercase">{activeNicheData.label}</div>
-                   </div>
-                   <div className="text-right">
-                     {basePriceOriginal === 19999 && <div className="text-[10px] font-mono text-neutral-500 line-through">₹{basePriceOriginal.toLocaleString()}</div>}
-                     <div className={cn("font-black", basePriceOriginal === 19999 ? "text-emerald-400" : "text-white")}>
-                       ₹{baseINR.toLocaleString()}
+            {/* SCROLLABLE BODY - Only this section scrolls */}
+            <div className="flex-1 overflow-y-auto p-5 md:p-8">
+               {!showQR ? (
+                 // --- VIEW 1: CART (Template & Addons) ---
+                 <div className="space-y-6">
+                   <div className="space-y-4">
+                     <div className="text-[10px] font-mono text-cyan-500 uppercase tracking-widest flex justify-between">
+                       <span>Base Template</span>
+                       {basePriceOriginal === 19999 && <span className="text-destructive font-bold animate-pulse">20% OFF APPLIED</span>}
+                     </div>
+                     <div className="bg-black border border-white/10 p-4 rounded-xl flex items-center gap-4 shadow-inner">
+                       <div className="w-16 h-16 relative rounded-lg overflow-hidden shrink-0 border border-white/10">
+                          <video src={activeNicheData.videoSrc} autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-80" />
+                       </div>
+                       <div className="flex-1">
+                         <div className="font-bold text-white uppercase leading-tight">{activeNicheData.label}</div>
+                       </div>
+                       <div className="text-right">
+                         {basePriceOriginal === 19999 && <div className="text-[10px] font-mono text-neutral-500 line-through">₹{basePriceOriginal.toLocaleString()}</div>}
+                         <div className={cn("font-black text-lg", basePriceOriginal === 19999 ? "text-emerald-400" : "text-white")}>
+                           ₹{baseINR.toLocaleString()}
+                         </div>
+                       </div>
                      </div>
                    </div>
-                 </div>
-               </div>
 
-               {activeNicheData.addons && activeNicheData.addons.length > 0 && (
-                 <div className="space-y-4">
-                   <div className="text-[10px] font-mono text-purple-400 uppercase tracking-widest flex items-center justify-between">
-                     <span>Optional Add-ons</span>
-                   </div>
-                   <div className="grid grid-cols-1 gap-3">
-                     {activeNicheData.addons.map((addon: any) => {
-                       const selected = checkoutAddons.includes(addon.id);
-                       return (
-                         <div key={addon.id} onClick={() => toggleCheckoutAddon(addon.id)} className={cn("p-4 border rounded-xl cursor-pointer flex items-center justify-between transition-all", selected ? "border-purple-500 bg-purple-950/20" : "border-white/10 bg-black hover:border-white/30")}>
-                           <div><div className="font-bold text-sm text-white">{addon.name}</div></div>
-                           <div className="flex items-center gap-4">
-                             <div className="font-mono text-xs text-purple-400">+₹{addon.price.toLocaleString()}</div>
-                             <div className={cn("w-5 h-5 rounded-full border flex items-center justify-center transition-colors", selected ? "bg-purple-500 border-purple-500" : "border-white/20")}>
-                               {selected && <CheckCircle2 size={12} className="text-black" />}
+                   {activeNicheData.addons && activeNicheData.addons.length > 0 && (
+                     <div className="space-y-4">
+                       <div className="text-[10px] font-mono text-purple-400 uppercase tracking-widest flex items-center justify-between">
+                         <span>Optional Add-ons</span>
+                       </div>
+                       <div className="grid grid-cols-1 gap-3">
+                         {activeNicheData.addons.map((addon: any) => {
+                           const selected = checkoutAddons.includes(addon.id);
+                           return (
+                             <div key={addon.id} onClick={() => toggleCheckoutAddon(addon.id)} className={cn("p-4 border rounded-xl cursor-pointer flex items-center justify-between transition-all", selected ? "border-purple-500 bg-purple-950/20 shadow-[0_0_15px_rgba(168,85,247,0.15)]" : "border-white/10 bg-black hover:border-white/30")}>
+                               <div><div className="font-bold text-sm text-white">{addon.name}</div></div>
+                               <div className="flex items-center gap-4">
+                                 <div className="font-mono text-xs text-purple-400">+₹{addon.price.toLocaleString()}</div>
+                                 <div className={cn("w-5 h-5 rounded-full border flex items-center justify-center transition-colors shrink-0", selected ? "bg-purple-500 border-purple-500" : "border-white/20")}>
+                                   {selected && <CheckCircle2 size={12} className="text-black" />}
+                                 </div>
+                               </div>
                              </div>
-                           </div>
-                         </div>
-                       )
-                     })}
+                           )
+                         })}
+                       </div>
+                     </div>
+                   )}
+                 </div>
+               ) : (
+                 // --- VIEW 2: QR CODE PAYMENT ---
+                 <div className="flex flex-col items-center justify-center py-2 animate-in fade-in zoom-in-95">
+                   <div className="bg-white p-4 mx-auto w-fit mb-6 rounded-2xl shadow-[0_0_40px_rgba(255,255,255,0.2)]">
+                     <img src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent("upi://pay?pa="+MERCHANT.vpa+"&pn="+MERCHANT.name+"&am="+totalINR+"&cu=INR&tn=LOYALTIES_DEPLOY")}`} alt="UPI QR Code" className="w-48 h-48 sm:w-56 sm:h-56" />
                    </div>
+                   <div className="text-neutral-400 text-[10px] font-mono uppercase tracking-widest mb-1">Total to Pay</div>
+                   <div className="text-4xl md:text-5xl font-black text-white mb-4">₹{totalINR.toLocaleString()}</div>
+                   <p className="text-xs text-neutral-500 text-center max-w-xs leading-relaxed">
+                     Scan using GPay, PhonePe, Paytm, or any UPI app to complete your purchase securely.
+                   </p>
                  </div>
                )}
             </div>
 
-            <div className="p-6 md:p-8 bg-black border-t border-white/10 sticky bottom-0 z-20">
-               {showQR ? (
-                 <div className="animate-in fade-in slide-in-from-bottom-4">
-                   <div className="bg-white p-3 mx-auto w-fit mb-6 rounded-xl">
-                     <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent("upi://pay?pa="+MERCHANT.vpa+"&pn="+MERCHANT.name+"&am="+totalINR+"&cu=INR&tn=LOYALTIES_DEPLOY")}`} alt="QR" className="w-40 h-40" />
-                   </div>
-                   <div className="text-center mb-6">
-                     <div className="text-3xl font-black text-white">₹{totalINR.toLocaleString()}</div>
-                   </div>
-                   <Button onClick={handleConfirmPayment} className="w-full h-14 bg-emerald-600 text-black hover:bg-emerald-500 font-black tracking-[0.2em] uppercase rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)]">
-                     I HAVE PAID <Smartphone size={18} className="ml-2" />
-                   </Button>
-                 </div>
-               ) : (
+            {/* FOOTER & BUTTON - Locked to Bottom */}
+            <div className="p-5 md:p-6 bg-black border-t border-white/10 shrink-0 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+               {!showQR ? (
                  <>
-                   <div className="flex justify-between items-end mb-6">
+                   <div className="flex justify-between items-end mb-5 px-1">
                      <div className="text-[10px] font-mono text-neutral-500 uppercase tracking-widest">Total Amount</div>
                      <div className="text-right">
-                       <div className="text-3xl font-black text-white leading-none">₹{totalINR.toLocaleString()}</div>
+                       <div className="text-2xl sm:text-3xl font-black text-white leading-none">₹{totalINR.toLocaleString()}</div>
                      </div>
                    </div>
-                   <Button onClick={handleGenerateInvoice} className="w-full h-14 bg-cyan-600 text-black hover:bg-cyan-400 font-black tracking-[0.2em] uppercase rounded-xl transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)]">
+                   <Button onClick={handleGenerateInvoice} className="w-full h-14 sm:h-16 bg-cyan-600 text-black hover:bg-cyan-400 font-black tracking-[0.2em] uppercase rounded-xl transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)]">
                      GENERATE UPI QR CODE
                    </Button>
                  </>
+               ) : (
+                 <Button onClick={handleConfirmPayment} className="w-full h-14 sm:h-16 bg-emerald-600 text-black hover:bg-emerald-500 font-black tracking-[0.2em] uppercase rounded-xl transition-all shadow-[0_0_30px_rgba(16,185,129,0.3)] flex items-center justify-center gap-2">
+                   <CheckCircle2 size={20} /> I HAVE PAID
+                 </Button>
                )}
             </div>
+            
           </div>
         </div>
       )}
