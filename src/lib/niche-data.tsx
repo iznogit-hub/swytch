@@ -1,325 +1,335 @@
-import { 
-    PenTool, Search, Share2, Target, Mail, 
-    Video, Globe, Megaphone, Activity, Zap, 
-    ShieldCheck, Sparkles, FileText, CheckSquare, 
-    Settings, BarChart, Link as LinkIcon, Image as ImageIcon,
-    Smartphone, LayoutGrid, Radio, Cpu, Briefcase, Dumbbell, Gamepad2,
-    Lock, MousePointer2, Clock, Coins, ChevronRight
-} from "lucide-react";
-
-export type TaskStatus = "pending" | "active" | "completed";
-
-// 🛡️ Safe Task interface for Firestore (no Symbols)
-export interface Task {
-  id: string;
-  title: string;
-  description: string;
-  iconId: string; // Changed from 'icon' to 'iconId' for Firestore safety
-  status: TaskStatus;
-  proofUrl?: string; 
-}
-
-export interface MarketingPackage {
-  id: string;
-  name: string;
-  category: "Branding" | "SEO" | "Social Media" | "Lead Gen" | "PR & Authority";
-  costCR: number;
-  estimatedHours: number;
-  description: string;
-  features: string[];
-  imageSrc: string;
-  tasks: Task[];
-}
-
-// 🛡️ Helper to re-attach icons on the frontend
-export const getIconById = (id: string) => {
-  const icons: Record<string, any> = {
-    PenTool, Search, Share2, Target, Mail, Video, Globe, Megaphone, 
-    Activity, Zap, ShieldCheck, Sparkles, FileText, CheckSquare, 
-    Settings, BarChart, LinkIcon, ImageIcon, Smartphone, LayoutGrid, Radio,
-    Cpu, Briefcase, Dumbbell, Gamepad2, Lock, MousePointer2, Clock, Coins
-  };
-  return icons[id] || Activity;
-};
-
-// 🔴 THE ARSENAL (Marketing Payloads)
-export const CAMPAIGN_PACKAGES: Record<string, MarketingPackage> = {
-
-  "pkg-brand-kickstart": {
-    id: "pkg-brand-kickstart",
-    name: "Brand Identity Kickstart",
-    category: "Branding",
-    costCR: 30,
-    estimatedHours: 2,
-    description: "Establish a cohesive visual identity across all digital touchpoints instantly.",
-    imageSrc: "/images/sectors/fashion.jpg",
-    features: ["Custom Logo & Favicon", "Social Media Banners", "Color & Typography Profile"],
-    tasks: [
-      { id: "brnd_1", title: "Palette Extraction", description: "Finalize hex codes and typography based on initial intel.", iconId: "Activity", status: "pending" },
-      { id: "brnd_2", title: "Logo Generation", description: "Design primary and secondary logo marks (Light/Dark mode).", iconId: "PenTool", status: "pending" },
-      { id: "brnd_3", title: "Asset Formatting", description: "Export SVG, PNG, and Favicon icon sets.", iconId: "Settings", status: "pending" },
-      { id: "brnd_4", title: "Banner Architecture", description: "Design and size cover headers for LinkedIn, YouTube, and X.", iconId: "ImageIcon", status: "pending" },
-      { id: "brnd_5", title: "Drive Delivery", description: "Compile all assets into a secure client download folder.", iconId: "CheckSquare", status: "pending" }
-    ]
-  },
-
-  "pkg-media-kit": {
-    id: "pkg-media-kit",
-    name: "Creator Media Kit",
-    category: "Branding",
-    costCR: 50,
-    estimatedHours: 3,
-    description: "A high-end, 3-page digital portfolio to secure sponsorships and brand deals.",
-    imageSrc: "/images/profile-bg.jpg",
-    features: ["3-Page PDF Design", "Audience Demographics", "Rate Card Formatting"],
-    tasks: [
-      { id: "mk_1", title: "Data Ingestion", description: "Gather follower stats, engagement rates, and past brand deals.", iconId: "Activity", status: "pending" },
-      { id: "mk_2", title: "Cover Design", description: "Create high-impact visual cover page highlighting the creator.", iconId: "PenTool", status: "pending" },
-      { id: "mk_3", title: "Demographics Layout", description: "Visualize audience age, location, and gender splits.", iconId: "BarChart", status: "pending" },
-      { id: "mk_4", title: "Rate Card Engineering", description: "Structure pricing tiers for Reels, Stories, and YouTube integrations.", iconId: "FileText", status: "pending" },
-      { id: "mk_5", title: "PDF Export", description: "Finalize compression and deliver interactive PDF.", iconId: "CheckSquare", status: "pending" }
-    ]
-  },
-
-  "pkg-social-grid": {
-    id: "pkg-social-grid",
-    name: "Social Grid Architecture",
-    category: "Social Media",
-    costCR: 100,
-    estimatedHours: 5,
-    description: "Completely overhaul your Instagram/TikTok profile to look like an industry leader.",
-    imageSrc: "/images/sectors/tokyo.jpg",
-    features: ["Bio & Link Optimization", "Custom Highlight Covers", "9-Post Foundation Grid"],
-    tasks: [
-      { id: "soc_1", title: "Bio Engineering", description: "Rewrite profile bio for maximum conversion and searchability.", iconId: "PenTool", status: "pending" },
-      { id: "soc_2", title: "Link Routing", description: "Connect profile link directly to the new Loyalties domain funnel.", iconId: "LinkIcon", status: "pending" },
-      { id: "soc_3", title: "Highlight Generation", description: "Design 5 custom, branded covers for Instagram Story highlights.", iconId: "ImageIcon", status: "pending" },
-      { id: "soc_4", title: "Grid Curation", description: "Design 9 cohesive, branded image posts to establish profile authority.", iconId: "LayoutGrid", status: "pending" },
-      { id: "soc_5", title: "Caption Architecture", description: "Write SEO-optimized captions and hashtag blocks for the 9 posts.", iconId: "FileText", status: "pending" },
-      { id: "soc_6", title: "Asset Delivery", description: "Deliver Grid assets and deployment instructions.", iconId: "CheckSquare", status: "pending" }
-    ]
-  },
-
-  "pkg-content-matrix": {
-    id: "pkg-content-matrix",
-    name: "Viral Content Matrix",
-    category: "Social Media",
-    costCR: 150,
-    estimatedHours: 4,
-    description: "A 30-day playbook of proven video hooks tailored to your specific niche.",
-    imageSrc: "/images/radar-bg.jpg",
-    features: ["30 Custom Video Hooks", "Trend Audio Analysis", "Competitor Breakdown"],
-    tasks: [
-      { id: "vcm_1", title: "Sector Recon", description: "Analyze top 5 competitors in the client's specific niche.", iconId: "Search", status: "pending" },
-      { id: "vcm_2", title: "Audio Trend Scraping", description: "Identify 5 currently trending audio tracks for short-form video.", iconId: "Activity", status: "pending" },
-      { id: "vcm_3", title: "Hook Engineering (1-15)", description: "Draft first 15 educational/value-driven text hooks.", iconId: "PenTool", status: "pending" },
-      { id: "vcm_4", title: "Hook Engineering (16-30)", description: "Draft next 15 contrarian/viral-potential text hooks.", iconId: "Megaphone", status: "pending" },
-      { id: "vcm_5", title: "Matrix Compilation", description: "Format all data into a secure, accessible Google Sheet protocol.", iconId: "CheckSquare", status: "pending" }
-    ]
-  },
-
-  "pkg-video-engine": {
-    id: "pkg-video-engine",
-    name: "Short-Form Video Engine",
-    category: "Social Media",
-    costCR: 250,
-    estimatedHours: 10,
-    description: "We take your raw speaking footage and edit it into 4 high-retention viral clips.",
-    imageSrc: "/images/sectors/gaming.jpg",
-    features: ["4 Professionally Edited Reels", "Hormozi-Style Captions", "B-Roll & Sound FX"],
-    tasks: [
-      { id: "vid_1", title: "Raw Footage Intake", description: "Receive and verify client's unedited video files.", iconId: "Smartphone", status: "pending" },
-      { id: "vid_2", title: "Dead-Space Trimming", description: "Cut pauses, breaths, and mistakes to maximize retention.", iconId: "Settings", status: "pending" },
-      { id: "vid_3", title: "Caption Generation", description: "Add dynamic, high-contrast subtitles to all 4 videos.", iconId: "FileText", status: "pending" },
-      { id: "vid_4", title: "Sensory Injection", description: "Add relevant B-Roll, sound effects, and visual pop-ups.", iconId: "Video", status: "pending" },
-      { id: "vid_5", title: "Export & Quality Check", description: "Render at 1080p 60fps and verify audio sync.", iconId: "CheckSquare", status: "pending" }
-    ]
-  },
-
-  "pkg-seo-foundation": {
-    id: "pkg-seo-foundation",
-    name: "Local SEO Foundation",
-    category: "SEO",
-    costCR: 50,
-    estimatedHours: 3,
-    description: "Ensure your brand is discoverable and indexed by major search engines.",
-    imageSrc: "/images/sectors/tech.jpg",
-    features: ["GSC Domain Indexing", "Google My Business", "5 Authority Profile Links"],
-    tasks: [
-      { id: "seo_1", title: "Domain Verification", description: "Verify domain ownership via DNS TXT records.", iconId: "ShieldCheck", status: "pending" },
-      { id: "seo_2", title: "GSC Submission", description: "Submit sitemap to Google Search Console for indexing.", iconId: "Search", status: "pending" },
-      { id: "seo_3", title: "GMB Profile Creation", description: "Draft Google My Business profile with accurate sector data.", iconId: "Globe", status: "pending" },
-      { id: "seo_4", title: "Directory Sourcing", description: "Identify 5 niche-specific, high Domain Authority directories.", iconId: "Target", status: "pending" },
-      { id: "seo_5", title: "Backlink Injection", description: "Inject backlinks to client's domain across the 5 targets.", iconId: "CheckSquare", status: "pending" }
-    ]
-  },
-
-  "pkg-seo-dominance": {
-    id: "pkg-seo-dominance",
-    name: "SEO Dominance Protocol",
-    category: "SEO",
-    costCR: 350,
-    estimatedHours: 15,
-    description: "Aggressive backlink building and on-page optimization for competitive markets.",
-    imageSrc: "/images/sectors/coding.jpg",
-    features: ["Deep Technical Audit", "15 Contextual Backlinks", "4 SEO-Optimized Articles"],
-    tasks: [
-      { id: "seod_1", title: "Technical Overhaul", description: "Audit schema markup, alt tags, and site speed bottlenecks.", iconId: "Settings", status: "pending" },
-      { id: "seod_2", title: "Keyword Matrix", description: "Identify 10 low-competition, high-intent search terms.", iconId: "Target", status: "pending" },
-      { id: "seod_3", title: "Content Injection (Pt 1)", description: "Draft and publish 2 keyword-targeted articles on the domain.", iconId: "PenTool", status: "pending" },
-      { id: "seod_4", title: "Content Injection (Pt 2)", description: "Draft and publish final 2 keyword-targeted articles.", iconId: "FileText", status: "pending" },
-      { id: "seod_5", title: "Link Outreach", description: "Conduct manual outreach to secure 15 contextual blog backlinks.", iconId: "Share2", status: "pending" },
-      { id: "seod_6", title: "Authority Verification", description: "Compile live backlink URLs into final SEO report.", iconId: "CheckSquare", status: "pending" }
-    ]
-  },
-
-  "pkg-lead-magnet": {
-    id: "pkg-lead-magnet",
-    name: "Lead Funnel Integration",
-    category: "Lead Gen",
-    costCR: 100,
-    estimatedHours: 4,
-    description: "Turn anonymous website traffic into an owned email list automatically.",
-    imageSrc: "/images/signup-bg.jpg",
-    features: ["Custom PDF Lead Magnet", "Pop-up Capture Form", "3-Part Email Welcome Sequence"],
-    tasks: [
-      { id: "lm_1", title: "Asset Copywriting", description: "Draft a 5-page educational PDF guide based on niche intel.", iconId: "PenTool", status: "pending" },
-      { id: "lm_2", title: "PDF Generation", description: "Design and export the Lead Magnet document.", iconId: "FileText", status: "pending" },
-      { id: "lm_3", title: "Capture Architecture", description: "Install pop-up form on the website to trigger on exit-intent.", iconId: "Target", status: "pending" },
-      { id: "lm_4", title: "Automation Setup", description: "Draft and stage 3 automated welcome emails in sending software.", iconId: "Mail", status: "pending" },
-      { id: "lm_5", title: "Live Test", description: "Run test capture to ensure email fires correctly.", iconId: "CheckSquare", status: "pending" }
-    ]
-  },
-
-  "pkg-meta-injection": {
-    id: "pkg-meta-injection",
-    name: "Micro-Targeted Meta Injection",
-    category: "Lead Gen",
-    costCR: 250,
-    estimatedHours: 8,
-    description: "Deploy a highly targeted Meta ad campaign for guaranteed niche impressions.",
-    imageSrc: "/images/sectors/crypto.jpg",
-    features: ["Custom Ad Creatives (x2)", "Meta Pixel Installation", "Guaranteed 25,000+ Impressions"],
-    tasks: [
-      { id: "mi_1", title: "Tracking Setup", description: "Install Meta Pixel and test event firing.", iconId: "ShieldCheck", status: "pending" },
-      { id: "mi_2", title: "Copy Architecture", description: "Draft Primary Text and Headlines optimized for CTR.", iconId: "PenTool", status: "pending" },
-      { id: "mi_3", title: "Creative Generation", description: "Design 2 high-contrast creatives matching brand palette.", iconId: "ImageIcon", status: "pending" },
-      { id: "mi_4", title: "Campaign Staging", description: "Define audience demographics and stage assets in Ads Manager.", iconId: "Settings", status: "pending" },
-      { id: "mi_5", title: "Deployment", description: "Push campaign live and monitor for algorithm approval.", iconId: "Zap", status: "pending" },
-      { id: "mi_6", title: "Impression Verification", description: "Capture dashboard proof of 25k+ targeted impressions reached.", iconId: "CheckSquare", status: "pending" }
-    ]
-  },
-
-  "pkg-omni-retargeting": {
-    id: "pkg-omni-retargeting",
-    name: "Omnichannel Retargeting",
-    category: "Lead Gen",
-    costCR: 400,
-    estimatedHours: 12,
-    description: "Follow your website visitors across Google, YouTube, and Instagram.",
-    imageSrc: "/images/inner-circle-bg.jpg",
-    features: ["Google + Meta Tagging", "Dynamic Display Ads", "30-Day Retargeting Pool"],
-    tasks: [
-      { id: "omni_1", title: "Global Tagging", description: "Deploy Google Tag Manager, Meta Pixel, and Google Analytics.", iconId: "ShieldCheck", status: "pending" },
-      { id: "omni_2", title: "Audience Pooling", description: "Create custom 'Website Visitors' audiences across both platforms.", iconId: "Target", status: "pending" },
-      { id: "omni_3", title: "Display Asset Creation", description: "Design banner ads in 5 standard Google Display sizes.", iconId: "ImageIcon", status: "pending" },
-      { id: "omni_4", title: "Meta Asset Creation", description: "Design 'Reminder' style creatives for Instagram/FB feed.", iconId: "PenTool", status: "pending" },
-      { id: "omni_5", title: "Campaign Launch", description: "Set live dual-platform retargeting campaigns.", iconId: "Zap", status: "pending" },
-      { id: "omni_6", title: "Traffic Verification", description: "Generate report proving ad delivery to prior visitors.", iconId: "CheckSquare", status: "pending" }
-    ]
-  },
-
-  "pkg-authority-surge": {
-    id: "pkg-authority-surge",
-    name: "Micro-PR Authority Surge",
-    category: "PR & Authority",
-    costCR: 150,
-    estimatedHours: 6,
-    description: "Get published on real news sites to guarantee Google News indexing.",
-    imageSrc: "/images/sectors/business.jpg",
-    features: ["400-Word Launch Article", "Distribution to 10+ Networks", "Google News Indexing"],
-    tasks: [
-      { id: "pra_1", title: "Hook Engineering", description: "Formulate journalistic angles for the press release.", iconId: "Target", status: "pending" },
-      { id: "pra_2", title: "Editorial Polish", description: "Draft, edit, and format the 400-word launch announcement.", iconId: "PenTool", status: "pending" },
-      { id: "pra_3", title: "Wire Setup", description: "Stage article and images on the syndication network.", iconId: "Settings", status: "pending" },
-      { id: "pra_4", title: "Network Broadcast", description: "Execute deployment to 10+ mid-tier news networks.", iconId: "Radio", status: "pending" },
-      { id: "pra_5", title: "Dossier Compilation", description: "Harvest live URLs and compile final PR report.", iconId: "CheckSquare", status: "pending" }
-    ]
-  },
-
-  "pkg-global-pr": {
-    id: "pkg-global-pr",
-    name: "Global Financial Wire",
-    category: "PR & Authority",
-    costCR: 500,
-    estimatedHours: 12,
-    description: "Top-tier press release syndicated to major global financial publications.",
-    imageSrc: "/images/hero-bg.jpg",
-    features: ["AccessWire/PR Newswire", "Yahoo Finance Features", "Massive SEO Trust Signal"],
-    tasks: [
-      { id: "gpr_1", title: "Executive Drafting", description: "Senior copywriter drafts investor-grade, compliance-ready release.", iconId: "PenTool", status: "pending" },
-      { id: "gpr_2", title: "Client Approval", description: "Route draft to client for final factual verification.", iconId: "ShieldCheck", status: "pending" },
-      { id: "gpr_3", title: "Ticker Integration", description: "Tag relevant industry market tickers to boost visibility.", iconId: "Activity", status: "pending" },
-      { id: "gpr_4", title: "Global Syndication", description: "Deploy through premium US/UK financial wire networks.", iconId: "Globe", status: "pending" },
-      { id: "gpr_5", title: "Impact Report", description: "Deliver comprehensive report including Yahoo Finance links.", iconId: "CheckSquare", status: "pending" }
-    ]
-  }
-};
+import { Bot, Box, Camera, CloudLightning, Coffee, Droplets, Film, Gamepad2, Gem, Keyboard, LayoutTemplate, MonitorPlay, Moon, Music, PenTool, Recycle, Shirt, Smile, Sparkles, Users } from "lucide-react";
 
 export const NICHE_DATA: Record<string, any> = {
+  // --- THE HIGH-TICKET TECH CORE ---
   tech: { 
-    label: "Tech & SaaS", 
+    label: "Indie SaaS & Tools", 
     category: "Software / AI / Startups",
     imageSrc: "/images/sectors/tech.jpg",
-    icon: Cpu, 
+    icon: CloudLightning, 
     textColor: "text-cyan-500",
     borderColor: "border-cyan-500/50",
     glowColor: "bg-cyan-600",
-    description: "High-performance infrastructure optimized specifically for the Tech & SaaS market.",
-    features: ["Next.js Architecture", "API Integration Ready", "Terminal UI Aesthetics", "SEO Payload Optimization"]
+    description: "High-performance infrastructure optimized for recurring revenue and software subscriptions.",
+    features: ["Waitlist Capture", "Pricing Tiers UI", "Terminal Aesthetics", "Feature Matrices"],
+    basePrice: 19999,
+    addons: [
+      { id: "stripe_billing", name: "Stripe/Razorpay Subscription API", price: 4999 },
+      { id: "firebase_auth", name: "User Auth & Database Setup", price: 6999 }
+    ]
   },
-  finance: { 
-    label: "Fintech & Wealth", 
-    category: "Crypto / Trading / Banking",
-    imageSrc: "/images/sectors/finance.jpg",
-    icon: Briefcase, 
-    textColor: "text-yellow-500",
-    borderColor: "border-yellow-500/50",
-    glowColor: "bg-yellow-600",
-    description: "Trust-optimized funnels designed for high-ticket financial conversion and data security.",
-    features: ["Bank-Grade Security UI", "Trust Signals Injection", "Data Visualization Elements", "Compliance Ready"]
+  ai_agency: { 
+    label: "AI Automation Agency", 
+    category: "B2B / Consulting / Tech",
+    imageSrc: "/images/sectors/coding.jpg",
+    icon: Bot, 
+    textColor: "text-emerald-500",
+    borderColor: "border-emerald-500/50",
+    glowColor: "bg-emerald-600",
+    description: "Command center for prompt engineers selling high-ticket AI workflow integrations.",
+    features: ["ROI Calculators", "Zapier/Make Embeds", "Matrix Green Styling", "Case Study Layouts"],
+    basePrice: 19999,
+    addons: [
+      { id: "zapier_crm", name: "Zapier/Make CRM Automation", price: 3499 },
+      { id: "custom_bot", name: "Custom Trained AI Chatbot Widget", price: 7999 }
+    ]
   },
-  ecommerce: { 
-    label: "E-Commerce", 
-    category: "Retail / DTC / Fashion",
+  unreal_artist: { 
+    label: "3D & Unreal Engine", 
+    category: "Freelance / Metaverse / Design",
+    imageSrc: "/images/sectors/gaming.jpg",
+    icon: Box, 
+    textColor: "text-blue-500",
+    borderColor: "border-blue-500/50",
+    glowColor: "bg-blue-600",
+    description: "Flawless, invisible UI designed to let heavy 3D renders and MP4 turntables dominate the screen.",
+    features: ["Heavy Media Optimization", "Pure Black Backgrounds", "Commission Status UI", "Client Rosters"],
+    basePrice: 17999,
+    addons: [
+      { id: "webgl_viewer", name: "Interactive WebGL 3D Viewer", price: 12999 },
+      { id: "web3_gallery", name: "Web3 NFT Token-Gated VIP Gallery", price: 8999 }
+    ]
+  },
+
+  // --- THE CREATOR & INFLUENCER ECONOMY ---
+  ugc: { 
+    label: "UGC Creators", 
+    category: "Media Kits / TikTok / Reels",
     imageSrc: "/images/sectors/fashion.jpg",
-    icon: Target, 
-    textColor: "text-pink-500",
-    borderColor: "border-pink-500/50",
-    glowColor: "bg-pink-600",
-    description: "Conversion-first storefronts designed to minimize cart abandonment and maximize impulse purchases.",
-    features: ["Stripe Checkout Optimization", "High-Res Image Grids", "Urgency Mechanics", "Mobile-First Shopping"]
+    icon: Camera, 
+    textColor: "text-rose-500",
+    borderColor: "border-rose-500/50",
+    glowColor: "bg-rose-600",
+    description: "Dynamic digital portfolios designed to secure high-paying brand sponsorships effortlessly.",
+    features: ["Live Social Feeds", "Follower Demographics", "Rate Card Modules", "Brand Trust Badges"],
+    basePrice: 7999,
+    addons: [
+      { id: "auto_booking", name: "Automated Calendly Routing", price: 2499 },
+      { id: "brand_crm", name: "Brand Inquiry CRM Dashboard", price: 3999 }
+    ]
   },
-  health: { 
-    label: "Health & Fitness", 
-    category: "Wellness / Biohacking / Gyms",
+  vtuber: { 
+    label: "VTubers & Streamers", 
+    category: "Twitch / Anime / Lore",
+    imageSrc: "/images/sectors/crypto.jpg",
+    icon: MonitorPlay, 
+    textColor: "text-fuchsia-500",
+    borderColor: "border-fuchsia-500/50",
+    glowColor: "bg-fuchsia-600",
+    description: "Centralized lore hubs with neon-drenched layouts for the next generation of live streamers.",
+    features: ["Schedule Embeds", "Donation Routing", "Character Lore Cards", "Twitch Integrations"],
+    basePrice: 8999,
+    addons: [
+      { id: "twitch_api", name: "Live Twitch Status Sync API", price: 2999 },
+      { id: "mini_game", name: "Browser-based Lore Mini-Game", price: 8999 }
+    ]
+  },
+  notion_creator: { 
+    label: "Notion & Digital Products", 
+    category: "Productivity / Gumroad / Assets",
+    imageSrc: "/images/sectors/business.jpg",
+    icon: LayoutTemplate, 
+    textColor: "text-zinc-300",
+    borderColor: "border-zinc-500/50",
+    glowColor: "bg-zinc-600",
+    description: "Ultra-minimalist storefronts for creators selling digital workspaces, planners, and templates.",
+    features: ["Gumroad Integration", "Bento Box Grids", "Soft Shadow Styling", "FAQ Accordions"],
+    basePrice: 8999,
+    addons: [
+      { id: "gumroad_sync", name: "Gumroad API Inventory Sync", price: 1999 },
+      { id: "email_auto", name: "Automated Email Drip Sequence Link", price: 2499 }
+    ]
+  },
+  meme_merch: { 
+    label: "Meme Brand Merch", 
+    category: "Theme Pages / Drops / Hype",
+    imageSrc: "/images/sectors/tokyo.jpg",
+    icon: Smile, 
+    textColor: "text-yellow-400",
+    borderColor: "border-yellow-400/50",
+    glowColor: "bg-yellow-500",
+    description: "High-chaos, high-conversion drop sites for massive Instagram and X theme pages.",
+    features: ["Drop Countdowns", "Sold-Out Overlays", "Internet-Core Fonts", "Fast UPI Checkouts"],
+    basePrice: 14999,
+    addons: [
+      { id: "shopify_headless", name: "Shopify Headless Backend Sync", price: 8999 },
+      { id: "dropship_api", name: "Print-on-Demand API Routing", price: 4999 }
+    ]
+  },
+
+  // --- THE AESTHETIC COMMERCE & FASHION ---
+  streetwear: { 
+    label: "Streetwear Drops", 
+    category: "Apparel / Bootleg / Hype",
+    imageSrc: "/images/sectors/fashion.jpg",
+    icon: Shirt, 
+    textColor: "text-zinc-500",
+    borderColor: "border-zinc-500/50",
+    glowColor: "bg-zinc-600",
+    description: "Brutalist e-commerce structures built to handle massive traffic spikes during limited drops.",
+    features: ["Anti-Design UI", "Lookbook Galleries", "Password Protected Presales", "Size Guides"],
+    basePrice: 19999,
+    addons: [
+      { id: "sms_alerts", name: "SMS Drop Countdown Integrations", price: 3999 },
+      { id: "password_gate", name: "VIP Password-Protected Presale Auth", price: 4999 }
+    ]
+  },
+  y2k_thrift: { 
+    label: "Upcycled & Y2K Thrift", 
+    category: "Vintage / 1-of-1 / Fashion",
+    imageSrc: "/images/sectors/tokyo.jpg",
+    icon: Recycle, 
+    textColor: "text-lime-400",
+    borderColor: "border-lime-400/50",
+    glowColor: "bg-lime-500",
+    description: "Nostalgic, highly visual grids optimized for selling 1-of-1 reworked vintage pieces.",
+    features: ["Chrome 3D Accents", "Measurements UI", "Instagram Sync", "Bratz-Core Colors"],
+    basePrice: 14999,
+    addons: [
+      { id: "ig_shop_sync", name: "Instagram Shop Feed Sync", price: 2999 },
+      { id: "upi_direct", name: "Custom Direct UPI Payment Flow", price: 3499 }
+    ]
+  },
+  sneaker_custom: { 
+    label: "Sneaker Customizers", 
+    category: "Art / Rugs / Hypebeast",
+    imageSrc: "/images/sectors/tech.jpg",
+    icon: Sparkles, 
+    textColor: "text-orange-500",
+    borderColor: "border-orange-500/50",
+    glowColor: "bg-orange-600",
+    description: "Sleek gallery layouts to showcase intricate commission work and capture high-end client requests.",
+    features: ["Before/After Sliders", "Commission Intake Forms", "High-Res Zoom", "Hype Gallery Styling"],
+    basePrice: 14999,
+    addons: [
+      { id: "3d_configurator", name: "3D Sneaker Color Configurator", price: 14999 },
+      { id: "vip_request", name: "Multi-Step High-Ticket Quote Form", price: 1999 }
+    ]
+  },
+  sneaker_restore: { 
+    label: "Sneaker Restoration", 
+    category: "Local / Cleaning / Streetwear",
     imageSrc: "/images/sectors/fitness.jpg",
-    icon: Dumbbell, 
-    textColor: "text-green-500",
-    borderColor: "border-green-500/50",
-    glowColor: "bg-green-600",
-    description: "High-energy platforms designed to capture leads, book coaching calls, and sell digital programs.",
-    features: ["Transformation Galleries", "Scheduling Integration", "Lead Magnet Funnels", "Member Portal Ready"]
+    icon: Droplets, 
+    textColor: "text-cyan-400",
+    borderColor: "border-cyan-400/50",
+    glowColor: "bg-cyan-500",
+    description: "Trust-building service pages routing local clients to drop off premium footwear.",
+    features: ["Service Tiers", "Proof of Work Sliders", "WhatsApp Routing", "Location Drops"],
+    basePrice: 11999,
+    addons: [
+      { id: "whatsapp_bot", name: "Automated WhatsApp Intake Bot", price: 2999 },
+      { id: "shipping_label", name: "Auto-Generate Shipping Labels API", price: 5999 }
+    ]
   },
-  web3: { 
-    label: "Web3 & Gaming", 
-    category: "Blockchain / Esports / VR",
+
+  // --- SUBCULTURE & ART ---
+  tattoo: { 
+    label: "Cybersigil Tattoos", 
+    category: "Ink / Fine Line / Studio",
+    imageSrc: "/images/sectors/coding.jpg",
+    icon: PenTool, 
+    textColor: "text-red-500",
+    borderColor: "border-red-500/50",
+    glowColor: "bg-red-600",
+    description: "Edgy, underground digital booking systems for private studio artists.",
+    features: ["Flash Claim Grids", "Waiver Integrations", "Deposit Lock-ins", "Gothic Typography"],
+    basePrice: 11999,
+    addons: [
+      { id: "acuity_sync", name: "Acuity/Square Calendar API Sync", price: 2499 },
+      { id: "deposit_gateway", name: "Non-Refundable Deposit Gateway", price: 3999 }
+    ]
+  },
+  tooth_gem: { 
+    label: "Tooth Gems & Jewelry", 
+    category: "Pop-ups / Beauty / Techs",
+    imageSrc: "/images/sectors/finance.jpg",
+    icon: Gem, 
+    textColor: "text-sky-400",
+    borderColor: "border-sky-400/50",
+    glowColor: "bg-sky-500",
+    description: "Clinical yet highly aesthetic booking funnels for pop-up beauty services.",
+    features: ["Aftercare Downloads", "Pop-up Schedules", "Liquid Chrome UI", "Hygiene Badges"],
+    basePrice: 9999,
+    addons: [
+      { id: "popup_map", name: "Dynamic Pop-Up Location Map", price: 2499 },
+      { id: "digital_waiver", name: "E-Signature Digital Waiver Flow", price: 1999 }
+    ]
+  },
+  tarot: { 
+    label: "Tarot & Crystals", 
+    category: "WitchTok / Astrology / Healing",
+    imageSrc: "/images/profile-bg.jpg",
+    icon: Moon, 
+    textColor: "text-violet-500",
+    borderColor: "border-violet-500/50",
+    glowColor: "bg-violet-600",
+    description: "Ethereal, high-trust platforms for booking spiritual consultations and selling physical goods.",
+    features: ["Booking Calendars", "Whimsigoth Styling", "Testimonial Carousels", "Digital Delivery"],
+    basePrice: 9999,
+    addons: [
+      { id: "horoscope_api", name: "Daily Horoscope API Integration", price: 3499 },
+      { id: "zoom_auto", name: "Auto-generate Zoom Meeting Links", price: 2999 }
+    ]
+  },
+
+  // --- LOCAL POP-UPS & HARDWARE ---
+  boba: { 
+    label: "Matcha & Boba Pop-ups", 
+    category: "Food / Trucks / Cafes",
+    imageSrc: "/images/sectors/business.jpg",
+    icon: Coffee, 
+    textColor: "text-green-400",
+    borderColor: "border-green-400/50",
+    glowColor: "bg-green-500",
+    description: "Appetite-inducing, mobile-first menus designed to drive immediate foot traffic.",
+    features: ["Live Location Tracking", "Menu Categorization", "Kawaii Animations", "Delivery Links"],
+    basePrice: 12999,
+    addons: [
+      { id: "live_gps", name: "Live GPS Truck Tracker Map", price: 4999 },
+      { id: "pre_order", name: "Skip-the-line Online Ordering System", price: 5999 }
+    ]
+  },
+  mech_keyboard: { 
+    label: "Custom Keyboards", 
+    category: "Hardware / Switches / DeskSetups",
+    imageSrc: "/images/sectors/tech.jpg",
+    icon: Keyboard, 
+    textColor: "text-teal-400",
+    borderColor: "border-teal-400/50",
+    glowColor: "bg-teal-500",
+    description: "Niche enthusiast hubs featuring deep-dive component specs and sound test embeddings.",
+    features: ["Audio Embeds", "Part Lists", "Synthwave Styling", "Group Buy Trackers"],
+    basePrice: 14999,
+    addons: [
+      { id: "typing_game", name: "Custom Typing Test Web Game", price: 3999 },
+      { id: "group_buy_api", name: "Live Group Buy Progress Bar", price: 2499 }
+    ]
+  },
+  film_camera: { 
+    label: "Vintage Film Shops", 
+    category: "Photography / Analog / Retail",
+    imageSrc: "/images/sectors/fashion.jpg",
+    icon: Film, 
+    textColor: "text-amber-600",
+    borderColor: "border-amber-600/50",
+    glowColor: "bg-amber-700",
+    description: "Warm, nostalgic e-commerce grids for selling refurbished point-and-shoots and 35mm rolls.",
+    features: ["Condition Ratings", "Analog Color Grading", "Film Stock Guides", "Restock Alerts"],
+    basePrice: 12999,
+    addons: [
+      { id: "restock_sms", name: "SMS Restock Alert System", price: 2499 },
+      { id: "preset_delivery", name: "Digital Preset Auto-Delivery Auth", price: 1999 }
+    ]
+  },
+
+  // --- ENTERTAINMENT & TEAMS ---
+  musician: { 
+    label: "Indie Musicians", 
+    category: "Spotify / Soundcloud / Gigs",
+    imageSrc: "/images/hero-bg.jpg",
+    icon: Music, 
+    textColor: "text-indigo-500",
+    borderColor: "border-indigo-500/50",
+    glowColor: "bg-indigo-600",
+    description: "Centralized routing hubs to push pre-saves, sell tour tickets, and distribute merch.",
+    features: ["Spotify/Apple Embeds", "Tour Date Maps", "Music Video Hero", "Pre-save Funnels"],
+    basePrice: 7999,
+    addons: [
+      { id: "spotify_playback", name: "Spotify Web Playback SDK Sync", price: 2999 },
+      { id: "web3_fanclub", name: "Web3 NFT-Gated Secret Fanclub", price: 8999 }
+    ]
+  },
+  esports: { 
+    label: "Esports Clans", 
+    category: "Valorant / BGMI / Orgs",
     imageSrc: "/images/sectors/gaming.jpg",
     icon: Gamepad2, 
-    textColor: "text-purple-500",
-    borderColor: "border-purple-500/50",
-    glowColor: "bg-purple-600",
-    description: "Immersive digital environments built for community onboarding and decentralized identity.",
-    features: ["Dark Mode Default", "Wallet Connect UI", "Discord/Twitter Integration", "High-Fidelity Animations"]
+    textColor: "text-red-600",
+    borderColor: "border-red-600/50",
+    glowColor: "bg-red-700",
+    description: "Aggressive, stat-heavy portals to secure energy drink sponsorships and manage team rosters.",
+    features: ["Roster Profiles", "Tournament Trophies", "Sponsor Marquees", "Tryout Forms"],
+    basePrice: 14999,
+    addons: [
+      { id: "match_ticker", name: "Live Match API Ticker", price: 3999 },
+      { id: "scrim_routing", name: "Automated Scrim Tryout Routing", price: 1999 }
+    ]
+  },
+  kpop_dance: { 
+    label: "K-Pop Dance Crews", 
+    category: "YouTube / Choreography / Events",
+    imageSrc: "/images/inner-circle-bg.jpg",
+    icon: Users, 
+    textColor: "text-pink-400",
+    borderColor: "border-pink-400/50",
+    glowColor: "bg-pink-500",
+    description: "High-energy portfolios built to land corporate bookings and college fest performances.",
+    features: ["YouTube Integration", "Member Bios", "Class Schedules", "Neon Stage Aesthetics"],
+    basePrice: 7999,
+    addons: [
+      { id: "youtube_sync", name: "YouTube API Auto-Updating Feed", price: 1999 },
+      { id: "class_gateway", name: "Dance Class Registration Gateway", price: 3499 }
+    ]
   }
 };

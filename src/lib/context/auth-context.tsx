@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { onAuthStateChanged, User } from "firebase/auth";
 import { doc, onSnapshot, updateDoc, serverTimestamp, Timestamp, setDoc, getDoc } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
-import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 // --- 1. LOYALTIES DATA STRUCTURES ---
 
@@ -36,19 +36,25 @@ export interface InventoryItem {
   purchasedAt: string;
 }
 
-// 🛡️ NEW: Deployment State Interface
+// 🛡️ UPDATED: Deployment State Interface (Digital Armory Spec)
 export interface DeploymentState {
   step?: number;
   brandData?: {
     name: string;
     mission: string;
     colors: string;
+    domain: string; 
   };
+  selectedTemplate?: string | null; 
+  selectedAddons?: string[];        
+  
+  // Legacy fields 
   selectedUpgrades?: string[];
   selectedMarketing?: string[];
+  
   paymentStatus?: "idle" | "pending_verification" | "verified";
-  status?: string; // Tracks 'live' vs 'pending'
-  vercelUrl?: string; // The URL you hand over in Overseer
+  status?: string; 
+  vercelUrl?: string; 
   totalCredits?: number;
   txnRef?: string;
   deployedAt?: string;
@@ -62,16 +68,14 @@ export interface UserData {
   brandName?: string; 
   mission?: string;
   aesthetic?: string;
-  preferredFoundation?: string; // Saved from Signup
+  preferredFoundation?: string; 
   avatar?: string;
   
-  // Additions to fix TypeScript Build Errors
   instagramHandle?: string; 
   inventory?: InventoryItem[]; 
   websiteStatus?: string;
   prDistributions?: any[];
   
-  // Persistence for the Dashboard Build Engine
   deployment?: DeploymentState;
 
   wallet: UserWallet;
@@ -130,7 +134,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       if (currentUser) {
         const userDocRef = doc(db, "users", currentUser.uid);
         
-        // Ensure document exists and update last active
         const docSnap = await getDoc(userDocRef);
         if (!docSnap.exists()) {
           // Initialize profile if it doesn't exist
@@ -142,16 +145,25 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             ...DEFAULT_USER_DATA
           });
         } else {
+          // Fail silently if rules block this (e.g. strict rate limits)
           updateDoc(userDocRef, { lastActive: serverTimestamp() }).catch(() => null);
         }
 
         // Listen for real-time updates
-        const unsubscribeSnapshot = onSnapshot(userDocRef, (snap) => {
-          if (snap.exists()) {
-            setUserData(snap.data() as UserData);
+        const unsubscribeSnapshot = onSnapshot(
+          userDocRef, 
+          (snap) => {
+            if (snap.exists()) {
+              setUserData(snap.data() as UserData);
+            }
+            setLoading(false);
+          },
+          // 🛡️ ADD THIS ERROR CATCHER:
+          (error) => {
+            if (error.code === 'permission-denied') return; // Ignore on logout
+            console.error("Auth Sync Error:", error);
           }
-          setLoading(false);
-        });
+        );
 
         return () => unsubscribeSnapshot();
       } else {
@@ -163,19 +175,23 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     return () => unsubscribeAuth();
   }, []);
 
-  // 🚀 FUNCTION: Persist Dashboard Progress
+  // 🚀 FUNCTION: Persist Dashboard Progress Safely
   const updateDeployment = async (data: Partial<DeploymentState>) => {
     if (!user) return;
     const userDocRef = doc(db, "users", user.uid);
     try {
-      await updateDoc(userDocRef, {
-        "deployment": {
-          ...userData?.deployment,
-          ...data
-        }
+      // Create a specific update payload using dot-notation to avoid overwriting nested objects
+      const updatePayload: Record<string, any> = {};
+      
+      // We manually construct the payload so Firestore merges it properly
+      Object.keys(data).forEach((key) => {
+        updatePayload[`deployment.${key}`] = data[key as keyof DeploymentState];
       });
+
+      await updateDoc(userDocRef, updatePayload);
     } catch (error) {
       console.error("FAILED_TO_SYNC_DEPLOYMENT:", error);
+      toast.error("SYSTEM SYNC FAILED"); // Optional: Feedback if it fails
     }
   };
 
@@ -185,7 +201,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const feedbackRef = doc(db, "feedback", `${user.uid}_${Date.now()}`);
     await setDoc(feedbackRef, {
       uid: user.uid,
-      username: userData?.username,
+      username: userData?.username || "Unknown",
       brandName: userData?.deployment?.brandData?.name || "N/A",
       message,
       timestamp: serverTimestamp(),

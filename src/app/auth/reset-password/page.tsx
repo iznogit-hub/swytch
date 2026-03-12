@@ -4,16 +4,12 @@ import { useState } from "react";
 import { sendPasswordResetEmail } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import Link from "next/link";
-import Image from "next/image"; 
-import { ArrowLeft, LockKeyhole, Mail, Loader2, CheckCircle2, ShieldCheck } from "lucide-react";
+import { ArrowLeft, LockKeyhole, Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { HackerText } from "@/components/ui/hacker-text";
-import { Background } from "@/components/ui/background";
-import { SoundPrompter } from "@/components/ui/sound-prompter";
-import { MagneticWrapper } from "@/components/ui/magnetic-wrapper";
 import { useSfx } from "@/hooks/use-sfx";
 import { cn } from "@/lib/utils";
 
@@ -47,129 +43,77 @@ export default function ResetPassword() {
     }
   };
 
+  // Note: We do NOT use <main min-h-screen> here because AuthLayout already handles the screen size and background.
   return (
-    <main className="relative min-h-screen bg-black text-white font-sans overflow-hidden flex flex-col items-center justify-center selection:bg-cyan-900 selection:text-white">
+    <div className="bg-neutral-950/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 md:p-10 shadow-[0_0_50px_rgba(0,0,0,0.5)] relative overflow-hidden">
       
-      {/* --- ATMOSPHERE --- */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <Image 
-          src="/images/auth-bg.jpg" 
-          alt="Recovery Background"
-          fill
-          priority
-          className="object-cover opacity-30 grayscale contrast-150"
+      {/* Top Accent Line */}
+      <div className={cn("absolute top-0 left-0 w-full h-1 transition-colors duration-500", sent ? "bg-green-500" : "bg-cyan-500")} />
+
+      {/* Back Button */}
+      {!sent && (
+        <Link 
+          href="/auth/login" 
+          onClick={() => play("hover")}
+          className="inline-flex items-center gap-2 text-neutral-500 hover:text-cyan-400 font-mono text-[10px] uppercase tracking-widest transition-colors mb-8 group"
+        >
+          <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" /> Abort Recovery
+        </Link>
+      )}
+
+      {/* Header Icon */}
+      <div className="flex justify-center mb-6">
+        <div className={cn(
+          "w-16 h-16 border rounded-2xl flex items-center justify-center transition-all duration-500 shadow-inner",
+          sent ? "border-green-500/50 bg-green-950/30 text-green-500 shadow-[0_0_30px_rgba(34,197,94,0.2)]" : "border-cyan-500/30 bg-cyan-950/20 text-cyan-500"
+        )}>
+          {sent ? <CheckCircle2 size={32} /> : <LockKeyhole size={32} />}
+        </div>
+      </div>
+
+      <div className="text-center mb-8">
+        <HackerText 
+          text={sent ? "LINK_DISPATCHED" : "SYSTEM_RECOVERY"} 
+          className={cn("text-2xl font-black uppercase tracking-widest mb-2", sent ? "text-green-400" : "text-white")}
         />
-        {/* Noise & Vignette - Switched to Loyalties Deep Blue/Cyan */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/80" />
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(8,145,178,0.1),transparent_80%)] animate-pulse" />
+        <p className="text-[10px] md:text-xs font-mono text-neutral-400 tracking-[0.1em] uppercase leading-relaxed">
+          {sent 
+            ? "Recovery protocol deployed. Check your secure inbox immediately to regain access." 
+            : "Initiate encrypted recovery protocol to reclaim your operations dashboard."}
+        </p>
       </div>
 
-      <SoundPrompter />
-      <Background />
-
-      {/* --- NAV --- */}
-      <nav className="fixed top-0 left-0 right-0 z-[100] p-8 flex items-center justify-between pointer-events-none">
-        <div className="pointer-events-auto">
-            <Link href="/auth/login" onClick={() => play("hover")} className="group">
-              <div className="w-16 h-16 border-4 border-cyan-600/40 bg-black/60 backdrop-blur-md flex items-center justify-center group-hover:border-cyan-400 transition-all rounded-xl">
-                <ArrowLeft size={32} className="text-cyan-500 group-hover:text-cyan-300" />
-              </div>
-            </Link>
-        </div>
-        
-        <div className="flex items-center gap-4 px-8 py-4 bg-cyan-950/40 border-4 border-cyan-600/60 backdrop-blur-2xl rounded-full shadow-2xl shadow-cyan-600/20">
-            <ShieldCheck size={24} className="text-cyan-500" />
-            <span className="text-sm font-black font-mono tracking-widest text-cyan-400 uppercase hidden md:inline">SYSTEM_RECOVERY</span>
-        </div>
-      </nav>
-
-      {/* --- MAIN INTERFACE --- */}
-      <div className="relative z-50 w-full max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
-        
-        {/* LEFT: STATUS DISPLAY */}
-        <div className="text-center lg:text-left space-y-8">
-            <div className="inline-block relative group">
-                <div className={cn(
-                    "w-32 h-32 border-4 flex items-center justify-center transition-all duration-500 mb-4 rounded-3xl backdrop-blur-md",
-                    sent ? "border-green-500 bg-green-950/40 shadow-[0_0_60px_rgba(34,197,94,0.4)]" : "border-cyan-500 bg-cyan-950/40 shadow-[0_0_60px_rgba(8,145,178,0.4)]"
-                )}>
-                    {sent ? (
-                       <CheckCircle2 size={64} className="text-green-500 animate-in zoom-in duration-500" />
-                    ) : (
-                       <LockKeyhole size={64} className="text-cyan-500" />
-                    )}
-                </div>
-            </div>
-
-            <div>
-                <HackerText 
-                  text={sent ? "LINK_SENT" : "LOST_ACCESS?"} 
-                  className="text-6xl md:text-8xl font-black font-sans uppercase text-white leading-[0.9]"
-                />
-                <p className="text-sm font-mono text-neutral-400 tracking-[0.1em] uppercase mt-6 max-w-md">
-                   {sent ? "Recovery protocol deployed. Check your secure inbox immediately to regain access." : "Initiate encrypted recovery protocol to reclaim your dashboard operations."}
-                </p>
-            </div>
-        </div>
-
-        {/* RIGHT: INPUT TERMINAL */}
-        <div className="w-full flex justify-center lg:justify-end">
-            {!sent ? (
-                <div className="w-full max-w-xl bg-neutral-950 border border-white/10 backdrop-blur-xl p-10 md:p-14 shadow-2xl relative rounded-2xl animate-in slide-in-from-right-10 fade-in duration-700">
-                    
-                    <div className="mb-10 flex items-center justify-between border-b border-white/10 pb-6">
-                      <h3 className="text-sm font-bold font-mono tracking-widest text-cyan-500 uppercase flex items-center gap-3">
-                          <Mail size={18} /> Secure_Uplink
-                      </h3>
-                      <div className="w-24 h-1 bg-cyan-900/50 overflow-hidden rounded-full">
-                         <div className="h-full bg-cyan-500 w-1/2 animate-[shimmer_2s_infinite]" />
-                      </div>
-                    </div>
-
-                    <form onSubmit={handleReset} className="space-y-10">
-                        <div className="space-y-4">
-                            <label className="block text-xs font-mono text-neutral-500 uppercase tracking-widest pl-1">
-                                Primary Email Address
-                            </label>
-                            <Input 
-                                type="email" 
-                                placeholder="FOUNDER@DOMAIN.COM" 
-                                className="h-16 text-lg md:text-xl bg-black border border-white/20 focus:border-cyan-500 font-mono text-white uppercase placeholder:text-neutral-700 transition-all rounded-lg text-center"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                autoFocus
-                            />
-                        </div>
-                        
-                        <MagneticWrapper>
-                            <Button 
-                                type="submit" 
-                                disabled={loading}
-                                className="w-full h-16 bg-cyan-600 hover:bg-cyan-500 text-black font-black tracking-widest text-lg uppercase shadow-[0_0_30px_rgba(8,145,178,0.2)] hover:shadow-cyan-500/40 transition-all rounded-xl"
-                            >
-                                {loading ? <Loader2 className="animate-spin w-6 h-6" /> : "SEND RECOVERY LINK"}
-                            </Button>
-                        </MagneticWrapper>
-                    </form>
-                </div>
-            ) : (
-                <div className="w-full max-w-md p-10 bg-green-950/20 border border-green-500/50 rounded-2xl backdrop-blur-md animate-in zoom-in duration-500 text-center">
-                    <p className="text-lg font-bold text-green-400 uppercase leading-relaxed tracking-widest mb-8">
-                        Transmission Successful.<br/>Secure Channel Open.
-                    </p>
-                    <MagneticWrapper>
-                        <Link href="/auth/login">
-                            <Button className="w-full h-16 text-lg font-black bg-green-600 hover:bg-green-500 text-black uppercase tracking-widest shadow-lg shadow-green-600/20 rounded-xl">
-                                RETURN TO GATEWAY
-                            </Button>
-                        </Link>
-                    </MagneticWrapper>
-                </div>
-            )}
-        </div>
-
-      </div>
-    </main>
+      {!sent ? (
+        <form onSubmit={handleReset} className="space-y-6">
+          <div className="space-y-3">
+            <label className="block text-[10px] font-mono text-cyan-500 uppercase tracking-widest pl-1">
+              Primary Target Email
+            </label>
+            <Input 
+              type="email" 
+              placeholder="OPERATIVE@DOMAIN.COM" 
+              className="h-14 bg-black border border-white/10 focus:border-cyan-500 font-mono text-white text-sm uppercase placeholder:text-neutral-700 transition-all rounded-xl text-center shadow-inner"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoFocus
+            />
+          </div>
+          
+          <Button 
+            type="submit" 
+            disabled={loading}
+            className="w-full h-14 bg-cyan-600 hover:bg-cyan-500 text-black font-black tracking-[0.2em] text-xs uppercase shadow-[0_0_20px_rgba(8,145,178,0.2)] transition-all rounded-xl mt-4"
+          >
+            {loading ? <Loader2 className="animate-spin w-5 h-5" /> : "TRANSMIT LINK"}
+          </Button>
+        </form>
+      ) : (
+        <Link href="/auth/login" className="block mt-4">
+          <Button className="w-full h-14 font-black bg-green-600 hover:bg-green-500 text-black uppercase tracking-[0.2em] text-xs shadow-[0_0_20px_rgba(34,197,94,0.2)] rounded-xl transition-all">
+            RETURN TO GATEWAY
+          </Button>
+        </Link>
+      )}
+    </div>
   );
 }
