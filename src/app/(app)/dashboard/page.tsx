@@ -15,7 +15,6 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import Link from "next/link";
 import { Ping } from "@/components/ui/ping";
-import Image from "next/image";
 
 import { NICHE_DATA } from "@/lib/niche-data";
 
@@ -76,11 +75,10 @@ export default function Dashboard() {
   }, 0) : 0;
   
   const totalINR = baseINR + addonsINR;
-  const totalCredits = Math.ceil(totalINR / CR_TO_INR_RATE);
 
   const handleOpenCheckout = (nicheId: string) => {
     if (paymentStatus !== "idle") {
-        const proceed = window.confirm("WARNING: You already have an active deployment. Acquiring a new architecture will overwrite your current active build slot. Proceed?");
+        const proceed = window.confirm("WARNING: You already have an active website. Buying a new one will replace your current site. Do you want to continue?");
         if (!proceed) return;
     }
     play("click");
@@ -114,7 +112,7 @@ export default function Dashboard() {
       startTime: Date.now(),
     });
 
-    toast.success("TICKET CLAIMED", { description: "Payment submitted to HQ for verification." });
+    toast.success("PAYMENT SENT", { description: "We are verifying your payment now." });
   };
 
   const handleSubmitFeedback = async () => {
@@ -125,9 +123,9 @@ export default function Dashboard() {
       await commitFeedback(feedback);
       setFeedback("");
       play("success");
-      toast.success("DISPATCH_SUCCESS", { description: "Intel transmitted to HQ." });
+      toast.success("MESSAGE SENT", { description: "Our team has received your message." });
     } catch (e) {
-      toast.error("TRANSMISSION_FAILED");
+      toast.error("FAILED TO SEND");
     } finally {
       setIsSubmittingFeedback(false);
     }
@@ -136,7 +134,7 @@ export default function Dashboard() {
   if (loading || booting) {
     return (
       <div className="flex h-screen items-center justify-center bg-black font-mono text-cyan-500 text-sm animate-pulse">
-        <Terminal className="mr-2 h-4 w-4" /> INITIALIZING_WORKSPACE...
+        <Terminal className="mr-2 h-4 w-4" /> LOADING DASHBOARD...
       </div>
     );
   }
@@ -151,10 +149,10 @@ export default function Dashboard() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4 border-b border-cyan-900/50 pb-6 relative">
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,255,255,0.05),transparent)] pointer-events-none" />
         <div className="relative z-10">
-          <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter text-white font-orbitron glitch-text">Command Center</h1>
+          <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter text-white font-orbitron glitch-text">Dashboard</h1>
           <div className="flex items-center gap-4 mt-2">
-            <span className="flex items-center gap-2 text-[10px] font-mono text-cyan-500 uppercase tracking-[0.2em]"><Ping /> System_Online</span>
-            <p className="text-cyan-500 font-mono text-[10px] uppercase tracking-widest flex items-center gap-2 border-l border-white/10 pl-4"><ShieldCheck size={12} /> Operative: {userData?.username || "GUEST"}</p>
+            <span className="flex items-center gap-2 text-[10px] font-mono text-cyan-500 uppercase tracking-[0.2em]"><Ping /> System Online</span>
+            <p className="text-cyan-500 font-mono text-[10px] uppercase tracking-widest flex items-center gap-2 border-l border-white/10 pl-4"><ShieldCheck size={12} /> User: {userData?.username || "GUEST"}</p>
           </div>
         </div>
       </div>
@@ -167,16 +165,16 @@ export default function Dashboard() {
 
           <div className="bg-neutral-950 border border-white/10 p-6 relative overflow-hidden">
             <h3 className="font-bold uppercase tracking-widest text-xs text-neutral-400 mb-4 font-mono flex items-center gap-2">
-              <MessageSquare size={14} /> HQ_Support
+              <MessageSquare size={14} /> Help & Support
             </h3>
             <textarea 
               value={feedback}
               onChange={(e) => setFeedback(e.target.value)}
-              placeholder="Need help with domain routing or custom requests? Drop a message..."
+              placeholder="Need help with your website or have a custom request? Send a message..."
               className="w-full bg-black border border-white/5 p-3 text-xs font-mono text-white focus:border-cyan-500 outline-none h-32 resize-none"
             />
             <Button onClick={handleSubmitFeedback} disabled={isSubmittingFeedback || !feedback.trim()} className="w-full mt-4 bg-white text-black hover:bg-cyan-400 font-bold uppercase tracking-widest text-[10px] h-10 rounded-none transition-all">
-              {isSubmittingFeedback ? <Loader2 className="animate-spin" size={14} /> : <><Send size={14} className="mr-2"/> Dispatch Message</>}
+              {isSubmittingFeedback ? <Loader2 className="animate-spin" size={14} /> : <><Send size={14} className="mr-2"/> Send Message</>}
             </Button>
           </div>
         </div>
@@ -194,9 +192,9 @@ export default function Dashboard() {
                   <div className="w-24 h-24 bg-emerald-950/30 border border-emerald-500/50 rounded-3xl flex items-center justify-center mb-8 shadow-[0_0_40px_rgba(16,185,129,0.2)]">
                     <CheckCircle2 size={48} className="text-emerald-400" />
                   </div>
-                  <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight mb-4">Deployment Complete</h2>
+                  <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight mb-4">Website is Live</h2>
                   <p className="text-neutral-400 font-mono text-sm max-w-xl mb-10 leading-relaxed">
-                    Your <span className="text-white font-bold">{ownedNicheData.label}</span> architecture is successfully deployed.
+                    Your <span className="text-white font-bold">{ownedNicheData.label}</span> website has been successfully launched.
                   </p>
                   <div className="w-full max-w-lg bg-black border border-white/10 rounded-xl p-5 mb-10 flex items-center justify-between shadow-inner">
                     <div className="flex items-center gap-4 overflow-hidden">
@@ -212,7 +210,7 @@ export default function Dashboard() {
                       Visit Live Site <ArrowUpRight size={18} className="ml-2" />
                     </a>
                     <Link href={`/niche/${ownedNiche}`} className="flex-1 flex items-center justify-center h-14 bg-neutral-900 border border-white/10 hover:border-white/30 text-white font-bold tracking-widest uppercase rounded-xl transition-all">
-                      <Settings size={18} className="mr-2" /> Command Module
+                      <Settings size={18} className="mr-2" /> Manage Website
                     </Link>
                   </div>
                 </div>
@@ -220,35 +218,43 @@ export default function Dashboard() {
                 <div className="bg-black p-8 md:p-12 rounded-xl relative overflow-hidden">
                   <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                     <div className="w-32 h-32 md:w-48 md:h-48 shrink-0 relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
-                      <Image src={ownedNicheData.imageSrc} alt={ownedNicheData.label} fill className="object-cover opacity-80" />
+                      {/* UPDATED: Using Video instead of Image for Active Deployment */}
+                      <video 
+                        src={ownedNicheData.videoSrc} 
+                        autoPlay 
+                        loop 
+                        muted 
+                        playsInline
+                        className="absolute inset-0 w-full h-full object-cover opacity-80"
+                      />
                       <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />
                     </div>
                     <div className="flex-1 text-center md:text-left w-full">
                       <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 rounded-full mb-4">
                         {paymentStatus === "pending_verification" ? (
-                          <><AlertTriangle size={12} className="text-yellow-500 animate-pulse" /><span className="text-[10px] font-mono text-yellow-500 uppercase tracking-widest">Awaiting Verification</span></>
+                          <><AlertTriangle size={12} className="text-yellow-500 animate-pulse" /><span className="text-[10px] font-mono text-yellow-500 uppercase tracking-widest">Verifying Payment</span></>
                         ) : (
-                          <><CheckCircle2 size={12} className="text-cyan-500" /><span className="text-[10px] font-mono text-cyan-500 uppercase tracking-widest">Architecture Authorized</span></>
+                          <><CheckCircle2 size={12} className="text-cyan-500" /><span className="text-[10px] font-mono text-cyan-500 uppercase tracking-widest">Payment Approved</span></>
                         )}
                       </div>
                       <h2 className="text-3xl md:text-5xl font-black uppercase text-white font-orbitron leading-none mb-2">{ownedNicheData.label}</h2>
                       <div className="grid grid-cols-2 gap-4 mb-8">
                           <div className="bg-neutral-950 p-4 border border-white/5 rounded-xl">
-                            <div className="text-[10px] font-mono text-neutral-500 uppercase mb-1">Architecture</div>
+                            <div className="text-[10px] font-mono text-neutral-500 uppercase mb-1">Template</div>
                             <div className="text-xs font-bold text-white uppercase">{ownedNicheData.category}</div>
                           </div>
                           <div className="bg-neutral-950 p-4 border border-white/5 rounded-xl">
-                            <div className="text-[10px] font-mono text-neutral-500 uppercase mb-1">Addons</div>
-                            <div className="text-xs font-bold text-cyan-400 uppercase">{ownedAddons.length} Modules Active</div>
+                            <div className="text-[10px] font-mono text-neutral-500 uppercase mb-1">Add-ons</div>
+                            <div className="text-xs font-bold text-cyan-400 uppercase">{ownedAddons.length} Features Active</div>
                           </div>
                       </div>
                       {paymentStatus === "verified" ? (
                         <Link href={`/niche/${ownedNiche}`} className="inline-flex w-full md:w-auto items-center justify-center h-16 px-10 bg-cyan-600 text-black font-black tracking-[0.2em] uppercase shadow-[0_0_30px_rgba(6,182,212,0.3)] hover:bg-cyan-500 transition-all rounded-xl">
-                          ENTER COMMAND MODULE <ChevronRight size={20} className="ml-2" />
+                          MANAGE WEBSITE <ChevronRight size={20} className="ml-2" />
                         </Link>
                       ) : (
                         <div className="bg-yellow-950/20 border border-yellow-600/30 p-4 rounded-xl">
-                          <p className="text-[10px] font-mono text-neutral-400 leading-relaxed">Payment verification in progress by HQ.</p>
+                          <p className="text-[10px] font-mono text-neutral-400 leading-relaxed">Please wait while we verify your payment.</p>
                         </div>
                       )}
                     </div>
@@ -260,7 +266,7 @@ export default function Dashboard() {
 
           {hasActiveDeployment && (
              <div className="border-t border-white/10 my-10 relative">
-                 <div className="absolute left-1/2 -translate-x-1/2 -top-3 bg-black px-4 text-[10px] font-mono text-neutral-600 uppercase tracking-widest">Expand Empire</div>
+                 <div className="absolute left-1/2 -translate-x-1/2 -top-3 bg-black px-4 text-[10px] font-mono text-neutral-600 uppercase tracking-widest">Explore More Options</div>
              </div>
           )}
 
@@ -269,7 +275,7 @@ export default function Dashboard() {
             <div className="flex items-end justify-between border-b border-white/10 pb-4">
               <div>
                 <h2 className="text-2xl font-black uppercase text-white tracking-widest flex items-center gap-3">
-                  <Target className="text-cyan-500" /> Digital Armory
+                  <Target className="text-cyan-500" /> Template Store
                 </h2>
               </div>
             </div>
@@ -283,7 +289,15 @@ export default function Dashboard() {
                 return (
                   <div key={nicheId} className="group relative flex flex-col bg-neutral-950 border border-white/10 overflow-hidden hover:border-cyan-500/50 transition-all duration-500 rounded-2xl shadow-[0_0_15px_rgba(0,0,0,0.5)]">
                     <div className="relative h-48 w-full overflow-hidden border-b border-white/5">
-                      <Image src={niche.imageSrc} alt={niche.label} fill className="object-cover opacity-60 grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
+                      {/* UPDATED: Using Video instead of Image for Armory Grid */}
+                      <video 
+                        src={niche.videoSrc} 
+                        autoPlay 
+                        loop 
+                        muted 
+                        playsInline
+                        className="absolute inset-0 w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                      />
                       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                       {isDiscounted && (
                         <div className="absolute top-4 right-4 bg-destructive text-white text-[10px] font-black px-3 py-1.5 rounded uppercase tracking-widest animate-pulse shadow-lg">
@@ -303,7 +317,7 @@ export default function Dashboard() {
                       <div className="mt-auto">
                         <div className="flex items-end justify-between mb-4 px-1">
                           <div>
-                            <div className="text-[9px] font-mono text-neutral-500 uppercase mb-1">Cost</div>
+                            <div className="text-[9px] font-mono text-neutral-500 uppercase mb-1">Price</div>
                             {isDiscounted ? (
                               <div className="flex items-end gap-2">
                                 <span className="text-xs font-mono text-neutral-500 line-through mb-0.5">₹{niche.basePrice.toLocaleString()}</span>
@@ -316,12 +330,11 @@ export default function Dashboard() {
                         </div>
 
                         <div className="grid grid-cols-2 gap-3">
-                          {/* UPDATED: Uses standard Next.js Link instead of TransitionLink */}
                           <Link href={`/niche/${nicheId}/demo`} className="flex items-center justify-center gap-2 h-12 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-colors">
-                            <Eye size={14} /> Live Demo
+                            <Eye size={14} /> View Demo
                           </Link>
                           <Button onClick={() => handleOpenCheckout(nicheId)} className="h-12 bg-cyan-600 text-black hover:bg-cyan-400 font-black uppercase tracking-widest text-[10px] rounded-xl transition-all shadow-[0_0_15px_rgba(6,182,212,0.2)]">
-                            <ShoppingCart size={14} className="mr-2" /> Claim
+                            <ShoppingCart size={14} className="mr-2" /> Buy Now
                           </Button>
                         </div>
                       </div>
@@ -349,12 +362,13 @@ export default function Dashboard() {
             <div className="p-6 md:p-8 flex-1 space-y-8">
                <div className="space-y-4">
                  <div className="text-[10px] font-mono text-cyan-500 uppercase tracking-widest flex justify-between">
-                   <span>Base Architecture</span>
+                   <span>Base Template</span>
                    {basePriceOriginal === 19999 && <span className="text-destructive font-bold animate-pulse">20% DISCOUNT APPLIED</span>}
                  </div>
                  <div className="bg-black border border-white/10 p-4 rounded-xl flex items-center gap-4">
                    <div className="w-16 h-16 relative rounded-lg overflow-hidden shrink-0 border border-white/10">
-                      <Image src={activeNicheData.imageSrc} alt="Preview" fill className="object-cover opacity-80" />
+                      {/* UPDATED: Using Video in Checkout Preview */}
+                      <video src={activeNicheData.videoSrc} autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-80" />
                    </div>
                    <div className="flex-1">
                      <div className="font-bold text-white uppercase">{activeNicheData.label}</div>
@@ -371,7 +385,7 @@ export default function Dashboard() {
                {activeNicheData.addons && activeNicheData.addons.length > 0 && (
                  <div className="space-y-4">
                    <div className="text-[10px] font-mono text-purple-400 uppercase tracking-widest flex items-center justify-between">
-                     <span>Optional Payloads</span>
+                     <span>Optional Add-ons</span>
                    </div>
                    <div className="grid grid-cols-1 gap-3">
                      {activeNicheData.addons.map((addon: any) => {
@@ -403,19 +417,19 @@ export default function Dashboard() {
                      <div className="text-3xl font-black text-white">₹{totalINR.toLocaleString()}</div>
                    </div>
                    <Button onClick={handleConfirmPayment} className="w-full h-14 bg-emerald-600 text-black hover:bg-emerald-500 font-black tracking-[0.2em] uppercase rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)]">
-                     I HAVE REMITTED FUNDS <Smartphone size={18} className="ml-2" />
+                     I HAVE PAID <Smartphone size={18} className="ml-2" />
                    </Button>
                  </div>
                ) : (
                  <>
                    <div className="flex justify-between items-end mb-6">
-                     <div className="text-[10px] font-mono text-neutral-500 uppercase tracking-widest">Total Invoice</div>
+                     <div className="text-[10px] font-mono text-neutral-500 uppercase tracking-widest">Total Amount</div>
                      <div className="text-right">
                        <div className="text-3xl font-black text-white leading-none">₹{totalINR.toLocaleString()}</div>
                      </div>
                    </div>
                    <Button onClick={handleGenerateInvoice} className="w-full h-14 bg-cyan-600 text-black hover:bg-cyan-400 font-black tracking-[0.2em] uppercase rounded-xl transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)]">
-                     GENERATE PAYMENT INVOICE
+                     GENERATE UPI QR CODE
                    </Button>
                  </>
                )}

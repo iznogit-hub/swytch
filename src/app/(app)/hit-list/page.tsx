@@ -69,7 +69,6 @@ export default function IntelligenceHubPage() {
           const data = doc.data() as UserData & { deployment?: any };
           const dep = data.deployment;
           if (!dep?.brandData?.name) return null;
-          
 
           return {
             id: doc.id,

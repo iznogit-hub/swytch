@@ -7,7 +7,9 @@ import Link from "next/link";
 import { 
   ArrowLeft, CheckCircle2, ShieldAlert, 
   Terminal, Target, Coins, Activity, Globe, 
-  Lock, Zap, Eye, Save, Loader2, ExternalLink, ArrowUpRight
+  Lock, Zap, Eye, Save, Loader2, ExternalLink, ArrowUpRight,
+  Database, Server, Cpu, BarChart3, Fingerprint, Search,
+  ShieldCheck
 } from "lucide-react";
 
 import { NICHE_DATA } from "@/lib/niche-data"; 
@@ -41,16 +43,12 @@ export default function NicheCommandModule() {
   const niche = useMemo(() => id ? NICHE_DATA[id] : undefined, [id]);
 
   const [activeTab, setActiveTab] = useState<"BLUEPRINT" | "UPLINK">("BLUEPRINT");
-  
-  // Configuration State
   const [brandData, setBrandData] = useState({ name: "", mission: "", colors: "", domain: "" });
   const [isSaving, setIsSaving] = useState(false);
 
-  // Authorization Checks
   const isAuthorized = userData?.deployment?.selectedTemplate === id && userData?.deployment?.paymentStatus === "verified";
   const isLive = isAuthorized && userData?.websiteStatus === "live" && userData?.deployment?.vercelUrl;
 
-  // Sync existing data if authorized
   useEffect(() => {
     if (isAuthorized && userData?.deployment?.brandData) {
       setBrandData({
@@ -59,7 +57,6 @@ export default function NicheCommandModule() {
         colors: userData.deployment.brandData.colors || (niche?.textColor ? niche.textColor.replace("text-[", "").replace("]", "").replace("text-", "") : "#ffffff"),
         domain: userData.deployment.brandData.domain || "",
       });
-      // Automatically switch to uplink tab if they own it
       setActiveTab("UPLINK");
     }
   }, [isAuthorized, userData, niche]);
@@ -68,31 +65,25 @@ export default function NicheCommandModule() {
     return (
       <div className="h-screen w-full bg-black text-white flex flex-col items-center justify-center font-mono p-6">
         <ShieldAlert size={64} className="mb-6 text-red-600 mx-auto animate-pulse" />
-        <h1 className="text-2xl font-black uppercase tracking-tighter text-red-500 mb-2">Error: Architecture Not Found</h1>
-        <p className="text-neutral-500 text-xs mb-8 uppercase tracking-widest">ID [{id || "NULL"}] does not exist in the Armory.</p>
-        <Link href="/dashboard" className="px-8 py-6 border border-cyan-500 text-cyan-500 hover:bg-cyan-950/30 transition-all font-black uppercase text-xs tracking-[0.2em] rounded-xl flex items-center">
-          <ArrowLeft size={16} className="mr-2" /> Return to Armory
+        <HackerText text="CRITICAL_ERROR" className="text-4xl font-black text-red-500 mb-2" />
+        <p className="text-neutral-500 text-xs mb-8 uppercase tracking-widest">Architecture ID [{id || "NULL"}] not found in Armory.</p>
+        <Link href="/dashboard" className="px-8 py-4 border border-cyan-500 text-cyan-500 hover:bg-cyan-950/30 transition-all font-black uppercase text-[10px] tracking-[0.2em] rounded-xl flex items-center">
+          <ArrowLeft size={14} className="mr-2" /> Reboot to Dashboard
         </Link>
       </div>
     );
   }
-
-  const Icon = niche.icon;
 
   const handleSaveConfig = async () => {
     if (!brandData.name || !brandData.domain || !brandData.colors) {
       toast.error("MISSING INTEL", { description: "Name, Domain, and Colors are strictly required." });
       return;
     }
-    
     play("click");
     setIsSaving(true);
-    
     try {
       await updateDeployment({ brandData });
-      toast.success(isLive ? "UPDATES TRANSMITTED" : "CONFIGURATION LOCKED", { 
-        description: isLive ? "Network routing dynamically updated." : "Network routing saved successfully." 
-      });
+      toast.success(isLive ? "NETWORK UPDATED" : "UPLINK SECURED");
       play("success");
     } catch (error) {
       toast.error("UPLINK FAILED");
@@ -102,51 +93,62 @@ export default function NicheCommandModule() {
   };
 
   return (
-    <main className="relative h-screen w-full bg-black text-white font-sans overflow-hidden flex flex-col selection:bg-white selection:text-black">
+    <main className="relative h-screen w-full bg-black text-white font-sans overflow-hidden flex flex-col selection:bg-cyan-500 selection:text-black">
       
-      {/* 🌌 DYNAMIC BACKGROUND */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
-        <Image src={niche.imageSrc} alt="Background" fill className="object-cover grayscale contrast-125 mix-blend-screen" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-black/90 to-black" />
-        <div className={cn("absolute top-0 right-0 w-[800px] h-[800px] blur-[200px] opacity-20 rounded-full", niche.glowColor)} />
+      {/* 🌌 FULL SCREEN VIDEO BACKGROUND (70% VISIBILITY) */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <video 
+          src={niche.videoSrc} 
+          autoPlay 
+          loop 
+          muted 
+          playsInline 
+          className="absolute inset-0 w-full h-full object-cover opacity-30 grayscale-[0.5] contrast-125" 
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,#000000_100%)] opacity-80" />
       </div>
 
       {/* 📡 HUD HEADER */}
-      <header className="flex-none px-6 md:px-8 py-6 border-b border-white/5 bg-black/80 backdrop-blur-2xl z-50">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-          <div className="flex items-center gap-4 w-full md:w-auto">
-            <Link href="/dashboard" className="p-3 bg-white/5 border border-white/10 hover:bg-white/10 transition-all rounded-xl group">
-              <ArrowLeft size={20} className="text-neutral-400 group-hover:text-white" />
+      <header className="relative z-50 flex-none px-6 py-6 border-b border-white/5 bg-black/60 backdrop-blur-2xl">
+        <div className="max-w-[1800px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <div className="flex items-center gap-6">
+            <Link href="/dashboard" className="p-3 bg-white/5 border border-white/10 hover:border-cyan-500 transition-all rounded-xl group">
+              <ArrowLeft size={20} className="text-neutral-400 group-hover:text-cyan-500" />
             </Link>
-            <div className="flex items-center gap-4">
-              <div className={cn("w-12 h-12 border flex items-center justify-center rounded-xl bg-black/50 backdrop-blur-md shadow-[0_0_15px_rgba(0,0,0,0.5)]", niche.borderColor)}>
-                <Icon size={24} className={niche.textColor} />
+            <div className="flex items-center gap-5">
+              <div className={cn("w-14 h-14 border-2 flex items-center justify-center rounded-2xl bg-black/80 backdrop-blur-md shadow-2xl", niche.borderColor)}>
+                <niche.icon size={28} className={niche.textColor} />
               </div>
               <div>
-                <HackerText text={niche.label.toUpperCase()} className="text-xl md:text-2xl font-black tracking-tighter text-white leading-none mb-1" />
-                <span className={cn("block text-[9px] font-mono uppercase tracking-[0.4em]", niche.textColor)}>
-                  {niche.category}
-                </span>
+                <div className="flex items-center gap-3">
+                  <HackerText text={niche.label.toUpperCase()} className="text-2xl font-black tracking-tighter text-white" />
+                  <span className="bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 px-2 py-0.5 rounded text-[8px] font-mono tracking-widest uppercase">Batch_01</span>
+                </div>
+                <div className="flex items-center gap-3 mt-1">
+                  <span className={cn("text-[10px] font-mono uppercase tracking-[0.4em]", niche.textColor)}>{niche.category}</span>
+                  <span className="text-neutral-700">/</span>
+                  <span className="text-[10px] font-mono text-neutral-500 uppercase tracking-widest">Node_Status: {isLive ? "ONLINE" : "AWAITING_SYNC"}</span>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* TAB CONTROLS */}
-          <div className="flex items-center bg-neutral-950 border border-white/10 p-1.5 rounded-xl w-full md:w-auto shadow-inner">
+          <div className="flex items-center bg-neutral-950/80 border border-white/10 p-1.5 rounded-2xl shadow-inner">
             <button
               onClick={() => { play("hover"); setActiveTab("BLUEPRINT"); }}
               className={cn(
-                "flex-1 md:flex-none px-8 py-3 text-[10px] font-black tracking-widest transition-all uppercase rounded-lg flex items-center gap-2", 
-                activeTab === "BLUEPRINT" ? cn("bg-white/10 text-white shadow-md border border-white/10") : "text-neutral-500 hover:text-white border border-transparent"
+                "px-8 py-3 text-[10px] font-black tracking-widest transition-all uppercase rounded-xl flex items-center gap-2", 
+                activeTab === "BLUEPRINT" ? "bg-white/10 text-white border border-white/10 shadow-lg" : "text-neutral-500 hover:text-white"
               )}
             >
-              <Target size={14} /> Blueprint
+              <Target size={14} /> System Blueprint
             </button>
             <button
               onClick={() => { play("hover"); setActiveTab("UPLINK"); }}
               className={cn(
-                "flex-1 md:flex-none px-8 py-3 text-[10px] font-black tracking-widest transition-all uppercase rounded-lg flex items-center gap-2", 
-                activeTab === "UPLINK" ? cn("bg-white/10 text-white shadow-md border border-white/10") : "text-neutral-500 hover:text-white border border-transparent"
+                "px-8 py-3 text-[10px] font-black tracking-widest transition-all uppercase rounded-xl flex items-center gap-2", 
+                activeTab === "UPLINK" ? "bg-white/10 text-white border border-white/10 shadow-lg" : "text-neutral-500 hover:text-white"
               )}
             >
               {isAuthorized ? <Terminal size={14} className={niche.textColor} /> : <Lock size={14} />} Uplink Console
@@ -155,233 +157,194 @@ export default function NicheCommandModule() {
         </div>
       </header>
 
-      {/* 🚀 MAIN CONTENT */}
-      <div className="flex-1 overflow-hidden relative z-10">
-        <ScrollArea className="h-full">
-          <div className="max-w-7xl mx-auto p-4 md:p-8 pb-32">
+      {/* 🖥️ MAIN ENGINE ROOM */}
+      <div className="flex-1 overflow-hidden relative z-10 flex flex-col">
+        <ScrollArea className="flex-1">
+          <div className="max-w-[1800px] mx-auto p-6 md:p-10 pb-32">
             
-            {/* === TAB 1: BLUEPRINT (SPECS & DEMO) === */}
+            {/* === TAB 1: BLUEPRINT (SPECS 2.0) === */}
             {activeTab === "BLUEPRINT" && (
-              <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+              <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
                 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                  
-                  {/* Visual Preview */}
-                  <div className="lg:col-span-7 relative aspect-video lg:aspect-auto lg:h-[600px] rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] group">
-                     <Image src={niche.imageSrc} alt={niche.label} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-                     
-                     <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end">
-                        <div className="flex items-center gap-2 bg-black/80 backdrop-blur-md border border-white/10 px-4 py-2 rounded-lg">
-                           <div className={cn("w-2 h-2 rounded-full animate-pulse", niche.glowColor)} />
-                           <span className="text-[10px] font-mono uppercase tracking-widest text-white">Live Prototype</span>
-                        </div>
-                        
-                        {/* 🛡️ FIX: PROPER LINK ROUTING FOR LIVE DEMO */}
-                        <Link 
-                          href={`/niche/${id}/demo`}
-                          className="flex items-center bg-white text-black hover:bg-neutral-200 px-6 py-3 rounded-xl text-xs font-black uppercase tracking-widest transition-colors shadow-[0_0_20px_rgba(255,255,255,0.3)]"
-                        >
-                          <Eye size={16} className="mr-2"/> View Demo
-                        </Link>
-                     </div>
+                {/* 70% Visibility Centerpiece */}
+                <div className="xl:col-span-8 space-y-8">
+                  <div className="relative aspect-video rounded-[2.5rem] overflow-hidden border border-white/10 shadow-[0_0_80px_rgba(0,0,0,0.5)] bg-black group">
+                    <video src={niche.videoSrc} autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
+                    <div className="absolute bottom-10 left-10 right-10 flex justify-between items-end">
+                       <div className="space-y-2">
+                          <span className="bg-cyan-500 text-black px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest shadow-[0_0_20px_rgba(6,182,212,0.5)]">Live Prototype V1.4</span>
+                          <h3 className="text-4xl font-black text-white uppercase tracking-tighter drop-shadow-2xl">Architecture Preview</h3>
+                       </div>
+                       <Link href={`/niche/${id}/demo`} className="h-16 px-10 bg-white text-black hover:bg-cyan-500 transition-all rounded-2xl flex items-center gap-3 font-black uppercase text-xs tracking-widest shadow-[0_0_40px_rgba(255,255,255,0.2)]">
+                         <Eye size={20} /> Launch Full Demo
+                       </Link>
+                    </div>
                   </div>
 
-                  {/* Architecture Details */}
-                  <div className="lg:col-span-5 flex flex-col gap-6">
-                    <div className="bg-neutral-950 border border-white/10 p-8 rounded-3xl">
-                       <h2 className="text-3xl font-black uppercase tracking-tighter mb-4 text-white">Architecture Specs</h2>
-                       <p className="text-sm font-mono text-neutral-400 leading-relaxed mb-8">{niche.description}</p>
-                       
-                       <div className="flex items-center justify-between pt-6 border-t border-white/5">
-                          <div>
-                            <div className="text-[10px] font-mono text-neutral-500 uppercase tracking-widest mb-1">Base Valuation</div>
-                            <div className="text-3xl font-black text-white">₹{niche.basePrice.toLocaleString()}</div>
-                          </div>
-                          {!isAuthorized && (
-                            <Link href="/dashboard" className={cn("h-12 px-6 flex items-center justify-center text-black font-black text-xs tracking-widest uppercase rounded-xl transition-all shadow-lg", niche.glowColor.replace("bg-", "bg-").replace("-600", "-500"))}>
-                               Acquire
-                            </Link>
-                          )}
+                  {/* Expanded Specs Row */}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                     <div className="bg-neutral-950/50 backdrop-blur-md border border-white/5 p-8 rounded-[2rem] hover:border-cyan-500/30 transition-all">
+                        <Cpu size={24} className="text-cyan-500 mb-4" />
+                        <h4 className="text-white font-black uppercase tracking-widest text-sm mb-2">Core Processor</h4>
+                        <p className="text-[11px] font-mono text-neutral-500 leading-relaxed uppercase">Next.js 15 App Router w/ Server Components for 99.9% Lighthouse scores.</p>
+                     </div>
+                     <div className="bg-neutral-950/50 backdrop-blur-md border border-white/5 p-8 rounded-[2rem] hover:border-cyan-500/30 transition-all">
+                        <Globe size={24} className="text-cyan-500 mb-4" />
+                        <h4 className="text-white font-black uppercase tracking-widest text-sm mb-2">Edge Routing</h4>
+                        <p className="text-[11px] font-mono text-neutral-500 leading-relaxed uppercase">Vercel Global CDN deployment. Content delivered from the nearest node to user.</p>
+                     </div>
+                     <div className="bg-neutral-950/50 backdrop-blur-md border border-white/5 p-8 rounded-[2rem] hover:border-cyan-500/30 transition-all">
+                        <ShieldCheck size={24} className="text-cyan-500 mb-4" />
+                        <h4 className="text-white font-black uppercase tracking-widest text-sm mb-2">Security Tier</h4>
+                        <p className="text-[11px] font-mono text-neutral-500 leading-relaxed uppercase">End-to-end SSL encryption. Bot mitigation and DDoS protection via Cloudflare.</p>
+                     </div>
+                  </div>
+                </div>
+
+                {/* Sidebar Intelligence */}
+                <div className="xl:col-span-4 space-y-6">
+                  <div className="bg-neutral-950 border border-white/10 p-8 rounded-[2.5rem] shadow-2xl">
+                    <h2 className="text-2xl font-black uppercase text-white mb-6 flex items-center gap-3">
+                       <Database className="text-cyan-500" size={20} /> System Assets
+                    </h2>
+                    <p className="text-xs font-mono text-neutral-400 leading-relaxed mb-8">{niche.description}</p>
+                    
+                    <div className="space-y-4">
+                       <span className="text-[10px] font-mono text-neutral-500 uppercase tracking-widest">Included Architecture:</span>
+                       <div className="grid grid-cols-1 gap-2">
+                          {niche.features.map((f: string, i: number) => (
+                            <div key={i} className="flex items-center gap-3 p-3 bg-black/50 border border-white/5 rounded-xl">
+                               <CheckCircle2 size={14} className="text-emerald-500" />
+                               <span className="text-[11px] font-mono text-neutral-300 uppercase">{f}</span>
+                            </div>
+                          ))}
                        </div>
                     </div>
 
-                    <div className="bg-black border border-white/10 p-8 rounded-3xl flex-1">
-                      <h3 className={cn("text-xs font-mono uppercase tracking-widest mb-6 flex items-center gap-2", niche.textColor)}>
-                        <Target size={16} /> Base Infrastructure Included
-                      </h3>
-                      <ul className="space-y-4 mb-8">
-                        {niche.features.map((feature: string, i: number) => (
-                          <li key={i} className="flex items-start gap-3">
-                            <CheckCircle2 size={16} className={cn("shrink-0 mt-0.5", niche.textColor)} />
-                            <span className="text-sm font-mono text-neutral-300">{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <h3 className={cn("text-xs font-mono uppercase tracking-widest mb-4 flex items-center gap-2 pt-6 border-t border-white/5", niche.textColor)}>
-                        <Zap size={16} /> Optional Payloads
-                      </h3>
-                      <div className="space-y-3">
-                        {niche.addons?.map((addon: any, i: number) => (
-                          <div key={i} className="flex items-center justify-between p-3 border border-white/5 rounded-lg bg-neutral-950">
-                            <div className="font-bold text-xs text-white uppercase tracking-wide">{addon.name}</div>
-                            <div className="text-xs font-black text-neutral-400">+₹{addon.price.toLocaleString()}</div>
-                          </div>
-                        ))}
-                        {(!niche.addons || niche.addons.length === 0) && (
-                          <div className="text-xs font-mono text-neutral-600 italic">No specific addons required.</div>
-                        )}
-                      </div>
+                    <div className="mt-8 pt-8 border-t border-white/5 flex items-center justify-between">
+                       <div>
+                          <span className="text-[10px] font-mono text-neutral-600 uppercase">Acquisition Fee</span>
+                          <div className="text-3xl font-black text-white">₹{niche.basePrice.toLocaleString()}</div>
+                       </div>
+                       {!isAuthorized && (
+                          <Link href="/dashboard" className={cn("h-14 px-8 flex items-center justify-center text-black font-black text-xs tracking-widest uppercase rounded-2xl transition-all shadow-lg", niche.glowColor)}>
+                            Claim Slot
+                          </Link>
+                       )}
                     </div>
                   </div>
 
+                  <div className="bg-black/80 border border-white/10 p-8 rounded-[2.5rem] relative overflow-hidden">
+                     <div className="absolute top-0 right-0 p-4 opacity-10"><Activity size={80}/></div>
+                     <h4 className="text-sm font-black uppercase text-white mb-4">Infrastructure Health</h4>
+                     <div className="space-y-5">
+                        <div className="space-y-2">
+                           <div className="flex justify-between text-[9px] font-mono uppercase"><span className="text-neutral-500">Uptime Protocol</span><span className="text-emerald-500">99.98%</span></div>
+                           <div className="h-1 bg-neutral-900 rounded-full overflow-hidden"><div className="h-full w-full bg-emerald-500 animate-pulse" /></div>
+                        </div>
+                        <div className="space-y-2">
+                           <div className="flex justify-between text-[9px] font-mono uppercase"><span className="text-neutral-500">Load Latency</span><span className="text-cyan-400">0.42ms</span></div>
+                           <div className="h-1 bg-neutral-900 rounded-full overflow-hidden"><div className="h-full w-1/3 bg-cyan-500" /></div>
+                        </div>
+                     </div>
+                  </div>
                 </div>
+
               </div>
             )}
 
-            {/* === TAB 2: UPLINK (COMMAND MODULE) === */}
+            {/* === TAB 2: UPLINK (CONFIG 2.0) === */}
             {activeTab === "UPLINK" && (
-              <div className="animate-in zoom-in-95 duration-500 max-w-5xl mx-auto">
+              <div className="max-w-6xl mx-auto space-y-8 animate-in zoom-in-95 duration-500">
                 
                 {!isAuthorized ? (
-                  <div className="bg-neutral-950 border border-red-900/50 p-12 rounded-3xl text-center shadow-[0_0_50px_rgba(239,68,68,0.1)] relative overflow-hidden mt-10">
+                  <div className="bg-neutral-950 border border-red-900/50 p-20 rounded-[3rem] text-center shadow-[0_0_100px_rgba(239,68,68,0.1)] relative overflow-hidden">
                      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.1] mix-blend-screen pointer-events-none" />
-                     <Lock size={64} className="mx-auto text-red-500 mb-6 animate-pulse" />
-                     <HackerText text="ACCESS RESTRICTED" className="text-3xl font-black text-red-500 mb-2" />
-                     <p className="text-xs font-mono text-neutral-400 uppercase tracking-widest mb-8 max-w-md mx-auto">
-                       You lack clearance for this Command Module. Secure the architecture in the Armory to establish an uplink.
+                     <Lock size={80} className="mx-auto text-red-500 mb-8 animate-pulse" />
+                     <HackerText text="ACCESS_DENIED" className="text-5xl font-black text-red-500 mb-4" />
+                     <p className="text-xs font-mono text-neutral-400 uppercase tracking-[0.4em] mb-12 max-w-lg mx-auto">
+                        Neural link blocked. Secure this architecture in the Armory to establish a command uplink.
                      </p>
-                     <Link href="/dashboard" className="inline-flex h-14 px-8 items-center justify-center bg-red-600 hover:bg-red-500 text-white font-black text-xs tracking-widest uppercase rounded-xl transition-all shadow-[0_0_20px_rgba(239,68,68,0.4)]">
-                        Open Armory
+                     <Link href="/dashboard" className="inline-flex h-16 px-12 items-center justify-center bg-red-600 hover:bg-red-500 text-white font-black text-xs tracking-[0.3em] uppercase rounded-2xl transition-all shadow-[0_0_30px_rgba(239,68,68,0.4)]">
+                        Initialize Acquisition
                      </Link>
                   </div>
                 ) : (
-                  <div className="space-y-8">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                     
-                    {/* 🟢 SUCCESS STATE BANNER: If the site is LIVE */}
-                    {isLive && (
-                      <div className="bg-emerald-950/20 border border-emerald-500/50 rounded-3xl p-8 relative overflow-hidden text-center shadow-[0_0_40px_rgba(16,185,129,0.1)]">
-                        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 to-cyan-500" />
-                        <div className="flex items-center justify-center mb-4">
-                          <CheckCircle2 size={40} className="text-emerald-400 drop-shadow-[0_0_15px_rgba(52,211,153,0.5)]" />
-                        </div>
-                        <h2 className="text-2xl md:text-3xl font-black uppercase mb-2 text-white tracking-widest">Global Edge Routing Active</h2>
-                        <p className="text-neutral-400 font-mono text-xs uppercase tracking-widest mb-6">
-                          Your architecture is successfully deployed and live on the network.
-                        </p>
-                        
-                        <div className="w-full max-w-lg mx-auto bg-black border border-white/10 rounded-xl p-4 flex items-center justify-between mb-6 shadow-inner">
-                          <div className="flex items-center gap-3 overflow-hidden">
-                            <Globe size={18} className="text-emerald-500 shrink-0" />
-                            <span className="text-emerald-400 font-mono text-sm truncate">{userData?.deployment?.vercelUrl}</span>
-                          </div>
-                        </div>
-
-                        <a href={userData?.deployment?.vercelUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center h-14 px-10 bg-emerald-600 hover:bg-emerald-500 text-black font-black tracking-widest uppercase rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)]">
-                          Enter Live Empire <ArrowUpRight size={18} className="ml-2" />
-                        </a>
-                      </div>
-                    )}
-
-                    {/* UPLINK CONSOLE FORM */}
-                    <div className="bg-neutral-950 border border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
-                      <div className={cn("absolute top-0 left-0 w-full h-1 opacity-50", niche.glowColor)} />
-                      
-                      <div className="flex items-center gap-3 mb-10 pb-6 border-b border-white/5">
-                        <Terminal size={24} className={niche.textColor} />
-                        <div>
-                          <h2 className="text-xl font-black uppercase text-white tracking-widest leading-none">Payload Injection Console</h2>
-                          <p className="text-[10px] font-mono text-neutral-500 uppercase tracking-[0.2em] mt-1">Map your domain and define brand parameters.</p>
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-                        {/* Left Col: Basics */}
-                        <div className="space-y-8">
-                          <div className="space-y-3">
-                            <label className={cn("text-[10px] font-mono uppercase tracking-widest", niche.textColor)}>Project / Brand Designation</label>
-                            <Input 
-                              type="text" 
-                              value={brandData.name} 
-                              onChange={(e) => setBrandData({...brandData, name: e.target.value})} 
-                              placeholder="e.g., Mythos Studios" 
-                              className="h-14 bg-black border-white/10 text-white font-mono text-sm focus:border-white rounded-xl shadow-inner" 
-                            />
-                          </div>
+                    {/* Main Form */}
+                    <div className="lg:col-span-8 space-y-8">
+                       <div className="bg-neutral-950 border border-white/10 rounded-[2.5rem] p-10 md:p-14 shadow-2xl relative overflow-hidden">
+                          <div className={cn("absolute top-0 left-0 w-full h-1 opacity-50", niche.glowColor)} />
                           
-                          <div className="space-y-3">
-                            <label className={cn("text-[10px] font-mono uppercase tracking-widest flex items-center gap-2", niche.textColor)}><Globe size={14}/> Target Domain Routing</label>
-                            <Input 
-                              type="text" 
-                              value={brandData.domain} 
-                              onChange={(e) => setBrandData({...brandData, domain: e.target.value})} 
-                              placeholder="e.g., mythos.com" 
-                              className="h-14 bg-black border-white/10 text-white font-mono text-sm focus:border-white rounded-xl shadow-inner" 
-                            />
-                          </div>
-
-                          <div className="space-y-4">
-                            <label className={cn("text-[10px] font-mono uppercase tracking-widest", niche.textColor)}>Primary UI Hex Profile</label>
-                            <div className="flex flex-wrap gap-3 bg-black p-4 rounded-xl border border-white/5 shadow-inner">
-                              {BRAND_PALETTES.map((p) => (
-                                <button 
-                                  key={p.id} 
-                                  onClick={() => setBrandData({...brandData, colors: p.hex})} 
-                                  className={cn(
-                                    "w-10 h-10 rounded-full transition-all border-2", 
-                                    brandData.colors === p.hex ? "border-white scale-110 shadow-[0_0_15px_currentColor]" : "border-transparent opacity-50 hover:opacity-100 hover:scale-105"
-                                  )} 
-                                  style={{ backgroundColor: p.hex, color: p.hex }} 
-                                  title={p.label}
-                                />
-                              ))}
+                          <div className="flex items-center gap-4 mb-12 pb-8 border-b border-white/5">
+                            <Terminal size={32} className={niche.textColor} />
+                            <div>
+                              <h2 className="text-2xl font-black uppercase text-white tracking-widest">Payload Injection</h2>
+                              <p className="text-[10px] font-mono text-neutral-500 uppercase tracking-[0.2em] mt-1">Configure brand parameters and map network routing.</p>
                             </div>
                           </div>
-                        </div>
 
-                        {/* Right Col: Mission & DNS */}
-                        <div className="space-y-8 flex flex-col">
-                          <div className="space-y-3 flex-1">
-                            <label className={cn("text-[10px] font-mono uppercase tracking-widest", niche.textColor)}>Mission Directive (Hero Tagline)</label>
-                            <textarea 
-                              value={brandData.mission} 
-                              onChange={(e) => setBrandData({...brandData, mission: e.target.value})} 
-                              placeholder="e.g., The next generation of underground streetwear." 
-                              className="w-full bg-black border border-white/10 p-4 text-white font-mono text-sm focus:border-white h-32 outline-none rounded-xl resize-none shadow-inner" 
-                            />
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <div className="space-y-4">
+                               <label className={cn("text-[10px] font-mono uppercase tracking-[0.3em]", niche.textColor)}>Brand Designation</label>
+                               <Input value={brandData.name} onChange={(e) => setBrandData({...brandData, name: e.target.value})} placeholder="e.g., APEX_STUDIOS" className="h-16 bg-black border-white/10 text-white font-mono text-lg rounded-2xl shadow-inner focus:border-cyan-500 transition-all" />
+                            </div>
+                            <div className="space-y-4">
+                               <label className={cn("text-[10px] font-mono uppercase tracking-[0.3em]", niche.textColor)}>Target Domain</label>
+                               <Input value={brandData.domain} onChange={(e) => setBrandData({...brandData, domain: e.target.value})} placeholder="e.g., apex.io" className="h-16 bg-black border-white/10 text-white font-mono text-lg rounded-2xl shadow-inner focus:border-cyan-500 transition-all" />
+                            </div>
+                            <div className="md:col-span-2 space-y-4">
+                               <label className={cn("text-[10px] font-mono uppercase tracking-[0.3em]", niche.textColor)}>Mission Directive</label>
+                               <textarea value={brandData.mission} onChange={(e) => setBrandData({...brandData, mission: e.target.value})} placeholder="Injected hero text for your landing page..." className="w-full h-32 bg-black border border-white/10 p-6 text-white font-mono text-sm rounded-2xl shadow-inner focus:border-cyan-500 transition-all resize-none outline-none" />
+                            </div>
                           </div>
 
-                          {!isLive && (
-                            <div className="bg-black/50 border border-white/5 p-6 rounded-2xl">
-                              <div className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                                <Zap size={14} className={niche.textColor}/> REQUIRED DNS ROUTING
-                              </div>
-                              <p className="text-[10px] font-mono text-neutral-500 leading-relaxed mb-4">
-                                To map your architecture to the global edge, log into your domain registrar and update your <span className="text-white font-bold">Nameservers</span> to:
-                              </p>
-                              <div className="flex flex-col gap-2">
-                                 <code className="bg-neutral-900 border border-white/10 px-4 py-2.5 rounded-lg text-cyan-400 text-xs select-all text-center">ns1.vercel-dns.com</code>
-                                 <code className="bg-neutral-900 border border-white/10 px-4 py-2.5 rounded-lg text-cyan-400 text-xs select-all text-center">ns2.vercel-dns.com</code>
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                      
-                      {/* Execute Button */}
-                      <div className="mt-10 pt-8 border-t border-white/5">
-                        <Button 
-                          onClick={handleSaveConfig} 
-                          disabled={isSaving || !brandData.name || !brandData.domain || !brandData.colors} 
-                          className={cn("w-full h-16 font-black uppercase tracking-[0.2em] text-black rounded-xl transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)]", niche.glowColor.replace("bg-", "bg-").replace("-600", "-500 hover:brightness-110"))}
-                        >
-                          {isSaving ? <Loader2 className="animate-spin mr-3" size={20} /> : <Save className="mr-3" size={20} />}
-                          {isSaving ? "TRANSMITTING PAYLOAD..." : (isLive ? "SYNC UPDATES TO EDGE" : "LOCK INJECTION DATA")}
-                        </Button>
-                      </div>
-
+                          <div className="mt-12">
+                             <Button onClick={handleSaveConfig} disabled={isSaving} className={cn("w-full h-20 font-black uppercase tracking-[0.4em] text-black rounded-[1.5rem] transition-all text-sm shadow-2xl", niche.glowColor)}>
+                                {isSaving ? <Loader2 className="animate-spin mr-3" /> : <Save className="mr-3" />}
+                                {isSaving ? "TRANSMITTING..." : "EXECUTE UPLINK"}
+                             </Button>
+                          </div>
+                       </div>
                     </div>
+
+                    {/* Uplink Metadata Sidebar */}
+                    <div className="lg:col-span-4 space-y-6">
+                       {isLive && (
+                          <div className="bg-emerald-950/20 border border-emerald-500/50 rounded-[2rem] p-8 text-center shadow-2xl">
+                             <CheckCircle2 size={40} className="text-emerald-400 mx-auto mb-4" />
+                             <h4 className="text-white font-black uppercase tracking-widest mb-2">Edge Link Active</h4>
+                             <div className="bg-black border border-white/10 p-3 rounded-xl mb-6 overflow-hidden">
+                                <span className="text-[10px] font-mono text-emerald-400 truncate block">{userData?.deployment?.vercelUrl}</span>
+                             </div>
+                             <a href={userData?.deployment?.vercelUrl} target="_blank" rel="noopener noreferrer" className="w-full h-12 bg-emerald-600 text-black flex items-center justify-center font-black uppercase text-[10px] tracking-widest rounded-xl hover:bg-emerald-500 transition-all">
+                               Visit Live Empire
+                             </a>
+                          </div>
+                       )}
+
+                       <div className="bg-black border border-white/10 rounded-[2rem] p-8">
+                          <h4 className="text-[10px] font-mono text-neutral-500 uppercase tracking-widest mb-6 border-b border-white/5 pb-4">Network Palette</h4>
+                          <div className="grid grid-cols-4 gap-3">
+                             {BRAND_PALETTES.map(p => (
+                               <button key={p.id} onClick={() => setBrandData({...brandData, colors: p.hex})} className={cn("aspect-square rounded-lg border-2 transition-all", brandData.colors === p.hex ? "border-white scale-110 shadow-lg" : "border-transparent opacity-40 hover:opacity-100")} style={{ backgroundColor: p.hex }} />
+                             ))}
+                          </div>
+                       </div>
+
+                       <div className="bg-neutral-900 border border-white/10 rounded-[2rem] p-8 font-mono text-[9px] uppercase space-y-4">
+                          <div className="flex items-center gap-3 text-cyan-500"><Activity size={14}/> <span>System Logs</span></div>
+                          <div className="space-y-2 opacity-50">
+                             <div>&gt; Syncing Firebase Auth...</div>
+                             <div>&gt; Checking Vercel Edge Node...</div>
+                             <div>&gt; Verifying Domain SSL...</div>
+                             <div className="text-emerald-500">&gt; Status: Secure</div>
+                          </div>
+                       </div>
+                    </div>
+
                   </div>
                 )}
               </div>

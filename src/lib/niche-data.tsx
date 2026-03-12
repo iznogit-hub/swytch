@@ -5,7 +5,7 @@ export const NICHE_DATA: Record<string, any> = {
   tech: { 
     label: "Indie SaaS & Tools", 
     category: "Software / AI / Startups",
-    imageSrc: "/images/sectors/tech.jpg",
+    videoSrc: "/videos/tech.mp4",
     icon: CloudLightning, 
     textColor: "text-cyan-500",
     borderColor: "border-cyan-500/50",
@@ -21,7 +21,7 @@ export const NICHE_DATA: Record<string, any> = {
   ai_agency: { 
     label: "AI Automation Agency", 
     category: "B2B / Consulting / Tech",
-    imageSrc: "/images/sectors/coding.jpg",
+    videoSrc: "/videos/ai_agency.mp4",
     icon: Bot, 
     textColor: "text-emerald-500",
     borderColor: "border-emerald-500/50",
@@ -37,7 +37,7 @@ export const NICHE_DATA: Record<string, any> = {
   unreal_artist: { 
     label: "3D & Unreal Engine", 
     category: "Freelance / Metaverse / Design",
-    imageSrc: "/images/sectors/gaming.jpg",
+    videoSrc: "/videos/unreal_artist.mp4",
     icon: Box, 
     textColor: "text-blue-500",
     borderColor: "border-blue-500/50",
@@ -55,7 +55,7 @@ export const NICHE_DATA: Record<string, any> = {
   ugc: { 
     label: "UGC Creators", 
     category: "Media Kits / TikTok / Reels",
-    imageSrc: "/images/sectors/fashion.jpg",
+    videoSrc: "/videos/ugc.mp4",
     icon: Camera, 
     textColor: "text-rose-500",
     borderColor: "border-rose-500/50",
@@ -71,7 +71,7 @@ export const NICHE_DATA: Record<string, any> = {
   vtuber: { 
     label: "VTubers & Streamers", 
     category: "Twitch / Anime / Lore",
-    imageSrc: "/images/sectors/crypto.jpg",
+    videoSrc: "/videos/vtuber.mp4",
     icon: MonitorPlay, 
     textColor: "text-fuchsia-500",
     borderColor: "border-fuchsia-500/50",
@@ -87,7 +87,7 @@ export const NICHE_DATA: Record<string, any> = {
   notion_creator: { 
     label: "Notion & Digital Products", 
     category: "Productivity / Gumroad / Assets",
-    imageSrc: "/images/sectors/business.jpg",
+    videoSrc: "/videos/notion_creator.mp4",
     icon: LayoutTemplate, 
     textColor: "text-zinc-300",
     borderColor: "border-zinc-500/50",
@@ -103,7 +103,7 @@ export const NICHE_DATA: Record<string, any> = {
   meme_merch: { 
     label: "Meme Brand Merch", 
     category: "Theme Pages / Drops / Hype",
-    imageSrc: "/images/sectors/tokyo.jpg",
+    videoSrc: "/videos/meme_merch.mp4",
     icon: Smile, 
     textColor: "text-yellow-400",
     borderColor: "border-yellow-400/50",
@@ -121,7 +121,7 @@ export const NICHE_DATA: Record<string, any> = {
   streetwear: { 
     label: "Streetwear Drops", 
     category: "Apparel / Bootleg / Hype",
-    imageSrc: "/images/sectors/fashion.jpg",
+    videoSrc: "/videos/streetwear.mp4",
     icon: Shirt, 
     textColor: "text-zinc-500",
     borderColor: "border-zinc-500/50",
@@ -137,7 +137,7 @@ export const NICHE_DATA: Record<string, any> = {
   y2k_thrift: { 
     label: "Upcycled & Y2K Thrift", 
     category: "Vintage / 1-of-1 / Fashion",
-    imageSrc: "/images/sectors/tokyo.jpg",
+    videoSrc: "/images/y2k_thrift.mp4",
     icon: Recycle, 
     textColor: "text-lime-400",
     borderColor: "border-lime-400/50",
@@ -153,7 +153,7 @@ export const NICHE_DATA: Record<string, any> = {
   sneaker_custom: { 
     label: "Sneaker Customizers", 
     category: "Art / Rugs / Hypebeast",
-    imageSrc: "/images/sectors/tech.jpg",
+    videoSrc: "/videos/sneaker_custom.mp4",
     icon: Sparkles, 
     textColor: "text-orange-500",
     borderColor: "border-orange-500/50",
@@ -169,7 +169,7 @@ export const NICHE_DATA: Record<string, any> = {
   sneaker_restore: { 
     label: "Sneaker Restoration", 
     category: "Local / Cleaning / Streetwear",
-    imageSrc: "/images/sectors/fitness.jpg",
+    videoSrc: "/videos/sneaker_restore.mp4",
     icon: Droplets, 
     textColor: "text-cyan-400",
     borderColor: "border-cyan-400/50",
@@ -187,7 +187,7 @@ export const NICHE_DATA: Record<string, any> = {
   tattoo: { 
     label: "Cybersigil Tattoos", 
     category: "Ink / Fine Line / Studio",
-    imageSrc: "/images/sectors/coding.jpg",
+    videoSrc: "/videos/tattoo.mp4",
     icon: PenTool, 
     textColor: "text-red-500",
     borderColor: "border-red-500/50",
@@ -203,7 +203,7 @@ export const NICHE_DATA: Record<string, any> = {
   tooth_gem: { 
     label: "Tooth Gems & Jewelry", 
     category: "Pop-ups / Beauty / Techs",
-    imageSrc: "/images/sectors/finance.jpg",
+    videoSrc: "/videos/tooth_gem.mp4",
     icon: Gem, 
     textColor: "text-sky-400",
     borderColor: "border-sky-400/50",
@@ -219,7 +219,7 @@ export const NICHE_DATA: Record<string, any> = {
   tarot: { 
     label: "Tarot & Crystals", 
     category: "WitchTok / Astrology / Healing",
-    imageSrc: "/images/profile-bg.jpg",
+    videoSrc: "/videos/tarot.mp4",
     icon: Moon, 
     textColor: "text-violet-500",
     borderColor: "border-violet-500/50",
@@ -237,7 +237,7 @@ export const NICHE_DATA: Record<string, any> = {
   boba: { 
     label: "Matcha & Boba Pop-ups", 
     category: "Food / Trucks / Cafes",
-    imageSrc: "/images/sectors/business.jpg",
+    videoSrc: "/videos/boba.mp4",
     icon: Coffee, 
     textColor: "text-green-400",
     borderColor: "border-green-400/50",
@@ -253,7 +253,7 @@ export const NICHE_DATA: Record<string, any> = {
   mech_keyboard: { 
     label: "Custom Keyboards", 
     category: "Hardware / Switches / DeskSetups",
-    imageSrc: "/images/sectors/tech.jpg",
+    videoSrc: "/videos/mech_keyboard.mp4",
     icon: Keyboard, 
     textColor: "text-teal-400",
     borderColor: "border-teal-400/50",
@@ -269,7 +269,7 @@ export const NICHE_DATA: Record<string, any> = {
   film_camera: { 
     label: "Vintage Film Shops", 
     category: "Photography / Analog / Retail",
-    imageSrc: "/images/sectors/fashion.jpg",
+    videoSrc: "/videos/film_camera.mp4",
     icon: Film, 
     textColor: "text-amber-600",
     borderColor: "border-amber-600/50",
@@ -287,7 +287,7 @@ export const NICHE_DATA: Record<string, any> = {
   musician: { 
     label: "Indie Musicians", 
     category: "Spotify / Soundcloud / Gigs",
-    imageSrc: "/images/hero-bg.jpg",
+    videoSrc: "/videos/musician.mp4",
     icon: Music, 
     textColor: "text-indigo-500",
     borderColor: "border-indigo-500/50",
@@ -303,7 +303,7 @@ export const NICHE_DATA: Record<string, any> = {
   esports: { 
     label: "Esports Clans", 
     category: "Valorant / BGMI / Orgs",
-    imageSrc: "/images/sectors/gaming.jpg",
+    videoSrc: "/videos/esports.mp4",
     icon: Gamepad2, 
     textColor: "text-red-600",
     borderColor: "border-red-600/50",
@@ -319,7 +319,7 @@ export const NICHE_DATA: Record<string, any> = {
   kpop_dance: { 
     label: "K-Pop Dance Crews", 
     category: "YouTube / Choreography / Events",
-    imageSrc: "/images/inner-circle-bg.jpg",
+    videoSrc: "/videos/kpop_dance.mp4",
     icon: Users, 
     textColor: "text-pink-400",
     borderColor: "border-pink-400/50",

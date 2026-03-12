@@ -16,13 +16,13 @@ import { cn } from "@/lib/utils";
 import { useSfx } from "@/hooks/use-sfx";
 import { MagneticWrapper } from "@/components/ui/magnetic-wrapper";
 
-// 🚀 TACTICAL RENAMING: Routes stay the same, but the lore is elevated.
+// 🚀 SIMPLIFIED NAMING: Routes stay the same, but labels are clear and user-friendly.
 const NAV_ITEMS = [
-  { label: "COMMAND CORE", href: "/dashboard", icon: Terminal },
-  { label: "SYNDICATE", href: "/hit-list", icon: Globe },
-  { label: "INTEL HUB", href: "/referrals", icon: Radar },
-  { label: "DOSSIER", href: "/dossier", icon: Fingerprint },
-  { label: "OVERSEER", href: "/overseer", icon: Crown, vip: true },
+  { label: "DASHBOARD", href: "/dashboard", icon: Terminal },
+  { label: "NETWORK", href: "/hit-list", icon: Globe },
+  { label: "REFERRALS", href: "/referrals", icon: Radar },
+  { label: "PROFILE", href: "/dossier", icon: Fingerprint },
+  { label: "ADMIN", href: "/overseer", icon: Crown, vip: true },
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -36,12 +36,12 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   const credits = userData?.wallet?.credits ?? 0;
   const rank = userData?.membership?.tier === "sovereign" ? "SOVEREIGN" : 
-               userData?.membership?.tier === "member" ? "FOUNDER" : "OPERATOR";
+               userData?.membership?.tier === "member" ? "FOUNDER" : "MEMBER";
 
   const handleLogout = async (e: React.MouseEvent) => {
     e.preventDefault();
     play("off");
-    toast.loading("SEVERING SECURE LINK...", { duration: 1800 });
+    toast.loading("LOGGING OUT...", { duration: 1800 });
     await signOut(auth);
     router.push("/");
   };
@@ -77,13 +77,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(6,182,212,0.05),transparent_60%)]" />
       </div>
 
-      {/* 📡 TACTICAL COMMAND BRIDGE HEADER */}
+      {/* 📡 HEADER */}
       <header className="fixed top-0 left-0 right-0 z-[400] h-20 bg-black/80 backdrop-blur-2xl border-b border-cyan-900/40 shadow-[0_10px_40px_-10px_rgba(6,182,212,0.15)]">
         <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent opacity-50" />
         
         <div className="max-w-[1920px] mx-auto h-full px-4 lg:px-8 flex items-center justify-between relative">
 
-          {/* LEFT: LOGO + CLEARANCE LEVEL */}
+          {/* LEFT: LOGO + TIER */}
           <div className="flex items-center gap-4 md:gap-6">
             <MagneticWrapper strength={0.6}>
               <Link href="/dashboard" onClick={() => play("click")} className="group flex items-center gap-3">
@@ -95,7 +95,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 </div>
                 <div className="hidden sm:block">
                   <div className="font-black text-xl tracking-tight text-white group-hover:text-cyan-400 transition-colors leading-none mb-1">LOYALTIES</div>
-                  <div className="text-[8px] font-mono text-cyan-600 tracking-[0.4em] uppercase leading-none">SECURE EDGE INFRASTRUCTURE</div>
+                  <div className="text-[8px] font-mono text-cyan-600 tracking-[0.4em] uppercase leading-none">FAST & SECURE WEBSITES</div>
                 </div>
               </Link>
             </MagneticWrapper>
@@ -104,7 +104,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             {userData && (
               <div className="hidden xl:flex items-center gap-2 px-3 py-1 bg-cyan-950/20 border border-cyan-900/50 rounded-md text-[9px] font-mono uppercase tracking-widest text-cyan-400">
                 <div className="w-1.5 h-1.5 bg-cyan-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
-                CLEARANCE: {rank}
+                TIER: {rank}
               </div>
             )}
           </div>
@@ -151,7 +151,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               )}>
                 <Coins size={12} className="text-cyan-600" />
                 <span className="font-black text-sm text-cyan-400 tabular-nums tracking-tighter">{credits.toLocaleString()}</span>
-                <span className="text-cyan-700 text-[9px] uppercase tracking-widest hidden sm:block">CR</span>
+                <span className="text-cyan-700 text-[9px] uppercase tracking-widest hidden sm:block">COINS</span>
               </div>
             )}
 
@@ -165,17 +165,17 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               </Link>
             )}
 
-            {/* SEVER LINK (LOGOUT) */}
+            {/* LOGOUT BUTTON */}
             {userData && (
               <div className="hidden sm:flex items-center pl-4 border-l border-white/10 h-10">
                 <MagneticWrapper>
                   <button
                     onClick={handleLogout}
                     className="group relative h-9 px-3 flex items-center justify-center gap-2 rounded-lg border border-red-900/50 bg-red-950/20 hover:bg-red-600 hover:border-red-500 hover:text-black text-red-500 transition-all font-black text-[10px] uppercase tracking-widest"
-                    title="Sever Connection"
+                    title="Logout"
                   >
                     <LogOut size={12} className="transition-colors" />
-                    <span className="hidden xl:block">Sever</span>
+                    <span className="hidden xl:block">Logout</span>
                   </button>
                 </MagneticWrapper>
               </div>
@@ -191,13 +191,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               </button>
             )}
 
-            {/* GUEST MODE: RETURN TO HQ */}
+            {/* GUEST MODE: RETURN HOME */}
             {!userData && (
               <Link 
                 href="/"
                 className="flex items-center justify-center px-5 h-10 rounded-xl bg-cyan-950/30 border border-cyan-900/50 text-cyan-400 text-[10px] font-black uppercase tracking-[0.2em] hover:bg-cyan-900 hover:text-white transition-colors"
               >
-                Return to HQ
+                Return to Home
               </Link>
             )}
           </div>
@@ -210,7 +210,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay pointer-events-none" />
           
           <div className="flex-1 flex flex-col px-6 gap-2 relative z-10">
-            <span className="text-[10px] font-mono text-cyan-600 uppercase tracking-[0.3em] mb-4 border-b border-cyan-900/30 pb-2">Terminal Navigation</span>
+            <span className="text-[10px] font-mono text-cyan-600 uppercase tracking-[0.3em] mb-4 border-b border-cyan-900/30 pb-2">Menu Navigation</span>
             
             {visibleNavItems.map((item) => {
               const isActive = pathname === item.href || pathname?.startsWith(`${item.href}/`);
@@ -235,7 +235,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
           <div className="p-6 relative z-10 border-t border-white/5 bg-black/50 mt-auto">
             <button onClick={handleLogout} className="w-full py-5 bg-red-950/20 border border-red-900/50 text-red-500 hover:bg-red-600 hover:text-black transition-all rounded-xl font-black uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3">
-              <LogOut size={16} /> Sever Secure Link
+              <LogOut size={16} /> Logout
             </button>
           </div>
         </div>
