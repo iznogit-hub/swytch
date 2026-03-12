@@ -31,10 +31,32 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-// --- METADATA (SEO & BROWSER TAB) ---
+// --- METADATA (Link Previews & SEO) ---
 export const metadata: Metadata = {
-  title: "LOYALTIES | Trustless Marketing Infrastructure",
-  description: "One click gamified trustless marketing. Deploy campaigns, track PR, and scale your brand with absolute transparency.",
+  title: "Loyalties | Fast & Custom Websites",
+  description: "Launch your custom, high-speed website today. Stop renting space on standard platforms and own your brand online. Perfect for creators and businesses.",
+  openGraph: {
+    title: "Loyalties | Fast & Custom Websites",
+    description: "Launch your custom, high-speed website today. Stop renting space on standard platforms and own your brand online.",
+    url: "https://yourwebsite.com", // TODO: Update this to your actual domain later
+    siteName: "Loyalties Network",
+    images: [
+      {
+        url: "/opengraph-image.jpg", // This is the image that will show up in link previews!
+        width: 1200,
+        height: 630,
+        alt: "Loyalties Network Custom Websites",
+      },
+    ],
+    locale: "en_IN", // Tells social platforms your primary audience is in India
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Loyalties | Fast & Custom Websites",
+    description: "Launch your custom, high-speed website today. Stop renting space on standard platforms and own your brand online.",
+    images: ["/opengraph-image.jpg"], // The same image for Twitter previews
+  },
   icons: {
     icon: "/favicon.ico",
   },
