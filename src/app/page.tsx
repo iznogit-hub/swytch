@@ -443,7 +443,7 @@ export default function Home() {
                     <div className="grid grid-cols-2 gap-4">
                         <div className="bg-black/50 border border-white/10 p-5 rounded-2xl hover:border-pink-500/30 transition-colors">
                             <div className="text-pink-500 mb-2"><Users size={20} /></div>
-                            <div className="text-2xl font-black text-white italic drop-shadow-md">850K</div>
+                            <div className="text-2xl font-black text-white italic drop-shadow-md">Millions Wroldwide</div>
                             <div className="text-[9px] font-mono text-neutral-500 uppercase tracking-widest">Community</div>
                         </div>
                         <div className="bg-black/50 border border-white/10 p-5 rounded-2xl hover:border-pink-500/30 transition-colors">
