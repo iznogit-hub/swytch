@@ -23,7 +23,7 @@ const AMBASSADOR = {
   sector: "ALPHA_NODE",
   discountCode: "NAINA20",
   stats: {
-    reach: "850K",
+    reach: "Millions Globally",
     uptime: "99.9%",
     rank: "ELITE TIER",
     networkVal: "₹1.2M",
