@@ -1,42 +1,27 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { Terminal, ShieldAlert, Lock, Zap, Skull, ShieldCheck } from "lucide-react";
+import React from "react";
+import Image from "next/image";
+import { Terminal, ShieldAlert, Lock, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
-  const [glitch, setGlitch] = useState(false);
-
-  useEffect(() => {
-    // Ambient System Glitch Effect
-    const glitchInterval = setInterval(() => {
-        if (Math.random() < 0.05) {
-            setGlitch(true);
-            setTimeout(() => setGlitch(false), 150);
-        }
-    }, 4000);
-    return () => clearInterval(glitchInterval);
-  }, []);
-
   return (
-    <div className={cn(
-      "min-h-[100dvh] w-full bg-black flex flex-col relative overflow-hidden selection:bg-cyan-500 selection:text-black font-sans",
-      glitch && "invert hue-rotate-180"
-    )}>
+    <div className="min-h-[100dvh] w-full bg-black flex flex-col relative overflow-hidden selection:bg-cyan-500 selection:text-black font-sans">
       
       {/* --- BACKGROUND ATMOSPHERE --- */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-         {/* 1. Deep Neon Orbs */}
-         <div className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] bg-cyan-600/10 blur-[120px] rounded-full mix-blend-screen animate-pulse" />
-         <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full mix-blend-screen animate-pulse delay-1000" />
-         
-         {/* 2. Tactical Grid */}
-         <div className="absolute inset-0 bg-[linear-gradient(rgba(6,182,212,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(6,182,212,0.05)_1px,transparent_1px)] bg-[size:60px_60px] opacity-30" />
-         
-         {/* 3. Deep Vignette (Focus Pull) */}
-         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_10%,#000000_100%)] opacity-95" />
-         
-         {/* 4. Noise Texture (Grain) */}
+         {/* Sector Background Image */}
+         <Image 
+            src="/images/sectors/fashion.jpg" 
+            alt="Sector Background" 
+            fill 
+            priority
+            className="object-cover opacity-20 grayscale contrast-125 mix-blend-screen" 
+         />
+         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/90" />
+         <div className="absolute top-1/4 -left-1/4 w-[800px] h-[800px] bg-cyan-600/10 blur-[120px] rounded-full mix-blend-screen" />
+         <div className="absolute bottom-1/4 -right-1/4 w-[600px] h-[600px] bg-blue-600/10 blur-[100px] rounded-full mix-blend-screen" />
          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
       </div>
 
@@ -60,7 +45,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         </div>
       </div>
 
-      {/* --- CONTENT STAGE (Login/Signup Forms inject here) --- */}
+      {/* --- CONTENT STAGE (The Login Card Injects Here) --- */}
       <div className="relative z-20 flex-1 w-full flex items-center justify-center p-4">
         <div className="w-full flex justify-center animate-in fade-in zoom-in-95 duration-700">
           {children}

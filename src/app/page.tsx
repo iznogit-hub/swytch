@@ -419,7 +419,7 @@ export default function Home() {
                 {/* Visual Side */}
                 <div className="relative aspect-square md:aspect-video lg:aspect-square rounded-[2rem] overflow-hidden border-2 border-pink-500/30 shadow-[0_0_30px_rgba(236,72,153,0.2)]">
                     <div className="absolute inset-0 bg-neutral-950">
-                        <video src="/videos/kpop_dance.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover opacity-60 mix-blend-screen" />
+                        <video src="/videos/naina.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover opacity-60 mix-blend-screen" />
                     </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
                     <div className="absolute bottom-6 left-6">

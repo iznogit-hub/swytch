@@ -56,7 +56,7 @@ export function ClientLoginButton({
   const { play } = useSfx();
 
   // 🛡️ UPGRADE: Respects custom onClick events (like Payments/Deployments) 
-  // but defaults to Signup routing if no onClick is provided.
+  // but defaults to Login routing if no onClick is provided.
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (disabled) return;
     play("click");
@@ -64,7 +64,8 @@ export function ClientLoginButton({
     if (onClick) {
       onClick(e);
     } else {
-      router.push("/auth/signup"); 
+      // THE FIX: Now routes to the consolidated login page
+      router.push("/auth/login"); 
     }
   };
 
