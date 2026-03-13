@@ -90,8 +90,8 @@ export default function AmbassadorProfilePage() {
       
       {/* 📽️ BACKGROUND VIDEO STAGE */}
       <div className="fixed inset-0 z-0 pointer-events-none">
-         {/* Naina's Background Video - Replace src as needed */}
-         <VideoStage src="/video/naina.mp4" overlayOpacity={0.7} />
+         {/* Naina's Background Video */}
+         <VideoStage src="/videos/naina.mp4" overlayOpacity={0.7} />
          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/90" />
          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
          {/* Cyan/Pink glows to match the aesthetic */}
@@ -131,8 +131,14 @@ export default function AmbassadorProfilePage() {
             <div className="absolute inset-0 bg-cyan-500 blur-[60px] opacity-40 group-hover:opacity-60 transition-opacity" />
             <div className="relative w-32 h-32 md:w-48 md:h-48 rounded-full p-2 border-4 border-cyan-500 shadow-[0_0_40px_rgba(6,182,212,0.5)]">
                 <div className="w-full h-full rounded-full overflow-hidden relative bg-black">
-                    {/* Naina's Profile Image goes here */}
-                    <div className="absolute inset-0 bg-neutral-800 animate-pulse" />
+                    <video 
+                        src="/videos/naina.mp4" 
+                        autoPlay 
+                        loop 
+                        muted 
+                        playsInline 
+                        className="w-full h-full object-cover mix-blend-screen opacity-90 group-hover:scale-105 transition-transform duration-700"
+                    />
                 </div>
                 <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-yellow-400 text-black font-black text-xs px-4 py-1.5 rounded uppercase tracking-widest flex items-center gap-1 shadow-[0_0_15px_rgba(250,204,21,0.6)]">
                     <Crown size={14} /> Founder
@@ -198,7 +204,7 @@ export default function AmbassadorProfilePage() {
 
                 <MagneticWrapper className="w-full md:w-auto">
                     <button 
-                        onClick={() => window.open(`https://www.instagram.com/nonaberrry`, '_blank')}
+                        onClick={() => window.open(`https://www.instagram.com/${AMBASSADOR.handle.replace('@', '')}`, '_blank')}
                         className="w-full md:w-24 h-20 bg-black/60 border-2 border-cyan-500/30 hover:border-cyan-400 flex items-center justify-center rounded-2xl backdrop-blur-xl transition-all shadow-[0_0_20px_rgba(6,182,212,0.1)] group"
                     >
                         <Instagram size={28} className="text-cyan-400 group-hover:scale-110 transition-transform drop-shadow-[0_0_5px_rgba(6,182,212,0.5)]" />
@@ -257,10 +263,11 @@ export default function AmbassadorProfilePage() {
          <div className="mt-20">
             <TransitionLink 
                 href={`/auth/signup?ref=${AMBASSADOR.discountCode}`}
-                className="group relative inline-flex h-16 px-12 items-center justify-center bg-white text-black font-black italic uppercase tracking-widest rounded-2xl shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:bg-cyan-100 transition-all"
+                className="group relative inline-flex h-16 px-12 items-center justify-center bg-cyan-600 text-black font-black italic uppercase tracking-widest rounded-2xl shadow-[0_0_30px_rgba(6,182,212,0.3)] hover:bg-cyan-500 transition-all"
             >
+                <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.4)_50%,transparent_75%)] bg-[length:250%_250%] animate-[shimmer_2s_infinite] rounded-2xl" />
                 <span className="relative z-10 flex items-center gap-3">
-                   Initialize Your Empire <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                   Claim Your 20% Discount <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
                 </span>
             </TransitionLink>
          </div>
