@@ -19,7 +19,9 @@ import {
   Users,
   ArrowRight,
   ShoppingCart,
-  Eye
+  Eye,
+  Send,
+  MessageSquareDashed
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -80,13 +82,36 @@ function CinematicVideo({ src, className }: { src: string, className?: string })
 }
 
 // ────────────────────────────────────────────────
+// LIVE AVATAR VIDEO STATES
+// ────────────────────────────────────────────────
+const AVATAR_STATES = {
+  IDLE: "/videos/avatar_idle.mp4",           // Default sitting/breathing state
+  LISTENING: "/videos/avatar_listening.mp4", // When user clicks on the chat input
+  THINKING: "/videos/avatar_thinking.mp4",   // Right after user hits send
+  TALKING: "/videos/avatar_talking.mp4",     // When AI is replying
+};
+
+// ────────────────────────────────────────────────
 // MAIN LANDING COMPONENT
 // ────────────────────────────────────────────────
 export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null);
+  
+  // Hydration state to prevent mismatch errors
+  const [isMounted, setIsMounted] = useState(false);
   const [glitch, setGlitch] = useState(false);
 
+  // Live Avatar & Chat State
+  const [avatarVideo, setAvatarVideo] = useState(AVATAR_STATES.IDLE);
+  const [chatInput, setChatInput] = useState("");
+  const [messages, setMessages] = useState<{role: 'ai' | 'user', text: string}[]>([
+    { role: 'ai', text: "Hello! Main AI Operator hoon. Kaise help karun aapki?" }
+  ]);
+  const chatScrollRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
+    setIsMounted(true);
+
     // Random Glitch Effect
     const glitchInterval = setInterval(() => {
         if (Math.random() < 0.05) {
@@ -126,25 +151,61 @@ export default function Home() {
     };
   }, []);
 
+  // Auto-scroll chat to bottom
+  useEffect(() => {
+    if (chatScrollRef.current) {
+      chatScrollRef.current.scrollTop = chatScrollRef.current.scrollHeight;
+    }
+  }, [messages]);
+
+  // Handle Chat Submission and Video Expression Triggers
+  const handleChatSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!chatInput.trim()) return;
+
+    // 1. User sends message
+    setMessages(prev => [...prev, { role: 'user', text: chatInput }]);
+    setChatInput("");
+    
+    // 2. Avatar starts "Thinking"
+    setAvatarVideo(AVATAR_STATES.THINKING);
+
+    // 3. Simulate AI delay, then "Talking"
+    setTimeout(() => {
+      setAvatarVideo(AVATAR_STATES.TALKING);
+      setMessages(prev => [...prev, { role: 'ai', text: "Main system scan kar raha hoon. Yeh ek demo response hai aapke message ke liye." }]);
+      
+      // 4. Return to "Idle" after talking
+      setTimeout(() => {
+        setAvatarVideo(AVATAR_STATES.IDLE);
+      }, 4000); // 4 seconds of talking animation
+
+    }, 1500); // 1.5 seconds of thinking animation
+  };
+
+  // Prevent hydration mismatch
+  if (!isMounted) return null;
+
   return (
     <main ref={containerRef} className={cn(
         "bg-black text-white selection:bg-cyan-500 selection:text-black relative w-full overflow-x-hidden font-sans",
         glitch && "invert hue-rotate-180"
     )}>
       
-      {/* 🌐 GLOBAL OVERLAYS (Cyberpunk/Noise Vibe) */}
+      {/* 🌐 GLOBAL OVERLAYS */}
       <div className="fixed inset-0 pointer-events-none z-0">
          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/80" />
          <div className="absolute top-1/4 -left-1/4 w-[800px] h-[800px] bg-cyan-600/10 blur-[120px] rounded-full mix-blend-screen" />
-         <div className="absolute bottom-1/4 -right-1/4 w-[600px] h-[600px] bg-blue-600/10 blur-[100px] rounded-full mix-blend-screen" />
          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
       </div>
       
       {/* ─── CHAPTER 0: HERO ─── */}
-      <section className="relative w-full min-h-[100svh] flex flex-col items-center justify-center overflow-hidden border-b border-cyan-500/20 py-20 md:py-0">
+      <section className="relative w-full min-h-[100svh] flex flex-col lg:flex-row items-center justify-between overflow-hidden border-b border-cyan-500/20 py-24 lg:py-0 px-4 md:px-12 gap-12 lg:gap-8">
+        
+        {/* 🔥 HERO BACKGROUND */}
         <div className="absolute inset-0 z-0">
           <CinematicVideo src="/videos/Master5.mp4" className="w-full h-full opacity-60 mix-blend-screen" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-black pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/40 to-black/90 pointer-events-none" />
         </div>
 
         {/* 🔴 LIVE INDICATOR */}
@@ -155,45 +216,100 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="absolute top-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-6xl px-4 hidden md:block text-center">
-          <div className="inline-flex items-center gap-4 px-8 py-3 bg-black/60 backdrop-blur-xl border border-cyan-500/30 rounded-full shadow-[0_0_30px_rgba(6,182,212,0.15)]">
-            <Terminal size={14} className="text-cyan-400 animate-pulse" />
-            <HeroTicker />
-            <div className="flex items-center gap-2 border-l border-white/10 pl-4 ml-2">
-              <div className="w-1.5 h-1.5 bg-cyan-500 rounded-full animate-pulse shadow-[0_0_8px_#06b6d4]" />
-              <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest font-black">System_Ready</span>
-            </div>
+        {/* LEFT COLUMN: HERO TEXT */}
+        <div className="relative z-10 w-full max-w-2xl mt-12 lg:mt-0 flex flex-col items-start lg:pr-8">
+          <div className="flex items-center justify-start gap-3 px-5 py-1.5 border border-cyan-500/50 bg-cyan-950/30 w-fit mb-6 rounded-full backdrop-blur-md shadow-[0_0_20px_rgba(6,182,212,0.3)]">
+            <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-pulse" />
+            <span className="font-mono text-[10px] md:text-xs tracking-[0.3em] text-cyan-300 uppercase font-black">AI Operator Online</span>
+          </div>
+
+          <h1 className="hero-title text-5xl sm:text-7xl md:text-[6rem] font-black italic leading-[0.8] tracking-tighter uppercase font-orbitron relative mb-6">
+            <span className="text-white block drop-shadow-2xl">APNI PEHCHAAN</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white to-cyan-500 drop-shadow-[0_0_60px_rgba(6,182,212,0.4)] block">BANAO</span>
+          </h1>
+
+          <p className="text-xs sm:text-sm md:text-base font-mono text-cyan-100/60 uppercase tracking-widest leading-relaxed border-l-2 border-cyan-500/50 pl-6 bg-gradient-to-r from-cyan-950/40 to-transparent py-4 text-left backdrop-blur-sm mb-8">
+            Hum creators aur brands ke liye premium, custom websites banate hain. Chat mein mujhse baat karo ya seedha start karo.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center gap-4 w-full">
+            <ClientLoginButton label="START KARO (LINK)" className="relative group h-14 px-10 text-xs bg-cyan-600 hover:bg-cyan-500 text-black font-black tracking-[0.2em] shadow-[0_0_40px_rgba(6,182,212,0.5)] transition-all uppercase rounded-xl w-full sm:w-auto overflow-hidden">
+                <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.3)_50%,transparent_75%)] bg-[length:250%_250%] animate-[shimmer_2s_infinite]" />
+            </ClientLoginButton>
+            <Link href="#intel" className="h-14 px-8 flex items-center justify-center border border-cyan-500/30 hover:border-cyan-400 bg-black/60 backdrop-blur-xl text-cyan-400 hover:text-white text-xs font-black uppercase tracking-[0.2em] rounded-xl transition-all w-full sm:w-auto group shadow-[0_0_20px_rgba(6,182,212,0.1)]">
+              KAISE_KAAM_KARTA_HAI <ChevronRight size={14} className="ml-2 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
         </div>
 
-        <div className="relative z-10 w-full max-w-7xl text-center px-4 mt-10 md:mt-0">
-          <div className="flex items-center justify-center gap-3 px-5 py-1.5 border border-cyan-500/50 bg-cyan-950/30 w-fit mx-auto mb-8 rounded-full backdrop-blur-md shadow-[0_0_20px_rgba(6,182,212,0.3)]">
-            <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-pulse" />
-            <span className="font-mono text-[10px] md:text-xs tracking-[0.3em] text-cyan-300 uppercase font-black">Sirf 100 Slots Baaki Hain</span>
+        {/* RIGHT COLUMN: CYBER CHAT UI */}
+        <div className="relative z-10 w-full max-w-md h-[450px] lg:h-[550px] flex flex-col bg-black/50 backdrop-blur-xl border border-cyan-500/30 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(6,182,212,0.15)] mx-auto lg:mx-0">
+          {/* Chat Header */}
+          <div className="bg-cyan-950/40 border-b border-cyan-500/20 p-4 flex items-center gap-3">
+            <div className="relative w-10 h-10 rounded-full border border-cyan-400 overflow-hidden bg-black shrink-0 shadow-[0_0_15px_rgba(34,211,238,0.5)]">
+               {/* 🤖 USING RAW VIDEO TAG FOR AVATAR */}
+               <video 
+                 key={avatarVideo} 
+                 src={avatarVideo} 
+                 autoPlay 
+                 loop 
+                 muted 
+                 playsInline 
+                 className="w-full h-full object-cover scale-125" 
+               />
+            </div>
+            <div>
+              <h3 className="font-black italic uppercase text-white tracking-widest text-sm flex items-center gap-2">Cyber Chat <Verified size={14} className="text-cyan-400"/></h3>
+              <div className="text-[9px] font-mono text-cyan-400 uppercase tracking-widest flex items-center gap-1"><div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"/> Operator Ready</div>
+            </div>
           </div>
 
-          <h1 className="hero-title text-6xl sm:text-8xl md:text-[11rem] font-black italic leading-[0.8] tracking-tighter uppercase font-orbitron relative mb-8">
-            <span className="text-white block drop-shadow-2xl">APNI PEHCHAAN</span>
-            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white to-cyan-700 drop-shadow-[0_0_60px_rgba(6,182,212,0.4)] block">BANAO</span>
-          </h1>
-
-          <div className="space-y-6 mb-12">
-            <p className="text-xl sm:text-2xl md:text-4xl font-black italic uppercase tracking-[0.15em] text-white drop-shadow-md px-2">
-              Link-In-Bio purana ho gaya. <br className="hidden sm:block"/> <span className="text-cyan-400">Ek asli Founder ki tarah stand out karo.</span>
-            </p>
-            <p className="text-xs sm:text-sm md:text-base font-mono text-cyan-100/60 uppercase tracking-widest leading-relaxed max-w-3xl mx-auto border-l-2 border-cyan-500/50 pl-6 bg-gradient-to-r from-cyan-950/40 to-transparent py-4 text-left backdrop-blur-sm">
-              Dusre platforms par space rent karna band karo. Hum creators aur brands ke liye premium, custom websites banate hain. Hamare network se judo aur market par raaj karo.
-            </p>
+          {/* Chat Messages */}
+          <div ref={chatScrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 scroll-smooth">
+            {messages.map((msg, i) => (
+              <div key={i} className={`flex w-full ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                <div className={cn(
+                  "max-w-[85%] p-3 text-xs font-mono uppercase tracking-wider rounded-2xl",
+                  msg.role === 'user' 
+                    ? "bg-cyan-600 text-black rounded-tr-sm shadow-[0_0_15px_rgba(6,182,212,0.3)]" 
+                    : "bg-black/70 border border-cyan-500/30 text-white rounded-tl-sm"
+                )}>
+                  {msg.text}
+                </div>
+              </div>
+            ))}
+            {/* Thinking Indicator */}
+            {avatarVideo === AVATAR_STATES.THINKING && (
+               <div className="flex w-full justify-start">
+                  <div className="max-w-[80%] p-3 bg-black/70 border border-cyan-500/30 text-cyan-400 rounded-2xl rounded-tl-sm flex items-center gap-1">
+                    <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce" />
+                    <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce delay-75" />
+                    <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce delay-150" />
+                  </div>
+               </div>
+            )}
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full px-4">
-            <ClientLoginButton label="START KARO (LINK)" className="relative group h-16 px-12 text-sm bg-cyan-600 hover:bg-cyan-500 text-black font-black tracking-[0.2em] shadow-[0_0_40px_rgba(6,182,212,0.5)] transition-all uppercase rounded-xl w-full sm:w-auto overflow-hidden">
-                <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.3)_50%,transparent_75%)] bg-[length:250%_250%] animate-[shimmer_2s_infinite]" />
-            </ClientLoginButton>
-            <Link href="#intel" className="h-16 px-10 flex items-center justify-center border-2 border-cyan-500/30 hover:border-cyan-400 bg-black/60 backdrop-blur-xl text-cyan-400 hover:text-white text-xs font-black uppercase tracking-[0.2em] rounded-xl transition-all w-full sm:w-auto group shadow-[0_0_20px_rgba(6,182,212,0.1)]">
-              KAISE_KAAM_KARTA_HAI <ChevronRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
+          {/* Chat Input Area */}
+          <form onSubmit={handleChatSubmit} className="p-4 border-t border-cyan-500/20 bg-black/60 relative shrink-0">
+            <MessageSquareDashed size={20} className="absolute left-7 top-1/2 -translate-y-1/2 text-cyan-500/50 pointer-events-none" />
+            <input 
+              type="text" 
+              value={chatInput}
+              onChange={(e) => setChatInput(e.target.value)}
+              onFocus={() => { if(avatarVideo === AVATAR_STATES.IDLE) setAvatarVideo(AVATAR_STATES.LISTENING) }}
+              onBlur={() => { if(avatarVideo === AVATAR_STATES.LISTENING) setAvatarVideo(AVATAR_STATES.IDLE) }}
+              placeholder="Mujhe message likho..."
+              className="w-full h-14 bg-black/50 border border-cyan-500/30 text-white font-mono text-xs pl-12 pr-14 rounded-xl focus:outline-none focus:border-cyan-400 transition-colors"
+            />
+            <button 
+              type="submit" 
+              disabled={!chatInput.trim() || avatarVideo === AVATAR_STATES.THINKING}
+              className="absolute right-6 top-1/2 -translate-y-1/2 text-cyan-500 hover:text-cyan-300 disabled:opacity-50 transition-colors"
+            >
+              <Send size={18} />
+            </button>
+          </form>
         </div>
       </section>
 
@@ -233,7 +349,7 @@ export default function Home() {
           </div>
 
           <div className="order-1 lg:order-2 relative aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_0_80px_rgba(6,182,212,0.3)] border-2 border-cyan-500/40 chapter-reveal">
-            <CinematicVideo src="/videos/Master3.mp4" />
+            <CinematicVideo src="/videos/Master3.mp4" className="w-full h-full" />
             <div className="absolute inset-0 border border-white/10 rounded-3xl pointer-events-none z-20" />
             <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-cyan-500 text-black font-black text-xs px-4 py-1.5 rounded uppercase tracking-widest shadow-[0_0_15px_rgba(6,182,212,0.6)]">
                 Safe Website
@@ -453,12 +569,12 @@ export default function Home() {
                         </div>
                     </div>
 
-                    <TransitionLink href="/naina" className="inline-flex h-16 px-10 items-center justify-center bg-pink-600 hover:bg-pink-500 text-white font-black italic uppercase tracking-[0.2em] rounded-2xl transition-all shadow-[0_0_30px_rgba(236,72,153,0.4)] w-full sm:w-auto relative overflow-hidden group/btn">
+                    <a href="https://www.famous-web.store" target="_blank" rel="noopener noreferrer" className="inline-flex h-16 px-10 items-center justify-center bg-pink-600 hover:bg-pink-500 text-white font-black italic uppercase tracking-[0.2em] rounded-2xl transition-all shadow-[0_0_30px_rgba(236,72,153,0.4)] w-full sm:w-auto relative overflow-hidden group/btn">
                         <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.3)_50%,transparent_75%)] bg-[length:250%_250%] animate-[shimmer_2s_infinite]" />
                         <span className="relative z-10 flex items-center gap-3 drop-shadow-md">
                             Naina Ki Website Dekho <ArrowRight size={20} className="group-hover/btn:translate-x-1 transition-transform" />
                         </span>
-                    </TransitionLink>
+                    </a>
                 </div>
             </div>
           </div>
