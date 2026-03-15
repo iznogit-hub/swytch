@@ -100,21 +100,21 @@ export default function DossierPage() {
           play("click");
           try {
               await updateDoc(doc(db, "users", user.uid), { avatar: skin.src });
-              toast.success(`IDENTITY EQUIPPED // ${skin.name.toUpperCase()} ACTIVE`);
+              toast.success(`AVATAR SET HO GAYA // ${skin.name.toUpperCase()} ACTIVE`);
               setSelectedSkin(skin);
           } catch (e) {
-              toast.error("EQUIP FAILED // SYSTEM ERROR");
+              toast.error("SET NAHI HUA // SYSTEM ERROR");
           }
           return;
       }
 
       if (credits < skin.cost) {
           play("error");
-          toast.error(`INSUFFICIENT CREDITS // LOAD WALLET IN ARMORY`);
+          toast.error(`COINS KAM HAIN // PEHLE WALLET MEIN ADD KARO`);
           return;
       }
 
-      if (!confirm(`AUTHORIZE TRANSFER // UNLOCK ${skin.name.toUpperCase()} FOR ${skin.cost} CREDITS?`)) return;
+      if (!confirm(`CONFIRM KARO // ${skin.cost} CREDITS DEKAR ${skin.name.toUpperCase()} UNLOCK KAREIN?`)) return;
 
       setBuyingId(skin.id);
       play("kaching");
@@ -125,10 +125,10 @@ export default function DossierPage() {
               inventory: arrayUnion({ itemId: skin.id, name: skin.name, purchasedAt: new Date().toISOString() }),
               avatar: skin.src
           });
-          toast.success(`ACQUISITION COMPLETE // ${skin.name.toUpperCase()} UNLOCKED`);
+          toast.success(`PURCHASE SUCCESSFUL // ${skin.name.toUpperCase()} MIL GAYA`);
           setSelectedSkin(skin);
       } catch (e) {
-          toast.error("TRANSACTION ABORTED");
+          toast.error("PAYMENT CANCEL HO GAYA");
       } finally {
           setBuyingId(null);
       }
@@ -141,15 +141,15 @@ export default function DossierPage() {
   };
 
   const handleBindInstagram = async () => {
-      if (!igHandle.startsWith("@")) return toast.error("INVALID FORMAT // MUST START WITH @");
+      if (!igHandle.startsWith("@")) return toast.error("GALAT FORMAT // @ SE START HONA CHAHIYE");
       if (!user) return;
       setIsBinding(true);
       play("click");
       try {
           await updateDoc(doc(db, "users", user.uid), { instagramHandle: igHandle });
-          toast.success("DIGITAL FOOTPRINT LINKED");
+          toast.success("INSTAGRAM LINK HO GAYA");
           play("success");
-      } catch (e) { toast.error("BINDING FAILED"); } 
+      } catch (e) { toast.error("LINK NAHI HO PAYA"); } 
       finally { setIsBinding(false); }
   };
 
@@ -158,9 +158,9 @@ export default function DossierPage() {
      play("click");
      try {
         await updateDoc(doc(db, "users", user.uid), { username: newUsername.trim().toUpperCase() });
-        toast.success("ALIAS UPDATED");
+        toast.success("NAAM UPDATE HO GAYA");
         setShowNameEdit(false);
-     } catch (e) { toast.error("UPDATE FAILED"); }
+     } catch (e) { toast.error("UPDATE NAHI HUA"); }
   };
 
   if (!userData) return null;
@@ -189,8 +189,8 @@ export default function DossierPage() {
               <ArrowLeft size={18} className="text-neutral-500 group-hover:text-cyan-400 transition-colors" />
             </div>
             <div>
-              <HackerText text="OPERATIVE_DOSSIER" className="text-xl font-black italic tracking-widest text-white uppercase font-orbitron drop-shadow-md" />
-              <div className="text-[9px] font-mono text-cyan-500 uppercase tracking-[0.3em] mt-0.5">Classified Identity Archive</div>
+              <HackerText text="USER_PROFILE" className="text-xl font-black italic tracking-widest text-white uppercase font-orbitron drop-shadow-md" />
+              <div className="text-[9px] font-mono text-cyan-500 uppercase tracking-[0.3em] mt-0.5">Apki Saari Details</div>
             </div>
           </TransitionLink>
 
@@ -198,14 +198,14 @@ export default function DossierPage() {
             <div className="flex items-center gap-3 bg-cyan-950/30 border border-cyan-500/30 px-5 py-2.5 rounded-xl shadow-[0_0_20px_rgba(6,182,212,0.15)]">
               <Coins size={16} className="text-cyan-400 animate-pulse" />
               <div>
-                <div className="text-[9px] font-mono text-cyan-500 uppercase tracking-widest">Network Capital</div>
+                <div className="text-[9px] font-mono text-cyan-500 uppercase tracking-widest">Apke Coins</div>
                 <div className="text-lg font-black italic text-cyan-400 tabular-nums leading-none drop-shadow-[0_0_5px_rgba(34,211,238,0.5)]">{credits.toLocaleString()} CR</div>
               </div>
             </div>
             <div className="flex items-center gap-3 bg-black/50 backdrop-blur-md border border-white/10 px-5 py-2.5 rounded-xl hover:border-white/30 transition-colors">
               <ScanFace size={16} className="text-neutral-400" />
               <div>
-                <div className="text-[9px] font-mono text-neutral-500 uppercase tracking-widest">Identities</div>
+                <div className="text-[9px] font-mono text-neutral-500 uppercase tracking-widest">Avatars</div>
                 <div className="text-lg font-black italic text-white leading-none">{ownedCount}<span className="text-sm text-neutral-600">/{totalSkins}</span></div>
               </div>
             </div>
@@ -215,10 +215,10 @@ export default function DossierPage() {
         {/* Tabs */}
         <div className="flex border-t border-cyan-500/20">
           <button onClick={() => setActiveTab("ARCHIVE")} className={cn("flex-1 py-4 text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2", activeTab === "ARCHIVE" ? "bg-cyan-950/40 text-cyan-400 border-b-2 border-cyan-400 shadow-[inset_0_-10px_20px_rgba(6,182,212,0.1)]" : "text-neutral-500 hover:text-white hover:bg-white/5")}>
-            <UserCog size={16} /> Identity Vault
+            <UserCog size={16} /> Avatar Store
           </button>
           <button onClick={() => setActiveTab("INFRASTRUCTURE")} className={cn("flex-1 py-4 text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2", activeTab === "INFRASTRUCTURE" ? "bg-blue-950/40 text-blue-400 border-b-2 border-blue-400 shadow-[inset_0_-10px_20px_rgba(59,130,246,0.1)]" : "text-neutral-500 hover:text-white hover:bg-white/5")}>
-            <Globe size={16} /> Security & Uplinks
+            <Globe size={16} /> Settings & Security
           </button>
         </div>
       </header>
@@ -263,7 +263,7 @@ export default function DossierPage() {
               {/* Clearance Badge */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-black/80 backdrop-blur-md border border-cyan-500/30 rounded-full mb-4 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
                 <Crown size={12} className={tier === "sovereign" ? "text-yellow-400 drop-shadow-[0_0_5px_rgba(234,179,8,0.8)]" : "text-cyan-400 drop-shadow-[0_0_5px_rgba(34,211,238,0.8)]"} />
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-100/80">{tier} Clearance</span>
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-100/80">{tier} Level</span>
               </div>
 
               {/* Identity Info */}
@@ -276,21 +276,21 @@ export default function DossierPage() {
                 onClick={() => { setNewUsername(username); setShowNameEdit(true); play("click"); }}
                 className="w-full h-14 bg-black/50 backdrop-blur-md border border-cyan-500/30 hover:bg-cyan-900/40 hover:border-cyan-400 text-cyan-400 hover:text-white text-xs font-black uppercase tracking-widest rounded-xl transition-all shadow-[0_0_20px_rgba(6,182,212,0.1)] group"
               >
-                <Pencil size={14} className="mr-2 text-cyan-500 group-hover:text-white transition-colors" /> Rewrite Alias
+                <Pencil size={14} className="mr-2 text-cyan-500 group-hover:text-white transition-colors" /> Naam Badlo (Edit)
               </Button>
             </div>
 
             {/* Tactical Stats Footer */}
             <div className="grid grid-cols-2 divide-x divide-cyan-500/20 border-t border-cyan-500/30 bg-black/80 backdrop-blur-xl">
               <div className="p-5 text-center">
-                <span className="block text-[9px] font-mono text-cyan-500/70 uppercase tracking-widest mb-1.5">Architecture</span>
+                <span className="block text-[9px] font-mono text-cyan-500/70 uppercase tracking-widest mb-1.5">Status</span>
                 <span className="text-sm font-black text-emerald-400 flex items-center justify-center gap-1.5 drop-shadow-[0_0_5px_rgba(16,185,129,0.5)]">
                   <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_#10b981]"/> ACTIVE
                 </span>
               </div>
               <div className="p-5 text-center">
-                <span className="block text-[9px] font-mono text-cyan-500/70 uppercase tracking-widest mb-1.5">Payloads</span>
-                <span className="text-sm font-black text-white italic drop-shadow-md">{userData?.deployment?.selectedAddons?.length || 0} MODS</span>
+                <span className="block text-[9px] font-mono text-cyan-500/70 uppercase tracking-widest mb-1.5">Features</span>
+                <span className="text-sm font-black text-white italic drop-shadow-md">{userData?.deployment?.selectedAddons?.length || 0} ADD-ONS</span>
               </div>
             </div>
           </div>
@@ -302,11 +302,11 @@ export default function DossierPage() {
             <>
               <div className="p-8 border-b border-cyan-500/20 flex items-center justify-between bg-black/40">
                 <div>
-                   <HackerText text="Black Market Archive" className="text-3xl font-black italic uppercase text-white font-orbitron drop-shadow-md" />
-                   <p className="text-[10px] font-mono text-cyan-400/80 mt-2 uppercase tracking-widest">Acquire High-Value Network Indicators</p>
+                   <HackerText text="Avatar Archive" className="text-3xl font-black italic uppercase text-white font-orbitron drop-shadow-md" />
+                   <p className="text-[10px] font-mono text-cyan-400/80 mt-2 uppercase tracking-widest">Naye aur Premium Avatars Khareedo</p>
                 </div>
                 <div className="hidden sm:flex items-center gap-2 text-cyan-400 text-[10px] font-mono uppercase tracking-widest bg-cyan-950/30 px-3 py-1.5 rounded border border-cyan-500/30">
-                  <Fingerprint size={14} /> Encrypted Connection
+                  <Fingerprint size={14} /> Safe Connection
                 </div>
               </div>
 
@@ -365,10 +365,10 @@ export default function DossierPage() {
                                 <h3 className="text-sm font-black italic uppercase mb-2 tracking-wider text-white truncate">{skin.name}</h3>
                                 
                                 {isBuying ? (
-                                  <div className="text-cyan-400 font-black animate-pulse text-[10px] tracking-widest uppercase">Decrypting...</div>
+                                  <div className="text-cyan-400 font-black animate-pulse text-[10px] tracking-widest uppercase">Unlock Ho Raha Hai...</div>
                                 ) : isOwned ? (
                                   <div className={cn("font-bold text-[10px] uppercase tracking-widest transition-colors", isEquipped ? "text-emerald-400 drop-shadow-[0_0_5px_rgba(16,185,129,0.5)]" : "text-cyan-500/70 group-hover:text-cyan-300")}>
-                                    {isEquipped ? "Deployed Node" : "Click to Initialize"}
+                                    {isEquipped ? "Active Hai" : "Click Karke Lagao"}
                                   </div>
                                 ) : (
                                   <div className={cn("text-xs font-black italic flex items-center justify-center gap-1.5", isAffordable ? "text-cyan-400 drop-shadow-[0_0_5px_rgba(34,211,238,0.5)]" : "text-red-500")}>
@@ -387,8 +387,8 @@ export default function DossierPage() {
 
           {activeTab === "INFRASTRUCTURE" && (
             <div className="p-8 md:p-12 flex-1 flex flex-col max-w-4xl">
-              <HackerText text="Core_Infrastructure" className="text-3xl font-black italic uppercase text-white font-orbitron mb-2 drop-shadow-md" />
-              <p className="text-xs font-mono text-cyan-500/70 uppercase tracking-widest mb-12">Manage digital footprint and session security.</p>
+              <HackerText text="Main_Settings" className="text-3xl font-black italic uppercase text-white font-orbitron mb-2 drop-shadow-md" />
+              <p className="text-xs font-mono text-cyan-500/70 uppercase tracking-widest mb-12">Apna Instagram link karo aur account safe rakho.</p>
 
               <div className="space-y-8">
                 {/* Instagram Bind */}
@@ -400,9 +400,9 @@ export default function DossierPage() {
                     </div>
                     <div className="flex-1 w-full">
                       <label className="block text-sm font-black italic text-white uppercase tracking-widest mb-1">
-                        Link Social Mainframe
+                        Instagram Connect Karo
                       </label>
-                      <p className="text-[10px] font-mono text-neutral-400 mb-5 uppercase tracking-wider">Bind Instagram for network verification & syndicate credibility.</p>
+                      <p className="text-[10px] font-mono text-neutral-400 mb-5 uppercase tracking-wider">Verification aur trust ke liye apna Instagram account link karo.</p>
                       
                       <div className="flex gap-3">
                         <Input 
@@ -418,13 +418,13 @@ export default function DossierPage() {
                               disabled={isBinding}
                               className="h-14 px-8 text-xs font-black italic bg-cyan-600 hover:bg-cyan-500 text-black uppercase tracking-widest rounded-xl shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all"
                             >
-                              {isBinding ? "SYNCING..." : "INITIALIZE"}
+                              {isBinding ? "LINK HO RAHA HAI..." : "LINK KARO"}
                             </Button>
                         )}
                       </div>
                       {(userData as any)?.instagramHandle && (
                         <p className="mt-4 text-emerald-400 font-mono text-[10px] flex items-center gap-2 uppercase tracking-widest drop-shadow-[0_0_5px_rgba(16,185,129,0.5)]">
-                          <CheckCircle2 size={14} /> Verified Node: {(userData as any).instagramHandle}
+                          <CheckCircle2 size={14} /> Verified Account: {(userData as any).instagramHandle}
                         </p>
                       )}
                     </div>
@@ -438,7 +438,7 @@ export default function DossierPage() {
                   variant="ghost"
                   className="w-full h-16 text-xs font-black italic uppercase tracking-[0.2em] text-red-500 hover:text-white hover:bg-red-600 border border-red-900/40 rounded-2xl transition-all shadow-[0_0_20px_rgba(239,68,68,0.1)] hover:shadow-[0_0_40px_rgba(239,68,68,0.4)]"
                 >
-                  <LogOut size={18} className="mr-3" /> Sever Secure Session
+                  <LogOut size={18} className="mr-3" /> Log Out (Exit)
                 </Button>
               </div>
             </div>
@@ -457,26 +457,26 @@ export default function DossierPage() {
 
             <div className="flex items-center gap-3 mb-6 border-b border-cyan-500/20 pb-4 relative z-10">
               <Terminal className="text-cyan-400 drop-shadow-[0_0_5px_rgba(34,211,238,0.5)]" size={20} />
-              <span className="font-mono text-xs text-cyan-500/80 uppercase tracking-widest">System Override</span>
+              <span className="font-mono text-xs text-cyan-500/80 uppercase tracking-widest">Update Details</span>
             </div>
             
-            <HackerText text="UPDATE_ALIAS" className="text-2xl font-black italic uppercase text-white mb-2 relative z-10 font-orbitron" />
-            <p className="text-[10px] font-mono text-neutral-400 mb-6 uppercase tracking-widest relative z-10">Enter new designation for global tracking.</p>
+            <HackerText text="NAAM_BADLO" className="text-2xl font-black italic uppercase text-white mb-2 relative z-10 font-orbitron" />
+            <p className="text-[10px] font-mono text-neutral-400 mb-6 uppercase tracking-widest relative z-10">Platform ke liye apna naya naam likho.</p>
             
             <Input 
               value={newUsername} 
               onChange={(e) => setNewUsername(e.target.value.toUpperCase())} 
               className="relative z-10 h-14 text-lg bg-black/50 border-cyan-500/40 focus:border-cyan-400 font-black uppercase tracking-widest rounded-xl text-cyan-400 mb-8 shadow-inner"
-              placeholder="NEW ALIAS"
+              placeholder="NAYA NAAM"
               autoFocus
             />
             
             <div className="flex gap-3 relative z-10">
               <Button onClick={() => setShowNameEdit(false)} variant="ghost" className="flex-1 h-14 text-xs font-black tracking-widest text-neutral-500 hover:text-white hover:bg-white/10 uppercase rounded-xl border border-transparent hover:border-white/20 transition-all">
-                Abort
+                Cancel
               </Button>
               <Button onClick={handleNameUpdate} className="flex-[2] h-14 text-xs font-black italic tracking-widest bg-cyan-600 hover:bg-cyan-500 text-black uppercase rounded-xl shadow-[0_0_30px_rgba(6,182,212,0.4)] transition-all">
-                Execute
+                Save Karo
               </Button>
             </div>
           </div>
@@ -489,15 +489,15 @@ export default function DossierPage() {
             {Array(10).fill("").map((_, i) => (
                 <div key={i} className="flex items-center gap-8 mx-8">
                     <span className="text-sm font-black italic text-cyan-400 uppercase tracking-widest drop-shadow-[0_0_5px_rgba(34,211,238,0.8)]">
-                        IDENTITY ARCHIVE SECURE
+                        ACCOUNT BILKUL SAFE HAI
                     </span>
                     <Zap size={16} className="text-blue-500" />
                     <span className="text-sm font-mono text-white/60">
-                        NETWORK CLEARANCE VALID
+                        SYSTEM CHECK PHOORA HUA
                     </span>
                     <Skull size={16} className="text-cyan-700" />
                     <span className="text-sm font-black italic text-white uppercase tracking-widest">
-                        DOSSIER SYNCHRONIZED
+                        SAB KUCH SYNC HO GAYA
                     </span>
                     <Flame size={16} className="text-cyan-400" />
                 </div>

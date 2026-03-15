@@ -3,333 +3,333 @@ import { Bot, Box, Camera, CloudLightning, Coffee, Droplets, Film, Gamepad2, Gem
 export const NICHE_DATA: Record<string, any> = {
   // --- THE HIGH-TICKET TECH CORE ---
   tech: { 
-    label: "Indie SaaS & Tools", 
+    label: "SaaS & AI Tools", 
     category: "Software / AI / Startups",
     videoSrc: "/videos/tech.mp4",
     icon: CloudLightning, 
     textColor: "text-cyan-500",
     borderColor: "border-cyan-500/50",
     glowColor: "bg-cyan-600",
-    description: "High-performance infrastructure optimized for recurring revenue and software subscriptions.",
-    features: ["Waitlist Capture", "Pricing Tiers UI", "Terminal Aesthetics", "Feature Matrices"],
+    description: "High-speed setup aapke software aur subscriptions bechne ke liye.",
+    features: ["Waitlist Banao", "Pricing Plans UI", "Hacker Terminal Look", "Feature List"],
     basePrice: 19999,
     addons: [
-      { id: "stripe_billing", name: "Stripe/Razorpay Subscription API", price: 4999 },
-      { id: "firebase_auth", name: "User Auth & Database Setup", price: 6999 }
+      { id: "stripe_billing", name: "Stripe/Razorpay Payments", price: 4999 },
+      { id: "firebase_auth", name: "Login & Database Setup", price: 6999 }
     ]
   },
   ai_agency: { 
-    label: "AI Automation Agency", 
-    category: "B2B / Consulting / Tech",
+    label: "AI Agency", 
+    category: "B2B / Tech / Consulting",
     videoSrc: "/videos/ai_agency.mp4",
     icon: Bot, 
     textColor: "text-emerald-500",
     borderColor: "border-emerald-500/50",
     glowColor: "bg-emerald-600",
-    description: "Command center for prompt engineers selling high-ticket AI workflow integrations.",
-    features: ["ROI Calculators", "Zapier/Make Embeds", "Matrix Green Styling", "Case Study Layouts"],
+    description: "Apni AI automation services aur high-ticket clients manage karne ka command center.",
+    features: ["ROI Calculator", "Zapier Integrations", "Matrix Green Vibe", "Case Studies"],
     basePrice: 19999,
     addons: [
-      { id: "zapier_crm", name: "Zapier/Make CRM Automation", price: 3499 },
-      { id: "custom_bot", name: "Custom Trained AI Chatbot Widget", price: 7999 }
+      { id: "zapier_crm", name: "Zapier CRM Automation", price: 3499 },
+      { id: "custom_bot", name: "Apna Custom AI Chatbot", price: 7999 }
     ]
   },
   unreal_artist: { 
-    label: "3D & Unreal Engine", 
-    category: "Freelance / Metaverse / Design",
+    label: "3D & Unreal Artists", 
+    category: "Freelance / 3D Design",
     videoSrc: "/videos/unreal_artist.mp4",
     icon: Box, 
     textColor: "text-blue-500",
     borderColor: "border-blue-500/50",
     glowColor: "bg-blue-600",
-    description: "Flawless, invisible UI designed to let heavy 3D renders and MP4 turntables dominate the screen.",
-    features: ["Heavy Media Optimization", "Pure Black Backgrounds", "Commission Status UI", "Client Rosters"],
+    description: "Clean aur invisible UI taaki aapke heavy 3D renders aur videos mast dikhein.",
+    features: ["Fast Media Loading", "Pure Black Background", "Commission Status", "Client List"],
     basePrice: 17999,
     addons: [
-      { id: "webgl_viewer", name: "Interactive WebGL 3D Viewer", price: 12999 },
-      { id: "web3_gallery", name: "Web3 NFT Token-Gated VIP Gallery", price: 8999 }
+      { id: "webgl_viewer", name: "Interactive 3D Viewer", price: 12999 },
+      { id: "web3_gallery", name: "Web3 VIP Gallery", price: 8999 }
     ]
   },
 
   // --- THE CREATOR & INFLUENCER ECONOMY ---
   ugc: { 
-    label: "UGC Creators", 
-    category: "Media Kits / TikTok / Reels",
+    label: "Content Creators", 
+    category: "Media Kits / Insta Reels",
     videoSrc: "/videos/ugc.mp4",
     icon: Camera, 
     textColor: "text-rose-500",
     borderColor: "border-rose-500/50",
     glowColor: "bg-rose-600",
-    description: "Dynamic digital portfolios designed to secure high-paying brand sponsorships effortlessly.",
-    features: ["Live Social Feeds", "Follower Demographics", "Rate Card Modules", "Brand Trust Badges"],
+    description: "Brands ko impress karne aur high-paying sponsorships paane ke liye digital portfolio.",
+    features: ["Live Insta Feed", "Follower Stats", "Apna Rate Card", "Brand Trust Badges"],
     basePrice: 7999,
     addons: [
-      { id: "auto_booking", name: "Automated Calendly Routing", price: 2499 },
-      { id: "brand_crm", name: "Brand Inquiry CRM Dashboard", price: 3999 }
+      { id: "auto_booking", name: "Calendly Auto-Booking", price: 2499 },
+      { id: "brand_crm", name: "Brand Deals CRM", price: 3999 }
     ]
   },
   vtuber: { 
-    label: "VTubers & Streamers", 
-    category: "Twitch / Anime / Lore",
+    label: "Streamers & VTubers", 
+    category: "Twitch / YouTube Gaming",
     videoSrc: "/videos/vtuber.mp4",
     icon: MonitorPlay, 
     textColor: "text-fuchsia-500",
     borderColor: "border-fuchsia-500/50",
     glowColor: "bg-fuchsia-600",
-    description: "Centralized lore hubs with neon-drenched layouts for the next generation of live streamers.",
-    features: ["Schedule Embeds", "Donation Routing", "Character Lore Cards", "Twitch Integrations"],
+    description: "Neon style website aapke live streams aur gaming lore ke liye.",
+    features: ["Stream Schedule", "Donation Links", "Character Story Cards", "Twitch Setup"],
     basePrice: 8999,
     addons: [
-      { id: "twitch_api", name: "Live Twitch Status Sync API", price: 2999 },
-      { id: "mini_game", name: "Browser-based Lore Mini-Game", price: 8999 }
+      { id: "twitch_api", name: "Live Twitch Status Sync", price: 2999 },
+      { id: "mini_game", name: "Website Mini-Game", price: 8999 }
     ]
   },
   notion_creator: { 
-    label: "Notion & Digital Products", 
-    category: "Productivity / Gumroad / Assets",
+    label: "Digital Products & Notion", 
+    category: "Gumroad / Templates",
     videoSrc: "/videos/notion_creator.mp4",
     icon: LayoutTemplate, 
     textColor: "text-zinc-300",
     borderColor: "border-zinc-500/50",
     glowColor: "bg-zinc-600",
-    description: "Ultra-minimalist storefronts for creators selling digital workspaces, planners, and templates.",
-    features: ["Gumroad Integration", "Bento Box Grids", "Soft Shadow Styling", "FAQ Accordions"],
+    description: "Simple aur clean store aapke templates aur digital products bechne ke liye.",
+    features: ["Gumroad Setup", "Bento Grid Layout", "Clean Minimal Style", "FAQ Section"],
     basePrice: 8999,
     addons: [
-      { id: "gumroad_sync", name: "Gumroad API Inventory Sync", price: 1999 },
-      { id: "email_auto", name: "Automated Email Drip Sequence Link", price: 2499 }
+      { id: "gumroad_sync", name: "Gumroad Inventory Sync", price: 1999 },
+      { id: "email_auto", name: "Auto Email Setup", price: 2499 }
     ]
   },
   meme_merch: { 
-    label: "Meme Brand Merch", 
-    category: "Theme Pages / Drops / Hype",
+    label: "Meme Pages Merch", 
+    category: "Insta Pages / Merch",
     videoSrc: "/videos/meme_merch.mp4",
     icon: Smile, 
     textColor: "text-yellow-400",
     borderColor: "border-yellow-400/50",
     glowColor: "bg-yellow-500",
-    description: "High-chaos, high-conversion drop sites for massive Instagram and X theme pages.",
-    features: ["Drop Countdowns", "Sold-Out Overlays", "Internet-Core Fonts", "Fast UPI Checkouts"],
+    description: "High-speed website aapke meme page ki merch drops aur hype ke liye.",
+    features: ["Drop Countdown", "Sold-Out Tags", "Meme Style Fonts", "Fast UPI Checkout"],
     basePrice: 14999,
     addons: [
-      { id: "shopify_headless", name: "Shopify Headless Backend Sync", price: 8999 },
-      { id: "dropship_api", name: "Print-on-Demand API Routing", price: 4999 }
+      { id: "shopify_headless", name: "Shopify Backend Sync", price: 8999 },
+      { id: "dropship_api", name: "Print-on-Demand Setup", price: 4999 }
     ]
   },
 
   // --- THE AESTHETIC COMMERCE & FASHION ---
   streetwear: { 
-    label: "Streetwear Drops", 
-    category: "Apparel / Bootleg / Hype",
+    label: "Streetwear Clothing", 
+    category: "Fashion / Clothing",
     videoSrc: "/videos/streetwear.mp4",
     icon: Shirt, 
     textColor: "text-zinc-500",
     borderColor: "border-zinc-500/50",
     glowColor: "bg-zinc-600",
-    description: "Brutalist e-commerce structures built to handle massive traffic spikes during limited drops.",
-    features: ["Anti-Design UI", "Lookbook Galleries", "Password Protected Presales", "Size Guides"],
+    description: "Cool aesthetic website jo limited clothing drops ke time heavy traffic sambhal sake.",
+    features: ["Edgy UI Design", "Lookbook Gallery", "Password Wali Presale", "Size Guide"],
     basePrice: 19999,
     addons: [
-      { id: "sms_alerts", name: "SMS Drop Countdown Integrations", price: 3999 },
-      { id: "password_gate", name: "VIP Password-Protected Presale Auth", price: 4999 }
+      { id: "sms_alerts", name: "SMS Alert System", price: 3999 },
+      { id: "password_gate", name: "VIP Password Entry", price: 4999 }
     ]
   },
   y2k_thrift: { 
-    label: "Upcycled & Y2K Thrift", 
-    category: "Vintage / 1-of-1 / Fashion",
+    label: "Thrift Store (Y2K)", 
+    category: "Thrift / Vintage Fashion",
     videoSrc: "/images/y2k_thrift.mp4",
     icon: Recycle, 
     textColor: "text-lime-400",
     borderColor: "border-lime-400/50",
     glowColor: "bg-lime-500",
-    description: "Nostalgic, highly visual grids optimized for selling 1-of-1 reworked vintage pieces.",
-    features: ["Chrome 3D Accents", "Measurements UI", "Instagram Sync", "Bratz-Core Colors"],
+    description: "Retro style grids aapke unique thrift aur vintage kapde bechne ke liye.",
+    features: ["Retro 3D Look", "Size Measurements", "Insta Feed Sync", "Y2K Colors"],
     basePrice: 14999,
     addons: [
-      { id: "ig_shop_sync", name: "Instagram Shop Feed Sync", price: 2999 },
-      { id: "upi_direct", name: "Custom Direct UPI Payment Flow", price: 3499 }
+      { id: "ig_shop_sync", name: "Insta Shop Feed API", price: 2999 },
+      { id: "upi_direct", name: "Direct UPI Payments", price: 3499 }
     ]
   },
   sneaker_custom: { 
-    label: "Sneaker Customizers", 
-    category: "Art / Rugs / Hypebeast",
+    label: "Custom Sneakers", 
+    category: "Sneaker Art / Hype",
     videoSrc: "/videos/sneaker_custom.mp4",
     icon: Sparkles, 
     textColor: "text-orange-500",
     borderColor: "border-orange-500/50",
     glowColor: "bg-orange-600",
-    description: "Sleek gallery layouts to showcase intricate commission work and capture high-end client requests.",
-    features: ["Before/After Sliders", "Commission Intake Forms", "High-Res Zoom", "Hype Gallery Styling"],
+    description: "Premium gallery layout aapke custom sneakers dikhane aur high-end orders lene ke liye.",
+    features: ["Before/After Slider", "Custom Order Forms", "High-Res Photos", "Hypebeast Style"],
     basePrice: 14999,
     addons: [
-      { id: "3d_configurator", name: "3D Sneaker Color Configurator", price: 14999 },
-      { id: "vip_request", name: "Multi-Step High-Ticket Quote Form", price: 1999 }
+      { id: "3d_configurator", name: "3D Sneaker Color Picker", price: 14999 },
+      { id: "vip_request", name: "Premium Quote Form", price: 1999 }
     ]
   },
   sneaker_restore: { 
-    label: "Sneaker Restoration", 
-    category: "Local / Cleaning / Streetwear",
+    label: "Sneaker Cleaning", 
+    category: "Cleaning Service",
     videoSrc: "/videos/sneaker_restore.mp4",
     icon: Droplets, 
     textColor: "text-cyan-400",
     borderColor: "border-cyan-400/50",
     glowColor: "bg-cyan-500",
-    description: "Trust-building service pages routing local clients to drop off premium footwear.",
-    features: ["Service Tiers", "Proof of Work Sliders", "WhatsApp Routing", "Location Drops"],
+    description: "Professional website taaki local log aapse premium shoes clean karwayein.",
+    features: ["Cleaning Packages", "Proof of Work", "Direct WhatsApp Chat", "Location Details"],
     basePrice: 11999,
     addons: [
-      { id: "whatsapp_bot", name: "Automated WhatsApp Intake Bot", price: 2999 },
-      { id: "shipping_label", name: "Auto-Generate Shipping Labels API", price: 5999 }
+      { id: "whatsapp_bot", name: "WhatsApp Auto-Bot", price: 2999 },
+      { id: "shipping_label", name: "Auto Shipping Labels", price: 5999 }
     ]
   },
 
   // --- SUBCULTURE & ART ---
   tattoo: { 
-    label: "Cybersigil Tattoos", 
-    category: "Ink / Fine Line / Studio",
+    label: "Tattoo Artists", 
+    category: "Tattoo / Studio",
     videoSrc: "/videos/tattoo.mp4",
     icon: PenTool, 
     textColor: "text-red-500",
     borderColor: "border-red-500/50",
     glowColor: "bg-red-600",
-    description: "Edgy, underground digital booking systems for private studio artists.",
-    features: ["Flash Claim Grids", "Waiver Integrations", "Deposit Lock-ins", "Gothic Typography"],
+    description: "Cool underground vibe wali website aapki tattoo bookings manage karne ke liye.",
+    features: ["Flash Designs", "Digital Waivers", "Advance Deposit System", "Dark/Gothic Fonts"],
     basePrice: 11999,
     addons: [
-      { id: "acuity_sync", name: "Acuity/Square Calendar API Sync", price: 2499 },
-      { id: "deposit_gateway", name: "Non-Refundable Deposit Gateway", price: 3999 }
+      { id: "acuity_sync", name: "Calendar Sync System", price: 2499 },
+      { id: "deposit_gateway", name: "Deposit Payment Gateway", price: 3999 }
     ]
   },
   tooth_gem: { 
-    label: "Tooth Gems & Jewelry", 
-    category: "Pop-ups / Beauty / Techs",
+    label: "Tooth Gems & Beauty", 
+    category: "Pop-ups / Beauty",
     videoSrc: "/videos/tooth_gem.mp4",
     icon: Gem, 
     textColor: "text-sky-400",
     borderColor: "border-sky-400/50",
     glowColor: "bg-sky-500",
-    description: "Clinical yet highly aesthetic booking funnels for pop-up beauty services.",
-    features: ["Aftercare Downloads", "Pop-up Schedules", "Liquid Chrome UI", "Hygiene Badges"],
+    description: "Aesthetic aur clean website aapki beauty aur gem services book karne ke liye.",
+    features: ["Aftercare Guide", "Pop-up Timing", "Liquid Chrome Design", "Hygiene Badges"],
     basePrice: 9999,
     addons: [
-      { id: "popup_map", name: "Dynamic Pop-Up Location Map", price: 2499 },
-      { id: "digital_waiver", name: "E-Signature Digital Waiver Flow", price: 1999 }
+      { id: "popup_map", name: "Live Pop-Up Map", price: 2499 },
+      { id: "digital_waiver", name: "Digital Signature Waiver", price: 1999 }
     ]
   },
   tarot: { 
-    label: "Tarot & Crystals", 
-    category: "WitchTok / Astrology / Healing",
+    label: "Tarot & Astrology", 
+    category: "Astrology / Healing",
     videoSrc: "/videos/tarot.mp4",
     icon: Moon, 
     textColor: "text-violet-500",
     borderColor: "border-violet-500/50",
     glowColor: "bg-violet-600",
-    description: "Ethereal, high-trust platforms for booking spiritual consultations and selling physical goods.",
-    features: ["Booking Calendars", "Whimsigoth Styling", "Testimonial Carousels", "Digital Delivery"],
+    description: "Trustworthy website aapki tarot readings book karne aur crystals bechne ke liye.",
+    features: ["Booking Calendar", "Mystical Design", "Client Reviews", "Digital Delivery"],
     basePrice: 9999,
     addons: [
-      { id: "horoscope_api", name: "Daily Horoscope API Integration", price: 3499 },
-      { id: "zoom_auto", name: "Auto-generate Zoom Meeting Links", price: 2999 }
+      { id: "horoscope_api", name: "Daily Horoscope API", price: 3499 },
+      { id: "zoom_auto", name: "Auto Zoom Links", price: 2999 }
     ]
   },
 
   // --- LOCAL POP-UPS & HARDWARE ---
   boba: { 
-    label: "Matcha & Boba Pop-ups", 
-    category: "Food / Trucks / Cafes",
+    label: "Cafe & Boba Trucks", 
+    category: "Food / Cafe / Pop-up",
     videoSrc: "/videos/boba.mp4",
     icon: Coffee, 
     textColor: "text-green-400",
     borderColor: "border-green-400/50",
     glowColor: "bg-green-500",
-    description: "Appetite-inducing, mobile-first menus designed to drive immediate foot traffic.",
-    features: ["Live Location Tracking", "Menu Categorization", "Kawaii Animations", "Delivery Links"],
+    description: "Mobile-friendly menu website jo aapke cafe ya truck par aur customers laaye.",
+    features: ["Live Location", "Digital Menu", "Cute Animations", "Delivery App Links"],
     basePrice: 12999,
     addons: [
-      { id: "live_gps", name: "Live GPS Truck Tracker Map", price: 4999 },
-      { id: "pre_order", name: "Skip-the-line Online Ordering System", price: 5999 }
+      { id: "live_gps", name: "Live GPS Map", price: 4999 },
+      { id: "pre_order", name: "Online Pre-Order System", price: 5999 }
     ]
   },
   mech_keyboard: { 
-    label: "Custom Keyboards", 
-    category: "Hardware / Switches / DeskSetups",
+    label: "Mechanical Keyboards", 
+    category: "Hardware / Desk Setup",
     videoSrc: "/videos/mech_keyboard.mp4",
     icon: Keyboard, 
     textColor: "text-teal-400",
     borderColor: "border-teal-400/50",
     glowColor: "bg-teal-500",
-    description: "Niche enthusiast hubs featuring deep-dive component specs and sound test embeddings.",
-    features: ["Audio Embeds", "Part Lists", "Synthwave Styling", "Group Buy Trackers"],
+    description: "Keyboard fans ke liye website jismein parts aur sound tests dikha sako.",
+    features: ["Typing Sound Audio", "Parts List", "Synthwave Vibe", "Group Buy Tracker"],
     basePrice: 14999,
     addons: [
-      { id: "typing_game", name: "Custom Typing Test Web Game", price: 3999 },
-      { id: "group_buy_api", name: "Live Group Buy Progress Bar", price: 2499 }
+      { id: "typing_game", name: "Typing Test Game", price: 3999 },
+      { id: "group_buy_api", name: "Group Buy Progress API", price: 2499 }
     ]
   },
   film_camera: { 
-    label: "Vintage Film Shops", 
-    category: "Photography / Analog / Retail",
+    label: "Vintage Cameras", 
+    category: "Photography / Cameras",
     videoSrc: "/videos/film_camera.mp4",
     icon: Film, 
     textColor: "text-amber-600",
     borderColor: "border-amber-600/50",
     glowColor: "bg-amber-700",
-    description: "Warm, nostalgic e-commerce grids for selling refurbished point-and-shoots and 35mm rolls.",
-    features: ["Condition Ratings", "Analog Color Grading", "Film Stock Guides", "Restock Alerts"],
+    description: "Retro e-commerce site aapke vintage cameras aur film rolls bechne ke liye.",
+    features: ["Camera Condition Rating", "Vintage Design", "Film Guide", "Restock Alerts"],
     basePrice: 12999,
     addons: [
-      { id: "restock_sms", name: "SMS Restock Alert System", price: 2499 },
-      { id: "preset_delivery", name: "Digital Preset Auto-Delivery Auth", price: 1999 }
+      { id: "restock_sms", name: "SMS Restock Alerts", price: 2499 },
+      { id: "preset_delivery", name: "Auto Preset Delivery", price: 1999 }
     ]
   },
 
   // --- ENTERTAINMENT & TEAMS ---
   musician: { 
-    label: "Indie Musicians", 
-    category: "Spotify / Soundcloud / Gigs",
+    label: "Musicians & Artists", 
+    category: "Music / Spotify / Gigs",
     videoSrc: "/videos/musician.mp4",
     icon: Music, 
     textColor: "text-indigo-500",
     borderColor: "border-indigo-500/50",
     glowColor: "bg-indigo-600",
-    description: "Centralized routing hubs to push pre-saves, sell tour tickets, and distribute merch.",
-    features: ["Spotify/Apple Embeds", "Tour Date Maps", "Music Video Hero", "Pre-save Funnels"],
+    description: "Aapke gaane push karne, tickets bechne aur merch dikhane ka main hub.",
+    features: ["Spotify/Apple Music Player", "Tour Dates", "Music Video Banner", "Pre-save Links"],
     basePrice: 7999,
     addons: [
-      { id: "spotify_playback", name: "Spotify Web Playback SDK Sync", price: 2999 },
-      { id: "web3_fanclub", name: "Web3 NFT-Gated Secret Fanclub", price: 8999 }
+      { id: "spotify_playback", name: "Live Spotify Playback", price: 2999 },
+      { id: "web3_fanclub", name: "VIP Secret Fanclub", price: 8999 }
     ]
   },
   esports: { 
-    label: "Esports Clans", 
-    category: "Valorant / BGMI / Orgs",
+    label: "Gaming & Esports", 
+    category: "BGMI / Valorant / Teams",
     videoSrc: "/videos/esports.mp4",
     icon: Gamepad2, 
     textColor: "text-red-600",
     borderColor: "border-red-600/50",
     glowColor: "bg-red-700",
-    description: "Aggressive, stat-heavy portals to secure energy drink sponsorships and manage team rosters.",
-    features: ["Roster Profiles", "Tournament Trophies", "Sponsor Marquees", "Tryout Forms"],
+    description: "Gaming vibe wali website aapki team dikhane aur sponsors laane ke liye.",
+    features: ["Team Profiles", "Trophies & Wins", "Sponsors Section", "Team Tryout Form"],
     basePrice: 14999,
     addons: [
-      { id: "match_ticker", name: "Live Match API Ticker", price: 3999 },
-      { id: "scrim_routing", name: "Automated Scrim Tryout Routing", price: 1999 }
+      { id: "match_ticker", name: "Live Match Updates", price: 3999 },
+      { id: "scrim_routing", name: "Auto Scrim Routing", price: 1999 }
     ]
   },
   kpop_dance: { 
-    label: "K-Pop Dance Crews", 
-    category: "YouTube / Choreography / Events",
+    label: "Dance Crews & Studios", 
+    category: "Dance / YouTube",
     videoSrc: "/videos/kpop_dance.mp4",
     icon: Users, 
     textColor: "text-pink-400",
     borderColor: "border-pink-400/50",
     glowColor: "bg-pink-500",
-    description: "High-energy portfolios built to land corporate bookings and college fest performances.",
-    features: ["YouTube Integration", "Member Bios", "Class Schedules", "Neon Stage Aesthetics"],
+    description: "High-energy portfolio taaki aapko college fests aur events ki bookings milein.",
+    features: ["YouTube Videos Sync", "Crew Members", "Dance Classes", "Neon Stage Look"],
     basePrice: 7999,
     addons: [
-      { id: "youtube_sync", name: "YouTube API Auto-Updating Feed", price: 1999 },
-      { id: "class_gateway", name: "Dance Class Registration Gateway", price: 3499 }
+      { id: "youtube_sync", name: "Auto YouTube Sync", price: 1999 },
+      { id: "class_gateway", name: "Dance Class Booking System", price: 3499 }
     ]
   }
 };

@@ -103,7 +103,7 @@ export default function Dashboard() {
 
   const handleOpenCheckout = (nicheId: string) => {
     if (paymentStatus !== "idle") {
-        const proceed = window.confirm("WARNING: You already have an active website. Buying a new one will replace your current site. Do you want to continue?");
+        const proceed = window.confirm("WARNING: Apki pehle se ek website active hai. Nayi khareedne par purani hat jayegi. Kya aap aage badhna chahte hain?");
         if (!proceed) return;
     }
     play("click");
@@ -137,7 +137,7 @@ export default function Dashboard() {
       startTime: Date.now(),
     });
 
-    toast.success("PAYMENT SUBMITTED", { description: "We are verifying your payment now." });
+    toast.success("PAYMENT BHEJ DIYA", { description: "Hum apka payment verify kar rahe hain." });
   };
 
   const handleSubmitFeedback = async () => {
@@ -148,9 +148,9 @@ export default function Dashboard() {
       await commitFeedback(feedback);
       setFeedback("");
       play("success");
-      toast.success("MESSAGE SENT", { description: "Our team has received your message." });
+      toast.success("MESSAGE BHEJ DIYA", { description: "Humari team ko apka message mil gaya hai." });
     } catch (e) {
-      toast.error("FAILED TO SEND");
+      toast.error("BHEJNE MEIN ERROR AAYA");
     } finally {
       setIsSubmittingFeedback(false);
     }
@@ -159,7 +159,7 @@ export default function Dashboard() {
   if (loading || booting) {
     return (
       <div className="flex h-screen items-center justify-center bg-black font-mono text-cyan-500 text-sm animate-pulse">
-        <Terminal className="mr-2 h-4 w-4" /> INITIATING SYSTEM PROTOCOLS...
+        <Terminal className="mr-2 h-4 w-4" /> SYSTEM LOAD HO RAHA HAI...
       </div>
     );
   }
@@ -185,7 +185,7 @@ export default function Dashboard() {
       <div className="absolute top-6 left-6 z-50 flex items-center gap-4">
         <div className="flex items-center gap-2 px-4 py-2 bg-cyan-600 rounded-md shadow-[0_0_15px_rgba(6,182,212,0.5)] animate-pulse">
             <Radio size={16} className="text-black" />
-            <span className="text-xs font-black tracking-widest text-black">ONLINE</span>
+            <span className="text-xs font-black tracking-widest text-black">LIVE</span>
         </div>
         <div className="px-4 py-2 bg-black/60 backdrop-blur-md rounded-md border border-cyan-500/30 flex items-center gap-2">
             <Users size={16} className="text-cyan-400" />
@@ -200,13 +200,13 @@ export default function Dashboard() {
           <div className="relative z-10 space-y-2">
             <div className="flex items-center gap-2 text-cyan-400">
                 <ShieldCheck size={24} className="fill-cyan-500/20" />
-                <span className="text-xl md:text-2xl font-mono tracking-widest uppercase">{userData?.username || "GUEST_UNIT"}</span>
+                <span className="text-xl md:text-2xl font-mono tracking-widest uppercase">{userData?.username || "GUEST_USER"}</span>
             </div>
             <h1 className="text-5xl md:text-8xl font-black italic uppercase leading-[0.85] tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white to-cyan-700 drop-shadow-xl">
-              Command Center
+              Control Room
             </h1>
             <p className="text-sm md:text-lg font-mono text-cyan-200/60 uppercase tracking-[0.2em] pt-2">
-                Deployment Sector • Alpha Node
+                Main Dashboard Area
             </p>
           </div>
         </div>
@@ -222,16 +222,16 @@ export default function Dashboard() {
             <div className="bg-black/60 border border-white/10 backdrop-blur-md rounded-xl p-6 relative overflow-hidden group hover:border-cyan-500/40 transition-colors">
               <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity" />
               <h3 className="font-bold uppercase tracking-widest text-xs text-cyan-400 mb-4 font-mono flex items-center gap-2">
-                <MessageSquare size={14} /> Direct Comms
+                <MessageSquare size={14} /> Humse Baat Karo
               </h3>
               <textarea 
                 value={feedback}
                 onChange={(e) => setFeedback(e.target.value)}
-                placeholder="Transmit requests or feedback to HQ..."
+                placeholder="Kuch help chahiye ya feedback dena hai toh yahan likho..."
                 className="w-full bg-black/50 backdrop-blur-sm border border-white/10 p-4 text-xs font-mono text-white focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 outline-none h-32 resize-none rounded-lg transition-all"
               />
               <Button onClick={handleSubmitFeedback} disabled={isSubmittingFeedback || !feedback.trim()} className="w-full mt-4 bg-cyan-600/20 border border-cyan-500/50 text-cyan-400 hover:bg-cyan-500 hover:text-black font-black uppercase tracking-widest text-[10px] h-12 rounded-lg transition-all shadow-[0_0_15px_rgba(6,182,212,0.2)]">
-                {isSubmittingFeedback ? <Loader2 className="animate-spin" size={14} /> : <><Send size={14} className="mr-2"/> Transmit</>}
+                {isSubmittingFeedback ? <Loader2 className="animate-spin" size={14} /> : <><Send size={14} className="mr-2"/> Bhejo (Send)</>}
               </Button>
             </div>
           </div>
@@ -249,9 +249,9 @@ export default function Dashboard() {
                     <div className="w-24 h-24 bg-emerald-950/30 border border-emerald-500/50 rounded-3xl flex items-center justify-center mb-8 shadow-[0_0_40px_rgba(16,185,129,0.2)] group hover:scale-105 transition-transform">
                       <CheckCircle2 size={48} className="text-emerald-400 drop-shadow-[0_0_10px_rgba(16,185,129,0.8)]" />
                     </div>
-                    <h2 className="text-4xl md:text-6xl font-black italic text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-400 tracking-tight mb-4 uppercase">Node Online</h2>
+                    <h2 className="text-4xl md:text-6xl font-black italic text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-400 tracking-tight mb-4 uppercase">Website Live Hai</h2>
                     <p className="text-neutral-400 font-mono text-sm max-w-xl mb-10 leading-relaxed uppercase tracking-wider">
-                      Your <span className="text-emerald-400 font-bold">{ownedNicheData.label}</span> protocol has been successfully executed.
+                      Apki <span className="text-emerald-400 font-bold">{ownedNicheData.label}</span> website successfully ready ho gayi hai.
                     </p>
                     <div className="w-full max-w-lg bg-black border border-emerald-500/30 rounded-xl p-5 mb-10 flex items-center justify-between shadow-inner">
                       <div className="flex items-center gap-4 overflow-hidden">
@@ -264,10 +264,10 @@ export default function Dashboard() {
                     </div>
                     <div className="flex flex-col sm:flex-row gap-4 w-full max-w-lg">
                       <a href={userData?.deployment?.vercelUrl} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center h-14 bg-emerald-500 hover:bg-emerald-400 text-black font-black tracking-widest uppercase rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)]">
-                        Access Node <ArrowUpRight size={18} className="ml-2" />
+                        Website Dekho <ArrowUpRight size={18} className="ml-2" />
                       </a>
                       <Link href={`/niche/${ownedNiche}`} className="flex-1 flex items-center justify-center h-14 bg-black/50 backdrop-blur-md border border-emerald-500/30 hover:border-emerald-400 text-emerald-400 font-bold tracking-widest uppercase rounded-xl transition-all">
-                        <Settings size={18} className="mr-2" /> Configure
+                        <Settings size={18} className="mr-2" /> Settings Badlo
                       </Link>
                     </div>
                   </div>
@@ -288,32 +288,32 @@ export default function Dashboard() {
                       <div className="flex-1 text-center md:text-left w-full">
                         <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 rounded-full mb-4 backdrop-blur-sm">
                           {paymentStatus === "pending_verification" ? (
-                            <><AlertTriangle size={12} className="text-yellow-500 animate-pulse" /><span className="text-[10px] font-mono text-yellow-500 uppercase tracking-widest">Awaiting Verification</span></>
+                            <><AlertTriangle size={12} className="text-yellow-500 animate-pulse" /><span className="text-[10px] font-mono text-yellow-500 uppercase tracking-widest">Verification Baaki Hai</span></>
                           ) : (
-                            <><CheckCircle2 size={12} className="text-cyan-500" /><span className="text-[10px] font-mono text-cyan-500 uppercase tracking-widest">Clearance Granted</span></>
+                            <><CheckCircle2 size={12} className="text-cyan-500" /><span className="text-[10px] font-mono text-cyan-500 uppercase tracking-widest">Verification Pura Hua</span></>
                           )}
                         </div>
                         <h2 className="text-4xl md:text-6xl font-black italic uppercase text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-400 leading-none mb-4">{ownedNicheData.label}</h2>
                         <div className="grid grid-cols-2 gap-4 mb-8">
                             <div className="bg-white/5 backdrop-blur-md p-4 border border-white/10 rounded-xl">
-                              <div className="text-[10px] font-mono text-cyan-500/70 uppercase mb-1 flex items-center gap-1"><Diamond size={10}/> Matrix</div>
+                              <div className="text-[10px] font-mono text-cyan-500/70 uppercase mb-1 flex items-center gap-1"><Diamond size={10}/> Type</div>
                               <div className="text-xs font-bold text-white uppercase">{ownedNicheData.category}</div>
                             </div>
                             <div className="bg-white/5 backdrop-blur-md p-4 border border-white/10 rounded-xl">
-                              <div className="text-[10px] font-mono text-cyan-500/70 uppercase mb-1 flex items-center gap-1"><Zap size={10}/> Augments</div>
-                              <div className="text-xs font-bold text-cyan-400 uppercase">{ownedAddons.length} Modules Active</div>
+                              <div className="text-[10px] font-mono text-cyan-500/70 uppercase mb-1 flex items-center gap-1"><Zap size={10}/> Add-ons</div>
+                              <div className="text-xs font-bold text-cyan-400 uppercase">{ownedAddons.length} Features Active</div>
                             </div>
                         </div>
                         {paymentStatus === "verified" ? (
                           <MagneticWrapper>
                               <Link href={`/niche/${ownedNiche}`} className="inline-flex w-full md:w-auto items-center justify-center h-16 px-10 bg-cyan-600 text-black font-black tracking-[0.2em] uppercase shadow-[0_0_30px_rgba(6,182,212,0.4)] hover:bg-cyan-500 transition-all rounded-xl relative overflow-hidden">
                                 <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.3)_50%,transparent_75%)] bg-[length:250%_250%] animate-[shimmer_2s_infinite]" />
-                                <span className="relative z-10 flex items-center">INITIALIZE CONFIG <ChevronRight size={20} className="ml-2" /></span>
+                                <span className="relative z-10 flex items-center">SETUP START KARO <ChevronRight size={20} className="ml-2" /></span>
                               </Link>
                           </MagneticWrapper>
                         ) : (
                           <div className="bg-yellow-950/20 border border-yellow-500/30 p-4 rounded-xl backdrop-blur-sm">
-                            <p className="text-[10px] font-mono text-yellow-500/80 uppercase tracking-wider leading-relaxed">Funds detected. Processing clearance via central ledger.</p>
+                            <p className="text-[10px] font-mono text-yellow-500/80 uppercase tracking-wider leading-relaxed">Payment mil gaya. Abhi system mein verify ho raha hai.</p>
                           </div>
                         )}
                       </div>
@@ -325,7 +325,7 @@ export default function Dashboard() {
 
             {hasActiveDeployment && (
                <div className="border-t border-cyan-500/20 my-10 relative">
-                   <div className="absolute left-1/2 -translate-x-1/2 -top-3 bg-black px-4 text-[10px] font-mono text-cyan-500 uppercase tracking-widest flex items-center gap-2"><Globe size={12}/> Global Registry</div>
+                   <div className="absolute left-1/2 -translate-x-1/2 -top-3 bg-black px-4 text-[10px] font-mono text-cyan-500 uppercase tracking-widest flex items-center gap-2"><Globe size={12}/> Global List</div>
                </div>
             )}
 
@@ -334,7 +334,7 @@ export default function Dashboard() {
               <div className="flex items-end justify-between border-b border-cyan-500/30 pb-4">
                 <div>
                   <h2 className="text-3xl font-black italic uppercase text-white tracking-widest flex items-center gap-3">
-                    <Target className="text-cyan-500" size={28} /> Matrix Registry
+                    <Target className="text-cyan-500" size={28} /> Website Templates
                   </h2>
                 </div>
               </div>
@@ -360,7 +360,7 @@ export default function Dashboard() {
                         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                         {isDiscounted && (
                           <div className="absolute top-4 right-4 bg-cyan-600 text-black text-[10px] font-black px-3 py-1.5 rounded uppercase tracking-widest shadow-[0_0_15px_rgba(6,182,212,0.6)] flex items-center gap-1">
-                            <Zap size={12} /> FLASH OVERRIDE
+                            <Zap size={12} /> SPECIAL DISCOUNT
                           </div>
                         )}
                         <div className={cn("absolute bottom-4 left-5 p-3 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 shadow-lg", niche.textColor)}>
@@ -376,7 +376,7 @@ export default function Dashboard() {
                         <div className="mt-auto">
                           <div className="flex items-end justify-between mb-5 px-1 border-t border-white/10 pt-4">
                             <div>
-                              <div className="text-[9px] font-mono text-neutral-500 uppercase tracking-widest mb-1">Exchange Rate</div>
+                              <div className="text-[9px] font-mono text-neutral-500 uppercase tracking-widest mb-1">Price</div>
                               {isDiscounted ? (
                                 <div className="flex items-end gap-2">
                                   <span className="text-xs font-mono text-cyan-700 line-through mb-0.5">₹{niche.basePrice.toLocaleString()}</span>
@@ -390,10 +390,10 @@ export default function Dashboard() {
 
                           <div className="grid grid-cols-2 gap-3">
                             <TransitionLink href={`/niche/${nicheId}/demo`} className="flex items-center justify-center gap-2 h-14 bg-white/5 hover:bg-white/10 backdrop-blur-sm text-white border border-white/10 hover:border-cyan-500/50 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all">
-                              <Eye size={16} /> Data Stream
+                              <Eye size={16} /> Demo Dekho
                             </TransitionLink>
                             <Button onClick={() => handleOpenCheckout(nicheId)} className="h-14 bg-cyan-600 text-black hover:bg-cyan-400 font-black uppercase tracking-widest text-[10px] rounded-xl transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)]">
-                              <ShoppingCart size={16} className="mr-2" /> Acquire
+                              <ShoppingCart size={16} className="mr-2" /> Khareedo (Buy)
                             </Button>
                           </div>
                         </div>
@@ -421,7 +421,7 @@ export default function Dashboard() {
             <div className="p-6 md:p-8 border-b border-cyan-500/20 flex justify-between items-center bg-black/50 backdrop-blur-md shrink-0">
               <div className="font-black text-xl italic uppercase text-white flex items-center gap-3">
                  {showQR ? <QrCode className="text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]" size={24} /> : <ShoppingCart className="text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]" size={24} />}
-                 <HackerText text={showQR ? "LINK UPLINK" : "SECURE TRANSFER"} />
+                 <HackerText text={showQR ? "QR CODE" : "SAFE PAYMENT"} />
               </div>
               <button onClick={() => setCheckoutNiche(null)} className="text-cyan-500/50 hover:text-cyan-400 p-2 transition-colors">✕</button>
             </div>
@@ -433,8 +433,8 @@ export default function Dashboard() {
                  <div className="space-y-8">
                    <div className="space-y-4">
                      <div className="text-[10px] font-mono text-cyan-500 uppercase tracking-widest flex justify-between">
-                       <span>Core Matrix</span>
-                       {basePriceOriginal === 19999 && <span className="text-cyan-400 font-bold animate-pulse">OVERRIDE ACTIVE</span>}
+                       <span>Main Website</span>
+                       {basePriceOriginal === 19999 && <span className="text-cyan-400 font-bold animate-pulse">DISCOUNT LAG GAYA</span>}
                      </div>
                      <div className="bg-white/5 backdrop-blur-md border border-white/10 p-5 rounded-xl flex items-center gap-5 shadow-inner hover:border-cyan-500/30 transition-colors">
                        <div className="w-20 h-20 relative rounded-lg overflow-hidden shrink-0 border border-cyan-500/20 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
@@ -455,7 +455,7 @@ export default function Dashboard() {
                    {activeNicheData.addons && activeNicheData.addons.length > 0 && (
                      <div className="space-y-4">
                        <div className="text-[10px] font-mono text-blue-400 uppercase tracking-widest flex items-center justify-between">
-                         <span>Available Augments</span>
+                         <span>Extra Features Chahiye?</span>
                        </div>
                        <div className="grid grid-cols-1 gap-3">
                          {activeNicheData.addons.map((addon: any) => {
@@ -483,10 +483,10 @@ export default function Dashboard() {
                    <div className="relative z-10 bg-white p-5 mx-auto w-fit mb-8 rounded-2xl shadow-[0_0_40px_rgba(34,211,238,0.3)] border-4 border-cyan-500/20">
                      <img src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent("upi://pay?pa="+MERCHANT.vpa+"&pn="+MERCHANT.name+"&am="+totalINR+"&cu=INR&tn=LOYALTIES_DEPLOY")}`} alt="UPI QR Code" className="w-56 h-56 sm:w-64 sm:h-64" />
                    </div>
-                   <div className="text-cyan-500 text-[10px] font-mono uppercase tracking-widest mb-2 relative z-10 flex items-center gap-2"><Lock size={12}/> Encrypted Transfer</div>
+                   <div className="text-cyan-500 text-[10px] font-mono uppercase tracking-widest mb-2 relative z-10 flex items-center gap-2"><Lock size={12}/> Safe & Secure Payment</div>
                    <div className="text-5xl md:text-6xl font-black italic text-white mb-6 relative z-10 drop-shadow-xl">₹{totalINR.toLocaleString()}</div>
                    <p className="text-xs text-neutral-400 text-center max-w-sm leading-relaxed font-mono relative z-10 bg-black/50 p-4 rounded-lg border border-white/5">
-                     Scan using any supported Indian UPI client (GPay, PhonePe, Paytm) to finalize node acquisition.
+                     GPay, PhonePe ya Paytm se scan karke apna payment pura karo aur website book karo.
                    </p>
                  </div>
                )}
@@ -497,20 +497,20 @@ export default function Dashboard() {
                {!showQR ? (
                  <>
                    <div className="flex justify-between items-end mb-6 px-1">
-                     <div className="text-[10px] font-mono text-cyan-500/70 uppercase tracking-widest">Calculated Mass</div>
+                     <div className="text-[10px] font-mono text-cyan-500/70 uppercase tracking-widest">Total Amount</div>
                      <div className="text-right">
                        <div className="text-3xl sm:text-4xl font-black italic text-white leading-none drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">₹{totalINR.toLocaleString()}</div>
                      </div>
                    </div>
                    <Button onClick={handleGenerateInvoice} className="relative group w-full h-16 bg-cyan-600 text-black hover:bg-cyan-500 font-black tracking-[0.2em] uppercase rounded-xl transition-all shadow-[0_0_30px_rgba(6,182,212,0.4)] overflow-hidden">
                      <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.3)_50%,transparent_75%)] bg-[length:250%_250%] animate-[shimmer_2s_infinite]" />
-                     <span className="relative z-10">INITIALIZE LINK</span>
+                     <span className="relative z-10">QR CODE DEKHO</span>
                    </Button>
                  </>
                ) : (
                  <Button onClick={handleConfirmPayment} className="relative group w-full h-16 bg-cyan-600 text-black hover:bg-cyan-500 font-black tracking-[0.2em] uppercase rounded-xl transition-all shadow-[0_0_40px_rgba(6,182,212,0.5)] flex items-center justify-center gap-3 overflow-hidden">
                    <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.4)_50%,transparent_75%)] bg-[length:250%_250%] animate-[shimmer_1.5s_infinite]" />
-                   <CheckCircle2 size={24} className="relative z-10" /> <span className="relative z-10">CONFIRM TRANSFER</span>
+                   <CheckCircle2 size={24} className="relative z-10" /> <span className="relative z-10">PAYMENT DONE (CONFIRM)</span>
                  </Button>
                )}
             </div>
@@ -525,15 +525,15 @@ export default function Dashboard() {
             {Array(10).fill("").map((_, i) => (
                 <div key={i} className="flex items-center gap-8 mx-8">
                     <span className="text-sm font-black italic text-cyan-400 uppercase tracking-widest drop-shadow-[0_0_5px_rgba(34,211,238,0.8)]">
-                        SYSTEM VERIFIED
+                        SYSTEM CHECKED
                     </span>
                     <Zap size={16} className="text-blue-500" />
                     <span className="text-sm font-mono text-white/60">
-                        PAYMENT GATEWAY SECURE
+                        PAYMENT BILKUL SAFE HAI
                     </span>
                     <Skull size={16} className="text-cyan-700" />
                     <span className="text-sm font-black italic text-white uppercase tracking-widest">
-                        DEPLOYMENT READY
+                        SAB READY HAI
                     </span>
                     <Flame size={16} className="text-cyan-400" />
                 </div>
