@@ -352,7 +352,7 @@ export default function Home() {
             <CinematicVideo src="/videos/Master3.mp4" className="w-full h-full" />
             <div className="absolute inset-0 border border-white/10 rounded-3xl pointer-events-none z-20" />
             <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-cyan-500 text-black font-black text-xs px-4 py-1.5 rounded uppercase tracking-widest shadow-[0_0_15px_rgba(6,182,212,0.6)]">
-                Safe Website
+               Safe Website
             </div>
           </div>
 
@@ -456,14 +456,12 @@ export default function Home() {
               return (
                 <div key={i} className={`w-full bg-black/60 backdrop-blur-xl border border-cyan-500/30 rounded-[2.5rem] flex flex-col group hover:border-cyan-400 transition-all duration-500 relative overflow-hidden shadow-[0_0_30px_rgba(6,182,212,0.15)] hover:shadow-[0_0_60px_rgba(6,182,212,0.3)] chapter-reveal`}>
                   
-                  {/* 🟢 16:9 VIDEO CONTAINER */}
+                  {/* 🟢 16:9 IMAGE CONTAINER */}
                   <div className="relative w-full aspect-video overflow-hidden border-b border-cyan-500/20 shrink-0 bg-black">
-                    <video 
-                      src={niche.videoSrc} 
-                      autoPlay 
-                      loop 
-                      muted 
-                      playsInline
+                    <img 
+                      src={niche.imageSrc} 
+                      alt={niche.label}
+                      loading="lazy"
                       className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 opacity-70 group-hover:opacity-100 mix-blend-screen"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />

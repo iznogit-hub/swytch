@@ -275,12 +275,10 @@ export default function Dashboard() {
                   <div className="bg-black/60 p-8 md:p-12 rounded-xl relative overflow-hidden backdrop-blur-sm">
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
                       <div className="w-32 h-32 md:w-48 md:h-48 shrink-0 relative rounded-2xl overflow-hidden border-2 border-cyan-500/50 shadow-[0_0_30px_rgba(6,182,212,0.3)]">
-                        <video 
-                          src={ownedNicheData.videoSrc} 
-                          autoPlay 
-                          loop 
-                          muted 
-                          playsInline
+                        {/* CHANGED TO IMG */}
+                        <img 
+                          src={ownedNicheData.imageSrc} 
+                          alt={ownedNicheData.label}
                           className="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />
@@ -349,12 +347,11 @@ export default function Dashboard() {
                     <div key={nicheId} className="group relative flex flex-col bg-black/40 backdrop-blur-md border border-white/10 overflow-hidden hover:border-cyan-500/60 transition-all duration-500 rounded-2xl shadow-[0_0_20px_rgba(0,0,0,0.5)]">
                       <div className="absolute inset-0 bg-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                       <div className="relative h-56 w-full overflow-hidden border-b border-white/10">
-                        <video 
-                          src={niche.videoSrc} 
-                          autoPlay 
-                          loop 
-                          muted 
-                          playsInline
+                        {/* CHANGED TO IMG */}
+                        <img 
+                          src={niche.imageSrc} 
+                          alt={niche.label}
+                          loading="lazy"
                           className="absolute inset-0 w-full h-full object-cover opacity-50 mix-blend-screen group-hover:opacity-80 group-hover:scale-105 transition-all duration-700"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
@@ -438,7 +435,12 @@ export default function Dashboard() {
                      </div>
                      <div className="bg-white/5 backdrop-blur-md border border-white/10 p-5 rounded-xl flex items-center gap-5 shadow-inner hover:border-cyan-500/30 transition-colors">
                        <div className="w-20 h-20 relative rounded-lg overflow-hidden shrink-0 border border-cyan-500/20 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
-                          <video src={activeNicheData.videoSrc} autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen" />
+                          {/* CHANGED TO IMG */}
+                          <img 
+                            src={activeNicheData.imageSrc} 
+                            alt={activeNicheData.label}
+                            className="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen" 
+                          />
                        </div>
                        <div className="flex-1">
                          <div className="font-black text-xl italic text-white uppercase leading-tight">{activeNicheData.label}</div>
