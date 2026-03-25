@@ -2,73 +2,71 @@
 
 import React from "react";
 import Image from "next/image";
-import { Terminal, ShieldAlert, Lock, ShieldCheck } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Building2, ShieldCheck, Lock, TrendingUp } from "lucide-react";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-[100dvh] w-full bg-black flex flex-col relative overflow-hidden selection:bg-cyan-500 selection:text-black font-sans">
+    <div className="min-h-[100dvh] w-full bg-[#FAFAF9] flex flex-col relative overflow-hidden selection:bg-indigo-100 selection:text-indigo-900 font-sans">
       
-      {/* --- BACKGROUND ATMOSPHERE --- */}
+      {/* --- BACKGROUND ATMOSPHERE (Clean & Trustworthy) --- */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-         {/* Sector Background Image */}
-         <Image 
-            src="/images/sectors/fashion.jpg" 
-            alt="Sector Background" 
-            fill 
-            priority
-            className="object-cover opacity-20 grayscale contrast-125 mix-blend-screen" 
-         />
-         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/90" />
-         <div className="absolute top-1/4 -left-1/4 w-[800px] h-[800px] bg-cyan-600/10 blur-[120px] rounded-full mix-blend-screen" />
-         <div className="absolute bottom-1/4 -right-1/4 w-[600px] h-[600px] bg-blue-600/10 blur-[100px] rounded-full mix-blend-screen" />
-         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
+         {/* Subtle abstract background */}
+         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-indigo-100/40 blur-[100px] rounded-full mix-blend-multiply" />
+         <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-orange-50/50 blur-[100px] rounded-full mix-blend-multiply" />
+         <div className="absolute inset-0 bg-white/40 backdrop-blur-3xl" />
       </div>
 
-      {/* --- TOP TACTICAL HUD --- */}
-      <div className="relative z-10 w-full p-6 md:p-8 flex justify-between items-start pointer-events-none">
-        <div className="flex flex-col gap-2 font-mono text-[10px] text-cyan-500 uppercase tracking-widest">
-          <span className="flex items-center gap-2 drop-shadow-[0_0_5px_rgba(34,211,238,0.8)]">
-            <Terminal size={14} /> SECURE_UPLINK_TERMINAL
-          </span>
-          <span className="text-cyan-100/50 flex items-center gap-2">
-            <div className="w-1.5 h-1.5 bg-yellow-500 rounded-full animate-pulse shadow-[0_0_8px_#eab308]" />
-            STATUS: AWAITING_CREDENTIALS
-          </span>
+      {/* --- TOP HEADER --- */}
+      <div className="relative z-10 w-full p-6 md:p-8 flex justify-between items-center pointer-events-none max-w-7xl mx-auto">
+        
+        {/* Brand Logo Area */}
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 border border-indigo-200 bg-white rounded-xl flex items-center justify-center shadow-sm">
+            <Building2 size={20} className="text-indigo-600" />
+          </div>
+          <div>
+            <div className="font-extrabold text-xl text-slate-900 tracking-tight leading-none mb-1">LOYALTIES</div>
+            <div className="text-[9px] font-bold text-slate-500 uppercase tracking-widest leading-none">Business Growth</div>
+          </div>
         </div>
         
-        <div className="text-right font-mono text-[9px] text-neutral-500 uppercase tracking-[0.3em] hidden sm:flex flex-col items-end gap-1">
-          <span className="text-cyan-600 border border-cyan-900/50 bg-cyan-950/30 px-3 py-1 rounded backdrop-blur-md flex items-center gap-2">
-            <Lock size={10} /> ENCRYPTION: AES-256-GCM
-          </span>
-          <span className="mr-1 mt-1 text-cyan-100/30">NODE: LOYALTIES_OMEGA</span>
+        {/* Trust Badges */}
+        <div className="hidden sm:flex items-center gap-4">
+          <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-100 px-3 py-1.5 rounded-lg shadow-sm">
+            <ShieldCheck size={14} className="text-emerald-600" />
+            <span className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider">Secure Access</span>
+          </div>
+          <div className="flex items-center gap-2 bg-indigo-50 border border-indigo-100 px-3 py-1.5 rounded-lg shadow-sm">
+            <Lock size={14} className="text-indigo-600" />
+            <span className="text-[10px] font-bold text-indigo-800 uppercase tracking-wider">Encrypted Connection</span>
+          </div>
         </div>
       </div>
 
       {/* --- CONTENT STAGE (The Login Card Injects Here) --- */}
       <div className="relative z-20 flex-1 w-full flex items-center justify-center p-4">
-        <div className="w-full flex justify-center animate-in fade-in zoom-in-95 duration-700">
+        <div className="w-full flex justify-center animate-in fade-in zoom-in-95 duration-500">
           {children}
         </div>
       </div>
 
-      {/* --- BOTTOM SECURITY TICKER --- */}
-      <div className="relative z-10 w-full bg-red-950/20 backdrop-blur-md border-t border-red-900/30 py-2 overflow-hidden flex-none">
+      {/* --- BOTTOM TICKER (Business Focused) --- */}
+      <div className="relative z-10 w-full bg-white/80 backdrop-blur-md border-t border-slate-200 py-3 overflow-hidden flex-none shadow-[0_-5px_15px_rgba(0,0,0,0.02)]">
         <div className="flex whitespace-nowrap animate-marquee">
             {Array(10).fill("").map((_, i) => (
                 <div key={i} className="flex items-center gap-8 mx-8">
-                    <span className="text-[10px] font-black italic text-red-500 uppercase tracking-widest drop-shadow-[0_0_5px_rgba(239,68,68,0.8)]">
-                        RESTRICTED SECTOR
+                    <span className="text-xs font-bold text-indigo-700 uppercase tracking-widest">
+                        SECURE PAYMENTS
                     </span>
-                    <ShieldAlert size={14} className="text-red-600" />
-                    <span className="text-[10px] font-mono text-red-200/60 tracking-widest">
-                        UNAUTHORIZED ACCESS PROHIBITED
+                    <ShieldCheck size={16} className="text-emerald-500" />
+                    <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">
+                        BUSINESS GROWTH GUARANTEED
                     </span>
-                    <ShieldCheck size={14} className="text-red-900" />
-                    <span className="text-[10px] font-black italic text-red-500 uppercase tracking-widest">
-                        ALL ACTIVITIES MONITORED
+                    <TrendingUp size={16} className="text-orange-500" />
+                    <span className="text-xs font-bold text-slate-900 uppercase tracking-widest">
+                        FREE WEBSITE WITH MARKETING
                     </span>
-                    <Lock size={14} className="text-red-600" />
+                    <Lock size={16} className="text-indigo-500" />
                 </div>
             ))}
         </div>

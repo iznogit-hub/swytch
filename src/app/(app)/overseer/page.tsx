@@ -3,33 +3,31 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { 
-  collection, doc, updateDoc, query, increment, onSnapshot, orderBy 
+  collection, doc, updateDoc, query, onSnapshot, orderBy 
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/lib/context/auth-context";
 import { 
-  ArrowLeft, Globe, Banknote, CheckCircle2, Zap, Users, ExternalLink, Cpu, Target, Terminal, Coins
+  ArrowLeft, Globe, Banknote, CheckCircle2, Users, ExternalLink, 
+  Target, Terminal, Megaphone, ShieldCheck, Search, LayoutTemplate, Briefcase
 } from "lucide-react";
 import { toast } from "sonner";
-import { HackerText } from "@/components/ui/hacker-text";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Background } from "@/components/ui/background";
 import { TransitionLink } from "@/components/ui/transition-link";
-import { SoundPrompter } from "@/components/ui/sound-prompter";
 import { useSfx } from "@/hooks/use-sfx";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
-// === USE NEW NICHE DATA ===
-import { NICHE_DATA } from "@/lib/niche-data";
+// Import both Niche Data and Marketing Packages
+import { NICHE_DATA, MARKETING_PACKAGES } from "@/lib/niche-data";
 
-export default function OverseerPage() {
+export default function AdminDashboardPage() {
   const { userData, loading: authLoading } = useAuth(); 
   const router = useRouter();
   const { play } = useSfx();
   
-  const [activeTab, setActiveTab] = useState<"PAYMENTS" | "WEBSITES" | "TASKS" | "CLIENTS">("PAYMENTS");
+  const [activeTab, setActiveTab] = useState<"ORDERS" | "WEBSITES" | "TASKS" | "CLIENTS">("ORDERS");
   
   const [clients, setClients] = useState<any[]>([]);
   const [payments, setPayments] = useState<any[]>([]);
@@ -40,6 +38,7 @@ export default function OverseerPage() {
   const [loading, setLoading] = useState(true);
   const [processing, setProcessing] = useState<string | null>(null);
 
+  // SECURE ADMIN CHECK
   const isOverseer = userData?.email === "iznoatwork@gmail.com"; 
 
   useEffect(() => {
@@ -47,7 +46,7 @@ export default function OverseerPage() {
       if (!userData) router.push("/auth/login");
       else if (!isOverseer) {
         play("error");
-        toast.error("CLEARANCE DENIED // UNAUTHORIZED");
+        toast.error("Access Denied. Admins Only.");
         router.push("/dashboard");
       }
     }
@@ -68,92 +67,92 @@ export default function OverseerPage() {
     return () => { unsubClients(); unsubPayments(); };
   }, [isOverseer]);
 
-  // DERIVED STATES
-  const pendingInitialDeployments = clients.filter(c => c.deployment?.paymentStatus === "pending_verification");
-  const pendingWebsites = clients.filter(c => c.deployment?.paymentStatus === "verified" && c.deployment?.status !== "live");
+  // --- DERIVED STATES ---
+  const pendingOrders = clients.filter(c => c.deployment?.paymentStatus === "pending_verification");
+  const pendingWebsites = clients.filter(c => c.deployment?.paymentStatus === "verified" && c.deployment?.status !== "live" && c.deployment?.selectedTemplate);
   
-  // UNIQUE TASK KEY FIX: Ensure the flatMap generates a truly unique composite key
   const pendingTasks = clients.flatMap(c => 
     (c.deployment?.tasks || [])
       .filter((t: any) => t.status === "pending")
       .map((t: any, index: number) => ({ 
         client: c, 
         task: t, 
-        uniqueKey: `${c.id}_${t.id}_${index}` // Composite unique key
+        uniqueKey: `${c.id}_${t.id}_${index}` 
       }))
   );
 
-  const unverifiedTopups = payments.filter(p => p.status === "pending" || p.status === "QR_Shown");
+  // --- ACTIONS ---
+  const handleVerifyOrder = async (client: any) => {
+      const isMarketing = !!client.deployment?.selectedMarketingPackage;
+      const planName = isMarketing 
+        ? MARKETING_PACKAGES[client.deployment.selectedMarketingPackage]?.label 
+        : NICHE_DATA[client.deployment.selectedTemplate]?.label;
 
-  const handleVerifyInitialPayment = async (client: any) => {
-      if (!confirm(`Verify deployment payment for ${client.deployment?.brandData?.name || client.username}?`)) return;
+      if (!confirm(`Verify payment and start processing for: ${client.deployment?.brandData?.name || client.username} (${planName})?`)) return;
+      
       play("success");
       setProcessing(client.id);
       
       try {
-          const selectedTemplate = client.deployment?.selectedTemplate;
-          const selectedAddons = client.deployment?.selectedAddons || [];
           const newTasks: any[] = [];
           
-          if (selectedTemplate && NICHE_DATA[selectedTemplate]) {
-              const niche = NICHE_DATA[selectedTemplate];
-              
-              newTasks.push({
-                  id: `base_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`, 
-                  title: `Deploy Architecture: ${niche.label}`,
-                  description: `Configure Next.js engine, connect domain (${client.deployment?.brandData?.domain || "Pending"}), and apply color profile (${client.deployment?.brandData?.colors || "Default"}).`,
-                  status: "pending",
-                  proofUrl: "",
-                  pkgName: "BASE_ENGINE"
-              });
+          if (isMarketing) {
+             // Marketing Tasks
+             newTasks.push({
+                id: `mktg_${Date.now()}`, 
+                title: `Onboard Client: ${planName}`,
+                description: `Initiate marketing sequence, connect Instagram, and schedule kickoff call.`,
+                status: "pending",
+                proofUrl: "",
+                pkgName: "MARKETING_CORE"
+             });
+          } else if (client.deployment?.selectedTemplate) {
+             // Website Tasks
+             const niche = NICHE_DATA[client.deployment.selectedTemplate];
+             newTasks.push({
+                 id: `base_${Date.now()}`, 
+                 title: `Deploy Architecture: ${niche.label}`,
+                 description: `Configure Next.js engine, connect domain, and apply color profile.`,
+                 status: "pending",
+                 proofUrl: "",
+                 pkgName: "BASE_ENGINE"
+             });
 
-              selectedAddons.forEach((addonId: string) => {
-                  const addon = niche.addons?.find((a: any) => a.id === addonId);
-                  if (addon) {
-                      newTasks.push({
-                          // Ensure ID uniqueness by including timestamp and random string
-                          id: `addon_${addon.id}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`, 
-                          title: `Integrate Module: ${addon.name}`,
-                          description: "Setup and configure this niche-specific payload.",
-                          status: "pending",
-                          proofUrl: "",
-                          pkgName: "ADDON_MODULE"
-                      });
-                  }
-              });
+             (client.deployment.selectedAddons || []).forEach((addonId: string) => {
+                 const addon = niche.addons?.find((a: any) => a.id === addonId);
+                 if (addon) {
+                     newTasks.push({
+                         id: `addon_${addon.id}_${Date.now()}`, 
+                         title: `Integrate Module: ${addon.name}`,
+                         description: "Setup and configure this specific feature payload.",
+                         status: "pending",
+                         proofUrl: "",
+                         pkgName: "ADDON_MODULE"
+                     });
+                 }
+             });
           }
 
           const existingTasks = client.deployment?.tasks || [];
 
           await updateDoc(doc(db, "users", client.id), { 
               "deployment.paymentStatus": "verified",
-              "websiteStatus": "building",
+              "websiteStatus": "building", // General status
               "deployment.tasks": [...existingTasks, ...newTasks]
           });
           
-          toast.success(`VERIFIED // BUILD TIMER INITIATED`);
-      } catch (e) { toast.error("VERIFICATION FAILED"); } 
-      finally { setProcessing(null); }
-  };
-
-  const handleVerifyTopup = async (payment: any) => {
-      if (!confirm(`Verify ₹${payment.amount} and inject credits?`)) return;
-      play("kaching");
-      setProcessing(payment.id);
-      
-      try {
-          const creditsToAdd = Math.floor(payment.amount / 100); 
-          await updateDoc(doc(db, "users", payment.uid), { "wallet.credits": increment(creditsToAdd) });
-          await updateDoc(doc(db, "payment_attempts", payment.id), { status: "verified" });
-          toast.success(`VERIFIED // ${creditsToAdd} CR INJECTED`);
-      } catch (e) { toast.error("VERIFICATION FAILED"); } 
-      finally { setProcessing(null); }
+          toast.success(`Payment Verified! Tasks generated.`);
+      } catch (e) { 
+          toast.error("Verification Failed"); 
+      } finally { 
+          setProcessing(null); 
+      }
   };
 
   const handleMarkWebsiteLive = async (clientId: string) => {
       const link = vercelLinks[clientId];
       if (!link || !link.includes("vercel.app")) {
-        return toast.error("PLEASE ENTER A VALID VERCEL URL");
+        return toast.error("Please enter a valid Vercel URL");
       }
 
       play("success");
@@ -164,9 +163,12 @@ export default function OverseerPage() {
             "deployment.status": "live",
             "deployment.vercelUrl": link
           });
-          toast.success("WEBSITE DEPLOYED // URL PUSHED TO CLIENT");
-      } catch (e) { toast.error("DEPLOYMENT UPDATE FAILED"); }
-      finally { setProcessing(null); }
+          toast.success("Website marked as LIVE! Client notified.");
+      } catch (e) { 
+          toast.error("Update failed."); 
+      } finally { 
+          setProcessing(null); 
+      }
   };
 
   const handleMarkTaskComplete = async (clientId: string, taskId: string) => {
@@ -181,53 +183,56 @@ export default function OverseerPage() {
           );
           
           await updateDoc(doc(db, "users", clientId), { "deployment.tasks": updatedTasks });
-          toast.success("TASK COMPLETED // PROOF PUSHED TO CLIENT DASHBOARD");
-      } catch (e) { toast.error("UPDATE FAILED"); }
-      finally { setProcessing(null); }
+          toast.success("Task completed. Proof sent to client.");
+      } catch (e) { 
+          toast.error("Update failed."); 
+      } finally { 
+          setProcessing(null); 
+      }
   };
 
   if (authLoading || (!isOverseer && !loading)) return null;
 
   return (
-    <main className="relative min-h-screen bg-black text-white font-sans overflow-hidden flex flex-col selection:bg-cyan-500 selection:text-black">
-      <Background /> 
-      <SoundPrompter />
-
-      <header className="relative z-50 flex-none border-b border-cyan-900/50 bg-black/95 backdrop-blur-2xl">
-        <div className="px-6 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+    <main className="relative min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+      
+      <header className="relative z-50 flex-none border-b border-slate-200 bg-white">
+        <div className="px-6 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 max-w-7xl mx-auto w-full">
           <TransitionLink href="/dashboard" className="group flex items-center gap-4">
-            <div className="w-12 h-12 border border-cyan-600/40 bg-black/70 backdrop-blur-md flex items-center justify-center group-hover:border-cyan-400 transition-all rounded-lg">
-              <ArrowLeft size={24} className="text-cyan-500 group-hover:text-cyan-300" />
+            <div className="w-12 h-12 border border-slate-200 bg-slate-50 flex items-center justify-center group-hover:border-indigo-400 group-hover:bg-indigo-50 transition-all rounded-xl">
+              <ArrowLeft size={24} className="text-slate-500 group-hover:text-indigo-600" />
             </div>
             <div>
-              <HackerText text="OVERSEER_TERMINAL" className="text-2xl font-black text-cyan-400 leading-none" />
-              <p className="text-[10px] font-mono text-neutral-500 uppercase tracking-[0.3em] mt-1">Global Command Center</p>
+              <h1 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Admin Portal</h1>
+              <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-1 flex items-center gap-1">
+                <ShieldCheck size={12} className="text-emerald-500" /> Secure Command Center
+              </p>
             </div>
           </TransitionLink>
 
           <div className="flex items-center gap-4 flex-wrap">
-              <div className="bg-red-950/40 border border-red-500/30 px-4 py-2 rounded-lg flex items-center gap-2">
-                  <Banknote size={14} className="text-red-400" />
-                  <span className="text-[10px] font-mono text-red-400 uppercase font-bold">{pendingInitialDeployments.length + unverifiedTopups.length} PAYMENTS</span>
+              <div className="bg-orange-50 border border-orange-200 px-4 py-2 rounded-xl flex items-center gap-2 shadow-sm">
+                  <Banknote size={16} className="text-orange-600" />
+                  <span className="text-[11px] text-orange-800 uppercase font-bold">{pendingOrders.length} New Orders</span>
               </div>
-              <div className="bg-yellow-950/40 border border-yellow-500/30 px-4 py-2 rounded-lg flex items-center gap-2">
-                  <Globe size={14} className="text-yellow-400" />
-                  <span className="text-[10px] font-mono text-yellow-400 uppercase font-bold">{pendingWebsites.length} SITES</span>
+              <div className="bg-indigo-50 border border-indigo-200 px-4 py-2 rounded-xl flex items-center gap-2 shadow-sm">
+                  <Globe size={16} className="text-indigo-600" />
+                  <span className="text-[11px] text-indigo-800 uppercase font-bold">{pendingWebsites.length} Sites Building</span>
               </div>
-              <div className="bg-purple-950/40 border border-purple-500/30 px-4 py-2 rounded-lg flex items-center gap-2">
-                  <Target size={14} className="text-purple-400" />
-                  <span className="text-[10px] font-mono text-purple-400 uppercase font-bold">{pendingTasks.length} TASKS</span>
+              <div className="bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl flex items-center gap-2 shadow-sm">
+                  <Target size={16} className="text-emerald-600" />
+                  <span className="text-[11px] text-emerald-800 uppercase font-bold">{pendingTasks.length} Tasks</span>
               </div>
           </div>
         </div>
 
-        <div className="flex border-t border-white/5">
-          {["PAYMENTS", "WEBSITES", "TASKS", "CLIENTS"].map((tab) => (
+        <div className="flex max-w-7xl mx-auto w-full px-6">
+          {["ORDERS", "WEBSITES", "TASKS", "CLIENTS"].map((tab) => (
             <button 
               key={tab} 
               onClick={() => setActiveTab(tab as any)} 
-              className={cn("flex-1 py-4 text-[10px] font-black uppercase tracking-widest transition-all border-b-2", 
-              activeTab === tab ? "bg-cyan-950/30 text-cyan-400 border-cyan-500" : "text-neutral-500 border-transparent hover:text-white")}
+              className={cn("flex-1 py-4 text-[11px] font-bold uppercase tracking-widest transition-all border-b-2", 
+              activeTab === tab ? "bg-indigo-50 text-indigo-700 border-indigo-600 rounded-t-xl" : "text-slate-500 border-transparent hover:text-slate-800 hover:bg-slate-50")}
             >
               {tab}
             </button>
@@ -235,160 +240,179 @@ export default function OverseerPage() {
         </div>
       </header>
 
-      <div className="relative z-40 flex-1 p-4 md:p-8 overflow-hidden">
-        <ScrollArea className="h-full pr-4">
+      <div className="relative z-40 flex-1 p-6 overflow-hidden bg-slate-50">
+        <ScrollArea className="h-full pr-4 max-w-6xl mx-auto w-full">
             
-            {activeTab === "PAYMENTS" && (
-                <div className="max-w-5xl mx-auto space-y-12">
-                    <div>
-                      <h2 className="text-xs font-mono text-cyan-500 mb-4 border-b border-white/10 pb-2 uppercase tracking-widest">Initial Deployments</h2>
-                      {pendingInitialDeployments.length === 0 ? <div className="text-neutral-600 font-mono text-xs italic">No pending deployments.</div> : null}
-                      <div className="space-y-4">
-                        {pendingInitialDeployments.map(c => {
-                            const nicheLabel = c.deployment?.selectedTemplate ? NICHE_DATA[c.deployment.selectedTemplate]?.label : "UNKNOWN";
-                            return (
-                              <div key={c.id} className="bg-neutral-950 border border-cyan-900/50 p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-cyan-500/50 transition-all">
-                                  <div>
-                                      <div className="flex items-center gap-3 mb-2">
-                                        <h3 className="text-xl font-black uppercase text-white">{c.deployment?.brandData?.name || c.username}</h3>
-                                        <div className="text-[9px] bg-cyan-950/50 text-cyan-400 px-2 py-0.5 rounded border border-cyan-900">NEW_BUILD</div>
-                                      </div>
-                                      <p className="text-[10px] font-mono text-neutral-400 mb-2">{c.email}</p>
-                                      <div className="flex flex-wrap gap-2 mt-3">
-                                        <span className="text-[9px] font-mono text-emerald-400 border border-emerald-900 bg-emerald-950/30 px-2 py-1 rounded">Architecture: {nicheLabel}</span>
-                                        <span className="text-[9px] font-mono text-purple-400 border border-purple-900 bg-purple-950/30 px-2 py-1 rounded">Addons: {c.deployment?.selectedAddons?.length || 0}</span>
-                                      </div>
-                                  </div>
-                                  <Button onClick={() => handleVerifyInitialPayment(c)} disabled={processing === c.id} className="h-14 px-8 bg-cyan-600 hover:bg-cyan-500 text-black font-black uppercase tracking-widest text-xs shrink-0">
-                                      Verify Deployment <Cpu size={16} className="ml-2"/>
-                                  </Button>
-                              </div>
-                            );
-                        })}
-                      </div>
-                    </div>
+            {/* === TAB 1: NEW ORDERS === */}
+            {activeTab === "ORDERS" && (
+                <div className="space-y-6">
+                    <h2 className="text-xl font-black text-slate-900 mb-4 flex items-center gap-2">
+                      <Banknote className="text-orange-500" /> Pending Payment Verifications
+                    </h2>
+                    {pendingOrders.length === 0 ? <div className="text-slate-500 bg-white border border-slate-200 p-8 rounded-2xl text-center font-medium">All caught up! No pending orders.</div> : null}
+                    
+                    <div className="grid grid-cols-1 gap-6">
+                      {pendingOrders.map(c => {
+                          const isMarketing = !!c.deployment?.selectedMarketingPackage;
+                          const label = isMarketing 
+                            ? MARKETING_PACKAGES[c.deployment.selectedMarketingPackage]?.label 
+                            : NICHE_DATA[c.deployment?.selectedTemplate]?.label || "UNKNOWN";
 
-                    <div>
-                      <h2 className="text-xs font-mono text-green-500 mb-4 border-b border-white/10 pb-2 uppercase tracking-widest">Wallet Top-Ups</h2>
-                      {unverifiedTopups.length === 0 ? <div className="text-neutral-600 font-mono text-xs italic">No pending top-ups.</div> : null}
-                      <div className="space-y-4">
-                        {unverifiedTopups.map(p => (
-                            <div key={p.id} className="bg-neutral-950 border border-green-900/50 p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-green-500/50 transition-all">
+                          return (
+                            <div key={c.id} className="bg-white border border-slate-200 p-6 rounded-[1.5rem] flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all">
                                 <div>
-                                    <h3 className="text-lg font-bold uppercase text-white mb-1">{p.brandName || p.username}</h3>
-                                    <p className="text-xs font-mono text-green-400">Amount: ₹{p.amount?.toLocaleString()}</p>
+                                    <div className="flex items-center gap-3 mb-2">
+                                      <h3 className="text-2xl font-black text-slate-900">{c.deployment?.brandData?.name || c.username}</h3>
+                                      <div className="text-[10px] font-bold bg-orange-100 text-orange-700 px-3 py-1 rounded-full uppercase tracking-wider">Review Required</div>
+                                    </div>
+                                    <p className="text-xs font-medium text-slate-500 mb-4">{c.email} {c.instagramHandle ? ` | IG: ${c.instagramHandle}` : ''}</p>
+                                    
+                                    <div className="flex flex-wrap gap-2 mt-2">
+                                      <span className="text-[11px] font-bold text-indigo-700 border border-indigo-200 bg-indigo-50 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                                        {isMarketing ? <Megaphone size={14}/> : <LayoutTemplate size={14}/>} {label}
+                                      </span>
+                                      {!isMarketing && c.deployment?.selectedAddons?.length > 0 && (
+                                        <span className="text-[11px] font-bold text-emerald-700 border border-emerald-200 bg-emerald-50 px-3 py-1.5 rounded-lg">
+                                          +{c.deployment.selectedAddons.length} Addons
+                                        </span>
+                                      )}
+                                    </div>
                                 </div>
-                                <Button onClick={() => handleVerifyTopup(p)} disabled={processing === p.id} className="h-12 px-8 bg-green-600 hover:bg-green-500 text-black font-black uppercase tracking-widest text-xs shrink-0">
-                                    Inject {Math.floor(p.amount / 100)} CR <Zap size={16} className="ml-2"/>
+                                <Button onClick={() => handleVerifyOrder(c)} disabled={processing === c.id} className="h-14 px-8 bg-indigo-600 hover:bg-indigo-700 text-white font-bold uppercase tracking-wider text-xs rounded-xl shadow-md shrink-0">
+                                    Verify Payment <CheckCircle2 size={18} className="ml-2"/>
                                 </Button>
                             </div>
-                        ))}
-                      </div>
+                          );
+                      })}
                     </div>
                 </div>
             )}
 
+            {/* === TAB 2: WEBSITES TO BUILD === */}
             {activeTab === "WEBSITES" && (
-                <div className="max-w-5xl mx-auto space-y-6">
-                    {pendingWebsites.length === 0 ? <div className="text-neutral-600 font-mono text-xs italic text-center mt-10">No websites pending deployment.</div> : null}
+                <div className="space-y-6">
+                    <h2 className="text-xl font-black text-slate-900 mb-4 flex items-center gap-2">
+                      <Globe className="text-indigo-500" /> Pending Website Deployments
+                    </h2>
+                    {pendingWebsites.length === 0 ? <div className="text-slate-500 bg-white border border-slate-200 p-8 rounded-2xl text-center font-medium">No websites pending deployment.</div> : null}
+                    
+                    <div className="grid grid-cols-1 gap-6">
                     {pendingWebsites.map(client => (
-                        <div key={client.id} className="bg-neutral-950 border border-yellow-900/50 p-6 rounded-2xl space-y-6 hover:border-yellow-500/50 transition-all">
+                        <div key={client.id} className="bg-white border border-slate-200 p-6 rounded-[1.5rem] shadow-sm space-y-6 hover:shadow-md transition-all">
                             <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                                 <div>
                                     <div className="flex items-center gap-3">
-                                      <div className="w-4 h-4 rounded-full border border-white/20" style={{backgroundColor: client.deployment?.brandData?.colors}}/>
-                                      <h3 className="text-xl font-black uppercase text-white">{client.deployment?.brandData?.name || "UNNAMED"}</h3>
+                                      <div className="w-4 h-4 rounded-full border border-slate-200 shadow-inner" style={{backgroundColor: client.deployment?.brandData?.colors || '#cbd5e1'}}/>
+                                      <h3 className="text-xl font-black text-slate-900 uppercase">{client.deployment?.brandData?.name || "UNNAMED BRAND"}</h3>
                                     </div>
-                                    <p className="text-[10px] font-mono text-emerald-400 mt-2">Architecture: {client.deployment?.selectedTemplate ? NICHE_DATA[client.deployment.selectedTemplate]?.label : "N/A"}</p>
-                                    <p className="text-[10px] font-mono text-cyan-400 mt-1">Domain: {client.deployment?.brandData?.domain || "N/A"}</p>
+                                    <p className="text-xs font-bold text-indigo-600 mt-3 uppercase tracking-wider">Template: {client.deployment?.selectedTemplate ? NICHE_DATA[client.deployment.selectedTemplate]?.label : "N/A"}</p>
+                                    <p className="text-xs font-medium text-slate-500 mt-1">Requested Domain: {client.deployment?.brandData?.domain || "Not provided"}</p>
                                 </div>
-                                <div className="text-right shrink-0">
-                                  <div className="text-[10px] font-mono text-neutral-500 uppercase">Started</div>
-                                  <div className="text-xs font-bold text-yellow-500">{new Date(client.deployment?.startTime).toLocaleString()}</div>
+                                <div className="text-right shrink-0 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Order Started</div>
+                                  <div className="text-sm font-black text-slate-700">{new Date(client.deployment?.startTime).toLocaleDateString()}</div>
                                 </div>
                             </div>
 
-                            <div className="flex flex-col sm:flex-row gap-3">
+                            <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-100">
                                 <Input 
-                                    placeholder="Paste Live URL..." 
-                                    className="flex-1 bg-black border-white/10 text-xs font-mono h-14"
+                                    placeholder="Paste Vercel Live URL here..." 
+                                    className="flex-1 bg-slate-50 border-slate-200 text-sm font-medium h-14 rounded-xl focus:border-indigo-400 focus:bg-white"
                                     value={vercelLinks[client.id] || ""}
                                     onChange={(e) => setVercelLinks({...vercelLinks, [client.id]: e.target.value})}
                                 />
-                                <Button onClick={() => handleMarkWebsiteLive(client.id)} disabled={processing === client.id} className="h-14 px-8 bg-yellow-600 hover:bg-yellow-500 text-black font-black uppercase tracking-widest text-xs whitespace-nowrap">
-                                    Launch Site <Globe size={16} className="ml-2"/>
+                                <Button onClick={() => handleMarkWebsiteLive(client.id)} disabled={processing === client.id} className="h-14 px-8 bg-emerald-600 hover:bg-emerald-700 text-white font-bold uppercase tracking-wider text-xs rounded-xl shadow-md whitespace-nowrap">
+                                    Mark as Live <Globe size={18} className="ml-2"/>
                                 </Button>
                             </div>
                         </div>
                     ))}
+                    </div>
                 </div>
             )}
 
-            {/* === TASKS TAB: UNIQUE KEY FIX APPLIED HERE === */}
+            {/* === TAB 3: TASKS === */}
             {activeTab === "TASKS" && (
-                <div className="max-w-5xl mx-auto space-y-6">
-                    {pendingTasks.length === 0 ? <div className="text-neutral-600 font-mono text-xs italic text-center mt-10">No setup tasks pending.</div> : null}
+                <div className="space-y-6">
+                    <h2 className="text-xl font-black text-slate-900 mb-4 flex items-center gap-2">
+                      <Target className="text-emerald-500" /> Pending Action Items
+                    </h2>
+                    {pendingTasks.length === 0 ? <div className="text-slate-500 bg-white border border-slate-200 p-8 rounded-2xl text-center font-medium">All tasks completed! Great job.</div> : null}
                     
+                    <div className="grid grid-cols-1 gap-6">
                     {pendingTasks.map(({ client, task, uniqueKey }) => (
-                        <div key={uniqueKey} className="bg-neutral-950 border border-purple-900/50 p-6 rounded-2xl space-y-6 hover:border-purple-500/50 transition-all flex flex-col group">
+                        <div key={uniqueKey} className="bg-white border border-slate-200 p-6 rounded-[1.5rem] shadow-sm space-y-6 hover:shadow-md transition-all flex flex-col group">
                             <div className="flex justify-between items-start gap-4">
                                 <div>
-                                    <div className="text-[10px] font-mono text-purple-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                                      <Terminal size={12}/> {client.deployment?.brandData?.name || client.username} /// {task.pkgName}
+                                    <div className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-2 flex items-center gap-2 bg-indigo-50 w-fit px-3 py-1 rounded-lg border border-indigo-100">
+                                      <Terminal size={14}/> {client.deployment?.brandData?.name || client.username} • {task.pkgName}
                                     </div>
-                                    <h3 className="text-lg font-bold text-white tracking-wide">{task.title}</h3>
-                                    <p className="text-xs font-mono text-neutral-400 mt-2">{task.description}</p>
+                                    <h3 className="text-xl font-black text-slate-900">{task.title}</h3>
+                                    <p className="text-sm font-medium text-slate-600 mt-2">{task.description}</p>
                                 </div>
                             </div>
                             
-                            <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-white/5">
+                            <div className="flex flex-col sm:flex-row gap-3 pt-5 border-t border-slate-100">
                                 <Input 
-                                  placeholder="Proof Link..." 
-                                  className="flex-1 bg-black border-white/10 text-xs font-mono h-12"
+                                  placeholder="Proof Link (e.g. Google Drive / Live URL)" 
+                                  className="flex-1 bg-slate-50 border-slate-200 text-sm font-medium h-14 rounded-xl focus:border-indigo-400 focus:bg-white"
                                   value={proofLinks[task.id] || ""}
                                   onChange={(e) => setProofLinks({...proofLinks, [task.id]: e.target.value})}
                                 />
-                                <Button onClick={() => handleMarkTaskComplete(client.id, task.id)} disabled={processing === task.id} className="h-12 px-8 bg-purple-600 hover:bg-purple-500 text-white font-black uppercase tracking-widest text-xs shrink-0">
-                                    Mark Executed <CheckCircle2 size={16} className="ml-2"/>
+                                <Button onClick={() => handleMarkTaskComplete(client.id, task.id)} disabled={processing === task.id} className="h-14 px-8 bg-indigo-600 hover:bg-indigo-700 text-white font-bold uppercase tracking-wider text-xs rounded-xl shadow-md shrink-0">
+                                    Mark Completed <CheckCircle2 size={18} className="ml-2"/>
                                 </Button>
                             </div>
                         </div>
                     ))}
+                    </div>
                 </div>
             )}
 
+            {/* === TAB 4: ALL CLIENTS === */}
             {activeTab === "CLIENTS" && (
-                <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {clients.map(c => (
-                        <div key={c.id} className="bg-neutral-950 border border-white/10 p-6 rounded-2xl hover:border-white/30 transition-colors">
-                            <div className="flex items-center gap-3 mb-4 border-b border-white/5 pb-4">
-                              <div className="overflow-hidden">
-                                <h3 className="text-base font-black text-white truncate uppercase">{c.deployment?.brandData?.name || c.username}</h3>
-                                <p className="text-[10px] font-mono text-neutral-500 truncate">{c.email}</p>
+                <div className="space-y-6">
+                  <h2 className="text-xl font-black text-slate-900 mb-4 flex items-center gap-2">
+                    <Users className="text-indigo-500" /> Client Database
+                  </h2>
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                      {clients.map(c => {
+                          const isMarketing = !!c.deployment?.selectedMarketingPackage;
+                          return (
+                          <div key={c.id} className="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm hover:shadow-md hover:border-indigo-300 transition-colors flex flex-col">
+                              <div className="flex items-start gap-4 mb-5 border-b border-slate-100 pb-4">
+                                <div className="w-12 h-12 bg-slate-100 border border-slate-200 rounded-xl flex items-center justify-center shrink-0">
+                                  <Briefcase className="text-slate-400" size={20} />
+                                </div>
+                                <div className="overflow-hidden w-full">
+                                  <h3 className="text-lg font-black text-slate-900 truncate">{c.deployment?.brandData?.name || c.username}</h3>
+                                  <p className="text-xs font-medium text-slate-500 truncate">{c.email}</p>
+                                </div>
                               </div>
-                            </div>
-                            
-                            <div className="grid grid-cols-2 gap-3 mb-4">
-                                <div className="bg-black p-3 rounded-lg border border-white/5">
-                                    <span className="block text-[9px] text-neutral-500 uppercase mb-1 tracking-widest">Niche</span>
-                                    <span className="font-bold text-cyan-400 text-[10px] uppercase truncate block">{c.deployment?.selectedTemplate ? NICHE_DATA[c.deployment.selectedTemplate]?.label : "N/A"}</span>
-                                </div>
-                                <div className="bg-black p-3 rounded-lg border border-white/5">
-                                    <span className="block text-[9px] text-neutral-500 uppercase mb-1 tracking-widest">Status</span>
-                                    <span className={cn("font-bold text-sm", c.websiteStatus === "live" ? "text-green-500" : "text-yellow-500")}>
-                                      {c.websiteStatus === "live" ? "LIVE" : "BUILDING"}
-                                    </span>
-                                </div>
-                            </div>
+                              
+                              <div className="grid grid-cols-2 gap-3 mb-5 mt-auto">
+                                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                      <span className="block text-[9px] font-bold text-slate-400 uppercase mb-1 tracking-widest">Active Plan</span>
+                                      <span className="font-extrabold text-indigo-600 text-xs truncate block">
+                                        {isMarketing ? 'Marketing' : c.deployment?.selectedTemplate ? 'Website' : 'None'}
+                                      </span>
+                                  </div>
+                                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                      <span className="block text-[9px] font-bold text-slate-400 uppercase mb-1 tracking-widest">Status</span>
+                                      <span className={cn("font-extrabold text-xs uppercase", c.websiteStatus === "live" ? "text-emerald-600" : "text-orange-500")}>
+                                        {c.websiteStatus === "live" ? "LIVE" : "PENDING"}
+                                      </span>
+                                  </div>
+                              </div>
 
-                            {c.deployment?.vercelUrl && (
-                                <a href={c.deployment.vercelUrl} target="_blank" rel="noreferrer" className="flex items-center justify-between p-3 bg-white/5 hover:bg-white/10 transition-colors rounded-lg border border-white/5 group">
-                                  <span className="text-xs font-mono text-neutral-400 group-hover:text-white truncate">Open Live Site</span>
-                                  <ExternalLink size={14} className="text-neutral-500 group-hover:text-white shrink-0"/>
-                                </a>
-                            )}
-                        </div>
-                    ))}
+                              {c.deployment?.vercelUrl && (
+                                  <a href={c.deployment.vercelUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 p-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition-colors rounded-xl border border-indigo-100 font-bold text-xs uppercase tracking-wider">
+                                    Open Live Site <ExternalLink size={16} />
+                                  </a>
+                              )}
+                          </div>
+                      )})}
+                  </div>
                 </div>
             )}
 

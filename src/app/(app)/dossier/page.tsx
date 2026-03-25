@@ -1,138 +1,43 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import Image from "next/image"; 
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signOut } from "firebase/auth";
-import { doc, updateDoc, arrayUnion, increment } from "firebase/firestore";
+import { doc, updateDoc } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
 import { useAuth } from "@/lib/context/auth-context";
 import { 
-  Terminal, Crown, Pencil, ArrowLeft, 
-  LogOut, Instagram, CheckCircle2, ShieldCheck, 
-  UserCog, Lock, Check, Activity, Coins, Globe,
-  Fingerprint, ScanFace, Database, Flame, Skull, Zap
+  Building2, ArrowLeft, LogOut, Instagram, 
+  CheckCircle2, ShieldCheck, UserCog, AlertTriangle, 
+  Smartphone, Mail, Lock
 } from "lucide-react";
 import { toast } from "sonner";
 
 // UI Components
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Background } from "@/components/ui/background";
 import { TransitionLink } from "@/components/ui/transition-link";
-import { SoundPrompter } from "@/components/ui/sound-prompter";
 import { useSfx } from "@/hooks/use-sfx";
 import { cn } from "@/lib/utils";
-import { HackerText } from "@/components/ui/hacker-text";
-import { ScrollArea } from "@/components/ui/scroll-area";
 
-// --- DIGITAL IDENTITY ARCHIVE ---
-const AVATAR_DB = [
-  // TIER 1: BASE (Free)
-  { id: "base_m1", src: "/avatars/1.jpg", name: "Founder (M)", type: "standard", cost: 0, rarity: "common" },
-  { id: "base_m2", src: "/avatars/2.jpg", name: "Builder (M)", type: "standard", cost: 0, rarity: "common" },
-  { id: "base_f1", src: "/avatars/3.jpg", name: "Founder (F)", type: "standard", cost: 0, rarity: "common" },
-  { id: "base_f2", src: "/avatars/4.jpg", name: "Builder (F)", type: "standard", cost: 0, rarity: "common" },
-  
-  // TIER 2: PREMIUM (Costs Credits)
-  { id: "exec_1", src: "/avatars/cyber_1.jpg", name: "The Architect", type: "premium", cost: 3, rarity: "rare" },
-  { id: "exec_2", src: "/avatars/cyber_2.jpg", name: "The Visionary", type: "premium", cost: 5, rarity: "rare" },
-  { id: "shadow_1", src: "/avatars/assassin_1.jpg", name: "Market Disruptor", type: "premium", cost: 8, rarity: "epic" },
-  { id: "stealth_1", src: "/avatars/shadow_1.jpg", name: "Silent Capital", type: "premium", cost: 10, rarity: "epic" },
-
-  // TIER 3: LEGENDARY (Status Flex for Whales)
-  { id: "gold_1", src: "/avatars/gold_1.jpg", name: "The Syndicate", type: "elite", cost: 25, rarity: "legendary" },
-  { id: "boss_1", src: "/avatars/boss_1.jpg", name: "Sector Sovereign", type: "elite", cost: 50, rarity: "legendary" },
-  { id: "glitch_1", src: "/avatars/glitch_1.jpg", name: "Network God", type: "elite", cost: 100, rarity: "mythic" },
-];
-
-const getRarityStyle = (rarity: string) => {
-  switch (rarity) {
-    case "mythic": return { border: "border-purple-500", glow: "shadow-[0_0_40px_rgba(168,85,247,0.5)]", tag: "bg-purple-600 text-white", text: "text-purple-400" };
-    case "legendary": return { border: "border-yellow-500", glow: "shadow-[0_0_40px_rgba(234,179,8,0.5)]", tag: "bg-yellow-500 text-black", text: "text-yellow-400" };
-    case "epic": return { border: "border-blue-500", glow: "shadow-[0_0_30px_rgba(59,130,246,0.5)]", tag: "bg-blue-600 text-white", text: "text-blue-400" };
-    case "rare": return { border: "border-cyan-500", glow: "shadow-[0_0_30px_rgba(6,182,212,0.5)]", tag: "bg-cyan-600 text-black", text: "text-cyan-400" };
-    default: return { border: "border-white/10", glow: "shadow-none", tag: "bg-neutral-800 text-neutral-400", text: "text-neutral-400" };
-  }
-};
-
-export default function DossierPage() {
+export default function AccountSettingsPage() {
   const { userData, user } = useAuth();
   const { play } = useSfx();
   const router = useRouter();
   
-  const [activeTab, setActiveTab] = useState<"ARCHIVE" | "INFRASTRUCTURE">("ARCHIVE");
+  // States
   const [showNameEdit, setShowNameEdit] = useState(false);
   const [newUsername, setNewUsername] = useState("");
-  const [glitch, setGlitch] = useState(false);
-  
   const [igHandle, setIgHandle] = useState((userData as any)?.instagramHandle || "");
   const [isBinding, setIsBinding] = useState(false);
-  const [buyingId, setBuyingId] = useState<string | null>(null);
-  const [selectedSkin, setSelectedSkin] = useState<any>(null);
 
-  const tier = userData?.membership?.tier || "Founder";
-  const credits = userData?.wallet?.credits || 0;
-  const username = userData?.username || "FOUNDER";
-  
-  const brandName = userData?.deployment?.brandData?.name || "UNASSIGNED EMPIRE";
-  const currentAvatar = userData?.avatar || "/avatars/1.jpg";
-  const inventory = (userData as any)?.inventory || [];
-  const ownedCount = inventory.length;
-  const totalSkins = AVATAR_DB.length;
-
-  useEffect(() => {
-    // Random Glitch Effect to match the Warlord aesthetic
-    const glitchInterval = setInterval(() => {
-        if (Math.random() < 0.05) {
-            setGlitch(true);
-            setTimeout(() => setGlitch(false), 150);
-        }
-    }, 4000);
-    return () => clearInterval(glitchInterval);
-  }, []);
-
-  const handlePurchaseOrEquip = async (skin: any) => {
-      if (!user) return;
-      const isOwned = skin.type === "standard" || inventory.some((item: any) => item.itemId === skin.id);
-
-      if (isOwned) {
-          play("click");
-          try {
-              await updateDoc(doc(db, "users", user.uid), { avatar: skin.src });
-              toast.success(`AVATAR SET HO GAYA // ${skin.name.toUpperCase()} ACTIVE`);
-              setSelectedSkin(skin);
-          } catch (e) {
-              toast.error("SET NAHI HUA // SYSTEM ERROR");
-          }
-          return;
-      }
-
-      if (credits < skin.cost) {
-          play("error");
-          toast.error(`COINS KAM HAIN // PEHLE WALLET MEIN ADD KARO`);
-          return;
-      }
-
-      if (!confirm(`CONFIRM KARO // ${skin.cost} CREDITS DEKAR ${skin.name.toUpperCase()} UNLOCK KAREIN?`)) return;
-
-      setBuyingId(skin.id);
-      play("kaching");
-
-      try {
-          await updateDoc(doc(db, "users", user.uid), {
-              "wallet.credits": increment(-skin.cost),
-              inventory: arrayUnion({ itemId: skin.id, name: skin.name, purchasedAt: new Date().toISOString() }),
-              avatar: skin.src
-          });
-          toast.success(`PURCHASE SUCCESSFUL // ${skin.name.toUpperCase()} MIL GAYA`);
-          setSelectedSkin(skin);
-      } catch (e) {
-          toast.error("PAYMENT CANCEL HO GAYA");
-      } finally {
-          setBuyingId(null);
-      }
-  };
+  const username = userData?.username || "Guest User";
+  const brandName = userData?.deployment?.brandData?.name || "Not Setup Yet";
+  const activePlan = userData?.deployment?.selectedMarketing 
+    ? "Marketing Plan Active" 
+    : userData?.deployment?.selectedTemplate 
+      ? "Website Only" 
+      : "No Active Plan";
 
   const handleLogout = async () => {
       play("off");
@@ -141,369 +46,217 @@ export default function DossierPage() {
   };
 
   const handleBindInstagram = async () => {
-      if (!igHandle.startsWith("@")) return toast.error("GALAT FORMAT // @ SE START HONA CHAHIYE");
+      if (!igHandle.startsWith("@")) {
+        return toast.error("Galat Format", { description: "Handle '@' se start hona chahiye (e.g. @yourbrand)."});
+      }
       if (!user) return;
+      
       setIsBinding(true);
       play("click");
       try {
           await updateDoc(doc(db, "users", user.uid), { instagramHandle: igHandle });
-          toast.success("INSTAGRAM LINK HO GAYA");
+          toast.success("Instagram Connected!", { description: "Hamari marketing team ab aapke account ko review kar sakti hai."});
           play("success");
-      } catch (e) { toast.error("LINK NAHI HO PAYA"); } 
-      finally { setIsBinding(false); }
+      } catch (e) { 
+          toast.error("Connection Failed. Please try again."); 
+      } finally { 
+          setIsBinding(false); 
+      }
   };
 
   const handleNameUpdate = async () => {
      if (!newUsername.trim() || !user) return;
      play("click");
      try {
-        await updateDoc(doc(db, "users", user.uid), { username: newUsername.trim().toUpperCase() });
-        toast.success("NAAM UPDATE HO GAYA");
+        await updateDoc(doc(db, "users", user.uid), { username: newUsername.trim() });
+        toast.success("Name Updated Successfully");
         setShowNameEdit(false);
-     } catch (e) { toast.error("UPDATE NAHI HUA"); }
+     } catch (e) { 
+        toast.error("Update Failed"); 
+     }
   };
 
   if (!userData) return null;
 
   return (
-    <main className={cn(
-        "relative min-h-screen bg-black text-white font-sans overflow-x-hidden flex flex-col selection:bg-cyan-500 selection:text-black pb-16",
-        glitch && "invert hue-rotate-180"
-    )}>
+    <main className="relative min-h-screen bg-[#FAFAF9] text-slate-900 font-sans overflow-x-hidden flex flex-col selection:bg-indigo-100 selection:text-indigo-900 pb-16">
       
-      {/* 🌐 GLOBAL OVERLAYS (Cyberpunk/Noise Vibe) */}
+      {/* 🌐 GLOBAL BACKGROUND */}
       <div className="fixed inset-0 z-0 pointer-events-none">
-         <Image src="/images/profile-bg.jpg" alt="Dossier" fill priority className="object-cover opacity-10 grayscale contrast-150 mix-blend-screen" />
-         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/90" />
-         <div className="absolute top-1/4 -left-1/4 w-[800px] h-[800px] bg-cyan-600/10 blur-[120px] rounded-full mix-blend-screen" />
-         <div className="absolute bottom-1/4 -right-1/4 w-[600px] h-[600px] bg-blue-600/10 blur-[100px] rounded-full mix-blend-screen" />
-         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
+         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-indigo-100/40 blur-[100px] rounded-full mix-blend-multiply" />
+         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-orange-50/50 blur-[100px] rounded-full mix-blend-multiply" />
       </div>
-      <SoundPrompter />
 
-      {/* TOP HUD */}
-      <header className="relative z-50 flex-none border-b border-cyan-500/30 bg-black/60 backdrop-blur-2xl">
-        <div className="px-6 md:px-10 py-5 flex items-center justify-between">
+      {/* TOP HEADER */}
+      <header className="relative z-50 flex-none border-b border-slate-200 bg-white/80 backdrop-blur-xl">
+        <div className="px-6 md:px-10 py-5 flex items-center justify-between max-w-6xl mx-auto">
           <TransitionLink href="/dashboard" className="flex items-center gap-4 group">
-            <div className="w-10 h-10 border border-white/10 bg-black/50 backdrop-blur-md flex items-center justify-center group-hover:border-cyan-400 group-hover:shadow-[0_0_15px_rgba(6,182,212,0.4)] transition-all rounded-lg">
-              <ArrowLeft size={18} className="text-neutral-500 group-hover:text-cyan-400 transition-colors" />
+            <div className="w-10 h-10 border border-slate-200 bg-slate-50 flex items-center justify-center group-hover:border-indigo-300 group-hover:bg-indigo-50 transition-all rounded-xl shadow-sm">
+              <ArrowLeft size={18} className="text-slate-500 group-hover:text-indigo-600 transition-colors" />
             </div>
             <div>
-              <HackerText text="USER_PROFILE" className="text-xl font-black italic tracking-widest text-white uppercase font-orbitron drop-shadow-md" />
-              <div className="text-[9px] font-mono text-cyan-500 uppercase tracking-[0.3em] mt-0.5">Apki Saari Details</div>
+              <h1 className="text-xl font-black text-slate-900 uppercase tracking-tight">Account Settings</h1>
+              <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-0.5">Manage your business profile</div>
             </div>
           </TransitionLink>
 
-          <div className="hidden md:flex items-center gap-8">
-            <div className="flex items-center gap-3 bg-cyan-950/30 border border-cyan-500/30 px-5 py-2.5 rounded-xl shadow-[0_0_20px_rgba(6,182,212,0.15)]">
-              <Coins size={16} className="text-cyan-400 animate-pulse" />
-              <div>
-                <div className="text-[9px] font-mono text-cyan-500 uppercase tracking-widest">Apke Coins</div>
-                <div className="text-lg font-black italic text-cyan-400 tabular-nums leading-none drop-shadow-[0_0_5px_rgba(34,211,238,0.5)]">{credits.toLocaleString()} CR</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 bg-black/50 backdrop-blur-md border border-white/10 px-5 py-2.5 rounded-xl hover:border-white/30 transition-colors">
-              <ScanFace size={16} className="text-neutral-400" />
-              <div>
-                <div className="text-[9px] font-mono text-neutral-500 uppercase tracking-widest">Avatars</div>
-                <div className="text-lg font-black italic text-white leading-none">{ownedCount}<span className="text-sm text-neutral-600">/{totalSkins}</span></div>
-              </div>
+          <div className="hidden md:flex items-center gap-4">
+            <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-100 px-4 py-2 rounded-xl shadow-sm">
+              <ShieldCheck size={16} className="text-emerald-600" />
+              <span className="text-xs font-bold text-emerald-800 uppercase tracking-wide">Secure Session</span>
             </div>
           </div>
         </div>
-
-        {/* Tabs */}
-        <div className="flex border-t border-cyan-500/20">
-          <button onClick={() => setActiveTab("ARCHIVE")} className={cn("flex-1 py-4 text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2", activeTab === "ARCHIVE" ? "bg-cyan-950/40 text-cyan-400 border-b-2 border-cyan-400 shadow-[inset_0_-10px_20px_rgba(6,182,212,0.1)]" : "text-neutral-500 hover:text-white hover:bg-white/5")}>
-            <UserCog size={16} /> Avatar Store
-          </button>
-          <button onClick={() => setActiveTab("INFRASTRUCTURE")} className={cn("flex-1 py-4 text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2", activeTab === "INFRASTRUCTURE" ? "bg-blue-950/40 text-blue-400 border-b-2 border-blue-400 shadow-[inset_0_-10px_20px_rgba(59,130,246,0.1)]" : "text-neutral-500 hover:text-white hover:bg-white/5")}>
-            <Globe size={16} /> Settings & Security
-          </button>
-        </div>
       </header>
 
-      {/* MAIN GRID */}
-      <div className="relative z-40 flex-1 flex flex-col lg:flex-row gap-8 p-6 md:p-10 overflow-hidden max-w-[1600px] mx-auto w-full">
+      {/* MAIN CONTENT */}
+      <div className="relative z-40 flex-1 flex flex-col lg:flex-row gap-8 p-6 md:p-10 max-w-6xl mx-auto w-full">
 
-        {/* LEFT: THE ID CARD (Sticky Dossier) */}
-        <aside className="w-full lg:w-[400px] shrink-0">
-          <div className="bg-black/60 backdrop-blur-2xl border border-cyan-500/30 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(6,182,212,0.15)] relative">
+        {/* LEFT: BUSINESS PROFILE CARD */}
+        <aside className="w-full lg:w-[350px] shrink-0 space-y-6">
+          <div className="bg-white border border-slate-200 rounded-[2rem] overflow-hidden shadow-xl shadow-slate-200/50 relative">
             
-            {/* Holographic Header */}
-            <div className="h-24 bg-gradient-to-r from-cyan-950/50 to-blue-950/50 border-b border-cyan-500/30 relative overflow-hidden flex items-start justify-between p-6">
-               <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-30 mix-blend-overlay" />
+            <div className="h-24 bg-gradient-to-r from-indigo-600 to-indigo-800 relative overflow-hidden flex items-start justify-between p-6">
                <div className="relative z-10 flex flex-col">
-                  <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest mb-1 flex items-center gap-1.5"><ShieldCheck size={12}/> ID_CARD_ACTIVE</span>
-                  <span className="text-white font-black italic tracking-widest text-sm drop-shadow-md">LOYALTIES NETWORK</span>
-               </div>
-               {/* Fake Barcode */}
-               <div className="relative z-10 flex gap-0.5 opacity-50">
-                  {[...Array(15)].map((_, i) => (
-                    <div key={i} className="bg-cyan-400 h-8 shadow-[0_0_5px_rgba(34,211,238,0.5)]" style={{ width: Math.random() * 4 + 1 + 'px' }} />
-                  ))}
+                  <span className="text-[10px] font-bold text-indigo-200 uppercase tracking-widest mb-1 flex items-center gap-1.5"><Building2 size={12}/> Account Owner</span>
                </div>
             </div>
 
             <div className="p-8 flex flex-col items-center text-center relative -mt-12 z-20">
-              {/* Avatar Hexagon / Container */}
-              <div className="relative w-36 h-36 mb-6 group">
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 blur-xl opacity-40 group-hover:opacity-60 transition-opacity animate-pulse" />
-                <div className="relative w-full h-full rounded-2xl border-2 border-cyan-500/50 bg-black overflow-hidden shadow-2xl p-1.5">
-                  <div className="relative w-full h-full rounded-xl overflow-hidden">
-                    <Image src={currentAvatar} alt="Current Loadout" fill className="object-cover mix-blend-screen grayscale-[0.2]" />
-                  </div>
+              
+              <div className="relative w-24 h-24 mb-4">
+                <div className="w-full h-full rounded-2xl border-4 border-white bg-slate-100 flex items-center justify-center shadow-md">
+                  <UserCog size={40} className="text-slate-400" />
                 </div>
-                {/* Rarity Ring */}
-                {selectedSkin && selectedSkin.rarity && (
-                  <div className={cn("absolute -inset-3 border border-dashed rounded-3xl opacity-60 animate-[spin_10s_linear_infinite]", getRarityStyle(selectedSkin.rarity).border)} />
-                )}
               </div>
 
-              {/* Clearance Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-black/80 backdrop-blur-md border border-cyan-500/30 rounded-full mb-4 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
-                <Crown size={12} className={tier === "sovereign" ? "text-yellow-400 drop-shadow-[0_0_5px_rgba(234,179,8,0.8)]" : "text-cyan-400 drop-shadow-[0_0_5px_rgba(34,211,238,0.8)]"} />
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-100/80">{tier} Level</span>
-              </div>
-
-              {/* Identity Info */}
-              <HackerText text={username} className="text-4xl font-black italic uppercase tracking-wider mb-2 text-transparent bg-clip-text bg-gradient-to-b from-white to-cyan-500 drop-shadow-lg" />
-              <p className="text-[10px] font-mono text-cyan-400 tracking-[0.3em] uppercase mb-8 flex items-center justify-center gap-2 bg-cyan-950/30 px-3 py-1 rounded border border-cyan-500/20">
-                <Database size={10} /> {brandName}
+              <h2 className="text-2xl font-black text-slate-900 tracking-tight mb-1">{username}</h2>
+              <p className="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-6 bg-indigo-50 px-3 py-1 rounded-md border border-indigo-100">
+                {brandName}
               </p>
 
               <Button 
                 onClick={() => { setNewUsername(username); setShowNameEdit(true); play("click"); }}
-                className="w-full h-14 bg-black/50 backdrop-blur-md border border-cyan-500/30 hover:bg-cyan-900/40 hover:border-cyan-400 text-cyan-400 hover:text-white text-xs font-black uppercase tracking-widest rounded-xl transition-all shadow-[0_0_20px_rgba(6,182,212,0.1)] group"
+                variant="outline"
+                className="w-full h-12 border-slate-200 hover:bg-slate-50 text-slate-700 font-bold uppercase tracking-wider rounded-xl transition-all shadow-sm"
               >
-                <Pencil size={14} className="mr-2 text-cyan-500 group-hover:text-white transition-colors" /> Naam Badlo (Edit)
+                Edit Details
               </Button>
             </div>
 
-            {/* Tactical Stats Footer */}
-            <div className="grid grid-cols-2 divide-x divide-cyan-500/20 border-t border-cyan-500/30 bg-black/80 backdrop-blur-xl">
-              <div className="p-5 text-center">
-                <span className="block text-[9px] font-mono text-cyan-500/70 uppercase tracking-widest mb-1.5">Status</span>
-                <span className="text-sm font-black text-emerald-400 flex items-center justify-center gap-1.5 drop-shadow-[0_0_5px_rgba(16,185,129,0.5)]">
-                  <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_#10b981]"/> ACTIVE
+            <div className="grid grid-cols-2 divide-x divide-slate-100 border-t border-slate-100 bg-slate-50">
+              <div className="p-4 text-center">
+                <span className="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Status</span>
+                <span className="text-xs font-black text-emerald-600 flex items-center justify-center gap-1">
+                  <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"/> ACTIVE
                 </span>
               </div>
-              <div className="p-5 text-center">
-                <span className="block text-[9px] font-mono text-cyan-500/70 uppercase tracking-widest mb-1.5">Features</span>
-                <span className="text-sm font-black text-white italic drop-shadow-md">{userData?.deployment?.selectedAddons?.length || 0} ADD-ONS</span>
+              <div className="p-4 text-center">
+                <span className="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Current Plan</span>
+                <span className="text-xs font-black text-slate-700">{activePlan}</span>
               </div>
             </div>
           </div>
         </aside>
 
-        {/* RIGHT: IDENTITY VAULT / SETTINGS */}
-        <section className="flex-1 bg-black/60 backdrop-blur-2xl border border-cyan-500/30 rounded-3xl overflow-hidden flex flex-col shadow-[0_0_50px_rgba(6,182,212,0.1)]">
-          {activeTab === "ARCHIVE" && (
-            <>
-              <div className="p-8 border-b border-cyan-500/20 flex items-center justify-between bg-black/40">
-                <div>
-                   <HackerText text="Avatar Archive" className="text-3xl font-black italic uppercase text-white font-orbitron drop-shadow-md" />
-                   <p className="text-[10px] font-mono text-cyan-400/80 mt-2 uppercase tracking-widest">Naye aur Premium Avatars Khareedo</p>
+        {/* RIGHT: INTEGRATIONS & SETTINGS */}
+        <section className="flex-1 flex flex-col gap-6">
+          
+          {/* Instagram Integration Card */}
+          <div className="bg-white border border-slate-200 rounded-[2rem] p-8 shadow-lg shadow-slate-200/30">
+            <h3 className="text-xl font-black text-slate-900 mb-2">Social Media Integrations</h3>
+            <p className="text-sm font-medium text-slate-500 mb-8">Hamari marketing team ke liye apna brand account connect karein taaki hum aapki growth track kar sakein.</p>
+
+            <div className={cn("border p-6 rounded-2xl transition-all", (userData as any)?.instagramHandle ? "border-emerald-200 bg-emerald-50/30" : "border-slate-200 bg-slate-50")}>
+              <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
+                <div className={cn("w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-sm", (userData as any)?.instagramHandle ? "bg-emerald-100 text-emerald-600" : "bg-white border border-slate-200 text-pink-600")}>
+                    <Instagram size={28} />
                 </div>
-                <div className="hidden sm:flex items-center gap-2 text-cyan-400 text-[10px] font-mono uppercase tracking-widest bg-cyan-950/30 px-3 py-1.5 rounded border border-cyan-500/30">
-                  <Fingerprint size={14} /> Safe Connection
-                </div>
-              </div>
-
-              <ScrollArea className="flex-1 p-8">
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 pb-20">
-                  {AVATAR_DB.map((skin) => {
-                      const isOwned = skin.type === "standard" || inventory.some((item: any) => item.itemId === skin.id);
-                      const isEquipped = currentAvatar === skin.src;
-                      const isAffordable = credits >= skin.cost;
-                      const isBuying = buyingId === skin.id;
-                      const rarityStyle = getRarityStyle(skin.rarity || "common");
-
-                      return (
-                          <div 
-                              key={skin.id} 
-                              onClick={() => handlePurchaseOrEquip(skin)}
-                              className={cn(
-                                  "group relative aspect-[4/5] rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 bg-black/80 backdrop-blur-xl border-2",
-                                  isEquipped ? "border-emerald-500 shadow-[0_0_40px_rgba(16,185,129,0.3)]" : rarityStyle.border,
-                                  rarityStyle.glow && `hover:${rarityStyle.glow}`,
-                                  !isOwned && "hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(6,182,212,0.2)]"
-                              )}
-                          >
-                              {/* Background Glow for High Tiers */}
-                              {!isOwned && skin.rarity && (skin.rarity === "mythic" || skin.rarity === "legendary") && (
-                                <div className={cn("absolute inset-0 opacity-20 animate-pulse", rarityStyle.tag)} />
-                              )}
-
-                              {/* Image */}
-                              <div className="absolute inset-2 rounded-xl overflow-hidden bg-black">
-                                <Image 
-                                    src={skin.src} 
-                                    alt={skin.name} 
-                                    fill 
-                                    className={cn("object-cover mix-blend-screen transition-all duration-700", !isOwned && "grayscale opacity-50 blur-[2px]", "group-hover:grayscale-0 group-hover:opacity-100 group-hover:blur-none group-hover:scale-110")} 
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-                              </div>
-
-                              {/* Rarity Tag */}
-                              {skin.rarity && skin.rarity !== "common" && (
-                                <div className={cn("absolute top-4 left-4 px-3 py-1.5 text-[9px] font-black uppercase tracking-widest rounded shadow-lg", rarityStyle.tag)}>
-                                  {skin.rarity}
-                                </div>
-                              )}
-
-                              {/* Equipped Badge */}
-                              {isEquipped && (
-                                <div className="absolute top-4 right-4 bg-emerald-500 text-black px-3 py-1.5 rounded text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5 shadow-[0_0_20px_rgba(16,185,129,0.6)]">
-                                  <Check size={12} /> Active
-                                </div>
-                              )}
-
-                              {/* Bottom Info Panel */}
-                              <div className="absolute bottom-2 left-2 right-2 p-4 text-center bg-black/90 backdrop-blur-xl rounded-xl border border-white/10 transform translate-y-1 group-hover:translate-y-0 transition-transform shadow-[0_-5px_20px_rgba(0,0,0,0.5)]">
-                                <h3 className="text-sm font-black italic uppercase mb-2 tracking-wider text-white truncate">{skin.name}</h3>
-                                
-                                {isBuying ? (
-                                  <div className="text-cyan-400 font-black animate-pulse text-[10px] tracking-widest uppercase">Unlock Ho Raha Hai...</div>
-                                ) : isOwned ? (
-                                  <div className={cn("font-bold text-[10px] uppercase tracking-widest transition-colors", isEquipped ? "text-emerald-400 drop-shadow-[0_0_5px_rgba(16,185,129,0.5)]" : "text-cyan-500/70 group-hover:text-cyan-300")}>
-                                    {isEquipped ? "Active Hai" : "Click Karke Lagao"}
-                                  </div>
-                                ) : (
-                                  <div className={cn("text-xs font-black italic flex items-center justify-center gap-1.5", isAffordable ? "text-cyan-400 drop-shadow-[0_0_5px_rgba(34,211,238,0.5)]" : "text-red-500")}>
-                                    {isAffordable ? <Coins size={14} /> : <Lock size={14} />}
-                                    {skin.cost} CR
-                                  </div>
-                                )}
-                              </div>
-                          </div>
-                      );
-                  })}
-                </div>
-              </ScrollArea>
-            </>
-          )}
-
-          {activeTab === "INFRASTRUCTURE" && (
-            <div className="p-8 md:p-12 flex-1 flex flex-col max-w-4xl">
-              <HackerText text="Main_Settings" className="text-3xl font-black italic uppercase text-white font-orbitron mb-2 drop-shadow-md" />
-              <p className="text-xs font-mono text-cyan-500/70 uppercase tracking-widest mb-12">Apna Instagram link karo aur account safe rakho.</p>
-
-              <div className="space-y-8">
-                {/* Instagram Bind */}
-                <div className="bg-black/60 backdrop-blur-xl border border-cyan-500/20 p-8 rounded-3xl relative overflow-hidden group hover:border-cyan-500/40 transition-colors shadow-[0_0_30px_rgba(6,182,212,0.1)] hover:shadow-[0_0_40px_rgba(6,182,212,0.2)]">
-                  <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-                  <div className="flex flex-col md:flex-row items-start md:items-center gap-6 relative z-10">
-                    <div className="w-16 h-16 bg-cyan-950/50 border border-cyan-500/50 rounded-2xl flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(6,182,212,0.3)] group-hover:scale-105 transition-transform">
-                        <Instagram size={32} className="text-cyan-400" />
-                    </div>
-                    <div className="flex-1 w-full">
-                      <label className="block text-sm font-black italic text-white uppercase tracking-widest mb-1">
-                        Instagram Connect Karo
-                      </label>
-                      <p className="text-[10px] font-mono text-neutral-400 mb-5 uppercase tracking-wider">Verification aur trust ke liye apna Instagram account link karo.</p>
-                      
-                      <div className="flex gap-3">
-                        <Input 
-                            value={igHandle}
-                            onChange={(e) => setIgHandle(e.target.value)}
-                            placeholder="@BRANDHANDLE"
-                            disabled={!!(userData as any)?.instagramHandle}
-                            className="h-14 text-sm bg-black/50 border-cyan-500/30 text-white font-mono uppercase focus:border-cyan-400 rounded-xl placeholder:text-neutral-600 transition-colors"
-                        />
-                        {!(userData as any)?.instagramHandle && (
-                            <Button 
-                              onClick={handleBindInstagram} 
-                              disabled={isBinding}
-                              className="h-14 px-8 text-xs font-black italic bg-cyan-600 hover:bg-cyan-500 text-black uppercase tracking-widest rounded-xl shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all"
-                            >
-                              {isBinding ? "LINK HO RAHA HAI..." : "LINK KARO"}
-                            </Button>
-                        )}
-                      </div>
-                      {(userData as any)?.instagramHandle && (
-                        <p className="mt-4 text-emerald-400 font-mono text-[10px] flex items-center gap-2 uppercase tracking-widest drop-shadow-[0_0_5px_rgba(16,185,129,0.5)]">
-                          <CheckCircle2 size={14} /> Verified Account: {(userData as any).instagramHandle}
-                        </p>
-                      )}
-                    </div>
+                <div className="flex-1 w-full">
+                  <label className="block text-sm font-bold text-slate-900 mb-1">
+                    Instagram Account
+                  </label>
+                  <p className="text-xs font-medium text-slate-500 mb-4">Required for Social Media Management packages.</p>
+                  
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <Input 
+                        value={igHandle}
+                        onChange={(e) => setIgHandle(e.target.value)}
+                        placeholder="@yourbusiness"
+                        disabled={!!(userData as any)?.instagramHandle}
+                        className="h-12 flex-1 text-sm bg-white border-slate-200 focus:border-indigo-400 rounded-xl disabled:bg-slate-100 disabled:text-slate-500"
+                    />
+                    {!(userData as any)?.instagramHandle && (
+                        <Button 
+                          onClick={handleBindInstagram} 
+                          disabled={isBinding || !igHandle}
+                          className="h-12 px-6 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white uppercase tracking-wider rounded-xl shadow-md transition-all shrink-0"
+                        >
+                          {isBinding ? "Connecting..." : "Connect"}
+                        </Button>
+                    )}
                   </div>
+                  {(userData as any)?.instagramHandle && (
+                    <p className="mt-3 text-emerald-600 font-bold text-xs flex items-center gap-1.5 uppercase tracking-wide">
+                      <CheckCircle2 size={14} /> Connected: {(userData as any).instagramHandle}
+                    </p>
+                  )}
                 </div>
-
-                <div className="h-px bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent my-10 shadow-[0_0_10px_rgba(6,182,212,0.5)]" />
-
-                <Button 
-                  onClick={handleLogout} 
-                  variant="ghost"
-                  className="w-full h-16 text-xs font-black italic uppercase tracking-[0.2em] text-red-500 hover:text-white hover:bg-red-600 border border-red-900/40 rounded-2xl transition-all shadow-[0_0_20px_rgba(239,68,68,0.1)] hover:shadow-[0_0_40px_rgba(239,68,68,0.4)]"
-                >
-                  <LogOut size={18} className="mr-3" /> Log Out (Exit)
-                </Button>
               </div>
             </div>
-          )}
-        </section>
+          </div>
 
+          {/* Danger Zone */}
+          <div className="bg-white border border-slate-200 rounded-[2rem] p-8 shadow-sm mt-auto">
+             <h3 className="text-lg font-black text-slate-900 mb-2 flex items-center gap-2">
+               <Lock size={18} className="text-slate-400" /> Account Security
+             </h3>
+             <p className="text-sm font-medium text-slate-500 mb-6">Manage your session on this device.</p>
+             
+             <Button 
+                onClick={handleLogout} 
+                variant="outline"
+                className="h-12 px-6 text-xs font-bold uppercase tracking-wider text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700 rounded-xl transition-all"
+              >
+                <LogOut size={16} className="mr-2" /> Log Out Securely
+              </Button>
+          </div>
+
+        </section>
       </div>
 
-      {/* NAME EDIT MODAL (Terminal Override Style) */}
+      {/* NAME EDIT MODAL (Clean Light Theme) */}
       {showNameEdit && (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/90 backdrop-blur-xl p-6 animate-in fade-in duration-300">
-          <div className="w-full max-w-md bg-black/80 border border-cyan-500/50 rounded-3xl p-8 shadow-[0_0_80px_rgba(6,182,212,0.2)] relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-400 to-blue-600" />
-            {/* Modal Ambient Glow */}
-            <div className="absolute -top-32 -right-32 w-64 h-64 bg-cyan-600/20 blur-[80px] rounded-full mix-blend-screen pointer-events-none" />
-
-            <div className="flex items-center gap-3 mb-6 border-b border-cyan-500/20 pb-4 relative z-10">
-              <Terminal className="text-cyan-400 drop-shadow-[0_0_5px_rgba(34,211,238,0.5)]" size={20} />
-              <span className="font-mono text-xs text-cyan-500/80 uppercase tracking-widest">Update Details</span>
+        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-in fade-in duration-300">
+          <div className="w-full max-w-md bg-white border border-slate-200 rounded-[2rem] p-8 shadow-2xl relative overflow-hidden">
+            
+            <div className="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
+              <UserCog className="text-indigo-600" size={24} />
+              <span className="font-bold text-sm text-slate-800 uppercase tracking-wide">Edit Profile</span>
             </div>
             
-            <HackerText text="NAAM_BADLO" className="text-2xl font-black italic uppercase text-white mb-2 relative z-10 font-orbitron" />
-            <p className="text-[10px] font-mono text-neutral-400 mb-6 uppercase tracking-widest relative z-10">Platform ke liye apna naya naam likho.</p>
+            <h2 className="text-2xl font-black text-slate-900 mb-2 tracking-tight">Update Name</h2>
+            <p className="text-sm font-medium text-slate-500 mb-6">Apne account ke liye ek naya naam enter karein.</p>
             
             <Input 
               value={newUsername} 
-              onChange={(e) => setNewUsername(e.target.value.toUpperCase())} 
-              className="relative z-10 h-14 text-lg bg-black/50 border-cyan-500/40 focus:border-cyan-400 font-black uppercase tracking-widest rounded-xl text-cyan-400 mb-8 shadow-inner"
-              placeholder="NAYA NAAM"
+              onChange={(e) => setNewUsername(e.target.value)} 
+              className="h-14 text-base bg-slate-50 border-slate-200 focus:border-indigo-500 font-bold rounded-xl text-slate-900 mb-8"
+              placeholder="Enter your name"
               autoFocus
             />
             
-            <div className="flex gap-3 relative z-10">
-              <Button onClick={() => setShowNameEdit(false)} variant="ghost" className="flex-1 h-14 text-xs font-black tracking-widest text-neutral-500 hover:text-white hover:bg-white/10 uppercase rounded-xl border border-transparent hover:border-white/20 transition-all">
+            <div className="flex gap-3">
+              <Button onClick={() => setShowNameEdit(false)} variant="outline" className="flex-1 h-14 text-xs font-bold tracking-wider text-slate-600 hover:bg-slate-50 uppercase rounded-xl border-slate-200 transition-all">
                 Cancel
               </Button>
-              <Button onClick={handleNameUpdate} className="flex-[2] h-14 text-xs font-black italic tracking-widest bg-cyan-600 hover:bg-cyan-500 text-black uppercase rounded-xl shadow-[0_0_30px_rgba(6,182,212,0.4)] transition-all">
-                Save Karo
+              <Button onClick={handleNameUpdate} className="flex-[2] h-14 text-xs font-bold tracking-wider bg-indigo-600 hover:bg-indigo-700 text-white uppercase rounded-xl shadow-md transition-all">
+                Save Changes
               </Button>
             </div>
           </div>
         </div>
       )}
-
-      {/* FOOTER TICKER */}
-      <div className="fixed bottom-0 w-full bg-black/80 backdrop-blur-xl border-t border-cyan-500/30 py-3 overflow-hidden z-[100]">
-        <div className="flex whitespace-nowrap animate-marquee">
-            {Array(10).fill("").map((_, i) => (
-                <div key={i} className="flex items-center gap-8 mx-8">
-                    <span className="text-sm font-black italic text-cyan-400 uppercase tracking-widest drop-shadow-[0_0_5px_rgba(34,211,238,0.8)]">
-                        ACCOUNT BILKUL SAFE HAI
-                    </span>
-                    <Zap size={16} className="text-blue-500" />
-                    <span className="text-sm font-mono text-white/60">
-                        SYSTEM CHECK PHOORA HUA
-                    </span>
-                    <Skull size={16} className="text-cyan-700" />
-                    <span className="text-sm font-black italic text-white uppercase tracking-widest">
-                        SAB KUCH SYNC HO GAYA
-                    </span>
-                    <Flame size={16} className="text-cyan-400" />
-                </div>
-            ))}
-        </div>
-      </div>
 
     </main>
   );

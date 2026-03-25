@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { useAuth } from "@/lib/context/auth-context";
 import { 
-  Terminal, ShieldCheck, AlertTriangle, Lock, 
-  QrCode, MessageSquare, Send, Loader2, 
-  CheckCircle2, Smartphone, Target, ChevronRight,
-  ShoppingCart, Eye, Tag, Globe, ExternalLink, ArrowUpRight, Settings,
-  Radio, Users, Flame, Skull, Zap, Diamond, Trophy
+  ShieldCheck, AlertTriangle, Lock, QrCode, MessageSquare, 
+  Send, Loader2, CheckCircle2, Target, ChevronRight,
+  ShoppingCart, Eye, Globe, ExternalLink, ArrowUpRight, Settings,
+  Radio, Users, Zap, Diamond, Megaphone, Gift, Sparkles, TrendingUp
 } from "lucide-react";
 import PlayerStatusCard from "@/components/ui/player-status-card";
 import { Button } from "@/components/ui/button";
@@ -15,28 +14,24 @@ import { useSfx } from "@/hooks/use-sfx";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import Link from "next/link";
-import { Ping } from "@/components/ui/ping";
-import { MagneticWrapper } from "@/components/ui/magnetic-wrapper";
 import { TransitionLink } from "@/components/ui/transition-link";
-import { HackerText } from "@/components/ui/hacker-text";
 
-import { NICHE_DATA } from "@/lib/niche-data";
+import { NICHE_DATA, MARKETING_PACKAGES } from "@/lib/niche-data";
 
 const MERCHANT = { vpa: "iznoatwork@okicici", name: "Loyalties_Network" };
-const CR_TO_INR_RATE = 100; 
 
-// Helper to calculate the 20% discount on ₹19,999 items
+// Helper to calculate the 50% discount on Standalone Website items
 const getDiscountedPrice = (price: number) => {
-  if (price === 19999) return 15999; // 20% off
-  return price;
+  return price * 0.5; 
 };
+
+type CheckoutItem = { id: string, type: 'marketing' | 'template' } | null;
 
 export default function Dashboard() {
   const { userData, loading, updateDeployment, commitFeedback } = useAuth();
   const { play } = useSfx();
   const [booting, setBooting] = useState(true);
   const [hasSynced, setHasSynced] = useState(false);
-  const [glitch, setGlitch] = useState(false);
   const [liveViewers, setLiveViewers] = useState(12402);
 
   // UI & Support State
@@ -44,13 +39,14 @@ export default function Dashboard() {
   const [isSubmittingFeedback, setIsSubmittingFeedback] = useState(false);
   
   // Checkout State
-  const [checkoutNiche, setCheckoutNiche] = useState<string | null>(null);
+  const [checkoutItem, setCheckoutItem] = useState<CheckoutItem>(null);
   const [checkoutAddons, setCheckoutAddons] = useState<string[]>([]);
   const [showQR, setShowQR] = useState(false);
   
   // User Ownership State
   const [paymentStatus, setPaymentStatus] = useState<"idle" | "pending_verification" | "verified">("idle");
-  const [ownedNiche, setOwnedNiche] = useState<string | null>(null);
+  const [ownedItemType, setOwnedItemType] = useState<'marketing' | 'template' | null>(null);
+  const [ownedItemId, setOwnedItemId] = useState<string | null>(null);
   const [ownedAddons, setOwnedAddons] = useState<string[]>([]);
 
   useEffect(() => {
@@ -61,7 +57,13 @@ export default function Dashboard() {
   useEffect(() => {
     if (userData?.deployment && !hasSynced) {
       const dep = userData.deployment as any;
-      if (dep.selectedTemplate) setOwnedNiche(dep.selectedTemplate);
+      if (dep.selectedMarketingPackage) {
+        setOwnedItemId(dep.selectedMarketingPackage);
+        setOwnedItemType('marketing');
+      } else if (dep.selectedTemplate) {
+        setOwnedItemId(dep.selectedTemplate);
+        setOwnedItemType('template');
+      }
       if (dep.selectedAddons) setOwnedAddons(dep.selectedAddons);
       if (dep.paymentStatus) setPaymentStatus(dep.paymentStatus);
       setHasSynced(true);
@@ -72,42 +74,42 @@ export default function Dashboard() {
   useEffect(() => {
     const viewerInterval = setInterval(() => {
       setLiveViewers(prev => prev + Math.floor(Math.random() * 50) - 20);
-    }, 2000);
-
-    const glitchInterval = setInterval(() => {
-        if (Math.random() < 0.05) {
-            setGlitch(true);
-            setTimeout(() => setGlitch(false), 150);
-        }
-    }, 5000);
-
-    return () => {
-      clearInterval(viewerInterval);
-      clearInterval(glitchInterval);
-    };
+    }, 3000);
+    return () => clearInterval(viewerInterval);
   }, []);
 
-  // === SAFE DYNAMIC PRICING CALCULATIONS ===
-  const activeNicheData = checkoutNiche ? NICHE_DATA[checkoutNiche] : null;
-  const ownedNicheData = ownedNiche ? NICHE_DATA[ownedNiche] : null;
+  // === FIXED DYNAMIC PRICING CALCULATIONS ===
+  // Explicitly typing activeData as 'any' to fix the TS error
+  let activeData: any = null;
+  let totalINR: number = 0;
 
-  const basePriceOriginal = activeNicheData ? activeNicheData.basePrice : 0;
-  const baseINR = getDiscountedPrice(basePriceOriginal);
-  
-  const addonsINR = activeNicheData ? checkoutAddons.reduce((sum, addonId) => {
-    const addon = activeNicheData.addons?.find((a: any) => a.id === addonId);
-    return sum + (addon ? addon.price : 0);
-  }, 0) : 0;
-  
-  const totalINR = baseINR + addonsINR;
+  if (checkoutItem) {
+    if (checkoutItem.type === 'marketing') {
+      activeData = MARKETING_PACKAGES[checkoutItem.id];
+      totalINR = activeData.price; // Marketing packages have flat prices
+    } else {
+      activeData = NICHE_DATA[checkoutItem.id];
+      const baseINR = getDiscountedPrice(activeData.basePrice);
+      const addonsINR = checkoutAddons.reduce((sum, addonId) => {
+        const addon = activeData.addons?.find((a: any) => a.id === addonId);
+        return sum + (addon ? addon.price : 0);
+      }, 0);
+      totalINR = baseINR + addonsINR;
+    }
+  }
 
-  const handleOpenCheckout = (nicheId: string) => {
+  // Determine what the user owns for display
+  const ownedData = ownedItemType === 'marketing' && ownedItemId
+    ? MARKETING_PACKAGES[ownedItemId] 
+    : (ownedItemType === 'template' && ownedItemId ? NICHE_DATA[ownedItemId] : null);
+
+  const handleOpenCheckout = (id: string, type: 'marketing' | 'template') => {
     if (paymentStatus !== "idle") {
-        const proceed = window.confirm("WARNING: Apki pehle se ek website active hai. Nayi khareedne par purani hat jayegi. Kya aap aage badhna chahte hain?");
+        const proceed = window.confirm("Aapka pehle se ek plan active hai. Naya khareedne par purana replace ho jayega. Proceed karein?");
         if (!proceed) return;
     }
     play("click");
-    setCheckoutNiche(nicheId);
+    setCheckoutItem({ id, type });
     setCheckoutAddons([]); 
     setShowQR(false);
   };
@@ -125,19 +127,30 @@ export default function Dashboard() {
   const handleConfirmPayment = async () => {
     play("success");
     setShowQR(false);
-    setCheckoutNiche(null);
+    
     setPaymentStatus("pending_verification");
-    setOwnedNiche(checkoutNiche);
+    setOwnedItemType(checkoutItem!.type);
+    setOwnedItemId(checkoutItem!.id);
     setOwnedAddons(checkoutAddons);
     
-    await updateDeployment({
-      selectedTemplate: checkoutNiche,
-      selectedAddons: checkoutAddons,
+    const deploymentUpdate: any = {
       paymentStatus: "pending_verification",
       startTime: Date.now(),
-    });
+      selectedAddons: checkoutAddons,
+    };
 
-    toast.success("PAYMENT BHEJ DIYA", { description: "Hum apka payment verify kar rahe hain." });
+    if (checkoutItem!.type === 'marketing') {
+      deploymentUpdate.selectedMarketingPackage = checkoutItem!.id;
+      deploymentUpdate.selectedTemplate = null; 
+    } else {
+      deploymentUpdate.selectedTemplate = checkoutItem!.id;
+      deploymentUpdate.selectedMarketingPackage = null;
+    }
+
+    await updateDeployment(deploymentUpdate);
+    setCheckoutItem(null);
+
+    toast.success("PAYMENT RECEIVED", { description: "Verification process is underway." });
   };
 
   const handleSubmitFeedback = async () => {
@@ -148,9 +161,9 @@ export default function Dashboard() {
       await commitFeedback(feedback);
       setFeedback("");
       play("success");
-      toast.success("MESSAGE BHEJ DIYA", { description: "Humari team ko apka message mil gaya hai." });
+      toast.success("MESSAGE SENT", { description: "Our business advisors will review this shortly." });
     } catch (e) {
-      toast.error("BHEJNE MEIN ERROR AAYA");
+      toast.error("FAILED TO SEND");
     } finally {
       setIsSubmittingFeedback(false);
     }
@@ -158,160 +171,162 @@ export default function Dashboard() {
 
   if (loading || booting) {
     return (
-      <div className="flex h-screen items-center justify-center bg-black font-mono text-cyan-500 text-sm animate-pulse">
-        <Terminal className="mr-2 h-4 w-4" /> SYSTEM LOAD HO RAHA HAI...
+      <div className="flex h-screen items-center justify-center bg-[#FAFAF9] font-sans text-indigo-700 font-bold animate-pulse">
+        <Loader2 className="mr-2 h-6 w-6 animate-spin" /> DASHBOARD LOAD HO RAHA HAI...
       </div>
     );
   }
 
   const isLive = userData?.websiteStatus === "live" && userData?.deployment?.vercelUrl;
-  const hasActiveDeployment = paymentStatus !== "idle" && ownedNicheData !== null;
+  const hasActivePlan = paymentStatus !== "idle" && ownedData !== null;
 
   return (
-    <main className={cn(
-        "relative min-h-screen bg-black text-white font-sans overflow-x-hidden flex flex-col selection:bg-cyan-500 selection:text-black pb-24",
-        glitch && "invert hue-rotate-180"
-    )}>
+    <main className="relative min-h-screen bg-[#FAFAF9] text-slate-900 font-sans overflow-x-hidden flex flex-col selection:bg-orange-200 selection:text-orange-900 pb-24">
       
-      {/* 📽️ BACKGROUND STAGE */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
-         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/80" />
-         <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-cyan-600/20 blur-[120px] rounded-full mix-blend-screen" />
-         <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-blue-600/20 blur-[100px] rounded-full mix-blend-screen" />
-         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
-      </div>
-
       {/* 🔴 LIVE INDICATOR */}
       <div className="absolute top-6 left-6 z-50 flex items-center gap-4">
-        <div className="flex items-center gap-2 px-4 py-2 bg-cyan-600 rounded-md shadow-[0_0_15px_rgba(6,182,212,0.5)] animate-pulse">
-            <Radio size={16} className="text-black" />
-            <span className="text-xs font-black tracking-widest text-black">LIVE</span>
+        <div className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-full shadow-sm">
+            <Radio size={14} className="text-emerald-500 animate-pulse" />
+            <span className="text-[10px] font-bold tracking-widest text-slate-700 uppercase">System Live</span>
         </div>
-        <div className="px-4 py-2 bg-black/60 backdrop-blur-md rounded-md border border-cyan-500/30 flex items-center gap-2">
-            <Users size={16} className="text-cyan-400" />
-            <span className="text-xs font-mono font-bold text-white">{liveViewers.toLocaleString()}</span>
+        <div className="px-4 py-2 bg-indigo-50 rounded-full border border-indigo-100 shadow-sm flex items-center gap-2 hidden sm:flex">
+            <Users size={14} className="text-indigo-600" />
+            <span className="text-[10px] font-bold text-indigo-800 tracking-wide">{liveViewers.toLocaleString()} Users Online</span>
         </div>
       </div>
 
-      <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 w-full">
+      <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 w-full">
         
         {/* 📡 HEADER */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-16 gap-4 border-b border-cyan-500/30 pb-6 relative group">
-          <div className="relative z-10 space-y-2">
-            <div className="flex items-center gap-2 text-cyan-400">
-                <ShieldCheck size={24} className="fill-cyan-500/20" />
-                <span className="text-xl md:text-2xl font-mono tracking-widest uppercase">{userData?.username || "GUEST_USER"}</span>
-            </div>
-            <h1 className="text-5xl md:text-8xl font-black italic uppercase leading-[0.85] tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white to-cyan-700 drop-shadow-xl">
-              Control Room
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
+          <div className="space-y-2">
+            <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-slate-900 flex items-center gap-3">
+              Dashboard <ShieldCheck className="text-emerald-500" size={32} />
             </h1>
-            <p className="text-sm md:text-lg font-mono text-cyan-200/60 uppercase tracking-[0.2em] pt-2">
-                Main Dashboard Area
+            <p className="text-sm md:text-base font-medium text-slate-500 pt-1">
+              Namaste <span className="font-bold text-indigo-700">{userData?.username || "Guest"}</span>. Apne business ko grow karne ke tools yahan hain.
             </p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 relative z-10">
           
-          {/* 🛡️ LEFT COLUMN */}
-          <div className="xl:col-span-3 space-y-6">
-            <div className="bg-white/5 border border-cyan-500/20 backdrop-blur-md rounded-xl p-1 overflow-hidden shadow-[0_0_30px_rgba(6,182,212,0.1)] transition-all hover:border-cyan-500/50">
+          {/* 🛡️ LEFT COLUMN (Profile & Chat) */}
+          <div className="xl:col-span-4 space-y-6">
+            
+            {/* Status Card */}
+            <div className="bg-white border-2 border-indigo-50 rounded-[2rem] p-1 overflow-hidden shadow-lg shadow-indigo-900/5 transition-shadow">
                 <PlayerStatusCard userData={userData} />
             </div>
 
-            <div className="bg-black/60 border border-white/10 backdrop-blur-md rounded-xl p-6 relative overflow-hidden group hover:border-cyan-500/40 transition-colors">
-              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity" />
-              <h3 className="font-bold uppercase tracking-widest text-xs text-cyan-400 mb-4 font-mono flex items-center gap-2">
-                <MessageSquare size={14} /> Humse Baat Karo
+            {/* Support Widget */}
+            <div className="bg-gradient-to-br from-indigo-900 to-indigo-800 rounded-[2rem] p-6 md:p-8 relative overflow-hidden shadow-xl shadow-indigo-900/10">
+              <div className="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full blur-2xl pointer-events-none" />
+              
+              <h3 className="font-bold uppercase tracking-wider text-xs text-indigo-200 mb-4 flex items-center gap-2 relative z-10">
+                <MessageSquare size={16} className="text-orange-400" /> Business Advisor
               </h3>
-              <textarea 
-                value={feedback}
-                onChange={(e) => setFeedback(e.target.value)}
-                placeholder="Kuch help chahiye ya feedback dena hai toh yahan likho..."
-                className="w-full bg-black/50 backdrop-blur-sm border border-white/10 p-4 text-xs font-mono text-white focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 outline-none h-32 resize-none rounded-lg transition-all"
-              />
-              <Button onClick={handleSubmitFeedback} disabled={isSubmittingFeedback || !feedback.trim()} className="w-full mt-4 bg-cyan-600/20 border border-cyan-500/50 text-cyan-400 hover:bg-cyan-500 hover:text-black font-black uppercase tracking-widest text-[10px] h-12 rounded-lg transition-all shadow-[0_0_15px_rgba(6,182,212,0.2)]">
-                {isSubmittingFeedback ? <Loader2 className="animate-spin" size={14} /> : <><Send size={14} className="mr-2"/> Bhejo (Send)</>}
-              </Button>
+              <p className="text-sm text-white font-medium mb-4 relative z-10">
+                Koi doubt hai ya custom strategy chahiye? Humein message karein.
+              </p>
+              
+              <div className="relative z-10">
+                <textarea 
+                  value={feedback}
+                  onChange={(e) => setFeedback(e.target.value)}
+                  placeholder="Apna message yahan likhein..."
+                  className="w-full bg-white/10 border border-white/20 p-4 text-sm text-white focus:border-orange-400 focus:bg-white/15 outline-none h-28 resize-none rounded-xl transition-all placeholder:text-indigo-300"
+                />
+                <Button onClick={handleSubmitFeedback} disabled={isSubmittingFeedback || !feedback.trim()} className="w-full mt-4 bg-orange-500 hover:bg-orange-600 text-white font-bold tracking-wider uppercase text-xs h-12 rounded-xl transition-all shadow-lg shadow-orange-500/20">
+                  {isSubmittingFeedback ? <Loader2 className="animate-spin" size={14} /> : <><Send size={14} className="mr-2"/> Send Message</>}
+                </Button>
+              </div>
             </div>
           </div>
 
-          {/* 🚀 RIGHT COLUMN */}
-          <div className="xl:col-span-9 space-y-12">
+          {/* 🚀 RIGHT COLUMN (Content) */}
+          <div className="xl:col-span-8 space-y-10">
             
-            {/* --- STATE 1: ACTIVE DEPLOYMENT --- */}
-            {hasActiveDeployment && ownedNicheData && (
-              <div className={cn("bg-black/40 backdrop-blur-md border p-1 relative overflow-hidden transition-all duration-500 rounded-2xl", isLive ? "border-emerald-500 shadow-[0_0_80px_rgba(16,185,129,0.2)]" : paymentStatus === "verified" ? "border-cyan-500 shadow-[0_0_80px_rgba(6,182,212,0.2)]" : "border-yellow-500/50 shadow-[0_0_80px_rgba(234,179,8,0.1)]")}>
+            {/* --- STATE 1: ACTIVE PLAN / DEPLOYMENT --- */}
+            {hasActivePlan && ownedData && (
+              <div className={cn("bg-white border-2 p-1 relative overflow-hidden transition-all duration-500 rounded-[2rem]", isLive ? "border-emerald-200 shadow-xl shadow-emerald-900/5" : paymentStatus === "verified" ? "border-indigo-200 shadow-xl shadow-indigo-900/5" : "border-orange-200 shadow-lg")}>
                 
                 {isLive ? (
-                  <div className="bg-black/60 rounded-xl p-8 md:p-12 relative overflow-hidden text-center flex flex-col items-center">
-                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 to-cyan-500" />
-                    <div className="w-24 h-24 bg-emerald-950/30 border border-emerald-500/50 rounded-3xl flex items-center justify-center mb-8 shadow-[0_0_40px_rgba(16,185,129,0.2)] group hover:scale-105 transition-transform">
-                      <CheckCircle2 size={48} className="text-emerald-400 drop-shadow-[0_0_10px_rgba(16,185,129,0.8)]" />
+                  <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-[1.8rem] p-8 md:p-10 relative overflow-hidden text-center flex flex-col items-center border border-emerald-100">
+                    <div className="w-20 h-20 bg-white border-2 border-emerald-200 rounded-2xl flex items-center justify-center mb-6 shadow-md group hover:scale-105 transition-transform">
+                      <CheckCircle2 size={40} className="text-emerald-500" />
                     </div>
-                    <h2 className="text-4xl md:text-6xl font-black italic text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-400 tracking-tight mb-4 uppercase">Website Live Hai</h2>
-                    <p className="text-neutral-400 font-mono text-sm max-w-xl mb-10 leading-relaxed uppercase tracking-wider">
-                      Apki <span className="text-emerald-400 font-bold">{ownedNicheData.label}</span> website successfully ready ho gayi hai.
+                    <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight mb-3">System is Live</h2>
+                    <p className="text-slate-600 font-medium text-sm max-w-xl mb-8 leading-relaxed">
+                      Aapka <span className="text-emerald-700 font-extrabold">{ownedData.label}</span> {ownedItemType === 'marketing' ? 'plan aur website' : 'website template'} successfully active ho chuka hai.
                     </p>
-                    <div className="w-full max-w-lg bg-black border border-emerald-500/30 rounded-xl p-5 mb-10 flex items-center justify-between shadow-inner">
-                      <div className="flex items-center gap-4 overflow-hidden">
-                        <Globe size={20} className="text-emerald-500 shrink-0" />
-                        <span className="text-emerald-400 font-mono text-sm md:text-base truncate">{userData?.deployment?.vercelUrl}</span>
+                    <div className="w-full max-w-lg bg-white border border-slate-200 rounded-2xl p-4 mb-8 flex items-center justify-between shadow-sm">
+                      <div className="flex items-center gap-3 overflow-hidden">
+                        <Globe size={20} className="text-indigo-500 shrink-0" />
+                        <span className="text-slate-800 font-bold text-sm md:text-base truncate">{userData?.deployment?.vercelUrl}</span>
                       </div>
-                      <a href={userData?.deployment?.vercelUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-black p-2.5 bg-emerald-950/50 hover:bg-emerald-400 rounded-lg border border-emerald-500/30 shrink-0 ml-4 transition-colors">
+                      <a href={userData?.deployment?.vercelUrl} target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:text-white p-2.5 bg-indigo-50 hover:bg-indigo-600 rounded-xl transition-colors">
                         <ExternalLink size={18} />
                       </a>
                     </div>
                     <div className="flex flex-col sm:flex-row gap-4 w-full max-w-lg">
-                      <a href={userData?.deployment?.vercelUrl} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center h-14 bg-emerald-500 hover:bg-emerald-400 text-black font-black tracking-widest uppercase rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)]">
-                        Website Dekho <ArrowUpRight size={18} className="ml-2" />
+                      <a href={userData?.deployment?.vercelUrl} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center h-14 bg-emerald-600 hover:bg-emerald-700 text-white font-bold tracking-wider uppercase rounded-xl transition-all shadow-md shadow-emerald-600/20">
+                        View Live Site <ArrowUpRight size={18} className="ml-2" />
                       </a>
-                      <Link href={`/niche/${ownedNiche}`} className="flex-1 flex items-center justify-center h-14 bg-black/50 backdrop-blur-md border border-emerald-500/30 hover:border-emerald-400 text-emerald-400 font-bold tracking-widest uppercase rounded-xl transition-all">
-                        <Settings size={18} className="mr-2" /> Settings Badlo
+                      <Link href={ownedItemType === 'template' ? `/niche/${ownedItemId}` : "#"} className="flex-1 flex items-center justify-center h-14 bg-white border-2 border-slate-200 hover:border-indigo-400 text-slate-700 hover:text-indigo-700 font-bold tracking-wider uppercase rounded-xl transition-all shadow-sm">
+                        <Settings size={18} className="mr-2" /> Manage Setup
                       </Link>
                     </div>
                   </div>
                 ) : (
-                  <div className="bg-black/60 p-8 md:p-12 rounded-xl relative overflow-hidden backdrop-blur-sm">
+                  <div className="bg-white p-8 md:p-10 rounded-[1.8rem] relative overflow-hidden">
                     <div className="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
-                      <div className="w-32 h-32 md:w-48 md:h-48 shrink-0 relative rounded-2xl overflow-hidden border-2 border-cyan-500/50 shadow-[0_0_30px_rgba(6,182,212,0.3)]">
-                        {/* CHANGED TO IMG */}
+                      <div className="w-32 h-32 md:w-44 md:h-44 shrink-0 relative rounded-2xl overflow-hidden shadow-lg border-4 border-slate-50 bg-slate-100">
                         <img 
-                          src={ownedNicheData.imageSrc} 
-                          alt={ownedNicheData.label}
-                          className="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen"
+                          src={ownedData.imageSrc} 
+                          alt={ownedData.label}
+                          className="w-full h-full object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />
                       </div>
                       <div className="flex-1 text-center md:text-left w-full">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 rounded-full mb-4 backdrop-blur-sm">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 bg-slate-50 border border-slate-200 rounded-full mb-4 shadow-sm">
                           {paymentStatus === "pending_verification" ? (
-                            <><AlertTriangle size={12} className="text-yellow-500 animate-pulse" /><span className="text-[10px] font-mono text-yellow-500 uppercase tracking-widest">Verification Baaki Hai</span></>
+                            <><AlertTriangle size={12} className="text-orange-500 animate-pulse" /><span className="text-[10px] font-bold text-orange-700 uppercase tracking-widest">Payment Verifying...</span></>
                           ) : (
-                            <><CheckCircle2 size={12} className="text-cyan-500" /><span className="text-[10px] font-mono text-cyan-500 uppercase tracking-widest">Verification Pura Hua</span></>
+                            <><CheckCircle2 size={12} className="text-emerald-500" /><span className="text-[10px] font-bold text-emerald-700 uppercase tracking-widest">Verified & Active</span></>
                           )}
                         </div>
-                        <h2 className="text-4xl md:text-6xl font-black italic uppercase text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-400 leading-none mb-4">{ownedNicheData.label}</h2>
+                        <h2 className="text-3xl md:text-4xl font-black text-slate-900 leading-tight mb-2">{ownedData.label}</h2>
+                        <p className="text-sm font-medium text-slate-500 mb-6">{ownedItemType === 'marketing' ? 'Marketing Plan' : 'Standalone Website Template'}</p>
+                        
                         <div className="grid grid-cols-2 gap-4 mb-8">
-                            <div className="bg-white/5 backdrop-blur-md p-4 border border-white/10 rounded-xl">
-                              <div className="text-[10px] font-mono text-cyan-500/70 uppercase mb-1 flex items-center gap-1"><Diamond size={10}/> Type</div>
-                              <div className="text-xs font-bold text-white uppercase">{ownedNicheData.category}</div>
+                            <div className="bg-slate-50 p-4 border border-slate-100 rounded-2xl">
+                              <div className="text-[10px] font-bold text-slate-400 uppercase mb-1 flex items-center gap-1"><Diamond size={10}/> Category</div>
+                              <div className="text-xs font-black text-indigo-700 uppercase">{ownedData.category}</div>
                             </div>
-                            <div className="bg-white/5 backdrop-blur-md p-4 border border-white/10 rounded-xl">
-                              <div className="text-[10px] font-mono text-cyan-500/70 uppercase mb-1 flex items-center gap-1"><Zap size={10}/> Add-ons</div>
-                              <div className="text-xs font-bold text-cyan-400 uppercase">{ownedAddons.length} Features Active</div>
+                            <div className="bg-slate-50 p-4 border border-slate-100 rounded-2xl">
+                              <div className="text-[10px] font-bold text-slate-400 uppercase mb-1 flex items-center gap-1"><Zap size={10}/> Status</div>
+                              <div className="text-xs font-black text-orange-600 uppercase">
+                                {ownedItemType === 'marketing' ? 'Website Pending' : 'Setup Required'}
+                              </div>
                             </div>
                         </div>
+                        
                         {paymentStatus === "verified" ? (
-                          <MagneticWrapper>
-                              <Link href={`/niche/${ownedNiche}`} className="inline-flex w-full md:w-auto items-center justify-center h-16 px-10 bg-cyan-600 text-black font-black tracking-[0.2em] uppercase shadow-[0_0_30px_rgba(6,182,212,0.4)] hover:bg-cyan-500 transition-all rounded-xl relative overflow-hidden">
-                                <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.3)_50%,transparent_75%)] bg-[length:250%_250%] animate-[shimmer_2s_infinite]" />
-                                <span className="relative z-10 flex items-center">SETUP START KARO <ChevronRight size={20} className="ml-2" /></span>
-                              </Link>
-                          </MagneticWrapper>
+                          <div className="flex flex-col sm:flex-row gap-4">
+                            {ownedItemType === 'marketing' && (
+                              <button className="flex-1 flex items-center justify-center h-14 bg-gradient-to-r from-orange-500 to-orange-600 text-white hover:from-orange-600 hover:to-orange-700 font-bold tracking-wider uppercase shadow-lg shadow-orange-500/20 rounded-xl transition-all">
+                                <Gift size={18} className="mr-2" /> Claim Free Website
+                              </button>
+                            )}
+                            <Link href={ownedItemType === 'template' ? `/niche/${ownedItemId}` : "#"} className="flex-1 flex items-center justify-center h-14 bg-indigo-900 text-white font-bold tracking-wider uppercase shadow-lg shadow-indigo-900/20 hover:bg-indigo-800 transition-all rounded-xl">
+                              START SETUP <ChevronRight size={18} className="ml-1" />
+                            </Link>
+                          </div>
                         ) : (
-                          <div className="bg-yellow-950/20 border border-yellow-500/30 p-4 rounded-xl backdrop-blur-sm">
-                            <p className="text-[10px] font-mono text-yellow-500/80 uppercase tracking-wider leading-relaxed">Payment mil gaya. Abhi system mein verify ho raha hai.</p>
+                          <div className="bg-orange-50 border border-orange-200 p-4 rounded-xl flex gap-3 items-start">
+                            <Loader2 className="text-orange-500 animate-spin mt-0.5 shrink-0" size={16} />
+                            <p className="text-xs font-medium text-orange-800 leading-relaxed">Aapka payment receive ho gaya hai. System verified hone mein 5-10 minutes lag sakte hain. Please wait.</p>
                           </div>
                         )}
                       </div>
@@ -321,76 +336,133 @@ export default function Dashboard() {
               </div>
             )}
 
-            {hasActiveDeployment && (
-               <div className="border-t border-cyan-500/20 my-10 relative">
-                   <div className="absolute left-1/2 -translate-x-1/2 -top-3 bg-black px-4 text-[10px] font-mono text-cyan-500 uppercase tracking-widest flex items-center gap-2"><Globe size={12}/> Global List</div>
-               </div>
-            )}
-
-            {/* --- STATE 2: THE STOREFRONT (Digital Armory) --- */}
-            <div className="space-y-8">
-              <div className="flex items-end justify-between border-b border-cyan-500/30 pb-4">
+            {/* --- MARKETING PACKAGES GRID --- */}
+            <div className="space-y-6 pt-2">
+              <div className="flex items-center justify-between border-b-2 border-slate-200 pb-4">
                 <div>
-                  <h2 className="text-3xl font-black italic uppercase text-white tracking-widest flex items-center gap-3">
-                    <Target className="text-cyan-500" size={28} /> Website Templates
+                  <h2 className="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-3">
+                    <TrendingUp className="text-indigo-600" size={28} /> Grow Your Business
                   </h2>
+                  <p className="text-slate-600 text-sm mt-1 font-medium">Select a marketing plan & get a <strong className="text-orange-600">Premium Website FREE</strong>.</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {Object.entries(MARKETING_PACKAGES).map(([planId, plan]: [string, any]) => {
+                  const Icon = plan.icon;
+                  // Make the 7999 package stand out
+                  const isPopular = plan.price === 7999;
+
+                  return (
+                    <div key={planId} className={cn("group flex flex-col bg-white overflow-hidden transition-all duration-300 rounded-[2rem]", isPopular ? "border-2 border-indigo-500 shadow-xl shadow-indigo-900/10 scale-[1.02]" : "border border-slate-200 hover:border-indigo-300 hover:shadow-lg")}>
+                      
+                      {isPopular && (
+                        <div className="bg-indigo-500 text-white text-[10px] font-bold text-center py-1.5 uppercase tracking-widest w-full">
+                          Most Popular Choice
+                        </div>
+                      )}
+
+                      <div className="p-6 md:p-8 flex-1 flex flex-col relative z-10">
+                        <div className="flex justify-between items-start mb-6">
+                          <div className={cn("p-3.5 rounded-2xl", plan.textColor, "bg-slate-50 border border-slate-100")}>
+                            <Icon size={28} />
+                          </div>
+                          <div className="bg-orange-100 text-orange-700 text-[10px] font-black px-4 py-2 rounded-full uppercase tracking-widest flex items-center gap-1.5 animate-pulse border border-orange-200">
+                            <Gift size={14} /> FREE WEBSITE
+                          </div>
+                        </div>
+                        
+                        <div className="font-black text-2xl text-slate-900 leading-tight mb-2">{plan.label}</div>
+                        <div className="text-[10px] font-bold text-indigo-600 uppercase mb-4 tracking-widest">{plan.category}</div>
+                        <p className="text-sm font-medium text-slate-600 mb-8 flex-1 leading-relaxed">{plan.description}</p>
+                        
+                        <ul className="space-y-3 mb-8">
+                          {plan.features.map((feat: string, i: number) => (
+                            <li key={i} className="flex items-start gap-2.5 text-sm font-bold text-slate-700">
+                              <CheckCircle2 size={18} className="text-emerald-500 shrink-0 mt-0.5" /> 
+                              <span>{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="mt-auto">
+                          <div className="flex items-end justify-between mb-6 pt-6 border-t border-slate-100">
+                            <div>
+                              <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Monthly Plan</div>
+                              <div className="text-4xl font-black text-slate-900 leading-none">₹{plan.price.toLocaleString()}</div>
+                            </div>
+                          </div>
+                          <Button onClick={() => handleOpenCheckout(planId, 'marketing')} className={cn("w-full h-14 font-bold uppercase tracking-widest text-xs rounded-xl transition-all", isPopular ? "bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-600/20" : "bg-slate-900 hover:bg-slate-800 text-white shadow-md")}>
+                            Select Plan
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* --- STANDALONE TEMPLATES GRID --- */}
+            <div className="space-y-6 pt-12 border-t-2 border-slate-100 mt-12">
+              <div className="flex items-end justify-between border-b-2 border-slate-200 pb-4">
+                <div>
+                  <h2 className="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-3">
+                    <Target className="text-orange-500" size={28} /> Need Just a Website?
+                  </h2>
+                  <p className="text-slate-600 text-sm mt-1 font-medium">Select any premium template below at <strong className="text-emerald-600">Flat 50% Off</strong>.</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {Object.entries(NICHE_DATA).map(([nicheId, niche]: [string, any]) => {
                   const Icon = niche.icon;
-                  const isDiscounted = niche.basePrice === 19999;
                   const currentPrice = getDiscountedPrice(niche.basePrice);
 
                   return (
-                    <div key={nicheId} className="group relative flex flex-col bg-black/40 backdrop-blur-md border border-white/10 overflow-hidden hover:border-cyan-500/60 transition-all duration-500 rounded-2xl shadow-[0_0_20px_rgba(0,0,0,0.5)]">
-                      <div className="absolute inset-0 bg-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-                      <div className="relative h-56 w-full overflow-hidden border-b border-white/10">
-                        {/* CHANGED TO IMG */}
+                    <div key={nicheId} className="group flex flex-col bg-white border border-slate-200 overflow-hidden hover:border-orange-300 hover:shadow-xl hover:shadow-orange-900/5 transition-all duration-300 rounded-[2rem]">
+                      <div className="relative h-56 w-full overflow-hidden border-b border-slate-100 bg-slate-100">
                         <img 
                           src={niche.imageSrc} 
                           alt={niche.label}
                           loading="lazy"
-                          className="absolute inset-0 w-full h-full object-cover opacity-50 mix-blend-screen group-hover:opacity-80 group-hover:scale-105 transition-all duration-700"
+                          className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-                        {isDiscounted && (
-                          <div className="absolute top-4 right-4 bg-cyan-600 text-black text-[10px] font-black px-3 py-1.5 rounded uppercase tracking-widest shadow-[0_0_15px_rgba(6,182,212,0.6)] flex items-center gap-1">
-                            <Zap size={12} /> SPECIAL DISCOUNT
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent" />
+                        
+                        <div className="absolute top-4 right-4 bg-emerald-500 text-white text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest shadow-lg flex items-center gap-1 border border-emerald-400">
+                          <Zap size={12} /> 50% OFF
+                        </div>
+                        
+                        <div className="absolute bottom-5 left-5 right-5 flex items-center gap-4">
+                          <div className="p-3 rounded-xl bg-white/20 backdrop-blur-md text-white border border-white/30 shadow-sm">
+                            <Icon size={24} />
                           </div>
-                        )}
-                        <div className={cn("absolute bottom-4 left-5 p-3 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 shadow-lg", niche.textColor)}>
-                          <Icon size={24} />
+                          <div className="font-black text-2xl text-white leading-tight">{niche.label}</div>
                         </div>
                       </div>
 
-                      <div className="p-6 flex-1 flex flex-col relative z-10">
-                        <div className="font-black text-2xl italic uppercase text-white leading-tight mb-1">{niche.label}</div>
-                        <div className="text-[10px] font-mono text-cyan-500/70 uppercase mb-4 tracking-widest">{niche.category}</div>
-                        <p className="text-xs font-mono text-neutral-400 mb-6 flex-1 line-clamp-2 leading-relaxed">{niche.description}</p>
+                      <div className="p-6 md:p-8 flex-1 flex flex-col relative z-10">
+                        <div className="text-[10px] font-bold text-indigo-600 uppercase mb-3 tracking-widest">{niche.category}</div>
+                        <p className="text-sm font-medium text-slate-600 mb-6 flex-1 line-clamp-2 leading-relaxed">{niche.description}</p>
                         
                         <div className="mt-auto">
-                          <div className="flex items-end justify-between mb-5 px-1 border-t border-white/10 pt-4">
+                          <div className="flex items-end justify-between mb-6 border-t border-slate-100 pt-6">
                             <div>
-                              <div className="text-[9px] font-mono text-neutral-500 uppercase tracking-widest mb-1">Price</div>
-                              {isDiscounted ? (
-                                <div className="flex items-end gap-2">
-                                  <span className="text-xs font-mono text-cyan-700 line-through mb-0.5">₹{niche.basePrice.toLocaleString()}</span>
-                                  <span className="text-3xl font-black italic text-cyan-400 leading-none drop-shadow-[0_0_8px_rgba(34,211,238,0.4)]">₹{currentPrice.toLocaleString()}</span>
-                                </div>
-                              ) : (
-                                <div className="text-3xl font-black italic text-white leading-none">₹{currentPrice.toLocaleString()}</div>
-                              )}
+                              <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">One-Time Price</div>
+                              <div className="flex items-end gap-2.5">
+                                <span className="text-sm font-bold text-slate-400 line-through mb-1">₹{niche.basePrice.toLocaleString()}</span>
+                                <span className="text-3xl font-black text-slate-900 leading-none">₹{currentPrice.toLocaleString()}</span>
+                              </div>
                             </div>
                           </div>
 
                           <div className="grid grid-cols-2 gap-3">
-                            <TransitionLink href={`/niche/${nicheId}/demo`} className="flex items-center justify-center gap-2 h-14 bg-white/5 hover:bg-white/10 backdrop-blur-sm text-white border border-white/10 hover:border-cyan-500/50 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all">
-                              <Eye size={16} /> Demo Dekho
+                            <TransitionLink href={`/niche/${nicheId}/demo`} className="flex items-center justify-center gap-2 h-14 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold uppercase tracking-widest transition-all">
+                              <Eye size={18} /> Demo
                             </TransitionLink>
-                            <Button onClick={() => handleOpenCheckout(nicheId)} className="h-14 bg-cyan-600 text-black hover:bg-cyan-400 font-black uppercase tracking-widest text-[10px] rounded-xl transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)]">
-                              <ShoppingCart size={16} className="mr-2" /> Khareedo (Buy)
+                            <Button onClick={() => handleOpenCheckout(nicheId, 'template')} className="h-14 bg-orange-500 text-white hover:bg-orange-600 font-bold uppercase tracking-widest text-xs rounded-xl transition-all shadow-md shadow-orange-500/20">
+                              <ShoppingCart size={18} className="mr-2" /> Buy Site
                             </Button>
                           </div>
                         </div>
@@ -405,70 +477,69 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* --- CHECKOUT MODAL (CYBERPUNK OVERLAY) --- */}
-      {checkoutNiche && activeNicheData && (
-        <div className="fixed inset-0 z-[100] flex items-start justify-center pt-16 md:pt-24 px-4 pb-10 sm:px-6 bg-black/90 backdrop-blur-xl animate-in fade-in duration-300">
+      {/* --- CHECKOUT MODAL (TRUST-FOCUSED UI) --- */}
+      {checkoutItem && activeData && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-md animate-in fade-in duration-300">
           
-          <div className="w-full max-w-lg bg-black/80 border border-cyan-500/40 rounded-[2rem] flex flex-col shadow-[0_0_60px_rgba(6,182,212,0.15)] overflow-hidden max-h-[80dvh] animate-in slide-in-from-top-8 zoom-in-95 duration-300 relative">
+          <div className="w-full max-w-lg bg-white rounded-[2.5rem] flex flex-col shadow-2xl overflow-hidden max-h-[90dvh] animate-in slide-in-from-bottom-8 zoom-in-95 duration-300 relative">
             
-            {/* Modal Ambient Glow */}
-            <div className="absolute -top-32 -right-32 w-64 h-64 bg-cyan-600/20 blur-[80px] rounded-full mix-blend-screen pointer-events-none" />
-
-            {/* HEADER - Locked to Top */}
-            <div className="p-6 md:p-8 border-b border-cyan-500/20 flex justify-between items-center bg-black/50 backdrop-blur-md shrink-0">
-              <div className="font-black text-xl italic uppercase text-white flex items-center gap-3">
-                 {showQR ? <QrCode className="text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]" size={24} /> : <ShoppingCart className="text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]" size={24} />}
-                 <HackerText text={showQR ? "QR CODE" : "SAFE PAYMENT"} />
+            {/* HEADER */}
+            <div className="p-6 md:p-8 border-b border-slate-100 flex justify-between items-center bg-slate-50 shrink-0">
+              <div className="font-black text-xl uppercase text-slate-900 flex items-center gap-3">
+                 {showQR ? <QrCode className="text-indigo-600" size={24} /> : <ShieldCheck className="text-emerald-500" size={28} />}
+                 <span>{showQR ? "Scan to Pay" : "Secure Checkout"}</span>
               </div>
-              <button onClick={() => setCheckoutNiche(null)} className="text-cyan-500/50 hover:text-cyan-400 p-2 transition-colors">✕</button>
+              <button onClick={() => setCheckoutItem(null)} className="text-slate-400 hover:text-slate-700 p-2 transition-colors bg-white rounded-full shadow-sm border border-slate-200">✕</button>
             </div>
 
             {/* SCROLLABLE BODY */}
-            <div className="flex-1 overflow-y-auto p-6 md:p-8 relative z-10">
+            <div className="flex-1 overflow-y-auto p-6 md:p-8">
                {!showQR ? (
-                 // --- VIEW 1: CART (Template & Addons) ---
+                 // --- VIEW 1: CART DETAILS ---
                  <div className="space-y-8">
                    <div className="space-y-4">
-                     <div className="text-[10px] font-mono text-cyan-500 uppercase tracking-widest flex justify-between">
-                       <span>Main Website</span>
-                       {basePriceOriginal === 19999 && <span className="text-cyan-400 font-bold animate-pulse">DISCOUNT LAG GAYA</span>}
+                     <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest flex justify-between items-center">
+                       <span>{checkoutItem.type === 'marketing' ? 'Selected Package' : 'Selected Template'}</span>
+                       {checkoutItem.type === 'template' && <span className="bg-emerald-100 text-emerald-700 px-2 py-1 rounded-md font-black animate-pulse">50% DISCOUNT APPLIED</span>}
                      </div>
-                     <div className="bg-white/5 backdrop-blur-md border border-white/10 p-5 rounded-xl flex items-center gap-5 shadow-inner hover:border-cyan-500/30 transition-colors">
-                       <div className="w-20 h-20 relative rounded-lg overflow-hidden shrink-0 border border-cyan-500/20 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
-                          {/* CHANGED TO IMG */}
+                     
+                     <div className="bg-white border-2 border-slate-100 p-4 rounded-2xl flex items-center gap-5 shadow-sm">
+                       <div className="w-20 h-20 relative rounded-xl overflow-hidden shrink-0 border border-slate-200">
                           <img 
-                            src={activeNicheData.imageSrc} 
-                            alt={activeNicheData.label}
-                            className="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen" 
+                            src={activeData.imageSrc} 
+                            alt={activeData.label}
+                            className="absolute inset-0 w-full h-full object-cover" 
                           />
                        </div>
                        <div className="flex-1">
-                         <div className="font-black text-xl italic text-white uppercase leading-tight">{activeNicheData.label}</div>
+                         <div className="font-black text-xl text-slate-900 leading-tight">{activeData.label}</div>
+                         <div className="text-xs font-bold text-slate-400 mt-1 uppercase tracking-wider">{checkoutItem.type === 'marketing' ? 'Monthly Plan' : 'Lifetime Access'}</div>
                        </div>
                        <div className="text-right">
-                         {basePriceOriginal === 19999 && <div className="text-[10px] font-mono text-cyan-700 line-through">₹{basePriceOriginal.toLocaleString()}</div>}
-                         <div className={cn("font-black text-2xl italic", basePriceOriginal === 19999 ? "text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]" : "text-white")}>
-                           ₹{baseINR.toLocaleString()}
+                         {checkoutItem.type === 'template' && <div className="text-[10px] font-bold text-slate-400 line-through">₹{activeData.basePrice.toLocaleString()}</div>}
+                         <div className="font-black text-2xl text-indigo-700">
+                           ₹{checkoutItem.type === 'marketing' ? activeData.price.toLocaleString() : getDiscountedPrice(activeData.basePrice).toLocaleString()}
                          </div>
                        </div>
                      </div>
                    </div>
 
-                   {activeNicheData.addons && activeNicheData.addons.length > 0 && (
+                   {/* Addons Show Only for Templates */}
+                   {checkoutItem.type === 'template' && activeData.addons && activeData.addons.length > 0 && (
                      <div className="space-y-4">
-                       <div className="text-[10px] font-mono text-blue-400 uppercase tracking-widest flex items-center justify-between">
-                         <span>Extra Features Chahiye?</span>
+                       <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                         <span>Optional Upgrades</span>
                        </div>
                        <div className="grid grid-cols-1 gap-3">
-                         {activeNicheData.addons.map((addon: any) => {
+                         {activeData.addons.map((addon: any) => {
                            const selected = checkoutAddons.includes(addon.id);
                            return (
-                             <div key={addon.id} onClick={() => toggleCheckoutAddon(addon.id)} className={cn("p-5 border rounded-xl cursor-pointer flex items-center justify-between transition-all backdrop-blur-md", selected ? "border-cyan-500 bg-cyan-950/20 shadow-[0_0_20px_rgba(6,182,212,0.15)]" : "border-white/10 bg-white/5 hover:border-cyan-500/30")}>
-                               <div><div className="font-bold text-sm text-white uppercase tracking-wider">{addon.name}</div></div>
+                             <div key={addon.id} onClick={() => toggleCheckoutAddon(addon.id)} className={cn("p-5 border-2 rounded-2xl cursor-pointer flex items-center justify-between transition-all", selected ? "border-indigo-500 bg-indigo-50/50 shadow-md" : "border-slate-100 bg-white hover:border-indigo-200")}>
+                               <div><div className="font-bold text-sm text-slate-800 uppercase tracking-wide">{addon.name}</div></div>
                                <div className="flex items-center gap-4">
-                                 <div className="font-mono text-xs text-blue-400">+₹{addon.price.toLocaleString()}</div>
-                                 <div className={cn("w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors shrink-0", selected ? "bg-cyan-500 border-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.5)]" : "border-white/20 bg-black/50")}>
-                                   {selected && <CheckCircle2 size={14} className="text-black" />}
+                                 <div className="font-black text-xs text-indigo-600">+₹{addon.price.toLocaleString()}</div>
+                                 <div className={cn("w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors shrink-0", selected ? "bg-indigo-600 border-indigo-600" : "border-slate-200 bg-slate-50")}>
+                                   {selected && <CheckCircle2 size={14} className="text-white" />}
                                  </div>
                                </div>
                              </div>
@@ -477,42 +548,59 @@ export default function Dashboard() {
                        </div>
                      </div>
                    )}
+
+                   {/* Marketing Benefit Reminder */}
+                   {checkoutItem.type === 'marketing' && (
+                     <div className="bg-gradient-to-r from-orange-50 to-orange-100 border border-orange-200 p-5 rounded-2xl flex gap-4">
+                        <Gift className="text-orange-600 shrink-0 mt-1" size={24} />
+                        <div>
+                          <div className="text-sm font-black text-orange-900 uppercase tracking-wide">Website 100% Free!</div>
+                          <div className="text-xs font-medium text-orange-800 mt-1 leading-relaxed">Payment verify hone ke baad aap koi bhi premium template bilkul free setup kar paayenge.</div>
+                        </div>
+                     </div>
+                   )}
                  </div>
                ) : (
-                 // --- VIEW 2: QR CODE PAYMENT ---
-                 <div className="flex flex-col items-center justify-center py-6 animate-in fade-in zoom-in-95 relative">
-                   <div className="absolute inset-0 bg-cyan-500/5 blur-3xl rounded-full" />
-                   <div className="relative z-10 bg-white p-5 mx-auto w-fit mb-8 rounded-2xl shadow-[0_0_40px_rgba(34,211,238,0.3)] border-4 border-cyan-500/20">
+                 // --- VIEW 2: QR CODE PAYMENT (INDIAN MARKET FOCUSED) ---
+                 <div className="flex flex-col items-center justify-center py-4 animate-in fade-in zoom-in-95">
+                   
+                   <div className="flex gap-4 mb-6">
+                     <span className="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded-full">GPay</span>
+                     <span className="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded-full">PhonePe</span>
+                     <span className="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded-full">Paytm</span>
+                   </div>
+
+                   <div className="bg-white p-4 mx-auto w-fit mb-6 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border-4 border-indigo-50">
                      <img src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent("upi://pay?pa="+MERCHANT.vpa+"&pn="+MERCHANT.name+"&am="+totalINR+"&cu=INR&tn=LOYALTIES_DEPLOY")}`} alt="UPI QR Code" className="w-56 h-56 sm:w-64 sm:h-64" />
                    </div>
-                   <div className="text-cyan-500 text-[10px] font-mono uppercase tracking-widest mb-2 relative z-10 flex items-center gap-2"><Lock size={12}/> Safe & Secure Payment</div>
-                   <div className="text-5xl md:text-6xl font-black italic text-white mb-6 relative z-10 drop-shadow-xl">₹{totalINR.toLocaleString()}</div>
-                   <p className="text-xs text-neutral-400 text-center max-w-sm leading-relaxed font-mono relative z-10 bg-black/50 p-4 rounded-lg border border-white/5">
-                     GPay, PhonePe ya Paytm se scan karke apna payment pura karo aur website book karo.
+                   
+                   <div className="text-emerald-600 text-[10px] font-black uppercase tracking-widest mb-1 flex items-center gap-1.5"><Lock size={12}/> 100% Secure & Fast</div>
+                   <div className="text-5xl md:text-6xl font-black text-slate-900 mb-6 tracking-tight">₹{totalINR.toLocaleString()}</div>
+                   
+                   <p className="text-sm font-medium text-slate-500 text-center max-w-sm leading-relaxed px-4">
+                     Upar diye gaye QR Code ko apni payment app se scan karein aur payment complete karein.
                    </p>
                  </div>
                )}
             </div>
 
             {/* FOOTER & BUTTON */}
-            <div className="p-6 md:p-8 bg-black/80 backdrop-blur-xl border-t border-cyan-500/20 shrink-0 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] relative z-10">
+            <div className="p-6 md:p-8 bg-slate-50 border-t border-slate-100 shrink-0">
                {!showQR ? (
                  <>
                    <div className="flex justify-between items-end mb-6 px-1">
-                     <div className="text-[10px] font-mono text-cyan-500/70 uppercase tracking-widest">Total Amount</div>
+                     <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Total Payble Amount</div>
                      <div className="text-right">
-                       <div className="text-3xl sm:text-4xl font-black italic text-white leading-none drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">₹{totalINR.toLocaleString()}</div>
+                       <div className="text-3xl sm:text-4xl font-black text-slate-900 leading-none">₹{totalINR.toLocaleString()}</div>
                      </div>
                    </div>
-                   <Button onClick={handleGenerateInvoice} className="relative group w-full h-16 bg-cyan-600 text-black hover:bg-cyan-500 font-black tracking-[0.2em] uppercase rounded-xl transition-all shadow-[0_0_30px_rgba(6,182,212,0.4)] overflow-hidden">
-                     <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.3)_50%,transparent_75%)] bg-[length:250%_250%] animate-[shimmer_2s_infinite]" />
-                     <span className="relative z-10">QR CODE DEKHO</span>
+                   <Button onClick={handleGenerateInvoice} className="w-full h-16 bg-indigo-600 text-white hover:bg-indigo-700 font-black tracking-widest uppercase rounded-2xl transition-all shadow-lg shadow-indigo-600/20 text-sm">
+                     PAY NOW (GENERATE QR)
                    </Button>
                  </>
                ) : (
-                 <Button onClick={handleConfirmPayment} className="relative group w-full h-16 bg-cyan-600 text-black hover:bg-cyan-500 font-black tracking-[0.2em] uppercase rounded-xl transition-all shadow-[0_0_40px_rgba(6,182,212,0.5)] flex items-center justify-center gap-3 overflow-hidden">
-                   <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.4)_50%,transparent_75%)] bg-[length:250%_250%] animate-[shimmer_1.5s_infinite]" />
-                   <CheckCircle2 size={24} className="relative z-10" /> <span className="relative z-10">PAYMENT DONE (CONFIRM)</span>
+                 <Button onClick={handleConfirmPayment} className="w-full h-16 bg-emerald-500 text-white hover:bg-emerald-600 font-black tracking-widest uppercase rounded-2xl transition-all shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 text-sm">
+                   <CheckCircle2 size={22} /> I HAVE PAID (CONFIRM)
                  </Button>
                )}
             </div>
@@ -522,22 +610,22 @@ export default function Dashboard() {
       )}
 
       {/* FOOTER TICKER */}
-      <div className="fixed bottom-0 w-full bg-black/80 backdrop-blur-xl border-t border-cyan-500/30 py-3 overflow-hidden z-40">
+      <div className="fixed bottom-0 w-full bg-white border-t border-slate-200 py-3 overflow-hidden z-40 shadow-[0_-5px_15px_rgba(0,0,0,0.05)]">
         <div className="flex whitespace-nowrap animate-marquee">
             {Array(10).fill("").map((_, i) => (
                 <div key={i} className="flex items-center gap-8 mx-8">
-                    <span className="text-sm font-black italic text-cyan-400 uppercase tracking-widest drop-shadow-[0_0_5px_rgba(34,211,238,0.8)]">
-                        SYSTEM CHECKED
+                    <span className="text-xs font-black text-indigo-700 uppercase tracking-widest">
+                        SECURE UPI PAYMENTS
                     </span>
-                    <Zap size={16} className="text-blue-500" />
-                    <span className="text-sm font-mono text-white/60">
-                        PAYMENT BILKUL SAFE HAI
+                    <ShieldCheck size={16} className="text-emerald-500" />
+                    <span className="text-xs font-black text-slate-500 uppercase tracking-widest">
+                        BUSINESS GROWTH GUARANTEED
                     </span>
-                    <Skull size={16} className="text-cyan-700" />
-                    <span className="text-sm font-black italic text-white uppercase tracking-widest">
-                        SAB READY HAI
+                    <Target size={16} className="text-orange-500" />
+                    <span className="text-xs font-black text-slate-900 uppercase tracking-widest">
+                        FREE WEBSITE WITH MARKETING
                     </span>
-                    <Flame size={16} className="text-cyan-400" />
+                    <Gift size={16} className="text-indigo-500" />
                 </div>
             ))}
         </div>
