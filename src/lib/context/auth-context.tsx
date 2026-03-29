@@ -35,7 +35,18 @@ export interface InventoryItem {
   name: string;
   purchasedAt: string;
 }
-
+export interface DeploymentState {
+  paymentStatus: "idle" | "pending_verification" | "verified";
+  status?: "building" | "live";
+  vercelUrl?: string;
+  startTime?: number;
+  adminFeedback?: string; // <--- ADD THIS LINE
+  // ... other existing properties like ownedTemplates, etc.
+  ownedTemplates?: string[];
+  ownedMarketing?: string[];
+  ownedComponents?: string[];
+  ownedPlaybooks?: string[];
+}
 // 🛡️ UPDATED: Deployment State Interface (Digital Armory Spec)
 export interface DeploymentState {
   step?: number;
@@ -52,8 +63,6 @@ export interface DeploymentState {
   selectedUpgrades?: string[];
   selectedMarketing?: string[];
   
-  paymentStatus?: "idle" | "pending_verification" | "verified";
-  status?: string; 
   vercelUrl?: string; 
   totalCredits?: number;
   txnRef?: string;
@@ -97,6 +106,7 @@ const DEFAULT_USER_DATA: Partial<UserData> = {
 };
 
 // --- 2. CONTEXT SETUP ---
+
 
 interface AuthContextType {
   user: User | null;
