@@ -12,7 +12,7 @@ import { RealtimeProvider } from "@/providers/realtime-provider";
 // --- GLOBAL UI ---
 import { Cursor } from "@/components/ui/cursor"; 
 
-// --- FONTS ---
+// --- FONTS (Optimized with display swap and variable subsets) ---
 const inter = Inter({ 
   subsets: ["latin"], 
   variable: "--font-sans",
@@ -31,45 +31,57 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-// --- METADATA (Link Previews & SEO) ---
+// --- METADATA (High-Ticket Branding & SEO) ---
 export const metadata: Metadata = {
-  title: "Loyalties | Fast & Custom Websites",
-  description: "Launch your custom, high-speed website today. Stop renting space on standard platforms and own your brand online. Perfect for creators and businesses.",
+  title: {
+    default: "Loyalties Network | Premium Empire Infrastructure",
+    template: "%s | Loyalties Network"
+  },
+  description: "Stop renting, start owning. Deploy high-speed custom architectures, modular UI power-ups, and viral growth playbooks. Built for the next generation of Indian founders.",
+  keywords: ["SaaS Builder", "Custom Websites India", "AI Agency", "Digital Empire", "Hustle Culture UI"],
+  authors: [{ name: "Loyalties Network" }],
+  creator: "Loyalties Network",
+  metadataBase: new URL("https://loyalties.network"), // Replace with your production domain
   openGraph: {
-    title: "Loyalties | Fast & Custom Websites",
-    description: "Launch your custom, high-speed website today. Stop renting space on standard platforms and own your brand online.",
-    url: "https://yourwebsite.com", // TODO: Update this to your actual domain later
+    title: "Loyalties Network | Build Your Digital Empire",
+    description: "Modular architectures and viral growth protocols for high-ticket creators and businesses.",
+    url: "/",
     siteName: "Loyalties Network",
     images: [
       {
-        url: "/opengraph-image.jpg", // This is the image that will show up in link previews!
+        url: "/og-main.jpg", // Ensure this exists in your public folder
         width: 1200,
         height: 630,
-        alt: "Loyalties Network Custom Websites",
+        alt: "Loyalties Network Empire Console",
       },
     ],
-    locale: "en_IN", // Tells social platforms your primary audience is in India
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Loyalties | Fast & Custom Websites",
-    description: "Launch your custom, high-speed website today. Stop renting space on standard platforms and own your brand online.",
-    images: ["/opengraph-image.jpg"], // The same image for Twitter previews
+    title: "Loyalties Network | Fast & Custom Websites",
+    description: "Launch your custom, high-speed website today. Own your brand online.",
+    images: ["/og-main.jpg"],
+    creator: "@loyalties_net",
   },
   icons: {
     icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
-  manifest: "/manifest.json",
 };
 
-// --- VIEWPORT (MOBILE SCALING) ---
+// --- VIEWPORT (Mobile & Theme Optimization) ---
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-  userScalable: false, // Prevents zooming for "App-like" feel
-  themeColor: "#000000",
+  userScalable: false,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 export default function RootLayout({
@@ -79,46 +91,52 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
+      <head>
+        {/* Prevent zoom on mobile inputs to keep the "App" feel */}
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+      </head>
       <body
-        className={`${inter.variable} ${orbitron.variable} ${mono.variable} font-sans bg-black text-white antialiased selection:bg-cyan-900 selection:text-white overflow-x-hidden min-h-screen`}
+        className={`${inter.variable} ${orbitron.variable} ${mono.variable} font-sans bg-black text-zinc-300 antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden min-h-screen`}
       >
-        {/* THEME PROVIDER */}
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
           enableSystem={false}
           disableTransitionOnChange
         >
-          {/* SOUND ENGINE */}
           <SoundProvider>
-            {/* AUTHENTICATION STATE */}
             <AuthProvider>
-              {/* REALTIME DB LISTENERS */}
               <RealtimeProvider>
                 
-                {/* 🔴 TACTICAL OVERLAY: Pointer Events None is CRITICAL here */}
+                {/* 🎯 CUSTOM CURSOR: Restricted to Large Screens */}
                 <div className="hidden lg:block pointer-events-none fixed inset-0 z-[9999]">
                   <Cursor />
                 </div>
 
-                {/* 🔴 CORE ARCHITECTURE (Handles Global State/Loading) */}
-                {children}
+                {/* ⚡ MAIN CONTENT WRAPPER */}
+                <div className="relative flex flex-col min-h-screen">
+                  {children}
+                </div>
 
-                {/* 🔴 INDUSTRIAL NOTIFICATIONS (Updated to Loyalties Cyan) */}
+                {/* 🔔 NOTIFICATION SYSTEM (Synced with Emerald/Empire Vibe) */}
                 <Toaster 
                   position="bottom-right" 
                   toastOptions={{
+                    duration: 4000,
                     style: {
-                      background: 'rgba(5, 5, 5, 0.95)',
-                      border: '1px solid rgba(8, 145, 178, 0.3)', // Cyan border
-                      color: 'white',
+                      background: 'rgba(10, 11, 14, 0.9)',
+                      border: '1px solid rgba(16, 185, 129, 0.2)', // Emerald border
+                      color: '#ecfdf5', // Emerald-50
                       fontFamily: 'var(--font-mono)',
                       fontSize: '11px',
+                      fontWeight: '700',
                       textTransform: 'uppercase',
-                      backdropFilter: 'blur(12px)',
-                      borderRadius: '8px', 
+                      letterSpacing: '0.05em',
+                      backdropFilter: 'blur(16px)',
+                      borderRadius: '12px',
+                      boxShadow: '0 10px 30px -10px rgba(0,0,0,0.5)',
                     },
-                    className: "font-mono"
+                    className: "empire-toast",
                   }} 
                 />
 

@@ -5,12 +5,12 @@ import {
   Megaphone, TrendingUp, Search, Rocket
 } from "lucide-react";
 
-// --- NEW: MARKETING PACKAGES ---
+// --- MARKETING PACKAGES ---
 export const MARKETING_PACKAGES: Record<string, any> = {
   starter_social: {
     label: "Starter Social",
     category: "Social Media Management",
-    imageSrc: "/images/marketing/social.jpg", // Add this image to your public folder
+    imageSrc: "/images/marketing/social.jpg", 
     icon: Megaphone,
     textColor: "text-indigo-600",
     glowColor: "bg-indigo-600",
@@ -21,7 +21,7 @@ export const MARKETING_PACKAGES: Record<string, any> = {
   growth_ads: {
     label: "Growth & Leads",
     category: "Performance Marketing",
-    imageSrc: "/images/marketing/ads.jpg", // Add this image to your public folder
+    imageSrc: "/images/marketing/ads.jpg", 
     icon: TrendingUp,
     textColor: "text-orange-600",
     glowColor: "bg-orange-600",
@@ -32,7 +32,7 @@ export const MARKETING_PACKAGES: Record<string, any> = {
   local_seo: {
     label: "Local Dominance",
     category: "SEO & Google Ranking",
-    imageSrc: "/images/marketing/seo.jpg", // Add this image to your public folder
+    imageSrc: "/images/marketing/seo.jpg", 
     icon: Search,
     textColor: "text-emerald-600",
     glowColor: "bg-emerald-600",
@@ -43,7 +43,7 @@ export const MARKETING_PACKAGES: Record<string, any> = {
   ultimate_scale: {
     label: "Ultimate Scale",
     category: "Full Stack Marketing",
-    imageSrc: "/images/marketing/scale.jpg", // Add this image to your public folder
+    imageSrc: "/images/marketing/scale.jpg", 
     icon: Rocket,
     textColor: "text-slate-900",
     glowColor: "bg-slate-900",
@@ -53,57 +53,74 @@ export const MARKETING_PACKAGES: Record<string, any> = {
   }
 };
 
-// --- EXISTING WEBSITE TEMPLATES ---
+// --- EXISTING WEBSITE TEMPLATES (UPDATED FOR INDIAN MARKET DEMAND) ---
 export const NICHE_DATA: Record<string, any> = {
   // --- THE HIGH-TICKET TECH CORE ---
-  tech: { 
-    label: "SaaS & AI Tools", 
-    category: "Software / AI / Startups",
-    imageSrc: "/images/sectors/saas.jpg",
-    icon: CloudLightning, 
+  film_camera: { 
+    label: "Wedding & Event Photographers", 
+    category: "Photography / Videography",
+    imageSrc: "/images/sectors/camera.png",
+    icon: Film, 
+    textColor: "text-amber-700",
+    description: "Premium gallery aapke pre-wedding shoots aur cinematic videos client ko dikhane ke liye.",
+    features: ["Cinematic Video Hero", "Premium Gallery", "Package Pricing", "Booking Form"],
+    basePrice: 12999,
+    addons: [
+      { id: "restock_sms", name: "Client SMS Reminders", price: 2499 },
+      { id: "preset_delivery", name: "Auto Preset/LUT Delivery", price: 1999 }
+    ]
+  },
+
+  // --- ENTERTAINMENT & TEAMS ---
+  musician: { 
+    label: "Desi Hip-Hop & Musicians", 
+    category: "Music / Spotify / Gigs",
+    imageSrc: "/images/sectors/music.png",
+    icon: Music, 
     textColor: "text-indigo-600",
-    description: "High-speed setup aapke software aur subscriptions bechne ke liye.",
-    features: ["Waitlist Banao", "Pricing Plans UI", "Hacker Terminal Look", "Feature List"],
-    basePrice: 19999,
+    description: "Apne underground tracks push karne aur gig bookings laane ka main hub.",
+    features: ["Spotify/Apple Music Player", "Tour Dates", "Music Video Banner", "Pre-save Links"],
+    basePrice: 7999,
     addons: [
-      { id: "stripe_billing", name: "Stripe/Razorpay Payments", price: 4999 },
-      { id: "firebase_auth", name: "Login & Database Setup", price: 6999 }
+      { id: "spotify_playback", name: "Live Spotify Playback", price: 2999 },
+      { id: "web3_fanclub", name: "VIP Secret Fanclub", price: 8999 }
     ]
   },
-  ai_agency: { 
-    label: "AI Agency", 
-    category: "B2B / Tech / Consulting",
-    imageSrc: "/images/sectors/tech.jpg",
-    icon: Bot, 
-    textColor: "text-emerald-600",
-    description: "Apni AI automation services aur high-ticket clients manage karne ka command center.",
-    features: ["ROI Calculator", "Zapier Integrations", "Matrix Green Vibe", "Case Studies"],
-    basePrice: 19999,
+  esports: { 
+    label: "BGMI & Esports Clans", 
+    category: "BGMI / Valorant / Tournaments",
+    imageSrc: "/images/sectors/esports.png",
+    icon: Gamepad2, 
+    textColor: "text-red-600",
+    description: "Aggressive gaming vibe wali website aapki clan dikhane aur sponsors laane ke liye.",
+    features: ["Roster Profiles", "Trophies & Wins", "Sponsors Section", "Clan Tryout Form"],
+    basePrice: 14999,
     addons: [
-      { id: "zapier_crm", name: "Zapier CRM Automation", price: 3499 },
-      { id: "custom_bot", name: "Apna Custom AI Chatbot", price: 7999 }
+      { id: "match_ticker", name: "Live Match Updates", price: 3999 },
+      { id: "scrim_routing", name: "Auto Scrim Routing", price: 1999 }
     ]
   },
+  
   unreal_artist: { 
-    label: "3D & Unreal Artists", 
-    category: "Freelance / 3D Design",
-    imageSrc: "/images/sectors/coding.jpg",
+    label: "Video Editors & VFX", 
+    category: "Freelance / Video Editing",
+    imageSrc: "/images/sectors/coding.png",
     icon: Box, 
     textColor: "text-blue-600",
-    description: "Clean aur invisible UI taaki aapke heavy 3D renders aur videos mast dikhein.",
+    description: "Clean portfolio aapke heavy Premiere Pro aur After Effects edits dikhane ke liye.",
     features: ["Fast Media Loading", "Pure Black Background", "Commission Status", "Client List"],
     basePrice: 17999,
     addons: [
-      { id: "webgl_viewer", name: "Interactive 3D Viewer", price: 12999 },
-      { id: "web3_gallery", name: "Web3 VIP Gallery", price: 8999 }
+      { id: "webgl_viewer", name: "Interactive 3D/Video Viewer", price: 12999 },
+      { id: "web3_gallery", name: "VIP Client Gallery", price: 8999 }
     ]
   },
 
   // --- THE CREATOR & INFLUENCER ECONOMY ---
   ugc: { 
-    label: "Content Creators", 
-    category: "Media Kits / Insta Reels",
-    imageSrc: "/images/sectors/general.jpg",
+    label: "Insta Creators & Influencers", 
+    category: "Media Kits / Brand Deals",
+    imageSrc: "/images/sectors/general.png",
     icon: Camera, 
     textColor: "text-rose-600",
     description: "Brands ko impress karne aur high-paying sponsorships paane ke liye digital portfolio.",
@@ -115,37 +132,37 @@ export const NICHE_DATA: Record<string, any> = {
     ]
   },
   vtuber: { 
-    label: "Streamers & VTubers", 
-    category: "Twitch / YouTube Gaming",
-    imageSrc: "/images/sectors/gaming.jpg",
+    label: "Gaming YouTubers", 
+    category: "BGMI / PC Gaming Streamers",
+    imageSrc: "/images/sectors/gaming.png",
     icon: MonitorPlay, 
     textColor: "text-fuchsia-600",
-    description: "Neon style website aapke live streams aur gaming lore ke liye.",
-    features: ["Stream Schedule", "Donation Links", "Character Story Cards", "Twitch Setup"],
+    description: "Gaming vibe wali website aapke live streams, superchats aur gaming lore ke liye.",
+    features: ["Stream Schedule", "Donation Links", "Highlight Reels", "YouTube Setup"],
     basePrice: 8999,
     addons: [
-      { id: "twitch_api", name: "Live Twitch Status Sync", price: 2999 },
+      { id: "twitch_api", name: "Live Stream Status Sync", price: 2999 },
       { id: "mini_game", name: "Website Mini-Game", price: 8999 }
     ]
   },
   notion_creator: { 
-    label: "Digital Products", 
-    category: "Gumroad / Templates",
-    imageSrc: "/images/sectors/business.jpg",
+    label: "Courses & Digital Products", 
+    category: "Gumroad / E-Learning",
+    imageSrc: "/images/sectors/business.png",
     icon: LayoutTemplate, 
     textColor: "text-slate-700",
-    description: "Simple aur clean store aapke templates aur digital products bechne ke liye.",
-    features: ["Gumroad Setup", "Bento Grid Layout", "Clean Minimal Style", "FAQ Section"],
+    description: "Simple aur clean store aapke PDFs, courses aur digital templates bechne ke liye.",
+    features: ["Gumroad/Razorpay Setup", "Bento Grid Layout", "Clean Minimal Style", "FAQ Section"],
     basePrice: 8999,
     addons: [
-      { id: "gumroad_sync", name: "Gumroad Inventory Sync", price: 1999 },
+      { id: "gumroad_sync", name: "Inventory Sync", price: 1999 },
       { id: "email_auto", name: "Auto Email Setup", price: 2499 }
     ]
   },
   meme_merch: { 
-    label: "Meme Pages Merch", 
-    category: "Insta Pages / Merch",
-    imageSrc: "/images/sectors/pkg (1).jpg",
+    label: "Meme Pages & Merch", 
+    category: "Insta Pages / Merchandise",
+    imageSrc: "/images/sectors/merch.png",
     icon: Smile, 
     textColor: "text-orange-500",
     description: "High-speed website aapke meme page ki merch drops aur hype ke liye.",
@@ -159,9 +176,9 @@ export const NICHE_DATA: Record<string, any> = {
 
   // --- THE AESTHETIC COMMERCE & FASHION ---
   streetwear: { 
-    label: "Streetwear Clothing", 
-    category: "Fashion / Clothing",
-    imageSrc: "/images/sectors/fashion.jpg",
+    label: "Streetwear Brands", 
+    category: "Fashion / D2C Clothing",
+    imageSrc: "/images/sectors/clothing.png",
     icon: Shirt, 
     textColor: "text-slate-800",
     description: "Cool aesthetic website jo limited clothing drops ke time heavy traffic sambhal sake.",
@@ -173,12 +190,12 @@ export const NICHE_DATA: Record<string, any> = {
     ]
   },
   y2k_thrift: { 
-    label: "Thrift Store (Y2K)", 
+    label: "Insta Thrift Stores", 
     category: "Thrift / Vintage Fashion",
-    imageSrc: "/images/sectors/pkg (2).jpg",
+    imageSrc: "/images/sectors/y2k.png",
     icon: Recycle, 
     textColor: "text-lime-600",
-    description: "Retro style grids aapke unique thrift aur vintage kapde bechne ke liye.",
+    description: "Retro style grids aapke unique thrift aur vintage kapde fast bechne ke liye.",
     features: ["Retro 3D Look", "Size Measurements", "Insta Feed Sync", "Y2K Colors"],
     basePrice: 14999,
     addons: [
@@ -187,9 +204,9 @@ export const NICHE_DATA: Record<string, any> = {
     ]
   },
   sneaker_custom: { 
-    label: "Custom Sneakers", 
+    label: "Custom Sneakers & Art", 
     category: "Sneaker Art / Hype",
-    imageSrc: "/images/sectors/fitness.jpg",
+    imageSrc: "/images/sectors/fitness.png",
     icon: Sparkles, 
     textColor: "text-orange-600",
     description: "Premium gallery layout aapke custom sneakers dikhane aur high-end orders lene ke liye.",
@@ -201,9 +218,9 @@ export const NICHE_DATA: Record<string, any> = {
     ]
   },
   sneaker_restore: { 
-    label: "Sneaker Cleaning", 
-    category: "Cleaning Service",
-    imageSrc: "/images/sectors/pkg (3).jpg",
+    label: "Sneaker Laundry", 
+    category: "Cleaning / Restoration",
+    imageSrc: "/images/sectors/cleaning.png",
     icon: Droplets, 
     textColor: "text-cyan-600",
     description: "Professional website taaki local log aapse premium shoes clean karwayein.",
@@ -211,18 +228,18 @@ export const NICHE_DATA: Record<string, any> = {
     basePrice: 11999,
     addons: [
       { id: "whatsapp_bot", name: "WhatsApp Auto-Bot", price: 2999 },
-      { id: "shipping_label", name: "Auto Shipping Labels", price: 5999 }
+      { id: "shipping_label", name: "Auto Pickup/Drop Labels", price: 5999 }
     ]
   },
 
   // --- SUBCULTURE & ART ---
   tattoo: { 
-    label: "Tattoo Artists", 
-    category: "Tattoo / Studio",
-    imageSrc: "/images/sectors/pkg (4).jpg",
+    label: "Tattoo Studios & Artists", 
+    category: "Tattoo / Piercing",
+    imageSrc: "/images/sectors/tattoo.png",
     icon: PenTool, 
     textColor: "text-red-600",
-    description: "Cool underground vibe wali website aapki tattoo bookings manage karne ke liye.",
+    description: "Cool underground vibe wali website aapki tattoo bookings aur flash designs ke liye.",
     features: ["Flash Designs", "Digital Waivers", "Advance Deposit System", "Dark/Gothic Fonts"],
     basePrice: 11999,
     addons: [
@@ -231,26 +248,26 @@ export const NICHE_DATA: Record<string, any> = {
     ]
   },
   tooth_gem: { 
-    label: "Tooth Gems & Beauty", 
-    category: "Pop-ups / Beauty",
-    imageSrc: "/images/sectors/pkg (5).jpg",
+    label: "Nail Art & Makeup Artists", 
+    category: "Beauty / Bridal / Parlor",
+    imageSrc: "/images/sectors/tooth-gem.png",
     icon: Gem, 
     textColor: "text-sky-500",
-    description: "Aesthetic aur clean website aapki beauty aur gem services book karne ke liye.",
-    features: ["Aftercare Guide", "Pop-up Timing", "Liquid Chrome Design", "Hygiene Badges"],
+    description: "Aesthetic aur clean website aapki nail extensions aur bridal makeup bookings ke liye.",
+    features: ["Service Menu", "Bridal Portfolio", "Liquid Chrome Design", "Client Reviews"],
     basePrice: 9999,
     addons: [
-      { id: "popup_map", name: "Live Pop-Up Map", price: 2499 },
+      { id: "popup_map", name: "Live Location Map", price: 2499 },
       { id: "digital_waiver", name: "Digital Signature Waiver", price: 1999 }
     ]
   },
   tarot: { 
-    label: "Tarot & Astrology", 
+    label: "Tarot, Vastu & Astrology", 
     category: "Astrology / Healing",
-    imageSrc: "/images/sectors/crypto.jpg",
+    imageSrc: "/images/sectors/crypto.png",
     icon: Moon, 
     textColor: "text-violet-600",
-    description: "Trustworthy website aapki tarot readings book karne aur crystals bechne ke liye.",
+    description: "Trustworthy website aapki online readings book karne aur gemstones bechne ke liye.",
     features: ["Booking Calendar", "Mystical Design", "Client Reviews", "Digital Delivery"],
     basePrice: 9999,
     addons: [
@@ -261,85 +278,70 @@ export const NICHE_DATA: Record<string, any> = {
 
   // --- LOCAL POP-UPS & HARDWARE ---
   boba: { 
-    label: "Cafe & Boba Trucks", 
-    category: "Food / Cafe / Pop-up",
-    imageSrc: "/images/sectors/travel.jpg",
+    label: "Cloud Kitchens & Cafes", 
+    category: "Food / Cafe / Cloud Kitchen",
+    imageSrc: "/images/sectors/travel.png",
     icon: Coffee, 
     textColor: "text-green-600",
-    description: "Mobile-friendly menu website jo aapke cafe ya truck par aur customers laaye.",
-    features: ["Live Location", "Digital Menu", "Cute Animations", "Delivery App Links"],
+    description: "Zomato/Swiggy ke commission se bachein. Direct orders lene ke liye apni premium website.",
+    features: ["Digital Menu", "Direct Ordering", "Cute Animations", "Delivery App Links"],
     basePrice: 12999,
     addons: [
-      { id: "live_gps", name: "Live GPS Map", price: 4999 },
+      { id: "live_gps", name: "Live Order Tracking", price: 4999 },
       { id: "pre_order", name: "Online Pre-Order System", price: 5999 }
     ]
   },
+  tech: { 
+    label: "SaaS & AI Startups", 
+    category: "Software / AI / B2B",
+    imageSrc: "/images/sectors/saas.png",
+    icon: CloudLightning, 
+    textColor: "text-indigo-600",
+    description: "High-speed setup aapke software aur SaaS subscriptions bechne ke liye.",
+    features: ["Waitlist Banao", "Pricing Plans UI", "Hacker Terminal Look", "Feature List"],
+    basePrice: 19999,
+    addons: [
+      { id: "stripe_billing", name: "Stripe/Razorpay Payments", price: 4999 },
+      { id: "firebase_auth", name: "Login & Database Setup", price: 6999 }
+    ]
+  },
+  ai_agency: { 
+    label: "AI Automation Agency", 
+    category: "B2B / Tech / Consulting",
+    imageSrc: "/images/sectors/tech.png",
+    icon: Bot, 
+    textColor: "text-emerald-600",
+    description: "Apni AI automation services aur high-ticket clients manage karne ka command center.",
+    features: ["ROI Calculator", "Zapier Integrations", "Matrix Green Vibe", "Case Studies"],
+    basePrice: 19999,
+    addons: [
+      { id: "zapier_crm", name: "Zapier CRM Automation", price: 3499 },
+      { id: "custom_bot", name: "Apna Custom AI Chatbot", price: 7999 }
+    ]
+  },
   mech_keyboard: { 
-    label: "Mechanical Keyboards", 
-    category: "Hardware / Desk Setup",
-    imageSrc: "/images/sectors/qse.jpg",
+    label: "Custom PC Builds & Tech", 
+    category: "Hardware / Gaming Setups",
+    imageSrc: "/images/sectors/keyboard.png",
     icon: Keyboard, 
     textColor: "text-teal-600",
-    description: "Keyboard fans ke liye website jismein parts aur sound tests dikha sako.",
-    features: ["Typing Sound Audio", "Parts List", "Synthwave Vibe", "Group Buy Tracker"],
+    description: "Gamer aesthetic wali site custom PC builds aur gaming accessories bechne ke liye.",
+    features: ["Spec Sheets", "Parts List", "Synthwave Vibe", "Custom Build Tracker"],
     basePrice: 14999,
     addons: [
-      { id: "typing_game", name: "Typing Test Game", price: 3999 },
-      { id: "group_buy_api", name: "Group Buy Progress API", price: 2499 }
+      { id: "typing_game", name: "FPS Aim Test Game", price: 3999 },
+      { id: "group_buy_api", name: "Order Progress API", price: 2499 }
     ]
   },
-  film_camera: { 
-    label: "Vintage Cameras", 
-    category: "Photography / Cameras",
-    imageSrc: "/images/sectors/pkg (6).jpg",
-    icon: Film, 
-    textColor: "text-amber-700",
-    description: "Retro e-commerce site aapke vintage cameras aur film rolls bechne ke liye.",
-    features: ["Camera Condition Rating", "Vintage Design", "Film Guide", "Restock Alerts"],
-    basePrice: 12999,
-    addons: [
-      { id: "restock_sms", name: "SMS Restock Alerts", price: 2499 },
-      { id: "preset_delivery", name: "Auto Preset Delivery", price: 1999 }
-    ]
-  },
-
-  // --- ENTERTAINMENT & TEAMS ---
-  musician: { 
-    label: "Musicians & Artists", 
-    category: "Music / Spotify / Gigs",
-    imageSrc: "/images/sectors/music.jpg",
-    icon: Music, 
-    textColor: "text-indigo-600",
-    description: "Aapke gaane push karne, tickets bechne aur merch dikhane ka main hub.",
-    features: ["Spotify/Apple Music Player", "Tour Dates", "Music Video Banner", "Pre-save Links"],
-    basePrice: 7999,
-    addons: [
-      { id: "spotify_playback", name: "Live Spotify Playback", price: 2999 },
-      { id: "web3_fanclub", name: "VIP Secret Fanclub", price: 8999 }
-    ]
-  },
-  esports: { 
-    label: "Gaming & Esports", 
-    category: "BGMI / Valorant / Teams",
-    imageSrc: "/images/sectors/pkg (7).jpg",
-    icon: Gamepad2, 
-    textColor: "text-red-600",
-    description: "Gaming vibe wali website aapki team dikhane aur sponsors laane ke liye.",
-    features: ["Team Profiles", "Trophies & Wins", "Sponsors Section", "Team Tryout Form"],
-    basePrice: 14999,
-    addons: [
-      { id: "match_ticker", name: "Live Match Updates", price: 3999 },
-      { id: "scrim_routing", name: "Auto Scrim Routing", price: 1999 }
-    ]
-  },
+  
   kpop_dance: { 
-    label: "Dance Crews & Studios", 
-    category: "Dance / YouTube",
-    imageSrc: "/images/sectors/pkg (8).jpg",
+    label: "Dance Academies & Creators", 
+    category: "Dance / Choreography",
+    imageSrc: "/images/sectors/dance.png",
     icon: Users, 
     textColor: "text-pink-600",
-    description: "High-energy portfolio taaki aapko college fests aur events ki bookings milein.",
-    features: ["YouTube Videos Sync", "Crew Members", "Dance Classes", "Neon Stage Look"],
+    description: "High-energy portfolio taaki aapko wedding choreography aur events ki bookings milein.",
+    features: ["YouTube Videos Sync", "Crew Members", "Dance Classes", "Stage Lighting Look"],
     basePrice: 7999,
     addons: [
       { id: "youtube_sync", name: "Auto YouTube Sync", price: 1999 },

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Globe, ArrowRight, Terminal } from "lucide-react";
+import { Globe, ArrowRight } from "lucide-react";
 import { HackerText } from "@/components/ui/hacker-text";
 import { useSfx } from "@/hooks/use-sfx";
 import { MagneticWrapper } from "@/components/ui/magnetic-wrapper";
@@ -10,11 +10,11 @@ import VideoStage from "@/components/canvas/video-stage";
 import { cn } from "@/lib/utils";
 
 const TICKER_TEXT = [
-  "SYSTEM STATUS: ONLINE // ONE CLICK TRUSTLESS MARKETING",
-  "CLAIM YOUR FREE CUSTOM NEXT.JS WEBSITE TODAY",
-  "PR SYNDICATION: ACCESSWIRE UK LIVE // BLOOMBERG // YAHOO FINANCE",
-  "STOP PAYING FOR MEETINGS. PAY FOR PROGRESS.",
-  "CREDIT SYSTEM ACTIVE // 100% TRANSPARENCY // REAL-TIME TRACKING",
+  "🚀 APNA BUSINESS ONLINE LAUNCH KARO 24 HOURS MEIN",
+  "💸 PREMIUM WEBSITE // STARTING AT JUST ₹499",
+  "📱 INSTAGRAM & YOUTUBE GROWTH PLAYBOOKS INCLUDED",
+  "🤝 DIRECT DEVELOPER SUPPORT // HUM SAATH MILKAR BANAYENGE",
+  "🔒 100% SECURE UPI PAYMENTS",
 ];
 
 export function HeroTicker() {
@@ -23,19 +23,18 @@ export function HeroTicker() {
   useEffect(() => {
     const interval = setInterval(() => {
       setTickerIndex((prev) => (prev + 1) % TICKER_TEXT.length);
-    }, 3000);
+    }, 3500);
     return () => clearInterval(interval);
   }, []);
 
   return (
     <HackerText 
       text={TICKER_TEXT[tickerIndex]} 
-      className="text-[10px] md:text-xs font-mono text-cyan-400 tracking-[0.2em] uppercase"
+      className="text-[10px] md:text-xs font-mono text-cyan-400 tracking-[0.2em] uppercase font-bold"
     />
   );
 }
 
-// 🛡️ UPGRADE: Extends native Button HTML attributes so you can pass onClick, disabled, type, etc.
 interface ClientLoginButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "outline";
   label?: string;
@@ -55,8 +54,6 @@ export function ClientLoginButton({
   const router = useRouter();
   const { play } = useSfx();
 
-  // 🛡️ UPGRADE: Respects custom onClick events (like Payments/Deployments) 
-  // but defaults to Login routing if no onClick is provided.
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (disabled) return;
     play("click");
@@ -64,12 +61,11 @@ export function ClientLoginButton({
     if (onClick) {
       onClick(e);
     } else {
-      // THE FIX: Now routes to the consolidated login page
       router.push("/auth/login"); 
     }
   };
 
-  const displayText = children || label || "CLAIM FREE SITE";
+  const displayText = children || label || "APNA BRAND SHURU KARO — ₹499";
 
   if (variant === "outline") {
     return (
@@ -85,9 +81,7 @@ export function ClientLoginButton({
           )}
           {...props}
         >
-          {/* Magical Sweep Effect */}
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-500/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-          
           <Globe size={18} className="shrink-0 relative z-10" /> 
           <span className="relative z-10">{displayText}</span> 
           <ArrowRight className="group-hover:translate-x-2 transition-transform shrink-0 relative z-10" />
@@ -109,9 +103,7 @@ export function ClientLoginButton({
         )}
         {...props}
       >
-        {/* Expanding Light Effect */}
         <div className="absolute inset-0 bg-white/20 scale-0 origin-center group-hover:scale-150 rounded-full transition-transform duration-500" />
-        
         <Globe size={24} className="shrink-0 group-hover:animate-pulse relative z-10" /> 
         <span className="relative z-10">{displayText}</span> 
         <ArrowRight className="group-hover:translate-x-2 transition-transform shrink-0 relative z-10" />
@@ -133,9 +125,10 @@ export function HeroBackground() {
     <div className="absolute inset-0 w-full h-full z-0 overflow-hidden bg-black">
       <VideoStage 
         src="/videos/naina.mp4" 
-        overlayOpacity={0.2} 
-        className="!absolute !w-full !h-full !object-cover opacity-40 mix-blend-screen" 
+        overlayOpacity={0.4} 
+        className="!absolute !w-full !h-full !object-cover opacity-30 mix-blend-screen" 
       />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-[#050505]" />
     </div>
   );
 }

@@ -15,8 +15,7 @@ import {
   Activity, Wallet, Target, Settings, LogOut, FileText, Instagram,
   User, Lock as LockIcon, Server, Smartphone, Award, Diamond, Gift, MessageSquare,
   Component, FolderGit2, PlusCircle, BookOpen, PenTool, Share2, Camera, Briefcase, CreditCard, Crosshair, Video,
-  Rss,
-  TrendingUp
+  Rss, TrendingUp, Trophy, Flame, Star, Zap as ZapIcon, Crown, Sparkles, Target as TargetIcon, Sword
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -34,6 +33,27 @@ import { NICHE_DATA, MARKETING_PACKAGES } from "@/lib/niche-data";
 import UILibrary, { UI_COMPONENTS } from "@/components/uilibrary";
 
 const MERCHANT = { vpa: "iznoatwork@okicici", name: "Loyalties_Network" };
+
+// ============================================================================
+// 0. HELPER: LIVE IFRAME PREVIEW
+// ============================================================================
+// This component forces the iframe to render at desktop resolution (e.g., 1200px+) 
+// and visually scales it down to fit perfectly inside the thumbnail cards.
+const IframePreview = ({ id, scale = 4, className }: { id: string, scale?: number, className?: string }) => (
+  <div className={cn("absolute inset-0 overflow-hidden pointer-events-none", className)}>
+    <div 
+      className="origin-top-left pointer-events-none" 
+      style={{ width: `${scale * 100}%`, height: `${scale * 100}%`, transform: `scale(${1 / scale})` }}
+    >
+      <iframe 
+        src={`/niche/${id}/demo`} 
+        className="w-full h-full border-none pointer-events-none" 
+        scrolling="no" 
+        tabIndex={-1} 
+      />
+    </div>
+  </div>
+);
 
 // ============================================================================
 // 1. PLAYBOOKS DATA
@@ -232,6 +252,15 @@ export default function DashboardSPA() {
   const primaryOwnedType = allOwnedMarketing[0] ? 'marketing' : 'template';
   const primaryOwnedData = primaryOwnedType === 'marketing' && primaryOwnedId ? MARKETING_PACKAGES[primaryOwnedId] : primaryOwnedType === 'template' && primaryOwnedId ? NICHE_DATA[primaryOwnedId] : null;
 
+  // ─── GAMIFICATION COMPUTED VALUES ───
+  const totalOwnedAssets = allOwnedTemplates.length + allOwnedMarketing.length + allOwnedPlaybooks.length + allOwnedComponents.length;
+  const loyaltyLevel = Math.max(1, Math.floor(totalOwnedAssets / 2) + 1);
+  const maxXPForLevel = loyaltyLevel * 120;
+  const currentXP = (totalOwnedAssets * 35) % maxXPForLevel;
+  const xpProgress = Math.min(100, Math.round((currentXP / maxXPForLevel) * 100));
+  const streakDays = Math.min(7, totalOwnedAssets + 3);
+  const loyaltyPoints = totalOwnedAssets * 420 + 1337;
+
   useEffect(() => {
     const timer = setTimeout(() => setBooting(false), 800);
     const viewerInterval = setInterval(() => setLiveViewers(prev => prev + Math.floor(Math.random() * 50) - 20), 3000);
@@ -298,42 +327,99 @@ export default function DashboardSPA() {
   // ==========================================
   const renderHome = () => (
     <div className="animate-in fade-in duration-500 space-y-12">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4">
-        <div className="space-y-1">
-          <h1 className="text-3xl md:text-4xl font-black uppercase tracking-tight text-white flex items-center gap-3">
-            Discovery Vault <ShieldCheck className="text-emerald-500" size={28} />
-          </h1>
-          <p className="text-sm font-medium text-zinc-400">Namaste <span className="font-bold text-zinc-200">{userData?.username || "Guest"}</span>. Acquire enterprise-grade infrastructure.</p>
+      {/* HERO HUD — Player Empire Status */}
+      <div className="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between bg-gradient-to-r from-[#1a1428] to-[#121212] border border-cyan-500/30 rounded-3xl p-8 shadow-[0_0_40px_-10px] shadow-cyan-600/20">
+        <div className="flex items-center gap-6">
+          <div className="relative">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-purple-400 flex items-center justify-center text-3xl font-black text-white shadow-[0_0_25px_-5px] shadow-cyan-400">
+              {loyaltyLevel}
+            </div>
+            <div className="absolute -top-1 -right-1 bg-emerald-400 text-[10px] font-bold px-2 py-px rounded-full flex items-center gap-px text-black">
+              <Crown size={12} /> LV
+            </div>
+          </div>
+          <div className="space-y-1">
+            <div className="flex items-baseline gap-3">
+              <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-white uppercase italic">APNA EMPIRE</h1>
+              <div className="flex items-center gap-1 text-amber-400">
+                <Flame size={22} />
+                <span className="font-mono text-xl font-bold">{streakDays}</span>
+              </div>
+            </div>
+            <p className="text-zinc-400 font-medium flex items-center gap-2">
+              <span className="font-mono text-emerald-400">LOYALTY POINTS</span>
+              <span className="text-2xl font-black text-white">{loyaltyPoints.toLocaleString()}</span>
+              <Sparkles size={18} className="text-yellow-400" />
+            </p>
+          </div>
+        </div>
+
+        {/* XP BAR */}
+        <div className="flex-1 max-w-md w-full">
+          <div className="flex justify-between text-xs font-mono mb-2 text-zinc-400 font-bold tracking-widest">
+            <span>LVL {loyaltyLevel}</span>
+            <span>{currentXP} / {maxXPForLevel} XP</span>
+          </div>
+          <div className="h-3 bg-black/60 rounded-3xl overflow-hidden border border-white/10 shadow-inner">
+            <div 
+              className="h-full bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 transition-all duration-700"
+              style={{ width: `${xpProgress}%` }}
+            />
+          </div>
+          <div className="text-[10px] font-mono text-center mt-2 text-purple-400 font-bold tracking-widest">NEXT UNLOCK: {maxXPForLevel - currentXP} XP</div>
+        </div>
+
+        <div className="flex items-center gap-6 text-sm">
+          <div className="text-center">
+            <div className="text-cyan-400 font-black text-3xl">{totalOwnedAssets}</div>
+            <div className="text-[10px] font-mono tracking-widest uppercase text-zinc-500 font-bold mt-1">Assets Owned</div>
+          </div>
+          <div className="h-9 w-px bg-white/10" />
+          <div className="flex flex-col gap-2">
+            <div className="px-4 py-1.5 bg-black/40 border border-emerald-400/30 rounded-2xl flex items-center gap-2 text-emerald-400 text-[10px] font-black tracking-widest uppercase">
+              <Trophy size={14} /> {allOwnedPlaybooks.length} Playbooks
+            </div>
+            <div className="px-4 py-1.5 bg-black/40 border border-cyan-400/30 rounded-2xl flex items-center gap-2 text-cyan-400 text-[10px] font-black tracking-widest uppercase">
+              <Star size={14} /> {allOwnedComponents.length} Power-Ups
+            </div>
+          </div>
         </div>
       </div>
 
       {hasBaseWebsite && primaryOwnedData && (
-        <section className="relative rounded-2xl overflow-hidden border border-zinc-800 bg-[#181818] shadow-2xl flex flex-col md:flex-row items-center gap-8 p-8 md:p-12 w-full">
-           <div className="absolute inset-0 bg-gradient-to-r from-zinc-800/40 to-transparent opacity-50" />
-           <div className="relative w-48 h-48 md:w-64 md:h-64 shrink-0 rounded-xl overflow-hidden border border-zinc-700 bg-black shadow-2xl">
-             <img src={primaryOwnedData.imageSrc} alt="" className="w-full h-full object-cover opacity-80" />
+        <section className="relative rounded-3xl overflow-hidden border border-cyan-400/30 bg-gradient-to-br from-[#181818] to-[#0f0f1a] shadow-2xl flex flex-col md:flex-row items-center gap-8 p-8 md:p-12 w-full">
+           <div className="absolute inset-0 bg-[radial-gradient(at_top_right,#22d3ee20_10%,transparent)]" />
+           <div className="relative w-48 h-48 md:w-64 md:h-64 shrink-0 rounded-3xl overflow-hidden border-2 border-white/10 bg-black shadow-[0_0_60px_-10px] shadow-cyan-500/40">
+             {primaryOwnedType === 'template' ? (
+               <IframePreview id={primaryOwnedId!} scale={4} className="opacity-80 hover:opacity-100 transition-opacity duration-500 scale-110" />
+             ) : (
+               <img src={primaryOwnedData.imageSrc} alt="" className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-500 scale-110" />
+             )}
+             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
            </div>
            <div className="relative z-10 flex-1">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-black/50 border border-zinc-700 rounded-full mb-4">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-black/70 border border-emerald-400/40 rounded-3xl mb-4 shadow-inner">
                 {isLive ? (
-                  <><CheckCircle2 size={12} className="text-emerald-400" /><span className="font-mono text-[10px] text-emerald-400 uppercase tracking-widest">Global Deployment Active</span></>
+                  <><CheckCircle2 size={14} className="text-emerald-400 animate-pulse" /><span className="font-mono text-[10px] font-black text-emerald-400 uppercase tracking-[2px]">LIVE EMPIRE NODE</span></>
                 ) : paymentStatus === "pending_verification" ? (
-                  <><AlertTriangle size={12} className="text-zinc-400 animate-pulse" /><span className="font-mono text-[10px] text-zinc-400 uppercase tracking-widest">Awaiting Clearance</span></>
+                  <><AlertTriangle size={14} className="text-amber-400 animate-pulse" /><span className="font-mono text-[10px] font-black text-amber-400 uppercase tracking-[2px]">VERIFICATION IN PROGRESS</span></>
                 ) : (
-                  <><ShieldCheck size={12} className="text-zinc-300" /><span className="font-mono text-[10px] text-zinc-300 uppercase tracking-widest">Vault Unlocked</span></>
+                  <><ShieldCheck size={14} className="text-white" /><span className="font-mono text-[10px] font-black text-white uppercase tracking-[2px]">VAULT MASTERED</span></>
                 )}
               </div>
-              <h2 className="text-4xl md:text-6xl font-black text-white tracking-tighter mb-2">{primaryOwnedData.label}</h2>
-              <p className="text-sm text-zinc-400 font-medium mb-6">Type: {primaryOwnedType === 'marketing' ? 'Growth Protocol' : 'Architecture Framework'}</p>
+              <h2 className="text-4xl md:text-6xl font-black text-white tracking-tighter mb-2 uppercase italic">{primaryOwnedData.label}</h2>
+              <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest font-mono mb-6 flex items-center gap-2">
+                Type: {primaryOwnedType === 'marketing' ? 'GROWTH PROTOCOL' : 'ARCHITECTURE FRAMEWORK'} <span className="text-zinc-600">•</span> <span className="text-cyan-400">RARITY: EPIC</span>
+              </p>
               
               <div className="flex gap-4 max-w-md">
                 {isLive ? (
-                  <a href={userData?.deployment?.vercelUrl} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center h-12 bg-white text-black font-bold text-xs uppercase rounded-full hover:scale-105 transition-transform">
-                    Open Web App <ArrowUpRight size={14} className="ml-2" />
+                  <a href={userData?.deployment?.vercelUrl} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center h-14 bg-gradient-to-r from-white to-cyan-300 text-black font-black text-xs uppercase tracking-widest rounded-3xl hover:scale-105 transition-all shadow-[0_0_30px_-5px] shadow-cyan-400">
+                    LAUNCH EMPIRE <ArrowUpRight size={18} className="ml-2" />
                   </a>
                 ) : (
-                  <Link href={`/niche/${primaryOwnedId}`} className="flex-1 flex items-center justify-center h-12 bg-transparent border border-zinc-700 hover:border-white text-white font-bold tracking-wider uppercase rounded-full transition-all">
-                    <Settings size={18} className="mr-2" /> Manage Setup
+                  <Link href={`/niche/${primaryOwnedId}`} className="flex-1 flex items-center justify-center h-14 bg-transparent border-2 border-white/30 hover:border-white text-white font-black tracking-widest uppercase rounded-3xl transition-all hover:shadow-[0_0_25px_-5px] hover:shadow-white">
+                    <Settings size={20} className="mr-3" /> MANAGE NODE
                   </Link>
                 )}
               </div>
@@ -341,72 +427,118 @@ export default function DashboardSPA() {
         </section>
       )}
 
+      {/* DAILY QUESTS */}
+      <div className="bg-[#121212] border border-white/5 rounded-[2rem] p-8 shadow-inner">
+        <div className="flex items-center justify-between mb-8">
+          <h2 className="text-2xl font-black tracking-tighter text-white flex items-center gap-3 uppercase italic"><TargetIcon size={28} className="text-pink-400" /> Daily Hustle Quests</h2>
+          <div className="text-[10px] font-black font-mono bg-pink-400/10 text-pink-400 px-5 h-8 rounded-3xl flex items-center tracking-widest border border-pink-500/20">3/3 COMPLETED • +420 XP</div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="bg-black border border-emerald-400/20 rounded-2xl p-5 flex gap-4 items-center">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-400/10 flex items-center justify-center text-emerald-400"><CheckCircle2 size={24} /></div>
+            <div className="flex-1">
+              <p className="font-black text-white text-sm uppercase">Unlock 1 new playbook</p>
+              <p className="text-[10px] font-mono text-zinc-500 font-bold mt-1 tracking-widest">+140 XP • Completed today</p>
+            </div>
+          </div>
+          <div className="bg-black border border-amber-400/20 rounded-2xl p-5 flex gap-4 items-center">
+            <div className="w-12 h-12 rounded-2xl bg-amber-400/10 flex items-center justify-center text-amber-400"><ZapIcon size={24} /></div>
+            <div className="flex-1">
+              <p className="font-black text-white text-sm uppercase">Inspect 2 architectures</p>
+              <p className="text-[10px] font-mono text-zinc-500 font-bold mt-1 tracking-widest">+120 XP • Completed today</p>
+            </div>
+          </div>
+          <div className="bg-black border border-purple-400/20 rounded-2xl p-5 flex gap-4 items-center">
+            <div className="w-12 h-12 rounded-2xl bg-purple-400/10 flex items-center justify-center text-purple-400"><Sword size={24} /></div>
+            <div className="flex-1">
+              <p className="font-black text-white text-sm uppercase">Share empire link</p>
+              <p className="text-[10px] font-mono text-zinc-500 font-bold mt-1 tracking-widest">+160 XP • Completed today</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <section>
-        <div className="flex items-end justify-between mb-6 border-b border-zinc-800/50 pb-4">
-          <h2 className="text-2xl font-bold text-white tracking-tight">Full Architectures</h2>
+        <div className="flex items-end justify-between mb-8 border-b border-white/5 pb-4">
+          <h2 className="text-3xl font-black tracking-tighter text-white flex items-center gap-3 uppercase italic"><LayoutGrid className="text-cyan-400" size={28} /> Full Architectures</h2>
+          <span className="text-[10px] font-black text-zinc-500 px-5 h-8 rounded-3xl bg-white/5 flex items-center uppercase tracking-widest">RARE • EPIC • LEGENDARY</span>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-          {Object.entries(NICHE_DATA).map(([id, niche]: [string, any]) => (
-            <div key={id} className="bg-[#181818] p-4 rounded-xl group border border-transparent hover:bg-[#282828] hover:border-zinc-800 transition-all duration-300">
-              <div className="relative aspect-square mb-4 shadow-lg rounded-md overflow-hidden bg-black border border-white/5">
-                <img src={niche.imageSrc} className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" alt="" />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/80 backdrop-blur-md border border-white/10 p-1.5 rounded-full opacity-0 group-hover:opacity-100 group-hover:translate-y-0 translate-y-4 transition-all duration-300 z-10 shadow-2xl">
-                  <Link href={`/niche/${id}/demo`} className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/20 text-zinc-300 hover:text-white transition-colors" title="Live Preview"><Eye size={18} /></Link>
-                  <div className="w-px h-6 bg-white/10 mx-1" />
-                  <button onClick={(e) => openInspector(id, 'template', e)} className={cn("px-4 h-10 rounded-full flex items-center justify-center transition-colors font-black text-[10px] whitespace-nowrap", allOwnedTemplates.includes(id) ? "bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/40" : "bg-zinc-200 text-black hover:bg-white")}>
-                    {allOwnedTemplates.includes(id) ? 'UNLOCKED' : '₹499'}
-                  </button>
+          {Object.entries(NICHE_DATA).map(([id, niche]: [string, any], index: number) => {
+            const isOwned = allOwnedTemplates.includes(id);
+            const rarity = index % 3 === 0 ? "LEGENDARY" : index % 2 === 0 ? "EPIC" : "RARE";
+            const rarityColor = rarity === "LEGENDARY" ? "text-amber-400" : rarity === "EPIC" ? "text-purple-400" : "text-cyan-400";
+            
+            return (
+              <div key={id} className="group relative bg-[#0A0B0E] p-4 rounded-[2rem] border border-white/5 hover:border-white/20 hover:bg-[#121212] transition-all duration-300 overflow-hidden shadow-lg hover:shadow-2xl">
+                <div className="relative aspect-[4/3] mb-4 shadow-inner rounded-2xl overflow-hidden bg-black border border-white/10 group-hover:border-cyan-500/50 transition-colors">
+                  
+                  {/* LIVE IFRAME PREVIEW INSTEAD OF IMAGE */}
+                  <IframePreview id={id} scale={4} className="opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+                  
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10" />
+                  
+                  <div className={cn("absolute top-3 right-3 text-[9px] font-black uppercase px-3 py-1 rounded-3xl bg-black/80 backdrop-blur-md border border-white/10 z-20 shadow-lg", rarityColor)}>
+                    {rarity}
+                  </div>
+
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/80 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-3xl opacity-0 group-hover:opacity-100 group-hover:translate-y-0 translate-y-4 transition-all duration-300 z-20 shadow-2xl">
+                    <Link href={`/niche/${id}/demo`} className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/20 text-zinc-300 hover:text-white transition-colors"><Eye size={16} /></Link>
+                    <div className="w-px h-5 bg-white/10 mx-1" />
+                    <button onClick={(e) => openInspector(id, 'template', e)} className={cn("text-[10px] font-black px-4 h-9 rounded-full transition-all", isOwned ? "bg-emerald-400 text-black" : "bg-white text-black")}>
+                      {isOwned ? 'OWNED' : '₹499'}
+                    </button>
+                  </div>
                 </div>
+                <h3 className="text-white font-black truncate text-sm mb-1 uppercase tracking-tight relative z-20 group-hover:text-cyan-400 transition-colors">{niche.label}</h3>
+                <p className="text-[10px] font-mono font-bold text-zinc-500 uppercase tracking-widest truncate relative z-20">{niche.category.split('/')[0]}</p>
               </div>
-              <h3 className="text-white font-bold truncate text-sm">{niche.label}</h3>
-              <p className="text-xs text-zinc-500">{niche.category}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
-      <section className="pt-6 border-t border-zinc-800/50">
-        <div className="flex items-end justify-between mb-6 pb-4 border-b border-zinc-800/50">
-          <h2 className="text-2xl font-bold text-white tracking-tight flex items-center gap-3"><TrendingUp className="text-zinc-500" size={24} /> Growth Protocols</h2>
-          <span className="text-xs font-bold text-emerald-500 uppercase tracking-widest hidden sm:block">Includes Free App</span>
+      <section className="pt-8 border-t border-white/5">
+        <div className="flex items-end justify-between mb-8 pb-4 border-b border-white/5">
+          <h2 className="text-3xl font-black text-white tracking-tighter uppercase italic flex items-center gap-3"><TrendingUp className="text-emerald-400" size={28} /> Growth Packages</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {Object.entries(MARKETING_PACKAGES).map(([id, pkg]: [string, any]) => (
-            <div key={id} onClick={(e) => openInspector(id, 'marketing', e)} className="bg-[#181818] p-6 rounded-xl cursor-pointer group border border-transparent hover:bg-[#282828] hover:border-zinc-800 transition-all duration-300 flex flex-col md:flex-row gap-6 items-center md:items-start">
-              <div className="relative w-32 h-32 md:w-40 md:h-40 shrink-0 shadow-lg rounded-lg overflow-hidden bg-black border border-white/5">
-                <img src={pkg.imageSrc} className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" alt="" />
+            <div key={id} onClick={(e) => openInspector(id, 'marketing', e)} className="bg-[#0A0B0E] p-6 rounded-3xl cursor-pointer group border border-white/5 hover:border-emerald-500/30 transition-all duration-300 flex flex-col md:flex-row gap-6 items-center md:items-start shadow-lg hover:shadow-[0_0_30px_-10px] hover:shadow-emerald-500">
+              <div className="relative w-32 h-32 md:w-40 md:h-40 shrink-0 shadow-inner rounded-2xl overflow-hidden bg-black border border-white/10">
+                <img src={pkg.imageSrc} className="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700" alt="" />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <button onClick={(e) => { e.stopPropagation(); openInspector(id, 'marketing', e); }} className={cn("px-5 h-10 rounded-full flex items-center justify-center transition-colors font-black text-xs shadow-2xl", allOwnedMarketing.includes(id) ? "bg-emerald-500 text-black hover:bg-emerald-400" : "bg-zinc-200 text-black hover:bg-white")}>
-                    {allOwnedMarketing.includes(id) ? 'UNLOCKED' : `₹${pkg.price.toLocaleString()}`}
+                  <button onClick={(e) => { e.stopPropagation(); openInspector(id, 'marketing', e); }} className={cn("px-6 h-12 rounded-full flex items-center justify-center transition-colors font-black text-[10px] uppercase tracking-widest shadow-2xl", allOwnedMarketing.includes(id) ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/50" : "bg-emerald-500 text-black hover:bg-emerald-400")}>
+                    {allOwnedMarketing.includes(id) ? 'DEPLOYED' : `₹${pkg.price.toLocaleString()}`}
                   </button>
                 </div>
               </div>
               <div className="flex-1 text-center md:text-left">
-                <div className="text-[9px] font-mono text-zinc-500 uppercase tracking-widest mb-2">{pkg.category}</div>
-                <h3 className="text-xl font-bold text-white mb-2">{pkg.label}</h3>
-                <p className="text-sm text-zinc-400 mb-4 line-clamp-2">{pkg.description}</p>
+                <div className="text-[10px] font-black font-mono text-emerald-400 uppercase tracking-widest mb-2">Protocol • Live</div>
+                <h3 className="text-2xl font-black text-white mb-2 uppercase">{pkg.label}</h3>
+                <p className="text-sm text-zinc-400 mb-4 line-clamp-2 leading-relaxed font-medium">{pkg.description}</p>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="pt-6 border-t border-zinc-800/50">
-        <div className="flex items-end justify-between mb-6">
-          <h2 className="text-2xl font-bold text-white tracking-tight">Verified Partners</h2>
+      <section className="pt-8 border-t border-white/5">
+        <div className="flex items-end justify-between mb-8">
+          <h2 className="text-3xl font-black text-white tracking-tighter uppercase italic">Legendary Partners</h2>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {DEVELOPERS.map((dev) => (
-            <div key={dev.id} className="bg-[#181818] p-4 rounded-xl transition-all duration-300 group relative flex flex-col items-center text-center border border-transparent hover:border-zinc-800">
-              <div className="relative w-24 h-24 mb-4 rounded-full overflow-hidden shadow-xl bg-zinc-900 border border-white/5">
-                  <img src={dev.image} alt={dev.name} className="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" />
+            <div key={dev.id} className="bg-[#0A0B0E] p-6 rounded-[2rem] transition-all duration-300 group relative flex flex-col items-center text-center border border-white/5 hover:border-cyan-400/30 shadow-lg hover:-translate-y-2">
+              <div className="relative w-28 h-28 mb-5 rounded-3xl overflow-hidden shadow-inner bg-black border border-white/10 ring-4 ring-transparent group-hover:ring-cyan-400/20 transition-all">
+                  <img src={dev.image} alt={dev.name} className="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" />
+                  {dev.isVerified && <div className="absolute -top-1 -right-1 bg-emerald-400 text-black w-8 h-8 rounded-full flex items-center justify-center shadow-lg"><CheckCircle2 size={16} /></div>}
               </div>
-              <h3 className="text-white font-bold truncate w-full flex items-center justify-center gap-1.5">
-                {dev.name} {dev.isVerified && <CheckCircle2 size={14} className="text-emerald-400" />}
+              <h3 className="text-white font-black truncate w-full flex items-center justify-center gap-1.5 text-lg uppercase tracking-tight group-hover:text-cyan-400 transition-colors">
+                {dev.name}
               </h3>
-              <p className="text-xs text-zinc-500 mt-1 capitalize">{dev.role}</p>
+              <p className="text-[10px] font-black uppercase font-mono text-zinc-500 mt-1 tracking-widest">{dev.role}</p>
             </div>
           ))}
         </div>
@@ -424,20 +556,22 @@ export default function DashboardSPA() {
     const renderGrid = (items: [string, any][], isOwned: boolean) => (
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         {items.map(([id, pb]) => (
-          <div key={id} onClick={() => openInspector(id, 'playbook')} className={cn("p-8 rounded-2xl bg-[#181818] border transition-all duration-500 group relative overflow-hidden cursor-pointer shadow-lg", selectedItem.id === id && activeView === 'PLAYBOOKS' ? "border-zinc-400 bg-[#222]" : "border-white/5 hover:border-zinc-600 hover:-translate-y-1")}>
-             <div className={cn("absolute -top-10 -right-10 w-40 h-40 blur-[80px] rounded-full opacity-20 group-hover:opacity-50 transition-opacity duration-700", pb.glowColor)} />
-             <div className={cn("w-14 h-14 rounded-2xl bg-[#121212] border border-white/5 flex items-center justify-center mb-6 shadow-inner", pb.textColor)}><pb.icon size={28} /></div>
-             <h3 className="text-2xl font-bold text-white mb-2 relative z-10">{pb.label}</h3>
-             <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mb-4 relative z-10">{pb.category}</p>
-             <p className="text-sm text-zinc-400 line-clamp-3 mb-8 leading-relaxed relative z-10">{pb.description}</p>
+          <div key={id} onClick={() => openInspector(id, 'playbook')} className={cn("p-8 rounded-[2.5rem] bg-gradient-to-br from-[#0A0B0E] to-[#121212] border transition-all duration-500 group relative overflow-hidden cursor-pointer shadow-xl", selectedItem.id === id && activeView === 'PLAYBOOKS' ? "border-purple-500/50 scale-[1.02]" : "border-white/5 hover:border-white/20 hover:-translate-y-2", pb.glowColor.replace("bg-", "hover:shadow-"))}>
+             <div className={cn("absolute -top-10 -right-10 w-48 h-48 blur-[80px] rounded-full opacity-20 group-hover:opacity-40 transition-opacity duration-700", pb.glowColor)} />
+             
+             <div className="flex justify-between items-start mb-8 relative z-10">
+               <div className={cn("w-16 h-16 rounded-3xl bg-black border border-white/10 flex items-center justify-center shadow-inner", pb.textColor)}><pb.icon size={32} /></div>
+               {isOwned && <div className="px-4 py-1.5 bg-emerald-400/10 border border-emerald-400/30 text-emerald-400 text-[10px] font-black tracking-widest uppercase rounded-full">MASTERED</div>}
+             </div>
+             
+             <h3 className="text-2xl font-black text-white mb-2 relative z-10 uppercase italic tracking-tight">{pb.label}</h3>
+             <p className="text-[10px] font-black font-mono text-zinc-500 uppercase tracking-widest mb-4 relative z-10">{pb.category}</p>
+             <p className="text-sm text-zinc-400 line-clamp-3 mb-8 leading-relaxed font-medium relative z-10">{pb.description}</p>
+             
              <div className="flex items-center justify-between border-t border-white/5 pt-6 relative z-10">
-                {isOwned ? (
-                  <span className="font-bold text-emerald-400 text-sm flex items-center gap-1.5"><CheckCircle2 size={16}/> Owned</span>
-                ) : (
-                  <span className="font-black text-xl text-white">₹{pb.priceINR}</span>
-                )}
-                <span className={cn("text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-full transition-colors border", isOwned ? "border-emerald-500 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-black" : `${pb.borderColor} text-white group-hover:bg-white group-hover:text-black group-hover:border-white`)}>
-                  {isOwned ? 'Open Playbook' : 'Inspect Module'}
+                {!isOwned && <span className="font-black text-2xl text-white">₹{pb.priceINR}</span>}
+                <span className={cn("text-[10px] font-black uppercase tracking-widest px-6 py-3 rounded-full transition-all border", isOwned ? "border-emerald-500/50 text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500 hover:text-black w-full text-center" : `border-white/10 text-white hover:bg-white hover:text-black`)}>
+                  {isOwned ? 'OPEN VAULT' : 'INSPECT HACK'}
                 </span>
              </div>
           </div>
@@ -447,26 +581,29 @@ export default function DashboardSPA() {
 
     return (
       <div className="animate-in fade-in duration-500 space-y-12">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4 border-b border-zinc-800/50 pb-8">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4 border-b border-white/5 pb-8">
           <div className="space-y-2">
-            <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-white flex items-center gap-3">
-              Strategy Playbooks <BookOpen className="text-purple-500" size={32} />
+            <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter text-white flex items-center gap-4 italic">
+              Strategy Vault <BookOpen className="text-purple-500" size={40} />
             </h1>
-            <p className="text-sm font-medium text-zinc-400">Step-by-step execution manuals, exact scripts, and growth hacks. {!hasBaseWebsite && <span className="text-orange-400 font-bold ml-2">*Requires Base Setup</span>}</p>
+            <p className="text-sm font-medium text-zinc-400">Underground playbooks. Viral scripts. Own the internet. {!hasBaseWebsite && <span className="text-orange-400 font-bold ml-2">*Base Setup Required</span>}</p>
+          </div>
+          <div className="flex items-center gap-3 text-[10px] font-black font-mono bg-purple-500/10 border border-purple-500/20 text-purple-400 px-6 h-10 rounded-full tracking-widest">
+            <Star size={14} /> {unlocked.length} MASTERED • {Object.keys(PLAYBOOKS_DATA).length} TOTAL
           </div>
         </div>
 
         {unlocked.length > 0 && (
-          <div className="mb-12">
-            <h2 className="text-xl font-bold text-white mb-6 border-b border-zinc-800/50 pb-4 flex items-center gap-2">
-              <CheckCircle2 className="text-emerald-500" size={20} /> Unlocked Playbooks
+          <div className="mb-16">
+            <h2 className="text-2xl font-black text-white mb-6 flex items-center gap-3 uppercase tracking-tight italic">
+              <CheckCircle2 className="text-emerald-500" size={28} /> Mastered Hacks
             </h2>
             {renderGrid(unlocked, true)}
           </div>
         )}
 
         <div>
-           <h2 className="text-xl font-bold text-white mb-6 border-b border-zinc-800/50 pb-4">Available Playbooks</h2>
+           <h2 className="text-2xl font-black text-white mb-6 uppercase tracking-tight italic">Available Exploits</h2>
            {renderGrid(available, false)}
         </div>
       </div>
@@ -479,32 +616,34 @@ export default function DashboardSPA() {
   const renderProjects = () => (
     <div className="animate-in fade-in duration-500 space-y-12">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4">
-        <div className="space-y-1">
-          <h1 className="text-3xl md:text-4xl font-black uppercase tracking-tight text-white flex items-center gap-3">
-            My Projects <FolderGit2 className="text-emerald-500" size={28} />
+        <div className="space-y-2">
+          <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter text-white flex items-center gap-4 italic">
+            My Empire <FolderGit2 className="text-emerald-500" size={40} />
           </h1>
-          <p className="text-sm font-medium text-zinc-400">Manage your active deployments, components, and unlocked playbooks.</p>
+          <p className="text-sm font-medium text-zinc-400">Live nodes • Injected hacks • Unlocked power-ups</p>
         </div>
       </div>
 
       {hasActivePlan && (
-        <div className="bg-gradient-to-r from-emerald-900/20 to-[#181818] border border-emerald-500/20 p-6 rounded-2xl flex flex-col sm:flex-row items-center gap-6 shadow-lg relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 blur-[50px] rounded-full pointer-events-none" />
+        <div className="bg-gradient-to-br from-emerald-900/20 to-[#0A0B0E] border border-emerald-500/20 p-8 rounded-[2.5rem] flex flex-col sm:flex-row items-center gap-8 shadow-lg relative overflow-hidden hover:border-emerald-500/40 transition-colors">
+          <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-500/10 blur-[60px] rounded-full pointer-events-none" />
           <div className="relative shrink-0">
-            <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-emerald-500/50 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+            <div className="w-20 h-20 rounded-3xl overflow-hidden border-2 border-emerald-500/50 shadow-[0_0_20px_rgba(16,185,129,0.3)]">
                <img src={AMBER_PROFILE.image} className="w-full h-full object-cover" alt="Amber" />
             </div>
-            <div className="absolute bottom-0 right-0 w-4 h-4 bg-emerald-500 border-2 border-[#121212] rounded-full shadow-[0_0_10px_rgba(16,185,129,0.8)] animate-pulse" />
+            <div className="absolute -bottom-2 -right-2 w-7 h-7 bg-emerald-500 border-2 border-[#121212] rounded-full shadow-[0_0_10px_rgba(16,185,129,0.8)] flex items-center justify-center text-black">
+              <Cpu size={14} />
+            </div>
           </div>
           <div className="flex-1 text-center sm:text-left z-10">
-            <div className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest mb-1 flex items-center justify-center sm:justify-start gap-1.5">
-              <Cpu size={12} /> Assigned Developer (Beta)
+            <div className="text-[10px] font-black font-mono text-emerald-400 uppercase tracking-widest mb-2 flex items-center justify-center sm:justify-start gap-1.5">
+              YOUR PERSONAL ARCHITECT • BETA
             </div>
-            <h3 className="text-xl font-bold text-white">{AMBER_PROFILE.name}</h3>
-            <p className="text-sm text-zinc-400">{AMBER_PROFILE.role}</p>
+            <h3 className="text-3xl font-black text-white uppercase tracking-tight">{AMBER_PROFILE.name}</h3>
+            <p className="text-sm text-zinc-400 font-medium">{AMBER_PROFILE.role}</p>
           </div>
           <div className="z-10 w-full sm:w-auto">
-             <Button onClick={() => switchView('ADVISOR')} className="w-full sm:w-auto bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 font-bold uppercase tracking-widest text-xs h-10 rounded-lg">
+             <Button onClick={() => switchView('ADVISOR')} className="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-[10px] h-14 rounded-full transition-all shadow-lg px-8">
                Message Amber
              </Button>
           </div>
@@ -512,15 +651,15 @@ export default function DashboardSPA() {
       )}
 
       {hasActivePlan && (
-        <div className="bg-[#121212] border border-zinc-800 p-5 rounded-2xl relative overflow-hidden shadow-inner">
-           <div className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500" />
-           <div className="flex items-center justify-between mb-3 pl-2">
-              <h4 className="text-xs font-bold text-white uppercase tracking-widest flex items-center gap-2">
-                <Terminal size={14} className="text-emerald-500"/> Developer Log & Feedback
+        <div className="bg-[#0A0B0E] border border-white/5 p-6 md:p-8 rounded-[2.5rem] relative overflow-hidden shadow-inner">
+           <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-emerald-500" />
+           <div className="flex items-center justify-between mb-5 pl-2 border-b border-white/5 pb-5">
+              <h4 className="text-sm font-black text-white uppercase tracking-widest flex items-center gap-2">
+                <Terminal size={18} className="text-emerald-500"/> Developer Log & Feedback
               </h4>
-              <span className="text-[9px] font-mono text-zinc-500 uppercase">System Sync: Live</span>
+              <span className="text-[9px] font-black font-mono text-emerald-500 uppercase bg-emerald-500/10 px-3 py-1.5 rounded-full border border-emerald-500/20">System Sync: Live</span>
            </div>
-           <p className="text-sm text-zinc-300 font-mono leading-relaxed pl-2 whitespace-pre-wrap">
+           <p className="text-sm text-zinc-400 font-mono leading-relaxed pl-2 whitespace-pre-wrap">
               {userData?.deployment?.adminFeedback || (
                 paymentStatus === "verified" 
                   ? `> [AMBER]: Payment verified. Assets unlocked.\n> [AMBER]: Integrating source code into your repository.\n> [AMBER]: All modules functional and ready for deployment.`
@@ -531,31 +670,36 @@ export default function DashboardSPA() {
       )}
 
       {!hasActivePlan ? (
-        <div className="bg-[#181818] border border-white/5 rounded-2xl p-16 text-center flex flex-col items-center shadow-lg mt-12">
-          <FolderGit2 size={48} className="text-zinc-600 mb-4" />
-          <h3 className="text-xl font-bold text-white mb-2">No Active Projects</h3>
-          <p className="text-zinc-500 mb-6">You haven't acquired any frameworks, components, or playbooks yet.</p>
-          <Button onClick={() => switchView('HOME')} className="bg-white text-black hover:bg-zinc-200 font-bold uppercase tracking-widest text-xs h-12 px-8">Browse Vault</Button>
+        <div className="bg-[#0A0B0E] border border-white/5 rounded-[3rem] p-16 text-center flex flex-col items-center shadow-lg mt-12">
+          <FolderGit2 size={64} className="text-zinc-600 mb-8" />
+          <h3 className="text-3xl font-black text-white mb-3 uppercase tracking-tight">Empire Empty</h3>
+          <p className="text-zinc-500 mb-8 font-medium text-lg">Aapne abhi tak koi framework ya playbook unlock nahi kiya hai.</p>
+          <Button onClick={() => switchView('HOME')} className="bg-white text-black hover:bg-zinc-200 font-black uppercase tracking-widest text-[10px] h-14 px-12 rounded-full transition-all shadow-lg">Vault Dekhein</Button>
         </div>
       ) : (
-        <div className="space-y-12">
+        <div className="space-y-16">
           {allOwnedTemplates.length > 0 && (
             <section>
-              <h2 className="text-xl font-bold text-white mb-6 border-b border-zinc-800/50 pb-4">Deployed Architectures</h2>
+              <h2 className="text-2xl font-black uppercase tracking-tight text-white mb-8 border-b border-white/5 pb-4 flex items-center gap-3">
+                Deployed Architectures <span className="text-[10px] text-emerald-400 font-black font-mono tracking-widest bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">LIVE</span>
+              </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {allOwnedTemplates.map(id => {
                   const niche = NICHE_DATA[id]; if(!niche) return null;
                   return (
-                    <div key={id} className="bg-[#181818] p-5 rounded-2xl border border-zinc-800 flex flex-col shadow-lg">
-                      <div className="flex items-center gap-4 mb-4">
-                        <div className="w-16 h-16 rounded-xl bg-black overflow-hidden shrink-0"><img src={niche.imageSrc} className="w-full h-full object-cover opacity-80" /></div>
+                    <div key={id} className="bg-[#0A0B0E] p-6 rounded-[2rem] border border-white/5 hover:border-emerald-500/30 flex flex-col shadow-lg transition-all group">
+                      <div className="flex items-center gap-5 mb-6">
+                        <div className="w-20 h-20 rounded-2xl bg-black overflow-hidden shrink-0 border border-white/10 relative">
+                           {/* LIVE IFRAME PREVIEW FOR DEPLOYED ARCHITECTURE */}
+                           <IframePreview id={id} scale={5} className="opacity-80 group-hover:opacity-100 transition-opacity" />
+                        </div>
                         <div>
-                          <h3 className="font-bold text-white">{niche.label}</h3>
-                          <div className="text-[10px] font-mono text-emerald-400 uppercase flex items-center gap-1.5 mt-1"><div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"/> Status: {paymentStatus}</div>
+                          <h3 className="font-black text-white uppercase tracking-tight text-lg leading-tight">{niche.label}</h3>
+                          <div className="text-[10px] font-black font-mono text-emerald-400 uppercase flex items-center gap-2 mt-2 tracking-widest"><div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"/> Status: {paymentStatus}</div>
                         </div>
                       </div>
-                      <Link href={`/niche/${id}`} className="mt-auto w-full h-10 bg-zinc-800 hover:bg-zinc-700 text-white rounded-lg flex items-center justify-center text-xs font-bold transition-colors">
-                         <Settings size={14} className="mr-2"/> Manage Node
+                      <Link href={`/niche/${id}`} className="mt-auto w-full h-12 bg-white/5 hover:bg-emerald-500 hover:text-black text-white rounded-full flex items-center justify-center text-[10px] font-black uppercase tracking-widest transition-colors border border-white/5">
+                         <Settings size={16} className="mr-2"/> Manage Node
                       </Link>
                     </div>
                   );
@@ -566,20 +710,20 @@ export default function DashboardSPA() {
 
           {allOwnedMarketing.length > 0 && (
             <section>
-              <h2 className="text-xl font-bold text-white mb-6 border-b border-zinc-800/50 pb-4">Active Protocols</h2>
+              <h2 className="text-2xl font-black uppercase tracking-tight text-white mb-8 border-b border-white/5 pb-4">Active Protocols</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {allOwnedMarketing.map(id => {
                   const pkg = MARKETING_PACKAGES[id]; if(!pkg) return null;
                   return (
-                    <div key={id} className="bg-[#181818] p-5 rounded-2xl border border-zinc-800 flex flex-col shadow-lg">
-                      <div className="flex items-center gap-4 mb-4">
-                        <div className="w-16 h-16 rounded-xl bg-black flex items-center justify-center shrink-0 border border-white/5"><pkg.icon className="text-zinc-400" /></div>
+                    <div key={id} className="bg-[#0A0B0E] p-6 rounded-[2rem] border border-white/5 flex flex-col shadow-lg hover:border-emerald-500/30 transition-all group">
+                      <div className="flex items-center gap-5 mb-6">
+                        <div className="w-16 h-16 rounded-2xl bg-black flex items-center justify-center shrink-0 border border-white/10"><pkg.icon className="text-zinc-400 group-hover:text-emerald-400 transition-colors" size={28} /></div>
                         <div>
-                          <h3 className="font-bold text-white">{pkg.label}</h3>
-                          <div className="text-[10px] font-mono text-zinc-500 uppercase mt-1">Monthly Retainer Active</div>
+                          <h3 className="font-black text-white uppercase tracking-tight text-lg leading-tight">{pkg.label}</h3>
+                          <div className="text-[9px] font-black font-mono text-emerald-500 uppercase mt-2 tracking-widest">Monthly Retainer Active</div>
                         </div>
                       </div>
-                      <Button className="mt-auto w-full h-10 bg-white/5 hover:bg-white/10 text-white rounded-lg text-xs font-bold border border-white/5">View Reports</Button>
+                      <Button className="mt-auto w-full h-12 bg-white/5 hover:bg-white hover:text-black text-white rounded-full text-[10px] font-black uppercase tracking-widest border border-white/5 transition-colors">View Reports</Button>
                     </div>
                   );
                 })}
@@ -589,18 +733,21 @@ export default function DashboardSPA() {
 
           {allOwnedPlaybooks.length > 0 && (
             <section>
-              <h2 className="text-xl font-bold text-white mb-6 border-b border-zinc-800/50 pb-4">Unlocked Playbooks</h2>
+              <h2 className="text-2xl font-black uppercase tracking-tight text-white mb-8 border-b border-white/5 pb-4">Unlocked Playbooks</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {allOwnedPlaybooks.map(id => {
                   const pb = PLAYBOOKS_DATA[id]; if(!pb) return null;
                   return (
-                    <div key={id} className="bg-[#181818] p-5 rounded-2xl border border-zinc-800 flex flex-col shadow-lg relative overflow-hidden">
+                    <div key={id} className="bg-[#0A0B0E] p-6 rounded-[2rem] border border-white/5 flex flex-col shadow-lg relative overflow-hidden hover:border-purple-500/30 transition-all group">
                       <div className={cn("absolute -top-10 -right-10 w-32 h-32 blur-[60px] rounded-full opacity-10", pb.glowColor)} />
-                      <div className="flex items-center gap-4 mb-6 relative z-10">
-                        <div className={cn("w-12 h-12 rounded-xl bg-[#121212] flex items-center justify-center shrink-0 border border-white/5", pb.textColor)}><pb.icon size={20} /></div>
-                        <div><h3 className="font-bold text-white text-sm">{pb.label}</h3><div className="text-[10px] font-mono text-zinc-500 uppercase mt-1">Knowledge Base</div></div>
+                      <div className="flex items-center gap-5 mb-8 relative z-10">
+                        <div className={cn("w-16 h-16 rounded-2xl bg-black flex items-center justify-center shrink-0 border border-white/10", pb.textColor)}><pb.icon size={28} /></div>
+                        <div>
+                          <h3 className="font-black text-white uppercase tracking-tight text-lg leading-tight">{pb.label}</h3>
+                          <div className="text-[9px] font-black font-mono text-zinc-500 uppercase mt-2 tracking-widest">Knowledge Base</div>
+                        </div>
                       </div>
-                      <Button className="mt-auto w-full h-10 bg-zinc-800 hover:bg-zinc-700 text-white rounded-lg text-xs font-bold relative z-10">Open Playbook <ArrowUpRight size={14} className="ml-2"/></Button>
+                      <Button className="mt-auto w-full h-12 bg-purple-500/10 hover:bg-purple-500 text-purple-400 hover:text-black border border-purple-500/20 rounded-full text-[10px] font-black uppercase tracking-widest relative z-10 transition-colors">Open Playbook <ArrowUpRight size={16} className="ml-2"/></Button>
                     </div>
                   );
                 })}
@@ -610,15 +757,15 @@ export default function DashboardSPA() {
 
           {allOwnedComponents.length > 0 && (
             <section>
-              <h2 className="text-xl font-bold text-white mb-6 border-b border-zinc-800/50 pb-4">Injected UI Components</h2>
+              <h2 className="text-2xl font-black uppercase tracking-tight text-white mb-8 border-b border-white/5 pb-4">Injected UI Power-Ups</h2>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 {allOwnedComponents.map(id => {
                   const comp = UI_COMPONENTS.find(c => c.id === id); if(!comp) return null;
                   return (
-                    <div key={id} className="bg-[#181818] p-4 rounded-2xl border border-zinc-800 flex flex-col shadow-lg">
-                      <div className="aspect-video rounded-lg bg-black overflow-hidden mb-3"><img src={comp.imageSrc} className="w-full h-full object-cover opacity-80" /></div>
-                      <h3 className="font-bold text-white text-sm">{comp.name}</h3>
-                      <div className="text-[10px] font-mono text-emerald-500 uppercase mt-1 flex items-center gap-1.5"><CheckCircle2 size={12}/> Code Unlocked</div>
+                    <div key={id} className="bg-[#0A0B0E] p-5 rounded-[2rem] border border-white/5 flex flex-col shadow-lg hover:border-cyan-500/30 transition-all group">
+                      <div className="aspect-video rounded-xl bg-black overflow-hidden mb-4 border border-white/10"><img src={comp.imageSrc} className="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" /></div>
+                      <h3 className="font-black text-white text-sm mb-2 uppercase tracking-tight">{comp.name}</h3>
+                      <div className="text-[9px] font-black font-mono text-cyan-400 uppercase mt-auto flex items-center gap-1.5 tracking-widest"><CheckCircle2 size={12}/> Code Unlocked</div>
                     </div>
                   );
                 })}
@@ -634,33 +781,33 @@ export default function DashboardSPA() {
   // RENDERER: PROFILE & ADVISOR
   // ==========================================
   const renderAdvisor = () => (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-in fade-in duration-500 w-full max-w-5xl mx-auto">
-       <div className="bg-[#181818] border border-zinc-800 rounded-[2rem] p-1 overflow-hidden shadow-lg h-fit">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-in fade-in duration-500 w-full max-w-6xl mx-auto">
+       <div className="bg-[#0A0B0E] border border-white/5 rounded-[2.5rem] p-2 overflow-hidden shadow-2xl h-fit">
            <PlayerStatusCard userData={userData} />
            
            {/* Amber Connection Info */}
-           <div className="p-6 border-t border-zinc-800/50 flex items-center gap-4 bg-[#121212]">
+           <div className="p-8 border-t border-white/5 flex items-center gap-6 bg-[#121212] rounded-b-[2rem]">
               <div className="relative shrink-0">
-                <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-emerald-500/50">
-                   <img src={AMBER_PROFILE.image} className="w-full h-full object-cover" alt="Amber" />
+                <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-emerald-500/50 p-1 bg-black">
+                   <img src={AMBER_PROFILE.image} className="w-full h-full object-cover rounded-full" alt="Amber" />
                 </div>
-                <div className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-[#181818] rounded-full animate-pulse" />
+                <div className="absolute bottom-0 right-0 w-5 h-5 bg-emerald-500 border-2 border-[#181818] rounded-full flex items-center justify-center shadow-lg"><Cpu size={10} className="text-black" /></div>
               </div>
               <div>
-                 <h4 className="text-white font-bold text-sm">{AMBER_PROFILE.name}</h4>
-                 <div className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest">{AMBER_PROFILE.role}</div>
+                 <h4 className="text-white font-black uppercase text-lg tracking-tight">{AMBER_PROFILE.name}</h4>
+                 <div className="text-[10px] font-black font-mono text-emerald-400 uppercase tracking-widest mt-1 flex items-center gap-2"><div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"/> {AMBER_PROFILE.role}</div>
               </div>
            </div>
        </div>
-       <div className="bg-[#181818] border border-zinc-800 rounded-[2rem] p-8 relative overflow-hidden shadow-lg flex flex-col">
-          <h3 className="font-bold uppercase tracking-wider text-xs text-zinc-300 mb-4 flex items-center gap-2">
-            <MessageSquare size={16} className="text-emerald-500" /> Direct Channel: Amber
+       <div className="bg-[#0A0B0E] border border-white/5 rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden shadow-2xl flex flex-col">
+          <h3 className="font-black uppercase tracking-[-1px] text-2xl text-white mb-6 flex items-center gap-3">
+            <MessageSquare size={24} className="text-emerald-500" /> Direct Channel
           </h3>
-          <p className="text-sm text-zinc-500 font-medium mb-6">Need custom UI integrations, architecture adjustments, or strategic playbook advice? Send me a message directly.</p>
+          <p className="text-sm text-zinc-400 font-medium mb-8 leading-relaxed">Custom UI integrations, architecture adjustments, ya playbook advice chahiye? Mujhe direct message bhejein.</p>
           <div className="relative z-10 flex-1 flex flex-col">
-            <textarea value={supportMessage} onChange={(e) => setSupportMessage(e.target.value)} placeholder="Type your message to Amber..." className="w-full flex-1 min-h-[150px] bg-[#121212] border border-zinc-800 p-4 text-sm text-white focus:border-emerald-500/50 outline-none resize-none rounded-xl transition-all placeholder:text-zinc-600" />
-            <Button onClick={handleSendSupportMessage} disabled={isSubmittingSupport || !supportMessage.trim()} className="w-full mt-4 bg-white hover:bg-zinc-200 text-black font-bold tracking-wider uppercase text-xs h-12 rounded-xl transition-all">
-              {isSubmittingSupport ? <Loader2 className="animate-spin" size={14} /> : <><Send size={14} className="mr-2"/> Send Message</>}
+            <textarea value={supportMessage} onChange={(e) => setSupportMessage(e.target.value)} placeholder="Type your message to Amber..." className="w-full flex-1 min-h-[150px] bg-black border border-white/10 p-6 text-sm text-emerald-400 font-mono focus:border-emerald-500/50 outline-none resize-none rounded-2xl transition-all placeholder:text-zinc-600 shadow-inner" />
+            <Button onClick={handleSendSupportMessage} disabled={isSubmittingSupport || !supportMessage.trim()} className="w-full mt-6 bg-emerald-500 hover:bg-emerald-400 text-black font-black tracking-widest uppercase text-[10px] h-14 rounded-full transition-all shadow-lg">
+              {isSubmittingSupport ? <Loader2 className="animate-spin" size={16} /> : <><Send size={16} className="mr-2"/> Send Message</>}
             </Button>
           </div>
        </div>
@@ -672,24 +819,24 @@ export default function DashboardSPA() {
   // ==========================================
   const renderSettings = () => (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500">
-      <div className="bg-[#181818] border border-white/[0.05] rounded-2xl p-8 shadow-lg">
-        <h3 className="text-xl font-medium text-white mb-6 flex items-center gap-3"><Terminal size={18} /> API Links</h3>
-        <div className="border border-white/[0.05] p-6 rounded-xl bg-[#121212] shadow-inner">
-          <div className="flex items-center gap-6">
-            <div className="w-14 h-14 bg-zinc-900 rounded-xl flex items-center justify-center border border-zinc-700"><Instagram className="text-zinc-400" /></div>
-            <div className="flex-1">
-              <label className="block font-mono text-xs text-white uppercase tracking-widest mb-1">Instagram Target</label>
-              <div className="flex gap-3">
-                <Input placeholder="@yourbusiness" className="flex-1 font-mono bg-[#181818] border-zinc-800 text-white" />
-                <Button className="bg-white text-black hover:bg-zinc-200 font-bold transition-colors">Establish Link</Button>
+      <div className="bg-[#0A0B0E] border border-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-2xl">
+        <h3 className="text-3xl font-black text-white mb-8 flex items-center gap-4 uppercase tracking-[-1px] italic"><Terminal size={28} className="text-emerald-500" /> Connected Links</h3>
+        <div className="border border-white/5 p-6 md:p-8 rounded-3xl bg-[#121212] shadow-inner">
+          <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
+            <div className="w-16 h-16 bg-black rounded-2xl flex items-center justify-center border border-white/10 shrink-0"><Instagram className="text-emerald-500" size={28} /></div>
+            <div className="flex-1 w-full">
+              <label className="block font-mono text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-3">Instagram Target</label>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Input placeholder="@yourbusiness" className="flex-1 font-mono bg-black border-white/10 text-white h-14 rounded-2xl focus:border-emerald-500/50 transition-colors shadow-inner px-5" />
+                <Button className="bg-white text-black hover:bg-zinc-200 font-black text-[10px] uppercase tracking-widest h-14 px-8 rounded-2xl transition-colors shadow-lg">Establish Link</Button>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div className="bg-[#181818] border border-white/[0.05] rounded-2xl p-8 shadow-lg">
-         <h3 className="text-xl font-medium text-white mb-6 flex items-center gap-3"><LockIcon size={18} /> Security Override</h3>
-         <Button onClick={() => signOut(auth)} className="bg-red-500/10 text-red-500 hover:bg-red-500/20 border border-red-500/20 font-bold uppercase tracking-widest transition-colors">Disconnect Session</Button>
+      <div className="bg-[#0A0B0E] border border-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-2xl">
+         <h3 className="text-3xl font-black text-white mb-8 flex items-center gap-4 uppercase tracking-[-1px] italic"><LockIcon size={28} className="text-red-500" /> Security Override</h3>
+         <Button onClick={() => signOut(auth)} className="bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-black border border-red-500/20 font-black uppercase tracking-widest text-[10px] h-14 px-10 rounded-full transition-all">Disconnect Session</Button>
       </div>
     </div>
   );
@@ -725,43 +872,49 @@ export default function DashboardSPA() {
     }
 
     return (
-      <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-        <div className="w-full max-w-3xl bg-[#0A0B0E] border border-zinc-800 rounded-2xl flex flex-col shadow-2xl max-h-[90vh] overflow-hidden animate-in zoom-in-95">
-          <div className="p-5 flex justify-between items-center border-b border-white/5 bg-[#121212]">
-            <div className="font-bold text-white text-sm uppercase tracking-widest font-mono flex items-center gap-2">
-              <Blocks size={16} className="text-zinc-400" /> {selectedItem.type === 'component' ? 'Component_Inspector' : selectedItem.type === 'playbook' ? 'Playbook_Overview' : 'App_Inspector'}
+      <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-black/90 backdrop-blur-xl animate-in fade-in duration-200">
+        <div className="w-full max-w-4xl bg-[#0A0B0E] border border-white/10 rounded-[2.5rem] flex flex-col shadow-[0_0_80px_rgba(0,0,0,0.8)] max-h-[90vh] overflow-hidden animate-in zoom-in-95 relative">
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/5 blur-[100px] rounded-full pointer-events-none" />
+          
+          <div className="p-6 md:p-8 flex justify-between items-center border-b border-white/5 bg-[#121212]/50 relative z-10">
+            <div className="font-black text-white text-[10px] uppercase tracking-widest font-mono flex items-center gap-3">
+              <Blocks size={18} className="text-emerald-500" /> {selectedItem.type === 'component' ? 'Component_Inspector' : selectedItem.type === 'playbook' ? 'Playbook_Overview' : 'App_Inspector'}
             </div>
-            <button onClick={() => setIsInspectorOpen(false)} className="text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 p-2 rounded-full transition-colors"><X size={16} /></button>
+            <button onClick={() => setIsInspectorOpen(false)} className="text-zinc-500 hover:text-white bg-white/5 hover:bg-white/10 p-2.5 rounded-full transition-colors"><X size={18} /></button>
           </div>
           
-          <div className="flex-1 overflow-y-auto p-6 md:p-8 custom-scrollbar">
-            <div className="flex flex-col md:flex-row gap-8">
+          <div className="flex-1 overflow-y-auto p-6 md:p-10 custom-scrollbar relative z-10">
+            <div className="flex flex-col md:flex-row gap-12">
                <div className="w-full md:w-1/2 space-y-6">
-                 <div className={cn("w-full rounded-xl overflow-hidden bg-black border border-white/5 relative shadow-lg", selectedItem.type === 'component' ? "aspect-video" : "aspect-square")}>
-                   <img src={inspectorData.imageSrc} className="w-full h-full object-cover opacity-90" alt="" />
+                 <div className={cn("w-full rounded-3xl overflow-hidden bg-black border border-white/5 relative shadow-inner", selectedItem.type === 'component' ? "aspect-video" : "aspect-square")}>
+                   {selectedItem.type === 'template' ? (
+                     <IframePreview id={inspectorData.id || selectedItem.id} scale={3.5} className="opacity-80" />
+                   ) : (
+                     <img src={inspectorData.imageSrc} className="w-full h-full object-cover opacity-80" alt="" />
+                   )}
                  </div>
                  <div>
-                   <h3 className="text-2xl font-bold text-white mb-2">{inspectorData.label || inspectorData.name}</h3>
-                   <p className="text-sm text-zinc-400 leading-relaxed">{inspectorData.description || inspectorData.desc}</p>
+                   <h3 className="text-3xl md:text-4xl font-black text-white mb-3 uppercase tracking-tighter italic">{inspectorData.label || inspectorData.name}</h3>
+                   <p className="text-sm text-zinc-400 leading-relaxed font-medium">{inspectorData.description || inspectorData.desc}</p>
                  </div>
                </div>
                
-               <div className="w-full md:w-1/2 space-y-6">
+               <div className="w-full md:w-1/2 space-y-8">
                   {selectedItem.type === 'component' ? (
-                    <div className="bg-[#181818] border border-white/5 p-5 rounded-xl space-y-4 shadow-inner font-mono text-xs text-zinc-400">
-                       <h4 className="text-sm font-bold text-white uppercase tracking-widest border-b border-white/5 pb-2 font-sans flex items-center gap-2"><Code2 size={14}/> Dependencies</h4>
-                       <p>{`> React 18+ / Next.js`}</p><p>{`> Tailwind CSS`}</p><p>{`> Framer Motion`}</p>
-                       <p className="text-emerald-400 mt-4 border-t border-white/5 pt-4">{`// 100% Modifiable Source Code included in payload.`}</p>
+                    <div className="bg-black border border-white/5 p-8 rounded-3xl space-y-5 shadow-inner font-mono text-xs text-zinc-400">
+                       <h4 className="text-[10px] font-black text-white uppercase tracking-widest border-b border-white/5 pb-4 font-sans flex items-center gap-3"><Code2 size={18} className="text-emerald-500"/> Dependencies</h4>
+                       <p className="pl-4 border-l-2 border-white/10">{`> React 18+ / Next.js`}</p><p className="pl-4 border-l-2 border-white/10">{`> Tailwind CSS`}</p><p className="pl-4 border-l-2 border-white/10">{`> Framer Motion`}</p>
+                       <p className="text-emerald-400 mt-8 border-t border-white/5 pt-5">{`// 100% Modifiable Source Code included in payload.`}</p>
                     </div>
                   ) : (
-                    <div className="bg-[#181818] border border-white/5 p-5 rounded-xl space-y-4 shadow-inner">
-                      <h4 className="text-sm font-bold text-white uppercase tracking-widest border-b border-white/5 pb-2">
-                        {selectedItem.type === 'playbook' ? 'Curriculum Includes' : 'Includes'}
+                    <div className="bg-black border border-white/5 p-8 rounded-3xl space-y-5 shadow-inner">
+                      <h4 className="text-[10px] font-black text-white uppercase tracking-widest border-b border-white/5 pb-4">
+                        {selectedItem.type === 'playbook' ? 'Curriculum Includes' : 'Aapko Kya Milega:'}
                       </h4>
-                      <ul className="space-y-3">
+                      <ul className="space-y-4">
                         {inspectorData.features?.map((feat: string, i: number) => (
-                          <li key={i} className="flex items-start gap-3 text-sm text-zinc-300">
-                             <CheckCircle2 size={16} className={cn("shrink-0 mt-0.5", selectedItem.type === 'playbook' ? inspectorData.textColor : "text-emerald-500")} /> {feat}
+                          <li key={i} className="flex items-start gap-4 text-sm text-zinc-300 font-medium">
+                             <CheckCircle2 size={20} className={cn("shrink-0 mt-0.5", selectedItem.type === 'playbook' ? inspectorData.textColor : "text-emerald-500")} /> {feat}
                           </li>
                         ))}
                       </ul>
@@ -769,21 +922,21 @@ export default function DashboardSPA() {
                   )}
 
                   {!isOwned && selectedItem.type === 'template' && inspectorData.addons && (
-                    <div className="space-y-4">
-                      <h4 className="text-xs font-bold text-white flex justify-between uppercase tracking-widest border-b border-white/5 pb-2">
-                        Premium Addons <span className="text-[9px] text-zinc-500 font-mono">Optional</span>
+                    <div className="space-y-5 pt-4">
+                      <h4 className="text-[10px] font-black text-white flex items-center justify-between uppercase tracking-widest border-b border-white/5 pb-4">
+                        Extra Upgrades <span className="text-[9px] text-zinc-500 font-mono bg-white/5 px-3 py-1 rounded-full">Optional</span>
                       </h4>
-                      <div className="space-y-2">
+                      <div className="space-y-3">
                         {inspectorData.addons.map((addon: any) => {
                           const isSelected = activeAddons.has(addon.id);
                           return (
-                            <div key={addon.id} onClick={() => toggleAddon(addon.id)} className={cn("p-4 rounded-xl border cursor-pointer transition-all flex items-center justify-between group", isSelected ? "bg-zinc-800 border-zinc-500" : "bg-[#181818] border-transparent hover:border-zinc-700")}>
+                            <div key={addon.id} onClick={() => toggleAddon(addon.id)} className={cn("p-5 rounded-2xl border cursor-pointer transition-all flex items-center justify-between group", isSelected ? "bg-[#181818] border-emerald-500/50 shadow-lg" : "bg-black border-white/5 hover:border-white/10")}>
                               <div>
-                                <div className={cn("text-sm font-bold transition-colors", isSelected ? "text-white" : "text-zinc-300")}>{addon.name}</div>
-                                <div className="text-[10px] font-mono text-emerald-400 mt-0.5">+₹{addon.price.toLocaleString()}</div>
+                                <div className={cn("text-sm font-black uppercase tracking-tight transition-colors", isSelected ? "text-white" : "text-zinc-300")}>{addon.name}</div>
+                                <div className="text-[10px] font-black font-mono text-emerald-400 mt-1.5">+₹{addon.price.toLocaleString()}</div>
                               </div>
-                              <div className={cn("w-5 h-5 rounded-full border flex items-center justify-center transition-all", isSelected ? "bg-white border-white text-black" : "border-zinc-600")}>
-                                {isSelected && <CheckCircle2 size={12} strokeWidth={4} />}
+                              <div className={cn("w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all", isSelected ? "bg-emerald-500 border-emerald-500 text-black" : "border-zinc-700")}>
+                                {isSelected && <CheckCircle2 size={14} strokeWidth={4} />}
                               </div>
                             </div>
                           )
@@ -794,9 +947,9 @@ export default function DashboardSPA() {
 
                   {/* Warning inside inspector if base website is required */}
                   {!isOwned && !hasBaseWebsite && (selectedItem.type === 'component' || selectedItem.type === 'playbook') && (
-                     <div className="bg-orange-500/10 border border-orange-500/20 p-4 rounded-xl">
-                       <p className="text-[10px] font-mono text-orange-400 uppercase tracking-widest leading-relaxed">
-                         <AlertTriangle size={12} className="inline mr-1 -mt-0.5"/> Base framework required (+₹499). You will select it at checkout.
+                     <div className="bg-orange-500/10 border border-orange-500/20 p-5 rounded-2xl mt-8">
+                       <p className="text-[10px] font-black font-mono text-orange-400 uppercase tracking-widest leading-relaxed flex items-start gap-2">
+                         <AlertTriangle size={16} className="shrink-0"/> <span>Base Setup Required (+₹499). Checkout pe select karein.</span>
                        </p>
                      </div>
                   )}
@@ -806,22 +959,22 @@ export default function DashboardSPA() {
 
           {/* DYNAMIC FOOTER based on Ownership */}
           {isOwned ? (
-            <div className="p-6 border-t border-white/5 bg-[#121212] flex flex-col sm:flex-row justify-between items-center gap-4 shrink-0">
+            <div className="p-6 md:p-8 border-t border-white/5 bg-[#121212]/80 flex flex-col sm:flex-row justify-between items-center gap-6 shrink-0 relative z-10 rounded-b-[2.5rem]">
                <div>
-                 <div className="text-[10px] font-mono text-emerald-500 uppercase tracking-widest mb-1 flex items-center gap-1.5"><CheckCircle2 size={14}/> Asset Owned</div>
-                 <div className="text-xl font-bold text-white">Ready for Deployment</div>
+                 <div className="text-[10px] font-black font-mono text-emerald-500 uppercase tracking-widest mb-2 flex items-center gap-2"><CheckCircle2 size={16}/> Asset Owned</div>
+                 <div className="text-2xl font-black text-white uppercase tracking-tighter italic">Ready for Deployment</div>
                </div>
-               <Button onClick={() => { setIsInspectorOpen(false); switchView('PROJECTS'); }} className="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-white font-bold uppercase tracking-widest text-xs h-14 px-10 rounded-xl transition-all shadow-lg hover:shadow-xl">
+               <Button onClick={() => { setIsInspectorOpen(false); switchView('PROJECTS'); }} className="w-full sm:w-auto bg-white hover:bg-zinc-200 text-black font-black uppercase tracking-widest text-[10px] h-14 px-12 rounded-full transition-all shadow-lg hover:scale-105">
                  Manage in Projects
                </Button>
             </div>
           ) : (
-            <div className="p-6 border-t border-white/5 bg-[#121212] flex flex-col sm:flex-row justify-between items-center gap-4 shrink-0">
+            <div className="p-6 md:p-8 border-t border-white/5 bg-[#121212]/80 flex flex-col sm:flex-row justify-between items-center gap-6 shrink-0 relative z-10 rounded-b-[2.5rem]">
                <div>
-                 <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mb-1">Total Payload</div>
-                 <div className="text-3xl font-black text-white">₹{inspectorTotal.toLocaleString()}</div>
+                 <div className="text-[10px] font-black font-mono text-zinc-500 uppercase tracking-widest mb-1">Total Payload</div>
+                 <div className="text-4xl font-black text-white tracking-tighter">₹{inspectorTotal.toLocaleString()}</div>
                </div>
-               <Button onClick={handleOpenCheckout} className="w-full sm:w-auto bg-white text-black hover:bg-zinc-200 font-bold uppercase tracking-widest text-xs h-14 px-10 rounded-xl transition-all shadow-lg hover:shadow-xl">
+               <Button onClick={handleOpenCheckout} className="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest text-[10px] h-14 px-12 rounded-full transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:scale-105">
                  Proceed to Checkout
                </Button>
             </div>
@@ -862,65 +1015,67 @@ export default function DashboardSPA() {
      return true;
   };
 
-  if (loading || booting) return <div className="flex h-screen items-center justify-center bg-black font-mono text-zinc-500 text-xs tracking-widest uppercase"><Loader2 className="mr-3 h-5 w-5 animate-spin" /> Core Loading...</div>;
+  if (loading || booting) return <div className="flex h-screen items-center justify-center bg-black font-mono text-emerald-500 font-bold text-[10px] tracking-widest uppercase"><Loader2 className="mr-3 h-6 w-6 animate-spin text-emerald-500" /> Booting Empire Core...</div>;
 
   return (
-    <main className="flex h-screen bg-black text-zinc-400 font-sans overflow-hidden selection:bg-zinc-700 selection:text-white">
+    <main className="flex h-screen bg-black text-zinc-300 font-sans overflow-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
       
       {/* ─── LEFT SIDEBAR (NAV MATRIX) ─── */}
-      <aside className="w-[280px] flex-col gap-2 p-2 shrink-0 hidden md:flex z-10 bg-black border-r border-white/5">
-        <div className="bg-[#121212] rounded-xl p-5 flex flex-col gap-5 border border-zinc-800/50 mb-2">
-          <div className="flex items-center gap-4 text-zinc-100 font-bold cursor-default"><LayoutGrid size={24} className="text-emerald-500" /> <span>Loyalties Core</span></div>
+      <aside className="w-[280px] flex-col gap-3 p-4 shrink-0 hidden md:flex z-10 bg-black border-r border-white/5">
+        <div className="bg-[#0A0B0E] rounded-[2.5rem] p-8 flex flex-col gap-6 border border-white/5 mb-2 shadow-inner">
+          <div className="flex items-center gap-4 text-white font-black uppercase tracking-tighter text-xl cursor-default">
+            <LayoutGrid size={28} className="text-emerald-500" /> <span>Loyalties Core</span>
+          </div>
         </div>
 
-        <div className="bg-[#121212] rounded-xl p-3 flex-1 overflow-y-auto flex flex-col border border-zinc-800/50 custom-scrollbar">
-          <div className="space-y-1 mb-6">
-            <div className="px-3 py-2 text-[10px] font-mono uppercase tracking-widest text-zinc-600 mb-2">Discovery</div>
-            <button onClick={() => switchView('HOME')} className={cn("w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold transition-all", activeView === 'HOME' ? "bg-[#181818] text-white shadow-sm" : "hover:text-white hover:bg-white/5")}><Home size={18}/> Web Apps & Growth</button>
-            <button onClick={() => switchView('COMPONENTS')} className={cn("w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold transition-all", activeView === 'COMPONENTS' ? "bg-[#181818] text-white shadow-sm" : "hover:text-white hover:bg-white/5")}><Component size={18}/> UI Library</button>
-            <button onClick={() => switchView('PLAYBOOKS')} className={cn("w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold transition-all", activeView === 'PLAYBOOKS' ? "bg-[#181818] text-white shadow-sm" : "hover:text-white hover:bg-white/5")}><BookOpen size={18}/> Strategy Playbooks</button>
+        <div className="bg-[#0A0B0E] rounded-[2.5rem] p-5 flex-1 overflow-y-auto flex flex-col border border-white/5 custom-scrollbar shadow-inner">
+          <div className="space-y-2 mb-8">
+            <div className="px-5 py-3 text-[10px] font-black font-mono uppercase tracking-widest text-zinc-600 mb-2">Discovery</div>
+            <button onClick={() => switchView('HOME')} className={cn("w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all", activeView === 'HOME' ? "bg-white/10 text-white shadow-sm" : "hover:text-white hover:bg-white/5")}><Home size={20} className={activeView === 'HOME' ? "text-emerald-400" : ""}/> Web Apps & Growth</button>
+            <button onClick={() => switchView('COMPONENTS')} className={cn("w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all", activeView === 'COMPONENTS' ? "bg-white/10 text-white shadow-sm" : "hover:text-white hover:bg-white/5")}><Component size={20} className={activeView === 'COMPONENTS' ? "text-cyan-400" : ""}/> UI Library</button>
+            <button onClick={() => switchView('PLAYBOOKS')} className={cn("w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all", activeView === 'PLAYBOOKS' ? "bg-white/10 text-white shadow-sm" : "hover:text-white hover:bg-white/5")}><BookOpen size={20} className={activeView === 'PLAYBOOKS' ? "text-purple-400" : ""}/> Strategy Playbooks</button>
           </div>
 
-          <div className="space-y-1 mb-6">
-             <div className="px-3 py-2 text-[10px] font-mono uppercase tracking-widest text-zinc-600 mb-2">Management</div>
-             <button onClick={() => switchView('PROJECTS')} className={cn("w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold transition-all", activeView === 'PROJECTS' ? "bg-[#181818] text-white shadow-sm" : "hover:text-white hover:bg-white/5")}><FolderGit2 size={18}/> My Projects</button>
-             <button onClick={() => switchView('ADVISOR')} className={cn("w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold transition-all", activeView === 'ADVISOR' ? "bg-[#181818] text-white shadow-sm" : "hover:text-white hover:bg-white/5")}><MessageSquare size={18}/> Support Chat</button>
+          <div className="space-y-2 mb-8">
+             <div className="px-5 py-3 text-[10px] font-black font-mono uppercase tracking-widest text-zinc-600 mb-2">Management</div>
+             <button onClick={() => switchView('PROJECTS')} className={cn("w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all", activeView === 'PROJECTS' ? "bg-white/10 text-white shadow-sm" : "hover:text-white hover:bg-white/5")}><FolderGit2 size={20} className={activeView === 'PROJECTS' ? "text-emerald-400" : ""}/> My Projects</button>
+             <button onClick={() => switchView('ADVISOR')} className={cn("w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all", activeView === 'ADVISOR' ? "bg-white/10 text-white shadow-sm" : "hover:text-white hover:bg-white/5")}><MessageSquare size={20} className={activeView === 'ADVISOR' ? "text-emerald-400" : ""}/> Support Chat</button>
           </div>
 
-          <div className="mt-auto space-y-1 border-t border-white/5 pt-4">
-             {isAdmin && <Link href="/overseer" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold transition-all text-orange-500/80 hover:text-orange-500 hover:bg-orange-500/10"><Terminal size={18}/> Root_Access</Link>}
-             <button onClick={() => switchView('SETTINGS')} className={cn("w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold transition-all", activeView === 'SETTINGS' ? "bg-[#181818] text-white shadow-sm" : "hover:text-white hover:bg-white/5")}><User size={18}/> System Settings</button>
-             <button onClick={() => signOut(auth)} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold transition-all text-red-500/80 hover:text-red-500 hover:bg-red-500/10"><LogOut size={18}/> Disconnect</button>
+          <div className="mt-auto space-y-2 border-t border-white/5 pt-6">
+             {isAdmin && <Link href="/overseer" className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all text-orange-500/80 hover:text-orange-500 hover:bg-orange-500/10"><Terminal size={20}/> Root_Access</Link>}
+             <button onClick={() => switchView('SETTINGS')} className={cn("w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all", activeView === 'SETTINGS' ? "bg-white/10 text-white shadow-sm" : "hover:text-white hover:bg-white/5")}><User size={20}/> System Settings</button>
+             <button onClick={() => signOut(auth)} className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all text-red-500/80 hover:text-red-500 hover:bg-red-500/10"><LogOut size={20}/> Disconnect</button>
           </div>
         </div>
       </aside>
 
       {/* ─── CENTER CONSOLE ─── */}
-      <section className={cn("flex-1 flex flex-col min-w-0 bg-gradient-to-b from-zinc-800/20 to-[#121212] rounded-xl my-2 mr-2 overflow-y-auto relative scroll-smooth custom-scrollbar transition-all duration-500 border border-zinc-800/50")}>
-        <header className="sticky top-0 z-30 px-6 py-4 flex justify-between items-center bg-[#050505]/90 backdrop-blur-md border-b border-white/5">
-          <div className="font-bold text-white text-lg tracking-tight">
-            {activeView === 'HOME' && "Discovery Vault"}
-            {activeView === 'COMPONENTS' && "UI Component Library"}
-            {activeView === 'PLAYBOOKS' && "Strategy Playbooks"}
-            {activeView === 'PROJECTS' && "My Projects"}
-            {activeView === 'SETTINGS' && "System Settings"}
-            {activeView === 'ADVISOR' && "Profile & Support"}
+      <section className={cn("flex-1 flex flex-col min-w-0 bg-gradient-to-b from-zinc-900/20 via-[#121212] to-black rounded-[2.5rem] my-4 mr-4 overflow-y-auto relative scroll-smooth custom-scrollbar transition-all duration-500 border border-white/5 shadow-2xl")}>
+        <header className="sticky top-0 z-30 px-10 py-6 flex justify-between items-center bg-black/80 backdrop-blur-2xl border-b border-white/5">
+          <div className="font-black text-white text-2xl tracking-tighter uppercase italic">
+            {activeView === 'HOME' && "DISCOVERY VAULT"}
+            {activeView === 'COMPONENTS' && "UI COMPONENT LIBRARY"}
+            {activeView === 'PLAYBOOKS' && "STRATEGY PLAYBOOKS"}
+            {activeView === 'PROJECTS' && "MY PROJECTS"}
+            {activeView === 'SETTINGS' && "SYSTEM SETTINGS"}
+            {activeView === 'ADVISOR' && "PROFILE & SUPPORT"}
           </div>
-          <div className="flex items-center gap-4">
-             <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-black border border-zinc-800 rounded-full">
-                <Users size={12} className="text-zinc-500" />
-                <span className="font-mono text-[10px] text-zinc-400 tracking-wider">{liveViewers.toLocaleString()}</span>
+          <div className="flex items-center gap-6">
+             <div className="hidden sm:flex items-center gap-3 px-5 py-2.5 bg-black border border-white/10 rounded-full shadow-inner">
+                <Users size={16} className="text-zinc-500" />
+                <span className="font-mono text-[10px] text-zinc-400 tracking-widest font-black uppercase">{liveViewers.toLocaleString()} Hustlers</span>
              </div>
-             <div className="flex items-center gap-2 px-3 py-1.5 bg-black border border-zinc-800 rounded-full">
-                <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-                <span className="font-mono text-[10px] text-zinc-300 uppercase">Sys_Live</span>
+             <div className="flex items-center gap-2 px-5 py-2.5 bg-emerald-500/10 border border-emerald-500/20 rounded-full">
+                <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+                <span className="font-mono text-[10px] text-emerald-400 uppercase font-black tracking-widest">Sys_Live</span>
              </div>
-             <div className="h-8 w-8 rounded-full bg-zinc-800 flex items-center justify-center text-white font-bold border border-zinc-600 uppercase shadow-inner">{userData?.username?.charAt(0) || "U"}</div>
+             <div className="h-12 w-12 rounded-full bg-[#181818] flex items-center justify-center text-white font-black border border-white/10 uppercase shadow-inner text-lg">{userData?.username?.charAt(0) || "U"}</div>
           </div>
         </header>
 
         {/* The pb-40 prevents overlap with the fixed 90px footer */}
-        <div className="p-6 md:p-10 pb-40">
+        <div className="p-8 md:p-12 pb-40">
            {activeView === 'HOME' && renderHome()}
            {activeView === 'COMPONENTS' && <UILibrary onInspect={(id) => openInspector(id, 'component')} selectedItemId={selectedItem?.type === 'component' ? selectedItem.id : null} />}
            {activeView === 'PLAYBOOKS' && renderPlaybooks()}
@@ -930,58 +1085,59 @@ export default function DashboardSPA() {
         </div>
       </section>
 
-      {/* ─── MODALS ─── */}
-      {renderAppInspectorModal()}
-
       {/* ─── CHECKOUT QR MODAL WITH BUNDLING ─── */}
       {checkoutItem && checkoutData && (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-300">
-          <div className="w-full max-w-lg bg-[#121212] border border-zinc-700 rounded-2xl flex flex-col shadow-2xl overflow-hidden max-h-[90dvh] relative">
-            <div className="p-6 border-b border-zinc-800 flex justify-between items-center shrink-0 bg-[#181818]">
-              <div className="font-mono text-sm uppercase text-white flex items-center gap-3 tracking-widest">
-                 {showQR ? <QrCode className="text-zinc-400" size={16} /> : <ShieldCheck className="text-zinc-400" size={16} />}
+        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/90 backdrop-blur-xl animate-in fade-in duration-300">
+          <div className="w-full max-w-xl bg-[#0A0B0E] border border-white/10 rounded-[3rem] flex flex-col shadow-[0_0_80px_rgba(0,0,0,0.8)] overflow-hidden max-h-[90dvh] relative">
+            <div className="p-6 md:p-8 border-b border-white/5 flex justify-between items-center shrink-0 bg-[#121212]/50">
+              <div className="font-mono text-[10px] font-black uppercase text-white flex items-center gap-3 tracking-widest">
+                 {showQR ? <QrCode className="text-emerald-500" size={18} /> : <ShieldCheck className="text-emerald-500" size={18} />}
                  <span>{showQR ? "Payment Gateway" : "Secure Handshake"}</span>
               </div>
-              <button onClick={() => setCheckoutItem(null)} className="text-zinc-500 hover:text-white transition-colors bg-zinc-800 p-1.5 rounded-full"><X size={16}/></button>
+              <button onClick={() => setCheckoutItem(null)} className="text-zinc-500 hover:text-white transition-colors bg-white/5 hover:bg-white/10 p-2.5 rounded-full"><X size={18}/></button>
             </div>
             
-            <div className="flex-1 overflow-y-auto p-6 md:p-8 custom-scrollbar">
+            <div className="flex-1 overflow-y-auto p-6 md:p-10 custom-scrollbar">
                {!showQR ? (
-                 <div className="space-y-8">
+                 <div className="space-y-10">
                    <div className="space-y-4">
-                     <div className="font-mono text-[10px] text-zinc-500 uppercase tracking-widest flex items-center gap-2">
+                     <div className="font-mono text-[10px] font-black text-zinc-500 uppercase tracking-widest flex items-center gap-2">
                        <span>Selected Asset</span>
-                       {checkoutItem.type === 'template' && <span className="bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20 ml-2">LAUNCH PRICE</span>}
+                       {checkoutItem.type === 'template' && <span className="bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-full border border-emerald-500/20 ml-2">LAUNCH PRICE</span>}
                      </div>
-                     <div className="bg-black border border-zinc-800 p-4 rounded-xl flex items-center gap-4 shadow-inner">
-                       <div className={cn("relative rounded-lg overflow-hidden shrink-0 border border-zinc-700 bg-[#121212]", checkoutItem.type === 'component' ? "w-24 h-16" : "w-16 h-16")}>
-                         <img src={checkoutData.imageSrc} alt={checkoutData.label || checkoutData.name} className="absolute inset-0 w-full h-full object-cover opacity-80" />
+                     <div className="bg-black border border-white/5 p-6 rounded-[2rem] flex items-center gap-6 shadow-inner">
+                       <div className={cn("relative rounded-2xl overflow-hidden shrink-0 border border-white/10 bg-[#121212]", checkoutItem.type === 'component' ? "w-32 h-20" : "w-24 h-24")}>
+                         {checkoutItem.type === 'template' ? (
+                           <IframePreview id={checkoutItem.id} scale={4} className="opacity-80" />
+                         ) : (
+                           <img src={checkoutData.imageSrc} alt={checkoutData.label || checkoutData.name} className="absolute inset-0 w-full h-full object-cover opacity-80" />
+                         )}
                        </div>
                        <div className="flex-1 overflow-hidden">
-                         <div className="font-medium text-lg text-white leading-tight truncate">{checkoutData.label || checkoutData.name}</div>
-                         <div className="font-mono text-[10px] text-zinc-500 mt-1 uppercase tracking-wider">{checkoutItem.type}</div>
+                         <div className="font-black text-2xl text-white leading-tight truncate uppercase tracking-tight">{checkoutData.label || checkoutData.name}</div>
+                         <div className="font-mono text-[10px] font-black text-zinc-500 mt-2 uppercase tracking-widest">{checkoutItem.type}</div>
                        </div>
                        <div className="text-right font-mono">
-                         {checkoutItem.type === 'template' && <div className="text-[10px] text-zinc-600 line-through">₹{checkoutData.basePrice.toLocaleString()}</div>}
-                         <div className="font-medium text-xl text-white">₹{checkoutItem.type === 'template' ? 499 : checkoutItem.type === 'playbook' ? checkoutData.priceINR : checkoutData.price.toLocaleString()}</div>
+                         {checkoutItem.type === 'template' && <div className="text-xs text-zinc-600 line-through font-bold">₹{checkoutData.basePrice.toLocaleString()}</div>}
+                         <div className="font-black text-3xl text-emerald-400 tracking-tighter">₹{checkoutItem.type === 'template' ? 499 : checkoutItem.type === 'playbook' ? checkoutData.priceINR : checkoutData.price.toLocaleString()}</div>
                        </div>
                      </div>
                    </div>
                    
                    {/* DYNAMIC BUNDLING FOR NON-BASE ITEMS */}
                    {!hasBaseWebsite && (checkoutItem.type === 'component' || checkoutItem.type === 'playbook') && (
-                      <div className="space-y-4 pt-4 border-t border-zinc-800/50">
-                         <div className="font-mono text-[10px] text-orange-500 uppercase tracking-widest flex items-center gap-2">
-                           <AlertTriangle size={12}/> Core Architecture Required
+                      <div className="space-y-4 pt-6 border-t border-white/5">
+                         <div className="font-mono text-[10px] text-orange-500 uppercase tracking-widest flex items-center gap-2 font-black">
+                           <AlertTriangle size={16}/> Core Architecture Required
                          </div>
-                         <div className="bg-orange-500/10 border border-orange-500/20 p-4 rounded-xl">
-                           <p className="text-xs text-orange-400 mb-4 leading-relaxed">
-                             You cannot inject components or deploy playbooks without a base website. Select a base framework to bundle with this asset (+₹499).
+                         <div className="bg-orange-500/10 border border-orange-500/20 p-8 rounded-[2rem]">
+                           <p className="text-sm text-orange-400/90 mb-6 leading-relaxed font-bold">
+                             Aap base website ke bina components ya playbooks deploy nahi kar sakte. Ek base framework chunein (+₹499).
                            </p>
                            <select 
                              value={bundledTemplateId || ""}
                              onChange={(e) => setBundledTemplateId(e.target.value)}
-                             className="w-full bg-[#121212] border border-orange-500/30 text-white text-xs p-3 rounded-lg outline-none focus:border-orange-500"
+                             className="w-full bg-black border border-orange-500/30 text-white font-black text-sm p-5 rounded-2xl outline-none focus:border-orange-500 shadow-inner uppercase tracking-wide cursor-pointer"
                            >
                              <option value="">Select Base Framework...</option>
                              {Object.entries(NICHE_DATA).map(([id, n]: [string, any]) => (
@@ -995,14 +1151,14 @@ export default function DashboardSPA() {
                    {/* TEMPLATE ADDONS */}
                    {checkoutItem.type === 'template' && activeAddons.size > 0 && (
                      <div className="space-y-4">
-                       <div className="font-mono text-[10px] text-zinc-500 uppercase tracking-widest"><span>Selected Addons</span></div>
-                       <div className="grid grid-cols-1 gap-2">
+                       <div className="font-mono text-[10px] font-black text-zinc-500 uppercase tracking-widest"><span>Selected Addons</span></div>
+                       <div className="grid grid-cols-1 gap-3">
                          {Array.from(activeAddons).map((addonId) => {
                            const addon = checkoutData.addons.find((a:any) => a.id === addonId);
                            return addon ? (
-                             <div key={addon.id} className="p-4 border border-zinc-700 bg-zinc-800/50 rounded-lg flex items-center justify-between font-mono">
-                               <div className="text-xs uppercase tracking-wide text-white">{addon.name}</div>
-                               <div className="text-xs text-emerald-400">+₹{addon.price.toLocaleString()}</div>
+                             <div key={addon.id} className="p-5 border border-emerald-500/30 bg-emerald-500/5 rounded-2xl flex items-center justify-between font-mono">
+                               <div className="text-[10px] font-black uppercase tracking-widest text-white">{addon.name}</div>
+                               <div className="text-[10px] font-black text-emerald-400">+₹{addon.price.toLocaleString()}</div>
                              </div>
                            ) : null;
                          })}
@@ -1012,21 +1168,21 @@ export default function DashboardSPA() {
 
                    {/* MICRO-ADDONS UPSELL ROW (Only for Templates) */}
                    {checkoutItem.type === 'template' && (
-                     <div className="space-y-4 pt-4 border-t border-zinc-800/50">
-                       <div className="font-mono text-[10px] text-zinc-500 uppercase tracking-widest flex items-center gap-2">
-                         <PlusCircle size={12}/> Optional UI Injections
+                     <div className="space-y-5 pt-8 border-t border-white/5">
+                       <div className="font-mono text-[10px] font-black text-cyan-400 uppercase tracking-widest flex items-center gap-2">
+                         <PlusCircle size={16}/> Optional UI Injections
                        </div>
                        <div className="flex gap-4 overflow-x-auto custom-scrollbar pb-4 snap-x">
                           {UI_COMPONENTS.map(comp => {
                             const isSelected = activeMicroAddons.has(comp.id);
                             return (
-                              <div key={comp.id} onClick={() => toggleMicroAddon(comp.id)} className={cn("snap-start shrink-0 w-40 rounded-xl border p-2 cursor-pointer transition-all", isSelected ? "border-emerald-500 bg-emerald-500/10" : "border-zinc-800 bg-[#181818] hover:border-zinc-600")}>
-                                 <div className="w-full aspect-video bg-black rounded-lg overflow-hidden mb-2 relative">
-                                   <img src={comp.imageSrc} className="w-full h-full object-cover opacity-80" />
-                                   {isSelected && <div className="absolute inset-0 flex items-center justify-center bg-emerald-500/20 backdrop-blur-sm"><CheckCircle2 className="text-emerald-400" /></div>}
+                              <div key={comp.id} onClick={() => toggleMicroAddon(comp.id)} className={cn("snap-start shrink-0 w-48 rounded-3xl border p-3 cursor-pointer transition-all", isSelected ? "border-cyan-500 bg-cyan-500/10 shadow-[0_0_20px_rgba(34,211,238,0.2)]" : "border-white/5 bg-black hover:border-white/20")}>
+                                 <div className="w-full aspect-video bg-black rounded-2xl overflow-hidden mb-4 relative border border-white/10">
+                                   <img src={comp.imageSrc} className="w-full h-full object-cover opacity-70" />
+                                   {isSelected && <div className="absolute inset-0 flex items-center justify-center bg-cyan-500/20 backdrop-blur-sm"><CheckCircle2 className="text-cyan-400" size={28} /></div>}
                                  </div>
-                                 <div className="text-[10px] font-bold text-white truncate">{comp.name}</div>
-                                 <div className="text-[9px] font-mono text-emerald-400 mt-1">+₹{comp.price}</div>
+                                 <div className="text-[10px] font-black text-white uppercase tracking-wide truncate">{comp.name}</div>
+                                 <div className="text-[10px] font-mono text-cyan-400 mt-2 font-bold">+₹{comp.price}</div>
                               </div>
                             )
                           })}
@@ -1036,44 +1192,45 @@ export default function DashboardSPA() {
 
                    {/* PLAYBOOK UPSELL (Only for Playbooks) */}
                    {checkoutItem.type === 'playbook' && checkoutData.upsellItem && (
-                      <div className="bg-[#181818] border border-zinc-800 p-4 rounded-xl shadow-inner mt-6">
-                         <div className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest mb-1 flex items-center gap-2"><CheckCircle2 size={12}/> Includes Bonus Module</div>
-                         <div className="text-sm font-bold text-white">{checkoutData.upsellItem}</div>
+                      <div className="bg-black border border-purple-500/30 p-6 rounded-3xl shadow-inner mt-8 relative overflow-hidden">
+                         <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 blur-[40px] rounded-full pointer-events-none" />
+                         <div className="text-[10px] font-mono font-black text-purple-400 uppercase tracking-widest mb-3 flex items-center gap-2 relative z-10"><CheckCircle2 size={16}/> Bonus Module Included</div>
+                         <div className="text-lg font-black text-white uppercase relative z-10">{checkoutData.upsellItem}</div>
                       </div>
                    )}
 
                  </div>
                ) : (
-                 <div className="flex flex-col items-center justify-center py-4 animate-in fade-in zoom-in-95">
-                   <div className="flex gap-3 mb-6 font-mono">
-                     <span className="text-[10px] text-zinc-400 border border-zinc-700 bg-zinc-800 px-3 py-1.5 rounded-full">GPay</span>
-                     <span className="text-[10px] text-zinc-400 border border-zinc-700 bg-zinc-800 px-3 py-1.5 rounded-full">PhonePe</span>
-                     <span className="text-[10px] text-zinc-400 border border-zinc-700 bg-zinc-800 px-3 py-1.5 rounded-full">Paytm</span>
+                 <div className="flex flex-col items-center justify-center py-10 animate-in fade-in zoom-in-95">
+                   <div className="flex gap-4 mb-10 font-mono">
+                     <span className="text-[10px] font-black text-white border border-white/10 bg-black px-5 py-2.5 rounded-full uppercase tracking-widest">GPay</span>
+                     <span className="text-[10px] font-black text-white border border-white/10 bg-black px-5 py-2.5 rounded-full uppercase tracking-widest">PhonePe</span>
+                     <span className="text-[10px] font-black text-white border border-white/10 bg-black px-5 py-2.5 rounded-full uppercase tracking-widest">Paytm</span>
                    </div>
-                   <div className="bg-white p-3 mx-auto w-fit mb-6 rounded-2xl border-4 border-zinc-800 shadow-[0_0_30px_rgba(255,255,255,0.1)]">
-                     <img src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent("upi://pay?pa="+MERCHANT.vpa+"&pn="+MERCHANT.name+"&am="+totalINR+"&cu=INR&tn=LOYALTIES_DEPLOY")}`} alt="UPI QR" className="w-48 h-48 sm:w-56 sm:h-56" />
+                   <div className="bg-white p-5 mx-auto w-fit mb-10 rounded-[2.5rem] border-[10px] border-[#121212] shadow-[0_0_60px_rgba(255,255,255,0.15)]">
+                     <img src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent("upi://pay?pa="+MERCHANT.vpa+"&pn="+MERCHANT.name+"&am="+totalINR+"&cu=INR&tn=LOYALTIES_DEPLOY")}`} alt="UPI QR" className="w-64 h-64 sm:w-72 sm:h-72" />
                    </div>
-                   <div className="font-mono text-[10px] text-emerald-500 uppercase tracking-widest mb-2 flex items-center gap-1.5"><LockIcon size={12}/> Encrypted Channel</div>
-                   <div className="text-4xl font-mono text-white mb-6 tracking-tight">₹{totalINR.toLocaleString()}</div>
-                   <p className="text-xs font-medium text-zinc-500 text-center max-w-xs leading-relaxed">Scan with UPI to finalize transfer.</p>
+                   <div className="font-mono text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-4 flex items-center gap-2"><LockIcon size={16}/> Encrypted Channel</div>
+                   <div className="text-6xl font-black text-white mb-6 tracking-tighter">₹{totalINR.toLocaleString()}</div>
+                   <p className="text-sm font-medium text-zinc-500 text-center max-w-xs leading-relaxed">Apni preferred UPI app se scan karein aur payment complete karein.</p>
                  </div>
                )}
             </div>
 
-            <div className="p-6 bg-[#181818] border-t border-zinc-800 shrink-0">
+            <div className="p-6 md:p-8 bg-[#121212]/80 border-t border-white/5 shrink-0 rounded-b-[3rem]">
                {!showQR ? (
                  <>
-                   <div className="flex justify-between items-end mb-6 font-mono">
-                     <div className="text-[9px] text-zinc-500 uppercase tracking-widest">Total Payble Amount</div>
-                     <div className="text-2xl text-white leading-none">₹{totalINR.toLocaleString()}</div>
+                   <div className="flex justify-between items-end mb-8 font-mono">
+                     <div className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Total Payble Amount</div>
+                     <div className="text-4xl font-black text-emerald-400 leading-none tracking-tighter">₹{totalINR.toLocaleString()}</div>
                    </div>
-                   <Button onClick={handleGenerateInvoice} disabled={!isCheckoutValid()} className="w-full h-14 bg-white text-black hover:bg-zinc-200 font-bold tracking-widest uppercase rounded-xl transition-all text-xs shadow-lg disabled:opacity-50 disabled:bg-zinc-700 disabled:text-zinc-500 disabled:shadow-none">
+                   <Button onClick={handleGenerateInvoice} disabled={!isCheckoutValid()} className="w-full h-16 bg-white text-black hover:bg-zinc-200 font-black tracking-widest uppercase rounded-full transition-all text-xs shadow-[0_0_20px_rgba(255,255,255,0.2)] disabled:opacity-50 disabled:bg-zinc-800 disabled:text-zinc-600 disabled:shadow-none hover:scale-105">
                      INITIATE TRANSFER
                    </Button>
                  </>
                ) : (
-                 <Button onClick={handleConfirmPayment} className="w-full h-14 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-400 font-bold tracking-widest uppercase rounded-xl transition-all flex items-center justify-center gap-2 text-xs">
-                   <CheckCircle2 size={16} /> FUNDS DEPOSITED
+                 <Button onClick={handleConfirmPayment} className="w-full h-16 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-400 font-black tracking-widest uppercase rounded-full transition-all flex items-center justify-center gap-3 text-xs shadow-inner">
+                   <CheckCircle2 size={20} /> PAYMENT DONE
                  </Button>
                )}
             </div>
@@ -1082,30 +1239,34 @@ export default function DashboardSPA() {
       )}
 
       {/* ─── BOTTOM "NOW PLAYING" STATUS BAR ─── */}
-      <footer className="fixed bottom-0 left-0 right-0 h-[90px] bg-black border-t border-zinc-800 px-4 flex items-center justify-between z-40">
-        <div className="flex items-center gap-4 w-[30%] min-w-[200px]">
+      <footer className="fixed bottom-0 left-0 right-0 h-[100px] bg-black/80 border-t border-white/5 px-8 flex items-center justify-between z-40 backdrop-blur-2xl">
+        <div className="flex items-center gap-5 w-[30%] min-w-[200px]">
           {activeContextData ? (
              <>
-               <div className={cn("bg-zinc-900 rounded-md overflow-hidden relative border border-white/5 shadow-md", activeContextType === 'component' ? "w-20 h-14" : "w-14 h-14")}>
-                 <img src={activeContextData.imageSrc} alt="" className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity" />
+               <div className={cn("bg-black rounded-2xl overflow-hidden relative border border-white/10 shadow-lg", activeContextType === 'component' ? "w-24 h-16" : "w-16 h-16")}>
+                 {activeContextType === 'template' ? (
+                   <IframePreview id={activeContextId!} scale={4} className="opacity-80 hover:opacity-100 transition-opacity" />
+                 ) : (
+                   <img src={activeContextData.imageSrc} alt="" className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity" />
+                 )}
                </div>
                <div className="overflow-hidden">
-                 <p className="text-sm font-bold text-white truncate">{activeContextData.label || activeContextData.name}</p>
-                 <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mt-1">
+                 <p className="text-base font-black text-white uppercase tracking-tight truncate">{activeContextData.label || activeContextData.name}</p>
+                 <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mt-1.5 font-bold">
                    {isLive && activeContextType !== 'component' && activeContextType !== 'playbook' ? <span className="text-emerald-500">Live Node</span> : activeContextType === 'component' ? 'UI Component' : activeContextType === 'playbook' ? 'Playbook' : 'Building'}
                  </p>
                </div>
              </>
-          ) : ( <div className="text-[10px] font-mono text-zinc-600 uppercase tracking-widest">No Active Deployments</div> )}
+          ) : ( <div className="text-[10px] font-mono font-black text-zinc-600 uppercase tracking-widest">No Active Deployments</div> )}
         </div>
 
-        <div className="hidden md:flex flex-col items-center gap-2 w-[40%] max-w-md">
-           <div className="flex items-center gap-4 text-zinc-400"><span className="text-[9px] font-bold uppercase tracking-widest bg-zinc-900 px-3 py-1 rounded-full text-zinc-500 border border-zinc-800">Network Telemetry</span></div>
-           <div className="w-full flex items-center gap-2 text-xs text-zinc-500 font-mono"><Activity size={14} className="text-emerald-500" /><div className="flex-1 h-1 bg-zinc-800 rounded-full relative overflow-hidden"><div className="absolute top-0 left-0 h-full w-full bg-emerald-500/50 rounded-full animate-pulse" /></div><span>Optimal</span></div>
+        <div className="hidden md:flex flex-col items-center gap-3 w-[40%] max-w-md">
+           <div className="flex items-center gap-4 text-zinc-400"><span className="text-[9px] font-black uppercase tracking-widest bg-white/5 px-5 py-2 rounded-full text-zinc-400 border border-white/10 shadow-inner">Network Telemetry</span></div>
+           <div className="w-full flex items-center gap-4 text-[10px] font-black text-zinc-500 font-mono uppercase tracking-widest"><Activity size={16} className="text-emerald-500" /><div className="flex-1 h-1.5 bg-[#181818] rounded-full relative overflow-hidden border border-white/5"><div className="absolute top-0 left-0 h-full w-full bg-emerald-500/50 rounded-full animate-pulse shadow-[0_0_15px_rgba(16,185,129,0.5)]" /></div><span>Optimal</span></div>
         </div>
 
-        <div className="flex items-center justify-end gap-4 w-[30%] min-w-[200px]">
-          {isLive && activeContextType !== 'component' && activeContextType !== 'playbook' && <a href={userData?.deployment?.vercelUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white text-zinc-400 transition-colors p-2" title="Open Site"><ExternalLink size={18} /></a>}
+        <div className="flex items-center justify-end gap-6 w-[30%] min-w-[200px]">
+          {isLive && activeContextType !== 'component' && activeContextType !== 'playbook' && <a href={userData?.deployment?.vercelUrl} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 text-zinc-400 transition-colors p-2" title="Open Site"><ExternalLink size={24} /></a>}
         </div>
       </footer>
     </main>
