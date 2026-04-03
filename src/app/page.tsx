@@ -177,7 +177,7 @@ export default function LandingPage() {
               <div key={id} className="group relative bg-[#0A0B0E] p-5 rounded-[2rem] border border-white/5 hover:border-white/20 transition-all duration-300 overflow-hidden hover:-translate-y-2 shadow-lg">
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60 z-10 pointer-events-none" />
                 
-                <div className="relative aspect-[4/3] mb-5 shadow-inner rounded-2xl overflow-hidden bg-black border border-white/10 z-0">
+                <div className="relative aspect-[4/3] mb-5 shadow-inner rounded-2xl overflow-hidden bg-black border border-white/10 z-0 group-hover:border-cyan-500/50 transition-colors">
                   {/* LIVE IFRAME PREVIEW ON LANDING PAGE */}
                   <IframePreview id={id} scale={4} className="opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
                   
@@ -186,7 +186,7 @@ export default function LandingPage() {
                   </div>
                   
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20 bg-black/40 backdrop-blur-sm">
-                    <Link href="/auth/login" className="bg-white text-black font-black text-[10px] uppercase tracking-widest px-6 py-3 rounded-3xl hover:scale-105 transition-transform flex items-center gap-2 shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                    <Link href="/auth/login" className="bg-cyan-500 text-black font-black text-[10px] uppercase tracking-widest px-6 py-3 rounded-3xl hover:scale-105 transition-transform flex items-center gap-2 shadow-[0_0_20px_rgba(34,211,238,0.3)]">
                       INSPECT NODE
                     </Link>
                   </div>
@@ -217,28 +217,36 @@ export default function LandingPage() {
           <p className="text-zinc-400 mt-2 font-medium text-lg">Monthly retainers. Hum marketing sambhalenge, aap sales sambhalo.</p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {marketing.map(([id, pkg]: [string, any]) => (
-            <div key={id} className="bg-[#0A0B0E] p-8 rounded-[2rem] transition-all duration-300 group relative border border-white/5 hover:border-emerald-500/40 shadow-lg hover:shadow-[0_0_40px_-15px] hover:shadow-emerald-500">
-              <div className="w-16 h-16 rounded-2xl bg-[#121212] border border-white/10 flex items-center justify-center mb-8 text-zinc-500 group-hover:text-emerald-400 group-hover:scale-110 transition-all shadow-inner">
-                <pkg.icon size={32} />
-              </div>
-              <h3 className="text-2xl font-black uppercase text-white mb-2 tracking-tight">{pkg.label}</h3>
-              <p className="text-xs text-zinc-500 leading-relaxed font-medium mb-8 line-clamp-3">{pkg.description}</p>
+            <div key={id} className="group relative bg-[#0A0B0E] p-5 rounded-[2rem] border border-white/5 hover:border-emerald-500/30 transition-all duration-300 overflow-hidden hover:-translate-y-2 shadow-lg">
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60 z-10 pointer-events-none" />
               
-              <ul className="space-y-3 mb-10">
-                {pkg.features.slice(0,3).map((feat: string, i: number) => (
-                  <li key={i} className="flex items-start gap-3 text-[11px] font-bold text-zinc-300 uppercase tracking-wide">
-                    <CheckCircle2 size={16} className="text-emerald-500 shrink-0" /> {feat}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex items-center justify-between mt-auto border-t border-white/10 pt-6">
-                <span className="text-2xl font-black text-white">₹{pkg.price.toLocaleString()}</span>
-                <Link href="/auth/login" className="px-5 py-2.5 rounded-3xl bg-white/5 text-[10px] font-black uppercase tracking-widest hover:bg-emerald-500 hover:text-black transition-all flex items-center gap-2">
-                  DEPLOY <ArrowRight size={14} />
-                </Link>
+              <div className="relative aspect-[4/3] mb-5 shadow-inner rounded-2xl overflow-hidden bg-black border border-white/10 z-0 group-hover:border-emerald-500/50 transition-colors">
+                {/* LIVE IFRAME PREVIEW FOR MARKETING PROTOCOLS */}
+                <IframePreview id={id} scale={4} className="opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+                
+                <div className="absolute top-3 right-3 text-[9px] font-black uppercase px-3 py-1 rounded-3xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 backdrop-blur-md shadow-lg z-20">
+                  LIVE PROTOCOL
+                </div>
+                
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20 bg-black/40 backdrop-blur-sm">
+                  <Link href="/auth/login" className="bg-emerald-500 text-black font-black text-[10px] uppercase tracking-widest px-6 py-3 rounded-3xl hover:scale-105 transition-transform flex items-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+                    INSPECT NODE
+                  </Link>
+                </div>
+              </div>
+              
+              <div className="relative z-20 px-2 flex flex-col h-full">
+                <div className="flex items-center gap-2 mb-2">
+                  <pkg.icon size={16} className="text-emerald-500" />
+                  <h3 className="text-white font-black uppercase tracking-tight text-lg">{pkg.label}</h3>
+                </div>
+                <p className="text-xs text-zinc-500 line-clamp-2 leading-relaxed font-medium mb-4">{pkg.description}</p>
+                
+                <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-auto">
+                   <p className="text-[11px] font-black text-emerald-400">₹{pkg.price.toLocaleString()}/mo</p>
+                </div>
               </div>
             </div>
           ))}

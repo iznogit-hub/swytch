@@ -4,18 +4,22 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-import { useAuth, UserData } from "@/lib/context/auth-context";
+import { useAuth } from "@/lib/context/auth-context";
 import { 
-  Home, Search, Plus, Heart, 
-  Code2, ExternalLink, ShoppingCart, Clock, 
-  ChevronRight, ChevronLeft, Eye, Blocks, X, 
-  ShieldCheck, CheckCircle2, Cpu, Layers, 
+  Home, Search, Eye, Blocks, X, 
+  ShieldCheck, CheckCircle2, Cpu, 
   Globe, Megaphone, LayoutGrid, Terminal, Send,
   Loader2, AlertTriangle, QrCode, Zap, ArrowUpRight, Users,
-  Activity, Wallet, Target, Settings, LogOut, FileText, Instagram,
-  User, Lock as LockIcon, Server, Smartphone, Award, Diamond, Gift, MessageSquare,
-  Component, FolderGit2, PlusCircle, BookOpen, PenTool, Share2, Camera, Briefcase, CreditCard, Crosshair, Video,
-  Rss, TrendingUp, Trophy, Flame, Star, Zap as ZapIcon, Crown, Sparkles, Target as TargetIcon, Sword
+  Activity, Settings, LogOut, Instagram,
+  User, Lock as LockIcon, Smartphone, Trophy, Flame, Star, 
+  Crown, Sparkles, Target as TargetIcon, Sword,
+  Component, FolderGit2, BookOpen, MessageSquare, ExternalLink,
+  ArrowLeft, Video, Share2, CreditCard, Camera, Layers,
+  Rss, Award, Briefcase, PenTool, FileText, Crosshair, PlusCircle,
+  Code2,
+  TrendingUp,
+  ZapIcon,
+  Phone // Imported Phone Icon for Call Intents
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -25,20 +29,20 @@ import { Input } from "@/components/ui/input";
 import PlayerStatusCard from "@/components/ui/player-status-card";
 
 // --- FIREBASE IMPORTS ---
-import { auth, db } from "@/lib/firebase";
+import { auth } from "@/lib/firebase";
 import { signOut } from "firebase/auth";
 
-// --- EXTERNAL IMPORTS ---
+// --- DATA IMPORTS ---
 import { NICHE_DATA, MARKETING_PACKAGES } from "@/lib/niche-data";
 import UILibrary, { UI_COMPONENTS } from "@/components/uilibrary";
+import { PLAYBOOK_DATA } from "@/lib/playbook-data"; 
 
 const MERCHANT = { vpa: "iznoatwork@okicici", name: "Loyalties_Network" };
+const SUPPORT_PHONE = "+919638812047";
 
 // ============================================================================
 // 0. HELPER: LIVE IFRAME PREVIEW
 // ============================================================================
-// This component forces the iframe to render at desktop resolution (e.g., 1200px+) 
-// and visually scales it down to fit perfectly inside the thumbnail cards.
 const IframePreview = ({ id, scale = 4, className }: { id: string, scale?: number, className?: string }) => (
   <div className={cn("absolute inset-0 overflow-hidden pointer-events-none", className)}>
     <div 
@@ -47,7 +51,7 @@ const IframePreview = ({ id, scale = 4, className }: { id: string, scale?: numbe
     >
       <iframe 
         src={`/niche/${id}/demo`} 
-        className="w-full h-full border-none pointer-events-none" 
+        className="w-full h-full border-none pointer-events-none bg-black" 
         scrolling="no" 
         tabIndex={-1} 
       />
@@ -56,7 +60,7 @@ const IframePreview = ({ id, scale = 4, className }: { id: string, scale?: numbe
 );
 
 // ============================================================================
-// 1. PLAYBOOKS DATA
+// 1. PLAYBOOKS METADATA (For Dashboard Grid)
 // ============================================================================
 const PLAYBOOKS_DATA: Record<string, any> = {
   "instagram-algorithm-hacker": {
@@ -91,7 +95,7 @@ const PLAYBOOKS_DATA: Record<string, any> = {
   },
   "google-maps-dominator": {
     label: "Google Maps SEO", category: "Local Search", imageSrc: "/images/playbooks/thumb (16).jpg",
-    icon: Target, textColor: "text-cyan-400", borderColor: "border-cyan-400/50", glowColor: "bg-cyan-500",
+    icon: TargetIcon, textColor: "text-cyan-400", borderColor: "border-cyan-400/50", glowColor: "bg-cyan-500",
     description: "Rank local dhabas and salons #1 on Google Maps search results to drive foot traffic and charge them a monthly fee.",
     features: ["Keyword Injection", "Citation Building", "Review Automation Hacks", "Local Verification"], priceINR: 49, upsellItem: "Local SEO Checklist"
   },
@@ -195,9 +199,12 @@ const AMBER_PROFILE = {
   status: "Online"
 };
 
-type ViewState = 'HOME' | 'COMPONENTS' | 'PLAYBOOKS' | 'PROJECTS' | 'SETTINGS' | 'ADVISOR';
+type ViewState = 'HOME' | 'COMPONENTS' | 'PLAYBOOKS' | 'PROJECTS' | 'SETTINGS' | 'ADVISOR' | 'PLAYBOOK_READER';
 
 export default function DashboardSPA() {
+  // ==========================================
+  // STATE & HOOKS
+  // ==========================================
   const { userData, loading, isAdmin, updateDeployment, commitFeedback } = useAuth();
   const { play } = useSfx();
   const router = useRouter();
@@ -217,6 +224,8 @@ export default function DashboardSPA() {
 
   const [supportMessage, setSupportMessage] = useState("");
   const [isSubmittingSupport, setIsSubmittingSupport] = useState(false);
+  
+  const [activePlaybookReaderId, setActivePlaybookReaderId] = useState<string | null>(null);
 
   // --- OWNED ITEMS LOGIC ---
   const isLive = userData?.websiteStatus === "live" && !!userData?.deployment?.vercelUrl;
@@ -227,11 +236,8 @@ export default function DashboardSPA() {
   const rawOwnedComponents = Array.isArray((userData?.deployment as any)?.ownedComponents) ? (userData?.deployment as any).ownedComponents : [];
   const rawOwnedPlaybooks = Array.isArray((userData?.deployment as any)?.ownedPlaybooks) ? (userData?.deployment as any).ownedPlaybooks : [];
   
-  const legacyTemplate = typeof (userData?.deployment as any)?.selectedTemplate === 'string' ? [(userData?.deployment as any).selectedTemplate] : [];
-  const legacyMarketing = typeof (userData?.deployment as any)?.selectedMarketing === 'string' ? [(userData?.deployment as any).selectedMarketing] : [];
-
-  const allOwnedTemplates = [...new Set([...rawOwnedTemplates, ...legacyTemplate])];
-  const allOwnedMarketing = [...new Set([...rawOwnedMarketing, ...legacyMarketing])];
+  const allOwnedTemplates = [...new Set([...rawOwnedTemplates])];
+  const allOwnedMarketing = [...new Set([...rawOwnedMarketing])];
   const allOwnedComponents = [...new Set([...rawOwnedComponents])];
   const allOwnedPlaybooks = [...new Set([...rawOwnedPlaybooks])];
   
@@ -267,6 +273,9 @@ export default function DashboardSPA() {
     return () => { clearTimeout(timer); clearInterval(viewerInterval); };
   }, []);
 
+  // ==========================================
+  // EVENT HANDLERS
+  // ==========================================
   const switchView = (view: ViewState) => {
     play("click"); setActiveView(view); setIsInspectorOpen(false); 
   };
@@ -279,12 +288,18 @@ export default function DashboardSPA() {
     setIsInspectorOpen(true);
   };
 
+  const handleOpenPlaybookReader = (id: string, e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    setActivePlaybookReaderId(id);
+    switchView('PLAYBOOK_READER');
+  };
+
   const toggleAddon = (addonId: string) => setActiveAddons(prev => { const next = new Set(prev); next.has(addonId) ? next.delete(addonId) : next.add(addonId); return next; });
   const toggleMicroAddon = (compId: string) => setActiveMicroAddons(prev => { const next = new Set(prev); next.has(compId) ? next.delete(compId) : next.add(compId); return next; });
 
   const handleOpenCheckout = () => {
     if (hasBaseWebsite && selectedItem.type !== 'component' && selectedItem.type !== 'playbook') {
-        const proceed = window.confirm("You have an active plan. Purchasing a new one will replace the current architecture. Proceed?");
+        const proceed = window.confirm("You have an active plan. New purchase will replace current node. Proceed?");
         if (!proceed) return;
     }
     play("click"); setCheckoutItem(selectedItem); setShowQR(false); setIsInspectorOpen(false);
@@ -312,7 +327,7 @@ export default function DashboardSPA() {
     
     await updateDeployment(deploymentUpdate);
     setCheckoutItem(null);
-    toast.success("PAYMENT RECEIVED", { description: "Asset is being compiled to your Projects." });
+    toast.success("PAYMENT RECEIVED", { description: "Asset compiled to your Projects." });
   };
 
   const handleSendSupportMessage = async () => {
@@ -322,12 +337,52 @@ export default function DashboardSPA() {
     catch (e) { toast.error("FAILED TO SEND"); } finally { setIsSubmittingSupport(false); }
   };
 
+  const handleLogout = async () => {
+    play("click");
+    await signOut(auth);
+    router.push("/");
+  };
+
+  // ==========================================
+  // CHECKOUT MATH 
+  // ==========================================
+  let checkoutData: any = null;
+  let totalINR: number = 0;
+  
+  if (checkoutItem) {
+    if (checkoutItem.type === 'marketing') {
+      checkoutData = MARKETING_PACKAGES[checkoutItem.id];
+      totalINR = checkoutData.price; 
+    } else if (checkoutItem.type === 'template') {
+      checkoutData = NICHE_DATA[checkoutItem.id];
+      const baseINR = 499; 
+      const addonsINR = Array.from(activeAddons).reduce((sum, addonId) => { const addon = checkoutData.addons?.find((a: any) => a.id === addonId); return sum + (addon ? addon.price : 0); }, 0);
+      const microAddonsINR = Array.from(activeMicroAddons).reduce((sum, compId) => { const comp = UI_COMPONENTS.find(c => c.id === compId); return sum + (comp ? comp.price : 0); }, 0);
+      totalINR = baseINR + addonsINR + microAddonsINR;
+    } else if (checkoutItem.type === 'playbook') {
+      checkoutData = PLAYBOOKS_DATA[checkoutItem.id];
+      totalINR = checkoutData.priceINR;
+      if (!hasBaseWebsite) totalINR += 499;
+    } else {
+      checkoutData = UI_COMPONENTS.find(c => c.id === checkoutItem.id);
+      totalINR = checkoutData?.price || 0;
+      if (!hasBaseWebsite) totalINR += 499;
+    }
+  }
+
+  const isCheckoutValid = () => {
+     if (!hasBaseWebsite && (checkoutItem?.type === 'component' || checkoutItem?.type === 'playbook') && !bundledTemplateId) {
+         return false;
+     }
+     return true;
+  };
+
   // ==========================================
   // RENDERER: HOME / VAULT
   // ==========================================
   const renderHome = () => (
     <div className="animate-in fade-in duration-500 space-y-12">
-      {/* HERO HUD — Player Empire Status */}
+      {/* HERO HUD */}
       <div className="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between bg-gradient-to-r from-[#1a1428] to-[#121212] border border-cyan-500/30 rounded-3xl p-8 shadow-[0_0_40px_-10px] shadow-cyan-600/20">
         <div className="flex items-center gap-6">
           <div className="relative">
@@ -470,28 +525,32 @@ export default function DashboardSPA() {
             const rarityColor = rarity === "LEGENDARY" ? "text-amber-400" : rarity === "EPIC" ? "text-purple-400" : "text-cyan-400";
             
             return (
-              <div key={id} className="group relative bg-[#0A0B0E] p-4 rounded-[2rem] border border-white/5 hover:border-white/20 hover:bg-[#121212] transition-all duration-300 overflow-hidden shadow-lg hover:shadow-2xl">
+              <div 
+                key={id} 
+                onClick={(e) => openInspector(id, 'template', e)} 
+                className="group relative bg-[#0A0B0E] p-4 rounded-[2rem] border border-white/5 hover:border-white/20 hover:bg-[#121212] transition-all duration-300 overflow-hidden shadow-lg hover:shadow-2xl cursor-pointer"
+              >
                 <div className="relative aspect-[4/3] mb-4 shadow-inner rounded-2xl overflow-hidden bg-black border border-white/10 group-hover:border-cyan-500/50 transition-colors">
                   
                   {/* LIVE IFRAME PREVIEW INSTEAD OF IMAGE */}
-                  <IframePreview id={id} scale={4} className="opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+                  <IframePreview id={id} scale={4} className="opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 pointer-events-none" />
                   
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none" />
                   
-                  <div className={cn("absolute top-3 right-3 text-[9px] font-black uppercase px-3 py-1 rounded-3xl bg-black/80 backdrop-blur-md border border-white/10 z-20 shadow-lg", rarityColor)}>
+                  <div className={cn("absolute top-3 right-3 text-[9px] font-black uppercase px-3 py-1 rounded-3xl bg-black/80 backdrop-blur-md border border-white/10 z-20 shadow-lg pointer-events-none", rarityColor)}>
                     {rarity}
                   </div>
 
-                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/80 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-3xl opacity-0 group-hover:opacity-100 group-hover:translate-y-0 translate-y-4 transition-all duration-300 z-20 shadow-2xl">
-                    <Link href={`/niche/${id}/demo`} className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/20 text-zinc-300 hover:text-white transition-colors"><Eye size={16} /></Link>
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/80 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-3xl opacity-0 group-hover:opacity-100 group-hover:translate-y-0 translate-y-4 transition-all duration-300 z-30 shadow-2xl">
+                    <Link href={`/niche/${id}/demo`} onClick={(e) => e.stopPropagation()} className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/20 text-zinc-300 hover:text-white transition-colors"><Eye size={16} /></Link>
                     <div className="w-px h-5 bg-white/10 mx-1" />
-                    <button onClick={(e) => openInspector(id, 'template', e)} className={cn("text-[10px] font-black px-4 h-9 rounded-full transition-all", isOwned ? "bg-emerald-400 text-black" : "bg-white text-black")}>
+                    <button onClick={(e) => { e.stopPropagation(); openInspector(id, 'template', e); }} className={cn("text-[10px] font-black px-4 h-9 rounded-full transition-all", isOwned ? "bg-emerald-400 text-black" : "bg-white text-black")}>
                       {isOwned ? 'OWNED' : '₹499'}
                     </button>
                   </div>
                 </div>
-                <h3 className="text-white font-black truncate text-sm mb-1 uppercase tracking-tight relative z-20 group-hover:text-cyan-400 transition-colors">{niche.label}</h3>
-                <p className="text-[10px] font-mono font-bold text-zinc-500 uppercase tracking-widest truncate relative z-20">{niche.category.split('/')[0]}</p>
+                <h3 className="text-white font-black truncate text-sm mb-1 uppercase tracking-tight relative z-20 group-hover:text-cyan-400 transition-colors pointer-events-none">{niche.label}</h3>
+                <p className="text-[10px] font-mono font-bold text-zinc-500 uppercase tracking-widest truncate relative z-20 pointer-events-none">{niche.category.split('/')[0]}</p>
               </div>
             );
           })}
@@ -505,19 +564,27 @@ export default function DashboardSPA() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {Object.entries(MARKETING_PACKAGES).map(([id, pkg]: [string, any]) => (
             <div key={id} onClick={(e) => openInspector(id, 'marketing', e)} className="bg-[#0A0B0E] p-6 rounded-3xl cursor-pointer group border border-white/5 hover:border-emerald-500/30 transition-all duration-300 flex flex-col md:flex-row gap-6 items-center md:items-start shadow-lg hover:shadow-[0_0_30px_-10px] hover:shadow-emerald-500">
-              <div className="relative w-32 h-32 md:w-40 md:h-40 shrink-0 shadow-inner rounded-2xl overflow-hidden bg-black border border-white/10">
-                <img src={pkg.imageSrc} className="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700" alt="" />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <button onClick={(e) => { e.stopPropagation(); openInspector(id, 'marketing', e); }} className={cn("px-6 h-12 rounded-full flex items-center justify-center transition-colors font-black text-[10px] uppercase tracking-widest shadow-2xl", allOwnedMarketing.includes(id) ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/50" : "bg-emerald-500 text-black hover:bg-emerald-400")}>
-                    {allOwnedMarketing.includes(id) ? 'DEPLOYED' : `₹${pkg.price.toLocaleString()}`}
-                  </button>
+              <div className="relative w-32 h-32 md:w-40 md:h-40 shrink-0 shadow-inner rounded-2xl overflow-hidden bg-black border border-white/10 group-hover:border-emerald-500/50 transition-colors">
+                <IframePreview id={id} scale={5} className="opacity-80 group-hover:scale-110 transition-transform duration-700 pointer-events-none" />
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+                   <Link href={`/niche/${id}/demo`} onClick={(e) => e.stopPropagation()} className="mb-2 bg-black/80 text-white p-2 rounded-full hover:text-emerald-400 pointer-events-auto shadow-[0_0_15px_rgba(0,0,0,0.5)]">
+                     <Eye size={16} />
+                   </Link>
                 </div>
               </div>
-              <div className="flex-1 text-center md:text-left">
-                <div className="text-[10px] font-black font-mono text-emerald-400 uppercase tracking-widest mb-2">Protocol • Live</div>
-                <h3 className="text-2xl font-black text-white mb-2 uppercase">{pkg.label}</h3>
-                <p className="text-sm text-zinc-400 mb-4 line-clamp-2 leading-relaxed font-medium">{pkg.description}</p>
+              <div className="flex-1 text-center md:text-left flex flex-col justify-between h-full pointer-events-none">
+                <div>
+                  <div className="text-[10px] font-black font-mono text-emerald-400 uppercase tracking-widest mb-2">Protocol • Live</div>
+                  <h3 className="text-2xl font-black text-white mb-2 uppercase">{pkg.label}</h3>
+                  <p className="text-sm text-zinc-400 mb-4 line-clamp-2 leading-relaxed font-medium">{pkg.description}</p>
+                </div>
+                <div className="mt-auto pt-4 border-t border-white/5 flex items-center justify-between">
+                  <span className="text-lg font-black text-white">₹{pkg.price.toLocaleString()}/mo</span>
+                  <span className={cn("px-4 py-2 rounded-3xl text-[9px] font-black uppercase tracking-widest transition-colors", allOwnedMarketing.includes(id) ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/50" : "bg-white text-black hover:bg-emerald-500")}>
+                    {allOwnedMarketing.includes(id) ? 'DEPLOYED' : 'INSPECT'}
+                  </span>
+                </div>
               </div>
             </div>
           ))}
@@ -556,23 +623,32 @@ export default function DashboardSPA() {
     const renderGrid = (items: [string, any][], isOwned: boolean) => (
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         {items.map(([id, pb]) => (
-          <div key={id} onClick={() => openInspector(id, 'playbook')} className={cn("p-8 rounded-[2.5rem] bg-gradient-to-br from-[#0A0B0E] to-[#121212] border transition-all duration-500 group relative overflow-hidden cursor-pointer shadow-xl", selectedItem.id === id && activeView === 'PLAYBOOKS' ? "border-purple-500/50 scale-[1.02]" : "border-white/5 hover:border-white/20 hover:-translate-y-2", pb.glowColor.replace("bg-", "hover:shadow-"))}>
-             <div className={cn("absolute -top-10 -right-10 w-48 h-48 blur-[80px] rounded-full opacity-20 group-hover:opacity-40 transition-opacity duration-700", pb.glowColor)} />
+          <div key={id} onClick={(e) => { e.stopPropagation(); isOwned ? handleOpenPlaybookReader(id, e) : openInspector(id, 'playbook', e); }} className={cn("p-8 rounded-[2.5rem] bg-gradient-to-br from-[#0A0B0E] to-[#121212] border transition-all duration-500 group relative overflow-hidden cursor-pointer shadow-xl", selectedItem.id === id && activeView === 'PLAYBOOKS' ? "border-purple-500/50 scale-[1.02]" : "border-white/5 hover:border-white/20 hover:-translate-y-2", pb.glowColor.replace("bg-", "hover:shadow-"))}>
+             <div className={cn("absolute -top-10 -right-10 w-48 h-48 blur-[80px] rounded-full opacity-20 group-hover:opacity-40 transition-opacity duration-700 pointer-events-none", pb.glowColor)} />
              
-             <div className="flex justify-between items-start mb-8 relative z-10">
+             <div className="flex justify-between items-start mb-8 relative z-10 pointer-events-none">
                <div className={cn("w-16 h-16 rounded-3xl bg-black border border-white/10 flex items-center justify-center shadow-inner", pb.textColor)}><pb.icon size={32} /></div>
                {isOwned && <div className="px-4 py-1.5 bg-emerald-400/10 border border-emerald-400/30 text-emerald-400 text-[10px] font-black tracking-widest uppercase rounded-full">MASTERED</div>}
              </div>
              
-             <h3 className="text-2xl font-black text-white mb-2 relative z-10 uppercase italic tracking-tight">{pb.label}</h3>
-             <p className="text-[10px] font-black font-mono text-zinc-500 uppercase tracking-widest mb-4 relative z-10">{pb.category}</p>
-             <p className="text-sm text-zinc-400 line-clamp-3 mb-8 leading-relaxed font-medium relative z-10">{pb.description}</p>
+             <h3 className="text-2xl font-black text-white mb-2 relative z-10 uppercase italic tracking-tight pointer-events-none">{pb.label}</h3>
+             <p className="text-[10px] font-black font-mono text-zinc-500 uppercase tracking-widest mb-4 relative z-10 pointer-events-none">{pb.category}</p>
+             <p className="text-sm text-zinc-400 line-clamp-3 mb-8 leading-relaxed font-medium relative z-10 pointer-events-none">{pb.description}</p>
              
              <div className="flex items-center justify-between border-t border-white/5 pt-6 relative z-10">
-                {!isOwned && <span className="font-black text-2xl text-white">₹{pb.priceINR}</span>}
-                <span className={cn("text-[10px] font-black uppercase tracking-widest px-6 py-3 rounded-full transition-all border", isOwned ? "border-emerald-500/50 text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500 hover:text-black w-full text-center" : `border-white/10 text-white hover:bg-white hover:text-black`)}>
-                  {isOwned ? 'OPEN VAULT' : 'INSPECT HACK'}
-                </span>
+                {!isOwned && <span className="font-black text-2xl text-white pointer-events-none">₹{pb.priceINR}</span>}
+                {isOwned ? (
+                  <Button 
+                    onClick={(e) => handleOpenPlaybookReader(id, e)} 
+                    className="w-full h-12 bg-emerald-500/10 hover:bg-emerald-500 text-emerald-400 hover:text-black border border-emerald-500/50 rounded-full text-[10px] font-black uppercase tracking-widest transition-all"
+                  >
+                    OPEN VAULT <ArrowUpRight size={16} className="ml-2"/>
+                  </Button>
+                ) : (
+                  <span className="text-[10px] font-black uppercase tracking-widest px-6 py-3 rounded-full transition-all border border-white/10 text-white hover:bg-white hover:text-black pointer-events-none">
+                    INSPECT HACK
+                  </span>
+                )}
              </div>
           </div>
         ))}
@@ -605,6 +681,89 @@ export default function DashboardSPA() {
         <div>
            <h2 className="text-2xl font-black text-white mb-6 uppercase tracking-tight italic">Available Exploits</h2>
            {renderGrid(available, false)}
+        </div>
+      </div>
+    );
+  };
+
+  // ==========================================
+  // RENDERER: PLAYBOOK READER (Course View)
+  // ==========================================
+  const renderPlaybookReader = () => {
+    if (!activePlaybookReaderId) return null;
+    
+    const meta = PLAYBOOKS_DATA[activePlaybookReaderId];
+    const content = PLAYBOOK_DATA[activePlaybookReaderId];
+
+    if (!content || !content.modules) {
+      return (
+        <div className="flex flex-col items-center justify-center py-20 text-center">
+          <AlertTriangle size={48} className="text-orange-500 mb-4" />
+          <h2 className="text-2xl font-black text-white uppercase">Payload Missing</h2>
+          <p className="text-zinc-500 mt-2">Is playbook ka content abhi database mein sync nahi hua hai.</p>
+          <Button onClick={() => switchView('PLAYBOOKS')} className="mt-8 bg-white text-black rounded-full hover:bg-zinc-200 text-xs font-black tracking-widest uppercase">Go Back</Button>
+        </div>
+      );
+    }
+
+    return (
+      <div className="animate-in fade-in duration-500 space-y-8 max-w-5xl mx-auto">
+        <button 
+          onClick={() => switchView('PLAYBOOKS')} 
+          className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors font-mono text-xs uppercase tracking-widest bg-white/5 px-4 py-2 rounded-full border border-white/10"
+        >
+          <ArrowLeft size={14} /> Back to Vault
+        </button>
+        
+        <div className="bg-[#0A0B0E] border border-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-2xl">
+          <div className="flex flex-col md:flex-row items-start md:items-center gap-6 mb-12 border-b border-white/5 pb-8">
+            <div className={cn("w-24 h-24 rounded-3xl flex items-center justify-center bg-black border border-white/10 shrink-0", meta?.textColor)}>
+              {meta && <meta.icon size={40} />}
+            </div>
+            <div>
+              <h1 className="text-3xl md:text-5xl font-black text-white uppercase italic">{meta?.label || "Tactical Blueprint"}</h1>
+              <p className="text-emerald-400 font-mono tracking-widest mt-2 text-sm uppercase flex items-center gap-2">
+                <CheckCircle2 size={16} /> Classified Training Modules
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-16">
+            {content.modules.map((mod: any, i: number) => (
+              <div key={mod.id}>
+                <h2 className="text-2xl font-black text-white mb-8 uppercase border-l-4 border-emerald-500 pl-4">
+                  {mod.title}
+                </h2>
+                
+                <div className="space-y-6">
+                  {mod.questions?.map((q: any, j: number) => (
+                    <div key={q.id} className="bg-[#121212] border border-white/5 p-6 md:p-8 rounded-3xl relative overflow-hidden group">
+                      <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 blur-[40px] rounded-full pointer-events-none group-hover:bg-emerald-500/10 transition-colors" />
+                      
+                      <h3 className="font-bold text-white text-lg mb-6 leading-relaxed"><span className="text-emerald-500 mr-2 font-mono">Q{j+1}.</span> {q.question}</h3>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                        {Object.entries(q.options).map(([key, value]) => (
+                          <div key={key} className={cn("p-5 rounded-2xl bg-black border text-sm transition-all", q.correctAnswer === key ? "border-emerald-500/50 bg-emerald-500/10 shadow-[0_0_20px_rgba(16,185,129,0.15)] text-emerald-50" : "border-white/10 text-zinc-400")}>
+                            <strong className={cn("mr-2 font-black text-lg", q.correctAnswer === key ? "text-emerald-400" : "text-white/50")}>{key}</strong> {value as string}
+                          </div>
+                        ))}
+                      </div>
+                      
+                      <div className="p-6 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl relative z-10">
+                        <p className="text-[10px] font-black font-mono text-emerald-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                          <Zap size={14} className="fill-emerald-400" /> The Strategy Logic
+                        </p>
+                        <p className="text-sm text-emerald-50 leading-relaxed font-medium">
+                          {q.reveal}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     );
@@ -666,6 +825,13 @@ export default function DashboardSPA() {
                   : `> [SYSTEM]: Waiting for payment verification.\n> [SYSTEM]: UPI intent received. Verifying transaction ID...`
               )}
            </p>
+           {(!userData?.deployment?.adminFeedback && paymentStatus !== "verified") && (
+             <div className="mt-6 pl-2">
+               <a href={`tel:${SUPPORT_PHONE}`} className="inline-flex items-center gap-2 text-[10px] font-black font-mono uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-4 py-2 rounded-full border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors">
+                  <Phone size={14} /> Call Support to Expedite Verification
+               </a>
+             </div>
+           )}
         </div>
       )}
 
@@ -674,7 +840,14 @@ export default function DashboardSPA() {
           <FolderGit2 size={64} className="text-zinc-600 mb-8" />
           <h3 className="text-3xl font-black text-white mb-3 uppercase tracking-tight">Empire Empty</h3>
           <p className="text-zinc-500 mb-8 font-medium text-lg">Aapne abhi tak koi framework ya playbook unlock nahi kiya hai.</p>
-          <Button onClick={() => switchView('HOME')} className="bg-white text-black hover:bg-zinc-200 font-black uppercase tracking-widest text-[10px] h-14 px-12 rounded-full transition-all shadow-lg">Vault Dekhein</Button>
+          
+          {/* === LOCATION B: EMPTY STATE CALL INTENT === */}
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Button onClick={() => switchView('HOME')} className="bg-white text-black hover:bg-zinc-200 font-black uppercase tracking-widest text-[10px] h-14 px-12 rounded-full transition-all shadow-lg">Vault Dekhein</Button>
+            <a href={`tel:${SUPPORT_PHONE}`} className="flex items-center justify-center bg-[#121212] text-white hover:bg-white/10 font-black uppercase tracking-widest text-[10px] h-14 px-12 rounded-full transition-all shadow-inner border border-white/10">
+              <Phone size={16} className="mr-2" /> Talk to Advisor
+            </a>
+          </div>
         </div>
       ) : (
         <div className="space-y-16">
@@ -747,7 +920,12 @@ export default function DashboardSPA() {
                           <div className="text-[9px] font-black font-mono text-zinc-500 uppercase mt-2 tracking-widest">Knowledge Base</div>
                         </div>
                       </div>
-                      <Button className="mt-auto w-full h-12 bg-purple-500/10 hover:bg-purple-500 text-purple-400 hover:text-black border border-purple-500/20 rounded-full text-[10px] font-black uppercase tracking-widest relative z-10 transition-colors">Open Playbook <ArrowUpRight size={16} className="ml-2"/></Button>
+                      <Button 
+                        onClick={(e) => handleOpenPlaybookReader(id, e)} 
+                        className="mt-auto w-full h-12 bg-emerald-500/10 hover:bg-emerald-500 text-emerald-400 hover:text-black border border-emerald-500/20 rounded-full text-[10px] font-black uppercase tracking-widest relative z-10 transition-colors"
+                      >
+                        Open Playbook <ArrowUpRight size={16} className="ml-2"/>
+                      </Button>
                     </div>
                   );
                 })}
@@ -850,7 +1028,10 @@ export default function DashboardSPA() {
     let inspectorData: any;
     if(selectedItem.type === 'template') inspectorData = NICHE_DATA[selectedItem.id];
     else if(selectedItem.type === 'marketing') inspectorData = MARKETING_PACKAGES[selectedItem.id];
-    else if(selectedItem.type === 'playbook') inspectorData = PLAYBOOKS_DATA[selectedItem.id];
+    else if(selectedItem.type === 'playbook') {
+        const pb = Object.entries(PLAYBOOKS_DATA).find(([k]) => k === selectedItem.id)?.[1];
+        if (pb) inspectorData = { ...PLAYBOOK_DATA[selectedItem.id], ...pb };
+    }
     else inspectorData = UI_COMPONENTS.find(c => c.id === selectedItem.id);
 
     if(!inspectorData) return null;
@@ -887,8 +1068,8 @@ export default function DashboardSPA() {
             <div className="flex flex-col md:flex-row gap-12">
                <div className="w-full md:w-1/2 space-y-6">
                  <div className={cn("w-full rounded-3xl overflow-hidden bg-black border border-white/5 relative shadow-inner", selectedItem.type === 'component' ? "aspect-video" : "aspect-square")}>
-                   {selectedItem.type === 'template' ? (
-                     <IframePreview id={inspectorData.id || selectedItem.id} scale={3.5} className="opacity-80" />
+                   {(selectedItem.type === 'template' || selectedItem.type === 'marketing') ? (
+                     <IframePreview id={selectedItem.id} scale={3.5} className="opacity-80" />
                    ) : (
                      <img src={inspectorData.imageSrc} className="w-full h-full object-cover opacity-80" alt="" />
                    )}
@@ -964,8 +1145,8 @@ export default function DashboardSPA() {
                  <div className="text-[10px] font-black font-mono text-emerald-500 uppercase tracking-widest mb-2 flex items-center gap-2"><CheckCircle2 size={16}/> Asset Owned</div>
                  <div className="text-2xl font-black text-white uppercase tracking-tighter italic">Ready for Deployment</div>
                </div>
-               <Button onClick={() => { setIsInspectorOpen(false); switchView('PROJECTS'); }} className="w-full sm:w-auto bg-white hover:bg-zinc-200 text-black font-black uppercase tracking-widest text-[10px] h-14 px-12 rounded-full transition-all shadow-lg hover:scale-105">
-                 Manage in Projects
+               <Button onClick={() => { setIsInspectorOpen(false); switchView(selectedItem.type === 'playbook' ? 'PLAYBOOKS' : 'PROJECTS'); }} className="w-full sm:w-auto bg-white hover:bg-zinc-200 text-black font-black uppercase tracking-widest text-[10px] h-14 px-12 rounded-full transition-all shadow-lg hover:scale-105">
+                 {selectedItem.type === 'playbook' ? 'Go to Vault' : 'Manage in Projects'}
                </Button>
             </div>
           ) : (
@@ -982,37 +1163,6 @@ export default function DashboardSPA() {
         </div>
       </div>
     );
-  };
-
-  // --- DATA RESOLUTION FOR CHECKOUT QR ---
-  let checkoutData: any = null;
-  let totalINR: number = 0;
-  if (checkoutItem) {
-    if (checkoutItem.type === 'marketing') {
-      checkoutData = MARKETING_PACKAGES[checkoutItem.id];
-      totalINR = checkoutData.price; 
-    } else if (checkoutItem.type === 'template') {
-      checkoutData = NICHE_DATA[checkoutItem.id];
-      const baseINR = 499; 
-      const addonsINR = Array.from(activeAddons).reduce((sum, addonId) => { const addon = checkoutData.addons?.find((a: any) => a.id === addonId); return sum + (addon ? addon.price : 0); }, 0);
-      const microAddonsINR = Array.from(activeMicroAddons).reduce((sum, compId) => { const comp = UI_COMPONENTS.find(c => c.id === compId); return sum + (comp ? comp.price : 0); }, 0);
-      totalINR = baseINR + addonsINR + microAddonsINR;
-    } else if (checkoutItem.type === 'playbook') {
-      checkoutData = PLAYBOOKS_DATA[checkoutItem.id];
-      totalINR = checkoutData.priceINR;
-      if (!hasBaseWebsite) totalINR += 499;
-    } else {
-      checkoutData = UI_COMPONENTS.find(c => c.id === checkoutItem.id);
-      totalINR = checkoutData?.price || 0;
-      if (!hasBaseWebsite) totalINR += 499;
-    }
-  }
-
-  const isCheckoutValid = () => {
-     if (!hasBaseWebsite && (checkoutItem?.type === 'component' || checkoutItem?.type === 'playbook') && !bundledTemplateId) {
-         return false;
-     }
-     return true;
   };
 
   if (loading || booting) return <div className="flex h-screen items-center justify-center bg-black font-mono text-emerald-500 font-bold text-[10px] tracking-widest uppercase"><Loader2 className="mr-3 h-6 w-6 animate-spin text-emerald-500" /> Booting Empire Core...</div>;
@@ -1045,7 +1195,7 @@ export default function DashboardSPA() {
           <div className="mt-auto space-y-2 border-t border-white/5 pt-6">
              {isAdmin && <Link href="/overseer" className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all text-orange-500/80 hover:text-orange-500 hover:bg-orange-500/10"><Terminal size={20}/> Root_Access</Link>}
              <button onClick={() => switchView('SETTINGS')} className={cn("w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all", activeView === 'SETTINGS' ? "bg-white/10 text-white shadow-sm" : "hover:text-white hover:bg-white/5")}><User size={20}/> System Settings</button>
-             <button onClick={() => signOut(auth)} className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all text-red-500/80 hover:text-red-500 hover:bg-red-500/10"><LogOut size={20}/> Disconnect</button>
+             <button onClick={handleLogout} className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all text-red-500/80 hover:text-red-500 hover:bg-red-500/10"><LogOut size={20}/> Disconnect</button>
           </div>
         </div>
       </aside>
@@ -1060,12 +1210,20 @@ export default function DashboardSPA() {
             {activeView === 'PROJECTS' && "MY PROJECTS"}
             {activeView === 'SETTINGS' && "SYSTEM SETTINGS"}
             {activeView === 'ADVISOR' && "PROFILE & SUPPORT"}
+            {activeView === 'PLAYBOOK_READER' && "CLASSIFIED TRAINING"}
           </div>
           <div className="flex items-center gap-6">
              <div className="hidden sm:flex items-center gap-3 px-5 py-2.5 bg-black border border-white/10 rounded-full shadow-inner">
                 <Users size={16} className="text-zinc-500" />
                 <span className="font-mono text-[10px] text-zinc-400 tracking-widest font-black uppercase">{liveViewers.toLocaleString()} Hustlers</span>
              </div>
+             
+             {/* === LOCATION A: HEADER CALL INTENT === */}
+             <a href={`tel:${SUPPORT_PHONE}`} className="flex items-center gap-2 px-5 py-2.5 bg-emerald-500/10 border border-emerald-500/20 rounded-full hover:bg-emerald-500/20 transition-colors">
+                <Phone size={14} className="text-emerald-500" />
+                <span className="hidden sm:inline font-mono text-[10px] text-emerald-400 uppercase font-black tracking-widest">Support</span>
+             </a>
+
              <div className="flex items-center gap-2 px-5 py-2.5 bg-emerald-500/10 border border-emerald-500/20 rounded-full">
                 <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
                 <span className="font-mono text-[10px] text-emerald-400 uppercase font-black tracking-widest">Sys_Live</span>
@@ -1082,6 +1240,7 @@ export default function DashboardSPA() {
            {activeView === 'PROJECTS' && renderProjects()}
            {activeView === 'ADVISOR' && renderAdvisor()}
            {activeView === 'SETTINGS' && renderSettings()}
+           {activeView === 'PLAYBOOK_READER' && renderPlaybookReader()}
         </div>
       </section>
 
@@ -1107,7 +1266,7 @@ export default function DashboardSPA() {
                      </div>
                      <div className="bg-black border border-white/5 p-6 rounded-[2rem] flex items-center gap-6 shadow-inner">
                        <div className={cn("relative rounded-2xl overflow-hidden shrink-0 border border-white/10 bg-[#121212]", checkoutItem.type === 'component' ? "w-32 h-20" : "w-24 h-24")}>
-                         {checkoutItem.type === 'template' ? (
+                         {(checkoutItem.type === 'template' || checkoutItem.type === 'marketing') ? (
                            <IframePreview id={checkoutItem.id} scale={4} className="opacity-80" />
                          ) : (
                            <img src={checkoutData.imageSrc} alt={checkoutData.label || checkoutData.name} className="absolute inset-0 w-full h-full object-cover opacity-80" />
@@ -1148,57 +1307,6 @@ export default function DashboardSPA() {
                       </div>
                    )}
 
-                   {/* TEMPLATE ADDONS */}
-                   {checkoutItem.type === 'template' && activeAddons.size > 0 && (
-                     <div className="space-y-4">
-                       <div className="font-mono text-[10px] font-black text-zinc-500 uppercase tracking-widest"><span>Selected Addons</span></div>
-                       <div className="grid grid-cols-1 gap-3">
-                         {Array.from(activeAddons).map((addonId) => {
-                           const addon = checkoutData.addons.find((a:any) => a.id === addonId);
-                           return addon ? (
-                             <div key={addon.id} className="p-5 border border-emerald-500/30 bg-emerald-500/5 rounded-2xl flex items-center justify-between font-mono">
-                               <div className="text-[10px] font-black uppercase tracking-widest text-white">{addon.name}</div>
-                               <div className="text-[10px] font-black text-emerald-400">+₹{addon.price.toLocaleString()}</div>
-                             </div>
-                           ) : null;
-                         })}
-                       </div>
-                     </div>
-                   )}
-
-                   {/* MICRO-ADDONS UPSELL ROW (Only for Templates) */}
-                   {checkoutItem.type === 'template' && (
-                     <div className="space-y-5 pt-8 border-t border-white/5">
-                       <div className="font-mono text-[10px] font-black text-cyan-400 uppercase tracking-widest flex items-center gap-2">
-                         <PlusCircle size={16}/> Optional UI Injections
-                       </div>
-                       <div className="flex gap-4 overflow-x-auto custom-scrollbar pb-4 snap-x">
-                          {UI_COMPONENTS.map(comp => {
-                            const isSelected = activeMicroAddons.has(comp.id);
-                            return (
-                              <div key={comp.id} onClick={() => toggleMicroAddon(comp.id)} className={cn("snap-start shrink-0 w-48 rounded-3xl border p-3 cursor-pointer transition-all", isSelected ? "border-cyan-500 bg-cyan-500/10 shadow-[0_0_20px_rgba(34,211,238,0.2)]" : "border-white/5 bg-black hover:border-white/20")}>
-                                 <div className="w-full aspect-video bg-black rounded-2xl overflow-hidden mb-4 relative border border-white/10">
-                                   <img src={comp.imageSrc} className="w-full h-full object-cover opacity-70" />
-                                   {isSelected && <div className="absolute inset-0 flex items-center justify-center bg-cyan-500/20 backdrop-blur-sm"><CheckCircle2 className="text-cyan-400" size={28} /></div>}
-                                 </div>
-                                 <div className="text-[10px] font-black text-white uppercase tracking-wide truncate">{comp.name}</div>
-                                 <div className="text-[10px] font-mono text-cyan-400 mt-2 font-bold">+₹{comp.price}</div>
-                              </div>
-                            )
-                          })}
-                       </div>
-                     </div>
-                   )}
-
-                   {/* PLAYBOOK UPSELL (Only for Playbooks) */}
-                   {checkoutItem.type === 'playbook' && checkoutData.upsellItem && (
-                      <div className="bg-black border border-purple-500/30 p-6 rounded-3xl shadow-inner mt-8 relative overflow-hidden">
-                         <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 blur-[40px] rounded-full pointer-events-none" />
-                         <div className="text-[10px] font-mono font-black text-purple-400 uppercase tracking-widest mb-3 flex items-center gap-2 relative z-10"><CheckCircle2 size={16}/> Bonus Module Included</div>
-                         <div className="text-lg font-black text-white uppercase relative z-10">{checkoutData.upsellItem}</div>
-                      </div>
-                   )}
-
                  </div>
                ) : (
                  <div className="flex flex-col items-center justify-center py-10 animate-in fade-in zoom-in-95">
@@ -1207,12 +1315,28 @@ export default function DashboardSPA() {
                      <span className="text-[10px] font-black text-white border border-white/10 bg-black px-5 py-2.5 rounded-full uppercase tracking-widest">PhonePe</span>
                      <span className="text-[10px] font-black text-white border border-white/10 bg-black px-5 py-2.5 rounded-full uppercase tracking-widest">Paytm</span>
                    </div>
-                   <div className="bg-white p-5 mx-auto w-fit mb-10 rounded-[2.5rem] border-[10px] border-[#121212] shadow-[0_0_60px_rgba(255,255,255,0.15)]">
+                   
+                   {/* === DESKTOP VIEW: Traditional QR Code === */}
+                   <div className="hidden sm:block bg-white p-5 mx-auto w-fit mb-10 rounded-[2.5rem] border-[10px] border-[#121212] shadow-[0_0_60px_rgba(255,255,255,0.15)]">
                      <img src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent("upi://pay?pa="+MERCHANT.vpa+"&pn="+MERCHANT.name+"&am="+totalINR+"&cu=INR&tn=LOYALTIES_DEPLOY")}`} alt="UPI QR" className="w-64 h-64 sm:w-72 sm:h-72" />
                    </div>
+                   
+                   {/* === MOBILE VIEW: Direct UPI App Intent === */}
+                   <div className="block sm:hidden w-full mb-8">
+                     <a 
+                       href={`upi://pay?pa=${MERCHANT.vpa}&pn=${MERCHANT.name}&am=${totalINR}&cu=INR&tn=LOYALTIES_DEPLOY`}
+                       className="flex items-center justify-center w-full h-16 bg-emerald-500 text-black rounded-full font-black text-xl shadow-[0_0_30px_rgba(16,185,129,0.3)] hover:bg-emerald-400 active:scale-95 transition-all"
+                     >
+                       Pay ₹{totalINR.toLocaleString()} via App
+                     </a>
+                     <p className="text-[10px] text-zinc-500 mt-4 flex justify-center gap-2 items-center font-mono uppercase tracking-widest font-black">
+                       <Zap size={12} className="text-emerald-500"/> Opens GPay, PhonePe, or Paytm
+                     </p>
+                   </div>
+                   
                    <div className="font-mono text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-4 flex items-center gap-2"><LockIcon size={16}/> Encrypted Channel</div>
-                   <div className="text-6xl font-black text-white mb-6 tracking-tighter">₹{totalINR.toLocaleString()}</div>
-                   <p className="text-sm font-medium text-zinc-500 text-center max-w-xs leading-relaxed">Apni preferred UPI app se scan karein aur payment complete karein.</p>
+                   <div className="hidden sm:block text-6xl font-black text-white mb-6 tracking-tighter">₹{totalINR.toLocaleString()}</div>
+                   <p className="hidden sm:block text-sm font-medium text-zinc-500 text-center max-w-xs leading-relaxed">Apni preferred UPI app se scan karein aur payment complete karein.</p>
                  </div>
                )}
             </div>
@@ -1229,14 +1353,28 @@ export default function DashboardSPA() {
                    </Button>
                  </>
                ) : (
-                 <Button onClick={handleConfirmPayment} className="w-full h-16 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-400 font-black tracking-widest uppercase rounded-full transition-all flex items-center justify-center gap-3 text-xs shadow-inner">
-                   <CheckCircle2 size={20} /> PAYMENT DONE
-                 </Button>
+                 <div className="space-y-4">
+                   <Button onClick={handleConfirmPayment} className="w-full h-16 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-400 font-black tracking-widest uppercase rounded-full transition-all flex items-center justify-center gap-3 text-xs shadow-inner hover:scale-105">
+                     <CheckCircle2 size={20} /> PAYMENT DONE
+                   </Button>
+                   
+                   {/* === LOCATION C: CHECKOUT SUPPORT CALL INTENT === */}
+                   <div className="text-center pt-2">
+                     <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest font-black flex items-center justify-center gap-2">
+                       Paid but waiting? 
+                       <a href={`tel:${SUPPORT_PHONE}`} className="text-emerald-400 hover:text-emerald-300 transition-colors inline-flex items-center gap-1 bg-emerald-500/10 px-3 py-1.5 rounded-full border border-emerald-500/20">
+                         <Phone size={12} /> Call Support
+                       </a>
+                     </p>
+                   </div>
+                 </div>
                )}
             </div>
           </div>
         </div>
       )}
+
+      {renderAppInspectorModal()}
 
       {/* ─── BOTTOM "NOW PLAYING" STATUS BAR ─── */}
       <footer className="fixed bottom-0 left-0 right-0 h-[100px] bg-black/80 border-t border-white/5 px-8 flex items-center justify-between z-40 backdrop-blur-2xl">
@@ -1244,7 +1382,7 @@ export default function DashboardSPA() {
           {activeContextData ? (
              <>
                <div className={cn("bg-black rounded-2xl overflow-hidden relative border border-white/10 shadow-lg", activeContextType === 'component' ? "w-24 h-16" : "w-16 h-16")}>
-                 {activeContextType === 'template' ? (
+                 {(activeContextType === 'template' || activeContextType === 'marketing') ? (
                    <IframePreview id={activeContextId!} scale={4} className="opacity-80 hover:opacity-100 transition-opacity" />
                  ) : (
                    <img src={activeContextData.imageSrc} alt="" className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity" />
