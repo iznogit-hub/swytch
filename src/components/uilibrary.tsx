@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { 
   Eye, ArrowLeft, ArrowRight, Zap, 
   CloudLightning, ShieldCheck, Mail, Component,
@@ -9,13 +10,14 @@ import {
   Search, Check, Clock, Fingerprint, MousePointer2,
   Twitter, X as XIcon, Calendar, Music, MapPin, 
   Download, MessageCircle, Heart, ChevronDown,
-  Instagram
+  Instagram, ShoppingCart, BarChart2, LayoutDashboard,
+  BellRing, ListStart
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 // ============================================================================
-// 1. DATA: 35+ ULTIMATE UI COMPONENTS
+// 1. DATA: 45 ULTIMATE UI COMPONENTS (Expanded)
 // ============================================================================
 export const UI_COMPONENTS = [
   // --- HEROES & HEADERS ---
@@ -65,6 +67,41 @@ export const UI_COMPONENTS = [
   { id: "ui_gallery_masonry", name: "Masonry Image Gallery", category: "Media", price: 249, imageSrc: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=400", desc: "Pinterest-style masonry layout for portfolios and merch." },
   { id: "ui_faq_accordion", name: "Smooth FAQ Accordion", category: "Utility", price: 99, imageSrc: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400", desc: "Framer Motion powered accordion with zero layout shift." },
   { id: "ui_cta_neon", name: "Neon Glow CTA", category: "CTA", price: 99, imageSrc: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=400", desc: "High-contrast call to action block with animated ambient glows." },
+
+  // ==========================================================================
+  // --- NEW: 15 ADVANCED UI POWER-UPS ---
+  // ==========================================================================
+  
+  // --- CARDS & HOVERS ---
+  { id: "ui_card_3d_tilt", name: "3D Tilt Hover Card", category: "Interactive", price: 149, imageSrc: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=400", desc: "Physics-based 3D card that tilts smoothly following your mouse cursor." },
+  { id: "ui_card_glare", name: "Holographic Glare Card", category: "Interactive", price: 199, imageSrc: "https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?q=80&w=400", desc: "Premium trading-card style foil glare effect that shifts on mouse move." },
+  
+  // --- TYPOGRAPHY & TEXT ---
+  { id: "ui_text_reveal", name: "Scroll Text Reveal", category: "Typography", price: 129, imageSrc: "https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?q=80&w=400", desc: "Paragraphs that light up word-by-word as the user scrolls down the page." },
+  { id: "ui_text_gradient", name: "Animated Gradient Text", category: "Typography", price: 69, imageSrc: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=400", desc: "Fluid, continuously moving gradient overlays clipped to your headlines." },
+  
+  // --- ADVANCED NAVIGATION ---
+  { id: "ui_nav_sidebar", name: "Expandable Mini Sidebar", category: "Navigation", price: 149, imageSrc: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=400", desc: "Ultra-slim icon sidebar that smoothly expands to show labels on hover." },
+  { id: "ui_nav_tabs", name: "Magic Moving Tabs", category: "Navigation", price: 99, imageSrc: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400", desc: "Pill-shaped tab navigation with a fluid, sliding background indicator." },
+  
+  // --- BACKGROUNDS & AMBIENCE ---
+  { id: "ui_bg_particles", name: "Floating Particles BG", category: "Background", price: 199, imageSrc: "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=400", desc: "Lightweight canvas-based glowing particles floating slowly in the background." },
+  { id: "ui_bg_grid", name: "Animated Retro Grid", category: "Background", price: 129, imageSrc: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=400", desc: "A fading, perspective-based grid that slowly moves toward the user." },
+  
+  // --- BUTTONS & ACTIONS ---
+  { id: "ui_btn_magnetic", name: "Magnetic Hover Button", category: "CTA", price: 99, imageSrc: "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=400", desc: "A button that pulls slightly towards the cursor when hovering nearby." },
+  { id: "ui_btn_swipe", name: "Swipe to Confirm", category: "Forms", price: 149, imageSrc: "https://images.unsplash.com/photo-1605462863863-10d9e47e15ee?q=80&w=400", desc: "High-friction 'Slide to Pay' or 'Slide to Delete' iOS style toggle." },
+  
+  // --- DATA & DASHBOARDS ---
+  { id: "ui_chart_animated", name: "Animated Bar Chart", category: "Data", price: 199, imageSrc: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=400", desc: "CSS-only growing bar charts that animate in when scrolled into view." },
+  { id: "ui_timeline_horiz", name: "Draggable Timeline", category: "Layout", price: 249, imageSrc: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=400", desc: "A horizontal, grab-and-scroll timeline for roadmaps or history." },
+  
+  // --- OVERLAYS & UTILITIES ---
+  { id: "ui_modal_blur", name: "Backdrop Blur Drawer", category: "Utility", price: 129, imageSrc: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=400", desc: "Bottom-up sliding drawer modal with intense background blurring." },
+  { id: "ui_toast_stack", name: "Stacked Notifications", category: "Utility", price: 149, imageSrc: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=400", desc: "Overlapping, smoothly animating toast notification system." },
+  
+  // --- E-COMMERCE ---
+  { id: "ui_cart_drawer", name: "Slide-out Cart Drawer", category: "Commerce", price: 199, imageSrc: "https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=400", desc: "Sleek right-side sliding shopping cart with live subtotal calculation." },
 ];
 
 // ============================================================================
@@ -266,7 +303,6 @@ const CalEmbedDemo = () => (
   </div>
 );
 
-// Include the previous demos...
 const Web3PricingDemo = () => <div className="min-h-[80vh] flex items-center justify-center bg-[#0a0a0a] p-6 relative"><div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10 w-full max-w-4xl"><div className="bg-white/5 border border-white/10 p-10 rounded-3xl backdrop-blur-xl"><h3 className="text-2xl font-bold text-white mb-2">Base Protocol</h3><div className="text-4xl font-black text-white mb-6">0.05 ETH</div><Button className="w-full bg-white/10 hover:bg-white/20 text-white rounded-xl h-12">Select Base</Button></div><div className="bg-gradient-to-b from-indigo-600/20 to-purple-900/20 border border-indigo-500/50 p-10 rounded-3xl backdrop-blur-xl relative"><div className="absolute top-4 right-4 bg-indigo-500 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase">Popular</div><h3 className="text-2xl font-bold text-white mb-2">Omni Node</h3><div className="text-4xl font-black text-white mb-6">0.15 ETH</div><Button className="w-full bg-indigo-500 text-white font-bold rounded-xl h-12">Initialize Omni</Button></div></div></div>;
 const PricingToggleDemo = () => <div className="min-h-[80vh] flex flex-col items-center justify-center bg-white p-6"><div className="bg-zinc-100 p-1 rounded-full flex gap-1 mb-12"><button className="bg-white shadow-sm rounded-full px-6 py-2 text-sm font-bold text-black">Monthly</button><button className="px-6 py-2 text-sm font-bold text-zinc-500 hover:text-black">Annually (-20%)</button></div><div className="bg-white border border-zinc-200 p-10 rounded-[2rem] shadow-xl text-center max-w-sm w-full"><h3 className="text-xl font-bold text-black mb-2">Pro Tier</h3><div className="text-5xl font-black text-black mb-6">₹1,999 <span className="text-base text-zinc-400 font-normal">/mo</span></div><Button className="w-full bg-black text-white rounded-full h-14 font-bold">Subscribe Now</Button></div></div>;
 const LogoMarqueeDemo = () => <div className="min-h-[50vh] flex flex-col items-center justify-center bg-black overflow-hidden py-20"><p className="text-[10px] font-mono text-neutral-500 uppercase tracking-[0.4em] mb-10">Trusted by Global Entities</p><div className="flex gap-16 items-center animate-marquee whitespace-nowrap opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all">{[1, 2, 3].map((g) => (<div key={g} className="flex gap-16 items-center"><span className="text-4xl font-black italic tracking-tighter text-white">SAMSUNG</span><span className="text-4xl font-black italic tracking-tighter text-white">RED_BULL</span><span className="text-4xl font-black italic tracking-tighter text-white">LOGITECH</span></div>))}</div></div>;
@@ -275,6 +311,174 @@ const GlassWaitlistDemo = () => <div className="min-h-[80vh] bg-[#050505] flex i
 const NeonCTADemo = () => <div className="min-h-[80vh] bg-[#050505] flex items-center justify-center p-10"><div className="text-center space-y-8 relative"><div className="absolute inset-0 bg-fuchsia-600/20 blur-[100px] rounded-full pointer-events-none" /><h2 className="text-5xl md:text-7xl font-black text-white italic tracking-tighter relative z-10">Ignite the System.</h2><Button className="relative z-10 h-16 px-12 bg-fuchsia-600 hover:bg-white text-black font-black text-xl uppercase tracking-widest rounded-none shadow-[0_0_50px_rgba(217,70,239,0.5)] transition-all">Initialize Deploy</Button></div></div>;
 const SplitHeroDemo = () => <div className="min-h-[80vh] flex flex-col md:flex-row bg-[#121212]"><div className="w-full md:w-1/2 flex items-center justify-center p-12 lg:p-24 border-r border-white/5"><div className="space-y-6 max-w-md"><h1 className="text-5xl font-black text-white leading-tight">Design.<br/>Build.<br/>Ship.</h1><p className="text-zinc-400">The ultimate two-column architecture.</p><Button className="bg-white text-black rounded-full h-12 px-8 font-bold">Get Started</Button></div></div><div className="w-full md:w-1/2 relative bg-zinc-900 min-h-[40vh]"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800" className="absolute inset-0 w-full h-full object-cover opacity-80" alt="" /></div></div>;
 const CreatorBentoDemo = () => <div className="min-h-[80vh] bg-[#0f0f12] flex items-center justify-center p-6"><div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-3xl w-full"><div className="col-span-2 row-span-2 bg-[#18181b] rounded-3xl p-8 border border-white/5 relative overflow-hidden"><div className="w-20 h-20 bg-cyan-500 rounded-full mb-6 overflow-hidden border-2 border-white"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200" className="w-full h-full object-cover"/></div><h3 className="text-3xl font-black text-white">I design interfaces.</h3><p className="text-zinc-400 mt-2">Freelance designer & creator.</p></div><div className="bg-[#18181b] rounded-3xl p-6 border border-white/5 flex items-center justify-center text-white"><Twitter size={32}/></div><div className="bg-[#18181b] rounded-3xl p-6 border border-white/5 flex items-center justify-center text-white"><Instagram size={32}/></div><div className="col-span-2 bg-emerald-900/20 rounded-3xl p-6 border border-emerald-500/20 flex items-center justify-between"><div className="flex items-center gap-4"><Music className="text-emerald-400"/><span className="text-white font-bold">Latest Spotify Playlist</span></div><Play className="text-emerald-400"/></div></div></div>;
+
+// --- NEW 15 DEMO COMPONENTS ---
+const CardTiltDemo = () => (
+  <div className="min-h-[80vh] bg-[#050505] flex items-center justify-center p-6">
+    <div className="w-72 h-96 bg-gradient-to-br from-zinc-800 to-[#0A0B0E] rounded-3xl border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.8)] flex flex-col items-center justify-center transform perspective-1000 rotate-y-12 rotate-x-12 hover:rotate-y-0 hover:rotate-x-0 transition-transform duration-500">
+       <div className="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mb-6"><MousePointer2 className="text-cyan-400" size={32} /></div>
+       <div className="text-white font-black text-2xl tracking-widest uppercase text-center px-4">Interactive<br/><span className="text-cyan-400">3D Tilt</span></div>
+    </div>
+  </div>
+);
+
+const CardGlareDemo = () => (
+  <div className="min-h-[80vh] bg-[#0A0B0E] flex items-center justify-center p-6">
+    <div className="w-72 h-96 relative rounded-3xl border border-white/20 overflow-hidden group cursor-pointer shadow-2xl bg-[#121212]">
+      <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/40 to-transparent opacity-0 group-hover:opacity-100 group-hover:translate-x-full transition-all duration-1000 ease-in-out transform -translate-x-full -skew-x-12" />
+      <div className="p-8 flex flex-col justify-end h-full">
+        <Star className="text-amber-400 mb-2" size={32} />
+        <h3 className="text-2xl font-black text-white uppercase">Holographic Foil</h3>
+        <p className="text-xs text-zinc-500 font-mono mt-2">RARE EDITION</p>
+      </div>
+    </div>
+  </div>
+);
+
+const TextRevealDemo = () => (
+  <div className="min-h-[80vh] bg-black flex items-center justify-center p-12 text-center">
+    <h2 className="text-4xl md:text-6xl font-black text-white uppercase leading-tight tracking-tighter">
+      <span className="opacity-100">Scroll down.</span> <br/>
+      <span className="opacity-50">Watch the text</span> <br/>
+      <span className="opacity-10">illuminate dynamically.</span>
+    </h2>
+  </div>
+);
+
+const TextGradientDemo = () => (
+  <div className="min-h-[80vh] bg-[#050505] flex items-center justify-center p-6 text-center">
+    <h2 className="text-6xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 uppercase tracking-tighter animate-pulse">
+      Fluid Gradient
+    </h2>
+  </div>
+);
+
+const NavSidebarDemo = () => (
+  <div className="min-h-[80vh] bg-[#121212] flex p-6">
+    <div className="w-20 hover:w-64 bg-black border border-white/10 rounded-3xl transition-all duration-300 overflow-hidden flex flex-col py-8 px-4 shadow-2xl">
+      <div className="flex items-center gap-4 text-white px-2 mb-12 cursor-pointer whitespace-nowrap"><Globe size={24} className="shrink-0 text-cyan-400"/> <span className="font-black tracking-widest uppercase">Empire</span></div>
+      <div className="space-y-6">
+        <div className="flex items-center gap-4 text-zinc-500 hover:text-white px-2 cursor-pointer whitespace-nowrap"><LayoutDashboard size={24} className="shrink-0"/> <span className="font-bold">Dashboard</span></div>
+        <div className="flex items-center gap-4 text-zinc-500 hover:text-white px-2 cursor-pointer whitespace-nowrap"><BarChart2 size={24} className="shrink-0"/> <span className="font-bold">Analytics</span></div>
+        <div className="flex items-center gap-4 text-zinc-500 hover:text-white px-2 cursor-pointer whitespace-nowrap"><Users size={24} className="shrink-0"/> <span className="font-bold">Customers</span></div>
+      </div>
+    </div>
+    <div className="flex-1 flex items-center justify-center text-zinc-600 font-mono text-sm uppercase tracking-widest">Hover sidebar to expand</div>
+  </div>
+);
+
+const NavTabsDemo = () => (
+  <div className="min-h-[80vh] bg-[#0A0B0E] flex items-center justify-center p-6">
+    <div className="bg-black border border-white/10 p-2 rounded-full flex gap-2 relative shadow-inner">
+      <div className="absolute top-2 bottom-2 left-2 w-32 bg-white/10 rounded-full transition-all" />
+      <button className="relative z-10 w-32 py-3 text-sm font-black uppercase tracking-widest text-white text-center">Overview</button>
+      <button className="relative z-10 w-32 py-3 text-sm font-black uppercase tracking-widest text-zinc-500 hover:text-zinc-300 text-center">Settings</button>
+      <button className="relative z-10 w-32 py-3 text-sm font-black uppercase tracking-widest text-zinc-500 hover:text-zinc-300 text-center">Billing</button>
+    </div>
+  </div>
+);
+
+const BgParticlesDemo = () => (
+  <div className="min-h-[80vh] bg-[#050505] flex items-center justify-center p-6 relative overflow-hidden">
+    <div className="absolute w-2 h-2 bg-cyan-400 rounded-full top-1/4 left-1/4 blur-sm animate-pulse" />
+    <div className="absolute w-3 h-3 bg-purple-500 rounded-full top-3/4 left-1/2 blur-sm animate-bounce" />
+    <div className="absolute w-1 h-1 bg-white rounded-full top-1/3 right-1/4 blur-sm animate-ping" />
+    <h2 className="text-5xl font-black text-white relative z-10 uppercase tracking-tighter">Particle Field</h2>
+  </div>
+);
+
+const BgGridDemo = () => (
+  <div className="min-h-[80vh] bg-black flex flex-col items-center justify-center relative overflow-hidden">
+    <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:40px_40px] [transform:perspective(500px)_rotateX(60deg)] origin-bottom" />
+    <div className="absolute inset-0 bg-gradient-to-t from-transparent to-black" />
+    <h2 className="text-6xl font-black text-cyan-400 relative z-10 uppercase tracking-[-2px] italic drop-shadow-[0_0_15px_rgba(34,211,238,0.5)]">Retro Grid</h2>
+  </div>
+);
+
+const BtnMagneticDemo = () => (
+  <div className="min-h-[80vh] bg-[#121212] flex items-center justify-center p-6">
+    <button className="w-48 h-48 bg-emerald-500 rounded-full font-black text-black uppercase tracking-widest text-lg hover:scale-110 transition-transform shadow-[0_0_40px_rgba(16,185,129,0.3)]">
+      Hover Me
+    </button>
+  </div>
+);
+
+const BtnSwipeDemo = () => (
+  <div className="min-h-[80vh] bg-[#0A0B0E] flex items-center justify-center p-6">
+    <div className="w-full max-w-sm bg-black border border-white/10 rounded-full h-20 p-2 flex items-center relative overflow-hidden shadow-inner cursor-pointer group">
+      <div className="text-zinc-500 font-black uppercase tracking-widest w-full text-center absolute z-0 group-hover:text-emerald-500 transition-colors">Swipe to Pay</div>
+      <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center relative z-10 shadow-md group-hover:translate-x-[calc(100%+14rem)] transition-transform duration-500">
+        <ArrowRight size={24} className="text-black" />
+      </div>
+    </div>
+  </div>
+);
+
+const ChartAnimatedDemo = () => (
+  <div className="min-h-[80vh] bg-[#050505] flex items-end justify-center p-12 gap-4">
+    <div className="w-16 bg-purple-500/20 border border-purple-500/50 rounded-t-xl h-32 hover:bg-purple-500 transition-colors" />
+    <div className="w-16 bg-cyan-500/20 border border-cyan-500/50 rounded-t-xl h-64 hover:bg-cyan-500 transition-colors" />
+    <div className="w-16 bg-emerald-500/20 border border-emerald-500/50 rounded-t-xl h-48 hover:bg-emerald-500 transition-colors" />
+    <div className="w-16 bg-pink-500/20 border border-pink-500/50 rounded-t-xl h-80 hover:bg-pink-500 transition-colors" />
+  </div>
+);
+
+const TimelineHorizDemo = () => (
+  <div className="min-h-[80vh] bg-[#121212] flex items-center justify-center p-6 overflow-hidden">
+    <div className="w-full max-w-4xl relative flex items-center">
+      <div className="absolute left-0 right-0 h-1 bg-white/10" />
+      <div className="flex justify-between w-full relative z-10">
+        {[2023, 2024, 2025, 2026].map((yr, i) => (
+          <div key={yr} className="flex flex-col items-center cursor-pointer group">
+            <div className={cn("w-6 h-6 rounded-full border-4 mb-4 transition-colors", i===3 ? "bg-black border-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.5)]" : "bg-black border-zinc-600 group-hover:border-zinc-400")} />
+            <div className={cn("font-mono font-black text-sm", i===3 ? "text-cyan-400" : "text-zinc-500")}>{yr}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+);
+
+const ModalBlurDemo = () => (
+  <div className="min-h-[80vh] bg-[url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800')] bg-cover bg-center flex items-end justify-center p-6">
+    <div className="w-full max-w-xl bg-black/60 backdrop-blur-2xl border border-white/20 p-8 rounded-t-[3rem] shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
+      <div className="w-16 h-1 bg-white/20 rounded-full mx-auto mb-8" />
+      <h3 className="text-3xl font-black text-white uppercase tracking-tight mb-4">Blur Drawer</h3>
+      <p className="text-zinc-400 font-medium">Perfect for mobile-first bottom sheets and menus.</p>
+    </div>
+  </div>
+);
+
+const ToastStackDemo = () => (
+  <div className="min-h-[80vh] bg-[#0A0B0E] flex flex-col items-center justify-end p-6 pb-20 relative overflow-hidden">
+    <div className="absolute flex flex-col gap-3 bottom-12 right-12 w-80">
+      <div className="bg-[#121212] border border-white/10 p-4 rounded-2xl shadow-xl flex items-center gap-4 scale-95 translate-y-4 opacity-50"><BellRing className="text-zinc-500" size={20}/> <div className="text-zinc-400 text-sm font-bold">New subscriber</div></div>
+      <div className="bg-[#121212] border border-white/10 p-4 rounded-2xl shadow-xl flex items-center gap-4 scale-100 translate-y-2 opacity-80"><BellRing className="text-cyan-500" size={20}/> <div className="text-white text-sm font-bold">Payment received</div></div>
+      <div className="bg-[#181818] border border-emerald-500/50 p-4 rounded-2xl shadow-[0_10px_30px_rgba(16,185,129,0.2)] flex items-center gap-4"><CheckCircle2 className="text-emerald-400" size={20}/> <div className="text-emerald-50 text-sm font-bold">Empire Node Deployed</div></div>
+    </div>
+  </div>
+);
+
+const CartDrawerDemo = () => (
+  <div className="min-h-[80vh] bg-black flex justify-end">
+    <div className="w-full max-w-sm bg-[#121212] border-l border-white/10 h-full p-8 shadow-[-20px_0_50px_rgba(0,0,0,0.5)] flex flex-col">
+      <div className="flex justify-between items-center mb-12 border-b border-white/5 pb-6">
+        <h3 className="text-2xl font-black text-white uppercase flex items-center gap-3"><ShoppingCart size={24}/> Cart</h3>
+        <XIcon className="text-zinc-500" size={24}/>
+      </div>
+      <div className="flex-1 space-y-6">
+        <div className="flex gap-4 items-center">
+          <div className="w-16 h-16 bg-black border border-white/10 rounded-xl" />
+          <div><div className="text-white font-bold uppercase">SaaS Protocol</div><div className="text-cyan-400 font-mono text-sm mt-1">₹499</div></div>
+        </div>
+      </div>
+      <div className="pt-6 border-t border-white/5 mt-auto space-y-6">
+        <div className="flex justify-between text-white font-black text-xl uppercase"><span>Total</span><span>₹499</span></div>
+        <Button className="w-full bg-white text-black h-14 rounded-xl font-black uppercase tracking-widest text-xs">Checkout</Button>
+      </div>
+    </div>
+  </div>
+);
 
 // ============================================================================
 // 3. MAIN EXPORT: UILibrary Component
@@ -308,6 +512,24 @@ export default function UILibrary({ onInspect, selectedItemId }: UILibraryProps)
       case "ui_cta_neon": return <NeonCTADemo />;
       case "ui_hero_split": return <SplitHeroDemo />;
       case "ui_creator_bento": return <CreatorBentoDemo />;
+      
+      // --- NEW 15 DEMOS ---
+      case "ui_card_3d_tilt": return <CardTiltDemo />;
+      case "ui_card_glare": return <CardGlareDemo />;
+      case "ui_text_reveal": return <TextRevealDemo />;
+      case "ui_text_gradient": return <TextGradientDemo />;
+      case "ui_nav_sidebar": return <NavSidebarDemo />;
+      case "ui_nav_tabs": return <NavTabsDemo />;
+      case "ui_bg_particles": return <BgParticlesDemo />;
+      case "ui_bg_grid": return <BgGridDemo />;
+      case "ui_btn_magnetic": return <BtnMagneticDemo />;
+      case "ui_btn_swipe": return <BtnSwipeDemo />;
+      case "ui_chart_animated": return <ChartAnimatedDemo />;
+      case "ui_timeline_horiz": return <TimelineHorizDemo />;
+      case "ui_modal_blur": return <ModalBlurDemo />;
+      case "ui_toast_stack": return <ToastStackDemo />;
+      case "ui_cart_drawer": return <CartDrawerDemo />;
+
       // Mapping placeholders for others to ensure it runs
       default: return <div className="h-[80vh] flex flex-col items-center justify-center bg-black text-zinc-500 font-mono text-sm border-2 border-dashed border-white/10 rounded-3xl"><Component size={48} className="mb-4 opacity-50"/><div>Preview Loading Component ID: {activeDemo}</div></div>;
     }
@@ -357,7 +579,6 @@ export default function UILibrary({ onInspect, selectedItemId }: UILibraryProps)
         </div>
       </div>
 
-      {/* Grouping by Category visually could be done here, but simple grid is better for browsing */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {UI_COMPONENTS.map((comp) => (
           <div 

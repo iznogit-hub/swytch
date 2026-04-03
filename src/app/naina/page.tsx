@@ -10,16 +10,11 @@ import {
   Layout, Zap, Sparkles, Skull, Volume2, VolumeX,
   PlayCircle, Radar, Fingerprint, Globe, Database,
   Lock, Crosshair, Network,
-  AlertTriangle,
-  ChevronRight,
-  Flame,
-  Radio,
-  Verified,
-  Crown,
-  Users,
-  ArrowRight,
-  ShoppingCart,
-  Eye
+  AlertTriangle, ChevronRight, Flame, Radio,
+  Verified, Crown, Users, ArrowRight, ShoppingCart, Eye,
+  Phone, TargetIcon, Smartphone, Cpu,
+  BookOpen,
+  TrendingUp
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -27,19 +22,25 @@ import { HeroTicker, ClientLoginButton } from "@/components/landing-client";
 import { HackerText } from "@/components/ui/hacker-text";
 import { TransitionLink } from "@/components/ui/transition-link";
 
-// Niche Data integrated directly for the Storefront
-import { NICHE_DATA } from "@/lib/niche-data"; 
-
 // Register GSAP Plugin
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-// Helper to calculate the 20% discount on ₹19,999 items
-const getDiscountedPrice = (price: number) => {
-  if (price === 19999) return 15999; 
-  return price;
-};
+const SUPPORT_PHONE = "+919638812047";
+
+// --- STATIC ASSET MAPPINGS FOR BLAZING FAST LOAD TIMES ---
+const SHOWCASE_ARCHITECTURES = [
+  { id: "clothing", title: "Streetwear Brand", category: "E-Commerce", image: "/images/sectors/clothing.png", price: 499 },
+  { id: "saas", title: "SaaS Startup", category: "Tech", image: "/images/sectors/saas.png", price: 499 },
+  { id: "tech", title: "Agency Portfolio", category: "B2B", image: "/images/sectors/tech.png", price: 499 },
+  { id: "fitness", title: "Fitness Coach", category: "Local Business", image: "/images/sectors/fitness.png", price: 499 },
+];
+
+const TOP_PLAYBOOKS = [
+  { id: "ig-algo", title: "IG Viral Blueprint", category: "Social Growth", price: "₹49", icon: TrendingUp, color: "text-purple-500", bg: "bg-purple-500/10", border: "border-purple-500/20", glow: "shadow-purple-500", desc: "Reels algorithm ko hack karein aur Explore page par dominate karein." },
+  { id: "local-cafe", title: "Cafe SaaS Setup", category: "Local Business", price: "₹49", icon: Smartphone, color: "text-emerald-500", bg: "bg-emerald-500/10", border: "border-emerald-500/20", glow: "shadow-emerald-500", desc: "Local cafes ke liye WhatsApp loyalty programs banayein aur retainers lein." },
+];
 
 // ────────────────────────────────────────────────
 // ENHANCED CINEMATIC VIDEO COMPONENT
@@ -132,11 +133,22 @@ export default function Home() {
         glitch && "invert hue-rotate-180"
     )}>
       
-      {/* 🌐 GLOBAL OVERLAYS (Cyberpunk/Noise Vibe) */}
+      {/* ─── STICKY CALL INTENT (FLOATING ACTION BUTTON) ─── */}
+      <a 
+        href={`tel:${SUPPORT_PHONE}`} 
+        className="fixed bottom-6 right-6 z-[100] bg-cyan-500 text-black p-4 rounded-full shadow-[0_0_30px_rgba(34,211,238,0.5)] flex items-center justify-center hover:scale-110 active:scale-95 transition-all group border border-cyan-400"
+        title="Call for Setup Help"
+      >
+        <Phone size={24} className="group-hover:animate-bounce" />
+        <span className="absolute right-full mr-4 bg-black/80 backdrop-blur-md text-white text-xs font-black uppercase tracking-widest px-4 py-2 rounded-full border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
+          Call An Advisor
+        </span>
+      </a>
+
+      {/* 🌐 GLOBAL OVERLAYS */}
       <div className="fixed inset-0 pointer-events-none z-0">
          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/80" />
          <div className="absolute top-1/4 -left-1/4 w-[800px] h-[800px] bg-cyan-600/10 blur-[120px] rounded-full mix-blend-screen" />
-         <div className="absolute bottom-1/4 -right-1/4 w-[600px] h-[600px] bg-blue-600/10 blur-[100px] rounded-full mix-blend-screen" />
          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
       </div>
       
@@ -168,26 +180,26 @@ export default function Home() {
 
         <div className="relative z-10 w-full max-w-7xl text-center px-4 mt-10 md:mt-0">
           <div className="flex items-center justify-center gap-3 px-5 py-1.5 border border-cyan-500/50 bg-cyan-950/30 w-fit mx-auto mb-8 rounded-full backdrop-blur-md shadow-[0_0_20px_rgba(6,182,212,0.3)]">
-            <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-pulse" />
-            <span className="font-mono text-[10px] md:text-xs tracking-[0.3em] text-cyan-300 uppercase font-black">Only 100 Slots Remaining</span>
+            <Crown size={14} className="text-amber-400" />
+            <span className="font-mono text-[10px] md:text-xs tracking-[0.3em] text-cyan-300 uppercase font-black">MISSION: FINANCIAL FREEDOM</span>
           </div>
 
-          <h1 className="hero-title text-6xl sm:text-8xl md:text-[11rem] font-black italic leading-[0.8] tracking-tighter uppercase font-orbitron relative mb-8">
-            <span className="text-white block drop-shadow-2xl">BUILD YOUR</span>
-            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white to-cyan-700 drop-shadow-[0_0_60px_rgba(6,182,212,0.4)] block">EMPIRE</span>
+          <h1 className="hero-title text-5xl sm:text-7xl md:text-[9rem] font-black italic leading-[0.85] tracking-tighter uppercase font-orbitron relative mb-8">
+            <span className="text-white block drop-shadow-2xl">APNA BUSINESS</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white to-cyan-700 drop-shadow-[0_0_60px_rgba(6,182,212,0.4)] block">ONLINE LAO.</span>
           </h1>
 
           <div className="space-y-6 mb-12">
             <p className="text-xl sm:text-2xl md:text-4xl font-black italic uppercase tracking-[0.15em] text-white drop-shadow-md px-2">
-              The Link-In-Bio is <span className="text-cyan-600 line-through decoration-white">Dead</span>. <br className="hidden sm:block"/> <span className="text-cyan-400">Stand out as a Founder.</span>
+              PEHLA <span className="text-cyan-400">₹10K</span> KAMAO.
             </p>
             <p className="text-xs sm:text-sm md:text-base font-mono text-cyan-100/60 uppercase tracking-widest leading-relaxed max-w-3xl mx-auto border-l-2 border-cyan-500/50 pl-6 bg-gradient-to-r from-cyan-950/40 to-transparent py-4 text-left backdrop-blur-sm">
-              Stop renting space on standard platforms. We build high-end, custom websites for creators and brands. Join our network and dominate your market.
+              Local shop ho ya freelance hustle, apna digital empire banao. Premium websites, proven marketing playbooks, and direct developer support starting at just <strong className="text-white">₹499</strong>.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full px-4">
-            <ClientLoginButton label="INITIALIZE LINK" className="relative group h-16 px-12 text-sm bg-cyan-600 hover:bg-cyan-500 text-black font-black tracking-[0.2em] shadow-[0_0_40px_rgba(6,182,212,0.5)] transition-all uppercase rounded-xl w-full sm:w-auto overflow-hidden">
+            <ClientLoginButton label="START BUILDING" className="relative group h-16 px-12 text-sm bg-cyan-600 hover:bg-cyan-500 text-black font-black tracking-[0.2em] shadow-[0_0_40px_rgba(6,182,212,0.5)] transition-all uppercase rounded-xl w-full sm:w-auto overflow-hidden">
                 <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.3)_50%,transparent_75%)] bg-[length:250%_250%] animate-[shimmer_2s_infinite]" />
             </ClientLoginButton>
             <Link href="#intel" className="h-16 px-10 flex items-center justify-center border-2 border-cyan-500/30 hover:border-cyan-400 bg-black/60 backdrop-blur-xl text-cyan-400 hover:text-white text-xs font-black uppercase tracking-[0.2em] rounded-xl transition-all w-full sm:w-auto group shadow-[0_0_20px_rgba(6,182,212,0.1)]">
@@ -197,6 +209,21 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ─── SOCIAL PROOF MARQUEE ─── */}
+      <div className="border-b border-cyan-500/20 bg-[#0A0B0E] py-4 overflow-hidden flex whitespace-nowrap relative z-20">
+        <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#0A0B0E] to-transparent z-10" />
+        <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#0A0B0E] to-transparent z-10" />
+        
+        <div className="animate-marquee flex items-center gap-8 text-[10px] font-mono font-black uppercase tracking-widest text-cyan-500/70">
+          <span className="flex items-center gap-2 text-emerald-400"><CheckCircle2 size={14}/> Aman made ₹12k selling thrift clothes</span> • 
+          <span className="flex items-center gap-2"><Globe size={14}/> 14,202 Active Empires</span> • 
+          <span className="flex items-center gap-2 text-cyan-400"><CheckCircle2 size={14}/> Priya closed 3 cafe retainers</span> • 
+          <span className="flex items-center gap-2"><TrendingUp size={14}/> Over ₹2M Generated by users</span> • 
+          <span className="flex items-center gap-2 text-emerald-400"><CheckCircle2 size={14}/> Aman made ₹12k selling thrift clothes</span> • 
+          <span className="flex items-center gap-2"><Globe size={14}/> 14,202 Active Empires</span>
+        </div>
+      </div>
+
       {/* ─── CHAPTER 1: THE MANIFESTO ─── */}
       <section id="intel" className="relative py-24 md:py-32 bg-transparent border-b border-cyan-500/20 px-4 md:px-8 overflow-hidden z-10">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -205,7 +232,7 @@ export default function Home() {
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-cyan-950/50 border border-cyan-500/50 rounded-md text-[10px] font-mono text-cyan-400 uppercase tracking-widest backdrop-blur-md">
               <Terminal size={12}/> Module 01
             </div>
-            <h2 className="text-5xl sm:text-6xl md:text-8xl font-black italic uppercase text-white font-orbitron leading-[0.85] tracking-tighter">Complete <span className="text-cyan-500">Control</span>. <br/> Zero Limits.</h2>
+            <h2 className="text-5xl sm:text-6xl md:text-8xl font-black italic uppercase text-white font-orbitron leading-[0.85] tracking-tighter">Design. <span className="text-cyan-500">Build.</span> <br/> Dominate.</h2>
             
             <div className="space-y-4 font-mono">
               <div className="bg-black/60 backdrop-blur-xl p-6 border border-cyan-500/20 hover:border-cyan-400 transition-all duration-300 rounded-2xl group shadow-[0_0_30px_rgba(6,182,212,0.1)] hover:shadow-[0_0_40px_rgba(6,182,212,0.25)] relative overflow-hidden">
@@ -218,16 +245,16 @@ export default function Home() {
               <div className="bg-black/60 backdrop-blur-xl p-6 border border-cyan-500/20 hover:border-cyan-400 transition-all duration-300 rounded-2xl group shadow-[0_0_30px_rgba(6,182,212,0.1)] hover:shadow-[0_0_40px_rgba(6,182,212,0.25)] relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 <h3 className="text-white font-black text-sm uppercase tracking-widest mb-2 flex items-center gap-3 relative z-10">
-                  <Layout size={18} className="text-cyan-400 group-hover:scale-110 transition-transform"/> 02. Custom Designs
+                  <Layout size={18} className="text-cyan-400 group-hover:scale-110 transition-transform"/> 02. Conversion Focused
                 </h3>
-                <p className="text-neutral-400 text-xs leading-relaxed pl-7 relative z-10 uppercase tracking-wider">A creator's page needs a different vibe than a software tool. Every website is perfectly designed for your specific audience, building instant trust.</p>
+                <p className="text-neutral-400 text-xs leading-relaxed pl-7 relative z-10 uppercase tracking-wider">Stop renting space on Instagram. Every architecture is perfectly designed to convert your specific audience into paying customers.</p>
               </div>
               <div className="bg-black/60 backdrop-blur-xl p-6 border border-cyan-500/20 hover:border-cyan-400 transition-all duration-300 rounded-2xl group shadow-[0_0_30px_rgba(6,182,212,0.1)] hover:shadow-[0_0_40px_rgba(6,182,212,0.25)] relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 <h3 className="text-white font-black text-sm uppercase tracking-widest mb-2 flex items-center gap-3 relative z-10">
-                  <Zap size={18} className="text-cyan-400 group-hover:scale-110 transition-transform"/> 03. We Handle the Launch
+                  <Zap size={18} className="text-cyan-400 group-hover:scale-110 transition-transform"/> 03. We Handle the Tech
                 </h3>
-                <p className="text-neutral-400 text-xs leading-relaxed pl-7 relative z-10 uppercase tracking-wider">No technical skills needed. Just give us your brand details in the dashboard, and our team handles domain linking, hosting, and making your site live.</p>
+                <p className="text-neutral-400 text-xs leading-relaxed pl-7 relative z-10 uppercase tracking-wider">No coding skills needed. Just give us your brand details in the dashboard, and our team handles hosting and making your site live.</p>
               </div>
             </div>
           </div>
@@ -243,44 +270,42 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── CHAPTER 2: THE SYNDICATE ECOSYSTEM ─── */}
+      {/* ─── CHAPTER 2: THE ECOSYSTEM ─── */}
       <section className="relative py-24 md:py-32 bg-transparent border-b border-cyan-500/20 px-4 md:px-8 overflow-hidden z-10">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_20px_rgba(6,182,212,1)]" />
         
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-16 md:mb-24 chapter-reveal">
-            <HackerText text="THE EXCLUSIVE NETWORK" className="text-4xl md:text-6xl font-black italic uppercase text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-400 font-orbitron mb-4 drop-shadow-lg" />
+            <HackerText text="THE HUSTLER TOOLKIT" className="text-4xl md:text-6xl font-black italic uppercase text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-400 font-orbitron mb-4 drop-shadow-lg" />
             <p className="text-cyan-200/60 font-mono text-xs md:text-sm uppercase tracking-[0.2em] max-w-2xl mx-auto text-center border-b border-cyan-500/30 pb-4 inline-block">
               Buying a website gives you lifetime access to our private tools.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Feature 1: Global Comms */}
             <div className="bg-black/60 backdrop-blur-xl border border-cyan-500/20 rounded-3xl p-8 flex flex-col hover:border-cyan-400 transition-all duration-500 chapter-reveal group shadow-[0_0_30px_rgba(6,182,212,0.1)] hover:shadow-[0_0_50px_rgba(6,182,212,0.2)]">
               <div className="w-14 h-14 bg-cyan-950/50 border border-cyan-500/50 rounded-2xl flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(6,182,212,0.3)]">
-                <Network size={24} className="text-cyan-400" />
+                <Users size={24} className="text-cyan-400" />
               </div>
-              <h3 className="text-xl font-black text-white uppercase tracking-wider mb-3 italic">Live Member Chat</h3>
+              <h3 className="text-xl font-black text-white uppercase tracking-wider mb-3 italic">Founders Network</h3>
               <p className="text-xs font-mono text-neutral-400 leading-relaxed mb-8 flex-1 uppercase tracking-wider">
                 Access our private global feed. Plan collaborations, share industry tips, and send Network Credits (CR) directly to other founders.
               </p>
               <div className="h-32 bg-black border border-cyan-500/30 rounded-xl p-4 relative overflow-hidden shadow-inner">
                 <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent z-10" />
                 <div className="space-y-3 font-mono text-[9px] opacity-90">
-                   <div className="text-cyan-400 drop-shadow-[0_0_5px_rgba(34,211,238,0.5)]">&gt; USER_01: Anyone working on an e-commerce brand?</div>
-                   <div className="text-white/70">&gt; ADMIN: Launching the new store template now.</div>
-                   <div className="text-emerald-400 font-bold drop-shadow-[0_0_5px_rgba(16,185,129,0.5)]">&gt; SYSTEM: 500 CR transferred successfully.</div>
+                   <div className="text-cyan-400 drop-shadow-[0_0_5px_rgba(34,211,238,0.5)]">&gt; AMAN_12: Anyone working on an e-commerce brand?</div>
+                   <div className="text-white/70">&gt; ADMIN: Launching the new streetwear template now.</div>
+                   <div className="text-emerald-400 font-bold drop-shadow-[0_0_5px_rgba(16,185,129,0.5)]">&gt; SYSTEM: ₹10k milestone reached by USER_99.</div>
                 </div>
               </div>
             </div>
 
-            {/* Feature 2: Threat Scanner */}
             <div className="bg-black/60 backdrop-blur-xl border border-cyan-500/20 rounded-3xl p-8 flex flex-col hover:border-blue-500/50 transition-all duration-500 chapter-reveal group mt-0 lg:mt-8 shadow-[0_0_30px_rgba(59,130,246,0.1)] hover:shadow-[0_0_50px_rgba(59,130,246,0.2)]">
               <div className="w-14 h-14 bg-blue-950/50 border border-blue-500/50 rounded-2xl flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(59,130,246,0.3)]">
                 <Crosshair size={24} className="text-blue-400" />
               </div>
-              <h3 className="text-xl font-black text-white uppercase tracking-wider mb-3 italic">Competitor Speed Test</h3>
+              <h3 className="text-xl font-black text-white uppercase tracking-wider mb-3 italic">Competitor Takedown</h3>
               <p className="text-xs font-mono text-neutral-400 leading-relaxed mb-8 flex-1 uppercase tracking-wider">
                 Run our scanner on competitor websites. Find their weak spots, slow loading times, and outdated technology.
               </p>
@@ -293,21 +318,20 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Feature 3: Dossier */}
             <div className="bg-black/60 backdrop-blur-xl border border-cyan-500/20 rounded-3xl p-8 flex flex-col hover:border-cyan-400 transition-all duration-500 chapter-reveal group shadow-[0_0_30px_rgba(6,182,212,0.1)] hover:shadow-[0_0_50px_rgba(6,182,212,0.2)]">
               <div className="w-14 h-14 bg-cyan-950/50 border border-cyan-500/50 rounded-2xl flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(6,182,212,0.3)]">
-                <Fingerprint size={24} className="text-cyan-400" />
+                <Layout size={24} className="text-cyan-400" />
               </div>
-              <h3 className="text-xl font-black text-white uppercase tracking-wider mb-3 italic">User Profile & Avatars</h3>
+              <h3 className="text-xl font-black text-white uppercase tracking-wider mb-3 italic">Empire Dashboard</h3>
               <p className="text-xs font-mono text-neutral-400 leading-relaxed mb-8 flex-1 uppercase tracking-wider">
-                Customize your profile dashboard. Spend earned credits in our store to unlock rare and premium avatar skins.
+                Customize your profile dashboard. Manage your deployed nodes, inject new UI components, and chat directly with developers.
               </p>
               <div className="h-32 flex gap-3 overflow-hidden opacity-80 group-hover:opacity-100 transition-opacity">
-                 <div className="w-20 h-full bg-black border-2 border-cyan-400 rounded-lg shrink-0 relative overflow-hidden shadow-[0_0_15px_rgba(34,211,238,0.4)]">
-                   <Image src="/avatars/boss_1.jpg" alt="Avatar" fill className="object-cover" />
-                 </div>
-                 <div className="w-20 h-full bg-black border border-white/20 rounded-lg shrink-0 relative overflow-hidden grayscale">
-                   <Image src="/avatars/cyber_1.jpg" alt="Avatar" fill className="object-cover opacity-50" />
+                 <div className="w-full h-full bg-black border-2 border-cyan-400 rounded-lg relative overflow-hidden shadow-[0_0_15px_rgba(34,211,238,0.4)]">
+                   <Image src="/images/dashboard-bg.jpg" alt="Dashboard" fill className="object-cover opacity-60 mix-blend-screen" />
+                   <div className="absolute inset-0 flex items-center justify-center">
+                     <Lock size={24} className="text-cyan-400" />
+                   </div>
                  </div>
               </div>
             </div>
@@ -315,7 +339,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── CHAPTER 3: THE ARMORY (STOREFRONT) ─── */}
+      {/* ─── CHAPTER 3: THE ARMORY (ARCHITECTURES) ─── */}
       <section className="relative w-full bg-transparent overflow-hidden border-b border-cyan-500/20 py-24 md:py-32 px-4 md:px-8 z-10">
         <div className="relative z-10 w-full max-w-7xl mx-auto">
           <div className="mb-16 chapter-reveal flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -324,71 +348,52 @@ export default function Home() {
                 <Database size={12}/> Module 02
               </div>
               <h2 className="text-5xl sm:text-6xl md:text-8xl font-black italic uppercase text-white font-orbitron mb-2 tracking-tighter">Matrix <span className="text-cyan-500">Registry</span></h2>
-              <p className="text-cyan-100/60 font-mono text-xs md:text-sm tracking-widest uppercase text-left">Choose your starting architecture. Limited nodes available.</p>
+              <p className="text-cyan-100/60 font-mono text-xs md:text-sm tracking-widest uppercase text-left">Choose your starting architecture. Base price ₹499.</p>
             </div>
             <div className="bg-cyan-950/30 border border-cyan-500/50 px-5 py-3 rounded-xl text-xs font-mono text-cyan-400 uppercase tracking-widest flex items-center gap-2 backdrop-blur-md shadow-[0_0_15px_rgba(6,182,212,0.2)]">
               <Lock size={14} /> Encrypted Access Only
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
-            {Object.entries(NICHE_DATA).map(([nicheId, niche]: [string, any], i) => {
-              const Icon = niche.icon;
-              const isDiscounted = niche.basePrice === 19999;
-              const currentPrice = getDiscountedPrice(niche.basePrice);
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {SHOWCASE_ARCHITECTURES.map((niche, i) => {
+              const rarity = i % 3 === 0 ? "LEGENDARY" : i % 2 === 0 ? "EPIC" : "RARE";
+              const rarityColor = rarity === "LEGENDARY" ? "text-amber-400 bg-amber-400/10 border-amber-400/30" : rarity === "EPIC" ? "text-purple-400 bg-purple-400/10 border-purple-400/30" : "text-cyan-400 bg-cyan-400/10 border-cyan-400/30";
 
               return (
                 <div key={i} className={`w-full bg-black/60 backdrop-blur-xl border border-cyan-500/30 rounded-[2.5rem] flex flex-col group hover:border-cyan-400 transition-all duration-500 relative overflow-hidden shadow-[0_0_30px_rgba(6,182,212,0.15)] hover:shadow-[0_0_60px_rgba(6,182,212,0.3)] chapter-reveal`}>
                   
-                  {/* 🟢 16:9 VIDEO CONTAINER */}
+                  {/* SPEED OPTIMIZATION: High-res images instead of video */}
                   <div className="relative w-full aspect-video overflow-hidden border-b border-cyan-500/20 shrink-0 bg-black">
-                    <video 
-                      src={niche.videoSrc} 
-                      autoPlay 
-                      loop 
-                      muted 
-                      playsInline
+                    <img 
+                      src={niche.image} 
+                      alt={niche.title}
                       className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 opacity-70 group-hover:opacity-100 mix-blend-screen"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
                     
-                    {isDiscounted && (
-                      <div className="absolute top-6 right-6 bg-cyan-600 text-black text-[10px] font-black px-4 py-2 rounded-lg uppercase tracking-widest shadow-[0_0_20px_rgba(6,182,212,0.6)] flex items-center gap-2 z-30 animate-pulse">
-                        <Zap size={14} /> FLASH OVERRIDE
-                      </div>
-                    )}
-
-                    <div className={`absolute top-6 left-6 p-4 rounded-2xl bg-black/80 backdrop-blur-xl border border-cyan-500/50 text-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.4)]`}>
-                      <Icon size={28} />
+                    <div className={cn("absolute top-4 right-4 text-[9px] font-black uppercase px-3 py-1 rounded-3xl backdrop-blur-md border shadow-lg z-20", rarityColor)}>
+                      {rarity}
                     </div>
 
-                    <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end z-20">
-                       <span className="bg-cyan-950/80 backdrop-blur-md px-3 py-1.5 rounded text-[9px] font-mono text-cyan-300 uppercase tracking-widest border border-cyan-500/40">Sector: {niche.category.split('/')[0]}</span>
+                    <div className="absolute bottom-4 left-4 right-4 flex justify-between items-end z-20">
+                       <span className="bg-cyan-950/80 backdrop-blur-md px-3 py-1.5 rounded text-[9px] font-mono text-cyan-300 uppercase tracking-widest border border-cyan-500/40">{niche.category}</span>
                        <div className="text-right">
-                          <div className="text-[10px] font-mono text-cyan-500/70 uppercase tracking-widest leading-none mb-1">Acquisition Cost</div>
-                          <div className="text-3xl font-black italic text-white leading-none drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">₹{currentPrice.toLocaleString()}</div>
+                          <div className="text-3xl font-black italic text-white leading-none drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">₹{niche.price}</div>
                        </div>
                     </div>
                   </div>
 
-                  {/* Content Body */}
-                  <div className="p-8 flex-1 flex flex-col relative z-10">
+                  <div className="p-6 flex-1 flex flex-col relative z-10">
                     <div className="mb-4">
-                      <h4 className="text-3xl md:text-4xl font-black italic uppercase text-white tracking-tighter leading-none mb-2">{niche.label}</h4>
-                      <p className="text-xs font-mono text-neutral-400 leading-relaxed line-clamp-2 uppercase tracking-wider">{niche.description}</p>
+                      <h4 className="text-2xl font-black italic uppercase text-white tracking-tighter leading-none mb-2">{niche.title}</h4>
                     </div>
                     
-                    <div className="grid grid-cols-2 gap-4 mt-auto pt-6 border-t border-cyan-500/20">
-                      <Link 
-                        href={`/niche/${nicheId}/demo`}
-                        className="flex items-center justify-center gap-3 h-14 bg-white/5 hover:bg-white/10 backdrop-blur-md text-white border border-white/10 hover:border-cyan-500/50 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all"
-                      >
-                        <PlayCircle size={18} className="text-cyan-400" /> DATA STREAM
-                      </Link>
+                    <div className="mt-auto pt-6 border-t border-cyan-500/20">
                       <ClientLoginButton 
                         label="ACQUIRE NOW" 
                         variant="outline" 
-                        className="h-14 text-[10px] border-cyan-500/50 text-cyan-400 hover:bg-cyan-600 hover:text-black hover:border-cyan-600 rounded-xl font-black tracking-widest transition-all shadow-[0_0_15px_rgba(6,182,212,0.2)]" 
+                        className="w-full h-12 text-[10px] border-cyan-500/50 text-cyan-400 hover:bg-cyan-600 hover:text-black hover:border-cyan-600 rounded-xl font-black tracking-widest transition-all shadow-[0_0_15px_rgba(6,182,212,0.2)]" 
                       />
                     </div>
                   </div>
@@ -399,68 +404,42 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── CHAPTER 4: ELITE SYNDICATE NODES ─── */}
-      <section className="relative py-24 md:py-32 bg-transparent border-b border-cyan-500/20 px-4 md:px-8 overflow-hidden z-10">
+      {/* ─── CHAPTER 4: PLAYBOOKS (VAULT) ─── */}
+      <section id="playbooks" className="relative py-24 md:py-32 bg-transparent border-b border-cyan-500/20 px-4 md:px-8 overflow-hidden z-10">
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-16 md:mb-24 chapter-reveal">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-cyan-950/50 border border-cyan-500/50 rounded-md text-[10px] font-mono text-cyan-400 uppercase tracking-widest mb-4 backdrop-blur-md">
-              <Crown size={12}/> Module 03
+              <BookOpen size={12}/> Module 03
             </div>
-            <HackerText text="ELITE SYNDICATE NODES" className="text-4xl md:text-6xl font-black italic uppercase text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-400 font-orbitron mb-4 drop-shadow-lg" />
+            <HackerText text="STRATEGY PLAYBOOKS" className="text-4xl md:text-6xl font-black italic uppercase text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-400 font-orbitron mb-4 drop-shadow-lg" />
             <p className="text-cyan-200/60 font-mono text-xs md:text-sm uppercase tracking-[0.2em] max-w-2xl mx-auto text-center border-b border-cyan-500/30 pb-4 inline-block">
-              Witness the architecture utilized by top network warlords.
+              Sirf website mat banao, use market karna seekho.
             </p>
           </div>
 
-          <div className="bg-black/60 backdrop-blur-xl border border-cyan-500/30 rounded-[3rem] p-8 md:p-12 shadow-[0_0_50px_rgba(6,182,212,0.15)] relative overflow-hidden chapter-reveal group">
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-pink-600/10 blur-[100px] rounded-full pointer-events-none transition-opacity group-hover:bg-pink-600/20" />
-            
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
-                {/* Visual Side */}
-                <div className="relative aspect-square md:aspect-video lg:aspect-square rounded-[2rem] overflow-hidden border-2 border-pink-500/30 shadow-[0_0_30px_rgba(236,72,153,0.2)]">
-                    <div className="absolute inset-0 bg-neutral-950">
-                        <video src="/videos/naina.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover opacity-60 mix-blend-screen" />
-                    </div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-                    <div className="absolute bottom-6 left-6">
-                        <div className="flex items-center gap-2 mb-2 drop-shadow-[0_0_5px_rgba(236,72,153,0.8)]">
-                            <Verified className="text-pink-500" size={20} />
-                            <span className="text-white font-black italic tracking-widest uppercase text-xl">@nonaberrry</span>
-                        </div>
-                        <span className="bg-pink-950/80 text-pink-400 border border-pink-500/50 px-3 py-1 rounded-full text-[10px] font-mono tracking-widest uppercase shadow-[0_0_10px_rgba(236,72,153,0.3)]">Sector Warlord</span>
-                    </div>
-                </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10 chapter-reveal">
+            {TOP_PLAYBOOKS.map((pb) => (
+              <div key={pb.id} className={cn("p-8 rounded-[2.5rem] bg-black/60 backdrop-blur-xl border border-cyan-500/30 transition-all duration-500 group relative overflow-hidden shadow-[0_0_30px_rgba(6,182,212,0.15)] hover:shadow-[0_0_50px_rgba(6,182,212,0.3)] hover:-translate-y-2")}>
+                 <div className={cn("absolute -top-10 -right-10 w-48 h-48 blur-[80px] rounded-full opacity-20 group-hover:opacity-50 transition-all duration-700", pb.bg)} />
+                 
+                 <div className={cn("w-16 h-16 rounded-3xl bg-black border border-white/10 flex items-center justify-center mb-8 shadow-inner relative z-10 group-hover:scale-110 transition-transform", pb.color)}>
+                   <pb.icon size={28} />
+                 </div>
+                 
+                 <div className="relative z-10">
+                   <h3 className="text-2xl font-black text-white mb-2 uppercase italic leading-tight">{pb.title}</h3>
+                   <p className="text-[9px] font-mono text-zinc-500 uppercase tracking-widest mb-5">{pb.category}</p>
+                   <p className="text-sm text-zinc-400 line-clamp-3 mb-8 leading-relaxed font-medium">{pb.desc}</p>
+                 </div>
 
-                {/* Content Side */}
-                <div className="space-y-8">
-                    <div>
-                        <h3 className="text-4xl md:text-5xl font-black italic uppercase text-white mb-4 tracking-tighter drop-shadow-md">Naina's Network Empire</h3>
-                        <p className="text-xs font-mono text-neutral-400 leading-relaxed uppercase tracking-wider">
-                            See how one of our top ambassadors utilizes the Loyalties Network architecture to bypass algorithm restrictions, own her audience, and secure exclusive syndicate access.
-                        </p>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4">
-                        <div className="bg-black/50 border border-white/10 p-5 rounded-2xl hover:border-pink-500/30 transition-colors">
-                            <div className="text-pink-500 mb-2"><Users size={20} /></div>
-                            <div className="text-2xl font-black text-white italic drop-shadow-md">850K</div>
-                            <div className="text-[9px] font-mono text-neutral-500 uppercase tracking-widest">Community</div>
-                        </div>
-                        <div className="bg-black/50 border border-white/10 p-5 rounded-2xl hover:border-pink-500/30 transition-colors">
-                            <div className="text-pink-500 mb-2"><Zap size={20} /></div>
-                            <div className="text-2xl font-black text-white italic drop-shadow-md">99.9%</div>
-                            <div className="text-[9px] font-mono text-neutral-500 uppercase tracking-widest">Node Uptime</div>
-                        </div>
-                    </div>
-
-                    <TransitionLink href="/naina" className="inline-flex h-16 px-10 items-center justify-center bg-pink-600 hover:bg-pink-500 text-white font-black italic uppercase tracking-[0.2em] rounded-2xl transition-all shadow-[0_0_30px_rgba(236,72,153,0.4)] w-full sm:w-auto relative overflow-hidden group/btn">
-                        <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.3)_50%,transparent_75%)] bg-[length:250%_250%] animate-[shimmer_2s_infinite]" />
-                        <span className="relative z-10 flex items-center gap-3 drop-shadow-md">
-                            Infiltrate Naina's Node <ArrowRight size={20} className="group-hover/btn:translate-x-1 transition-transform" />
-                        </span>
-                    </TransitionLink>
-                </div>
-            </div>
+                 <div className="flex items-center justify-between border-t border-white/10 pt-6 relative z-10">
+                    <span className="font-black text-2xl text-white">{pb.price}</span>
+                    <Link href="/auth/login" className={cn("text-[10px] font-black uppercase tracking-widest px-8 py-3 rounded-3xl transition-colors border shadow-inner text-cyan-400 border-cyan-500/50 hover:bg-cyan-500 hover:text-black")}>
+                      UNLOCK
+                    </Link>
+                 </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -470,21 +449,21 @@ export default function Home() {
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-16 md:mb-24 chapter-reveal">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-cyan-950/50 border border-cyan-500/50 rounded-md text-[10px] font-mono text-cyan-400 uppercase tracking-widest mb-4 backdrop-blur-md">
-              <Terminal size={12}/> Module 04
+              <Terminal size={12}/> Protocol
             </div>
-            <HackerText text="DEPLOYMENT PROTOCOL" className="text-4xl md:text-6xl font-black italic uppercase text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-400 font-orbitron mb-4 drop-shadow-lg" />
+            <HackerText text="DEPLOYMENT SEQUENCE" className="text-4xl md:text-6xl font-black italic uppercase text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-400 font-orbitron mb-4 drop-shadow-lg" />
             <p className="text-cyan-200/60 font-mono text-xs md:text-sm tracking-widest uppercase max-w-2xl mx-auto text-center border-b border-cyan-500/30 pb-4 inline-block">
-              The step-by-step process to initialize your node.
+              From Idea to Live Node in 24 Hours.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 chapter-reveal relative">
             <div className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-[1px] bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent z-0 shadow-[0_0_10px_rgba(6,182,212,0.5)]" />
             {[
-              { step: "01", title: "Select Architecture", desc: "Pick a website template from our store. A 15-minute timer will hold your spot." },
-              { step: "02", title: "Transfer Funds", desc: "Scan the encrypted QR code, pay via UPI, and await system clearance." },
-              { step: "03", title: "Configure Node", desc: "Access command center. Upload your assets and bind your custom domain." },
-              { step: "04", title: "Go Live", desc: "System syncs your domain and deploys your Next.js application globally." },
+              { step: "01", title: "Select Architecture", desc: "Pick a website template from our store. Fast loading, responsive, and ready." },
+              { step: "02", title: "Transfer Funds", desc: "Pay the ₹499 base fee via our secure, encrypted UPI gateway." },
+              { step: "03", title: "Configure Node", desc: "Provide your brand name, colors, and custom domain in the dashboard." },
+              { step: "04", title: "Go Live & Profit", desc: "Our developers sync your domain and deploy your Next.js application globally." },
             ].map((s, i) => (
               <div key={i} className="bg-black/80 backdrop-blur-xl border border-cyan-500/30 p-8 rounded-3xl relative group hover:border-cyan-400 transition-all duration-300 z-10 shadow-[0_0_20px_rgba(6,182,212,0.1)] hover:shadow-[0_0_40px_rgba(6,182,212,0.3)]">
                 <div className="w-16 h-16 bg-cyan-950/50 border border-cyan-400 rounded-2xl flex items-center justify-center text-xl font-black italic text-cyan-400 font-orbitron mb-6 shadow-[0_0_15px_rgba(6,182,212,0.4)] group-hover:scale-110 transition-transform">
@@ -518,7 +497,7 @@ export default function Home() {
             </p>
           </div>
 
-          <ClientLoginButton label="INITIALIZE LINK" className="relative group h-16 w-full sm:w-auto px-16 text-sm bg-cyan-600 hover:bg-cyan-500 text-black font-black tracking-[0.2em] uppercase rounded-xl transition-all shadow-[0_0_40px_rgba(6,182,212,0.5)] overflow-hidden">
+          <ClientLoginButton label="INITIALIZE DEPLOYMENT" className="relative group h-16 w-full sm:w-auto px-16 text-sm bg-cyan-600 hover:bg-cyan-500 text-black font-black tracking-[0.2em] uppercase rounded-xl transition-all shadow-[0_0_40px_rgba(6,182,212,0.5)] overflow-hidden">
              <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.4)_50%,transparent_75%)] bg-[length:250%_250%] animate-[shimmer_2s_infinite]" />
           </ClientLoginButton>
         </div>
@@ -533,7 +512,7 @@ export default function Home() {
                         LOYALTIES NETWORK DOMINATES THE GRID
                     </span>
                     <Flame size={16} className="text-blue-500" />
-                    <span className="text-sm font-mono text-white/60">
+                    <span className="text-sm font-mono text-white/60 uppercase">
                         JOIN THE REVOLUTION
                     </span>
                     <Skull size={16} className="text-cyan-700" />
@@ -546,6 +525,19 @@ export default function Home() {
         </div>
       </div>
 
+      <style dangerouslySetInnerHTML={{__html: `
+        @keyframes shimmer {
+          0% { background-position: 200% 0; }
+          100% { background-position: -200% 0; }
+        }
+        @keyframes marquee {
+          0% { transform: translateX(0%); }
+          100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+          animation: marquee 25s linear infinite;
+        }
+      `}} />
     </main>
   );
 }
