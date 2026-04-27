@@ -53,7 +53,25 @@ const XP_PER_ASSET = 35;
 const BASE_LEVEL_XP = 120;
 const STREAK_BONUS = 420;
 
-// --- PLAYBOOKS DATA (Meta-Data definitions) ---
+// --- IMAGE RESOLVER & FALLBACK ---
+const getImageSrc = (type: AssetType, id: string, data: any) => {
+  if (data && typeof data.imageSrc === 'string' && data.imageSrc.trim() !== '') return data.imageSrc;
+  if (data && typeof data.image === 'string' && data.image.trim() !== '') return data.image;
+  switch (type) {
+    case 'marketing': return `/images/marketing/${id}.jpg`;
+    case 'component': return `/images/components/${id}.png`;
+    case 'template': return `/images/sectors/${id}.png`;
+    case 'playbook': return `/images/playbooks/${id}.jpg`;
+    default: return `/images/default-${type}.png`;
+  }
+};
+
+const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+  const target = e.target as HTMLImageElement;
+  target.src = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop";
+};
+
+// --- PLAYBOOKS DATA ---
 const PLAYBOOKS_DATA: Record<string, any> = {
   "instagram-algorithm-hacker": { label: "IG Viral Blueprint", category: "Social Growth", icon: TrendingUp, textColor: "text-purple-500", glowColor: "bg-purple-600", description: "Trick the Reels algorithm to push your content to the Explore page and gain followers fast.", priceINR: 49 },
   "micro-influencer-blueprint": { label: "Local Influencer", category: "Networking", icon: Camera, textColor: "text-rose-500", glowColor: "bg-rose-600", description: "Use a targeted local following to get free food, clothes, and VIP entry at cafes and clubs.", priceINR: 49 },
@@ -66,7 +84,7 @@ const PLAYBOOKS_DATA: Record<string, any> = {
   "cold-dm-lead-gen": { label: "Cold DM Mastery", category: "Outbound Sales", icon: Crosshair, textColor: "text-red-500", glowColor: "bg-red-600", description: "Use Instagram and Twitter DMs to find foreign clients who need design/editing.", priceINR: 49 }
 };
 
-// --- EXPANDED DEVELOPER PROFILES ---
+// --- DEVELOPERS ---
 const DEVELOPERS = [
   { id: "st33ngy", name: "St33ngy", role: "Empire Founder & Warlord", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=400", isVerified: true, handle: "st33ngy_n33ga" },
   { id: "amber", name: "Amber", role: "Lead System Architect", image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400", isVerified: true, handle: "loyalties.space" },
@@ -82,23 +100,12 @@ const AMBER_PROFILE = {
 };
 
 // ============================================================================
-// 1. REUSABLE SUB-COMPONENTS (Memoized for Performance)
+// 1. REUSABLE SUB-COMPONENTS
 // ============================================================================
-
 const IframePreview = React.memo(({ id, scale = 4, className }: { id: string, scale?: number, className?: string }) => (
   <div className={cn("absolute inset-0 overflow-hidden pointer-events-none", className)}>
-    <div 
-      className="origin-top-left pointer-events-none" 
-      style={{ width: `${scale * 100}%`, height: `${scale * 100}%`, transform: `scale(${1 / scale})` }}
-    >
-      <iframe 
-        src={`/niche/${id}/demo`} 
-        className="w-full h-full border-none pointer-events-none bg-black" 
-        scrolling="no" 
-        tabIndex={-1}
-        loading="lazy"
-        title={`Live Preview: ${id}`}
-      />
+    <div className="origin-top-left pointer-events-none" style={{ width: `${scale * 100}%`, height: `${scale * 100}%`, transform: `scale(${1 / scale})` }}>
+      <iframe src={`/niche/${id}/demo`} className="w-full h-full border-none pointer-events-none bg-black" scrolling="no" tabIndex={-1} loading="lazy" title={`Live Preview: ${id}`} />
     </div>
   </div>
 ));
@@ -108,7 +115,7 @@ const NeonCard = React.memo(({ children, glowColor = "cyan", className = "", onC
   <div 
     onClick={onClick}
     className={cn(
-      "group relative bg-[#0A0B0E] p-4 sm:p-5 rounded-[2.5rem] border transition-all duration-500 overflow-hidden flex flex-col shadow-lg cursor-pointer",
+      "group relative bg-[#0A0B0E] rounded-[2.5rem] border transition-all duration-500 overflow-hidden flex flex-col shadow-lg cursor-pointer",
       `border-white/5 hover:border-${glowColor}-500/30 hover:shadow-[0_0_30px_rgba(var(--color-${glowColor}-500),0.15)] hover:-translate-y-1`,
       className
     )}
@@ -148,7 +155,7 @@ export default function DashboardSPA() {
   // --- SEARCH & FILTER STATE ---
   const [globalSearch, setGlobalSearch] = useState("");
 
-  // --- OWNED ASSETS (Memoized with Strong Typing) ---
+  // --- OWNED ASSETS ---
   const ownedAssets = useMemo<OwnedAssets>(() => {
     const rawTemplates = Array.isArray((userData?.deployment as any)?.ownedTemplates) ? ((userData?.deployment as any).ownedTemplates as string[]) : [];
     const rawMarketing = Array.isArray((userData?.deployment as any)?.ownedMarketing) ? ((userData?.deployment as any).ownedMarketing as string[]) : [];
@@ -173,7 +180,7 @@ export default function DashboardSPA() {
   const paymentStatus = userData?.deployment?.paymentStatus || "idle";
   const isLive = userData?.websiteStatus === "live" && !!userData?.deployment?.vercelUrl;
 
-  // --- GAMIFICATION (Memoized) ---
+  // --- GAMIFICATION ---
   const gamification = useMemo(() => {
     const totalAssets = ownedAssets.templates.length + ownedAssets.marketing.length + ownedAssets.playbooks.length + ownedAssets.components.length;
     const level = Math.max(1, Math.floor(totalAssets / 2) + 1);
@@ -193,7 +200,7 @@ export default function DashboardSPA() {
     return () => { clearTimeout(timer); clearInterval(viewerInterval); };
   }, []);
 
-  // --- HANDLERS (Memoized) ---
+  // --- HANDLERS ---
   const switchView = useCallback((view: ViewState) => {
     play("click"); 
     setActiveView(view); 
@@ -314,7 +321,7 @@ export default function DashboardSPA() {
      return true;
   };
 
-  // --- FILTERED DATA (Search logic) ---
+  // --- FILTERED DATA ---
   const filteredTemplates = useMemo(() => Object.entries(NICHE_DATA).filter(([_, niche]: [string, any]) => !globalSearch || niche.label.toLowerCase().includes(globalSearch.toLowerCase())), [globalSearch]);
   const filteredMarketing = useMemo(() => Object.entries(MARKETING_PACKAGES).filter(([_, pkg]: [string, any]) => !globalSearch || pkg.label.toLowerCase().includes(globalSearch.toLowerCase())), [globalSearch]);
 
@@ -391,7 +398,7 @@ export default function DashboardSPA() {
           <section className="relative rounded-3xl overflow-hidden border border-cyan-400/30 bg-gradient-to-br from-[#181818] to-[#0f0f1a] shadow-2xl flex flex-col md:flex-row items-center gap-8 p-8 md:p-12 w-full">
              <div className="absolute inset-0 bg-[radial-gradient(at_top_right,#22d3ee20_10%,transparent)] pointer-events-none" />
              <div className="relative w-48 h-48 md:w-64 md:h-64 shrink-0 rounded-3xl overflow-hidden border-2 border-white/10 bg-black shadow-[0_0_60px_-10px] shadow-cyan-500/40">
-               <img src={primaryOwnedData.imageSrc || `/images/sectors/${primaryOwnedId}.png`} alt="" className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-500 scale-110" />
+               <img src={getImageSrc(primaryOwnedType, primaryOwnedId, primaryOwnedData)} alt="" onError={handleImageError} className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-500 scale-110" />
                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
              </div>
              <div className="relative z-10 flex-1">
@@ -424,40 +431,85 @@ export default function DashboardSPA() {
           </section>
         )}
 
-        {/* ARCHITECTURES GRID */}
+        {/* ─── FULL ARCHITECTURES (Landing Page Style Cards) ─── */}
         <section>
           <div className="flex items-end justify-between mb-8 border-b border-white/5 pb-4">
             <h2 className="text-3xl font-black tracking-tighter text-white flex items-center gap-3 uppercase italic"><LayoutGrid className="text-cyan-400" size={28} /> Full Architectures</h2>
-            <span className="text-[10px] font-black text-zinc-500 px-5 h-8 rounded-3xl bg-white/5 flex items-center uppercase tracking-widest">RARE • EPIC • LEGENDARY</span>
+            <span className="text-[10px] font-black text-zinc-500 px-5 h-8 rounded-3xl bg-white/5 flex items-center uppercase tracking-widest hidden sm:flex">RARE • EPIC • LEGENDARY</span>
           </div>
           
           {filteredTemplates.length === 0 ? (
             <div className="py-20 text-center text-zinc-500 font-mono text-sm uppercase tracking-widest">No architectures found.</div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredTemplates.map(([id, niche]: [string, any], index: number) => {
                 const isOwned = ownedAssets.templates.includes(id);
                 const rarity = index % 3 === 0 ? "LEGENDARY" : index % 2 === 0 ? "EPIC" : "RARE";
-                const rarityColor = rarity === "LEGENDARY" ? "text-amber-400" : rarity === "EPIC" ? "text-purple-400" : "text-cyan-400";
+                const rarityColor = rarity === "LEGENDARY" ? "text-amber-400 border-amber-400/30 bg-amber-400/10" : rarity === "EPIC" ? "text-purple-400 border-purple-400/30 bg-purple-400/10" : "text-cyan-400 border-cyan-400/30 bg-cyan-400/10";
                 
                 return (
-                  <NeonCard key={id} glowColor="cyan" onClick={(e: any) => openInspector(id, 'template', e)}>
-                    <div className="relative aspect-[4/3] mb-4 shadow-inner rounded-2xl overflow-hidden bg-black border border-white/10 shrink-0 group-hover:border-cyan-500/50 transition-colors">
-                      <img src={niche.imageSrc || `/images/sectors/${id}.png`} alt={niche.label} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 pointer-events-none" />
-                      <div className={cn("absolute top-3 right-3 text-[9px] font-black uppercase px-3 py-1 rounded-3xl bg-black/80 backdrop-blur-md border border-white/10 z-20 shadow-lg pointer-events-none", rarityColor)}>
-                        {rarity}
+                  <NeonCard key={id} glowColor="cyan" className="p-0 overflow-hidden flex flex-col group h-full" onClick={(e: any) => openInspector(id, 'template', e)}>
+                    {/* Full Bleed Image Header */}
+                    <div className="relative h-48 sm:h-56 overflow-hidden bg-black shrink-0 border-b border-white/5">
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0B0E] to-transparent z-10" />
+                      <img 
+                        src={getImageSrc('template', id, niche)} 
+                        alt={niche.label} 
+                        onError={handleImageError}
+                        className="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700" 
+                      />
+                      
+                      {/* Badges */}
+                      <div className="absolute top-4 left-4 z-20 flex flex-col gap-2">
+                         <span className={cn("text-[9px] font-black uppercase px-3 py-1 rounded-full border backdrop-blur-md", rarityColor)}>
+                           {rarity}
+                         </span>
                       </div>
-                      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/80 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-3xl opacity-0 group-hover:opacity-100 group-hover:translate-y-0 translate-y-4 transition-all duration-300 z-30 shadow-2xl">
-                        <button onClick={(e) => { e.stopPropagation(); openInspector(id, 'template', e); }} className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/20 text-zinc-300 hover:text-white transition-colors"><Eye size={16} /></button>
-                        <div className="w-px h-5 bg-white/10 mx-1" />
-                        <button onClick={(e) => { e.stopPropagation(); openInspector(id, 'template', e); }} className={cn("text-[10px] font-black px-4 h-9 rounded-full transition-all", isOwned ? "bg-emerald-400 text-black" : "bg-white text-black")}>
-                          {isOwned ? 'OWNED' : '₹499'}
-                        </button>
+                      
+                      <div className="absolute top-4 right-4 z-20">
+                         {isOwned && <span className="bg-emerald-500 text-black text-[9px] font-black uppercase px-3 py-1 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.5)]">OWNED</span>}
                       </div>
                     </div>
-                    <div className="relative z-20 px-2 flex flex-col flex-1 pb-1">
-                      <h3 className="text-white font-black truncate text-sm mb-1 uppercase tracking-tight pointer-events-none">{niche.label}</h3>
-                      <p className="text-[10px] font-mono font-bold text-zinc-500 uppercase tracking-widest truncate pointer-events-none">{niche.category.split('/')[0]}</p>
+
+                    {/* Content Section */}
+                    <div className="p-6 flex flex-col flex-1 relative z-20 bg-[#0A0B0E]">
+                      <h3 className="text-2xl font-black text-white mb-1 uppercase tracking-tight italic group-hover:text-cyan-400 transition-colors">{niche.label}</h3>
+                      <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mb-4">{niche.category}</p>
+                      
+                      <p className="text-sm text-zinc-400 line-clamp-2 font-medium mb-6">
+                        {niche.description}
+                      </p>
+
+                      {/* Tech Stack Mini-Icons */}
+                      <div className="flex items-center gap-2 mb-8 mt-auto">
+                         <span className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center" title="React Engine"><Code2 size={14} className="text-zinc-400"/></span>
+                         <span className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center" title="Modular Layers"><Layers size={14} className="text-zinc-400"/></span>
+                         <span className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center" title="Edge Optimized"><ZapIcon size={14} className="text-zinc-400"/></span>
+                      </div>
+
+                      {/* Pricing Footer CTA */}
+                      <div className="flex items-center justify-between pt-5 border-t border-white/5">
+                        <div className="flex flex-col">
+                           {niche.originalPrice && <span className="text-xs text-zinc-600 line-through font-mono font-bold tracking-widest">₹{niche.originalPrice.toLocaleString()}</span>}
+                           <span className="text-2xl font-black text-white tracking-tighter">₹{niche.basePrice ? niche.basePrice.toLocaleString() : "499"}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Link 
+                            href={`/niche/${id}/demo`}
+                            target="_blank"
+                            onClick={(e) => e.stopPropagation()}
+                            className="flex items-center justify-center h-12 px-5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all bg-white/5 hover:bg-white/10 text-white border border-white/10"
+                          >
+                            <ExternalLink size={14} className="mr-1.5" /> Demo
+                          </Link>
+                          <button 
+                            onClick={(e) => { e.stopPropagation(); openInspector(id, 'template', e); }}
+                            className={cn("h-12 px-6 rounded-full text-[10px] font-black uppercase tracking-widest transition-all", isOwned ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30" : "bg-white text-black hover:bg-cyan-400 hover:shadow-[0_0_20px_rgba(34,211,238,0.4)]")}
+                          >
+                            {isOwned ? 'MANAGE' : 'INSPECT'}
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   </NeonCard>
                 );
@@ -467,7 +519,7 @@ export default function DashboardSPA() {
         </section>
 
         {/* GROWTH PROTOCOLS */}
-        <section className="pt-8 border-t border-white/5">
+        <section className="pt-8 border-t border-white/5 mt-12">
           <div className="flex items-end justify-between mb-8 pb-4 border-b border-white/5">
             <h2 className="text-3xl font-black text-white tracking-tighter uppercase italic flex items-center gap-3"><TrendingUp className="text-emerald-400" size={28} /> Growth Packages</h2>
           </div>
@@ -477,12 +529,12 @@ export default function DashboardSPA() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {filteredMarketing.map(([id, pkg]: [string, any]) => (
-                <NeonCard key={id} glowColor="emerald" onClick={(e: any) => openInspector(id, 'marketing', e)} className="md:flex-row gap-6 items-center md:items-start">
+                <NeonCard key={id} glowColor="emerald" className="p-5 md:flex-row gap-6 items-center md:items-start" onClick={(e: any) => openInspector(id, 'marketing', e)}>
                   <div className="relative w-32 h-32 md:w-40 md:h-40 shrink-0 shadow-inner rounded-2xl overflow-hidden bg-black border border-white/10 group-hover:border-emerald-500/50 transition-colors">
-                    <img src={pkg.imageSrc || `/images/marketing/${id}.jpg`} className="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700 pointer-events-none" alt="" />
+                    <img src={getImageSrc('marketing', id, pkg)} onError={handleImageError} className="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700 pointer-events-none" alt="" />
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 bg-black/40 backdrop-blur-sm">
                        <button onClick={(e) => { e.stopPropagation(); openInspector(id, 'marketing', e); }} className="bg-emerald-500 text-black font-black text-[10px] uppercase tracking-widest px-6 py-2.5 rounded-full hover:scale-105 transition-transform flex items-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.4)] pointer-events-auto">
-                         INSPECT
+                          INSPECT
                        </button>
                     </div>
                   </div>
@@ -505,8 +557,8 @@ export default function DashboardSPA() {
           )}
         </section>
 
-        {/* ─── LEGENDARY PARTNERS (Expanded) ─── */}
-        <section className="pt-16 border-t border-white/5">
+        {/* ─── LEGENDARY PARTNERS ─── */}
+        <section className="pt-16 border-t border-white/5 mt-12">
           <div className="flex items-end justify-between mb-8 pb-4 border-b border-white/5">
             <h2 className="text-3xl font-black text-white tracking-tighter uppercase italic flex items-center gap-3">
               <Crown className="text-amber-400" size={28} /> Legendary Partners
@@ -518,7 +570,7 @@ export default function DashboardSPA() {
                 <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-[2.5rem] pointer-events-none" />
                 
                 <div className="relative w-28 h-28 mb-5 rounded-3xl overflow-hidden shadow-inner bg-black border border-white/10 ring-4 ring-transparent group-hover:ring-cyan-400/20 transition-all z-10">
-                    <img src={dev.image} alt={dev.name} className="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" />
+                    <img src={dev.image} alt={dev.name} onError={handleImageError} className="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" />
                     {dev.isVerified && <div className="absolute -top-1 -right-1 bg-emerald-400 text-black w-8 h-8 rounded-full flex items-center justify-center shadow-lg"><CheckCircle2 size={16} /></div>}
                 </div>
                 
@@ -560,7 +612,7 @@ export default function DashboardSPA() {
           <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-500/10 blur-[60px] rounded-full pointer-events-none" />
           <div className="relative shrink-0">
             <div className="w-20 h-20 rounded-3xl overflow-hidden border-2 border-emerald-500/50 shadow-[0_0_20px_rgba(16,185,129,0.3)]">
-               <img src={AMBER_PROFILE.image} className="w-full h-full object-cover" alt="Amber" />
+               <img src={AMBER_PROFILE.image} onError={handleImageError} className="w-full h-full object-cover" alt="Amber" />
             </div>
             <div className="absolute -bottom-2 -right-2 w-7 h-7 bg-emerald-500 border-2 border-[#121212] rounded-full shadow-[0_0_10px_rgba(16,185,129,0.8)] flex items-center justify-center text-black">
               <Cpu size={14} />
@@ -634,7 +686,7 @@ export default function DashboardSPA() {
                     <div key={id} className="bg-[#0A0B0E] p-6 rounded-[2rem] border border-white/5 hover:border-emerald-500/30 flex flex-col shadow-lg transition-all group">
                       <div className="flex items-center gap-5 mb-6">
                         <div className="w-20 h-20 rounded-2xl bg-[#121212] overflow-hidden shrink-0 border border-white/10 relative">
-                           <img src={niche.imageSrc || `/images/sectors/${id}.png`} alt="" className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" />
+                           <img src={getImageSrc('template', id, niche)} onError={handleImageError} alt="" className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" />
                         </div>
                         <div>
                           <h3 className="font-black text-white uppercase tracking-tight text-lg leading-tight">{niche.label}</h3>
@@ -661,7 +713,7 @@ export default function DashboardSPA() {
                     <div key={id} className="bg-[#0A0B0E] p-6 rounded-[2rem] border border-white/5 flex flex-col shadow-lg hover:border-emerald-500/30 transition-all group">
                       <div className="flex items-center gap-5 mb-6">
                         <div className="w-16 h-16 rounded-2xl bg-black flex items-center justify-center shrink-0 border border-white/10 overflow-hidden">
-                          <img src={pkg.imageSrc || `/images/marketing/${id}.jpg`} alt="" className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" />
+                          <img src={getImageSrc('marketing', id, pkg)} onError={handleImageError} alt="" className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" />
                         </div>
                         <div>
                           <h3 className="font-black text-white uppercase tracking-tight text-lg leading-tight">{pkg.label}</h3>
@@ -716,7 +768,7 @@ export default function DashboardSPA() {
                   const comp = UI_COMPONENTS.find(c => c.id === id); if(!comp) return null;
                   return (
                     <div key={id} className="bg-[#0A0B0E] p-5 rounded-[2rem] border border-white/5 flex flex-col shadow-lg hover:border-cyan-500/30 transition-all group">
-                      <div className="aspect-video rounded-xl bg-black overflow-hidden mb-4 border border-white/10"><img src={comp.imageSrc} className="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" alt=""/></div>
+                      <div className="aspect-video rounded-xl bg-black overflow-hidden mb-4 border border-white/10"><img src={getImageSrc('component', id, comp)} onError={handleImageError} className="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" alt=""/></div>
                       <h3 className="font-black text-white text-sm mb-2 uppercase tracking-tight">{comp.name}</h3>
                       <div className="text-[9px] font-black font-mono text-cyan-400 uppercase mt-auto flex items-center gap-1.5 tracking-widest"><CheckCircle2 size={12}/> Code Unlocked</div>
                     </div>
@@ -825,7 +877,7 @@ export default function DashboardSPA() {
            <div className="p-8 border-t border-white/5 flex items-center gap-6 bg-[#121212] rounded-b-[2rem]">
               <div className="relative shrink-0">
                 <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-emerald-500/50 p-1 bg-black">
-                   <img src={AMBER_PROFILE.image} className="w-full h-full object-cover rounded-full" alt="Amber" />
+                   <img src={AMBER_PROFILE.image} onError={handleImageError} className="w-full h-full object-cover rounded-full" alt="Amber" />
                 </div>
                 <div className="absolute bottom-0 right-0 w-5 h-5 bg-emerald-500 border-2 border-[#181818] rounded-full flex items-center justify-center shadow-lg"><Cpu size={10} className="text-black" /></div>
               </div>
@@ -966,7 +1018,7 @@ export default function DashboardSPA() {
   };
 
   // ==========================================
-  // APP INSPECTOR MODAL UI (Highly optimized)
+  // APP INSPECTOR MODAL UI
   // ==========================================
   const renderAppInspectorModal = () => {
     if (!isInspectorOpen || !selectedItem) return null;
@@ -1010,7 +1062,7 @@ export default function DashboardSPA() {
                    {(selectedItem.type === 'template' || selectedItem.type === 'marketing') ? (
                      <IframePreview id={selectedItem.id} scale={3.5} className="opacity-80" />
                    ) : (
-                     <img src={inspectorData.imageSrc || `/images/sectors/${selectedItem.id}.png`} className="w-full h-full object-cover opacity-80" alt="" />
+                     <img src={getImageSrc(selectedItem.type, selectedItem.id, inspectorData)} onError={handleImageError} className="w-full h-full object-cover opacity-80" alt="" />
                    )}
                  </div>
                  <div>
@@ -1108,7 +1160,7 @@ export default function DashboardSPA() {
   };
 
   // ==========================================
-  // MAIN RENDER (Header + Sidebar + Center Console)
+  // MAIN RENDER
   // ==========================================
   if (loading || booting) {
     return (
@@ -1166,7 +1218,7 @@ export default function DashboardSPA() {
              </div>
           </div>
           
-          {/* Global Search Bar (Only shows on browsing views) */}
+          {/* Global Search Bar */}
           {(activeView === 'HOME' || activeView === 'PLAYBOOKS' || activeView === 'COMPONENTS') && (
             <div className="w-full sm:w-1/3 relative group">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 group-hover:text-cyan-400 transition-colors" size={18} />
@@ -1209,6 +1261,7 @@ export default function DashboardSPA() {
         </div>
       </section>
 
+      {/* ─── APP INSPECTOR MODAL ─── */}
       {renderAppInspectorModal()}
 
       {/* ─── CHECKOUT MODAL ─── */}
@@ -1236,7 +1289,7 @@ export default function DashboardSPA() {
                          {(checkoutItem.type === 'template' || checkoutItem.type === 'marketing') ? (
                            <IframePreview id={checkoutItem.id} scale={4} className="opacity-80" />
                          ) : (
-                           <img src={checkoutCalc.data.imageSrc || `/images/sectors/${checkoutItem.id}.png`} alt={checkoutCalc.data.label || checkoutCalc.data.name} className="absolute inset-0 w-full h-full object-cover opacity-80" />
+                           <img src={getImageSrc(checkoutItem.type, checkoutItem.id, checkoutCalc.data)} onError={handleImageError} alt={checkoutCalc.data.label || checkoutCalc.data.name} className="absolute inset-0 w-full h-full object-cover opacity-80" />
                          )}
                        </div>
                        <div className="flex-1 overflow-hidden">
