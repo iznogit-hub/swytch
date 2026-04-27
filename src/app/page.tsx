@@ -8,35 +8,39 @@ import {
   ShieldCheck, LayoutTemplate, Smartphone, TrendingUp,
   Eye, Zap, Play, Terminal, Crown, Flame, Star, Trophy, Sword, TargetIcon,
   Cpu, LockIcon, Plus, Phone, Activity, Instagram, MessagesSquare, Users, Verified,
-  Database,
-  Skull
+  Database, Skull
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// --- STATIC ASSET MAPPINGS FOR BLAZING FAST LOAD TIMES ---
+// --- STATIC ASSET MAPPINGS ALIGNED WITH DEMO ROUTES ---
 const SHOWCASE_ARCHITECTURES = [
-  { id: "clothing", title: "Streetwear Brand", category: "E-Commerce", image: "/images/sectors/clothing.png", price: "499" },
-  { id: "saas", title: "SaaS Startup", category: "Tech", image: "/images/sectors/saas.png", price: "499" },
-  { id: "tech", title: "Agency Portfolio", category: "B2B", image: "/images/sectors/tech.png", price: "499" },
-  { id: "fitness", title: "Fitness Coach", category: "Local Business", image: "/images/sectors/fitness.png", price: "499" },
-  { id: "crypto", title: "Web3 Protocol", category: "Crypto", image: "/images/sectors/crypto.png", price: "499" },
-  { id: "music", title: "Artist Portfolio", category: "Creative", image: "/images/sectors/music.png", price: "499" },
-  { id: "dance", title: "Dance Studio", category: "Local Business", image: "/images/sectors/dance.png", price: "499" },
-  { id: "y2k", title: "Y2K Thrift Store", category: "E-Commerce", image: "/images/sectors/y2k.png", price: "499" },
+  { id: "ai_agency", title: "AI Automation Agency", category: "Tech & B2B", image: "/images/sectors/saas.png", price: "14,999" },
+  { id: "esports", title: "Esports Org", category: "Gaming", image: "/images/sectors/esports.png", price: "12,999" },
+  { id: "meme_merch", title: "Streetwear & Merch", category: "E-Commerce", image: "/images/sectors/merch.png", price: "8,999" },
+  { id: "mech_keyboard", title: "Custom Keyboards", category: "E-Commerce", image: "/images/sectors/keyboard.png", price: "9,999" },
+  { id: "dance", title: "Dance Crew / Studio", category: "Entertainment", image: "/images/sectors/dance.png", price: "7,999" },
+  { id: "musician", title: "Artist Portfolio", category: "Music", image: "/images/sectors/music.png", price: "5,999" },
+  { id: "film_camera", title: "Wedding Photographers", category: "Photography", image: "/images/sectors/camera.png", price: "5,999" },
+  { id: "tattoo", title: "Tattoo Studio", category: "Local Business", image: "/images/sectors/tattoo.png", price: "6,999" },
 ];
 
 const SHOWCASE_MARKETING = [
-  { id: "social", title: "Social Growth", price: "₹2,999", image: "/images/marketing/social.jpg", desc: "Automated reels scheduling and community management." },
-  { id: "seo", title: "Local SEO Dominator", price: "₹4,999", image: "/images/marketing/seo.jpg", desc: "Rank #1 on Google Maps for your local area." },
-  { id: "ads", title: "Paid Ads Funnel", price: "₹7,999", image: "/images/marketing/ads.jpg", desc: "High-ROI Facebook and Instagram ad campaigns." },
-  { id: "scale", title: "Enterprise Scaling", price: "₹14,999", image: "/images/marketing/scale.jpg", desc: "Full-stack marketing for established brands." },
+  { id: "starter_social", title: "Starter Social", price: "₹3,999", image: "/images/marketing/social.jpg", desc: "Apne brand ki online presence banayein. Instagram aur Facebook par daily viral growth." },
+  { id: "local_seo", title: "Local Dominance", price: "₹9,999", image: "/images/marketing/seo.jpg", desc: "Google Maps pe #1 rank laayein. Local customers ko organically kheenchne ka proven tareeqa." },
+  { id: "growth_ads", title: "Growth & Leads", price: "₹7,999", image: "/images/marketing/ads.jpg", desc: "Meta aur Google Ads se seedha sales aur high-quality leads. ROAS guarantee ke saath." },
+  { id: "ultimate_scale", title: "Ultimate Scale", price: "₹14,999", image: "/images/marketing/scale.jpg", desc: "Pura agency experience. Social media, ads, aur SEO ka full-stack marketing takeover." },
 ];
 
+// Expanded Playbooks from the newly uploaded data
 const TOP_PLAYBOOKS = [
-  { id: "ig-algo", title: "IG Viral Blueprint", category: "Social Growth", price: "₹49", icon: TrendingUp, color: "text-purple-500", bg: "bg-purple-500/10", border: "border-purple-500/20", glow: "shadow-purple-500", desc: "Reels algorithm ko hack karein aur Explore page par dominate karein." },
-  { id: "local-cafe", title: "Cafe SaaS Setup", category: "Local Business", price: "₹49", icon: Smartphone, color: "text-emerald-500", bg: "bg-emerald-500/10", border: "border-emerald-500/20", glow: "shadow-emerald-500", desc: "Local cafes ke liye WhatsApp loyalty programs banayein aur retainers lein." },
-  { id: "yt-shorts", title: "Faceless YouTube", category: "Video Creation", price: "₹29", icon: Play, color: "text-red-500", bg: "bg-red-500/10", border: "border-red-500/20", glow: "shadow-red-500", desc: "Massive views guarantee karne ke liye exact upload timings aur title structures." },
-  { id: "cold-dm", title: "Cold DM Mastery", category: "Outbound Sales", price: "₹49", icon: Sword, color: "text-cyan-500", bg: "bg-cyan-500/10", border: "border-cyan-500/20", glow: "shadow-cyan-500", desc: "Foreign clients close karein jo high-ticket graphic design ya editing chahte hain." },
+  { id: "app-review", title: "App Review Hacker", category: "Affiliate Income", price: "₹49", image: "/images/playbooks/thumb (1).jpg", desc: "Reels par app reviews banayein aur ₹30k-₹50k/month affiliate commission kamayein." },
+  { id: "meme-agency", title: "Meme Marketing Agency", category: "Social Growth", price: "₹49", image: "/images/playbooks/thumb (2).jpg", desc: "Memes se brand banayein. Cult audience banakar promotions ke liye ₹10k-50k charge karein." },
+  { id: "cafe-loyalties", title: "Cafe SaaS Setup", category: "Local Business", price: "₹49", image: "/images/playbooks/thumb (3).jpg", desc: "Local cafes ke liye WhatsApp loyalty program banayein aur recurring retainers close karein." },
+  { id: "cold-dm", title: "Cold DM Mastery", category: "Outbound Sales", price: "₹49", image: "/images/playbooks/thumb (4).jpg", desc: "Value-first DMs se foreign clients close karein. High-ticket editing aur design deals." },
+  { id: "maps-dominator", title: "Maps Dominator", category: "Local SEO", price: "₹49", image: "/images/playbooks/thumb (5).jpg", desc: "Local shops ko Google Maps pe #1 rank karwayein aur ₹15k-₹25k per client charge karein." },
+  { id: "ghostwriter", title: "Ghostwriter For Founders", category: "Personal Branding", price: "₹49", image: "/images/playbooks/thumb (6).jpg", desc: "Startup founders ke liye content likhein. Unka time bachayein aur high-ticket retainers lein." },
+  { id: "event-promo", title: "Event Promo Agent", category: "Nightlife & Events", price: "₹49", image: "/images/playbooks/thumb (7).jpg", desc: "Clubs aur events ke liye guaranteed footfall laayein. Entry fees aur VIP tables pe commission." },
+  { id: "discord-launch", title: "Discord Launch Marketer", category: "Community Building", price: "₹49", image: "/images/playbooks/thumb (8).jpg", desc: "High-ticket Discord communities build karein aur setup plus management fees secure karein." },
 ];
 
 export default function LandingPage() {
@@ -55,7 +59,7 @@ export default function LandingPage() {
         <div className="absolute top-0 left-0 w-full h-[800px] bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.1)_0%,transparent_70%)]" />
       </div>
 
-      {/* ─── STICKY CALL INTENT (FLOATING ACTION BUTTON) ─── */}
+      {/* ─── STICKY CALL INTENT ─── */}
       <a 
         href="tel:+919638812047" 
         className={cn(
@@ -90,7 +94,7 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* ─── HERO SECTION (EMOTIONAL & HIGH IMPACT CONVERSION) ─── */}
+      {/* ─── HERO SECTION ─── */}
       <section className="relative pt-24 sm:pt-32 pb-20 px-6 flex flex-col items-center justify-center text-center min-h-[90vh]">
         <div className="absolute inset-0 z-0">
            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:linear-gradient(to_bottom,black_20%,transparent_80%)]" />
@@ -116,7 +120,7 @@ export default function LandingPage() {
           </div>
           
           <p className="text-base md:text-xl text-zinc-300 font-medium max-w-3xl mx-auto leading-relaxed pt-6">
-            Duniya aage badh rahi hai, aur aap abhi bhi soch rahe ho? Local shop ho ya freelance hustle, apna digital empire banao. Premium websites, proven playbooks, and direct developer support. Sab kuch <strong className="text-white border-b border-white/30">sirf ₹499 se shuru.</strong>
+            Duniya aage badh rahi hai, aur aap abhi bhi soch rahe ho? Local shop ho ya freelance hustle, apna digital empire banao. Premium websites, proven playbooks, aur direct developer support. Sab kuch <strong className="text-white border-b border-white/30">sirf ₹2,999 se shuru.</strong>
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8 w-full sm:w-auto px-4">
@@ -158,7 +162,7 @@ export default function LandingPage() {
         </div>
       </div>
 
-      {/* ─── THE ESCAPE PLAN (QUEST SYSTEM) ─── */}
+      {/* ─── THE ESCAPE PLAN ─── */}
       <section className="py-24 md:py-32 px-6 max-w-7xl mx-auto relative">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-900/10 blur-[120px] rounded-full pointer-events-none" />
         
@@ -167,7 +171,7 @@ export default function LandingPage() {
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter text-white flex items-center gap-4">
               <TargetIcon className="text-cyan-500" size={40} /> THE ESCAPE PLAN
             </h2>
-            <p className="text-zinc-400 mt-4 font-medium text-lg max-w-xl">Zero tech skills needed. Aapka rasta clear hai. Own your brand, own your audience, and build your digital wealth.</p>
+            <p className="text-zinc-400 mt-4 font-medium text-lg max-w-xl">Zero tech skills needed. Aapka rasta clear hai. Niche select karo, deploy karo, aur apna digital wealth banao.</p>
           </div>
           <div className="flex text-[10px] font-black font-mono bg-cyan-500/10 text-cyan-400 px-5 h-10 rounded-full items-center border border-cyan-500/20 w-fit tracking-widest uppercase">
             3 SIMPLE STEPS
@@ -178,27 +182,27 @@ export default function LandingPage() {
           <div className="bg-[#0A0B0E] border border-white/5 p-8 md:p-10 rounded-[2.5rem] hover:border-cyan-500/40 transition-all duration-500 shadow-lg hover:shadow-[0_0_40px_rgba(34,211,238,0.15)] relative overflow-hidden group">
             <div className="text-[10px] font-black font-mono text-cyan-500 uppercase tracking-widest mb-6 bg-cyan-500/10 w-fit px-3 py-1 rounded-md">Step 01</div>
             <h3 className="text-3xl font-black text-white mb-4 uppercase tracking-tight leading-none">Pick Your <br/>Weapon</h3>
-            <p className="text-sm text-zinc-400 leading-relaxed font-medium">Niche select karo aur premium architecture choose karo. Everything is pre-built to convert visitors into buyers.</p>
+            <p className="text-sm text-zinc-400 leading-relaxed font-medium">Niche select karo aur premium architecture choose karo. Har website conversion ke liye pre-built hai.</p>
             <LayoutTemplate className="absolute -bottom-6 -right-6 text-white/5 group-hover:text-cyan-500/10 transition-colors duration-500 transform group-hover:scale-110 group-hover:-rotate-12" size={160} />
           </div>
 
           <div className="bg-[#0A0B0E] border border-white/5 p-8 md:p-10 rounded-[2.5rem] hover:border-emerald-500/40 transition-all duration-500 shadow-lg hover:shadow-[0_0_40px_rgba(16,185,129,0.15)] relative overflow-hidden group">
             <div className="text-[10px] font-black font-mono text-emerald-500 uppercase tracking-widest mb-6 bg-emerald-500/10 w-fit px-3 py-1 rounded-md">Step 02</div>
             <h3 className="text-3xl font-black text-white mb-4 uppercase tracking-tight leading-none">Secure The <br/>Node</h3>
-            <p className="text-sm text-zinc-400 leading-relaxed font-medium">GPay ya PhonePe se secure checkout. Sirf ₹499 one-time. Koi hidden fees nahi, 100% transparent.</p>
+            <p className="text-sm text-zinc-400 leading-relaxed font-medium">GPay ya PhonePe se secure checkout. Packages ₹2,999 se shuru. Koi hidden fees nahi, 100% transparent.</p>
             <ShieldCheck className="absolute -bottom-6 -right-6 text-white/5 group-hover:text-emerald-500/10 transition-colors duration-500 transform group-hover:scale-110 group-hover:-rotate-12" size={160} />
           </div>
 
           <div className="bg-[#0A0B0E] border border-white/5 p-8 md:p-10 rounded-[2.5rem] hover:border-purple-500/40 transition-all duration-500 shadow-lg hover:shadow-[0_0_40px_rgba(168,85,247,0.15)] relative overflow-hidden group">
             <div className="text-[10px] font-black font-mono text-purple-400 uppercase tracking-widest mb-6 bg-purple-500/10 w-fit px-3 py-1 rounded-md">Step 03</div>
             <h3 className="text-3xl font-black text-white mb-4 uppercase tracking-tight leading-none">Command & <br/>Conquer</h3>
-            <p className="text-sm text-zinc-400 leading-relaxed font-medium">Chat directly with the developer in your dashboard. Apni brand details do, and we make your empire live.</p>
+            <p className="text-sm text-zinc-400 leading-relaxed font-medium">Dashboard mein developer se direct chat karo. Apni brand details do, aur hum aapka empire live kar denge.</p>
             <MessagesSquare className="absolute -bottom-6 -right-6 text-white/5 group-hover:text-purple-500/10 transition-colors duration-500 transform group-hover:scale-110 group-hover:-rotate-12" size={160} />
           </div>
         </div>
       </section>
 
-      {/* ─── TRENDING WEBSITES (ARCHITECTURES) ─── */}
+      {/* ─── TRENDING WEBSITES (ARCHITECTURES) - FULL IMMERSIVE CARDS ─── */}
       <section id="designs" className="py-24 md:py-32 px-6 max-w-7xl mx-auto border-t border-white/5 relative">
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-16 gap-6">
           <div>
@@ -206,38 +210,33 @@ export default function LandingPage() {
               <Database size={14}/> Core Frameworks
             </div>
             <h2 className="text-5xl md:text-7xl font-black text-white tracking-tighter uppercase leading-none">Architectures</h2>
-            <p className="text-zinc-400 mt-4 font-medium text-lg max-w-xl">Bespoke Next.js frameworks ready for instant deployment. Choose your battleground.</p>
+            <p className="text-zinc-400 mt-4 font-medium text-lg max-w-xl">Bespoke Next.js frameworks ready for instant deployment. Apna battleground choose karein.</p>
           </div>
         </div>
         
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {SHOWCASE_ARCHITECTURES.map((niche, index) => {
             const rarity = index % 3 === 0 ? "LEGENDARY" : index % 2 === 0 ? "EPIC" : "RARE";
-            const rarityColor = rarity === "LEGENDARY" ? "text-amber-400 bg-amber-400/10 border-amber-400/30" : rarity === "EPIC" ? "text-purple-400 bg-purple-400/10 border-purple-400/30" : "text-cyan-400 bg-cyan-400/10 border-cyan-400/30";
+            const rarityColor = rarity === "LEGENDARY" ? "text-amber-400 bg-amber-400/20 border-amber-400/30" : rarity === "EPIC" ? "text-purple-400 bg-purple-400/20 border-purple-400/30" : "text-cyan-400 bg-cyan-400/20 border-cyan-400/30";
 
             return (
-              <div key={niche.id} className="group relative bg-[#0A0B0E] p-4 md:p-5 rounded-[2.5rem] border border-white/5 hover:border-cyan-500/30 transition-all duration-500 overflow-hidden hover:-translate-y-2 shadow-lg hover:shadow-[0_0_30px_rgba(34,211,238,0.15)] flex flex-col">
-                <div className="relative aspect-[4/3] mb-5 shadow-inner rounded-3xl overflow-hidden bg-[#121212] border border-white/5 z-0 group-hover:border-cyan-500/40 transition-colors">
-                  
-                  <img src={niche.image} alt={niche.title} className="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10 pointer-events-none" />
-                  
-                  <div className={cn("absolute top-4 right-4 text-[9px] font-black uppercase px-3 py-1.5 rounded-full backdrop-blur-md border shadow-lg z-20", rarityColor)}>
-                    {rarity}
-                  </div>
-                  
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20 bg-black/60 backdrop-blur-sm">
-                    <Link href="/auth/login" className="bg-cyan-500 text-black font-black text-[10px] uppercase tracking-widest px-6 py-3.5 rounded-full hover:scale-105 transition-transform flex items-center gap-2 shadow-[0_0_30px_rgba(34,211,238,0.5)]">
-                      INSPECT NODE <ArrowRight size={14}/>
-                    </Link>
-                  </div>
+              <div key={niche.id} className="group relative rounded-[2.5rem] border border-white/10 hover:border-cyan-500/50 transition-all duration-700 overflow-hidden shadow-lg hover:shadow-[0_0_40px_rgba(34,211,238,0.2)] flex flex-col min-h-[400px] sm:min-h-[450px]">
+                <img src={niche.image} alt={niche.title} className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-90 group-hover:scale-110 transition-all duration-1000 ease-out" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent z-10 pointer-events-none" />
+                
+                <div className={cn("absolute top-5 right-5 text-[9px] font-black uppercase px-3 py-1.5 rounded-full backdrop-blur-md border shadow-lg z-20", rarityColor)}>
+                  {rarity}
                 </div>
                 
-                <div className="relative z-20 px-3 flex flex-col flex-1 pb-2">
-                  <h3 className="text-white font-black uppercase tracking-tight text-xl mb-1">{niche.title}</h3>
-                  <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-auto">
-                     <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest font-bold">{niche.category}</p>
-                     <p className="text-lg font-black text-cyan-400">₹{niche.price}</p>
+                <div className="relative z-20 mt-auto p-6 md:p-8">
+                  <p className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest font-bold mb-2">{niche.category}</p>
+                  <h3 className="text-white font-black uppercase tracking-tight text-3xl mb-6 leading-tight drop-shadow-lg">{niche.title}</h3>
+                  
+                  <div className="flex items-center justify-between border-t border-white/20 pt-5 group-hover:border-cyan-500/50 transition-colors">
+                     <p className="text-2xl font-black text-white drop-shadow-md">₹{niche.price}</p>
+                     <Link href={`/niche/${niche.id}/demo`} className="bg-cyan-500 text-black font-black text-[10px] uppercase tracking-widest px-6 py-3 rounded-full hover:scale-105 transition-all flex items-center gap-2 shadow-[0_0_30px_rgba(34,211,238,0.5)]">
+                       INSPECT <ArrowRight size={14}/>
+                     </Link>
                   </div>
                 </div>
               </div>
@@ -252,7 +251,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ─── CREATOR SPOTLIGHT (ELITE NODE ROUTING TO /NAINA) ─── */}
+      {/* ─── CREATOR SPOTLIGHT (ELITE NODE ROUTING TO NAINA) ─── */}
       <section className="py-24 md:py-32 px-6 max-w-7xl mx-auto border-t border-white/5 relative">
         <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] bg-pink-900/10 blur-[120px] rounded-full pointer-events-none" />
         
@@ -265,7 +264,6 @@ export default function LandingPage() {
 
         <div className="bg-black/60 backdrop-blur-xl border border-pink-500/30 rounded-[3rem] p-8 md:p-12 shadow-[0_0_50px_rgba(236,72,153,0.15)] relative overflow-hidden group">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
-              {/* Visual Side */}
               <div className="relative aspect-square md:aspect-video lg:aspect-square rounded-[2rem] overflow-hidden border-2 border-pink-500/30 shadow-[0_0_30px_rgba(236,72,153,0.2)] bg-neutral-950">
                   <video src="/videos/Master5.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover opacity-60 mix-blend-screen" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
@@ -278,7 +276,6 @@ export default function LandingPage() {
                   </div>
               </div>
 
-              {/* Content Side */}
               <div className="space-y-8">
                   <div>
                       <h3 className="text-4xl md:text-5xl font-black italic uppercase text-white mb-4 tracking-tighter drop-shadow-md">Naina's Network Empire</h3>
@@ -311,7 +308,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ─── GROWTH PROTOCOLS (MARKETING) ─── */}
+      {/* ─── GROWTH PROTOCOLS (MARKETING) - IMMERSIVE CARDS ─── */}
       <section className="py-24 md:py-32 px-6 max-w-7xl mx-auto border-t border-white/5 relative">
         <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[500px] h-[500px] bg-emerald-900/10 blur-[120px] rounded-full pointer-events-none" />
         
@@ -320,34 +317,28 @@ export default function LandingPage() {
             <TrendingUp size={14}/> Retainer Models
           </div>
           <h2 className="text-5xl md:text-7xl font-black text-white tracking-tighter uppercase leading-none">Growth Protocols</h2>
-          <p className="text-zinc-400 mt-4 font-medium text-lg max-w-2xl">Hum marketing sambhalenge, aap sirf sales sambhalo. Full-stack execution.</p>
+          <p className="text-zinc-400 mt-4 font-medium text-lg max-w-2xl">Hum marketing sambhalenge, aap sirf sales sambhalo. Full-stack digital execution.</p>
         </div>
         
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 relative z-10">
           {SHOWCASE_MARKETING.map((pkg) => (
-            <div key={pkg.id} className="group relative bg-[#0A0B0E] p-4 md:p-5 rounded-[2.5rem] border border-white/5 hover:border-emerald-500/40 transition-all duration-500 overflow-hidden hover:-translate-y-2 shadow-lg hover:shadow-[0_0_30px_rgba(16,185,129,0.15)] flex flex-col">
-              <div className="relative aspect-[4/3] mb-5 shadow-inner rounded-3xl overflow-hidden bg-[#121212] border border-white/5 z-0 group-hover:border-emerald-500/40 transition-colors">
-                
-                <img src={pkg.image} alt={pkg.title} className="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10 pointer-events-none" />
-                
-                <div className="absolute top-4 right-4 text-[9px] font-black uppercase px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 backdrop-blur-md shadow-lg z-20">
-                  LIVE PROTOCOL
-                </div>
-                
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20 bg-black/60 backdrop-blur-sm">
-                  <Link href="/auth/login" className="bg-emerald-500 text-black font-black text-[10px] uppercase tracking-widest px-6 py-3.5 rounded-full hover:scale-105 transition-transform flex items-center gap-2 shadow-[0_0_30px_rgba(16,185,129,0.5)]">
-                    INSPECT NODE <ArrowRight size={14}/>
-                  </Link>
-                </div>
+            <div key={pkg.id} className="group relative rounded-[2.5rem] border border-white/10 hover:border-emerald-500/50 transition-all duration-700 overflow-hidden shadow-lg hover:shadow-[0_0_40px_rgba(16,185,129,0.2)] flex flex-col min-h-[400px]">
+              <img src={pkg.image} alt={pkg.title} className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-110 transition-all duration-1000 ease-out" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-10 pointer-events-none" />
+              
+              <div className="absolute top-5 right-5 text-[9px] font-black uppercase px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 backdrop-blur-md shadow-lg z-20">
+                LIVE PROTOCOL
               </div>
               
-              <div className="relative z-20 px-3 flex flex-col flex-1 pb-2">
-                <h3 className="text-white font-black uppercase tracking-tight text-xl mb-3">{pkg.title}</h3>
-                <p className="text-xs text-zinc-500 leading-relaxed font-medium mb-6 flex-1">{pkg.desc}</p>
+              <div className="relative z-20 mt-auto p-6 md:p-8">
+                <h3 className="text-white font-black uppercase tracking-tight text-3xl mb-3 leading-tight drop-shadow-lg">{pkg.title}</h3>
+                <p className="text-sm text-zinc-300 leading-relaxed font-medium mb-6 max-w-md">{pkg.desc}</p>
                 
-                <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-auto">
-                   <p className="text-sm font-black text-emerald-400">{pkg.price} <span className="text-[10px] font-mono text-zinc-600 uppercase tracking-widest">/ Month</span></p>
+                <div className="flex items-center justify-between border-t border-white/20 pt-5 group-hover:border-emerald-500/50 transition-colors">
+                   <p className="text-2xl font-black text-emerald-400 drop-shadow-md">{pkg.price} <span className="text-[10px] font-mono text-white/50 uppercase tracking-widest">/ Month</span></p>
+                   <Link href={`/niche/${pkg.id}/demo`} className="bg-emerald-500 text-black font-black text-[10px] uppercase tracking-widest px-6 py-3 rounded-full hover:scale-105 transition-all flex items-center gap-2 shadow-[0_0_30px_rgba(16,185,129,0.5)]">
+                     LIVE PREVIEW <ArrowRight size={14}/>
+                   </Link>
                 </div>
               </div>
             </div>
@@ -355,7 +346,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ─── STRATEGY PLAYBOOKS (VAULT) ─── */}
+      {/* ─── STRATEGY PLAYBOOKS (VAULT) - IMMERSIVE CARDS ─── */}
       <section id="playbooks" className="py-24 md:py-32 px-6 max-w-7xl mx-auto border-t border-white/5 relative">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-[radial-gradient(ellipse_at_top,rgba(168,85,247,0.08)_0%,transparent_70%)] pointer-events-none" />
 
@@ -364,31 +355,28 @@ export default function LandingPage() {
             <BookOpen size={14} /> The Knowledge Vault
           </div>
           <h2 className="text-5xl md:text-7xl font-black text-white tracking-tighter uppercase leading-none">Strategy Playbooks</h2>
-          <p className="text-zinc-400 mt-6 font-medium text-lg max-w-2xl mx-auto">Knowledge is power. Exact viral scripts, hooks, aur growth hacks to conquer the digital space and build your audience.</p>
+          <p className="text-zinc-400 mt-6 font-medium text-lg max-w-2xl mx-auto">Knowledge is power. Exact viral scripts, hooks, aur growth hacks to conquer the digital space and build your wealth.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 relative z-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 relative z-10">
           {TOP_PLAYBOOKS.map((pb) => (
-            <div key={pb.id} className={cn("p-8 rounded-[2.5rem] bg-[#0A0B0E] border hover:-translate-y-2 transition-all duration-500 group relative overflow-hidden shadow-lg", pb.border, "hover:shadow-[0_0_40px_-15px]", pb.glow)}>
-               <div className={cn("absolute -top-10 -right-10 w-48 h-48 blur-[80px] rounded-full opacity-10 group-hover:opacity-40 transition-all duration-700", pb.bg)} />
+             <div key={pb.id} className="group relative rounded-[2.5rem] border border-white/10 hover:border-purple-500/50 transition-all duration-700 overflow-hidden shadow-lg hover:shadow-[0_0_40px_rgba(168,85,247,0.2)] flex flex-col min-h-[350px]">
+               <img src={pb.image} alt={pb.title} className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-110 transition-all duration-1000 ease-out" />
+               <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent z-10 pointer-events-none" />
                
-               <div className={cn("w-16 h-16 rounded-2xl bg-[#121212] border border-white/5 flex items-center justify-center mb-8 shadow-inner relative z-10 group-hover:scale-110 transition-transform", pb.color)}>
-                 <pb.icon size={28} />
-               </div>
-               
-               <div className="relative z-10">
-                 <h3 className="text-2xl font-black text-white mb-3 uppercase leading-tight tracking-tight">{pb.title}</h3>
-                 <p className="text-[10px] font-black font-mono text-zinc-600 uppercase tracking-widest mb-4">{pb.category}</p>
-                 <p className="text-sm text-zinc-400 line-clamp-3 mb-8 leading-relaxed font-medium">{pb.desc}</p>
-               </div>
+               <div className="relative z-20 mt-auto p-6">
+                 <p className="text-[9px] font-black font-mono text-purple-400 uppercase tracking-widest mb-2">{pb.category}</p>
+                 <h3 className="text-xl font-black text-white mb-2 uppercase leading-tight tracking-tight drop-shadow-lg">{pb.title}</h3>
+                 <p className="text-xs text-zinc-400 line-clamp-3 mb-5 leading-relaxed font-medium">{pb.desc}</p>
 
-               <div className="flex items-center justify-between border-t border-white/10 pt-6 relative z-10">
-                  <span className="font-black text-2xl text-white">{pb.price}</span>
-                  <Link href="/auth/login" className={cn("text-[10px] font-black uppercase tracking-widest px-6 py-3 rounded-full transition-colors border shadow-inner", pb.border, pb.color, "hover:bg-white hover:text-black hover:border-white")}>
-                    UNLOCK
-                  </Link>
+                 <div className="flex items-center justify-between border-t border-white/20 pt-4 group-hover:border-purple-500/50 transition-colors">
+                    <span className="font-black text-2xl text-white">{pb.price}</span>
+                    <Link href="/auth/login" className="bg-purple-600 text-white font-black text-[10px] uppercase tracking-widest px-5 py-2.5 rounded-full hover:bg-white hover:text-black transition-all border border-purple-500 shadow-[0_0_20px_rgba(168,85,247,0.3)]">
+                      UNLOCK
+                    </Link>
+                 </div>
                </div>
-            </div>
+             </div>
           ))}
         </div>
       </section>

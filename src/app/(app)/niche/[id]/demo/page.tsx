@@ -1,194 +1,119 @@
 "use client";
 
-import React, { useMemo, useState, useEffect } from "react";
+import React from "react";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Monitor, Smartphone, Zap, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { HackerText } from "@/components/ui/hacker-text";
+import dynamic from "next/dynamic";
 
-// --- IMPORT SEPARATE DEMO COMPONENTS ---
-import SaaSDemo from "@/components/demos/saas-demo";
-import AIAgencyDemo from "@/components/demos/ai-agency-demo";
-import UGCDemo from "@/components/demos/ugc-demo";
-import VTuberDemo from "@/components/demos/vtuber-demo";
-import StreetwearDemo from "@/components/demos/streetwear-demo";
-import Y2KThriftDemo from "@/components/demos/y2k-thrift-demo";
-import SneakerCustomDemo from "@/components/demos/sneaker-custom-demo";
-import SneakerRestoreDemo from "@/components/demos/sneaker-restore-demo";
-import TattooDemo from "@/components/demos/tattoo-demo";
-import ToothGemDemo from "@/components/demos/tooth-gem-demo";
-import TarotDemo from "@/components/demos/tarot-demo";
-import BobaDemo from "@/components/demos/boba-demo";
-import KeyboardDemo from "@/components/demos/keyboard-demo";
-import FilmDemo from "@/components/demos/film-demo";
-import MusicianDemo from "@/components/demos/musician-demo";
-import EsportsDemo from "@/components/demos/esports-demo";
-import DanceDemo from "@/components/demos/dance-demo";
+// --- DYNAMIC IMPORTS (CODE SPLITTING) ---
+// Mapped EXACTLY to the IDs from your Landing Page and Niche Data.
+const DemoRegistry: Record<string, React.ComponentType<any>> = {
+  // --- CORE ARCHITECTURES ---
+  "ai_agency": dynamic(() => import("@/components/demos/ai-agency-demo")),
+  "esports": dynamic(() => import("@/components/demos/esports-demo")),
+  "meme_merch": dynamic(() => import("@/components/demos/meme-merch-demo")),
+  "mech_keyboard": dynamic(() => import("@/components/demos/keyboard-demo")),
+  "dance": dynamic(() => import("@/components/demos/dance-demo")),
+  "musician": dynamic(() => import("@/components/demos/musician-demo")),
+  "film_camera": dynamic(() => import("@/components/demos/film-demo")),
+  "tattoo": dynamic(() => import("@/components/demos/tattoo-demo")),
+  "boba": dynamic(() => import("@/components/demos/boba-demo")),
+  "y2k_thrift": dynamic(() => import("@/components/demos/y2k-thrift-demo")),
+  "tech_saas": dynamic(() => import("@/components/demos/saas-demo")),
+  
+  // --- MARKETING PROTOCOLS ---
+  "starter_social": dynamic(() => import("@/components/demos/starter-social-demo")),
+  "local_seo": dynamic(() => import("@/components/demos/local-seo-demo")),
+  "growth_ads": dynamic(() => import("@/components/demos/growth-ads-demo")),
+  "ultimate_scale": dynamic(() => import("@/components/demos/ultimate-scale-demo")),
+  "retention": dynamic(() => import("@/components/demos/starter-social-demo")), // Fallback mapping
+
+  // --- NICHE DATA FALLBACKS (If they click a niche without a custom demo yet) ---
+  "b2b_manufacturer": dynamic(() => import("@/components/demos/saas-demo")),
+  "boutique_fashion": dynamic(() => import("@/components/demos/streetwear-demo")),
+  "travel_agency": dynamic(() => import("@/components/demos/saas-demo")),
+  "coaching_edtech": dynamic(() => import("@/components/demos/saas-demo")),
+  "fitness_gym": dynamic(() => import("@/components/demos/saas-demo")),
+  
+  // --- CREATOR ECONOMY & OTHERS ---
+  "ugc": dynamic(() => import("@/components/demos/ugc-demo")),
+  "vtuber": dynamic(() => import("@/components/demos/vtuber-demo")),
+  "notion_creator": dynamic(() => import("@/components/demos/notion-creator-demo")),
+  "streetwear": dynamic(() => import("@/components/demos/streetwear-demo")),
+  "sneaker_custom": dynamic(() => import("@/components/demos/sneaker-custom-demo")),
+  "sneaker_restore": dynamic(() => import("@/components/demos/sneaker-restore-demo")),
+  "tooth_gem": dynamic(() => import("@/components/demos/tooth-gem-demo")),
+  "tarot": dynamic(() => import("@/components/demos/tarot-demo")),
+  "unreal_artist": dynamic(() => import("@/components/demos/unreal-artist-demo")),
+};
+
+// System Fallback Loading Component
+const LoadingFallback = () => (
+  <div className="h-screen w-full flex flex-col items-center justify-center bg-black text-cyan-400 font-mono uppercase tracking-[0.4em]">
+    <div className="w-16 h-16 border-4 border-t-cyan-500 border-cyan-900 rounded-full animate-spin mb-8" />
+    <HackerText text="INITIALIZING_DEMO_PROTOCOL..." />
+  </div>
+);
+
+// 404 Fallback if the ID doesn't exist in the Registry
+const NotFoundFallback = ({ router }: { router: any }) => (
+  <div className="h-screen w-full flex flex-col items-center justify-center bg-[#020202] text-zinc-400">
+    <ShieldAlert size={64} className="text-red-500 mb-6" />
+    <h1 className="text-3xl font-black text-white uppercase tracking-widest mb-4">Node Not Found</h1>
+    <p className="text-sm font-mono mb-8 text-center max-w-md">The requested architecture or protocol is currently offline or under construction.</p>
+    <Button onClick={() => router.back()} className="bg-white text-black hover:bg-zinc-200 uppercase font-black text-xs tracking-widest rounded-full h-12 px-8">
+      Return to Grid
+    </Button>
+  </div>
+);
 
 export default function LiveDemoPage() {
   const params = useParams();
   const router = useRouter();
   const id = params?.id as string;
 
-  // State to simulate device viewport
-  const [deviceView, setDeviceView] = useState<"desktop" | "mobile">("desktop");
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  // Smooth entrance
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoaded(true), 500);
-    return () => clearTimeout(timer);
-  }, []);
-
-  const DemoView = useMemo(() => {
-    switch (id) {
-      // --- BATCH 1: TECH & AGENCY ---
-      case "tech": return <SaaSDemo />;
-      case "ai_agency": return <AIAgencyDemo />;
-      case "unreal_artist": return <AIAgencyDemo />; 
-
-      // --- BATCH 2: CREATOR ECONOMY ---
-      case "ugc": return <UGCDemo />;
-      case "vtuber": return <VTuberDemo />;
-      case "notion_creator": return <SaaSDemo />; 
-
-      // --- BATCH 3: AESTHETIC COMMERCE ---
-      case "streetwear": return <StreetwearDemo />;
-      case "meme_merch": return <StreetwearDemo />; 
-      case "y2k_thrift": return <Y2KThriftDemo />;
-      case "sneaker_custom": return <SneakerCustomDemo />;
-      case "sneaker_restore": return <SneakerRestoreDemo />;
-
-      // --- BATCH 4: SUBCULTURE & ART ---
-      case "tattoo": return <TattooDemo />;
-      case "tooth_gem": return <ToothGemDemo />;
-      case "tarot": return <TarotDemo />;
-
-      // --- BATCH 5: LOCAL & HARDWARE ---
-      case "boba": return <BobaDemo />;
-      case "mech_keyboard": return <KeyboardDemo />;
-      case "film_camera": return <FilmDemo />;
-
-      // --- BATCH 6: ENTERTAINMENT ---
-      case "musician": return <MusicianDemo />;
-      case "esports": return <EsportsDemo />;
-      case "kpop_dance": return <DanceDemo />;
-
-      // --- SYSTEM FALLBACK ---
-      default:
-        return (
-          <div className="h-screen w-full flex flex-col items-center justify-center bg-black text-cyan-400 font-mono uppercase tracking-[0.4em]">
-            <div className="w-16 h-16 border-4 border-t-cyan-500 border-cyan-900 rounded-full animate-spin mb-8" />
-            <div className="animate-pulse">INITIALIZING_DEMO_PROTOCOL...</div>
-          </div>
-        );
-    }
-  }, [id]);
-
-  if (!isLoaded) {
-    return (
-       <div className="h-screen w-full bg-black flex items-center justify-center font-mono text-cyan-500 text-[10px] tracking-widest uppercase font-black">
-          <div className="flex items-center gap-3"><Zap size={16} className="animate-pulse"/> Establishing Node Connection...</div>
-       </div>
-    );
-  }
+  // Find the exact dynamic component based on the URL parameter
+  const DemoComponent = DemoRegistry[id];
 
   return (
-    <div className="relative min-h-screen bg-[#050505] overflow-hidden flex flex-col items-center">
-      
-      {/* 🛠️ GLOBAL DEMO HUD */}
-      <div className="fixed top-6 z-[999] w-[95%] max-w-4xl mx-auto pointer-events-none">
-        <div className="bg-[#0A0B0E]/90 backdrop-blur-2xl border border-white/10 p-2 sm:p-3 rounded-2xl sm:rounded-full flex flex-col sm:flex-row items-center justify-between shadow-[0_20px_50px_rgba(0,0,0,0.8)] pointer-events-auto gap-4 sm:gap-0">
-          
-          {/* Left: Status & Exit */}
-          <div className="flex items-center gap-4 pl-2 sm:pl-4 w-full sm:w-auto justify-between sm:justify-start">
-             <Button 
-               onClick={() => router.back()} 
-               variant="ghost" 
-               className="h-10 w-10 sm:w-auto p-0 sm:px-4 text-[9px] font-black uppercase tracking-widest text-zinc-500 hover:text-white hover:bg-white/5 rounded-full"
-               title="Exit Preview"
-             >
-               <ArrowLeft size={16} className="sm:mr-2" /> <span className="hidden sm:inline">Exit</span>
-             </Button>
-             
-             <div className="flex items-center gap-3 bg-black/50 border border-white/5 px-4 py-2 rounded-full">
-                <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
-                <span className="text-[9px] sm:text-[10px] font-mono font-black text-emerald-400 uppercase tracking-widest">Live Preview Node</span>
-             </div>
+    <div className="relative">
+      {/* 🛠️ GLOBAL DEMO HUD (Remains fixed for all demos) */}
+      <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[9999] w-[90%] max-w-2xl">
+        <div className="bg-black/80 backdrop-blur-3xl border border-white/10 p-2 rounded-2xl flex items-center justify-between shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+          <div className="flex items-center gap-4 pl-4">
+             <div className="w-2.5 h-2.5 bg-red-600 rounded-full animate-pulse shadow-[0_0_10px_rgba(220,38,38,0.5)]" />
+             <span className="text-[10px] font-mono font-black text-white uppercase tracking-widest">Live Preview Node</span>
           </div>
-
-          {/* Center: Device Toggle (Desktop only feature) */}
-          <div className="hidden md:flex items-center bg-black/50 border border-white/5 p-1 rounded-full shadow-inner">
-             <button 
-               onClick={() => setDeviceView("desktop")}
-               className={cn("p-2 rounded-full transition-all", deviceView === "desktop" ? "bg-white/10 text-white shadow-md" : "text-zinc-600 hover:text-zinc-400")}
-             >
-               <Monitor size={16} />
-             </button>
-             <button 
-               onClick={() => setDeviceView("mobile")}
-               className={cn("p-2 rounded-full transition-all", deviceView === "mobile" ? "bg-white/10 text-white shadow-md" : "text-zinc-600 hover:text-zinc-400")}
-             >
-               <Smartphone size={16} />
-             </button>
-          </div>
-
-          {/* Right: Claim CTA */}
-          <div className="flex gap-2 w-full sm:w-auto pr-0 sm:pr-2">
+          <div className="flex gap-2">
             <Button 
-              onClick={() => router.push('/dashboard')} 
-              className="w-full sm:w-auto h-10 bg-cyan-500 hover:bg-cyan-400 text-black font-black text-[9px] sm:text-[10px] uppercase tracking-widest rounded-xl sm:rounded-full px-6 shadow-[0_0_20px_rgba(34,211,238,0.3)] transition-all hover:scale-105"
+              onClick={() => router.back()} 
+              variant="ghost" 
+              className="h-10 text-[10px] font-black uppercase tracking-widest text-neutral-400 hover:text-white hover:bg-white/10 rounded-xl"
             >
-              <ShieldCheck size={14} className="mr-2 hidden sm:block" /> Claim Architecture
+              <ArrowLeft size={14} className="mr-2" /> Exit
+            </Button>
+            <Button 
+              onClick={() => router.push('/auth/login')} 
+              className="h-10 bg-white text-black hover:bg-neutral-200 font-black text-[10px] uppercase tracking-widest rounded-xl shadow-[0_0_15px_rgba(255,255,255,0.2)]"
+            >
+              Claim Architecture <ArrowRight size={14} className="ml-2" />
             </Button>
           </div>
-          
         </div>
       </div>
 
-      {/* THE ACTUAL DEMO CONTENT (Wrapped in viewport simulator) */}
-      <div className="w-full h-screen pt-24 pb-0 flex justify-center items-end bg-[url('/noise.png')] mix-blend-overlay fixed inset-0 opacity-[0.03] z-0 pointer-events-none" />
-      
-      <div className={cn(
-        "relative z-10 animate-in fade-in slide-in-from-bottom-10 duration-1000 ease-out flex-1 w-full flex justify-center items-start pt-24 sm:pt-32 pb-10 overflow-hidden",
-        deviceView === "desktop" ? "px-0 sm:px-6" : "px-0"
-      )}>
-         
-         {/* The Device Frame container */}
-         <div className={cn(
-           "bg-black overflow-hidden relative shadow-[0_0_80px_rgba(0,0,0,0.8)] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
-           deviceView === "desktop" 
-             ? "w-full max-w-[1400px] h-[calc(100vh-140px)] rounded-none sm:rounded-[2rem] border-0 sm:border border-white/10" 
-             : "w-full max-w-[400px] h-[850px] max-h-[calc(100vh-120px)] rounded-[3rem] border-[12px] border-[#121212] shadow-2xl"
-         )}>
-            
-            {/* Fake browser header for desktop view */}
-            {deviceView === "desktop" && (
-              <div className="hidden sm:flex h-12 bg-[#121212] border-b border-white/5 items-center px-4 gap-2 w-full shrink-0">
-                 <div className="flex gap-1.5 mr-4">
-                   <div className="w-3 h-3 rounded-full bg-zinc-800" />
-                   <div className="w-3 h-3 rounded-full bg-zinc-800" />
-                   <div className="w-3 h-3 rounded-full bg-zinc-800" />
-                 </div>
-                 <div className="flex-1 bg-black/50 border border-white/5 h-7 rounded-md flex items-center justify-center max-w-md mx-auto">
-                    <span className="text-[10px] font-mono text-zinc-600 truncate px-4">https://empire.network/preview/{id}</span>
-                 </div>
-                 <div className="w-14" /> {/* spacer for balance */}
-              </div>
-            )}
-
-            {/* The Component Render */}
-            <div className={cn(
-              "w-full bg-black overflow-y-auto custom-scrollbar relative",
-              deviceView === "desktop" ? "h-full sm:h-[calc(100%-3rem)]" : "h-full"
-            )}>
-               {DemoView}
-            </div>
-
-         </div>
-
+      {/* THE ACTUAL DEMO CONTENT */}
+      <div className="animate-in fade-in duration-700">
+        {DemoComponent ? (
+          <React.Suspense fallback={<LoadingFallback />}>
+             <DemoComponent />
+          </React.Suspense>
+        ) : (
+           <NotFoundFallback router={router} />
+        )}
       </div>
-
     </div>
   );
 }

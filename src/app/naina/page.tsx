@@ -13,7 +13,7 @@ import {
   AlertTriangle, ChevronRight, Flame, Radio,
   Verified, Crown, Users, ArrowRight, ShoppingCart, Eye,
   Phone, TargetIcon, Smartphone, Cpu,
-  BookOpen,
+  BookOpen, Component,
   TrendingUp
 } from "lucide-react";
 
@@ -29,17 +29,28 @@ if (typeof window !== "undefined") {
 
 const SUPPORT_PHONE = "+919638812047";
 
-// --- STATIC ASSET MAPPINGS FOR BLAZING FAST LOAD TIMES ---
+// --- STATIC ASSET MAPPINGS (UPDATED PRICING) ---
 const SHOWCASE_ARCHITECTURES = [
-  { id: "clothing", title: "Streetwear Brand", category: "E-Commerce", image: "/images/sectors/clothing.png", price: 499 },
-  { id: "saas", title: "SaaS Startup", category: "Tech", image: "/images/sectors/saas.png", price: 499 },
-  { id: "tech", title: "Agency Portfolio", category: "B2B", image: "/images/sectors/tech.png", price: 499 },
-  { id: "fitness", title: "Fitness Coach", category: "Local Business", image: "/images/sectors/fitness.png", price: 499 },
+  { id: "tech_saas", title: "SaaS Startup", category: "Tech", image: "/images/sectors/saas.png", price: "9,999" },
+  { id: "b2b_manufacturer", title: "Manufacturers", category: "B2B & Industrial", image: "/images/sectors/business.png", price: "14,999" },
+  { id: "boutique_fashion", title: "Fashion Boutiques", category: "E-Commerce", image: "/images/sectors/clothing.png", price: "8,999" },
+  { id: "tattoo", title: "Tattoo Studio", category: "Local Business", image: "/images/sectors/tattoo.png", price: "6,999" },
 ];
 
 const TOP_PLAYBOOKS = [
-  { id: "ig-algo", title: "IG Viral Blueprint", category: "Social Growth", price: "₹49", icon: TrendingUp, color: "text-purple-500", bg: "bg-purple-500/10", border: "border-purple-500/20", glow: "shadow-purple-500", desc: "Reels algorithm ko hack karein aur Explore page par dominate karein." },
-  { id: "local-cafe", title: "Cafe SaaS Setup", category: "Local Business", price: "₹49", icon: Smartphone, color: "text-emerald-500", bg: "bg-emerald-500/10", border: "border-emerald-500/20", glow: "shadow-emerald-500", desc: "Local cafes ke liye WhatsApp loyalty programs banayein aur retainers lein." },
+  { id: "app-review", title: "App Review Hacker", category: "Affiliate Income", price: "₹49", icon: TrendingUp, color: "text-purple-500", bg: "bg-purple-500/10", border: "border-purple-500/20", glow: "shadow-purple-500", desc: "Reels par app reviews banayein aur ₹30k-₹50k/month affiliate commission kamayein." },
+  { id: "meme-agency", title: "Meme Marketing Agency", category: "Social Growth", price: "₹49", icon: Flame, color: "text-orange-500", bg: "bg-orange-500/10", border: "border-orange-500/20", glow: "shadow-orange-500", desc: "Memes se brand banayein. Cult audience banakar promotions ke liye ₹10k-50k charge karein." },
+  { id: "cafe-loyalties", title: "Cafe SaaS Setup", category: "Local Business", price: "₹49", icon: Smartphone, color: "text-emerald-500", bg: "bg-emerald-500/10", border: "border-emerald-500/20", glow: "shadow-emerald-500", desc: "Local cafes ke liye WhatsApp loyalty programs banayein aur recurring retainers close karein." },
+  { id: "cold-dm", title: "Cold DM Mastery", category: "Outbound Sales", price: "₹49", icon: Users, color: "text-cyan-500", bg: "bg-cyan-500/10", border: "border-cyan-500/20", glow: "shadow-cyan-500", desc: "Value-first DMs se foreign clients close karein. High-ticket editing aur design deals." },
+];
+
+const UI_LIBRARY = [
+  { id: "ui_hero_cyber", name: "Cyberpunk Hero", category: "Hero Sections", icon: Layout },
+  { id: "ui_payment_modal", name: "UPI intent Modal", category: "E-Commerce", icon: Smartphone },
+  { id: "ui_booking_cal", name: "Booking Calendar", category: "SaaS Tools", icon: TargetIcon },
+  { id: "ui_review_slider", name: "Trust Marquee", category: "Social Proof", icon: Users },
+  { id: "ui_video_player", name: "Cinematic Player", category: "Media", icon: PlayCircle },
+  { id: "ui_pricing_table", name: "High-Ticket Pricing", category: "Sales Funnel", icon: ShieldCheck },
 ];
 
 // ────────────────────────────────────────────────
@@ -194,7 +205,7 @@ export default function Home() {
               PEHLA <span className="text-cyan-400">₹10K</span> KAMAO.
             </p>
             <p className="text-xs sm:text-sm md:text-base font-mono text-cyan-100/60 uppercase tracking-widest leading-relaxed max-w-3xl mx-auto border-l-2 border-cyan-500/50 pl-6 bg-gradient-to-r from-cyan-950/40 to-transparent py-4 text-left backdrop-blur-sm">
-              Local shop ho ya freelance hustle, apna digital empire banao. Premium websites, proven marketing playbooks, and direct developer support starting at just <strong className="text-white">₹499</strong>.
+              Local shop ho ya freelance hustle, apna digital empire banao. Premium websites, proven marketing playbooks, and direct developer support starting at just <strong className="text-white">₹2,999</strong>.
             </p>
           </div>
 
@@ -215,11 +226,11 @@ export default function Home() {
         <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#0A0B0E] to-transparent z-10" />
         
         <div className="animate-marquee flex items-center gap-8 text-[10px] font-mono font-black uppercase tracking-widest text-cyan-500/70">
-          <span className="flex items-center gap-2 text-emerald-400"><CheckCircle2 size={14}/> Aman made ₹12k selling thrift clothes</span> • 
+          <span className="flex items-center gap-2 text-emerald-400"><CheckCircle2 size={14}/> Naina made ₹12k selling thrift clothes</span> • 
           <span className="flex items-center gap-2"><Globe size={14}/> 14,202 Active Empires</span> • 
           <span className="flex items-center gap-2 text-cyan-400"><CheckCircle2 size={14}/> Priya closed 3 cafe retainers</span> • 
           <span className="flex items-center gap-2"><TrendingUp size={14}/> Over ₹2M Generated by users</span> • 
-          <span className="flex items-center gap-2 text-emerald-400"><CheckCircle2 size={14}/> Aman made ₹12k selling thrift clothes</span> • 
+          <span className="flex items-center gap-2 text-emerald-400"><CheckCircle2 size={14}/> Naina made ₹12k selling thrift clothes</span> • 
           <span className="flex items-center gap-2"><Globe size={14}/> 14,202 Active Empires</span>
         </div>
       </div>
@@ -294,7 +305,7 @@ export default function Home() {
               <div className="h-32 bg-black border border-cyan-500/30 rounded-xl p-4 relative overflow-hidden shadow-inner">
                 <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent z-10" />
                 <div className="space-y-3 font-mono text-[9px] opacity-90">
-                   <div className="text-cyan-400 drop-shadow-[0_0_5px_rgba(34,211,238,0.5)]">&gt; AMAN_12: Anyone working on an e-commerce brand?</div>
+                   <div className="text-cyan-400 drop-shadow-[0_0_5px_rgba(34,211,238,0.5)]">&gt; NAINA_12: Anyone working on an e-commerce brand?</div>
                    <div className="text-white/70">&gt; ADMIN: Launching the new streetwear template now.</div>
                    <div className="text-emerald-400 font-bold drop-shadow-[0_0_5px_rgba(16,185,129,0.5)]">&gt; SYSTEM: ₹10k milestone reached by USER_99.</div>
                 </div>
@@ -348,7 +359,7 @@ export default function Home() {
                 <Database size={12}/> Module 02
               </div>
               <h2 className="text-5xl sm:text-6xl md:text-8xl font-black italic uppercase text-white font-orbitron mb-2 tracking-tighter">Matrix <span className="text-cyan-500">Registry</span></h2>
-              <p className="text-cyan-100/60 font-mono text-xs md:text-sm tracking-widest uppercase text-left">Choose your starting architecture. Base price ₹499.</p>
+              <p className="text-cyan-100/60 font-mono text-xs md:text-sm tracking-widest uppercase text-left">Choose your starting architecture. Base price ₹2,999.</p>
             </div>
             <div className="bg-cyan-950/30 border border-cyan-500/50 px-5 py-3 rounded-xl text-xs font-mono text-cyan-400 uppercase tracking-widest flex items-center gap-2 backdrop-blur-md shadow-[0_0_15px_rgba(6,182,212,0.2)]">
               <Lock size={14} /> Encrypted Access Only
@@ -401,15 +412,56 @@ export default function Home() {
               )
             })}
           </div>
+          
+          <div className="mt-12 text-center">
+             <Link href="/auth/login" className="inline-flex h-12 px-8 items-center justify-center gap-2 border border-cyan-500/30 text-cyan-400 text-[10px] uppercase font-black tracking-widest rounded-xl hover:bg-cyan-500/10 transition-all">
+               Browse All Architectures <ArrowRight size={14} />
+             </Link>
+          </div>
         </div>
       </section>
 
-      {/* ─── CHAPTER 4: PLAYBOOKS (VAULT) ─── */}
+      {/* ─── CHAPTER 4: UI LIBRARY (INJECTABLES) ─── */}
+      <section className="relative py-24 md:py-32 bg-transparent border-b border-cyan-500/20 px-4 md:px-8 overflow-hidden z-10">
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="text-center mb-16 md:mb-24 chapter-reveal">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-cyan-950/50 border border-cyan-500/50 rounded-md text-[10px] font-mono text-cyan-400 uppercase tracking-widest mb-4 backdrop-blur-md">
+              <Component size={12}/> Module 03
+            </div>
+            <HackerText text="UI LIBRARY" className="text-4xl md:text-6xl font-black italic uppercase text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-400 font-orbitron mb-4 drop-shadow-lg" />
+            <p className="text-cyan-200/60 font-mono text-xs md:text-sm uppercase tracking-[0.2em] max-w-2xl mx-auto text-center border-b border-cyan-500/30 pb-4 inline-block">
+              Premium components you can inject into any architecture.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 chapter-reveal">
+            {UI_LIBRARY.map((ui, i) => (
+               <div key={i} className="bg-black/40 border border-white/10 hover:border-cyan-500/40 p-6 rounded-[2rem] flex items-center gap-6 group transition-all cursor-pointer">
+                  <div className="w-16 h-16 rounded-2xl bg-cyan-950/30 border border-cyan-500/30 flex items-center justify-center group-hover:scale-110 group-hover:bg-cyan-900/50 transition-all">
+                     <ui.icon size={24} className="text-cyan-400" />
+                  </div>
+                  <div>
+                     <h4 className="text-white font-black uppercase tracking-wider">{ui.name}</h4>
+                     <p className="text-[10px] font-mono text-neutral-500 uppercase tracking-widest mt-1">{ui.category}</p>
+                  </div>
+               </div>
+            ))}
+          </div>
+          
+          <div className="mt-12 text-center">
+             <Link href="/auth/login" className="inline-flex h-12 px-8 items-center justify-center gap-2 border border-cyan-500/30 text-cyan-400 text-[10px] uppercase font-black tracking-widest rounded-xl hover:bg-cyan-500/10 transition-all">
+               Access Full Library <ArrowRight size={14} />
+             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── CHAPTER 5: PLAYBOOKS (VAULT) ─── */}
       <section id="playbooks" className="relative py-24 md:py-32 bg-transparent border-b border-cyan-500/20 px-4 md:px-8 overflow-hidden z-10">
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-16 md:mb-24 chapter-reveal">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-cyan-950/50 border border-cyan-500/50 rounded-md text-[10px] font-mono text-cyan-400 uppercase tracking-widest mb-4 backdrop-blur-md">
-              <BookOpen size={12}/> Module 03
+              <BookOpen size={12}/> Module 04
             </div>
             <HackerText text="STRATEGY PLAYBOOKS" className="text-4xl md:text-6xl font-black italic uppercase text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-400 font-orbitron mb-4 drop-shadow-lg" />
             <p className="text-cyan-200/60 font-mono text-xs md:text-sm uppercase tracking-[0.2em] max-w-2xl mx-auto text-center border-b border-cyan-500/30 pb-4 inline-block">
@@ -417,7 +469,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10 chapter-reveal">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10 chapter-reveal">
             {TOP_PLAYBOOKS.map((pb) => (
               <div key={pb.id} className={cn("p-8 rounded-[2.5rem] bg-black/60 backdrop-blur-xl border border-cyan-500/30 transition-all duration-500 group relative overflow-hidden shadow-[0_0_30px_rgba(6,182,212,0.15)] hover:shadow-[0_0_50px_rgba(6,182,212,0.3)] hover:-translate-y-2")}>
                  <div className={cn("absolute -top-10 -right-10 w-48 h-48 blur-[80px] rounded-full opacity-20 group-hover:opacity-50 transition-all duration-700", pb.bg)} />
@@ -427,14 +479,14 @@ export default function Home() {
                  </div>
                  
                  <div className="relative z-10">
-                   <h3 className="text-2xl font-black text-white mb-2 uppercase italic leading-tight">{pb.title}</h3>
+                   <h3 className="text-xl font-black text-white mb-2 uppercase italic leading-tight">{pb.title}</h3>
                    <p className="text-[9px] font-mono text-zinc-500 uppercase tracking-widest mb-5">{pb.category}</p>
-                   <p className="text-sm text-zinc-400 line-clamp-3 mb-8 leading-relaxed font-medium">{pb.desc}</p>
+                   <p className="text-xs text-zinc-400 line-clamp-3 mb-8 leading-relaxed font-medium uppercase tracking-wider">{pb.desc}</p>
                  </div>
 
                  <div className="flex items-center justify-between border-t border-white/10 pt-6 relative z-10">
                     <span className="font-black text-2xl text-white">{pb.price}</span>
-                    <Link href="/auth/login" className={cn("text-[10px] font-black uppercase tracking-widest px-8 py-3 rounded-3xl transition-colors border shadow-inner text-cyan-400 border-cyan-500/50 hover:bg-cyan-500 hover:text-black")}>
+                    <Link href="/auth/login" className={cn("text-[10px] font-black uppercase tracking-widest px-6 py-2.5 rounded-xl transition-colors border shadow-inner text-cyan-400 border-cyan-500/50 hover:bg-cyan-500 hover:text-black")}>
                       UNLOCK
                     </Link>
                  </div>
@@ -444,7 +496,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── CHAPTER 5: DEPLOYMENT PROTOCOL ─── */}
+      {/* ─── CHAPTER 6: DEPLOYMENT PROTOCOL ─── */}
       <section className="relative py-24 md:py-32 bg-transparent border-b border-cyan-500/20 px-4 md:px-8 overflow-hidden z-10">
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-16 md:mb-24 chapter-reveal">
@@ -461,7 +513,7 @@ export default function Home() {
             <div className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-[1px] bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent z-0 shadow-[0_0_10px_rgba(6,182,212,0.5)]" />
             {[
               { step: "01", title: "Select Architecture", desc: "Pick a website template from our store. Fast loading, responsive, and ready." },
-              { step: "02", title: "Transfer Funds", desc: "Pay the ₹499 base fee via our secure, encrypted UPI gateway." },
+              { step: "02", title: "Transfer Funds", desc: "Pay the ₹2,999 base fee via our secure, encrypted UPI gateway." },
               { step: "03", title: "Configure Node", desc: "Provide your brand name, colors, and custom domain in the dashboard." },
               { step: "04", title: "Go Live & Profit", desc: "Our developers sync your domain and deploy your Next.js application globally." },
             ].map((s, i) => (

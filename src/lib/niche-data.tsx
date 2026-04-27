@@ -1,8 +1,9 @@
 import { 
-  Bot, Box, Camera, CloudLightning, Coffee, Droplets, Film, Gamepad2, 
-  Gem, Keyboard, LayoutTemplate, MonitorPlay, Moon, Music, PenTool, 
-  Recycle, Shirt, Smile, Sparkles, Users, 
-  Megaphone, TrendingUp, Search, Rocket
+  Megaphone, TrendingUp, Search, Rocket, MessageCircle, 
+  Film, Building2, Sofa, Home, Scissors, Sparkles, 
+  UtensilsCrossed, Coffee, BookOpen, Globe, Dumbbell, 
+  Stethoscope, Car, Wrench, Shirt, Gem, Leaf, 
+  Factory, Calculator, Plane 
 } from "lucide-react";
 
 // --- MARKETING PACKAGES ---
@@ -17,6 +18,17 @@ export const MARKETING_PACKAGES: Record<string, any> = {
     description: "Apne brand ki online presence banayein. Instagram aur Facebook par consistent growth.",
     features: ["8 High-Quality Posts/mo", "Profile Optimization", "Story Updates", "FREE Custom Website"],
     price: 3999,
+  },
+  retention_loyalty: {
+    label: "WhatsApp & Retention",
+    category: "Customer Loyalty",
+    imageSrc: "/images/marketing/retention.jpg", 
+    icon: MessageCircle,
+    textColor: "text-green-600",
+    glowColor: "bg-green-600",
+    description: "Ek baar aaye customer ko baar-baar wapas laayein. loyalties.space powered automated follow-ups.",
+    features: ["WhatsApp Bulk Broadcasts", "Automated Review Requests", "Monthly Offers Blast", "FREE Custom Website"],
+    price: 5999,
   },
   growth_ads: {
     label: "Growth & Leads",
@@ -53,9 +65,10 @@ export const MARKETING_PACKAGES: Record<string, any> = {
   }
 };
 
-// --- EXISTING WEBSITE TEMPLATES (UPDATED FOR INDIAN MARKET DEMAND) ---
+// --- 20 HIGH-TICKET INDIAN SMB NICHES ---
 export const NICHE_DATA: Record<string, any> = {
-  // --- THE HIGH-TICKET TECH CORE ---
+  
+  // 1. WEDDING & EVENTS (The Anchor Niche)
   film_camera: { 
     label: "Wedding & Event Photographers", 
     category: "Photography / Videography",
@@ -64,288 +77,294 @@ export const NICHE_DATA: Record<string, any> = {
     textColor: "text-amber-700",
     description: "Premium gallery aapke pre-wedding shoots aur cinematic videos client ko dikhane ke liye.",
     features: ["Cinematic Video Hero", "Premium Gallery", "Package Pricing", "Booking Form"],
-    basePrice: 12999,
+    basePrice: 5999,
     addons: [
-      { id: "restock_sms", name: "Client SMS Reminders", price: 2499 },
-      { id: "preset_delivery", name: "Auto Preset/LUT Delivery", price: 1999 }
+      { id: "restock_sms", name: "Client SMS Reminders", price: 999 },
+      { id: "preset_delivery", name: "Auto Preset/LUT Delivery", price: 1499 }
     ]
   },
-
-  // --- ENTERTAINMENT & TEAMS ---
-  musician: { 
-    label: "Desi Hip-Hop & Musicians", 
-    category: "Music / Spotify / Gigs",
-    imageSrc: "/images/sectors/music.png",
-    icon: Music, 
-    textColor: "text-indigo-600",
-    description: "Apne underground tracks push karne aur gig bookings laane ka main hub.",
-    features: ["Spotify/Apple Music Player", "Tour Dates", "Music Video Banner", "Pre-save Links"],
-    basePrice: 7999,
-    addons: [
-      { id: "spotify_playback", name: "Live Spotify Playback", price: 2999 },
-      { id: "web3_fanclub", name: "VIP Secret Fanclub", price: 8999 }
-    ]
-  },
-  esports: { 
-    label: "BGMI & Esports Clans", 
-    category: "BGMI / Valorant / Tournaments",
-    imageSrc: "/images/sectors/esports.png",
-    icon: Gamepad2, 
-    textColor: "text-red-600",
-    description: "Aggressive gaming vibe wali website aapki clan dikhane aur sponsors laane ke liye.",
-    features: ["Roster Profiles", "Trophies & Wins", "Sponsors Section", "Clan Tryout Form"],
-    basePrice: 14999,
-    addons: [
-      { id: "match_ticker", name: "Live Match Updates", price: 3999 },
-      { id: "scrim_routing", name: "Auto Scrim Routing", price: 1999 }
-    ]
-  },
-  
-  unreal_artist: { 
-    label: "Video Editors & VFX", 
-    category: "Freelance / Video Editing",
-    imageSrc: "/images/sectors/coding.png",
-    icon: Box, 
-    textColor: "text-blue-600",
-    description: "Clean portfolio aapke heavy Premiere Pro aur After Effects edits dikhane ke liye.",
-    features: ["Fast Media Loading", "Pure Black Background", "Commission Status", "Client List"],
-    basePrice: 17999,
-    addons: [
-      { id: "webgl_viewer", name: "Interactive 3D/Video Viewer", price: 12999 },
-      { id: "web3_gallery", name: "VIP Client Gallery", price: 8999 }
-    ]
-  },
-
-  // --- THE CREATOR & INFLUENCER ECONOMY ---
-  ugc: { 
-    label: "Insta Creators & Influencers", 
-    category: "Media Kits / Brand Deals",
-    imageSrc: "/images/sectors/general.png",
-    icon: Camera, 
-    textColor: "text-rose-600",
-    description: "Brands ko impress karne aur high-paying sponsorships paane ke liye digital portfolio.",
-    features: ["Live Insta Feed", "Follower Stats", "Apna Rate Card", "Brand Trust Badges"],
-    basePrice: 7999,
-    addons: [
-      { id: "auto_booking", name: "Calendly Auto-Booking", price: 2499 },
-      { id: "brand_crm", name: "Brand Deals CRM", price: 3999 }
-    ]
-  },
-  vtuber: { 
-    label: "Gaming YouTubers", 
-    category: "BGMI / PC Gaming Streamers",
-    imageSrc: "/images/sectors/gaming.png",
-    icon: MonitorPlay, 
+  event_planner: { 
+    label: "Wedding & Event Planners", 
+    category: "Events / Management",
+    imageSrc: "/images/sectors/events.png",
+    icon: Building2, 
     textColor: "text-fuchsia-600",
-    description: "Gaming vibe wali website aapke live streams, superchats aur gaming lore ke liye.",
-    features: ["Stream Schedule", "Donation Links", "Highlight Reels", "YouTube Setup"],
+    description: "Premium digital brochure badhe budget wali weddings aur corporate events close karne ke liye.",
+    features: ["Vendor Partnerships", "Venue Galleries", "Custom Quote Form", "Video Testimonials"],
     basePrice: 8999,
     addons: [
-      { id: "twitch_api", name: "Live Stream Status Sync", price: 2999 },
-      { id: "mini_game", name: "Website Mini-Game", price: 8999 }
-    ]
-  },
-  notion_creator: { 
-    label: "Courses & Digital Products", 
-    category: "Gumroad / E-Learning",
-    imageSrc: "/images/sectors/business.png",
-    icon: LayoutTemplate, 
-    textColor: "text-slate-700",
-    description: "Simple aur clean store aapke PDFs, courses aur digital templates bechne ke liye.",
-    features: ["Gumroad/Razorpay Setup", "Bento Grid Layout", "Clean Minimal Style", "FAQ Section"],
-    basePrice: 8999,
-    addons: [
-      { id: "gumroad_sync", name: "Inventory Sync", price: 1999 },
-      { id: "email_auto", name: "Auto Email Setup", price: 2499 }
-    ]
-  },
-  meme_merch: { 
-    label: "Meme Pages & Merch", 
-    category: "Insta Pages / Merchandise",
-    imageSrc: "/images/sectors/merch.png",
-    icon: Smile, 
-    textColor: "text-orange-500",
-    description: "High-speed website aapke meme page ki merch drops aur hype ke liye.",
-    features: ["Drop Countdown", "Sold-Out Tags", "Meme Style Fonts", "Fast UPI Checkout"],
-    basePrice: 14999,
-    addons: [
-      { id: "shopify_headless", name: "Shopify Backend Sync", price: 8999 },
-      { id: "dropship_api", name: "Print-on-Demand Setup", price: 4999 }
+      { id: "budget_calculator", name: "Interactive Budget Estimator", price: 2999 },
+      { id: "pdf_generator", name: "Auto Itinerary PDF Gen", price: 1999 }
     ]
   },
 
-  // --- THE AESTHETIC COMMERCE & FASHION ---
-  streetwear: { 
-    label: "Streetwear Brands", 
-    category: "Fashion / D2C Clothing",
-    imageSrc: "/images/sectors/clothing.png",
-    icon: Shirt, 
+  // 2. REAL ESTATE & DECOR
+  interior_design: { 
+    label: "Interior Designers", 
+    category: "Real Estate / Decor",
+    imageSrc: "/images/sectors/interior.png",
+    icon: Sofa, 
     textColor: "text-slate-800",
-    description: "Cool aesthetic website jo limited clothing drops ke time heavy traffic sambhal sake.",
-    features: ["Edgy UI Design", "Lookbook Gallery", "Password Wali Presale", "Size Guide"],
-    basePrice: 19999,
-    addons: [
-      { id: "sms_alerts", name: "SMS Alert System", price: 3999 },
-      { id: "password_gate", name: "VIP Password Entry", price: 4999 }
-    ]
-  },
-  y2k_thrift: { 
-    label: "Insta Thrift Stores", 
-    category: "Thrift / Vintage Fashion",
-    imageSrc: "/images/sectors/y2k.png",
-    icon: Recycle, 
-    textColor: "text-lime-600",
-    description: "Retro style grids aapke unique thrift aur vintage kapde fast bechne ke liye.",
-    features: ["Retro 3D Look", "Size Measurements", "Insta Feed Sync", "Y2K Colors"],
-    basePrice: 14999,
-    addons: [
-      { id: "ig_shop_sync", name: "Insta Shop Feed API", price: 2999 },
-      { id: "upi_direct", name: "Direct UPI Payments", price: 3499 }
-    ]
-  },
-  sneaker_custom: { 
-    label: "Custom Sneakers & Art", 
-    category: "Sneaker Art / Hype",
-    imageSrc: "/images/sectors/fitness.png",
-    icon: Sparkles, 
-    textColor: "text-orange-600",
-    description: "Premium gallery layout aapke custom sneakers dikhane aur high-end orders lene ke liye.",
-    features: ["Before/After Slider", "Custom Order Forms", "High-Res Photos", "Hypebeast Style"],
-    basePrice: 14999,
-    addons: [
-      { id: "3d_configurator", name: "3D Sneaker Color Picker", price: 14999 },
-      { id: "vip_request", name: "Premium Quote Form", price: 1999 }
-    ]
-  },
-  sneaker_restore: { 
-    label: "Sneaker Laundry", 
-    category: "Cleaning / Restoration",
-    imageSrc: "/images/sectors/cleaning.png",
-    icon: Droplets, 
-    textColor: "text-cyan-600",
-    description: "Professional website taaki local log aapse premium shoes clean karwayein.",
-    features: ["Cleaning Packages", "Proof of Work", "Direct WhatsApp Chat", "Location Details"],
-    basePrice: 11999,
-    addons: [
-      { id: "whatsapp_bot", name: "WhatsApp Auto-Bot", price: 2999 },
-      { id: "shipping_label", name: "Auto Pickup/Drop Labels", price: 5999 }
-    ]
-  },
-
-  // --- SUBCULTURE & ART ---
-  tattoo: { 
-    label: "Tattoo Studios & Artists", 
-    category: "Tattoo / Piercing",
-    imageSrc: "/images/sectors/tattoo.png",
-    icon: PenTool, 
-    textColor: "text-red-600",
-    description: "Cool underground vibe wali website aapki tattoo bookings aur flash designs ke liye.",
-    features: ["Flash Designs", "Digital Waivers", "Advance Deposit System", "Dark/Gothic Fonts"],
-    basePrice: 11999,
-    addons: [
-      { id: "acuity_sync", name: "Calendar Sync System", price: 2499 },
-      { id: "deposit_gateway", name: "Deposit Payment Gateway", price: 3999 }
-    ]
-  },
-  tooth_gem: { 
-    label: "Nail Art & Makeup Artists", 
-    category: "Beauty / Bridal / Parlor",
-    imageSrc: "/images/sectors/tooth-gem.png",
-    icon: Gem, 
-    textColor: "text-sky-500",
-    description: "Aesthetic aur clean website aapki nail extensions aur bridal makeup bookings ke liye.",
-    features: ["Service Menu", "Bridal Portfolio", "Liquid Chrome Design", "Client Reviews"],
-    basePrice: 9999,
-    addons: [
-      { id: "popup_map", name: "Live Location Map", price: 2499 },
-      { id: "digital_waiver", name: "Digital Signature Waiver", price: 1999 }
-    ]
-  },
-  tarot: { 
-    label: "Tarot, Vastu & Astrology", 
-    category: "Astrology / Healing",
-    imageSrc: "/images/sectors/crypto.png",
-    icon: Moon, 
-    textColor: "text-violet-600",
-    description: "Trustworthy website aapki online readings book karne aur gemstones bechne ke liye.",
-    features: ["Booking Calendar", "Mystical Design", "Client Reviews", "Digital Delivery"],
-    basePrice: 9999,
-    addons: [
-      { id: "horoscope_api", name: "Daily Horoscope API", price: 3499 },
-      { id: "zoom_auto", name: "Auto Zoom Links", price: 2999 }
-    ]
-  },
-
-  // --- LOCAL POP-UPS & HARDWARE ---
-  boba: { 
-    label: "Cloud Kitchens & Cafes", 
-    category: "Food / Cafe / Cloud Kitchen",
-    imageSrc: "/images/sectors/travel.png",
-    icon: Coffee, 
-    textColor: "text-green-600",
-    description: "Zomato/Swiggy ke commission se bachein. Direct orders lene ke liye apni premium website.",
-    features: ["Digital Menu", "Direct Ordering", "Cute Animations", "Delivery App Links"],
+    description: "High-end portfolio website aapke 3D renders aur luxury projects showcase karne ke liye.",
+    features: ["Before/After Sliders", "Project Case Studies", "Consultation Booking", "Material Catalog"],
     basePrice: 12999,
     addons: [
-      { id: "live_gps", name: "Live Order Tracking", price: 4999 },
-      { id: "pre_order", name: "Online Pre-Order System", price: 5999 }
+      { id: "vr_tour", name: "360° Virtual Tour Embeds", price: 4999 },
+      { id: "lead_crm", name: "High-Ticket Lead CRM", price: 3999 }
     ]
   },
-  tech: { 
-    label: "SaaS & AI Startups", 
-    category: "Software / AI / B2B",
-    imageSrc: "/images/sectors/saas.png",
-    icon: CloudLightning, 
+  real_estate_broker: { 
+    label: "Real Estate Brokers", 
+    category: "Property / Real Estate",
+    imageSrc: "/images/sectors/realestate.png",
+    icon: Home, 
+    textColor: "text-blue-800",
+    description: "Apni property listings aur new commercial projects ko professionally display karein.",
+    features: ["Property Listings", "Area Guides", "Direct WhatsApp Inquiry", "EMI Calculator"],
+    basePrice: 11999,
+    addons: [
+      { id: "map_integration", name: "Interactive Map Search", price: 2999 },
+      { id: "auto_brochure", name: "Auto WhatsApp Brochure", price: 1999 }
+    ]
+  },
+
+  // 3. BEAUTY & WELLNESS
+  salon_spa: { 
+    label: "Salons & Spas", 
+    category: "Beauty / Wellness",
+    imageSrc: "/images/sectors/salon.png",
+    icon: Scissors, 
+    textColor: "text-rose-500",
+    description: "Aesthetic website aapki skin treatments aur salon appointments ke liye.",
+    features: ["Service Menu", "Stylist Profiles", "Automated Booking", "Client Reviews"],
+    basePrice: 4999,
+    addons: [
+      { id: "calendar_sync", name: "Staff Calendar Sync", price: 1499 },
+      { id: "deposit_system", name: "Advance Deposit Gateway", price: 1999 }
+    ]
+  },
+  makeup_artist: { 
+    label: "Bridal Makeup Artists", 
+    category: "Beauty / Bridal",
+    imageSrc: "/images/sectors/makeup.png",
+    icon: Sparkles, 
+    textColor: "text-pink-600",
+    description: "Stunning visual portfolio high-paying bridal bookings secure karne ke liye.",
+    features: ["HD Bridal Gallery", "Package Breakdowns", "Trial Booking Form", "Insta Sync"],
+    basePrice: 3999,
+    addons: [
+      { id: "travel_calc", name: "Outstation Travel Calculator", price: 999 },
+      { id: "contract_sign", name: "Digital Contract Signing", price: 1499 }
+    ]
+  },
+
+  // 4. FOOD & HOSPITALITY
+  cloud_kitchen: { 
+    label: "Cloud Kitchens", 
+    category: "Food / F&B",
+    imageSrc: "/images/sectors/kitchen.png",
+    icon: UtensilsCrossed, 
+    textColor: "text-orange-600",
+    description: "Zomato/Swiggy ke commission se bachein. Direct online orders aur UPI payments.",
+    features: ["Digital Menu Builder", "Direct UPI Checkout", "WhatsApp Order Sync", "Delivery App Links"],
+    basePrice: 4999,
+    addons: [
+      { id: "live_tracking", name: "Live Order Tracking", price: 2999 },
+      { id: "loyalty_points", name: "Customer Loyalty Program", price: 1999 }
+    ]
+  },
+  cafe_bakery: { 
+    label: "Cafes & Home Bakers", 
+    category: "Food / Dessert",
+    imageSrc: "/images/sectors/bakery.png",
+    icon: Coffee, 
+    textColor: "text-amber-900",
+    description: "Custom cakes aur cafe menu display karne ke liye ek warm, inviting website.",
+    features: ["Custom Cake Form", "Aesthetic Menu", "Table Reservations", "Photo Gallery"],
+    basePrice: 3999,
+    addons: [
+      { id: "custom_builder", name: "Visual Cake Builder UI", price: 3999 },
+      { id: "pos_sync", name: "Local POS Sync API", price: 2499 }
+    ]
+  },
+
+  // 5. EDUCATION & CONSULTING
+  coaching_edtech: { 
+    label: "Coaching Classes", 
+    category: "Education / EdTech",
+    imageSrc: "/images/sectors/education.png",
+    icon: BookOpen, 
     textColor: "text-indigo-600",
-    description: "High-speed setup aapke software aur SaaS subscriptions bechne ke liye.",
-    features: ["Waitlist Banao", "Pricing Plans UI", "Hacker Terminal Look", "Feature List"],
-    basePrice: 19999,
+    description: "Apne local institute ko online brand banayein. Sell recorded courses aur live batch bookings.",
+    features: ["Student Testimonials", "Course Syllabus", "Fee Payment Gateway", "Batch Timings"],
+    basePrice: 7999,
     addons: [
-      { id: "stripe_billing", name: "Stripe/Razorpay Payments", price: 4999 },
-      { id: "firebase_auth", name: "Login & Database Setup", price: 6999 }
+      { id: "lms_lite", name: "Video Lecture Portal", price: 4999 },
+      { id: "lead_magnet", name: "Free Mock Test Lead Gen", price: 1499 }
     ]
   },
-  ai_agency: { 
-    label: "AI Automation Agency", 
-    category: "B2B / Tech / Consulting",
-    imageSrc: "/images/sectors/tech.png",
-    icon: Bot, 
-    textColor: "text-emerald-600",
-    description: "Apni AI automation services aur high-ticket clients manage karne ka command center.",
-    features: ["ROI Calculator", "Zapier Integrations", "Matrix Green Vibe", "Case Studies"],
-    basePrice: 19999,
+  study_abroad: { 
+    label: "Visa & Study Abroad", 
+    category: "Consulting / Immigration",
+    imageSrc: "/images/sectors/visa.png",
+    icon: Globe, 
+    textColor: "text-sky-700",
+    description: "Trust-building website students ko attract karne aur counseling sessions book karne ke liye.",
+    features: ["Country Guides", "Success Stories", "Eligibility Checker Form", "Counselor Profiles"],
+    basePrice: 8999,
     addons: [
-      { id: "zapier_crm", name: "Zapier CRM Automation", price: 3499 },
-      { id: "custom_bot", name: "Apna Custom AI Chatbot", price: 7999 }
+      { id: "document_portal", name: "Secure Doc Upload Portal", price: 2999 },
+      { id: "crs_calc", name: "Interactive CRS Calculator", price: 1999 }
     ]
   },
-  mech_keyboard: { 
-    label: "Custom PC Builds & Tech", 
-    category: "Hardware / Gaming Setups",
-    imageSrc: "/images/sectors/keyboard.png",
-    icon: Keyboard, 
+
+  // 6. HEALTH & FITNESS
+  fitness_gym: { 
+    label: "Gyms & Yoga Studios", 
+    category: "Fitness / Health",
+    imageSrc: "/images/sectors/gym.png",
+    icon: Dumbbell, 
+    textColor: "text-zinc-800",
+    description: "High-energy website memberships bechne aur personal training sessions book karne ke liye.",
+    features: ["Class Schedules", "Trainer Portfolios", "Membership Subscriptions", "Transformation Gallery"],
+    basePrice: 5999,
+    addons: [
+      { id: "diet_gen", name: "Automated Diet Plan PDF", price: 1499 },
+      { id: "attendance_tracker", name: "Member Check-in Portal", price: 2499 }
+    ]
+  },
+  clinic_doctor: { 
+    label: "Dental & Private Clinics", 
+    category: "Healthcare / Medical",
+    imageSrc: "/images/sectors/clinic.png",
+    icon: Stethoscope, 
     textColor: "text-teal-600",
-    description: "Gamer aesthetic wali site custom PC builds aur gaming accessories bechne ke liye.",
-    features: ["Spec Sheets", "Parts List", "Synthwave Vibe", "Custom Build Tracker"],
+    description: "Professional medical website patients ka trust jeetne aur OPD appointments manage karne ke liye.",
+    features: ["Doctor Credentials", "Treatment List", "OPD Booking System", "Patient FAQs"],
+    basePrice: 7999,
+    addons: [
+      { id: "teleconsult", name: "Video Consult Gateway", price: 3999 },
+      { id: "prescription_upload", name: "Secure Report Upload", price: 1999 }
+    ]
+  },
+
+  // 7. AUTO & LOCAL SERVICES
+  auto_detailing: { 
+    label: "Car Detailing & PPF", 
+    category: "Automotive / Services",
+    imageSrc: "/images/sectors/car.png",
+    icon: Car, 
+    textColor: "text-red-600",
+    description: "Premium dark-mode website high-ticket ceramic coating aur PPF services bechne ke liye.",
+    features: ["Before/After Sliders", "Service Packages", "Workshop Location", "Quick Quote Form"],
+    basePrice: 6999,
+    addons: [
+      { id: "booking_calendar", name: "Bay Booking Calendar", price: 1999 },
+      { id: "warranty_tracker", name: "Digital Warranty Portal", price: 2499 }
+    ]
+  },
+  home_services: { 
+    label: "Home Services (AC/Plumbing)", 
+    category: "Local Agencies",
+    imageSrc: "/images/sectors/repair.png",
+    icon: Wrench, 
+    textColor: "text-blue-600",
+    description: "High-converting landing page taaki local Google searches se aapko direct calls aayein.",
+    features: ["Click-to-Call Buttons", "Service Areas Map", "Trust Badges", "Emergency Service Form"],
+    basePrice: 2999,
+    addons: [
+      { id: "gmb_api", name: "Google Reviews Sync", price: 999 },
+      { id: "whatsapp_bot", name: "Automated WhatsApp Triage", price: 1499 }
+    ]
+  },
+
+  // 8. RETAIL & D2C
+  boutique_fashion: { 
+    label: "Ethnic Wear Boutiques", 
+    category: "Fashion / Retail",
+    imageSrc: "/images/sectors/boutique.png",
+    icon: Shirt, 
+    textColor: "text-purple-700",
+    description: "Elegant online store aapke custom designs aur designer suits ko all-India bechne ke liye.",
+    features: ["Lookbook Layout", "Size Customization Form", "UPI Checkout", "New Arrivals Section"],
+    basePrice: 8999,
+    addons: [
+      { id: "measurement_ui", name: "Interactive Measurement Guide", price: 2999 },
+      { id: "video_shopping", name: "Video Call Shopping Setup", price: 1999 }
+    ]
+  },
+  jewelry_store: { 
+    label: "Custom Jewelry Brands", 
+    category: "Luxury / Retail",
+    imageSrc: "/images/sectors/jewelry.png",
+    icon: Gem, 
+    textColor: "text-yellow-600",
+    description: "Trust-focused luxury e-commerce experience gold, silver aur artificial jewelry ke liye.",
+    features: ["High-Res Zoom Galleries", "Purity Certificates", "Gift Packaging Ops", "Secure Checkout"],
+    basePrice: 13999,
+    addons: [
+      { id: "gold_rate_api", name: "Live Gold Rate Calculator", price: 3999 },
+      { id: "virtual_tryon", name: "AR Virtual Try-on (Basic)", price: 4999 }
+    ]
+  },
+  organic_d2c: { 
+    label: "Organic & Ayurveda D2C", 
+    category: "E-commerce / Health",
+    imageSrc: "/images/sectors/organic.png",
+    icon: Leaf, 
+    textColor: "text-emerald-600",
+    description: "Clean, trust-building e-commerce store aapke natural skincare aur wellness products ke liye.",
+    features: ["Ingredient Highlights", "Fast Checkout", "Subscription Models", "Insta Feed Sync"],
+    basePrice: 9999,
+    addons: [
+      { id: "shiprocket_sync", name: "Shiprocket Auto-Dispatch", price: 2499 },
+      { id: "abandoned_cart", name: "WhatsApp Cart Recovery", price: 1999 }
+    ]
+  },
+
+  // 9. B2B & PROFESSIONAL SERVICES
+  b2b_manufacturer: { 
+    label: "Manufacturers & Wholesalers", 
+    category: "B2B / Industrial",
+    imageSrc: "/images/sectors/factory.png",
+    icon: Factory, 
+    textColor: "text-slate-600",
+    description: "Corporate website bulk orders lene aur factory infrastructure ko showcase karne ke liye.",
+    features: ["Product Catalogs", "Bulk Inquiry Forms", "Certifications Badges", "Export Details"],
     basePrice: 14999,
     addons: [
-      { id: "typing_game", name: "FPS Aim Test Game", price: 3999 },
-      { id: "group_buy_api", name: "Order Progress API", price: 2499 }
+      { id: "rfq_system", name: "Automated RFQ System", price: 3999 },
+      { id: "distributor_portal", name: "Private Distributor Login", price: 4999 }
+    ]
+  },
+  ca_finance: { 
+    label: "CAs & Tax Consultants", 
+    category: "Finance / Legal",
+    imageSrc: "/images/sectors/finance.png",
+    icon: Calculator, 
+    textColor: "text-cyan-700",
+    description: "Professional firm website taaki aap corporate clients aur ITR filings easily attract kar sakein.",
+    features: ["Service Breakdowns", "Important Deadlines", "Client Document Portal", "Consult Booking"],
+    basePrice: 6999,
+    addons: [
+      { id: "tax_calc", name: "Income Tax Calculator UI", price: 1999 },
+      { id: "secure_vault", name: "Encrypted File Vault", price: 3999 }
     ]
   },
   
-  kpop_dance: { 
-    label: "Dance Academies & Creators", 
-    category: "Dance / Choreography",
-    imageSrc: "/images/sectors/dance.png",
-    icon: Users, 
-    textColor: "text-pink-600",
-    description: "High-energy portfolio taaki aapko wedding choreography aur events ki bookings milein.",
-    features: ["YouTube Videos Sync", "Crew Members", "Dance Classes", "Stage Lighting Look"],
-    basePrice: 7999,
+  // 10. TRAVEL
+  travel_agency: { 
+    label: "Tour & Travel Agencies", 
+    category: "Travel / Tourism",
+    imageSrc: "/images/sectors/travel.png",
+    icon: Plane, 
+    textColor: "text-blue-500",
+    description: "Visual-heavy website custom tour packages aur holiday itineraries sell karne ke liye.",
+    features: ["Destination Galleries", "Detailed Itineraries", "Inquiry Forms", "Customer Reviews"],
+    basePrice: 8999,
     addons: [
-      { id: "youtube_sync", name: "Auto YouTube Sync", price: 1999 },
-      { id: "class_gateway", name: "Dance Class Booking System", price: 3499 }
+      { id: "dynamic_pricing", name: "Date-Based Pricing Engine", price: 3999 },
+      { id: "whatsapp_itinerary", name: "Auto WhatsApp Itinerary", price: 1999 }
     ]
   }
 };
