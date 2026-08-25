@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Orbitron, Inter, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 
@@ -9,19 +9,16 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { SoundProvider } from "@/components/sound-provider";
 import { RealtimeProvider } from "@/providers/realtime-provider"; 
 
-// --- GLOBAL UI ---
-import { Cursor } from "@/components/ui/cursor"; 
-
-// --- FONTS (Optimized with display swap and variable subsets) ---
-const inter = Inter({ 
+// --- FONTS ---
+const sans = Plus_Jakarta_Sans({ 
   subsets: ["latin"], 
   variable: "--font-sans",
   display: "swap",
 });
 
-const orbitron = Orbitron({ 
+const display = Space_Grotesk({ 
   subsets: ["latin"], 
-  variable: "--font-orbitron",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -31,30 +28,22 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-// --- METADATA (High-Ticket Branding & SEO) ---
+// --- METADATA ---
 export const metadata: Metadata = {
   title: {
-    default: "Loyalties Network | Premium Empire Infrastructure",
+    default: "Loyalties Network | High-Speed Digital Architectures for Indian SMBs",
     template: "%s | Loyalties Network"
   },
-  description: "Stop renting, start owning. Deploy high-speed custom architectures, modular UI power-ups, and viral growth playbooks. Built for the next generation of Indian founders.",
-  keywords: ["SaaS Builder", "Custom Websites India", "AI Agency", "Digital Empire", "Hustle Culture UI"],
+  description: "Deploy high-converting custom websites, local SEO dominators, modular UI power-ups, and viral growth playbooks in under 24 hours.",
+  keywords: ["SaaS Builder", "Custom Websites India", "Local Business Growth", "Website Development", "High Performance Web Apps"],
   authors: [{ name: "Loyalties Network" }],
   creator: "Loyalties Network",
-  metadataBase: new URL("https://loyalties.network"), // Replace with your production domain
+  metadataBase: new URL("https://loyalties.network"),
   openGraph: {
-    title: "Loyalties Network | Build Your Digital Empire",
-    description: "Modular architectures and viral growth protocols for high-ticket creators and businesses.",
+    title: "Loyalties Network | Deploy Your Digital Empire",
+    description: "Modular architectures, verified payment gateways, and viral growth protocols for high-growth businesses.",
     url: "/",
     siteName: "Loyalties Network",
-    images: [
-      {
-        url: "/og-main.jpg", // Ensure this exists in your public folder
-        width: 1200,
-        height: 630,
-        alt: "Loyalties Network Empire Console",
-      },
-    ],
     locale: "en_IN",
     type: "website",
   },
@@ -62,26 +51,21 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Loyalties Network | Fast & Custom Websites",
     description: "Launch your custom, high-speed website today. Own your brand online.",
-    images: ["/og-main.jpg"],
     creator: "@loyalties_net",
   },
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
   },
 };
 
-// --- VIEWPORT (Mobile & Theme Optimization) ---
+// --- VIEWPORT ---
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-  ],
+  themeColor: "#08090e",
 };
 
 export default function RootLayout({
@@ -90,17 +74,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="light scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
       <head>
-        {/* Prevent zoom on mobile inputs to keep the "App" feel */}
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
       </head>
       <body
-        className={`${inter.variable} ${orbitron.variable} ${mono.variable} font-sans bg-[#F7F7F8] text-[#1F1F23] antialiased selection:bg-[#9146FF] selection:text-white overflow-x-hidden min-h-screen`}
+        className={`${sans.variable} ${display.variable} ${mono.variable} font-sans bg-[#08090e] text-slate-100 antialiased selection:bg-indigo-600 selection:text-white overflow-x-hidden min-h-screen`}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem={false}
           disableTransitionOnChange
         >
@@ -109,26 +92,27 @@ export default function RootLayout({
               <RealtimeProvider>
 
                 {/* ⚡ MAIN CONTENT WRAPPER */}
-                <div className="relative flex flex-col min-h-screen">
+                <div className="relative flex flex-col min-h-screen bg-[#08090e] text-slate-100">
                   {children}
                 </div>
 
-                {/* 🔔 NOTIFICATION SYSTEM (Twitch Purple Light Theme) */}
+                {/* 🔔 NOTIFICATION SYSTEM (Obsidian Aurora Glass) */}
                 <Toaster 
                   position="bottom-right" 
+                  theme="dark"
                   toastOptions={{
                     duration: 4000,
                     style: {
-                      background: '#FFFFFF',
-                      border: '1px solid #E5E5EA',
-                      color: '#1F1F23',
+                      background: 'rgba(14, 18, 27, 0.95)',
+                      backdropFilter: 'blur(16px)',
+                      border: '1px solid rgba(255, 255, 255, 0.12)',
+                      color: '#f8fafc',
                       fontFamily: 'var(--font-sans)',
-                      fontSize: '12px',
+                      fontSize: '13px',
                       fontWeight: '600',
-                      borderRadius: '12px',
-                      boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1)',
+                      borderRadius: '16px',
+                      boxShadow: '0 20px 40px -10px rgba(0,0,0,0.7), 0 0 20px -5px rgba(99,102,241,0.3)',
                     },
-                    className: "light-toast",
                   }} 
                 />
 

@@ -2,10 +2,9 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
 import {
   Terminal, Zap, Crosshair, Users, ShieldCheck,
-  LogOut, Globe, Moon, Sun, Briefcase
+  LogOut, Globe, Moon, Sun, Briefcase, LayoutGrid, Component, BookOpen, FolderGit2
 } from "lucide-react";
 import {
   CommandDialog,
@@ -28,7 +27,6 @@ export function CommandMenu() {
   const router = useRouter();
   const { play } = useSfx();
   const { userData } = useAuth();
-  const { setTheme } = useTheme();
 
   const isAdmin = userData?.email === "iznoatwork@gmail.com";
 
@@ -59,67 +57,39 @@ export function CommandMenu() {
     setOpen(false);
     try {
       await signOut(auth);
-      toast.success("CONNECTION_TERMINATED", { description: "You have been logged out." });
+      toast.success("SESSION_TERMINATED", { description: "You have been logged out." });
       router.push("/");
     } catch (error) {
-      toast.error("SYSTEM_ERROR", { description: "Failed to terminate session." });
+      toast.error("ERROR", { description: "Failed to terminate session." });
     }
   };
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
-      <CommandInput placeholder="Execute command or search terminal..." />
+      <CommandInput placeholder="Execute command or search studio..." />
       <CommandList>
         <CommandEmpty>No directives found.</CommandEmpty>
         
-        {userData ? (
-          <>
-            <CommandGroup heading="Operations">
-              <CommandItem onSelect={() => runCommand(() => router.push("/dashboard"))}>
-                <Terminal className="mr-2 h-4 w-4 text-cyan-500" />
-                <span>HQ // Command Center</span>
-                <CommandShortcut>HQ</CommandShortcut>
-              </CommandItem>
-              <CommandItem onSelect={() => runCommand(() => router.push("/store"))}>
-                <Zap className="mr-2 h-4 w-4 text-yellow-500" />
-                <span>The Armory // Upgrades</span>
-                <CommandShortcut>UPG</CommandShortcut>
-              </CommandItem>
-              <CommandItem onSelect={() => runCommand(() => router.push("/niche"))}>
-                <Crosshair className="mr-2 h-4 w-4 text-red-500" />
-                <span>Target Matrix // Deployments</span>
-                <CommandShortcut>TGT</CommandShortcut>
-              </CommandItem>
-            </CommandGroup>
-            <CommandSeparator className="bg-white/10" />
-            <CommandGroup heading="Network">
-              <CommandItem onSelect={() => runCommand(() => router.push("/council"))}>
-                <Users className="mr-2 h-4 w-4 text-purple-500" />
-                <span>Syndicate // Ledger</span>
-              </CommandItem>
-              <CommandItem onSelect={() => runCommand(() => router.push("/dossier"))}>
-                <Briefcase className="mr-2 h-4 w-4 text-blue-500" />
-                <span>Dossier // Settings</span>
-              </CommandItem>
-            </CommandGroup>
-          </>
-        ) : (
-          <CommandGroup heading="Public">
-            <CommandItem onSelect={() => runCommand(() => router.push("/"))}>
-              <Globe className="mr-2 h-4 w-4 text-green-500" />
-              <span>Public Landing Page</span>
-            </CommandItem>
-          </CommandGroup>
-        )}
+        <CommandGroup heading="Studio Navigation">
+          <CommandItem onSelect={() => runCommand(() => router.push("/dashboard"))}>
+            <LayoutGrid className="mr-2 h-4 w-4 text-indigo-400" />
+            <span>Dashboard // Frameworks & Growth</span>
+            <CommandShortcut>HQ</CommandShortcut>
+          </CommandItem>
+          <CommandItem onSelect={() => runCommand(() => router.push("/"))}>
+            <Globe className="mr-2 h-4 w-4 text-emerald-400" />
+            <span>Public Home // Showcase</span>
+          </CommandItem>
+        </CommandGroup>
 
         {isAdmin && (
            <>
             <CommandSeparator className="bg-white/10" />
-            <CommandGroup heading="God Mode">
-                <CommandItem onSelect={() => runCommand(() => router.push("/overseer"))} className="data-[selected=true]:bg-red-900/20 data-[selected=true]:text-red-500">
-                    <ShieldCheck className="mr-2 h-4 w-4 text-red-600" />
-                    <span className="text-red-500 font-bold">Overseer Panel</span>
-                    <CommandShortcut>GOD</CommandShortcut>
+            <CommandGroup heading="Administration">
+                <CommandItem onSelect={() => runCommand(() => router.push("/overseer"))} className="data-[selected=true]:bg-amber-950/20 data-[selected=true]:text-amber-400">
+                    <ShieldCheck className="mr-2 h-4 w-4 text-amber-400" />
+                    <span className="text-amber-400 font-bold">Overseer Command Console</span>
+                    <CommandShortcut>ADM</CommandShortcut>
                 </CommandItem>
             </CommandGroup>
            </>
@@ -129,17 +99,17 @@ export function CommandMenu() {
             <>
                 <CommandSeparator className="bg-white/10" />
                 <CommandGroup>
-                    <CommandItem onSelect={handleLogout} className="data-[selected=true]:bg-red-900/10">
-                        <LogOut className="mr-2 h-4 w-4 text-red-500" />
-                        <span>Terminate Session</span>
+                    <CommandItem onSelect={handleLogout} className="data-[selected=true]:bg-rose-950/20">
+                        <LogOut className="mr-2 h-4 w-4 text-rose-500" />
+                        <span>Sign Out Account</span>
                     </CommandItem>
                 </CommandGroup>
             </>
         )}
       </CommandList>
-      <div className="border-t border-white/10 p-2 bg-black text-[10px] text-gray-600 font-mono flex justify-between items-center uppercase">
-         <span>LOYALTIES_OS v1.0</span>
-         <div className="flex gap-2"><span>CMD</span><span>K</span></div>
+      <div className="border-t border-white/10 p-2.5 bg-[#050609] text-[10px] text-slate-500 font-mono flex justify-between items-center uppercase">
+         <span>LOYALTIES EMPIRE OS v3.2</span>
+         <div className="flex gap-2 font-bold text-slate-400"><span>CTRL</span><span>K</span></div>
       </div>
     </CommandDialog>
   );

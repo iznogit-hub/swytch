@@ -1,12 +1,12 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 @import "tw-animate-css";
 
 /* ==========================================================================
-   1. CORE RENDERING & BASE STYLES - Twitch-Inspired Light Theme
+   1. CORE RENDERING & BASE STYLES - Obsidian Aurora & Electric Indigo
    ========================================================================== */
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: dark;
   }
 
   html {
@@ -14,25 +14,27 @@
     text-rendering: optimizeLegibility;
     -webkit-tap-highlight-color: transparent;
     scrollbar-width: thin;
-    scrollbar-color: var(--primary) transparent;
+    scrollbar-color: #6366f1 #08090e;
+    background-color: #08090e;
+    color: #f1f5f9;
   }
 
   body {
-    @apply text-foreground overflow-x-hidden bg-background;
-    background-color: #F7F7F8;
+    @apply text-slate-100 overflow-x-hidden bg-[#08090e];
+    background-color: #08090e;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
   }
 
   ::selection {
-    background-color: #9146FF;
+    background-color: #6366f1;
     color: #ffffff;
-    text-shadow: none;
+    text-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
   }
 
   * {
-    @apply border-border outline-ring/50;
+    @apply border-white/10 outline-ring/50;
   }
 
   ::-webkit-scrollbar {
@@ -40,15 +42,15 @@
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: transparent;
+    background: #08090e;
   }
   ::-webkit-scrollbar-thumb {
-    background: #D1D1D6;
+    background: #1e293b;
     border-radius: 6px;
     transition: background 0.2s;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #9146FF;
+    background: #6366f1;
   }
 }
 
@@ -56,6 +58,10 @@
    2. TAILWIND V4 THEME ENGINE
    ========================================================================== */
 @theme inline {
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-display: var(--font-display), system-ui, sans-serif;
+  --font-mono: var(--font-mono), monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-border: var(--border);
@@ -82,69 +88,154 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --animate-marquee: marquee 25s linear infinite;
-  --animate-fade-in: fade-in 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-shimmer: shimmer 2s linear infinite;
-  --animate-spin-slow: spin 4s linear infinite;
-  --animate-pulse-glow: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-fade-in: fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glow: glow 3s ease-in-out infinite alternate;
 
   @keyframes marquee {
     0% { transform: translate3d(0%, 0, 0); }
     100% { transform: translate3d(-100%, 0, 0); }
   }
   @keyframes fade-in {
-    0% { opacity: 0; transform: translate3d(0, 20px, 0); }
+    0% { opacity: 0; transform: translate3d(0, 16px, 0); }
     100% { opacity: 1; transform: translate3d(0, 0, 0); }
   }
   @keyframes shimmer {
     0% { background-position: 200% 0; }
     100% { background-position: -200% 0; }
   }
-  @keyframes pulse-glow {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.6; }
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 15px -5px rgba(99, 102, 241, 0.4), 0 0 30px -10px rgba(139, 92, 246, 0.2);
+    }
+    to {
+      box-shadow: 0 0 25px 0px rgba(99, 102, 241, 0.6), 0 0 50px -5px rgba(16, 185, 129, 0.3);
+    }
   }
 }
 
 /* ==========================================================================
-   3. CSS VARIABLES - LIGHT THEME (Twitch-Inspired)
+   3. CSS VARIABLES - OBSIDIAN AURORA (Dark Cyber-Luxe)
    ========================================================================== */
 :root {
-  --radius: 0.75rem;
-  --background: #F7F7F8;
-  --foreground: #1F1F23;
-  --card: #FFFFFF;
-  --card-foreground: #1F1F23;
-  --popover: #FFFFFF;
-  --popover-foreground: #1F1F23;
-  --primary: #9146FF;
-  --primary-foreground: #FFFFFF;
-  --secondary: #EFEFF1;
-  --secondary-foreground: #1F1F23;
-  --muted: #EFEFF1;
-  --muted-foreground: #6B6B76;
-  --accent: #F0E6FF;
-  --accent-foreground: #7C3AED;
-  --destructive: #EB0400;
-  --destructive-foreground: #FFFFFF;
-  --border: #E5E5EA;
-  --input: #E5E5EA;
-  --ring: #9146FF;
-  --chart-1: #9146FF;
-  --chart-2: #BF94FF;
-  --chart-3: #00C853;
-  --chart-4: #FF6F00;
-  --chart-5: #1976D2;
+  --radius: 0.875rem;
+  --background: #08090e;
+  --foreground: #f8fafc;
+  --card: #0e121b;
+  --card-foreground: #f8fafc;
+  --popover: #0e121b;
+  --popover-foreground: #f8fafc;
+  --primary: #6366f1;
+  --primary-foreground: #ffffff;
+  --secondary: #131926;
+  --secondary-foreground: #e2e8f0;
+  --muted: #131926;
+  --muted-foreground: #94a3b8;
+  --accent: #1e1b4b;
+  --accent-foreground: #818cf8;
+  --destructive: #f43f5e;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #6366f1;
+  --chart-1: #6366f1;
+  --chart-2: #8b5cf6;
+  --chart-3: #10b981;
+  --chart-4: #06b6d4;
+  --chart-5: #f59e0b;
 }
 
 /* ==========================================================================
-   4. SYSTEM UTILITIES
+   4. SYSTEM UTILITIES & LUXURY AESTHETICS
    ========================================================================== */
 @layer utilities {
+  .glass-card {
+    background: rgba(14, 18, 27, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-card-hover {
+    background: rgba(14, 18, 27, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .glass-card-hover:hover {
+    background: rgba(19, 25, 38, 0.85);
+    border-color: rgba(99, 102, 241, 0.35);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px -5px rgba(99, 102, 241, 0.15);
+  }
+
+  .glass-panel {
+    background: rgba(8, 9, 14, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .aurora-gradient-text {
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 40%, #818cf8 70%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .aurora-accent-text {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .emerald-gradient-text {
+    background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 60%, #ea580c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 15px rgba(99, 102, 241, 0.5), 0 0 30px rgba(99, 102, 241, 0.2);
+  }
+
+  .text-glow-emerald {
+    text-shadow: 0 0 15px rgba(16, 185, 129, 0.5), 0 0 30px rgba(16, 185, 129, 0.2);
+  }
+
+  .glow-box-indigo {
+    box-shadow: 0 0 25px -5px rgba(99, 102, 241, 0.4);
+  }
+
+  .glow-box-emerald {
+    box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.4);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #6366f1;
+  }
+
   .scrollbar-hide::-webkit-scrollbar { display: none; }
   .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-  .invisible-hold { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
-  .text-glow { text-shadow: 0 0 10px currentColor, 0 0 20px currentColor; }
 }
 
 a[href*="liveblocks.io"], #liveblocks-badge {

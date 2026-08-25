@@ -513,7 +513,7 @@ export default function Home() {
             <div className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-[1px] bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent z-0 shadow-[0_0_10px_rgba(6,182,212,0.5)]" />
             {[
               { step: "01", title: "Select Architecture", desc: "Pick a website template from our store. Fast loading, responsive, and ready." },
-              { step: "02", title: "Transfer Funds", desc: "Pay the ₹2,999 base fee via our secure, encrypted UPI gateway." },
+              { step: "02", title: "Transfer Funds", desc: "Pay the ₹4,999 base fee via our secure, encrypted UPI gateway." },
               { step: "03", title: "Configure Node", desc: "Provide your brand name, colors, and custom domain in the dashboard." },
               { step: "04", title: "Go Live & Profit", desc: "Our developers sync your domain and deploy your Next.js application globally." },
             ].map((s, i) => (
