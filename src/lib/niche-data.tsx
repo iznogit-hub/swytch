@@ -6,63 +6,57 @@ import {
   Factory, Calculator, Plane 
 } from "lucide-react";
 
-// --- MARKETING PACKAGES ---
+// --- MARKETING PACKAGES (3-TIER ARCHITECTURE) ---
 export const MARKETING_PACKAGES: Record<string, any> = {
-  starter_social: {
-    label: "Starter Social",
-    category: "Social Media Management",
-    imageSrc: "/images/marketing/social.jpg", 
+  starter_pack: {
+    label: "Starter Pack",
+    category: "₹4,999 — One Time",
+    imageSrc: "/images/marketing/social.jpg",
     icon: Megaphone,
-    textColor: "text-indigo-600",
-    glowColor: "bg-indigo-600",
-    description: "Apne brand ki online presence banayein. Instagram aur Facebook par consistent growth.",
-    features: ["8 High-Quality Posts/mo", "Profile Optimization", "Story Updates", "FREE Custom Website"],
-    price: 3999,
+    textColor: "text-cyan-500",
+    glowColor: "bg-cyan-500",
+    description: "Apni dukaan ya brand ko online le aao. Ek fast website jo kabhi crash nahi hogi, apne naam ka domain, aur seedha UPI payment — sab kuch ready.",
+    features: [
+      "Fast professional website — instantly live",
+      "WhatsApp pe direct customer inquiries",
+      "Apne naam ka domain (yourbrand.com)",
+      "Direct UPI payments — zero commission",
+    ],
+    price: 4999,
   },
-  retention_loyalty: {
-    label: "WhatsApp & Retention",
-    category: "Customer Loyalty",
-    imageSrc: "/images/marketing/retention.jpg", 
-    icon: MessageCircle,
-    textColor: "text-green-600",
-    glowColor: "bg-green-600",
-    description: "Ek baar aaye customer ko baar-baar wapas laayein. loyalties.space powered automated follow-ups.",
-    features: ["WhatsApp Bulk Broadcasts", "Automated Review Requests", "Monthly Offers Blast", "FREE Custom Website"],
-    price: 5999,
-  },
-  growth_ads: {
-    label: "Growth & Leads",
-    category: "Performance Marketing",
-    imageSrc: "/images/marketing/ads.jpg", 
+  growth_pack: {
+    label: "Growth Pack",
+    category: "₹9,999 — One Time",
+    imageSrc: "/images/marketing/seo.jpg",
     icon: TrendingUp,
-    textColor: "text-orange-600",
-    glowColor: "bg-orange-600",
-    description: "Meta (FB/Insta) aur Google Ads ke through apne business ke liye direct leads aur sales laayein.",
-    features: ["Ad Campaign Setup", "Lead Generation Funnel", "Weekly Performance Report", "FREE Custom Website"],
-    price: 7999,
-  },
-  local_seo: {
-    label: "Local Dominance",
-    category: "SEO & Google Ranking",
-    imageSrc: "/images/marketing/seo.jpg", 
-    icon: Search,
-    textColor: "text-emerald-600",
-    glowColor: "bg-emerald-600",
-    description: "Google search mein No. 1 par aayein. Local customers ko attract karne ka best tareeqa.",
-    features: ["Google My Business Setup", "Local Keyword Ranking", "Review Management", "FREE Custom Website"],
+    textColor: "text-emerald-500",
+    glowColor: "bg-emerald-500",
+    description: "Business badhana hai? Multiple pages, Google Maps pe top ranking, automatic WhatsApp follow-ups — sab kuch jo customers ko wapas laaye.",
+    features: [
+      "Multi-page website with booking & product catalog",
+      "Google Maps pe #1 rank (Local SEO)",
+      "Automatic WhatsApp & SMS follow-ups",
+      "Secure payment splitting setup",
+      "Direct developer support line",
+    ],
     price: 9999,
   },
-  ultimate_scale: {
-    label: "Ultimate Scale",
-    category: "Full Stack Marketing",
-    imageSrc: "/images/marketing/scale.jpg", 
+  scale_pack: {
+    label: "Scale Pack",
+    category: "₹19,999 — One Time",
+    imageSrc: "/images/marketing/scale.jpg",
     icon: Rocket,
-    textColor: "text-slate-900",
-    glowColor: "bg-slate-900",
-    description: "Complete agency experience. Social media, ads, aur SEO sab kuch ek hi powerful package mein.",
-    features: ["Full Social Media Handing", "Unlimited Ad Campaigns", "Advanced SEO", "FREE Premium Website + Addons"],
-    price: 14999,
-  }
+    textColor: "text-purple-500",
+    glowColor: "bg-purple-500",
+    description: "Full digital setup — custom design, Meta/Google ads, database, aur monthly management. Hum aapke technology partner ban jaate hain.",
+    features: [
+      "Fully custom website with premium design & animations",
+      "Meta & Google Ads setup with lead funnels",
+      "Dedicated database with secure record-keeping",
+      "Monthly management — hum handle karenge sab kuch",
+    ],
+    price: 19999,
+  },
 };
 
 // --- 20 HIGH-TICKET INDIAN SMB NICHES ---

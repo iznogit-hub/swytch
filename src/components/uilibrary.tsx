@@ -566,16 +566,16 @@ export default function UILibrary({ onInspect, selectedItemId }: UILibraryProps)
 
   // ─── DEFAULT GRID VIEW ───
   return (
-    <div className="animate-in fade-in duration-500 space-y-12">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4 border-b border-white/5 pb-8">
-        <div className="space-y-2">
-          <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-white flex items-center gap-3 italic">
-            UI Power-Ups <Component className="text-cyan-400" size={32} />
+    <div className="animate-in fade-in duration-300 space-y-8">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 gap-4 border-b border-slate-200 pb-6">
+        <div className="space-y-1">
+          <h1 className="text-3xl md:text-4xl font-extrabold text-[#1F1F23] flex items-center gap-3">
+            UI Library <Component className="text-[#9146FF]" size={32} />
           </h1>
-          <p className="text-sm font-medium text-zinc-400">Inject standalone interactive sections into your existing architectures. <span className="text-cyan-400 ml-1">Source code provided.</span></p>
+          <p className="text-xs font-medium text-[#6B6B76]">Standalone interactive components ready to drop into your website.</p>
         </div>
-        <div className="text-[10px] font-black font-mono bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 px-4 h-8 rounded-full flex items-center tracking-widest uppercase">
-          {UI_COMPONENTS.length} Modules Available
+        <div className="text-xs font-semibold bg-[#F0E6FF] border border-purple-200 text-[#9146FF] px-4 py-1.5 rounded-full flex items-center">
+          {UI_COMPONENTS.length} Components Available
         </div>
       </div>
 
@@ -585,29 +585,28 @@ export default function UILibrary({ onInspect, selectedItemId }: UILibraryProps)
             key={comp.id} 
             onClick={(e) => { e.stopPropagation(); onInspect(comp.id); }} 
             className={cn(
-              "bg-[#0A0B0E] p-4 rounded-3xl cursor-pointer group border transition-all duration-300 hover:-translate-y-1 flex flex-col shadow-lg", 
-              selectedItemId === comp.id ? "border-cyan-500 shadow-[0_0_30px_-10px_rgba(34,211,238,0.4)]" : "border-white/5 hover:border-cyan-500/50 hover:shadow-[0_0_30px_-10px_rgba(34,211,238,0.2)]"
+              "bg-white p-4 rounded-2xl cursor-pointer group border transition-all duration-300 hover:-translate-y-1 flex flex-col shadow-xs", 
+              selectedItemId === comp.id ? "border-[#9146FF] shadow-xs" : "border-slate-200 hover:border-purple-300"
             )}
           >
-            <div className="relative aspect-[4/3] mb-4 rounded-2xl overflow-hidden bg-black border border-white/5 shrink-0">
-              <img src={comp.imageSrc} className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" alt="" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="relative aspect-[4/3] mb-3 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
+              <img src={comp.imageSrc} className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500" alt="" />
               
               {/* DOCK WITH PREVIEW BUTTON */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10 bg-black/40 backdrop-blur-sm">
-                <button onClick={(e) => { e.stopPropagation(); setActiveDemo(comp.id); }} className="px-6 py-3 rounded-full flex items-center justify-center bg-cyan-500 text-black hover:bg-white transition-colors shadow-[0_0_20px_rgba(34,211,238,0.4)] hover:scale-105 font-black text-[10px] uppercase tracking-widest gap-2" title="Live Preview">
-                  <Play size={14} className="fill-black" /> PREVIEW
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10 bg-black/30 backdrop-blur-xs">
+                <button onClick={(e) => { e.stopPropagation(); setActiveDemo(comp.id); }} className="px-5 py-2.5 rounded-full flex items-center justify-center bg-[#9146FF] text-white hover:bg-[#772CE8] transition-colors shadow-xs font-bold text-xs gap-1.5" title="Live Preview">
+                  <Play size={12} className="fill-white" /> Preview
                 </button>
               </div>
             </div>
             
-            <div className="px-2 flex-1 flex flex-col">
-               <h3 className="text-white font-black truncate text-sm mb-1 uppercase tracking-tight">{comp.name}</h3>
-               <div className="text-[9px] font-bold font-mono text-zinc-500 uppercase tracking-widest mb-4 truncate">{comp.category}</div>
+            <div className="px-1 flex-1 flex flex-col">
+               <h3 className="text-[#1F1F23] font-bold truncate text-sm mb-0.5">{comp.name}</h3>
+               <div className="text-xs text-slate-500 font-semibold mb-3 truncate">{comp.category}</div>
                
-               <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/5">
-                 <span className="text-[10px] font-black text-cyan-400 flex items-center gap-1.5"><CheckCircle2 size={12}/> Injectable</span>
-                 <span className="text-sm font-black text-white">+₹{comp.price}</span>
+               <div className="flex items-center justify-between mt-auto pt-3 border-t border-slate-100">
+                 <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1"><CheckCircle2 size={12}/> Included</span>
+                 <span className="text-sm font-bold text-[#1F1F23]">+₹{comp.price}</span>
                </div>
             </div>
           </div>

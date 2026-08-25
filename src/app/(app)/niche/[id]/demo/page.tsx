@@ -23,12 +23,17 @@ const DemoRegistry: Record<string, React.ComponentType<any>> = {
   "y2k_thrift": dynamic(() => import("@/components/demos/y2k-thrift-demo")),
   "tech_saas": dynamic(() => import("@/components/demos/saas-demo")),
   
-  // --- MARKETING PROTOCOLS ---
+  // --- MARKETING PROTOCOLS (New 3-Tier) ---
+  "starter_pack": dynamic(() => import("@/components/demos/starter-social-demo")),
+  "growth_pack": dynamic(() => import("@/components/demos/local-seo-demo")),
+  "scale_pack": dynamic(() => import("@/components/demos/ultimate-scale-demo")),
+
+  // --- LEGACY MARKETING IDs (Backwards Compat) ---
   "starter_social": dynamic(() => import("@/components/demos/starter-social-demo")),
   "local_seo": dynamic(() => import("@/components/demos/local-seo-demo")),
   "growth_ads": dynamic(() => import("@/components/demos/growth-ads-demo")),
   "ultimate_scale": dynamic(() => import("@/components/demos/ultimate-scale-demo")),
-  "retention": dynamic(() => import("@/components/demos/starter-social-demo")), // Fallback mapping
+  "retention": dynamic(() => import("@/components/demos/starter-social-demo")),
 
   // --- NICHE DATA FALLBACKS (If they click a niche without a custom demo yet) ---
   "b2b_manufacturer": dynamic(() => import("@/components/demos/saas-demo")),

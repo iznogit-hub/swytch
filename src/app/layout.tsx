@@ -90,53 +90,45 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className="light scroll-smooth" suppressHydrationWarning>
       <head>
         {/* Prevent zoom on mobile inputs to keep the "App" feel */}
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
       </head>
       <body
-        className={`${inter.variable} ${orbitron.variable} ${mono.variable} font-sans bg-black text-zinc-300 antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden min-h-screen`}
+        className={`${inter.variable} ${orbitron.variable} ${mono.variable} font-sans bg-[#F7F7F8] text-[#1F1F23] antialiased selection:bg-[#9146FF] selection:text-white overflow-x-hidden min-h-screen`}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem={false}
           disableTransitionOnChange
         >
           <SoundProvider>
             <AuthProvider>
               <RealtimeProvider>
-                
-                {/* 🎯 CUSTOM CURSOR: Restricted to Large Screens */}
-                <div className="hidden lg:block pointer-events-none fixed inset-0 z-[9999]">
-                  <Cursor />
-                </div>
 
                 {/* ⚡ MAIN CONTENT WRAPPER */}
                 <div className="relative flex flex-col min-h-screen">
                   {children}
                 </div>
 
-                {/* 🔔 NOTIFICATION SYSTEM (Synced with Emerald/Empire Vibe) */}
+                {/* 🔔 NOTIFICATION SYSTEM (Twitch Purple Light Theme) */}
                 <Toaster 
                   position="bottom-right" 
                   toastOptions={{
                     duration: 4000,
                     style: {
-                      background: 'rgba(10, 11, 14, 0.9)',
-                      border: '1px solid rgba(16, 185, 129, 0.2)', // Emerald border
-                      color: '#ecfdf5', // Emerald-50
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '11px',
-                      fontWeight: '700',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.05em',
-                      backdropFilter: 'blur(16px)',
+                      background: '#FFFFFF',
+                      border: '1px solid #E5E5EA',
+                      color: '#1F1F23',
+                      fontFamily: 'var(--font-sans)',
+                      fontSize: '12px',
+                      fontWeight: '600',
                       borderRadius: '12px',
-                      boxShadow: '0 10px 30px -10px rgba(0,0,0,0.5)',
+                      boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1)',
                     },
-                    className: "empire-toast",
+                    className: "light-toast",
                   }} 
                 />
 
