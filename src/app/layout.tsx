@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 
@@ -8,25 +7,6 @@ import { AuthProvider } from "@/lib/context/auth-context";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SoundProvider } from "@/components/sound-provider";
 import { RealtimeProvider } from "@/providers/realtime-provider"; 
-
-// --- FONTS ---
-const sans = Plus_Jakarta_Sans({ 
-  subsets: ["latin"], 
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const display = Space_Grotesk({ 
-  subsets: ["latin"], 
-  variable: "--font-display",
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({ 
-  subsets: ["latin"], 
-  variable: "--font-mono",
-  display: "swap",
-});
 
 // --- METADATA ---
 export const metadata: Metadata = {
@@ -77,9 +57,15 @@ export default function RootLayout({
     <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link 
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" 
+          rel="stylesheet" 
+        />
       </head>
       <body
-        className={`${sans.variable} ${display.variable} ${mono.variable} font-sans bg-[#08090e] text-slate-100 antialiased selection:bg-indigo-600 selection:text-white overflow-x-hidden min-h-screen`}
+        className="font-sans bg-[#08090e] text-slate-100 antialiased selection:bg-indigo-600 selection:text-white overflow-x-hidden min-h-screen"
       >
         <ThemeProvider
           attribute="class"

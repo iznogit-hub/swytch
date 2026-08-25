@@ -3,7 +3,9 @@ import {
   Film, Building2, Sofa, Home, Scissors, Sparkles, 
   UtensilsCrossed, Coffee, BookOpen, Globe, Dumbbell, 
   Stethoscope, Car, Wrench, Shirt, Gem, Leaf, 
-  Factory, Calculator, Plane, Gamepad2, Keyboard, Music, Camera
+  Factory, Calculator, Plane, Gamepad2, Keyboard, Music, Camera,
+  Smile, Recycle, Droplets, PenTool, Moon, Bot, Users, LayoutTemplate,
+  Tv, Video, Flame, Box
 } from "lucide-react";
 
 // --- MARKETING PACKAGES (3-TIER ARCHITECTURE) ---
@@ -59,15 +61,15 @@ export const MARKETING_PACKAGES: Record<string, any> = {
   },
 };
 
-// --- 24 HIGH-TICKET SMB NICHES (All Local Assets) ---
+// --- COMPLETE 26 HIGH-TICKET NICHES & SUBCULTURES ---
 export const NICHE_DATA: Record<string, any> = {
   
-  // 1. TECH & AGENCY
+  // ─── 1. TECH & AI AUTOMATION ───
   ai_agency: {
     label: "AI Automation Agency",
     category: "Tech & B2B",
     imageSrc: "/images/sectors/saas.png",
-    icon: Factory,
+    icon: Bot,
     textColor: "text-indigo-400",
     description: "High-ticket landing page tailored for closing international client automation deals.",
     features: ["Interactive Workflow Demo", "Lead Capture Funnel", "Direct Calendar Booking", "Testimonial Wall"],
@@ -75,7 +77,7 @@ export const NICHE_DATA: Record<string, any> = {
   },
   tech_saas: {
     label: "SaaS Startup & Software",
-    category: "Tech",
+    category: "Tech & SaaS",
     imageSrc: "/images/sectors/saas.png",
     icon: Factory,
     textColor: "text-indigo-400",
@@ -83,11 +85,21 @@ export const NICHE_DATA: Record<string, any> = {
     features: ["Pricing Toggle Calculator", "Interactive Feature Bento", "Waitlist Capture", "Live Chat Widget"],
     basePrice: 9999,
   },
+  notion_creator: {
+    label: "Digital Products & Notion",
+    category: "Creator / E-Learning",
+    imageSrc: "/images/sectors/coding.png",
+    icon: LayoutTemplate,
+    textColor: "text-blue-400",
+    description: "Simple, ultra-clean Gumroad-style store for digital templates, ebooks, and video courses.",
+    features: ["Gumroad / Direct UPI Checkout", "Bento Grid Layout", "Dark Mode Aesthetics", "FAQ Accordion"],
+    basePrice: 6999,
+  },
 
-  // 2. GAMING & ENTERTAINMENT
+  // ─── 2. GAMING, ENTERTAINMENT & CREATORS ───
   esports: {
     label: "Esports Org & Gaming",
-    category: "Gaming",
+    category: "Gaming & Creators",
     imageSrc: "/images/sectors/esports.png",
     icon: Gamepad2,
     textColor: "text-purple-400",
@@ -95,19 +107,49 @@ export const NICHE_DATA: Record<string, any> = {
     features: ["Roster Showcase", "Twitch Stream Embed", "Merch Shop Integration", "Tournament Schedule"],
     basePrice: 12999,
   },
+  vtuber: {
+    label: "VTuber & Streamer Hub",
+    category: "Gaming & Creators",
+    imageSrc: "/images/sectors/gaming.png",
+    icon: Tv,
+    textColor: "text-pink-400",
+    description: "Interactive stream alerts, fan club tips, merch links, and dynamic YouTube video carousels.",
+    features: ["Live Stream Indicator", "Superchat Tip Button", "Merch Carousel", "Social Wall"],
+    basePrice: 8999,
+  },
+  ugc_creator: {
+    label: "UGC Content Creator",
+    category: "Creator Economy",
+    imageSrc: "/images/sectors/camera.png",
+    icon: Video,
+    textColor: "text-amber-400",
+    description: "Vertical 9:16 mobile video reels showcase with rate cards and direct brand outreach buttons.",
+    features: ["Vertical Video Reels", "Brand Rate Card", "Case Studies", "Direct DM Contact"],
+    basePrice: 5999,
+  },
+  unreal_artist: {
+    label: "3D & VFX Motion Studio",
+    category: "Creative Studio",
+    imageSrc: "/images/sectors/tech.png",
+    icon: Box,
+    textColor: "text-cyan-400",
+    description: "4K video showcase, 3D interactive model viewer, client breakdowns, and commercial quote forms.",
+    features: ["4K Video Embeds", "Interactive 3D Viewer", "Breakdown Sliders", "Commercial RFQ"],
+    basePrice: 14999,
+  },
   dance: {
-    label: "Dance Studio & Academy",
+    label: "Dance Academy & Studio",
     category: "Entertainment",
     imageSrc: "/images/sectors/dance.png",
     icon: Sparkles,
-    textColor: "text-pink-400",
+    textColor: "text-rose-400",
     description: "Class batch schedules, trainer highlights, choreography videos, and direct workshop bookings.",
     features: ["Workshop Booking", "Choreography Showcase", "Batch Schedule", "Fee Gateway"],
     basePrice: 7999,
   },
   musician: {
     label: "Artist & Music Portfolio",
-    category: "Music",
+    category: "Music & Audio",
     imageSrc: "/images/sectors/music.png",
     icon: Music,
     textColor: "text-emerald-400",
@@ -116,12 +158,22 @@ export const NICHE_DATA: Record<string, any> = {
     basePrice: 5999,
   },
 
-  // 3. E-COMMERCE & MERCH
-  meme_merch: {
-    label: "Streetwear & Merch Store",
-    category: "E-Commerce",
+  // ─── 3. E-COMMERCE, STREETWEAR & SUBCULTURES ───
+  streetwear: {
+    label: "Streetwear & Clothing Drops",
+    category: "Fashion & D2C",
     imageSrc: "/images/sectors/clothing.png",
     icon: Shirt,
+    textColor: "text-slate-200",
+    description: "High-traffic drop timer, lookbook carousel, password-protected presale, and direct checkout.",
+    features: ["Drop Countdown Timer", "Lookbook Slider", "Password Gate", "Size Guide"],
+    basePrice: 11999,
+  },
+  meme_merch: {
+    label: "Meme Pages & Merch",
+    category: "E-Commerce",
+    imageSrc: "/images/sectors/clothing.png",
+    icon: Smile,
     textColor: "text-amber-400",
     description: "Drop sale timers, product sliders, size guides, and direct UPI checkout without platform fees.",
     features: ["Direct UPI Checkout", "Drop Timer", "Lookbook Slider", "Size Calculator"],
@@ -129,7 +181,7 @@ export const NICHE_DATA: Record<string, any> = {
   },
   mech_keyboard: {
     label: "Custom Keyboards & Tech",
-    category: "E-Commerce",
+    category: "Hardware & Setups",
     imageSrc: "/images/sectors/keyboard.png",
     icon: Keyboard,
     textColor: "text-cyan-400",
@@ -139,19 +191,59 @@ export const NICHE_DATA: Record<string, any> = {
   },
   y2k_thrift: {
     label: "Y2K Vintage & Thrift Store",
-    category: "E-Commerce",
+    category: "Thrift & Vintage",
     imageSrc: "/images/sectors/y2k.png",
-    icon: Shirt,
+    icon: Recycle,
     textColor: "text-rose-400",
     description: "Aesthetic retro grid for rare vintage drops with instant WhatsApp buy intent.",
     features: ["Retro Video Stage", "Instant Claim Button", "Condition Badges", "Archive Filter"],
     basePrice: 6999,
   },
+  sneaker_custom: {
+    label: "Custom Sneakers & Hype Art",
+    category: "Sneaker Art",
+    imageSrc: "/images/sectors/fitness.png",
+    icon: Sparkles,
+    textColor: "text-amber-400",
+    description: "High-impact before/after sliders, custom order quote forms, and high-res artistry showcase.",
+    features: ["Before/After Slider", "Custom Quote Form", "High-Res Gallery", "Hypebeast Styling"],
+    basePrice: 9999,
+  },
+  sneaker_restore: {
+    label: "Sneaker Laundry & Care",
+    category: "Local Services",
+    imageSrc: "/images/sectors/cleaning.png",
+    icon: Droplets,
+    textColor: "text-cyan-400",
+    description: "Cleaning packages, pickup/drop request forms, customer reviews, and WhatsApp chat sync.",
+    features: ["Package Pricing", "Pickup Request Form", "Proof of Work", "WhatsApp Sync"],
+    basePrice: 5999,
+  },
+  tooth_gem: {
+    label: "Tooth Gems & Nail Studio",
+    category: "Beauty & Wellness",
+    imageSrc: "/images/sectors/tooth-gem.png",
+    icon: Gem,
+    textColor: "text-sky-400",
+    description: "Liquid chrome aesthetic website for tooth gems, lash extensions, and nail art bookings.",
+    features: ["Service Menu", "Aesthetic Portfolio", "Direct Booking", "Client Reviews"],
+    basePrice: 6999,
+  },
+  tarot: {
+    label: "Tarot, Astrology & Healing",
+    category: "Wellness & Spiritual",
+    imageSrc: "/images/sectors/crypto.png",
+    icon: Moon,
+    textColor: "text-purple-400",
+    description: "Mystical aesthetic layout for booking live 1-on-1 reading slots and buying healing crystals.",
+    features: ["Live Slot Booking", "Reading Categories", "Client Reviews", "Digital Delivery"],
+    basePrice: 5999,
+  },
 
-  // 4. LOCAL BUSINESS & SERVICES
+  // ─── 4. HIGH-TICKET LOCAL BUSINESSES & SMBS ───
   film_camera: { 
     label: "Wedding & Event Photographers", 
-    category: "Photography / Videography",
+    category: "Photography & Film",
     imageSrc: "/images/sectors/camera.png",
     icon: Camera, 
     textColor: "text-indigo-400",
@@ -161,9 +253,9 @@ export const NICHE_DATA: Record<string, any> = {
   },
   tattoo: { 
     label: "Tattoo Studio & Artists", 
-    category: "Local Business",
+    category: "Tattoo & Ink",
     imageSrc: "/images/sectors/tattoo.png",
-    icon: Scissors, 
+    icon: PenTool, 
     textColor: "text-rose-400",
     description: "Artist flash sheets, hygiene certifications, consultation deposits, and Google Maps local SEO.",
     features: ["Flash Sheet Gallery", "Consultation Deposit", "Aftercare Guides", "Google Reviews"],
@@ -171,7 +263,7 @@ export const NICHE_DATA: Record<string, any> = {
   },
   fitness_gym: { 
     label: "Gyms & Fitness Studios", 
-    category: "Fitness / Health",
+    category: "Fitness & Health",
     imageSrc: "/images/sectors/fitness.png",
     icon: Dumbbell, 
     textColor: "text-emerald-400",
@@ -179,9 +271,19 @@ export const NICHE_DATA: Record<string, any> = {
     features: ["Class Schedules", "Trainer Portfolios", "Membership Subscriptions", "Transformation Gallery"],
     basePrice: 5999,
   },
+  boba: { 
+    label: "Cafes & Cloud Kitchens", 
+    category: "Food & Beverage",
+    imageSrc: "/images/sectors/travel.png",
+    icon: Coffee, 
+    textColor: "text-amber-400",
+    description: "Zomato/Swiggy commission se bachein. Direct digital menu ordering and UPI payments.",
+    features: ["Digital Menu", "Direct UPI Ordering", "WhatsApp Order Sync", "Delivery Integration"],
+    basePrice: 6999,
+  },
   interior_design: { 
     label: "Interior Designers & Architects", 
-    category: "Real Estate / Decor",
+    category: "Real Estate & Decor",
     imageSrc: "/images/sectors/business.png",
     icon: Sofa, 
     textColor: "text-amber-400",
@@ -191,7 +293,7 @@ export const NICHE_DATA: Record<string, any> = {
   },
   travel_agency: { 
     label: "Travel & Tour Operators", 
-    category: "Travel / Hospitality",
+    category: "Travel & Hospitality",
     imageSrc: "/images/sectors/travel.png",
     icon: Plane, 
     textColor: "text-cyan-400",
@@ -211,7 +313,7 @@ export const NICHE_DATA: Record<string, any> = {
   },
   coaching_edtech: { 
     label: "Coaching Institutes & EdTech", 
-    category: "Education",
+    category: "Education & Coaching",
     imageSrc: "/images/sectors/coding.png",
     icon: BookOpen, 
     textColor: "text-indigo-400",
@@ -221,7 +323,7 @@ export const NICHE_DATA: Record<string, any> = {
   },
   b2b_manufacturer: { 
     label: "B2B Manufacturers & Exporters", 
-    category: "B2B & Industrial",
+    category: "Industrial & B2B",
     imageSrc: "/images/sectors/saas.png",
     icon: Factory, 
     textColor: "text-slate-300",

@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { onAuthStateChanged, User } from "firebase/auth";
+import { onAuthStateChanged, User, signOut } from "firebase/auth";
 import { doc, onSnapshot, updateDoc, serverTimestamp, Timestamp, setDoc, getDoc } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
 import { toast } from "sonner";
@@ -10,6 +10,7 @@ import { toast } from "sonner";
 
 export interface UserWallet {
   credits: number;
+  popCoins?: number;
 }
 
 export interface UserMembership {
@@ -35,20 +36,18 @@ export interface InventoryItem {
   name: string;
   purchasedAt: string;
 }
+
 export interface DeploymentState {
-  paymentStatus: "idle" | "pending_verification" | "verified";
-  status?: "building" | "live";
+  paymentStatus?: "idle" | "pending_verification" | "verified";
+  status?: "idle" | "building" | "live";
   vercelUrl?: string;
   startTime?: number;
-  adminFeedback?: string; // <--- ADD THIS LINE
-  // ... other existing properties like ownedTemplates, etc.
+  adminFeedback?: string;
+  currentMilestone?: string;
   ownedTemplates?: string[];
   ownedMarketing?: string[];
   ownedComponents?: string[];
   ownedPlaybooks?: string[];
-}
-// 🛡️ UPDATED: Deployment State Interface (Digital Armory Spec)
-export interface DeploymentState {
   step?: number;
   brandData?: {
     name: string;
@@ -58,16 +57,11 @@ export interface DeploymentState {
   };
   selectedTemplate?: string | null; 
   selectedAddons?: string[];        
-  
-  // Legacy fields 
   selectedUpgrades?: string[];
   selectedMarketing?: string[];
-  
-  vercelUrl?: string; 
   totalCredits?: number;
   txnRef?: string;
   deployedAt?: string;
-  startTime?: number;
 }
 
 export interface UserData {
@@ -98,7 +92,7 @@ export interface UserData {
 }
 
 const DEFAULT_USER_DATA: Partial<UserData> = {
-  wallet: { credits: 0 },
+  wallet: { credits: 0, popCoins: 1350 },
   membership: { tier: "member" },
   reputation: { trustScore: 100, successfulDeployments: 0 },
   activeUpgrades: [],
@@ -106,7 +100,6 @@ const DEFAULT_USER_DATA: Partial<UserData> = {
 };
 
 // --- 2. CONTEXT SETUP ---
-
 
 interface AuthContextType {
   user: User | null;
@@ -116,6 +109,7 @@ interface AuthContextType {
   isVIP: boolean;
   updateDeployment: (data: Partial<DeploymentState>) => Promise<void>;
   commitFeedback: (message: string) => Promise<void>;
+  logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType>({
@@ -126,6 +120,7 @@ const AuthContext = createContext<AuthContextType>({
   isVIP: false,
   updateDeployment: async () => {},
   commitFeedback: async () => {},
+  logout: async () => {},
 });
 
 export const useAuth = () => useContext(AuthContext);
@@ -155,7 +150,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             ...DEFAULT_USER_DATA
           });
         } else {
-          // Fail silently if rules block this (e.g. strict rate limits)
+          // Fail silently if rules block this
           updateDoc(userDocRef, { lastActive: serverTimestamp() }).catch(() => null);
         }
 
@@ -168,7 +163,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             }
             setLoading(false);
           },
-          // 🛡️ ADD THIS ERROR CATCHER:
           (error) => {
             if (error.code === 'permission-denied') return; // Ignore on logout
             console.error("Auth Sync Error:", error);
@@ -190,10 +184,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     if (!user) return;
     const userDocRef = doc(db, "users", user.uid);
     try {
-      // Create a specific update payload using dot-notation to avoid overwriting nested objects
       const updatePayload: Record<string, any> = {};
-      
-      // We manually construct the payload so Firestore merges it properly
       Object.keys(data).forEach((key) => {
         updatePayload[`deployment.${key}`] = data[key as keyof DeploymentState];
       });
@@ -201,7 +192,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       await updateDoc(userDocRef, updatePayload);
     } catch (error) {
       console.error("FAILED_TO_SYNC_DEPLOYMENT:", error);
-      toast.error("SYSTEM SYNC FAILED"); // Optional: Feedback if it fails
     }
   };
 
@@ -219,6 +209,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     });
   };
 
+  const logout = async () => {
+    await signOut(auth);
+  };
+
   const isAdmin = userData?.email === "iznoatwork@gmail.com";
   const isVIP = userData?.membership?.tier === "partner" || userData?.membership?.tier === "sovereign";
 
@@ -230,7 +224,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       isAdmin, 
       isVIP, 
       updateDeployment,
-      commitFeedback
+      commitFeedback,
+      logout
     }}>
       {children}
     </AuthContext.Provider>
