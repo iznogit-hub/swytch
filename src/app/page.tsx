@@ -1,12 +1,15 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { motion, useMotionValue, useMotionTemplate, useSpring } from "framer-motion";
 import { 
   Zap, Bot, Sparkles, ArrowRight, CheckCircle2, 
   Layers, Lock, Play, ChevronRight, MapPin, 
   ShieldCheck, Globe, Star, Users, MessageCircle, 
-  Compass, Radio, Crown, Cpu, Terminal, ArrowUpRight
+  Compass, Radio, Crown, Cpu, Terminal, ArrowUpRight,
+  Coffee, PhoneOff, Flame, TrendingUp, AlertTriangle,
+  Smile, ShieldAlert, Sparkle
 } from "lucide-react";
 import { useSfx } from "@/hooks/use-sfx";
 import { cn } from "@/lib/utils";
@@ -63,17 +66,44 @@ export default function LandingPage() {
   const { play } = useSfx();
   const [mounted, setMounted] = useState(false);
 
+  // ─── INTERACTIVE MOUSE SPOTLIGHT (FRAMER MOTION) ───
+  const mouseX = useMotionValue(600);
+  const mouseY = useMotionValue(300);
+
+  const springConfig = { damping: 25, stiffness: 200 };
+  const smoothMouseX = useSpring(mouseX, springConfig);
+  const smoothMouseY = useSpring(mouseY, springConfig);
+
+  function handleMouseMove({ currentTarget, clientX, clientY }: React.MouseEvent) {
+    const { left, top } = currentTarget.getBoundingClientRect();
+    mouseX.set(clientX - left);
+    mouseY.set(clientY - top);
+  }
+
+  // Dynamic Spotlight Mesh
+  const spotlightBg = useMotionTemplate`radial-gradient(700px circle at ${smoothMouseX}px ${smoothMouseY}px, rgba(204, 255, 0, 0.12), rgba(168, 85, 247, 0.05) 45%, transparent 80%)`;
+  const heroCardBorder = useMotionTemplate`radial-gradient(350px circle at ${smoothMouseX}px ${smoothMouseY}px, rgba(204, 255, 0, 0.4), transparent 70%)`;
+
   useEffect(() => {
     setMounted(true);
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#050508] text-slate-100 font-sans selection:bg-[#ccff00] selection:text-black relative overflow-x-hidden">
+    <div 
+      onMouseMove={handleMouseMove}
+      className="min-h-screen bg-[#050508] text-slate-100 font-sans selection:bg-[#ccff00] selection:text-black relative overflow-x-hidden group/canvas"
+    >
       
+      {/* ─── DYNAMIC CURSOR-TRACKING SPOTLIGHT CANVAS ─── */}
+      <motion.div 
+        className="fixed inset-0 pointer-events-none z-0 transition-opacity duration-700"
+        style={{ background: spotlightBg }}
+      />
+
       {/* ─── AMBIENT BACKGROUND GLOWS ─── */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-gradient-to-b from-[#ccff00]/10 via-purple-600/5 to-transparent blur-[140px]" />
-        <div className="absolute top-[30%] right-[-10%] w-[600px] h-[600px] bg-[#ccff00]/5 blur-[160px]" />
+        <div className="absolute top-[35%] right-[-10%] w-[600px] h-[600px] bg-[#ccff00]/5 blur-[160px]" />
         <div className="absolute bottom-[20%] left-[-10%] w-[600px] h-[600px] bg-purple-900/10 blur-[150px]" />
       </div>
 
@@ -123,61 +153,154 @@ export default function LandingPage() {
         </nav>
       </header>
 
-      {/* ─── HERO: THE AUTONOMOUS LOCAL GROWTH OS ─── */}
-      <section className="relative pt-20 sm:pt-28 pb-16 px-6 flex flex-col items-center justify-center text-center z-10">
+      {/* ─── HERO: INTERACTIVE LIGHT-TRACKING COMEDIC HERO ─── */}
+      <section className="relative pt-16 sm:pt-24 pb-16 px-6 flex flex-col items-center justify-center text-center z-10">
         <div className="max-w-4xl mx-auto space-y-6">
           
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#ccff00]/10 border border-[#ccff00]/30 rounded-full text-xs font-bold text-[#ccff00] backdrop-blur-md">
+          {/* Punchy Self-Aware Hero Badge */}
+          <motion.div 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#ccff00]/10 border border-[#ccff00]/30 rounded-full text-xs font-bold text-[#ccff00] backdrop-blur-md shadow-[0_0_20px_rgba(204,255,0,0.15)]"
+          >
             <Sparkles size={14} className="text-[#ccff00] animate-pulse" />
-            <span>EXORRHIZA // AUTONOMOUS LOCAL BUSINESS INTELLIGENCE OS</span>
-          </div>
+            <span>ROGUE LOCAL GROWTH OS // 0% AWKWARD COLD CALLS</span>
+          </motion.div>
           
+          {/* Comedic & Sharp Headline */}
           <div className="space-y-4">
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight font-display leading-[1.1]">
-              The Autonomous <span className="lime-accent-text">AI Growth Engine.</span>
-            </h1>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-300 tracking-tight font-display">
-              From Local Lead Discovery to ₹9,999 Closed Deals on Autopilot.
-            </h2>
-          </div>
-          
-          <p className="text-base sm:text-lg text-slate-400 font-normal max-w-2xl mx-auto leading-relaxed pt-2">
-            Zero-cloud automated diagnostic audits (Google PageSpeed + Meta Ads), intent-first Spintax outreach, safe anti-ban group distribution, and 5 retention growth engines.
-          </p>
+            <motion.h1 
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight font-display leading-[1.08]"
+            >
+              Stop cold-DMing local cafes like a desperate ex. <br/>
+              <span className="lime-accent-text">Let rogue bots close deals instead.</span>
+            </motion.h1>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6 w-full sm:w-auto">
-            <Link href="/advisor" className="w-full sm:w-auto h-13 px-8 bg-[#ccff00] hover:bg-[#d8ff33] text-black font-black text-xs uppercase tracking-wider rounded-full transition-all shadow-[0_0_30px_rgba(204,255,0,0.35)] flex items-center justify-center gap-2 group hover:scale-105 active:scale-95 cursor-pointer">
-              <Bot size={18} /> Open 1-Click AI Advisor <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform"/>
+            <motion.p 
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-base sm:text-xl text-slate-300 font-normal max-w-2xl mx-auto leading-relaxed pt-2"
+            >
+              Exorrhiza autonomously hunts down local businesses, runs free diagnostic audits on their slow-ass websites, and drops paying clients directly into your WhatsApp while you figure out what to eat for lunch.
+            </motion.p>
+          </div>
+
+          {/* High-Conversion Dual CTA Buttons */}
+          <motion.div 
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 w-full sm:w-auto"
+          >
+            <Link 
+              href="/dashboard" 
+              className="w-full sm:w-auto h-14 px-9 bg-[#ccff00] hover:bg-[#d8ff33] text-black font-black text-sm uppercase tracking-wider rounded-full transition-all shadow-[0_0_35px_rgba(204,255,0,0.45)] flex items-center justify-center gap-2 group hover:scale-105 active:scale-95 cursor-pointer"
+            >
+              <Zap size={18} /> Deploy the Machine ⚡
             </Link>
             
             <Link 
               href="/niche/tattoo/demo"
-              className="w-full sm:w-auto h-13 px-8 bg-[#09090f] hover:bg-white/[0.08] text-slate-200 hover:text-white font-bold text-xs uppercase tracking-wider rounded-full transition-all border border-white/10 flex items-center justify-center gap-2 shadow-sm"
+              className="w-full sm:w-auto h-14 px-8 bg-[#09090f]/90 hover:bg-white/[0.08] text-slate-200 hover:text-white font-bold text-xs uppercase tracking-wider rounded-full transition-all border border-white/10 flex flex-col items-center justify-center gap-0.5 shadow-lg group hover:border-[#ccff00]/40"
             >
-              <Play size={16} className="text-[#ccff00] fill-[#ccff00]" /> Test Growth Simulator
+              <div className="flex items-center gap-2">
+                <Play size={14} className="text-[#ccff00] fill-[#ccff00]" />
+                <span>Watch Me Pretend to Work</span>
+              </div>
+              <span className="text-[9px] font-mono text-slate-500 lowercase">Live simulator • 0 risk</span>
             </Link>
+          </motion.div>
+
+          {/* ─── INTERACTIVE LIVE ABSURD METRICS TICKER ─── */}
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-10 max-w-4xl mx-auto border-t border-white/[0.08]"
+          >
+            <div className="p-3.5 rounded-2xl bg-[#09090f]/60 border border-white/[0.06] text-left space-y-1 hover:border-[#ccff00]/30 transition-colors">
+              <div className="flex items-center gap-1.5 text-slate-400 text-xs font-mono">
+                <Coffee size={13} className="text-amber-400" />
+                <span>Bot Coffee Meter</span>
+              </div>
+              <span className="text-xl font-extrabold text-white font-display block">1,428</span>
+              <p className="text-[10px] font-mono text-slate-500">Cups consumed today</p>
+            </div>
+
+            <div className="p-3.5 rounded-2xl bg-[#09090f]/60 border border-white/[0.06] text-left space-y-1 hover:border-[#ccff00]/30 transition-colors">
+              <div className="flex items-center gap-1.5 text-slate-400 text-xs font-mono">
+                <PhoneOff size={13} className="text-[#ccff00]" />
+                <span>Cold Calls Avoided</span>
+              </div>
+              <span className="text-xl font-extrabold text-[#ccff00] font-display block">342</span>
+              <p className="text-[10px] font-mono text-slate-500">Awkward pitches skipped</p>
+            </div>
+
+            <div className="p-3.5 rounded-2xl bg-[#09090f]/60 border border-white/[0.06] text-left space-y-1 hover:border-[#ccff00]/30 transition-colors">
+              <div className="flex items-center gap-1.5 text-slate-400 text-xs font-mono">
+                <Flame size={13} className="text-emerald-400" />
+                <span>Deals Closed Napping</span>
+              </div>
+              <span className="text-xl font-extrabold text-white font-display block">₹9,999</span>
+              <p className="text-[10px] font-mono text-slate-500">Automated UPI payouts</p>
+            </div>
+
+            <div className="p-3.5 rounded-2xl bg-[#09090f]/60 border border-white/[0.06] text-left space-y-1 hover:border-[#ccff00]/30 transition-colors">
+              <div className="flex items-center gap-1.5 text-slate-400 text-xs font-mono">
+                <TrendingUp size={13} className="text-purple-400" />
+                <span>Mobile Speed</span>
+              </div>
+              <span className="text-xl font-extrabold text-[#ccff00] font-display block">100/100</span>
+              <p className="text-[10px] font-mono text-slate-500">Competitors in tears</p>
+            </div>
+          </motion.div>
+
+        </div>
+      </section>
+
+      {/* ─── SECTION 1.5: THE "WHY THIS ACTUALLY WORKS" BENTO ─── */}
+      <section className="py-12 px-6 max-w-7xl mx-auto z-10 relative">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="p-6 sm:p-8 rounded-3xl bg-[#09090f] border border-white/[0.08] hover:border-[#ccff00]/40 transition-all space-y-3 shadow-xl group">
+            <div className="w-10 h-10 rounded-2xl bg-[#ccff00]/10 border border-[#ccff00]/30 text-[#ccff00] flex items-center justify-center font-bold text-sm">
+              <ShieldAlert size={20} />
+            </div>
+            <h3 className="text-xl font-extrabold text-white font-display group-hover:text-[#ccff00] transition-colors">
+              The Anti-Awkwardness Protocol
+            </h3>
+            <p className="text-xs text-slate-400 leading-relaxed font-sans">
+              No calling shop owners while they are angry or busy. We run free automated PageSpeed & Meta Ad audits first, then drop objective proof of why their current website is costing them real money.
+            </p>
           </div>
 
-          {/* Quick Stats Banner */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-12 max-w-3xl mx-auto border-t border-white/[0.08]">
-            <div className="text-left space-y-0.5">
-              <span className="text-2xl font-extrabold text-white font-display">100/100</span>
-              <p className="text-[11px] font-mono text-slate-400">Mobile PageSpeed</p>
+          <div className="p-6 sm:p-8 rounded-3xl bg-[#09090f] border border-white/[0.08] hover:border-[#ccff00]/40 transition-all space-y-3 shadow-xl group">
+            <div className="w-10 h-10 rounded-2xl bg-[#ccff00]/10 border border-[#ccff00]/30 text-[#ccff00] flex items-center justify-center font-bold text-sm">
+              <MessageCircle size={20} />
             </div>
-            <div className="text-left space-y-0.5">
-              <span className="text-2xl font-extrabold text-[#ccff00] font-display">₹0</span>
-              <p className="text-[11px] font-mono text-slate-400">Cloud Subscriptions</p>
-            </div>
-            <div className="text-left space-y-0.5">
-              <span className="text-2xl font-extrabold text-white font-display">30-Day</span>
-              <p className="text-[11px] font-mono text-slate-400">Idempotency Guard</p>
-            </div>
-            <div className="text-left space-y-0.5">
-              <span className="text-2xl font-extrabold text-[#ccff00] font-display">20+</span>
-              <p className="text-[11px] font-mono text-slate-400">Active Playbooks</p>
-            </div>
+            <h3 className="text-xl font-extrabold text-white font-display group-hover:text-[#ccff00] transition-colors">
+              The Missed-Call Money Printer
+            </h3>
+            <p className="text-xs text-slate-400 leading-relaxed font-sans">
+              When a customer calls a cafe, tattoo studio, or salon at 11 PM and gets voicemail, our 15-second rescue bot immediately texts them on WhatsApp with a booking link before they click a competitor.
+            </p>
           </div>
 
+          <div className="p-6 sm:p-8 rounded-3xl bg-[#09090f] border border-white/[0.08] hover:border-[#ccff00]/40 transition-all space-y-3 shadow-xl group">
+            <div className="w-10 h-10 rounded-2xl bg-[#ccff00]/10 border border-[#ccff00]/30 text-[#ccff00] flex items-center justify-center font-bold text-sm">
+              <Crown size={20} />
+            </div>
+            <h3 className="text-xl font-extrabold text-white font-display group-hover:text-[#ccff00] transition-colors">
+              The VIP PR Influencer Megaphone
+            </h3>
+            <p className="text-xs text-slate-400 leading-relaxed font-sans">
+              When an influencer makes a Reel praising your work, don&apos;t just post it on your story. We broadcast it to 50+ joined WhatsApp and Telegram groups with 3–12 min human anti-ban jitter pacing.
+            </p>
+          </div>
         </div>
       </section>
 
