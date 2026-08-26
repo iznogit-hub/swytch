@@ -792,7 +792,7 @@ export default function DashboardPage() {
                               src={niche.imageSrc || `/images/sectors/${nicheId}.png`} 
                               alt={niche.label}
                               className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 opacity-80 group-hover:opacity-100"
-                              onError={(e) => { (e.target as any).src = "/images/sectors/saas.png"; }}
+                              onError={(e) => { (e.target as any).src = "/images/sectors/sector (2).png"; }}
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-[#08090e] via-black/40 to-transparent" />
                             

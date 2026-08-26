@@ -15,8 +15,8 @@ export const MARKETING_PACKAGES: Record<string, any> = {
     category: "₹4,999 — One Time",
     imageSrc: "/images/marketing/social.jpg",
     icon: Megaphone,
-    textColor: "text-indigo-400",
-    glowColor: "bg-indigo-500",
+    textColor: "text-[#ccff00]",
+    glowColor: "bg-[#ccff00]",
     description: "Apni dukaan ya brand ko online le aao. Ek fast website jo kabhi crash nahi hogi, apne naam ka domain, aur seedha UPI payment — sab kuch ready.",
     features: [
       "Fast professional website — instantly live",
@@ -31,8 +31,8 @@ export const MARKETING_PACKAGES: Record<string, any> = {
     category: "₹9,999 — One Time",
     imageSrc: "/images/marketing/seo.jpg",
     icon: TrendingUp,
-    textColor: "text-emerald-400",
-    glowColor: "bg-emerald-500",
+    textColor: "text-[#ccff00]",
+    glowColor: "bg-[#ccff00]",
     description: "The 5-Engine Local Growth Machine: Google Maps #1 SEO, 5-Star Review Shield, Missed Call Rescue, 30-Day Customer Reactivator, WhatsApp Loyalty Pass, and Viral Referrals.",
     features: [
       "Multi-page website with direct booking & product catalog",
@@ -50,8 +50,8 @@ export const MARKETING_PACKAGES: Record<string, any> = {
     category: "₹19,999 — One Time",
     imageSrc: "/images/marketing/scale.jpg",
     icon: Rocket,
-    textColor: "text-purple-400",
-    glowColor: "bg-purple-500",
+    textColor: "text-[#ccff00]",
+    glowColor: "bg-[#ccff00]",
     description: "Full digital setup — custom design, Meta/Google ads, database, aur monthly management. Hum aapke technology partner ban jaate hain.",
     features: [
       "Fully custom website with premium design & animations",
@@ -70,9 +70,9 @@ export const NICHE_DATA: Record<string, any> = {
   ai_agency: {
     label: "AI Automation Agency",
     category: "Tech & B2B",
-    imageSrc: "/images/sectors/saas.png",
+    imageSrc: "/images/sectors/sector (1).jpg",
     icon: Bot,
-    textColor: "text-indigo-400",
+    textColor: "text-[#ccff00]",
     description: "High-ticket landing page tailored for closing international client automation deals.",
     features: ["Interactive Workflow Demo", "Lead Capture Funnel", "Direct Calendar Booking", "Testimonial Wall"],
     basePrice: 14999,
@@ -80,9 +80,9 @@ export const NICHE_DATA: Record<string, any> = {
   tech_saas: {
     label: "SaaS Startup & Software",
     category: "Tech & SaaS",
-    imageSrc: "/images/sectors/saas.png",
+    imageSrc: "/images/sectors/sector (2).png",
     icon: Factory,
-    textColor: "text-indigo-400",
+    textColor: "text-[#ccff00]",
     description: "High-converting modern SaaS landing page with interactive pricing and feature grids.",
     features: ["Pricing Toggle Calculator", "Interactive Feature Bento", "Waitlist Capture", "Live Chat Widget"],
     basePrice: 9999,
@@ -90,7 +90,7 @@ export const NICHE_DATA: Record<string, any> = {
   notion_creator: {
     label: "Digital Products & Notion",
     category: "Creator / E-Learning",
-    imageSrc: "/images/sectors/coding.png",
+    imageSrc: "/images/sectors/sector (3).png",
     icon: LayoutTemplate,
     textColor: "text-blue-400",
     description: "Simple, ultra-clean Gumroad-style store for digital templates, ebooks, and video courses.",
@@ -102,7 +102,7 @@ export const NICHE_DATA: Record<string, any> = {
   esports: {
     label: "Esports Org & Gaming",
     category: "Gaming & Creators",
-    imageSrc: "/images/sectors/esports.png",
+    imageSrc: "/images/sectors/sector (4).png",
     icon: Gamepad2,
     textColor: "text-purple-400",
     description: "Team rosters, match schedules, live Twitch/YouTube embeds, and sponsor showcases.",
@@ -112,7 +112,7 @@ export const NICHE_DATA: Record<string, any> = {
   vtuber: {
     label: "VTuber & Streamer Hub",
     category: "Gaming & Creators",
-    imageSrc: "/images/sectors/gaming.png",
+    imageSrc: "/images/sectors/sector (5).png",
     icon: Tv,
     textColor: "text-pink-400",
     description: "Interactive stream alerts, fan club tips, merch links, and dynamic YouTube video carousels.",
@@ -122,7 +122,7 @@ export const NICHE_DATA: Record<string, any> = {
   ugc_creator: {
     label: "UGC Content Creator",
     category: "Creator Economy",
-    imageSrc: "/images/sectors/camera.png",
+    imageSrc: "/images/sectors/sector (6).png",
     icon: Video,
     textColor: "text-amber-400",
     description: "Vertical 9:16 mobile video reels showcase with rate cards and direct brand outreach buttons.",
@@ -132,7 +132,7 @@ export const NICHE_DATA: Record<string, any> = {
   unreal_artist: {
     label: "3D & VFX Motion Studio",
     category: "Creative Studio",
-    imageSrc: "/images/sectors/tech.png",
+    imageSrc: "/images/sectors/sector (7).png",
     icon: Box,
     textColor: "text-cyan-400",
     description: "4K video showcase, 3D interactive model viewer, client breakdowns, and commercial quote forms.",
@@ -142,7 +142,7 @@ export const NICHE_DATA: Record<string, any> = {
   dance: {
     label: "Dance Academy & Studio",
     category: "Entertainment",
-    imageSrc: "/images/sectors/dance.png",
+    imageSrc: "/images/sectors/sector (8).png",
     icon: Sparkles,
     textColor: "text-rose-400",
     description: "Class batch schedules, trainer highlights, choreography videos, and direct workshop bookings.",
@@ -152,9 +152,9 @@ export const NICHE_DATA: Record<string, any> = {
   musician: {
     label: "Artist & Music Portfolio",
     category: "Music & Audio",
-    imageSrc: "/images/sectors/music.png",
+    imageSrc: "/images/sectors/sector (9).png",
     icon: Music,
-    textColor: "text-emerald-400",
+    textColor: "text-[#ccff00]",
     description: "Audio player, Spotify release links, gig tour dates, and press kit downloads.",
     features: ["Custom Audio Player", "Tour Schedule", "Spotify Links", "Press Kit Download"],
     basePrice: 5999,
@@ -164,7 +164,7 @@ export const NICHE_DATA: Record<string, any> = {
   streetwear: {
     label: "Streetwear & Clothing Drops",
     category: "Fashion & D2C",
-    imageSrc: "/images/sectors/clothing.png",
+    imageSrc: "/images/sectors/sector (10).png",
     icon: Shirt,
     textColor: "text-slate-200",
     description: "High-traffic drop timer, lookbook carousel, password-protected presale, and direct checkout.",
@@ -174,7 +174,7 @@ export const NICHE_DATA: Record<string, any> = {
   meme_merch: {
     label: "Meme Pages & Merch",
     category: "E-Commerce",
-    imageSrc: "/images/sectors/clothing.png",
+    imageSrc: "/images/sectors/sector (11).png",
     icon: Smile,
     textColor: "text-amber-400",
     description: "Drop sale timers, product sliders, size guides, and direct UPI checkout without platform fees.",
@@ -184,7 +184,7 @@ export const NICHE_DATA: Record<string, any> = {
   mech_keyboard: {
     label: "Custom Keyboards & Tech",
     category: "Hardware & Setups",
-    imageSrc: "/images/sectors/keyboard.png",
+    imageSrc: "/images/sectors/sector (12).png",
     icon: Keyboard,
     textColor: "text-cyan-400",
     description: "Sound test players, switch spec annotations, group buy countdowns, and build configurators.",
@@ -194,7 +194,7 @@ export const NICHE_DATA: Record<string, any> = {
   y2k_thrift: {
     label: "Y2K Vintage & Thrift Store",
     category: "Thrift & Vintage",
-    imageSrc: "/images/sectors/y2k.png",
+    imageSrc: "/images/sectors/sector (13).png",
     icon: Recycle,
     textColor: "text-rose-400",
     description: "Aesthetic retro grid for rare vintage drops with instant WhatsApp buy intent.",
@@ -204,7 +204,7 @@ export const NICHE_DATA: Record<string, any> = {
   sneaker_custom: {
     label: "Custom Sneakers & Hype Art",
     category: "Sneaker Art",
-    imageSrc: "/images/sectors/fitness.png",
+    imageSrc: "/images/sectors/sector (14).png",
     icon: Sparkles,
     textColor: "text-amber-400",
     description: "High-impact before/after sliders, custom order quote forms, and high-res artistry showcase.",
@@ -214,7 +214,7 @@ export const NICHE_DATA: Record<string, any> = {
   sneaker_restore: {
     label: "Sneaker Laundry & Care",
     category: "Local Services",
-    imageSrc: "/images/sectors/cleaning.png",
+    imageSrc: "/images/sectors/sector (15).png",
     icon: Droplets,
     textColor: "text-cyan-400",
     description: "Cleaning packages, pickup/drop request forms, customer reviews, and WhatsApp chat sync.",
@@ -224,7 +224,7 @@ export const NICHE_DATA: Record<string, any> = {
   tooth_gem: {
     label: "Tooth Gems & Nail Studio",
     category: "Beauty & Wellness",
-    imageSrc: "/images/sectors/tooth-gem.png",
+    imageSrc: "/images/sectors/sector (16).png",
     icon: Gem,
     textColor: "text-sky-400",
     description: "Liquid chrome aesthetic website for tooth gems, lash extensions, and nail art bookings.",
@@ -234,7 +234,7 @@ export const NICHE_DATA: Record<string, any> = {
   tarot: {
     label: "Tarot, Astrology & Healing",
     category: "Wellness & Spiritual",
-    imageSrc: "/images/sectors/crypto.png",
+    imageSrc: "/images/sectors/sector (17).png",
     icon: Moon,
     textColor: "text-purple-400",
     description: "Mystical aesthetic layout for booking live 1-on-1 reading slots and buying healing crystals.",
@@ -246,9 +246,9 @@ export const NICHE_DATA: Record<string, any> = {
   film_camera: { 
     label: "Wedding & Event Photographers", 
     category: "Photography & Film",
-    imageSrc: "/images/sectors/camera.png",
+    imageSrc: "/images/sectors/sector (18).png",
     icon: Camera, 
-    textColor: "text-indigo-400",
+    textColor: "text-[#ccff00]",
     description: "Cinematic pre-wedding galleries, 4K video embeds, package breakdowns, and direct booking forms.",
     features: ["Cinematic Video Hero", "Premium Gallery", "Package Pricing", "Booking Form"],
     basePrice: 5999,
@@ -256,7 +256,7 @@ export const NICHE_DATA: Record<string, any> = {
   tattoo: { 
     label: "Tattoo Studio & Artists", 
     category: "Tattoo & Ink",
-    imageSrc: "/images/sectors/tattoo.png",
+    imageSrc: "/images/sectors/sector (19).png",
     icon: PenTool, 
     textColor: "text-rose-400",
     description: "Artist flash sheets, hygiene certifications, consultation deposits, and Google Maps local SEO.",
@@ -266,9 +266,9 @@ export const NICHE_DATA: Record<string, any> = {
   fitness_gym: { 
     label: "Gyms & Fitness Studios", 
     category: "Fitness & Health",
-    imageSrc: "/images/sectors/fitness.png",
+    imageSrc: "/images/sectors/sector (20).png",
     icon: Dumbbell, 
-    textColor: "text-emerald-400",
+    textColor: "text-[#ccff00]",
     description: "High-energy website memberships bechne aur personal training sessions book karne ke liye.",
     features: ["Class Schedules", "Trainer Portfolios", "Membership Subscriptions", "Transformation Gallery"],
     basePrice: 5999,
@@ -276,7 +276,7 @@ export const NICHE_DATA: Record<string, any> = {
   boba: { 
     label: "Cafes & Cloud Kitchens", 
     category: "Food & Beverage",
-    imageSrc: "/images/sectors/travel.png",
+    imageSrc: "/images/sectors/sector (21).png",
     icon: Coffee, 
     textColor: "text-amber-400",
     description: "Zomato/Swiggy commission se bachein. Direct digital menu ordering and UPI payments.",
@@ -286,7 +286,7 @@ export const NICHE_DATA: Record<string, any> = {
   interior_design: { 
     label: "Interior Designers & Architects", 
     category: "Real Estate & Decor",
-    imageSrc: "/images/sectors/business.png",
+    imageSrc: "/images/sectors/sector (22).png",
     icon: Sofa, 
     textColor: "text-amber-400",
     description: "High-end portfolio website aapke 3D renders aur luxury projects showcase karne ke liye.",
@@ -296,7 +296,7 @@ export const NICHE_DATA: Record<string, any> = {
   travel_agency: { 
     label: "Travel & Tour Operators", 
     category: "Travel & Hospitality",
-    imageSrc: "/images/sectors/travel.png",
+    imageSrc: "/images/sectors/sector (23).png",
     icon: Plane, 
     textColor: "text-cyan-400",
     description: "Custom holiday packages, itinerary downloads, group departures, and instant WhatsApp booking.",
@@ -306,7 +306,7 @@ export const NICHE_DATA: Record<string, any> = {
   cleaning_pest: { 
     label: "Cleaning & Maintenance", 
     category: "Local Services",
-    imageSrc: "/images/sectors/cleaning.png",
+    imageSrc: "/images/sectors/sector (24).png",
     icon: Wrench, 
     textColor: "text-blue-400",
     description: "Instant quote calculators, service area maps, and subscription cleaning bookings.",
@@ -316,9 +316,9 @@ export const NICHE_DATA: Record<string, any> = {
   coaching_edtech: { 
     label: "Coaching Institutes & EdTech", 
     category: "Education & Coaching",
-    imageSrc: "/images/sectors/coding.png",
+    imageSrc: "/images/sectors/sector (25).png",
     icon: BookOpen, 
-    textColor: "text-indigo-400",
+    textColor: "text-[#ccff00]",
     description: "Batch schedules, demo lecture videos, fee payments, and study material downloads.",
     features: ["Batch Schedules", "Lecture Video Embeds", "Direct UPI Fees", "Free Mock Tests"],
     basePrice: 7999,
@@ -326,7 +326,7 @@ export const NICHE_DATA: Record<string, any> = {
   b2b_manufacturer: { 
     label: "B2B Manufacturers & Exporters", 
     category: "Industrial & B2B",
-    imageSrc: "/images/sectors/saas.png",
+    imageSrc: "/images/sectors/sector (1).jpg",
     icon: Factory, 
     textColor: "text-slate-300",
     description: "Industrial product catalogs, RFQ quote forms, ISO certifications, and export inquiries.",

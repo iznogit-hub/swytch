@@ -218,7 +218,7 @@ export default function UILibrary({ onInspect, selectedItemId }: UILibraryProps)
             )}
           >
             <div className="relative aspect-[4/3] mb-3 rounded-2xl overflow-hidden bg-slate-900 border border-white/10 shrink-0">
-              <img src={comp.imageSrc} onError={(e) => { (e.target as any).src = "/images/sectors/saas.png"; }} className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500 opacity-85 group-hover:opacity-100" alt="" />
+              <img src={comp.imageSrc} onError={(e) => { (e.target as any).src = "/images/sectors/sector (2).png"; }} className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500 opacity-85 group-hover:opacity-100" alt="" />
               
               {/* PREVIEW BUTTON OVERLAY */}
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10 bg-black/40 backdrop-blur-xs">
