@@ -29,14 +29,14 @@ export default function LoginPage() {
   const handleGoogleLogin = async () => {
     play("click");
     setGoogleLoading(true);
-    toast.loading("Authenticating via Google...", { id: "google-auth" });
+    toast.loading("Signing in with Google...", { id: "google-auth" });
     
     try {
       await signInWithPopup(auth, googleProvider);
       play("success");
-      toast.success("Authentication Verified", { 
+      toast.success("Signed In Successfully", { 
         id: "google-auth", 
-        description: "Welcome back! Initializing Exorrhiza workspace..." 
+        description: "Welcome back! Opening your dashboard..." 
       });
     } catch (error: any) {
       play("error");
@@ -62,8 +62,8 @@ export default function LoginPage() {
           <div className="w-16 h-16 bg-[#0c0e14] text-[#ccff00] border border-[#ccff00]/30 rounded-2xl flex items-center justify-center mb-4 shadow-xl shadow-[#ccff00]/15">
             <Loader2 className="animate-spin w-7 h-7" />
           </div>
-          <h3 className="text-xl font-extrabold text-white font-display tracking-tight mb-1">Authenticating Node</h3>
-          <span className="text-xs text-slate-400 font-mono">Synchronizing workspace telemetry...</span>
+          <h3 className="text-xl font-extrabold text-white font-display tracking-tight mb-1">Signing you in...</h3>
+          <span className="text-xs text-slate-400 font-mono">Loading your dashboard...</span>
         </div>
       ) : (
         <div className="space-y-6 relative z-10 animate-in fade-in duration-500 text-center">
@@ -76,15 +76,15 @@ export default function LoginPage() {
             
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ccff00]/10 border border-[#ccff00]/25 text-[#ccff00] text-[10px] font-mono font-bold uppercase tracking-widest mb-3">
               <Sparkles size={11} className="text-[#ccff00]" />
-              EXORRHIZA OS // LOCAL INTELLIGENCE
+              EXORRHIZA // LOCAL BUSINESS OS
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white font-display tracking-tight mb-1.5">
-              Commander Access
+              Sign In to Your Account
             </h1>
 
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm mx-auto">
-              Sign in to manage your high-speed Next.js deployments, automate outbound WhatsApp campaigns, and consult the AURA AI Growth Advisor.
+              Sign in to manage your fast websites, send automated WhatsApp messages, and get advice from your AI Business Coach.
             </p>
           </div>
 
@@ -92,21 +92,21 @@ export default function LoginPage() {
           <div className="grid grid-cols-3 gap-2 py-1">
             <div className="p-2.5 rounded-xl bg-[#050508] border border-white/[0.06] text-center space-y-0.5">
               <span className="text-[10px] font-mono font-bold text-[#ccff00] flex items-center justify-center gap-1">
-                <CheckCircle2 size={11} /> Sub-Second
+                <CheckCircle2 size={11} /> Fast Websites
               </span>
-              <p className="text-[9px] text-slate-400 font-mono">100/100 Speed</p>
+              <p className="text-[9px] text-slate-400 font-mono">Under 1s Load</p>
             </div>
             <div className="p-2.5 rounded-xl bg-[#050508] border border-white/[0.06] text-center space-y-0.5">
               <span className="text-[10px] font-mono font-bold text-white flex items-center justify-center gap-1">
                 <Bot size={11} className="text-[#ccff00]" /> AI Advisor
               </span>
-              <p className="text-[9px] text-slate-400 font-mono">20+ Playbooks</p>
+              <p className="text-[9px] text-slate-400 font-mono">20+ Guides</p>
             </div>
             <div className="p-2.5 rounded-xl bg-[#050508] border border-white/[0.06] text-center space-y-0.5">
               <span className="text-[10px] font-mono font-bold text-[#ccff00] flex items-center justify-center gap-1">
-                <Crown size={11} /> VIP Gateway
+                <Crown size={11} /> VIP Links
               </span>
-              <p className="text-[9px] text-slate-400 font-mono">PR Multiplier</p>
+              <p className="text-[9px] text-slate-400 font-mono">Influencer Promo</p>
             </div>
           </div>
 
@@ -139,12 +139,12 @@ export default function LoginPage() {
               href="/dashboard"
               onClick={() => {
                 play("success");
-                toast.success("Guest Access Granted", { description: "Entering Exorrhiza workspace..." });
+                toast.success("Guest Access Granted", { description: "Opening dashboard..." });
               }}
               className="w-full h-11 bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 hover:text-white font-bold text-xs uppercase tracking-wider transition-all rounded-full flex items-center justify-center gap-2 border border-white/10 cursor-pointer shadow-sm hover:scale-[1.01]"
             >
               <Sparkles size={14} className="text-[#ccff00]" />
-              <span>Explore Workspace as Guest</span>
+              <span>Explore as Guest (No Login Needed)</span>
               <ArrowRight size={14} />
             </Link>
 
@@ -169,10 +169,10 @@ export default function LoginPage() {
           {/* Security Guarantee */}
           <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-slate-500">
             <span className="flex items-center gap-1 text-[#ccff00]">
-              <ShieldCheck size={13} /> Verified Protocol
+              <ShieldCheck size={13} /> 100% Secure
             </span>
             <span className="flex items-center gap-1">
-              <Lock size={11} className="text-[#ccff00]" /> 256-Bit SSL Encrypted
+              <Lock size={11} className="text-[#ccff00]" /> Safe & Encrypted
             </span>
           </div>
 

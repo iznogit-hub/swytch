@@ -85,188 +85,188 @@ export const ALL_PLAYBOOKS: PlaybookMeta[] = [
   // ─── SOCIAL GROWTH & CREATOR ───
   {
     id: "instagram-algorithm-hacker",
-    title: "Instagram Algorithm Hacker",
+    title: "Instagram Algorithm Secrets",
     category: "Social Growth",
     price: 49,
     imageSrc: "/images/playbooks/thumb (1).jpg",
-    description: "Crack the latest Instagram algorithm. Reels retention secrets, hashtag hacks, and 100k follower growth blueprint.",
+    description: "Learn how the Instagram algorithm works. Viral Reel hooks, audio trends, and how to reach 100k followers fast.",
     accent: "text-rose-400"
   },
   {
     id: "youtube-shorts-domination",
-    title: "YouTube Shorts Domination",
+    title: "YouTube Shorts Growth",
     category: "Social Growth",
     price: 49,
     imageSrc: "/images/playbooks/thumb (2).jpg",
-    description: "Rapidly scale faceless YouTube Shorts channels with viral hooks, scripting frameworks, and monetization loops.",
+    description: "Grow faceless YouTube Shorts channels with viral scripts, fast editing tricks, and earn monthly income.",
     accent: "text-red-400"
   },
   {
     id: "meme-marketing-agency",
-    title: "Meme Marketing Agency",
+    title: "Meme Page Business",
     category: "Social Growth",
     price: 49,
     imageSrc: "/images/playbooks/thumb (3).jpg",
-    description: "Turn meme culture into cash. Build high-engagement niche pages and close brand sponsorships.",
+    description: "Earn money from meme pages. Build high-engagement theme pages and get paid brand sponsorships.",
     accent: "text-amber-400"
   },
   {
     id: "micro-influencer-blueprint",
-    title: "Micro-Influencer Blueprint",
+    title: "Micro-Influencer Brand Deals",
     category: "Social Growth",
     price: 49,
     imageSrc: "/images/playbooks/thumb (4).jpg",
-    description: "How creators with under 10k followers sign 4-figure brand partnerships without an agency.",
+    description: "How creators with under 10k followers can get paid ₹10,000–₹50,000 brand sponsorships without any agency.",
     accent: "text-purple-400"
   },
 
   // ─── LOCAL BUSINESS B2B & RETAINERS ───
   {
     id: "local-cafe-loyalties",
-    title: "Local Cafe SaaS Setup",
+    title: "Cafe WhatsApp Loyalty Program",
     category: "Local Business",
     price: 49,
     imageSrc: "/images/playbooks/thumb (5).jpg",
-    description: "Set up WhatsApp loyalty cards for local cafes and restaurants, securing recurring monthly retainers.",
+    description: "Set up WhatsApp digital loyalty cards for local cafes and restaurants, and charge ₹5,000–₹15,000 every month.",
     accent: "text-emerald-400"
   },
   {
     id: "google-maps-dominator",
-    title: "Google Maps Dominator",
+    title: "Google Maps #1 Ranking",
     category: "Local Business",
     price: 49,
     imageSrc: "/images/playbooks/thumb (6).jpg",
-    description: "Rank local businesses #1 on Google Maps in 14 days and charge ₹15,000+ per client.",
+    description: "Rank local shops #1 on Google Maps in 14 days and charge ₹15,000+ per business.",
     accent: "text-blue-400"
   },
   {
     id: "swiggy-zomato-optimizer",
-    title: "Swiggy & Zomato Optimizer",
+    title: "Swiggy & Zomato Ranking Booster",
     category: "Local Business",
     price: 49,
     imageSrc: "/images/playbooks/thumb (7).jpg",
-    description: "Audit and optimize cloud kitchen listings for higher CTR, lower ad-spend, and more orders.",
+    description: "Audit and improve restaurant listings on Swiggy & Zomato to get more orders with less ad spend.",
     accent: "text-orange-400"
   },
   {
     id: "whatsapp-broadcast-marketing",
-    title: "WhatsApp Broadcast Engine",
+    title: "WhatsApp Marketing for Shops",
     category: "Local Business",
     price: 49,
     imageSrc: "/images/playbooks/thumb (8).jpg",
-    description: "Build 98% open-rate WhatsApp marketing pipelines for retail stores and gym studios.",
+    description: "Build 98% open-rate WhatsApp broadcast lists for retail shops, salons, and gym studios.",
     accent: "text-teal-400"
   },
   {
     id: "qr-code-promo-hustle",
-    title: "QR Code Promo Hustle",
+    title: "Smart Table QR Codes for Restaurants",
     category: "Local Business",
     price: 49,
     imageSrc: "/images/playbooks/thumb (9).jpg",
-    description: "Design and install trackable smart QR tables for restaurants and salons for easy upfront cash.",
+    description: "Design and install digital QR menus on cafe tables to collect customer numbers and earn quick upfront money.",
     accent: "text-cyan-400"
   },
 
   // ─── AFFILIATE & ARBITRAGE ───
   {
     id: "app-review-hacker",
-    title: "App Review Hacker",
+    title: "App Review & Affiliate Videos",
     category: "Affiliate & Arbitrage",
     price: 49,
     imageSrc: "/images/playbooks/thumb (10).jpg",
-    description: "Generate ₹30,000–₹50,000/month by publishing short-form app breakdown videos with affiliate links.",
+    description: "Earn ₹30,000–₹50,000/month by posting short app review videos with your referral / affiliate links.",
     accent: "text-indigo-400"
   },
   {
     id: "stealth-affiliate-marketing",
-    title: "Stealth Affiliate Systems",
+    title: "Software Affiliate Commissions",
     category: "Affiliate & Arbitrage",
     price: 49,
     imageSrc: "/images/playbooks/thumb (11).jpg",
-    description: "Drive high-converting buyer traffic to international SaaS affiliate programs with zero ad spend.",
+    description: "Get steady passive income in dollars by recommending international business software with zero ad spend.",
     accent: "text-emerald-400"
   },
   {
     id: "telegram-deals-empire",
-    title: "Telegram Deals Empire",
+    title: "Telegram Shopping Deals Channel",
     category: "Affiliate & Arbitrage",
     price: 49,
     imageSrc: "/images/playbooks/thumb (12).jpg",
-    description: "Automate Amazon and Flipkart flash sale channels that churn out 24/7 passive affiliate payouts.",
+    description: "Automate Amazon & Flipkart flash sale channels that bring you 24/7 passive affiliate earnings on every order.",
     accent: "text-sky-400"
   },
   {
     id: "theme-page-flipper",
-    title: "Theme Page Flipper",
+    title: "Instagram Page Flipping",
     category: "Affiliate & Arbitrage",
     price: 49,
     imageSrc: "/images/playbooks/thumb (13).jpg",
-    description: "Buy undervalued social pages, apply growth protocols, and flip them for 3x profit in 60 days.",
+    description: "Buy small social media pages, grow them quickly using viral techniques, and resell them for 3x profit in 60 days.",
     accent: "text-amber-400"
   },
 
   // ─── FREELANCE, COPYWRITING & OUTREACH ───
   {
     id: "cold-dm-lead-gen",
-    title: "Cold DM Mastery & Closer",
+    title: "Cold DM Client Closer",
     category: "Freelance & Outreach",
     price: 49,
     imageSrc: "/images/playbooks/thumb (14).jpg",
-    description: "Proven outbound message scripts that close international high-ticket editing and design clients.",
+    description: "Proven message scripts to reach out and close international clients for video editing, design, and web development.",
     accent: "text-blue-400"
   },
   {
     id: "influencer-dm-closer",
-    title: "Influencer DM Closer",
+    title: "Creator DM Outreach",
     category: "Freelance & Outreach",
     price: 49,
     imageSrc: "/images/playbooks/thumb (15).jpg",
-    description: "How to reach directly into verified creators' inboxes and close high-paying editor contracts.",
+    description: "How to message top creators directly and get hired as their personal video editor or thumbnail designer.",
     accent: "text-purple-400"
   },
   {
     id: "viral-linkedin-storytelling",
-    title: "Viral LinkedIn Storytelling",
+    title: "LinkedIn Storytelling for Freelancers",
     category: "Freelance & Outreach",
     price: 49,
     imageSrc: "/images/playbooks/thumb (16).jpg",
-    description: "Format high-hook personal stories on LinkedIn to land inbound B2B consulting gigs.",
+    description: "Write engaging personal stories on LinkedIn to get high-paying corporate consulting and freelance clients.",
     accent: "text-indigo-400"
   },
   {
     id: "ghostwriter-for-founders",
-    title: "Ghostwriting for Founders",
+    title: "Ghostwriting for CEOs & Founders",
     category: "Freelance & Outreach",
     price: 49,
     imageSrc: "/images/playbooks/thumb (17).jpg",
-    description: "Package your writing skills into ₹50,000/mo retainer deals writing X & LinkedIn threads for tech CEOs.",
+    description: "Write posts and articles for startup founders on Twitter (X) and LinkedIn for ₹50,000+ monthly retainers.",
     accent: "text-rose-400"
   },
   {
     id: "resume-portfolio-glowup",
-    title: "Portfolio & Resume Glowup",
+    title: "Portfolio & Resume Makeover",
     category: "Freelance & Outreach",
     price: 49,
     imageSrc: "/images/playbooks/thumb (18).jpg",
-    description: "Position yourself as the top 1% talent with interactive case studies and social proof.",
+    description: "Build a high-converting digital portfolio with real case studies to stand out and charge higher freelance rates.",
     accent: "text-emerald-400"
   },
   {
     id: "event-promo-agent",
-    title: "Event Promotion Agent",
+    title: "Event & College Fest Marketer",
     category: "Freelance & Outreach",
     price: 49,
     imageSrc: "/images/playbooks/thumb (19).jpg",
-    description: "Partner with local clubs, colleges, and festivals to pack crowds using digital marketing and take 20% cut.",
+    description: "Partner with local clubs, colleges, and festivals to sell tickets through online marketing and take a 20% commission.",
     accent: "text-amber-400"
   },
   {
     id: "discord-launch-marketer",
-    title: "Discord Launch Marketer",
+    title: "Community Growth Specialist",
     category: "Freelance & Outreach",
     price: 49,
     imageSrc: "/images/playbooks/thumb (20).jpg",
-    description: "Build, moderate, and hype web3 / gaming communities from zero to 10,000 active members.",
+    description: "Build, manage, and engage active online communities from zero to 10,000+ active members.",
     accent: "text-cyan-400"
   },
 ];

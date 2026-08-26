@@ -144,10 +144,10 @@ export default function DashboardPage() {
           ownedTemplates: nextOwned,
           paymentStatus: "verified",
           status: hasBrandData ? "building" : "idle",
-          adminFeedback: `> [AMBER]: Handshake verified for "${inspectItem.title}".\n> [AMBER]: Asset allocated to Projects Hub.\n> [AMBER]: Please configure brand parameters to initialize build.`
+          adminFeedback: `> [SYSTEM]: Order confirmed for "${inspectItem.title}".\n> [SYSTEM]: Template added to your Projects.\n> [SYSTEM]: Please fill in your brand details to start building.`
         });
-        toast.success(`ARCHITECTURAL NODE UNLOCKED!`, {
-          description: `"${inspectItem.title}" has been linked to your Projects Hub. +500 XP Awarded!`
+        toast.success(`NEW TEMPLATE UNLOCKED!`, {
+          description: `"${inspectItem.title}" has been added to your Projects. +500 XP Awarded!`
         });
         setActiveTab("PROJECTS");
       } else if (inspectItem.type === "PLAYBOOK") {
@@ -156,7 +156,7 @@ export default function DashboardPage() {
           ownedPlaybooks: nextOwned
         });
         toast.success(`PLAYBOOK UNLOCKED!`, {
-          description: `"${inspectItem.title}" is now available in your curriculum. +100 XP!`
+          description: `"${inspectItem.title}" is now ready to read in your Playbooks. +100 XP!`
         });
         setReadingPlaybookId(inspectItem.id);
       } else if (inspectItem.type === "COMPONENT") {
@@ -164,13 +164,13 @@ export default function DashboardPage() {
         await updateDeployment({
           ownedComponents: nextOwned
         });
-        toast.success(`UI POWER-UP UNLOCKED!`, {
-          description: `Source code unlocked in your library.`
+        toast.success(`UI COMPONENT UNLOCKED!`, {
+          description: `Code is now unlocked in your library.`
         });
       }
       setInspectItem(null);
     } catch (e) {
-      toast.error("Failed to complete transaction. Please check connection.");
+      toast.error("Failed to complete order. Please check your internet connection.");
     }
   };
 
@@ -333,7 +333,7 @@ export default function DashboardPage() {
                 className="px-3.5 py-1.5 rounded-2xl bg-[#ccff00]/10 border border-[#ccff00]/30 text-[#ccff00] text-xs font-mono font-bold flex items-center gap-1.5 hover:bg-[#ccff00]/20 transition-colors shadow-sm"
               >
                 <div className="w-2 h-2 rounded-full bg-[#ccff00] animate-pulse" />
-                <span>LIVE NODE</span>
+                <span>WEBSITE LIVE</span>
                 <ExternalLink size={12} />
               </a>
             ) : (
@@ -342,7 +342,7 @@ export default function DashboardPage() {
                 className="px-3.5 py-1.5 rounded-2xl bg-white/[0.04] border border-white/10 text-slate-300 text-xs font-mono font-bold flex items-center gap-1.5 hover:bg-white/[0.08] transition-colors cursor-pointer"
               >
                 <HardDrive size={13} />
-                <span>{ownedTemplates.length > 0 ? "BUILD IN QUEUE" : "SELECT NODE"}</span>
+                <span>{ownedTemplates.length > 0 ? "BUILDING SITE" : "CHOOSE TEMPLATE"}</span>
               </button>
             )}
 
@@ -365,7 +365,7 @@ export default function DashboardPage() {
         <aside className="w-20 lg:w-64 border-r border-white/[0.08] glass-panel p-4 flex flex-col justify-between shrink-0">
           <div className="space-y-6">
             <div className="space-y-1">
-              <span className="hidden lg:block text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest px-3 mb-2">Discovery</span>
+              <span className="hidden lg:block text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest px-3 mb-2">Explore</span>
               
               <button
                 onClick={() => { play("hover"); setActiveTab("HOME"); }}
@@ -375,7 +375,7 @@ export default function DashboardPage() {
                 )}
               >
                 <Globe size={18} />
-                <span className="hidden lg:block font-display">Frameworks ({Object.keys(NICHE_DATA).length})</span>
+                <span className="hidden lg:block font-display">Templates ({Object.keys(NICHE_DATA).length})</span>
               </button>
 
               <button

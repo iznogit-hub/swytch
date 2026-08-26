@@ -78,7 +78,7 @@ export function Navbar() {
                    )}
                    <Link href="/dashboard">
                       <button className="h-10 px-6 bg-[#ccff00] hover:bg-[#d8ff33] text-black font-black text-xs uppercase tracking-wider rounded-full transition-all flex items-center gap-2 shadow-[0_0_25px_rgba(204,255,0,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
-                         Open Cockpit <ChevronRight size={14} />
+                         Open Dashboard <ChevronRight size={14} />
                       </button>
                    </Link>
                 </div>
@@ -90,7 +90,7 @@ export function Navbar() {
                    <Link href="/dashboard">
                       <button className="h-10 px-6 bg-[#ccff00] hover:bg-[#d8ff33] text-black font-black text-xs uppercase tracking-wider rounded-full transition-all flex items-center gap-2 group shadow-[0_0_25px_rgba(204,255,0,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
                          <Sparkles size={14} />
-                         EXPLORE OS
+                         GET STARTED
                       </button>
                    </Link>
                 </div>

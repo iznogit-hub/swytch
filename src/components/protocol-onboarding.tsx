@@ -14,7 +14,7 @@ export default function ProtocolOnboarding() {
   const [formData, setFormData] = useState({
     brandName: "",
     mission: "",
-    vibe: "Dark & Premium",
+    vibe: "Dark & Modern",
   });
 
   const nextStep = () => {
@@ -24,8 +24,6 @@ export default function ProtocolOnboarding() {
 
   const handleComplete = async () => {
     play("success");
-    // This is where you will update Firebase with their answers
-    // await updateDoc(doc(db, "users", user.uid), { brandDetails: formData });
     router.push("/dashboard");
   };
 
@@ -42,20 +40,20 @@ export default function ProtocolOnboarding() {
 
         <div className="text-center mb-10 mt-4">
             <Globe className="w-12 h-12 text-cyan-500 mx-auto mb-4" />
-            <h2 className="text-2xl font-black uppercase tracking-widest text-white">Project Intake</h2>
-            <p className="text-xs font-mono text-neutral-400 mt-2">Answer 3 questions to generate your free Next.js website.</p>
+            <h2 className="text-2xl font-black uppercase tracking-widest text-white">Get Your Free Website</h2>
+            <p className="text-xs font-mono text-neutral-400 mt-2">Answer 3 quick questions to start building your free website.</p>
         </div>
 
         {/* STEP 1: BRAND NAME */}
         {step === 1 && (
             <div className="space-y-6 animate-fade-in">
                 <div>
-                    <label className="text-xs font-mono text-cyan-500 uppercase tracking-widest mb-2 block">01. What is your Brand Name?</label>
+                    <label className="text-xs font-mono text-cyan-500 uppercase tracking-widest mb-2 block">01. What is your business or brand name?</label>
                     <input 
                         type="text" 
                         value={formData.brandName}
                         onChange={(e) => setFormData({ ...formData, brandName: e.target.value })}
-                        placeholder="e.g., Nexus Dynamics"
+                        placeholder="e.g., Royal Cafe or Ink Studio"
                         className="w-full bg-neutral-900 border border-white/10 rounded-lg px-4 py-4 text-white font-bold focus:outline-none focus:border-cyan-500 transition-colors"
                         autoFocus
                     />
@@ -74,11 +72,11 @@ export default function ProtocolOnboarding() {
         {step === 2 && (
             <div className="space-y-6 animate-fade-in">
                 <div>
-                    <label className="text-xs font-mono text-cyan-500 uppercase tracking-widest mb-2 block">02. Describe your mission in one sentence.</label>
+                    <label className="text-xs font-mono text-cyan-500 uppercase tracking-widest mb-2 block">02. What does your business do? (In 1 simple sentence)</label>
                     <textarea 
                         value={formData.mission}
                         onChange={(e) => setFormData({ ...formData, mission: e.target.value })}
-                        placeholder="e.g., We build autonomous drone software for the agricultural sector."
+                        placeholder="e.g., We serve fresh coffee and snacks with fast home delivery in South Delhi."
                         className="w-full bg-neutral-900 border border-white/10 rounded-lg px-4 py-4 text-white font-medium focus:outline-none focus:border-cyan-500 transition-colors h-32 resize-none"
                         autoFocus
                     />
@@ -97,9 +95,9 @@ export default function ProtocolOnboarding() {
         {step === 3 && (
             <div className="space-y-6 animate-fade-in">
                 <div>
-                    <label className="text-xs font-mono text-cyan-500 uppercase tracking-widest mb-4 block">03. Select your visual aesthetic.</label>
+                    <label className="text-xs font-mono text-cyan-500 uppercase tracking-widest mb-4 block">03. Choose your website style.</label>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {["Dark & Premium", "Minimal & Clean", "Cyberpunk / Web3", "Corporate Trust"].map((vibe) => (
+                        {["Dark & Modern", "Minimal & Clean", "Vibrant & Creative", "Professional Corporate"].map((vibe) => (
                             <div 
                                 key={vibe}
                                 onClick={() => {
@@ -121,7 +119,7 @@ export default function ProtocolOnboarding() {
                     onClick={handleComplete}
                     className="w-full py-5 mt-4 bg-white text-black font-black uppercase tracking-widest hover:bg-cyan-400 transition-all rounded-lg flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(255,255,255,0.2)]"
                 >
-                    <Code2 size={20} /> Initialize Deployment
+                    <Code2 size={20} /> Build My Free Website
                 </button>
             </div>
         )}

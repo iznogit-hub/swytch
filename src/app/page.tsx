@@ -18,48 +18,48 @@ import { cn } from "@/lib/utils";
 const AI_PIPELINE_STAGES = [
   {
     step: "01",
-    phase: "BUILD",
+    phase: "WEBSITES",
     badge: "100/100 SPEED",
-    title: "Deploy Industry Frameworks",
-    desc: "Instant provision of high-converting Next.js 16 frameworks tailored for 26+ local subcultures (Tattoo, Boba, Gym, Interior Design, Speakeasy).",
-    actionLabel: "Explore 26+ Frameworks",
+    title: "Ready-Made Websites",
+    desc: "Get an instant, high-speed website built for your exact business (Tattoo studio, Cafe, Gym, Salon, Interior Design, and 20+ more).",
+    actionLabel: "View All 26+ Designs",
     actionLink: "/dashboard",
   },
   {
     step: "02",
-    phase: "DIAGNOSE",
-    badge: "0-COST RADAR",
-    title: "Google Maps & Ad Audits",
-    desc: "Automated real-time diagnostic reports analyzing mobile PageSpeed, schema errors, and Meta Ad Library status to generate proof-packed pitches.",
-    actionLabel: "Trigger Live Audit",
+    phase: "FREE AUDIT",
+    badge: "100% FREE",
+    title: "Website & Google Maps Check",
+    desc: "Run an instant free test to check website loading speed, Google ranking, and active ads to show owners where they are losing customers.",
+    actionLabel: "Run Free Test Now",
     actionLink: "/dashboard",
   },
   {
     step: "03",
-    phase: "DISTRIBUTE",
-    badge: "ANTI-BAN JITTER",
-    title: "Spintax & VIP PR Broadcast",
-    desc: "Headless WhatsApp & Telegram outreach with 3-12 min human jitter delays and dynamic VIP PR gateways (/vip/[handle]) converting social proof into inbound clients.",
-    actionLabel: "Launch PR Broadcaster",
+    phase: "OUTREACH",
+    badge: "ANTI-BAN SAFE",
+    title: "Smart WhatsApp & Telegram Sender",
+    desc: "Send automated messages with natural human delays so your WhatsApp number stays 100% safe. Share influencer proof directly with clients.",
+    actionLabel: "Open Message Sender",
     actionLink: "/overseer",
   },
   {
     step: "04",
-    phase: "CLOSE & RETAIN",
-    badge: "AUTONOMOUS CRM",
-    title: "5 Growth Retention Engines",
-    desc: "Offline-first invisible CRM that converts intent into ₹9,999 UPI payouts, digital stamp cards, and automated VIP review boosters on autopilot.",
-    actionLabel: "Open Growth Engines",
+    phase: "GROWTH",
+    badge: "AUTOMATED SYSTEM",
+    title: "5 Repeat Customer Tools",
+    desc: "Get ₹9,999 direct UPI payments into your bank account, digital WhatsApp loyalty stamp cards, and 5-star Google review boosters on autopilot.",
+    actionLabel: "View Growth Tools",
     actionLink: "/dashboard",
   }
 ];
 
 // ─── 1-CLICK AI ADVISOR PROMPT CHIPS ───
 const ADVISOR_PROMPTS = [
-  { label: "Close ₹15,000 Local Retainers", query: "How do I pitch local business owners without cold calling?" },
-  { label: "Launch Cafe Loyalty Program", query: "What is the best WhatsApp loyalty setup for a cafe?" },
-  { label: "Broadcast Influencer Reel", query: "How do I turn an Instagram Reel into group inbound leads?" },
-  { label: "Overcome 'Too Expensive' Objection", query: "How to handle pricing pushback for local website build?" },
+  { label: "Get ₹15,000 Monthly Clients", query: "How do I pitch local business owners without cold calling?" },
+  { label: "Start Cafe Loyalty Program", query: "What is the best WhatsApp loyalty setup for a cafe?" },
+  { label: "Get Clients from Instagram Reels", query: "How do I turn an Instagram Reel into group inbound leads?" },
+  { label: "Answer 'Too Expensive' Pushback", query: "How to handle pricing pushback for local website build?" },
 ];
 
 export default function LandingPage() {
@@ -117,7 +117,7 @@ export default function LandingPage() {
       >
         <div className="w-2 h-2 rounded-full bg-black animate-pulse" />
         <Bot size={18} />
-        <span>Ask AI Advisor</span>
+        <span>Ask AI Business Coach</span>
       </Link>
 
       {/* ─── TOP NAVBAR ─── */}
@@ -138,17 +138,17 @@ export default function LandingPage() {
           <Link href="/advisor" className="hover:text-[#ccff00] text-[#ccff00] font-mono flex items-center gap-1 transition-colors">
             <Bot size={14} /> AI Advisor
           </Link>
-          <a href="#pipeline" className="hover:text-white transition-colors hidden md:block">Pipeline</a>
-          <a href="#frameworks" className="hover:text-white transition-colors hidden md:block">Frameworks</a>
+          <a href="#pipeline" className="hover:text-white transition-colors hidden md:block">How It Works</a>
+          <a href="#frameworks" className="hover:text-white transition-colors hidden md:block">Templates</a>
           <a href="#playbooks" className="hover:text-white transition-colors hidden md:block">Playbooks</a>
           <Link href="/vip/naina" className="hover:text-[#ccff00] transition-colors hidden sm:flex items-center gap-1 text-slate-300">
-            <Crown size={12} className="text-[#ccff00]" /> VIP PR Drop
+            <Crown size={12} className="text-[#ccff00]" /> VIP Promo Demo
           </Link>
           
           <div className="h-4 w-px bg-white/10 hidden md:block" />
           <Link href="/auth/login" className="hover:text-white transition-colors hidden sm:block font-mono">Sign In</Link>
           <Link href="/dashboard" className="bg-[#ccff00] hover:bg-[#d8ff33] text-black px-5 py-2.5 rounded-full transition-all font-black text-xs uppercase tracking-wider shadow-[0_0_20px_rgba(204,255,0,0.3)] hover:scale-[1.02] active:scale-[0.98]">
-            Access OS
+            Open Dashboard
           </Link>
         </nav>
       </header>
@@ -165,7 +165,7 @@ export default function LandingPage() {
             className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#ccff00]/10 border border-[#ccff00]/30 rounded-full text-xs font-bold text-[#ccff00] backdrop-blur-md shadow-[0_0_20px_rgba(204,255,0,0.15)]"
           >
             <Sparkles size={14} className="text-[#ccff00] animate-pulse" />
-            <span>ROGUE LOCAL GROWTH OS // 0% AWKWARD COLD CALLS</span>
+            <span>SMART LOCAL BUSINESS GROWTH SYSTEM // ZERO COLD CALLS</span>
           </motion.div>
           
           {/* Comedic & Sharp Headline */}
@@ -176,8 +176,8 @@ export default function LandingPage() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight font-3d-title leading-[1.08]"
             >
-              Stop cold-DMing local cafes like a desperate ex. <br/>
-              <span className="lime-accent-text font-3d-lime">Let rogue bots close deals instead.</span>
+              Stop sending awkward cold messages to local shops. <br/>
+              <span className="lime-accent-text font-3d-lime">Let smart AI bots bring clients to your WhatsApp.</span>
             </motion.h1>
 
             <motion.p 
@@ -186,7 +186,7 @@ export default function LandingPage() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-base sm:text-xl text-slate-300 font-normal max-w-2xl mx-auto leading-relaxed pt-2"
             >
-              Exorrhiza autonomously hunts down local businesses, runs free diagnostic audits on their slow-ass websites, and drops paying clients directly into your WhatsApp while you figure out what to eat for lunch.
+              Exorrhiza automatically finds local businesses, tests their website speed for free, and sends interested paying clients directly to your WhatsApp while you focus on doing your work.
             </motion.p>
           </div>
 
@@ -201,7 +201,7 @@ export default function LandingPage() {
               href="/dashboard" 
               className="w-full sm:w-auto h-14 px-9 bg-[#ccff00] hover:bg-[#d8ff33] text-black font-black text-sm uppercase tracking-wider rounded-full transition-all shadow-[0_0_35px_rgba(204,255,0,0.45)] flex items-center justify-center gap-2 group hover:scale-105 active:scale-95 cursor-pointer"
             >
-              <Zap size={18} /> Deploy the Machine ⚡
+              <Zap size={18} /> Get Started Now ⚡
             </Link>
             
             <Link 
@@ -210,13 +210,13 @@ export default function LandingPage() {
             >
               <div className="flex items-center gap-2">
                 <Play size={14} className="text-[#ccff00] fill-[#ccff00]" />
-                <span>Watch Me Pretend to Work</span>
+                <span>See Live Demo</span>
               </div>
-              <span className="text-[9px] font-mono text-slate-500 lowercase">Live simulator • 0 risk</span>
+              <span className="text-[9px] font-mono text-slate-500 lowercase">Interactive preview • 100% Free</span>
             </Link>
           </motion.div>
 
-          {/* ─── INTERACTIVE LIVE ABSURD METRICS TICKER ─── */}
+          {/* ─── INTERACTIVE LIVE METRICS TICKER ─── */}
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -226,10 +226,10 @@ export default function LandingPage() {
             <div className="p-3.5 rounded-2xl bg-[#09090f]/60 border border-white/[0.06] text-left space-y-1 hover:border-[#ccff00]/30 transition-colors">
               <div className="flex items-center gap-1.5 text-slate-400 text-xs font-mono">
                 <Coffee size={13} className="text-amber-400" />
-                <span>Bot Coffee Meter</span>
+                <span>Automated Tasks Done</span>
               </div>
               <span className="text-xl font-extrabold text-white font-display block">1,428</span>
-              <p className="text-[10px] font-mono text-slate-500">Cups consumed today</p>
+              <p className="text-[10px] font-mono text-slate-500">Actions completed today</p>
             </div>
 
             <div className="p-3.5 rounded-2xl bg-[#09090f]/60 border border-white/[0.06] text-left space-y-1 hover:border-[#ccff00]/30 transition-colors">
@@ -238,25 +238,25 @@ export default function LandingPage() {
                 <span>Cold Calls Avoided</span>
               </div>
               <span className="text-xl font-extrabold text-[#ccff00] font-display block">342</span>
-              <p className="text-[10px] font-mono text-slate-500">Awkward pitches skipped</p>
+              <p className="text-[10px] font-mono text-slate-500">Zero awkward phone calls</p>
             </div>
 
             <div className="p-3.5 rounded-2xl bg-[#09090f]/60 border border-white/[0.06] text-left space-y-1 hover:border-[#ccff00]/30 transition-colors">
               <div className="flex items-center gap-1.5 text-slate-400 text-xs font-mono">
                 <Flame size={13} className="text-emerald-400" />
-                <span>Deals Closed Napping</span>
+                <span>Direct Payments</span>
               </div>
               <span className="text-xl font-extrabold text-white font-display block">₹9,999</span>
-              <p className="text-[10px] font-mono text-slate-500">Automated UPI payouts</p>
+              <p className="text-[10px] font-mono text-slate-500">Instant UPI payments</p>
             </div>
 
             <div className="p-3.5 rounded-2xl bg-[#09090f]/60 border border-white/[0.06] text-left space-y-1 hover:border-[#ccff00]/30 transition-colors">
               <div className="flex items-center gap-1.5 text-slate-400 text-xs font-mono">
                 <TrendingUp size={13} className="text-purple-400" />
-                <span>Mobile Speed</span>
+                <span>Website Load Speed</span>
               </div>
               <span className="text-xl font-extrabold text-[#ccff00] font-display block">100/100</span>
-              <p className="text-[10px] font-mono text-slate-500">Competitors in tears</p>
+              <p className="text-[10px] font-mono text-slate-500">Opens in less than 1 second</p>
             </div>
           </motion.div>
 
@@ -271,10 +271,10 @@ export default function LandingPage() {
               <ShieldAlert size={20} />
             </div>
             <h3 className="text-xl font-extrabold text-white font-display group-hover:text-[#ccff00] transition-colors">
-              The Anti-Awkwardness Protocol
+              Zero Awkward Cold Calls
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed font-sans">
-              No calling shop owners while they are angry or busy. We run free automated PageSpeed & Meta Ad audits first, then drop objective proof of why their current website is costing them real money.
+              No need to call busy shop owners. We run a free website speed and Google Maps test first, showing clear proof of why their slow website is losing them real paying customers.
             </p>
           </div>
 
@@ -283,10 +283,10 @@ export default function LandingPage() {
               <MessageCircle size={20} />
             </div>
             <h3 className="text-xl font-extrabold text-white font-display group-hover:text-[#ccff00] transition-colors">
-              The Missed-Call Money Printer
+              15-Second Missed Call Auto-Reply
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed font-sans">
-              When a customer calls a cafe, tattoo studio, or salon at 11 PM and gets voicemail, our 15-second rescue bot immediately texts them on WhatsApp with a booking link before they click a competitor.
+              When a customer calls a cafe, tattoo studio, or salon after hours and gets no answer, our bot automatically sends them a WhatsApp message with an instant booking link before they go to a competitor.
             </p>
           </div>
 
@@ -295,10 +295,10 @@ export default function LandingPage() {
               <Crown size={20} />
             </div>
             <h3 className="text-xl font-extrabold text-white font-display group-hover:text-[#ccff00] transition-colors">
-              The VIP PR Influencer Megaphone
+              Influencer Promo Booster
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed font-sans">
-              When an influencer makes a Reel praising your work, don&apos;t just post it on your story. We broadcast it to 50+ joined WhatsApp and Telegram groups with 3–12 min human anti-ban jitter pacing.
+              When an influencer makes a video praising your business, do not just post it on your story. We safely share it across 50+ WhatsApp and Telegram groups with natural delays so your account stays safe.
             </p>
           </div>
         </div>
@@ -308,13 +308,13 @@ export default function LandingPage() {
       <section id="pipeline" className="py-20 px-6 max-w-7xl mx-auto border-t border-white/[0.08] relative z-10">
         <div className="text-center space-y-3 mb-14">
           <div className="inline-flex items-center gap-2 text-xs font-bold text-[#ccff00] uppercase tracking-widest bg-[#ccff00]/10 border border-[#ccff00]/20 px-3.5 py-1.5 rounded-full font-mono">
-            <Cpu size={14} /> End-to-End Execution Flow
+            <Cpu size={14} /> 4 Simple Steps
           </div>
           <h2 className="text-3xl md:text-5xl font-extrabold text-white font-3d-title">
-            The 4-Phase AI Distribution Pipeline
+            How It Works Step-by-Step
           </h2>
           <p className="text-slate-400 text-sm max-w-xl mx-auto">
-            Everything is engineered directly into the operating system. Zero complex setup — click, customize, and execute.
+            Everything is ready to use inside your dashboard. No complicated setup — just click, pick your style, and start.
           </p>
         </div>
 
@@ -357,26 +357,26 @@ export default function LandingPage() {
         <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#09090f] via-[#0d0e17] to-[#09090f] border border-[#ccff00]/30 shadow-2xl shadow-[#ccff00]/5 flex flex-col lg:flex-row items-center gap-8 justify-between">
           <div className="space-y-4 max-w-xl text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ccff00]/10 border border-[#ccff00]/30 text-[#ccff00] text-[10px] font-mono uppercase tracking-widest font-bold">
-              <Bot size={12} /> ZERO-TYPING COPILOT
+              <Bot size={12} /> INSTANT AI ASSISTANT
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-3d-title">
-              Consult the AURA AI Growth Architect
+              Ask Your AI Business Coach
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              No need to prompt-engineer. Select your business domain and click preset tactical decision trees to diagnose conversion bottlenecks, review objection scripts, and generate instant Spintax outreach copy.
+              No need to type long questions. Just pick your business category and click any question to get instant advice, sales scripts, and ready-to-send WhatsApp messages.
             </p>
             <div className="pt-2">
               <Link 
                 href="/advisor" 
                 className="inline-flex h-11 px-6 bg-[#ccff00] hover:bg-[#d8ff33] text-black font-black text-xs uppercase tracking-wider rounded-full items-center gap-2 shadow-[0_0_20px_rgba(204,255,0,0.3)] transition-all cursor-pointer hover:scale-105"
               >
-                Launch Fullscreen Advisor <ArrowRight size={14} />
+                Open AI Advisor <ArrowRight size={14} />
               </Link>
             </div>
           </div>
 
           <div className="w-full lg:w-96 space-y-3">
-            <span className="text-xs font-mono uppercase text-slate-400 font-bold block">Instant Strategy Triggers:</span>
+            <span className="text-xs font-mono uppercase text-slate-400 font-bold block">Quick Questions:</span>
             {ADVISOR_PROMPTS.map((p, i) => (
               <Link 
                 key={i} 
@@ -398,13 +398,13 @@ export default function LandingPage() {
         <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#0c0d15] to-[#08080d] border border-[#ccff00]/20 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-4 max-w-xl text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ccff00]/10 border border-[#ccff00]/30 text-[#ccff00] text-[10px] font-mono uppercase tracking-widest font-bold">
-              <Crown size={12} /> INFLUENCER PR MULTIPLIER
+              <Crown size={12} /> INFLUENCER PROMO MULTIPLIER
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-3d-title">
-              VIP PR Gateways & Safe Group Broadcasting
+              VIP Influencer Pages & Safe Group Sharing
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              When an influencer praises your brand, generate a dedicated dynamic route (<strong className="text-white">/vip/[handle]</strong>). Safe Spintax templates drop organic peer discovery copy into dozens of networking groups with randomized 3–12 min delays.
+              When an influencer promotes your business, create a custom VIP link (<strong className="text-white">/vip/[handle]</strong>). Share it safely across WhatsApp and Telegram groups with natural delays to avoid getting blocked.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link 
@@ -417,7 +417,7 @@ export default function LandingPage() {
                 href="/overseer"
                 className="h-10 px-6 bg-[#ccff00] hover:bg-[#d8ff33] text-black font-black text-xs uppercase tracking-wider rounded-full flex items-center gap-1.5 shadow-[0_0_20px_rgba(204,255,0,0.3)] transition-all cursor-pointer hover:scale-105"
               >
-                <Zap size={14} /> Open Broadcaster Cockpit
+                <Zap size={14} /> Open Message Sender
               </Link>
             </div>
           </div>
@@ -433,11 +433,11 @@ export default function LandingPage() {
             </div>
             <div className="flex justify-between items-center border-b border-white/[0.08] pb-2">
               <span className="text-slate-400">Safety Pacing</span>
-              <span className="text-[#ccff00] font-bold">3–12m Jitter</span>
+              <span className="text-[#ccff00] font-bold">3–12m Delays</span>
             </div>
             <div className="flex justify-between items-center text-emerald-400">
-              <span>Risk Rating</span>
-              <span className="font-bold">0.0% Anti-Ban</span>
+              <span>Account Safety</span>
+              <span className="font-bold">100% Anti-Ban Safe</span>
             </div>
           </div>
         </div>
@@ -447,23 +447,23 @@ export default function LandingPage() {
       <section className="py-24 px-6 text-center border-t border-white/[0.08] relative z-10 bg-[#050508]/80">
         <div className="max-w-3xl mx-auto space-y-6">
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white font-3d-title">
-            Ready to Deploy Your <span className="lime-accent-text font-3d-lime">Exorrhiza OS?</span>
+            Ready to Grow Your Business with <span className="lime-accent-text font-3d-lime">Exorrhiza?</span>
           </h2>
           <p className="text-slate-400 text-sm max-w-xl mx-auto">
-            Get instant access to all 26+ frameworks, diagnostic engines, and the zero-cloud distribution pipeline in under 60 seconds.
+            Get instant access to all 26+ website templates, free audit tools, and the automated WhatsApp system in under 60 seconds.
           </p>
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link 
               href="/dashboard"
               className="h-13 px-10 bg-[#ccff00] hover:bg-[#d8ff33] text-black font-black text-xs uppercase tracking-wider rounded-full transition-all shadow-[0_0_30px_rgba(204,255,0,0.4)] flex items-center gap-2 hover:scale-105 active:scale-95 cursor-pointer"
             >
-              <Sparkles size={16} /> Enter Cockpit Now
+              <Sparkles size={16} /> Open Dashboard Now
             </Link>
             <Link 
               href="/advisor"
               className="h-13 px-8 bg-[#09090f] hover:bg-white/[0.08] text-white font-bold text-xs uppercase tracking-wider rounded-full transition-all border border-white/10 flex items-center gap-2"
             >
-              <Bot size={16} className="text-[#ccff00]" /> Explore AI Advisor
+              <Bot size={16} className="text-[#ccff00]" /> Try AI Business Coach
             </Link>
           </div>
         </div>
@@ -471,7 +471,7 @@ export default function LandingPage() {
 
       {/* ─── BOTTOM LEGAL / CREDITS BAR ─── */}
       <footer className="py-6 border-t border-white/[0.06] text-center text-xs font-mono text-slate-500 bg-[#030305]">
-        <p>© 2026 Exorrhiza by Loyalties Space. Built with Next.js 16 SSR & Zero-Cloud Automation Architecture.</p>
+        <p>© 2026 Exorrhiza by Loyalties Space. Built for high-speed performance and zero monthly software fees.</p>
       </footer>
 
     </div>
