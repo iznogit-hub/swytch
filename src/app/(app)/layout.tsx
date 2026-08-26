@@ -7,7 +7,7 @@ import { Loader2, ShieldAlert, Terminal, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // Define routes that DO NOT require authentication
-const PUBLIC_ROUTES = ["/", "/auth/login", "/auth/signup"];
+const PUBLIC_ROUTES = ["/", "/auth/login", "/auth/signup", "/dashboard", "/advisor"];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -15,12 +15,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { userData, loading } = useAuth();
   const [isRedirecting, setIsRedirecting] = useState(false);
 
-  // Helper to check if current path is a demo or public route
+  // Helper to check if current path is a demo, public route, or guest accessible
   const isPublicAccess = 
     PUBLIC_ROUTES.includes(pathname || "") || 
-    pathname?.includes("/demo");
+    pathname?.includes("/demo") ||
+    pathname?.startsWith("/vip/") ||
+    pathname?.startsWith("/niche/");
 
-  // 🛡️ AUTH GUARD
+  // 🛡️ AUTH GUARD (Only protects admin/sensitive pages like /overseer for unauthenticated guests)
   useEffect(() => {
     if (!loading && !userData && !isPublicAccess) {
       setIsRedirecting(true);
