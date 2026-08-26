@@ -1,21 +1,26 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // TODO: Replace with your actual deployed domain when ready
-  const baseUrl = "https://bee-popper.vercel.app"; 
+  const baseUrl = "https://loyalties.network"; 
 
   return [
     {
       url: baseUrl,
       lastModified: new Date(),
       changeFrequency: "monthly",
-      priority: 1,
+      priority: 1.0,
     },
     {
-      url: `${baseUrl}/auth/login`,
+      url: `${baseUrl}/advisor`,
       lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.8,
+      changeFrequency: "daily",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/vip/naina`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/dashboard`,
@@ -24,22 +29,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/hunter`,
+      url: `${baseUrl}/overseer`,
       lastModified: new Date(),
       changeFrequency: "daily",
-      priority: 0.7,
+      priority: 0.85,
     },
     {
-      url: `${baseUrl}/store`,
+      url: `${baseUrl}/auth/login`,
       lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/counsil`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
+      changeFrequency: "yearly",
+      priority: 0.8,
     },
   ];
 }

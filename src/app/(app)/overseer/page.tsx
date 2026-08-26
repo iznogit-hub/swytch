@@ -22,8 +22,9 @@ import Link from "next/link";
 
 // Import Data for reference mapping
 import { NICHE_DATA, MARKETING_PACKAGES } from "@/lib/niche-data";
+import { OutreachCockpit } from "@/components/outreach/OutreachCockpit";
 
-type TabState = "ORDERS" | "DEPLOYMENTS" | "PIPELINE" | "COMMS";
+type TabState = "ORDERS" | "DEPLOYMENTS" | "PIPELINE" | "COMMS" | "OUTREACH";
 
 export default function AdminDashboardPage() {
   const { userData } = useAuth(); 
@@ -191,6 +192,13 @@ export default function AdminDashboardPage() {
               className={cn("px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer", activeTab === "COMMS" ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md" : "text-slate-400 hover:text-white")}
             >
               Comms & Logs
+            </button>
+            <button 
+              onClick={() => setActiveTab("OUTREACH")} 
+              className={cn("px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer flex items-center gap-1.5", activeTab === "OUTREACH" ? "bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md" : "text-emerald-400 hover:text-white")}
+            >
+              <Megaphone size={13} />
+              Outreach Cockpit
             </button>
           </div>
         </div>
@@ -402,6 +410,11 @@ export default function AdminDashboardPage() {
                   ))}
                 </div>
               </div>
+            )}
+
+            {/* === TAB 4: HUMAN-IN-THE-LOOP OUTREACH COCKPIT === */}
+            {activeTab === "OUTREACH" && (
+              <OutreachCockpit />
             )}
 
           </div>

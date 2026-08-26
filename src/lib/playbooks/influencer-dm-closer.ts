@@ -189,7 +189,21 @@ export const influencerDmCloserModules: PlaybookModule[] = [
         points: 100,
         reveal: "Influencers are busy. One perfect thread that saves them time/money = close. Long chat = ghost. Fast value = cash."
       }
-    ]
+    ],
+    executionAction: {
+      id: "action_influencer_dm_spintax",
+      actionType: "LAUNCH_SPINTAX_OUTREACH",
+      title: "Live Execution: Influencer DM Spintax Dispatcher",
+      description: "Load high-converting micro-influencer DM scripts directly into your Outreach Cockpit with safe pacing.",
+      buttonLabel: "🚀 Load Influencer DM Pitch to Cockpit",
+      badgeLabel: "Spintax Automation Hook",
+      targetNiche: "ugc_creator",
+      targetRoute: "/overseer",
+      actionPayload: {
+        spintaxTemplate: "{Hey|Hi} {{NAME}}! {Loved your recent content|Huge fan of your aesthetic}. {Quick question:|Audit note:} noticed you have great engagement but zero direct booking catalog. We set up high-converting brand kits & 0% UPI booking portals for ₹4,999. {Want to see a 30s live demo?|Mind if I share the preview link?}",
+        targetTier: "starter_pack"
+      }
+    }
   },
 
   // ==========================================

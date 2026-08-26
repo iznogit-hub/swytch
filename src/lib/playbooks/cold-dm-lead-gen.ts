@@ -129,7 +129,20 @@ export const coldDMModules: PlaybookModule[] = [
         points: 100,
         reveal: "It's a numbers game, but only if the numbers are high quality. If you send 5 DMs a day, you'll fail. If you send 50 personalized DMs a day, you will be rich in 90 days."
       }
-    ]
+    ],
+    executionAction: {
+      id: "action_cold_dm_dispatch",
+      actionType: "LAUNCH_SPINTAX_OUTREACH",
+      title: "Live Execution: B2B Multi-Angle Spintax Outreach",
+      description: "Load high-converting, human-paced B2B outbound sequences directly into the Overseer Cockpit.",
+      buttonLabel: "🚀 Open Overseer Outbound Cockpit",
+      badgeLabel: "Spintax Automation Hook",
+      targetRoute: "/overseer",
+      actionPayload: {
+        spintaxTemplate: "{Hey|Hi|Namaste} {{NAME}}! Saw your work with {{BUSINESS_NAME}} in {{CITY}}. We set up ultra-fast Next.js portals & 5 growth multiplier engines. {Want to see a 30s live demo?|Mind if I drop the preview link?}",
+        targetTier: "growth_pack"
+      }
+    }
   },
 
   // ==========================================

@@ -30,7 +30,7 @@ export function Navbar() {
 
   // 2. VISIBILITY LOGIC 
   // Hide on these pages because they have the Sidebar Dock / System UI
-  const appPages = ["/dashboard", "/store", "/niche", "/council", "/dossier", "/overseer"];
+  const appPages = ["/dashboard", "/store", "/niche", "/council", "/dossier", "/overseer", "/advisor"];
   const isAppPage = appPages.some(page => pathname.startsWith(page));
 
   if (isAppPage) return null;

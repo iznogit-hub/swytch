@@ -129,7 +129,21 @@ export const cafeLoyaltiesModules: PlaybookModule[] = [
         points: 100,
         reveal: "Load Balancing. Every cafe has 'Dead Hours'. Using the loyalty system to offer 2x points during those hours turns a quiet Tuesday afternoon into a profitable session."
       }
-    ]
+    ],
+    executionAction: {
+      id: "action_cafe_loyalty",
+      actionType: "DEPLOY_LOYALTY_PROGRAM",
+      title: "Live Execution: WhatsApp Loyalty Pass & Direct UPI Portal",
+      description: "Deploy 0-friction WhatsApp Loyalty Pass (Visit 1/5 stamped automatically on UPI payment) for cafes & boba shops.",
+      buttonLabel: "🚀 Test Live Boba / Cafe Demo",
+      badgeLabel: "Growth Engine #3",
+      targetNiche: "boba",
+      targetRoute: "/niche/boba/demo",
+      actionPayload: {
+        growthEngineKey: "loyalty_card",
+        targetTier: "growth_pack"
+      }
+    }
   },
 
   // ==========================================

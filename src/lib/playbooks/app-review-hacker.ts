@@ -189,7 +189,20 @@ export const appReviewHackerModules: PlaybookModule[] = [
         points: 100,
         reveal: "1,000 high-intent installs × ₹2,000 commission = ₹20L/month. 100k low-intent = struggle. Stealth = sniper, not shotgun."
       }
-    ]
+    ],
+    executionAction: {
+      id: "action_review_hacker_shield",
+      actionType: "GENERATE_REVIEW_SHIELD",
+      title: "Live Execution: 5-Star Review Funnel & Reputation Shield",
+      description: "Deploy automated post-service WhatsApp rating routing (5★ ➔ Google Maps SEO, 1-3★ ➔ Private Owner Box).",
+      buttonLabel: "🚀 Deploy 5★ Review Shield",
+      badgeLabel: "Growth Engine #1",
+      targetRoute: "/niche/tattoo/demo",
+      actionPayload: {
+        growthEngineKey: "review_shield",
+        targetTier: "growth_pack"
+      }
+    }
   },
 
   // ==========================================

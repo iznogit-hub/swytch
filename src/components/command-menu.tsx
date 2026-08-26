@@ -71,14 +71,29 @@ export function CommandMenu() {
         <CommandEmpty>No directives found.</CommandEmpty>
         
         <CommandGroup heading="Studio Navigation">
+          <CommandItem onSelect={() => runCommand(() => router.push("/advisor"))}>
+            <Zap className="mr-2 h-4 w-4 text-indigo-400" />
+            <span className="font-bold text-indigo-300">AURA // AI Growth Advisor</span>
+            <CommandShortcut>AI</CommandShortcut>
+          </CommandItem>
           <CommandItem onSelect={() => runCommand(() => router.push("/dashboard"))}>
             <LayoutGrid className="mr-2 h-4 w-4 text-indigo-400" />
-            <span>Dashboard // Frameworks & Growth</span>
+            <span>Dashboard // Playbooks & Frameworks</span>
             <CommandShortcut>HQ</CommandShortcut>
+          </CommandItem>
+          <CommandItem onSelect={() => runCommand(() => router.push("/vip/naina"))}>
+            <Crosshair className="mr-2 h-4 w-4 text-pink-400" />
+            <span>VIP PR Influencer Gateway</span>
+            <CommandShortcut>VIP</CommandShortcut>
+          </CommandItem>
+          <CommandItem onSelect={() => runCommand(() => router.push("/niche/tattoo/demo"))}>
+            <Users className="mr-2 h-4 w-4 text-cyan-400" />
+            <span>Growth Engines Simulator</span>
+            <CommandShortcut>SIM</CommandShortcut>
           </CommandItem>
           <CommandItem onSelect={() => runCommand(() => router.push("/"))}>
             <Globe className="mr-2 h-4 w-4 text-emerald-400" />
-            <span>Public Home // Showcase</span>
+            <span>Public Home // AI Drop Hub</span>
           </CommandItem>
         </CommandGroup>
 

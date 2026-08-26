@@ -129,7 +129,22 @@ export const mapsDominatorModules: PlaybookModule[] = [
         points: 100,
         reveal: "Replying to negative reviews shows future customers you care. Example: 'We are sorry your *haircut in Bandra* wasn't up to standard. Please call us...' You just sneaked a massive local SEO keyword into an apology."
       }
-    ]
+    ],
+    executionAction: {
+      id: "action_gm_scrape",
+      actionType: "TRIGGER_GOOGLE_MAPS_SCRAPER",
+      title: "Live Execution: Google Maps Competitor Ingestion",
+      description: "Auto-scan your territory for local businesses ranking #4-#20 with low page speed or missing websites.",
+      buttonLabel: "🚀 Ingest 5 Enriched Leads to Cockpit",
+      badgeLabel: "Live Scraper Hook",
+      targetNiche: "interior_design",
+      targetCity: "South Delhi",
+      targetRoute: "/overseer",
+      actionPayload: {
+        prefilledQuery: "Interior Designer South Delhi",
+        targetTier: "growth_pack",
+      }
+    }
   },
 
   // ==========================================

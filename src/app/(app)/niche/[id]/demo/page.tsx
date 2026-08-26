@@ -1,11 +1,14 @@
 "use client";
 
-import React from "react";
-import { useParams, useRouter } from "next/navigation";
+import React, { Suspense } from "react";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ShieldAlert, Sparkles, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import dynamic from "next/dynamic";
+import { NICHE_DATA } from "@/lib/niche-data";
+import { GrowthEnginesSimulator } from "@/components/demos/GrowthEnginesSimulator";
+import { PersonalizeLeadMagnet } from "@/components/demos/PersonalizeLeadMagnet";
 
 // --- DYNAMIC DEMO REGISTRY (24+ Interactively Rendered Demos) ---
 const DemoRegistry: Record<string, React.ComponentType<any>> = {
@@ -56,15 +59,20 @@ const DemoRegistry: Record<string, React.ComponentType<any>> = {
   "ultimate_scale": dynamic(() => import("@/components/demos/ultimate-scale-demo")),
 };
 
-export default function LiveDemoPage() {
+function DemoContent() {
   const params = useParams();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const id = params?.id as string;
 
+  const brandName = searchParams.get("brand") || searchParams.get("ref") || "";
+  const city = searchParams.get("city") || "";
+
+  const nicheInfo = NICHE_DATA[id] || { label: id?.replace(/_/g, " ") || "Custom Business" };
   const DemoComponent = DemoRegistry[id] || DemoRegistry["tech_saas"];
 
   return (
-    <div className="relative min-h-screen bg-[#08090e] text-slate-100 selection:bg-indigo-600">
+    <div className="relative min-h-screen bg-[#08090e] text-slate-100 selection:bg-indigo-600 pb-28">
       
       {/* 🛠️ GLOBAL DEMO HUD */}
       <div className="fixed top-5 left-1/2 -translate-x-1/2 z-[9999] w-[92%] max-w-3xl">
@@ -72,8 +80,13 @@ export default function LiveDemoPage() {
           <div className="flex items-center gap-3 pl-3">
              <div className="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
              <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
-               {id?.replace(/_/g, " ")} // Live Interactive Preview
+               {brandName ? `${brandName} // ${nicheInfo.label}` : `${nicheInfo.label} // Live Interactive Preview`}
              </span>
+             {city && (
+               <span className="hidden sm:inline-block bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full text-[10px] font-mono">
+                 {city}
+               </span>
+             )}
           </div>
           <div className="flex items-center gap-2">
             <Button 
@@ -97,6 +110,32 @@ export default function LiveDemoPage() {
       <main className="pt-20">
         <DemoComponent />
       </main>
+
+      {/* 🚀 BOTTOM PERSONALIZATION & WHATSAPP CONVERSION LEAD MAGNET */}
+      <section className="max-w-4xl mx-auto px-6 pt-16 pb-8">
+        <PersonalizeLeadMagnet 
+          nicheKey={id} 
+          nicheLabel={nicheInfo.label} 
+          defaultBusinessName={brandName}
+          defaultCity={city}
+        />
+      </section>
+
+      {/* ⚡ FLOATING 5 GROWTH ENGINES SIMULATOR & PUSH NOTIFICATIONS */}
+      <GrowthEnginesSimulator 
+        nicheKey={id} 
+        nicheLabel={nicheInfo.label} 
+        defaultBusinessName={brandName}
+        defaultCity={city}
+      />
     </div>
+  );
+}
+
+export default function LiveDemoPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#08090e] text-white flex items-center justify-center font-mono text-xs">Loading Live Demo...</div>}>
+      <DemoContent />
+    </Suspense>
   );
 }

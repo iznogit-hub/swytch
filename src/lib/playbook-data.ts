@@ -34,11 +34,40 @@ export interface QuizQuestion {
   reveal: string;
 }
 
+export type ExecutionActionType = 
+  | "LAUNCH_SPINTAX_OUTREACH"
+  | "TRIGGER_GOOGLE_MAPS_SCRAPER"
+  | "DEPLOY_LOYALTY_PROGRAM"
+  | "GENERATE_REVIEW_SHIELD"
+  | "LAUNCH_COMMUNITY_RADAR"
+  | "DISPATCH_INFLUENCER_DM"
+  | "AUDIT_PAGESPEED_LEAD";
+
+export interface PlaybookExecutionAction {
+  id: string;
+  actionType: ExecutionActionType;
+  title: string;
+  description: string;
+  buttonLabel: string;
+  badgeLabel?: string;
+  targetNiche?: string;
+  targetCity?: string;
+  targetRoute?: string; // e.g. "/overseer" or "/niche/tattoo/demo"
+  actionPayload: {
+    spintaxTemplate?: string;
+    prefilledQuery?: string;
+    targetTier?: "starter_pack" | "growth_pack" | "scale_pack";
+    growthEngineKey?: "review_shield" | "missed_call" | "loyalty_card" | "referral_engine" | "reactivator";
+    defaultTokens?: Record<string, string>;
+  };
+}
+
 export interface PlaybookModule {
   id: string;
   title: string;
   level: number;
   questions: QuizQuestion[];
+  executionAction?: PlaybookExecutionAction; // 🚀 Live Execution Action Hook
 }
 
 export interface PlaybookMeta {

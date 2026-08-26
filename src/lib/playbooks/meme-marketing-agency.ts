@@ -189,7 +189,20 @@ export const memeMarketingAgencyModules: PlaybookModule[] = [
         points: 100,
         reveal: "Funny is subjective. Retention is math. Ask: 'Will people save this? Tag someone? Watch till end?' Optimize for those = algorithm pushes you to millions."
       }
-    ]
+    ],
+    executionAction: {
+      id: "action_meme_radar_drop",
+      actionType: "LAUNCH_COMMUNITY_RADAR",
+      title: "Live Execution: WhatsApp Community Radar & Viral Value Drop",
+      description: "Dispatch zero-pitch, high-viral meme templates and value drops into 50+ local Telegram & WhatsApp communities.",
+      buttonLabel: "🚀 Launch Community Radar in Cockpit",
+      badgeLabel: "Viral Drop Hook",
+      targetRoute: "/overseer",
+      actionPayload: {
+        growthEngineKey: "referral_engine",
+        targetTier: "growth_pack"
+      }
+    }
   },
 
   // ==========================================

@@ -722,6 +722,37 @@ export default function DashboardPage() {
                                   );
                                 })}
                               </div>
+
+                              {/* 🚀 LIVE PLAYBOOK EXECUTION ACTION HOOK */}
+                              {mod.executionAction && (
+                                <div className="mt-5 p-5 rounded-2xl bg-gradient-to-br from-[#0c1224] to-[#060812] border border-indigo-500/30 space-y-3 shadow-xl">
+                                  <div className="flex justify-between items-start gap-2">
+                                    <div>
+                                      <span className="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
+                                        {mod.executionAction.badgeLabel || "Live Automation Hook"}
+                                      </span>
+                                      <h4 className="text-sm font-extrabold text-white font-display mt-1">
+                                        {mod.executionAction.title}
+                                      </h4>
+                                      <p className="text-xs font-mono text-slate-300 mt-0.5">
+                                        {mod.executionAction.description}
+                                      </p>
+                                    </div>
+                                  </div>
+
+                                  <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/[0.06]">
+                                    <span className="text-[10px] font-mono text-slate-400">
+                                      Targets: <strong className="text-indigo-400">{mod.executionAction.targetNiche || "Local Business"}</strong> • 1-Click Automation
+                                    </span>
+                                    <Link
+                                      href={mod.executionAction.targetRoute || "/overseer"}
+                                      className="h-9 px-4 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 shadow-md cursor-pointer"
+                                    >
+                                      <Zap size={13} /> {mod.executionAction.buttonLabel}
+                                    </Link>
+                                  </div>
+                                </div>
+                              )}
                             </div>
                           ))
                         )}
