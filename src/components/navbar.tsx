@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { 
-  Terminal, ShieldAlert, ChevronRight, Globe 
+  Zap, ShieldAlert, ChevronRight, Globe, Sparkles 
 } from "lucide-react";
 import { useAuth } from "@/lib/context/auth-context";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -39,19 +39,23 @@ export function Navbar() {
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-transparent",
-        scrolled ? "bg-black/80 backdrop-blur-xl border-white/5 py-3 shadow-2xl" : "bg-transparent py-6"
+        scrolled ? "bg-[#050508]/85 backdrop-blur-2xl border-white/[0.08] py-3.5 shadow-2xl shadow-black/50" : "bg-transparent py-6"
       )}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         
         {/* LEFT: LOGO */}
-        <Link href="/" className="flex items-center gap-4 group" onClick={() => play("click")}>
-          <div className="relative flex items-center justify-center w-10 h-10 bg-cyan-950/30 border border-cyan-500/30 rounded-xl group-hover:border-cyan-400 transition-colors shadow-[0_0_15px_rgba(6,182,212,0.1)]">
-             <Terminal size={18} className="text-cyan-500 group-hover:text-cyan-300" />
+        <Link href="/" className="flex items-center gap-3 group" onClick={() => play("click")}>
+          <div className="relative flex items-center justify-center w-10 h-10 bg-[#0c0e14] border border-[#ccff00]/30 rounded-2xl group-hover:border-[#ccff00] transition-all shadow-[0_0_20px_rgba(204,255,0,0.15)] group-hover:scale-105">
+             <Zap size={18} className="text-[#ccff00] group-hover:animate-pulse" />
           </div>
           <div className="flex flex-col">
-             <span className="font-black uppercase tracking-tighter text-white leading-none text-xl">LOYALTIES</span>
-             <span className="font-mono text-[9px] text-cyan-500 tracking-[0.2em] uppercase mt-1 hidden sm:block">Trustless_Marketing</span>
+             <span className="font-display font-extrabold uppercase tracking-tight text-white leading-none text-xl group-hover:text-[#ccff00] transition-colors">
+               EXORRHIZA
+             </span>
+             <span className="font-mono text-[9px] text-[#ccff00] tracking-[0.2em] uppercase mt-1 hidden sm:block font-bold">
+               BY LOYALTIES SPACE
+             </span>
           </div>
         </Link>
 
@@ -67,27 +71,27 @@ export function Navbar() {
                 <div className="flex items-center gap-3">
                    {isAdmin && (
                        <Link href="/overseer">
-                          <Button variant="outline" size="sm" className="hidden sm:flex h-10 border-red-500/50 text-red-500 hover:bg-red-500/10 transition-colors">
+                          <Button variant="outline" size="sm" className="hidden sm:flex h-10 border-rose-500/50 text-rose-400 hover:bg-rose-500/10 transition-colors rounded-full">
                              <ShieldAlert size={14} className="mr-2" /> OVERSEER
                           </Button>
                        </Link>
                    )}
                    <Link href="/dashboard">
-                      <Button className="h-10 px-6 bg-cyan-600 text-black hover:bg-cyan-500 font-bold text-xs uppercase tracking-widest rounded-full transition-all flex items-center gap-2 shadow-[0_0_20px_rgba(8,145,178,0.3)]">
-                         Access_Dashboard <ChevronRight size={14} />
-                      </Button>
+                      <button className="h-10 px-6 bg-[#ccff00] hover:bg-[#d8ff33] text-black font-black text-xs uppercase tracking-wider rounded-full transition-all flex items-center gap-2 shadow-[0_0_25px_rgba(204,255,0,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
+                         Open Cockpit <ChevronRight size={14} />
+                      </button>
                    </Link>
                 </div>
              ) : (
                 <div className="flex items-center gap-4">
-                   <Link href="/auth/login" className="hidden sm:block text-xs font-bold text-neutral-400 hover:text-white uppercase tracking-widest transition-colors">
-                      Login
+                   <Link href="/auth/login" className="hidden sm:block text-xs font-bold text-slate-400 hover:text-white uppercase tracking-widest transition-colors font-mono">
+                      Sign In
                    </Link>
-                   <Link href="/auth/signup">
-                      <Button className="h-10 px-6 bg-white hover:bg-cyan-500 text-black font-black text-xs uppercase tracking-widest rounded-full transition-all flex items-center gap-2 group shadow-[0_0_20px_rgba(255,255,255,0.1)]">
-                         <Globe size={14} className="group-hover:animate-pulse" />
-                         CLAIM FREE SITE
-                      </Button>
+                   <Link href="/dashboard">
+                      <button className="h-10 px-6 bg-[#ccff00] hover:bg-[#d8ff33] text-black font-black text-xs uppercase tracking-wider rounded-full transition-all flex items-center gap-2 group shadow-[0_0_25px_rgba(204,255,0,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
+                         <Sparkles size={14} />
+                         EXPLORE OS
+                      </button>
                    </Link>
                 </div>
              )

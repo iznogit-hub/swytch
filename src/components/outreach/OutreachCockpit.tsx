@@ -374,7 +374,7 @@ export function OutreachCockpit() {
             className={cn(
               "px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer flex items-center gap-1.5",
               subMode === "MAPS_OUTBOUND"
-                ? "bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md"
+                ? "bg-[#ccff00] text-black shadow-md font-black"
                 : "text-slate-400 hover:text-white"
             )}
           >
@@ -385,18 +385,18 @@ export function OutreachCockpit() {
             className={cn(
               "px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer flex items-center gap-1.5",
               subMode === "COMMUNITY_RADAR"
-                ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md"
+                ? "bg-[#ccff00] text-black shadow-md font-black"
                 : "text-slate-400 hover:text-white"
             )}
           >
-            <Radio size={13} className="text-rose-400" /> Inquiry Radar ({radarSignals.length})
+            <Radio size={13} className={subMode === "COMMUNITY_RADAR" ? "text-black" : "text-[#ccff00]"} /> Inquiry Radar ({radarSignals.length})
           </button>
           <button
             onClick={() => setSubMode("VALUE_DROPS")}
             className={cn(
               "px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer flex items-center gap-1.5",
               subMode === "VALUE_DROPS"
-                ? "bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-md"
+                ? "bg-[#ccff00] text-black shadow-md font-black"
                 : "text-slate-400 hover:text-white"
             )}
           >
@@ -407,7 +407,7 @@ export function OutreachCockpit() {
             className={cn(
               "px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer flex items-center gap-1.5",
               subMode === "ANALYTICS"
-                ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md"
+                ? "bg-[#ccff00] text-black shadow-md font-black"
                 : "text-slate-400 hover:text-white"
             )}
           >
@@ -418,11 +418,11 @@ export function OutreachCockpit() {
             className={cn(
               "px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer flex items-center gap-1.5",
               subMode === "VIP_PR_BROADCASTER"
-                ? "bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white shadow-md"
+                ? "bg-[#ccff00] text-black shadow-md font-black"
                 : "text-slate-400 hover:text-white"
             )}
           >
-            <Crown size={13} className="text-amber-400" /> VIP PR Broadcaster
+            <Crown size={13} className={subMode === "VIP_PR_BROADCASTER" ? "text-black" : "text-[#ccff00]"} /> VIP PR Broadcaster
           </button>
         </div>
 
@@ -430,7 +430,7 @@ export function OutreachCockpit() {
           {/* 🚀 1-CLICK SAAS ONBOARDING WIZARD */}
           <Button
             onClick={() => { play("click"); setIsOnboardingOpen(true); }}
-            className="h-10 px-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-xs rounded-2xl flex items-center gap-1.5 cursor-pointer shadow-lg"
+            className="h-10 px-4 bg-[#ccff00] hover:bg-[#d8ff33] text-black font-black text-xs uppercase tracking-wider rounded-2xl flex items-center gap-1.5 cursor-pointer shadow-[0_0_20px_rgba(204,255,0,0.3)] transition-all hover:scale-105"
           >
             <Sparkles size={13} /> 1-Click Launch SaaS Node
           </Button>

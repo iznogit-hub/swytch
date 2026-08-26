@@ -11,27 +11,27 @@ import { RealtimeProvider } from "@/providers/realtime-provider";
 // --- METADATA ---
 export const metadata: Metadata = {
   title: {
-    default: "Loyalties Network | High-Speed Digital Architectures for Indian SMBs",
-    template: "%s | Loyalties Network"
+    default: "Exorrhiza by Loyalties Space | Autonomous Local Business Intelligence OS",
+    template: "%s | Exorrhiza by Loyalties Space"
   },
-  description: "Deploy high-converting custom websites, local SEO dominators, modular UI power-ups, and viral growth playbooks in under 24 hours.",
-  keywords: ["SaaS Builder", "Custom Websites India", "Local Business Growth", "Website Development", "High Performance Web Apps"],
-  authors: [{ name: "Loyalties Network" }],
-  creator: "Loyalties Network",
+  description: "Autonomous lead discovery, diagnostic audits, Spintax outreach, and 5 retention growth engines for high-growth local businesses.",
+  keywords: ["Exorrhiza", "Loyalties Space", "Autonomous Growth OS", "Local Business Intelligence", "High Performance Next.js"],
+  authors: [{ name: "Exorrhiza by Loyalties Space" }],
+  creator: "Exorrhiza",
   metadataBase: new URL("https://loyalties.network"),
   openGraph: {
-    title: "Loyalties Network | Deploy Your Digital Empire",
-    description: "Modular architectures, verified payment gateways, and viral growth protocols for high-growth businesses.",
+    title: "Exorrhiza by Loyalties Space | Autonomous Local Business Intelligence OS",
+    description: "Modular architectures, automated Google Maps audits, Spintax outreach, and VIP PR broadcaster for modern businesses.",
     url: "/",
-    siteName: "Loyalties Network",
+    siteName: "Exorrhiza by Loyalties Space",
     locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Loyalties Network | Fast & Custom Websites",
-    description: "Launch your custom, high-speed website today. Own your brand online.",
-    creator: "@loyalties_net",
+    title: "Exorrhiza | Autonomous Local Business Intelligence OS",
+    description: "Launch your autonomous local growth pipeline with zero cloud costs.",
+    creator: "@exorrhiza_os",
   },
   icons: {
     icon: "/favicon.ico",
@@ -45,7 +45,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#08090e",
+  themeColor: "#050508",
 };
 
 export default function RootLayout({

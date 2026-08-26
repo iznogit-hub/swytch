@@ -201,20 +201,20 @@ export default function AIAdvisorPage() {
         {/* ─── TOP HUD HEADER ─── */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/[0.08] pb-6">
           <div className="flex items-center gap-4">
-            <div className="relative w-14 h-14 rounded-2xl overflow-hidden border-2 border-indigo-500/40 shadow-xl shadow-indigo-500/20 bg-[#0e121b] shrink-0">
+            <div className="relative w-14 h-14 rounded-2xl overflow-hidden border-2 border-[#ccff00]/40 shadow-xl shadow-[#ccff00]/20 bg-[#09090f] shrink-0">
               <Image 
                 src="/avatars/cyber_1.jpg" 
                 alt="AURA AI" 
                 fill 
                 className="object-cover"
               />
-              <div className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-400 border-2 border-[#06080e] rounded-full" />
+              <div className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#ccff00] border-2 border-[#050508] rounded-full" />
             </div>
 
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest">AURA // LOYALTIES AI ARCHITECT</span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold">
+                <span className="text-xs font-mono font-bold text-[#ccff00] uppercase tracking-widest">AURA // EXORRHIZA AI ARCHITECT</span>
+                <span className="px-2 py-0.5 rounded-full bg-[#ccff00]/10 border border-[#ccff00]/25 text-[#ccff00] text-[10px] font-mono font-bold">
                   AUTONOMOUS COPILOT ONLINE
                 </span>
               </div>
@@ -233,7 +233,7 @@ export default function AIAdvisorPage() {
             </Link>
             <Link 
               href="/overseer"
-              className="h-10 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-indigo-500/25 transition-all"
+              className="h-10 px-4 rounded-xl bg-[#ccff00] hover:bg-[#d8ff33] text-black font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-[0_0_20px_rgba(204,255,0,0.3)] transition-all cursor-pointer hover:scale-105"
             >
               <Terminal size={14} /> Overseer Cockpit
             </Link>
@@ -249,8 +249,8 @@ export default function AIAdvisorPage() {
               className={cn(
                 "h-9 px-4 rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all whitespace-nowrap border shrink-0",
                 activeCategory === cat
-                  ? "bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-500/20"
-                  : "bg-[#0e121b] text-slate-400 border-white/[0.08] hover:text-white hover:border-white/20"
+                  ? "bg-[#ccff00] text-black border-[#ccff00] shadow-[0_0_20px_rgba(204,255,0,0.3)] font-black"
+                  : "bg-[#09090f] text-slate-400 border-white/[0.08] hover:text-white hover:border-white/20"
               )}
             >
               {cat.replace("_", " ")}

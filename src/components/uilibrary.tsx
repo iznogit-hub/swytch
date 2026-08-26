@@ -92,14 +92,14 @@ export const UI_COMPONENTS = [
 // ============================================================================
 
 const CyberHeroDemo = () => (
-  <div className="min-h-[70vh] flex flex-col items-center justify-center relative bg-[#08090e] overflow-hidden rounded-3xl p-8 border border-white/10">
-    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.15)_0%,transparent_60%)]" />
+  <div className="min-h-[70vh] flex flex-col items-center justify-center relative bg-[#050508] overflow-hidden rounded-3xl p-8 border border-white/10">
+    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(204,255,0,0.12)_0%,transparent_60%)]" />
     <div className="relative z-10 text-center space-y-6">
-      <div className="inline-flex items-center gap-2 px-4 py-1.5 border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-mono uppercase tracking-widest rounded-full animate-pulse">
+      <div className="inline-flex items-center gap-2 px-4 py-1.5 border border-[#ccff00]/30 bg-[#ccff00]/10 text-[#ccff00] text-xs font-mono uppercase tracking-widest rounded-full animate-pulse font-bold">
         <Zap size={14} /> Production Core Live
       </div>
       <h1 className="text-5xl md:text-7xl font-extrabold text-white font-display tracking-tight">
-        Next Generation <br/> <span className="aurora-accent-text">Architecture.</span>
+        Next Generation <br/> <span className="lime-accent-text">Architecture.</span>
       </h1>
       <p className="text-slate-400 text-sm max-w-md mx-auto">Engineered with Next.js 16, Tailwind CSS v4, and real-time state synchronization.</p>
     </div>
@@ -107,8 +107,8 @@ const CyberHeroDemo = () => (
 );
 
 const UsVsThemDemo = () => (
-  <div className="min-h-[70vh] bg-[#08090e] flex flex-col items-center justify-center p-6 md:p-10 rounded-3xl border border-white/10">
-    <h2 className="text-3xl font-extrabold text-white font-display mb-10">Traditional Agencies vs <span className="text-emerald-400">Loyalties Network</span></h2>
+  <div className="min-h-[70vh] bg-[#050508] flex flex-col items-center justify-center p-6 md:p-10 rounded-3xl border border-white/10">
+    <h2 className="text-3xl font-extrabold text-white font-display mb-10">Traditional Agencies vs <span className="text-[#ccff00]">Exorrhiza OS</span></h2>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl">
       <div className="bg-rose-950/20 border border-rose-500/20 rounded-3xl p-6 space-y-4">
         <h3 className="text-lg font-bold text-rose-400 border-b border-rose-500/20 pb-3 font-display">Generic Agencies</h3>
@@ -118,12 +118,12 @@ const UsVsThemDemo = () => (
           <li className="flex items-center gap-2.5"><XIcon size={16} className="text-rose-500"/> Bloated WordPress themes</li>
         </ul>
       </div>
-      <div className="bg-emerald-950/20 border border-emerald-500/40 rounded-3xl p-6 space-y-4 shadow-xl">
-        <h3 className="text-lg font-bold text-emerald-400 border-b border-emerald-500/20 pb-3 font-display">Loyalties Protocol</h3>
+      <div className="bg-[#ccff00]/10 border border-[#ccff00]/30 rounded-3xl p-6 space-y-4 shadow-xl">
+        <h3 className="text-lg font-bold text-[#ccff00] border-b border-[#ccff00]/20 pb-3 font-display">Exorrhiza OS</h3>
         <ul className="space-y-3 text-xs text-slate-200">
-          <li className="flex items-center gap-2.5"><CheckCircle2 size={16} className="text-emerald-400"/> Instant 24hr Live Turnaround</li>
-          <li className="flex items-center gap-2.5"><CheckCircle2 size={16} className="text-emerald-400"/> Zero Commission Direct UPI</li>
-          <li className="flex items-center gap-2.5"><CheckCircle2 size={16} className="text-emerald-400"/> 100% Owned Next.js Codebase</li>
+          <li className="flex items-center gap-2.5"><CheckCircle2 size={16} className="text-[#ccff00]"/> Instant 24hr Live Turnaround</li>
+          <li className="flex items-center gap-2.5"><CheckCircle2 size={16} className="text-[#ccff00]"/> Zero Commission Direct UPI</li>
+          <li className="flex items-center gap-2.5"><CheckCircle2 size={16} className="text-[#ccff00]"/> 100% Owned Next.js Codebase</li>
         </ul>
       </div>
     </div>
@@ -149,14 +149,14 @@ export default function UILibrary({ onInspect, selectedItemId }: UILibraryProps)
     const comp = UI_COMPONENTS.find(c => c.id === activeDemo);
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center glass-card p-10 rounded-3xl border border-white/10 text-center space-y-6">
-        <div className="w-20 h-20 rounded-3xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+        <div className="w-20 h-20 rounded-3xl bg-[#ccff00]/10 border border-[#ccff00]/30 flex items-center justify-center text-[#ccff00]">
           <Component size={36} />
         </div>
         <div>
           <h2 className="text-3xl font-extrabold text-white font-display">{comp?.name}</h2>
           <p className="text-xs text-slate-400 mt-1">{comp?.desc}</p>
         </div>
-        <div className="bg-[#050609] p-6 rounded-2xl border border-white/10 max-w-lg w-full text-left font-mono text-xs text-indigo-300">
+        <div className="bg-[#050508] p-6 rounded-2xl border border-white/10 max-w-lg w-full text-left font-mono text-xs text-[#ccff00]">
           {`// ⚡ ${comp?.name} (React 19 / Tailwind v4)\n<div className="p-6 glass-card rounded-2xl">\n  <h3 className="font-bold text-white">${comp?.name}</h3>\n</div>`}
         </div>
       </div>
@@ -171,14 +171,14 @@ export default function UILibrary({ onInspect, selectedItemId }: UILibraryProps)
         <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[600] w-[90%] max-w-3xl">
           <div className="glass-panel border border-white/10 p-3 rounded-2xl flex items-center justify-between shadow-2xl">
             <div className="flex items-center gap-3 pl-4">
-               <div className="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-pulse" />
+               <div className="w-2.5 h-2.5 bg-[#ccff00] rounded-full animate-pulse" />
                <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">{compData?.name} // Live Rendering</span>
             </div>
             <div className="flex gap-2">
               <Button onClick={() => setActiveDemo(null)} variant="ghost" className="h-10 text-xs font-bold text-slate-400 hover:text-white rounded-xl">
                 <ArrowLeft size={14} className="mr-2" /> Exit
               </Button>
-              <Button onClick={() => { setActiveDemo(null); onInspect(activeDemo); }} className="h-10 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold text-xs rounded-xl shadow-lg px-6">
+              <Button onClick={() => { setActiveDemo(null); onInspect(activeDemo); }} className="h-10 bg-[#ccff00] hover:bg-[#d8ff33] text-black font-black text-xs uppercase tracking-wider rounded-xl shadow-[0_0_20px_rgba(204,255,0,0.3)] px-6 cursor-pointer">
                 Inspect Code — ₹{compData?.price} <ArrowRight size={14} className="ml-2" />
               </Button>
             </div>
@@ -198,11 +198,11 @@ export default function UILibrary({ onInspect, selectedItemId }: UILibraryProps)
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 gap-4 border-b border-white/[0.08] pb-6">
         <div className="space-y-1">
           <h1 className="text-3xl md:text-5xl font-extrabold text-white font-display flex items-center gap-3">
-            UI Library <Component className="text-indigo-400" size={36} />
+            UI Library <Component className="text-[#ccff00]" size={36} />
           </h1>
           <p className="text-xs font-medium text-slate-400">Standalone interactive power-ups and components ready to drop into your website.</p>
         </div>
-        <div className="text-xs font-semibold bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 px-4 py-2 rounded-full font-mono">
+        <div className="text-xs font-bold bg-[#ccff00]/10 border border-[#ccff00]/25 text-[#ccff00] px-4 py-2 rounded-full font-mono">
           {UI_COMPONENTS.length} Components Available
         </div>
       </div>
@@ -214,7 +214,7 @@ export default function UILibrary({ onInspect, selectedItemId }: UILibraryProps)
             onClick={(e) => { e.stopPropagation(); onInspect(comp.id); }} 
             className={cn(
               "glass-card p-4 rounded-3xl cursor-pointer group border transition-all duration-300 hover:-translate-y-1 flex flex-col shadow-xl", 
-              selectedItemId === comp.id ? "border-indigo-500 shadow-indigo-500/20" : "border-white/[0.08] hover:border-indigo-500/40"
+              selectedItemId === comp.id ? "border-[#ccff00] shadow-[0_0_20px_rgba(204,255,0,0.2)]" : "border-white/[0.08] hover:border-[#ccff00]/40"
             )}
           >
             <div className="relative aspect-[4/3] mb-3 rounded-2xl overflow-hidden bg-slate-900 border border-white/10 shrink-0">
@@ -222,8 +222,8 @@ export default function UILibrary({ onInspect, selectedItemId }: UILibraryProps)
               
               {/* PREVIEW BUTTON OVERLAY */}
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10 bg-black/40 backdrop-blur-xs">
-                <button onClick={(e) => { e.stopPropagation(); setActiveDemo(comp.id); }} className="px-4 py-2 rounded-full flex items-center justify-center bg-indigo-600 text-white hover:bg-indigo-500 transition-colors shadow-lg font-bold text-xs gap-1.5" title="Live Preview">
-                  <Play size={12} className="fill-white" /> Preview
+                <button onClick={(e) => { e.stopPropagation(); setActiveDemo(comp.id); }} className="px-4 py-2 rounded-full flex items-center justify-center bg-[#ccff00] text-black hover:bg-[#d8ff33] transition-colors shadow-lg font-black text-xs gap-1.5" title="Live Preview">
+                  <Play size={12} className="fill-black" /> Preview
                 </button>
               </div>
             </div>
@@ -233,7 +233,7 @@ export default function UILibrary({ onInspect, selectedItemId }: UILibraryProps)
                <div className="text-xs text-slate-400 font-mono mb-3 truncate">{comp.category}</div>
                
                <div className="flex items-center justify-between mt-auto pt-3 border-t border-white/[0.08]">
-                 <span className="text-xs font-mono font-semibold text-emerald-400 flex items-center gap-1"><CheckCircle2 size={12}/> Included</span>
+                 <span className="text-xs font-mono font-semibold text-[#ccff00] flex items-center gap-1"><CheckCircle2 size={12}/> Included</span>
                  <span className="text-sm font-bold text-white font-display">+₹{comp.price}</span>
                </div>
             </div>

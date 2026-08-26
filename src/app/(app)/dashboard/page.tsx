@@ -276,17 +276,17 @@ export default function DashboardPage() {
           {/* Logo & Identity */}
           <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
-                <Sparkles size={20} />
+              <div className="w-10 h-10 rounded-2xl bg-[#0c0e14] border border-[#ccff00]/30 flex items-center justify-center text-[#ccff00] shadow-[0_0_15px_rgba(204,255,0,0.15)] group-hover:scale-105 transition-transform">
+                <Zap size={20} />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-lg text-white tracking-tight font-display">LOYALTIES</span>
-                  <span className="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
-                    PORTAL-Z
+                  <span className="font-extrabold text-lg text-white tracking-tight font-display group-hover:text-[#ccff00] transition-colors">EXORRHIZA</span>
+                  <span className="bg-[#ccff00]/15 text-[#ccff00] border border-[#ccff00]/30 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
+                    OS v3.2
                   </span>
                 </div>
-                <p className="text-[10px] font-mono text-slate-400">Empire Command Center</p>
+                <p className="text-[10px] font-mono text-slate-400">by Loyalties Space • Local Intel Engine</p>
               </div>
             </Link>
           </div>
@@ -295,12 +295,12 @@ export default function DashboardPage() {
           <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
             {/* Level Badge */}
             <div className="glass-card px-3.5 py-1.5 rounded-2xl flex items-center gap-2.5 border border-white/10 shadow-sm">
-              <div className="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-mono font-bold text-xs">
+              <div className="w-6 h-6 rounded-lg bg-[#ccff00]/15 text-[#ccff00] flex items-center justify-center font-mono font-bold text-xs">
                 <Crown size={14} />
               </div>
               <div>
                 <span className="text-[10px] font-mono uppercase text-slate-400 block leading-none">Rank</span>
-                <span className="text-xs font-extrabold font-display text-white">LVL {userLevel} Architect</span>
+                <span className="text-xs font-extrabold font-display text-white">LVL {userLevel} Commander</span>
               </div>
             </div>
 
@@ -309,11 +309,11 @@ export default function DashboardPage() {
               <div className="w-32 hidden sm:block">
                 <div className="flex justify-between text-[9px] font-mono text-slate-400 mb-1">
                   <span>EXP</span>
-                  <span className="text-indigo-300 font-bold">{xpInCurrentLevel} / 500 XP</span>
+                  <span className="text-[#ccff00] font-bold">{xpInCurrentLevel} / 500 XP</span>
                 </div>
                 <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden border border-white/10">
                   <div 
-                    className="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 rounded-full transition-all duration-500" 
+                    className="h-full bg-gradient-to-r from-[#ccff00] to-emerald-400 rounded-full transition-all duration-500" 
                     style={{ width: `${xpProgressPercent}%` }}
                   />
                 </div>
@@ -330,16 +330,16 @@ export default function DashboardPage() {
                 href={deployment?.vercelUrl} 
                 target="_blank" 
                 rel="noreferrer"
-                className="px-3.5 py-1.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold flex items-center gap-1.5 hover:bg-emerald-500/20 transition-colors shadow-sm"
+                className="px-3.5 py-1.5 rounded-2xl bg-[#ccff00]/10 border border-[#ccff00]/30 text-[#ccff00] text-xs font-mono font-bold flex items-center gap-1.5 hover:bg-[#ccff00]/20 transition-colors shadow-sm"
               >
-                <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <div className="w-2 h-2 rounded-full bg-[#ccff00] animate-pulse" />
                 <span>LIVE NODE</span>
                 <ExternalLink size={12} />
               </a>
             ) : (
               <button 
                 onClick={() => { play("click"); setActiveTab("PROJECTS"); }}
-                className="px-3.5 py-1.5 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-mono font-bold flex items-center gap-1.5 hover:bg-indigo-500/20 transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 rounded-2xl bg-white/[0.04] border border-white/10 text-slate-300 text-xs font-mono font-bold flex items-center gap-1.5 hover:bg-white/[0.08] transition-colors cursor-pointer"
               >
                 <HardDrive size={13} />
                 <span>{ownedTemplates.length > 0 ? "BUILD IN QUEUE" : "SELECT NODE"}</span>
@@ -371,7 +371,7 @@ export default function DashboardPage() {
                 onClick={() => { play("hover"); setActiveTab("HOME"); }}
                 className={cn(
                   "w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl font-bold text-xs transition-all cursor-pointer",
-                  activeTab === "HOME" ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/20" : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
+                  activeTab === "HOME" ? "bg-[#ccff00] text-black shadow-lg shadow-[#ccff00]/20 font-black" : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
                 )}
               >
                 <Globe size={18} />
@@ -382,7 +382,7 @@ export default function DashboardPage() {
                 onClick={() => { play("hover"); setActiveTab("COMPONENTS"); }}
                 className={cn(
                   "w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl font-bold text-xs transition-all cursor-pointer",
-                  activeTab === "COMPONENTS" ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/20" : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
+                  activeTab === "COMPONENTS" ? "bg-[#ccff00] text-black shadow-lg shadow-[#ccff00]/20 font-black" : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
                 )}
               >
                 <Layers size={18} />
@@ -393,7 +393,7 @@ export default function DashboardPage() {
                 onClick={() => { play("hover"); setActiveTab("PLAYBOOKS"); }}
                 className={cn(
                   "w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl font-bold text-xs transition-all cursor-pointer",
-                  activeTab === "PLAYBOOKS" ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/20" : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
+                  activeTab === "PLAYBOOKS" ? "bg-[#ccff00] text-black shadow-lg shadow-[#ccff00]/20 font-black" : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
                 )}
               >
                 <BookOpen size={18} />
@@ -408,13 +408,13 @@ export default function DashboardPage() {
                 onClick={() => { play("hover"); setActiveTab("PROJECTS"); }}
                 className={cn(
                   "w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl font-bold text-xs transition-all cursor-pointer",
-                  activeTab === "PROJECTS" ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/20" : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
+                  activeTab === "PROJECTS" ? "bg-[#ccff00] text-black shadow-lg shadow-[#ccff00]/20 font-black" : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
                 )}
               >
                 <HardDrive size={18} />
                 <span className="hidden lg:block font-display">My Projects</span>
                 {ownedTemplates.length > 0 && (
-                  <span className="hidden lg:inline-block ml-auto bg-emerald-400/20 text-emerald-300 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
+                  <span className="hidden lg:inline-block ml-auto bg-black/30 text-black px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
                     {ownedTemplates.length}
                   </span>
                 )}
@@ -424,12 +424,12 @@ export default function DashboardPage() {
                 onClick={() => { play("hover"); setActiveTab("ADVISOR"); }}
                 className={cn(
                   "w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl font-bold text-xs transition-all cursor-pointer",
-                  activeTab === "ADVISOR" ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/20" : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
+                  activeTab === "ADVISOR" ? "bg-[#ccff00] text-black shadow-lg shadow-[#ccff00]/20 font-black" : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
                 )}
               >
-                <Bot size={18} className="text-indigo-400" />
+                <Bot size={18} />
                 <span className="hidden lg:block font-display">AURA AI Advisor</span>
-                <span className="hidden lg:inline-block ml-auto bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-1.5 py-0.5 rounded-full text-[9px] font-mono font-bold">
+                <span className="hidden lg:inline-block ml-auto bg-[#ccff00]/20 text-[#ccff00] border border-[#ccff00]/30 px-1.5 py-0.5 rounded-full text-[9px] font-mono font-bold">
                   AI
                 </span>
               </button>
@@ -438,7 +438,7 @@ export default function DashboardPage() {
                 onClick={() => { play("hover"); setActiveTab("SETTINGS"); }}
                 className={cn(
                   "w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl font-bold text-xs transition-all cursor-pointer",
-                  activeTab === "SETTINGS" ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/20" : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
+                  activeTab === "SETTINGS" ? "bg-[#ccff00] text-black shadow-lg shadow-[#ccff00]/20 font-black" : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
                 )}
               >
                 <Settings size={18} />
