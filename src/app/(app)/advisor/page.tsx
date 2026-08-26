@@ -285,19 +285,19 @@ export default function AIAdvisorPage() {
                       className={cn(
                         "w-full text-left p-3.5 rounded-2xl border transition-all flex items-center justify-between group",
                         isSelected
-                          ? "bg-indigo-600/15 border-indigo-500 text-white shadow-lg shadow-indigo-500/10"
+                          ? "bg-[#bbf246]/15 border-[#bbf246] text-white shadow-lg shadow-[#bbf246]/10"
                           : "bg-[#050609] border-white/[0.06] text-slate-400 hover:text-slate-200 hover:border-white/20"
                       )}
                     >
                       <div className="space-y-1 pr-2">
-                        <span className="text-[10px] font-mono font-bold text-indigo-400 uppercase block">
+                        <span className="text-[10px] font-mono font-bold text-[#bbf246] uppercase block">
                           {t.categoryLabel}
                         </span>
-                        <h4 className="text-xs font-bold font-display group-hover:text-indigo-300 transition-colors">
+                        <h4 className="text-xs font-bold font-display group-hover:text-[#bbf246] transition-colors">
                           {t.promptChip}
                         </h4>
                       </div>
-                      <ChevronRight size={14} className={cn("shrink-0 transition-transform", isSelected ? "text-indigo-400 translate-x-1" : "text-slate-600")} />
+                      <ChevronRight size={14} className={cn("shrink-0 transition-transform", isSelected ? "text-[#bbf246] translate-x-1" : "text-slate-600")} />
                     </button>
                   );
                 })}
@@ -308,12 +308,12 @@ export default function AIAdvisorPage() {
             <div className="p-5 rounded-3xl bg-[#0e121b] border border-white/[0.08] space-y-4 shadow-xl">
               <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
                 <div className="flex items-center gap-2">
-                  <Cpu size={14} className="text-emerald-400" />
+                  <Cpu size={14} className="text-[#bbf246]" />
                   <span className="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider">
                     System State & Telemetry
                   </span>
                 </div>
-                <span className="text-[10px] font-mono text-emerald-400 font-bold">ARMED</span>
+                <span className="text-[10px] font-mono text-[#bbf246] font-bold">ARMED</span>
               </div>
 
               <div className="space-y-2.5">
@@ -326,10 +326,10 @@ export default function AIAdvisorPage() {
                 ].map((item, i) => (
                   <div key={i} className="flex items-center justify-between p-2.5 rounded-xl bg-[#050609] border border-white/[0.04] text-xs">
                     <div className="flex items-center gap-2">
-                      <CheckCircle2 size={14} className="text-emerald-400" />
+                      <CheckCircle2 size={14} className="text-[#bbf246]" />
                       <span className="text-slate-300 font-sans text-xs">{item.label}</span>
                     </div>
-                    <span className="text-[10px] font-mono text-emerald-400/80">{item.status}</span>
+                    <span className="text-[10px] font-mono text-[#bbf246]/80">{item.status}</span>
                   </div>
                 ))}
               </div>
@@ -345,7 +345,7 @@ export default function AIAdvisorPage() {
               {/* Header Badge */}
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-white/[0.08] pb-4">
                 <div>
-                  <span className="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest">
+                  <span className="text-xs font-mono font-bold text-[#bbf246] uppercase tracking-widest">
                     {selectedTopic.categoryLabel} // ADVISOR INTELLIGENCE
                   </span>
                   <h2 className="text-2xl font-extrabold text-white font-display mt-0.5">
@@ -356,7 +356,7 @@ export default function AIAdvisorPage() {
                 {selectedTopic.toolActionLink && (
                   <Link
                     href={selectedTopic.toolActionLink.href}
-                    className="h-9 px-4 bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-500/30 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all shadow-lg"
+                    className="h-9 px-4 bg-[#bbf246]/15 hover:bg-[#bbf246] text-[#bbf246] hover:text-slate-950 border border-[#bbf246]/30 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all shadow-lg"
                   >
                     <span>{selectedTopic.toolActionLink.label}</span>
                     <ArrowUpRight size={14} />
@@ -382,7 +382,7 @@ export default function AIAdvisorPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {selectedTopic.actionSteps.map((step, idx) => (
                     <div key={idx} className="p-3.5 rounded-2xl bg-[#050609] border border-white/[0.06] flex items-start gap-3">
-                      <div className="w-5 h-5 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-xs font-mono font-bold shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-lg bg-[#bbf246]/15 border border-[#bbf246]/30 flex items-center justify-center text-[#bbf246] text-xs font-mono font-bold shrink-0 mt-0.5">
                         {idx + 1}
                       </div>
                       <p className="text-xs text-slate-300 font-sans leading-relaxed">{step}</p>
@@ -395,12 +395,12 @@ export default function AIAdvisorPage() {
               {selectedTopic.copySnippet && (
                 <div className="space-y-2 pt-2">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-mono font-bold text-indigo-400 uppercase tracking-wider">
+                    <span className="text-xs font-mono font-bold text-[#bbf246] uppercase tracking-wider">
                       Ready-to-Deploy Pitch / Script
                     </span>
                     <button
                       onClick={() => handleCopySnippet(selectedTopic.copySnippet!)}
-                      className="text-xs font-mono text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition-colors"
+                      className="text-xs font-mono text-[#bbf246] hover:text-[#a3c46b] flex items-center gap-1 transition-colors"
                     >
                       {copied ? <CheckCheck size={13} /> : <Copy size={13} />}
                       <span>{copied ? "Copied" : "Copy Script"}</span>
@@ -424,14 +424,14 @@ export default function AIAdvisorPage() {
                   {selectedTopic.toolActionLink ? (
                     <Link
                       href={selectedTopic.toolActionLink.href}
-                      className="w-full sm:w-auto h-11 px-6 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/25 transition-all"
+                      className="w-full sm:w-auto h-11 px-6 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-[#bbf246]/20 transition-all hover:scale-105 active:scale-95"
                     >
                       Execute Workflow <ArrowRight size={15} />
                     </Link>
                   ) : (
                     <Link
                       href="/overseer"
-                      className="w-full sm:w-auto h-11 px-6 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/25 transition-all"
+                      className="w-full sm:w-auto h-11 px-6 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-[#bbf246]/20 transition-all hover:scale-105 active:scale-95"
                     >
                       Open Overseer <ArrowRight size={15} />
                     </Link>

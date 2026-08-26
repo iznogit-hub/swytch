@@ -36,8 +36,8 @@ export default function PlayerStatusCard({ userData, className }: { userData: an
 
          {/* Tier Badge */}
          <div className="absolute top-3 right-3 z-30">
-            <div className="flex items-center gap-1.5 bg-black/80 backdrop-blur-md px-3 py-1 border border-indigo-500/30 rounded-full shadow-lg">
-               <Crown size={12} className="text-amber-400" />
+            <div className="flex items-center gap-1.5 bg-black/80 backdrop-blur-md px-3 py-1 border border-[#bbf246]/30 rounded-full shadow-lg">
+               <Crown size={12} className="text-[#bbf246]" />
                <span className="text-[10px] text-white font-mono font-bold uppercase tracking-wider">{tier}</span>
             </div>
          </div>
@@ -54,8 +54,8 @@ export default function PlayerStatusCard({ userData, className }: { userData: an
             </div>
             <div className="text-right">
                <p className="text-[10px] text-slate-400 font-mono uppercase tracking-wider mb-0.5">Loyalty PTS</p>
-               <p className="text-lg font-bold text-emerald-400 font-mono leading-none tracking-tight flex items-center justify-end gap-1">
-                 <Coins size={15} className="text-emerald-400" />
+               <p className="text-lg font-bold text-[#bbf246] font-mono leading-none tracking-tight flex items-center justify-end gap-1">
+                 <Coins size={15} className="text-[#bbf246]" />
                  {credits.toLocaleString()}
                </p>
             </div>
@@ -63,10 +63,10 @@ export default function PlayerStatusCard({ userData, className }: { userData: an
 
          {/* Website Status Bar */}
          <div className="w-full h-1.5 bg-white/5 relative overflow-hidden mt-3 rounded-full border border-white/5">
-            <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-emerald-400 w-[100%]" />
+            <div className="absolute inset-0 bg-[#bbf246] w-[100%] shadow-[0_0_10px_rgba(187,242,70,0.5)]" />
          </div>
          <div className="flex justify-between mt-2.5">
-             <span className="text-[10px] font-mono font-semibold text-emerald-400 flex items-center gap-1 uppercase">
+             <span className="text-[10px] font-mono font-semibold text-[#bbf246] flex items-center gap-1 uppercase">
                 <Globe size={10} /> Active Network
              </span>
              <span className="text-[10px] font-mono text-slate-400 uppercase">

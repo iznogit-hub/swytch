@@ -480,11 +480,11 @@ export default function DashboardPage() {
                   {/* Header Banner */}
                   <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-white/[0.08] pb-6">
                     <div className="space-y-2">
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-[10px] font-mono uppercase tracking-widest font-bold">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#bbf246]/10 border border-[#bbf246]/30 text-[#bbf246] text-[10px] font-mono uppercase tracking-widest font-bold">
                         <Sparkles size={12} /> Instant Deployment Protocol
                       </div>
                       <h1 className="text-3xl md:text-5xl font-extrabold text-white font-display tracking-tight">
-                        Industry <span className="aurora-accent-text">Frameworks</span>
+                        Industry <span className="lime-accent-text">Frameworks</span>
                       </h1>
                       <p className="text-xs font-medium text-slate-400 max-w-2xl">
                         Production-engineered Next.js 16 architectures built for speed, direct UPI payments, and high-ticket customer acquisition.
@@ -499,7 +499,7 @@ export default function DashboardPage() {
                           value={nicheSearch}
                           onChange={(e) => setNicheSearch(e.target.value)}
                           placeholder="Search 26+ frameworks..." 
-                          className="pl-10 h-11 bg-[#050609] border-white/10 text-white font-mono text-xs rounded-xl focus:border-indigo-500"
+                          className="pl-10 h-11 bg-[#050609] border-white/10 text-white font-mono text-xs rounded-xl focus:border-[#bbf246]"
                         />
                       </div>
                     </div>
@@ -514,14 +514,14 @@ export default function DashboardPage() {
                       {Object.entries(MARKETING_PACKAGES).map(([pkgId, pkg]) => (
                         <div 
                           key={pkgId} 
-                          className="glass-card p-6 rounded-3xl border border-white/[0.08] flex flex-col justify-between hover:border-indigo-500/40 transition-all group shadow-xl"
+                          className="glass-card p-6 rounded-3xl border border-white/[0.08] flex flex-col justify-between hover:border-[#bbf246]/40 transition-all group shadow-xl"
                         >
                           <div className="space-y-4">
                             <div className="flex justify-between items-start">
-                              <div className="w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-indigo-400">
+                              <div className="w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#bbf246]">
                                 <pkg.icon size={22} />
                               </div>
-                              <span className="text-xs font-bold font-mono px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-emerald-400">
+                              <span className="text-xs font-bold font-mono px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[#bbf246]">
                                 {pkg.category}
                               </span>
                             </div>
@@ -532,7 +532,7 @@ export default function DashboardPage() {
                             <div className="space-y-2 pt-2 border-t border-white/[0.06]">
                               {pkg.features.slice(0, 3).map((f: string, i: number) => (
                                 <div key={i} className="flex items-center gap-2 text-xs text-slate-300 font-mono">
-                                  <CheckCircle2 size={13} className="text-emerald-400 shrink-0" />
+                                  <CheckCircle2 size={13} className="text-[#bbf246] shrink-0" />
                                   <span className="truncate">{f}</span>
                                 </div>
                               ))}
@@ -556,7 +556,7 @@ export default function DashboardPage() {
                                 features: pkg.features,
                                 type: "MARKETING"
                               })}
-                              className="flex-1 h-10 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg cursor-pointer"
+                              className="flex-1 h-10 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black tracking-wider text-xs uppercase rounded-xl shadow-[0_0_20px_rgba(187,242,70,0.3)] cursor-pointer transition-all hover:scale-105 active:scale-95"
                             >
                               Unlock Package
                             </Button>
@@ -567,17 +567,17 @@ export default function DashboardPage() {
                   </div>
 
                   {/* 👑 VIP NETWORK & INFLUENCER PR BROADCASTER QUICK ACTION CARD */}
-                  <div className="p-6 md:p-8 rounded-3xl bg-gradient-to-br from-pink-950/40 via-[#0e121b] to-purple-950/30 border-2 border-pink-500/30 shadow-2xl shadow-purple-500/10 space-y-6 relative overflow-hidden group">
-                    <div className="absolute -top-12 -right-12 w-36 h-36 bg-pink-500/15 rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />
+                  <div className="p-6 md:p-8 rounded-3xl bg-gradient-to-br from-[#121808]/50 via-[#0e121b] to-[#090b0e] border-2 border-[#bbf246]/30 shadow-2xl shadow-[#bbf246]/5 space-y-6 relative overflow-hidden group">
+                    <div className="absolute -top-12 -right-12 w-36 h-36 bg-[#bbf246]/10 rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />
 
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-white/[0.08] pb-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-pink-500/30">
+                        <div className="w-10 h-10 rounded-2xl bg-[#bbf246]/15 border border-[#bbf246]/30 flex items-center justify-center text-[#bbf246] shadow-lg shadow-[#bbf246]/20">
                           <Crown size={20} />
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-mono font-bold text-pink-400 uppercase tracking-widest">Inbound PR Growth Multiplier</span>
+                            <span className="text-xs font-mono font-bold text-[#bbf246] uppercase tracking-widest">Inbound PR Growth Multiplier</span>
                             <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
                               LIVE ROUTE
                             </span>
@@ -589,13 +589,13 @@ export default function DashboardPage() {
                       <div className="flex items-center gap-2">
                         <Link
                           href="/vip/naina"
-                          className="h-9 px-4 rounded-xl bg-white/[0.06] hover:bg-white/10 text-pink-300 font-bold text-xs flex items-center gap-1.5 border border-pink-500/30 transition-all"
+                          className="h-9 px-4 rounded-xl bg-white/[0.06] hover:bg-white/10 text-slate-200 hover:text-white font-bold text-xs flex items-center gap-1.5 border border-white/10 transition-all"
                         >
                           <ExternalLink size={13} /> View /vip/naina
                         </Link>
                         <Link
                           href="/overseer"
-                          className="h-9 px-5 bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 hover:from-pink-600 hover:to-indigo-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center gap-1.5 shadow-lg shadow-pink-500/20 transition-all cursor-pointer"
+                          className="h-9 px-5 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl flex items-center gap-1.5 shadow-lg shadow-[#bbf246]/20 transition-all cursor-pointer hover:scale-105 active:scale-95"
                         >
                           <Zap size={13} /> Launch Broadcaster
                         </Link>
@@ -854,7 +854,7 @@ export default function DashboardPage() {
                                     features: niche.features,
                                     type: "NICHE"
                                   })}
-                                  className="flex-1 h-10 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg cursor-pointer"
+                                  className="flex-1 h-10 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black tracking-wider text-xs uppercase rounded-xl shadow-[0_0_20px_rgba(187,242,70,0.3)] cursor-pointer transition-all hover:scale-105 active:scale-95"
                                 >
                                   Unlock & Build
                                 </Button>
@@ -980,20 +980,20 @@ export default function DashboardPage() {
 
                               {/* 🚀 LIVE PLAYBOOK EXECUTION ACTION HOOK */}
                               {mod.executionAction && (
-                                <div className="mt-6 p-6 rounded-3xl bg-gradient-to-br from-indigo-950/40 via-[#0e121b] to-purple-950/30 border-2 border-indigo-500/40 space-y-4 shadow-2xl shadow-indigo-500/10 relative overflow-hidden group">
-                                  <div className="absolute -top-10 -right-10 w-28 h-28 bg-indigo-500/20 rounded-full blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
+                                <div className="mt-6 p-6 rounded-3xl bg-gradient-to-br from-[#121808]/50 via-[#0e121b] to-[#090b0e] border-2 border-[#bbf246]/30 space-y-4 shadow-2xl shadow-[#bbf246]/5 relative overflow-hidden group">
+                                  <div className="absolute -top-10 -right-10 w-28 h-28 bg-[#bbf246]/10 rounded-full blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
 
                                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                                     <div className="flex items-center gap-2">
-                                      <span className="bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                                      <span className="bg-[#bbf246]/15 text-[#bbf246] border border-[#bbf246]/40 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-[#bbf246] animate-pulse" />
                                         {mod.executionAction.badgeLabel || "1-Click Automation Hook"}
                                       </span>
                                       <span className="text-[10px] font-mono text-slate-400">
                                         Target: <strong className="text-white">{mod.executionAction.targetNiche || "Local Business"}</strong>
                                       </span>
                                     </div>
-                                    <span className="text-[10px] font-mono text-emerald-400 font-bold">READY TO TRIGGER</span>
+                                    <span className="text-[10px] font-mono text-[#bbf246] font-bold">READY TO TRIGGER</span>
                                   </div>
 
                                   <div>
@@ -1007,11 +1007,11 @@ export default function DashboardPage() {
 
                                   <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/[0.08]">
                                     <span className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
-                                      <Cpu size={13} className="text-indigo-400" /> Direct pipeline integration • Zero manual steps
+                                      <Cpu size={13} className="text-[#bbf246]" /> Direct pipeline integration • Zero manual steps
                                     </span>
                                     <Link
                                       href={mod.executionAction.targetRoute || "/overseer"}
-                                      className="h-11 px-6 bg-gradient-to-r from-indigo-500 via-indigo-600 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 shadow-xl shadow-indigo-500/30 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                                      className="h-11 px-6 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 shadow-xl shadow-[#bbf246]/20 hover:scale-105 active:scale-95 transition-all cursor-pointer"
                                     >
                                       <Zap size={15} /> {mod.executionAction.buttonLabel} <ArrowRight size={14} />
                                     </Link>
@@ -1106,7 +1106,7 @@ export default function DashboardPage() {
                               <div className="p-5 pt-0">
                                 <Button 
                                   onClick={() => { play("click"); setReadingPlaybookId(pb.id); }}
-                                  className="w-full h-10 bg-white/[0.06] hover:bg-gradient-to-r hover:from-indigo-500 hover:to-purple-600 text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                                  className="w-full h-10 bg-white/[0.06] hover:bg-[#bbf246] text-white hover:text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm hover:shadow-[0_0_20px_rgba(187,242,70,0.3)]"
                                 >
                                   <BookOpen size={14} /> Open Curriculum (+50 XP)
                                 </Button>
@@ -1219,14 +1219,14 @@ export default function DashboardPage() {
                   </div>
 
                   {/* 👑 VIP NETWORK & INFLUENCER PR BROADCASTER CARD */}
-                  <div className="p-6 rounded-3xl bg-gradient-to-br from-pink-950/30 via-[#0e121b] to-purple-950/20 border border-pink-500/30 shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                  <div className="p-6 rounded-3xl bg-gradient-to-br from-[#121808]/40 via-[#0e121b] to-[#090b0e] border border-[#bbf246]/30 shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400">
+                      <div className="w-10 h-10 rounded-2xl bg-[#bbf246]/15 border border-[#bbf246]/30 flex items-center justify-center text-[#bbf246]">
                         <Crown size={18} />
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-mono font-bold text-pink-400 uppercase">PR Event Multiplier</span>
+                          <span className="text-[10px] font-mono font-bold text-[#bbf246] uppercase">PR Event Multiplier</span>
                           <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.2 rounded-full text-[9px] font-mono font-bold">
                             SAFE DISPATCH
                           </span>
@@ -1238,13 +1238,13 @@ export default function DashboardPage() {
                     <div className="flex items-center gap-2 w-full sm:w-auto">
                       <Link
                         href="/vip/naina"
-                        className="flex-1 sm:flex-initial h-9 px-4 rounded-xl bg-white/[0.06] hover:bg-white/10 text-pink-300 font-bold text-xs flex items-center justify-center gap-1.5 border border-pink-500/30 transition-all"
+                        className="flex-1 sm:flex-initial h-9 px-4 rounded-xl bg-white/[0.06] hover:bg-white/10 text-slate-200 hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 border border-white/10 transition-all"
                       >
                         <ExternalLink size={13} /> View Landing
                       </Link>
                       <Link
                         href="/overseer"
-                        className="flex-1 sm:flex-initial h-9 px-4 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 shadow-md transition-all cursor-pointer"
+                        className="flex-1 sm:flex-initial h-9 px-4 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 shadow-md transition-all cursor-pointer hover:scale-105 active:scale-95"
                       >
                         <Zap size={13} /> Open Cockpit
                       </Link>
@@ -1260,11 +1260,11 @@ export default function DashboardPage() {
                         return (
                           <div key={tId} className="glass-card p-5 rounded-3xl border border-white/10 space-y-4">
                             <div>
-                              <span className="text-[10px] font-mono text-indigo-400 uppercase tracking-wider font-bold">Website Framework</span>
+                              <span className="text-[10px] font-mono text-[#bbf246] uppercase tracking-wider font-bold">Website Framework</span>
                               <h4 className="text-lg font-bold text-white font-display mt-0.5">{n.label}</h4>
                             </div>
                             <div className="flex gap-2">
-                              <Link href={`/niche/${tId}`} className="flex-1 h-9 bg-white/[0.08] hover:bg-white text-slate-200 hover:text-slate-900 font-bold text-xs rounded-xl flex items-center justify-center transition-all">
+                              <Link href={`/niche/${tId}`} className="flex-1 h-9 bg-white/[0.08] hover:bg-[#bbf246] text-slate-200 hover:text-slate-950 font-bold text-xs rounded-xl flex items-center justify-center transition-all">
                                 Configure Specs
                               </Link>
                               <Link href={`/niche/${tId}/demo`} className="h-9 px-3 glass-card hover:bg-white/[0.08] text-slate-300 font-bold text-xs rounded-xl flex items-center justify-center">
@@ -1287,17 +1287,17 @@ export default function DashboardPage() {
                 <div className="space-y-8 animate-in fade-in duration-300">
                   
                   {/* 🤖 AURA AI ARCHITECT BANNER */}
-                  <div className="p-6 md:p-8 rounded-3xl bg-gradient-to-br from-indigo-950/40 via-[#0e121b] to-purple-950/30 border-2 border-indigo-500/30 shadow-2xl shadow-indigo-500/10 space-y-6 relative overflow-hidden group">
-                    <div className="absolute -top-12 -right-12 w-40 h-40 bg-indigo-500/15 rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />
+                  <div className="p-6 md:p-8 rounded-3xl bg-gradient-to-br from-[#121808]/50 via-[#0e121b] to-[#090b0e] border-2 border-[#bbf246]/30 shadow-2xl shadow-[#bbf246]/5 space-y-6 relative overflow-hidden group">
+                    <div className="absolute -top-12 -right-12 w-40 h-40 bg-[#bbf246]/10 rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />
 
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/[0.08] pb-4">
                       <div className="flex items-center gap-3.5">
-                        <div className="relative w-12 h-12 rounded-2xl overflow-hidden border-2 border-indigo-500/40 shrink-0 shadow-lg shadow-indigo-500/20">
+                        <div className="relative w-12 h-12 rounded-2xl overflow-hidden border-2 border-[#bbf246]/40 shrink-0 shadow-lg shadow-[#bbf246]/20">
                           <img src="/avatars/cyber_1.jpg" alt="AURA AI" className="w-full h-full object-cover" />
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest">AURA AI Copilot</span>
+                            <span className="text-xs font-mono font-bold text-[#bbf246] uppercase tracking-widest">AURA AI Copilot</span>
                             <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
                               ZERO-TYPING HUD
                             </span>
@@ -1308,7 +1308,7 @@ export default function DashboardPage() {
 
                       <Link
                         href="/advisor"
-                        className="h-11 px-6 bg-gradient-to-r from-indigo-500 via-indigo-600 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center gap-2 shadow-xl shadow-indigo-500/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                        className="h-11 px-6 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl flex items-center gap-2 shadow-xl shadow-[#bbf246]/20 hover:scale-105 active:scale-95 transition-all cursor-pointer"
                       >
                         <Bot size={16} /> Launch Fullscreen Advisor <ArrowRight size={15} />
                       </Link>
@@ -1324,10 +1324,10 @@ export default function DashboardPage() {
                         <Link
                           key={i}
                           href="/advisor"
-                          className="p-3.5 rounded-2xl bg-[#050609] border border-white/[0.06] hover:border-indigo-500/40 transition-all flex flex-col justify-between space-y-1.5 group/chip"
+                          className="p-3.5 rounded-2xl bg-[#050609] border border-white/[0.06] hover:border-[#bbf246]/40 transition-all flex flex-col justify-between space-y-1.5 group/chip"
                         >
-                          <span className="text-[9px] font-mono font-bold text-indigo-400 uppercase">{c.tag}</span>
-                          <p className="text-xs font-bold text-slate-300 group-hover/chip:text-indigo-300 font-display transition-colors">
+                          <span className="text-[9px] font-mono font-bold text-[#bbf246] uppercase">{c.tag}</span>
+                          <p className="text-xs font-bold text-slate-300 group-hover/chip:text-[#bbf246] font-display transition-colors">
                             {c.prompt}
                           </p>
                         </Link>
@@ -1345,7 +1345,7 @@ export default function DashboardPage() {
                       <div className="glass-card p-6 md:p-8 rounded-3xl border border-white/10 space-y-6 shadow-2xl">
                         <div className="border-b border-white/[0.08] pb-4">
                           <h2 className="text-2xl font-extrabold text-white font-display flex items-center gap-2.5">
-                            <Terminal size={24} className="text-indigo-400" /> Direct Line to Amber Engineering
+                            <Terminal size={24} className="text-[#bbf246]" /> Direct Line to Amber Engineering
                           </h2>
                           <p className="text-xs text-slate-400 mt-1">
                             Need custom features, bespoke domain setup, or payment splitting? Dispatch a direct message to our development team.
@@ -1357,7 +1357,7 @@ export default function DashboardPage() {
                             value={advisorInput}
                             onChange={(e) => setAdvisorInput(e.target.value)}
                             placeholder="Type your message, custom domain question, or feature request..." 
-                            className="w-full h-36 bg-[#050609] border border-white/10 p-4 text-white font-mono text-xs rounded-2xl transition-all resize-none outline-none focus:border-indigo-500 placeholder:text-slate-600"
+                            className="w-full h-36 bg-[#050609] border border-white/10 p-4 text-white font-mono text-xs rounded-2xl transition-all resize-none outline-none focus:border-[#bbf246] placeholder:text-slate-600"
                           />
 
                           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
@@ -1365,7 +1365,7 @@ export default function DashboardPage() {
                               href={`https://wa.me/919638812047?text=Hi%20Amber,%20I'm%20on%20the%20Loyalties%20Dashboard!`} 
                               target="_blank" 
                               rel="noreferrer"
-                              className="text-xs font-mono text-emerald-400 hover:underline flex items-center gap-1.5"
+                              className="text-xs font-mono text-[#bbf246] hover:underline flex items-center gap-1.5"
                             >
                               <Phone size={14} /> Prefer WhatsApp Direct? Click Here
                             </a>
@@ -1373,7 +1373,7 @@ export default function DashboardPage() {
                             <Button 
                               onClick={handleSendAdvisorTicket}
                               disabled={isSendingAdvisorMsg || !advisorInput.trim()}
-                              className="w-full sm:w-auto h-11 px-8 bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg cursor-pointer"
+                              className="w-full sm:w-auto h-11 px-8 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow-lg cursor-pointer transition-all hover:scale-105 active:scale-95"
                             >
                               <Send size={14} className="mr-2" /> Dispatch Ticket
                             </Button>
@@ -1485,7 +1485,7 @@ export default function DashboardPage() {
               </Button>
               <Button 
                 onClick={handleConfirmPurchase}
-                className="flex-1 h-12 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg cursor-pointer"
+                className="flex-1 h-12 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow-[0_0_20px_rgba(187,242,70,0.3)] cursor-pointer transition-all hover:scale-105 active:scale-95"
               >
                 <CheckCircle2 size={16} className="mr-2" /> I Have Transferred Funds
               </Button>
