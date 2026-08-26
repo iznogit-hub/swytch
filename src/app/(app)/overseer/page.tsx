@@ -383,13 +383,13 @@ export default function AdminDashboardPage() {
                           <h3 className="font-bold text-base text-white font-display">{client.deployment?.brandData?.name || client.username}</h3>
                           <p className="text-xs text-slate-400 font-mono mt-0.5">{client.email}</p>
                         </div>
-                        <span className="text-[10px] font-mono text-indigo-400 font-bold bg-indigo-500/10 px-2.5 py-1 rounded-full border border-indigo-500/20">
+                        <span className="text-[10px] font-mono text-[#bbf246] font-bold bg-[#bbf246]/10 px-2.5 py-1 rounded-full border border-[#bbf246]/20">
                           {client.websiteStatus || "idle"}
                         </span>
                       </div>
 
                       <div className="p-4 bg-[#050609] rounded-2xl border border-white/[0.06] max-h-36 overflow-y-auto font-mono text-xs text-emerald-400 leading-relaxed custom-scrollbar whitespace-pre-wrap">
-                        {client.deployment?.adminFeedback || "> [AMBER]: Connected."}
+                        {client.deployment?.adminFeedback || "> [EXORRHIZA]: Connected."}
                       </div>
 
                       <div className="flex gap-2">
@@ -397,11 +397,11 @@ export default function AdminDashboardPage() {
                           value={terminalLogs[client.id] || ""}
                           onChange={(e) => setTerminalLogs({...terminalLogs, [client.id]: e.target.value})}
                           placeholder="Broadcast custom terminal line..." 
-                          className="flex-1 h-11 bg-[#050609] border-white/10 text-white font-mono text-xs rounded-xl focus:border-indigo-500 px-4"
+                          className="flex-1 h-11 bg-[#050609] border-white/10 text-white font-mono text-xs rounded-xl focus:border-[#bbf246] px-4"
                         />
                         <Button 
                           onClick={() => handlePushTerminalLog(client.id)}
-                          className="h-11 bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold text-xs px-5 rounded-xl shadow-md cursor-pointer"
+                          className="h-11 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black text-xs px-5 rounded-xl shadow-md cursor-pointer"
                         >
                           <Send size={14} />
                         </Button>

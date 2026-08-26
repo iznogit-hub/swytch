@@ -174,10 +174,10 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight font-display leading-[1.08]"
+              className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight font-3d-title leading-[1.08]"
             >
               Stop cold-DMing local cafes like a desperate ex. <br/>
-              <span className="lime-accent-text">Let rogue bots close deals instead.</span>
+              <span className="lime-accent-text font-3d-lime">Let rogue bots close deals instead.</span>
             </motion.h1>
 
             <motion.p 
@@ -310,7 +310,7 @@ export default function LandingPage() {
           <div className="inline-flex items-center gap-2 text-xs font-bold text-[#ccff00] uppercase tracking-widest bg-[#ccff00]/10 border border-[#ccff00]/20 px-3.5 py-1.5 rounded-full font-mono">
             <Cpu size={14} /> End-to-End Execution Flow
           </div>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-white font-display">
+          <h2 className="text-3xl md:text-5xl font-extrabold text-white font-3d-title">
             The 4-Phase AI Distribution Pipeline
           </h2>
           <p className="text-slate-400 text-sm max-w-xl mx-auto">
@@ -359,7 +359,7 @@ export default function LandingPage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ccff00]/10 border border-[#ccff00]/30 text-[#ccff00] text-[10px] font-mono uppercase tracking-widest font-bold">
               <Bot size={12} /> ZERO-TYPING COPILOT
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-display">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-3d-title">
               Consult the AURA AI Growth Architect
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
@@ -400,7 +400,7 @@ export default function LandingPage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ccff00]/10 border border-[#ccff00]/30 text-[#ccff00] text-[10px] font-mono uppercase tracking-widest font-bold">
               <Crown size={12} /> INFLUENCER PR MULTIPLIER
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-display">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-3d-title">
               VIP PR Gateways & Safe Group Broadcasting
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
@@ -446,8 +446,8 @@ export default function LandingPage() {
       {/* ─── FOOTER CTA ─── */}
       <section className="py-24 px-6 text-center border-t border-white/[0.08] relative z-10 bg-[#050508]/80">
         <div className="max-w-3xl mx-auto space-y-6">
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white font-display">
-            Ready to Deploy Your <span className="lime-accent-text">Exorrhiza OS?</span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white font-3d-title">
+            Ready to Deploy Your <span className="lime-accent-text font-3d-lime">Exorrhiza OS?</span>
           </h2>
           <p className="text-slate-400 text-sm max-w-xl mx-auto">
             Get instant access to all 26+ frameworks, diagnostic engines, and the zero-cloud distribution pipeline in under 60 seconds.

@@ -72,7 +72,7 @@ export function TenantOnboardingWizard({ isOpen, onClose, onComplete }: Props) {
         {/* Step Indicator */}
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
           <div>
-            <span className="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold">
+            <span className="bg-[#bbf246]/15 text-[#bbf246] border border-[#bbf246]/30 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold">
               1-CLICK SAAS LAUNCH WIZARD (₹2,999/MO)
             </span>
             <h3 className="text-xl font-extrabold text-white font-display mt-1">
@@ -88,9 +88,9 @@ export function TenantOnboardingWizard({ isOpen, onClose, onComplete }: Props) {
                 key={s}
                 className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold ${
                   currentStep === s
-                    ? "bg-indigo-600 text-white"
+                    ? "bg-[#bbf246] text-slate-950 font-black"
                     : currentStep > s
-                    ? "bg-emerald-500 text-slate-900"
+                    ? "bg-emerald-500 text-slate-900 font-bold"
                     : "bg-white/[0.06] text-slate-400"
                 }`}
               >
@@ -119,19 +119,19 @@ export function TenantOnboardingWizard({ isOpen, onClose, onComplete }: Props) {
                 placeholder="Agency / Brand Name"
                 value={agencyName}
                 onChange={(e) => setAgencyName(e.target.value)}
-                className="h-11 bg-[#050609] border-white/10 text-white font-mono text-xs rounded-xl"
+                className="h-11 bg-[#050609] border-white/10 text-white font-mono text-xs rounded-xl focus:border-[#bbf246]"
               />
               <Input
                 placeholder="WhatsApp Phone (+91...)"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="h-11 bg-[#050609] border-white/10 text-white font-mono text-xs rounded-xl"
+                className="h-11 bg-[#050609] border-white/10 text-white font-mono text-xs rounded-xl focus:border-[#bbf246]"
               />
             </div>
 
             <Button
               onClick={handlePairSuccess}
-              className="w-full h-12 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+              className="w-full h-12 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#bbf246]/20 transition-all hover:scale-105"
             >
               <Smartphone size={14} /> Simulate 1-Tap QR Scan & Continue <ArrowRight size={14} />
             </Button>
@@ -144,19 +144,19 @@ export function TenantOnboardingWizard({ isOpen, onClose, onComplete }: Props) {
             <div className="space-y-1">
               <h4 className="text-sm font-bold text-white font-display">What industry are you targeting?</h4>
               <p className="text-xs text-slate-400 font-mono">
-                Portal-Z will automatically hook up tailored value props and live demo links.
+                Exorrhiza will automatically hook up tailored value props and live demo links.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-56 overflow-y-auto pr-1">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-56 overflow-y-auto pr-1 custom-scrollbar">
               {Object.entries(NICHE_DATA).map(([key, data]) => (
                 <button
                   key={key}
                   onClick={() => { play("click"); setSelectedNiche(key); }}
                   className={`p-3 rounded-xl border text-left text-xs font-mono transition-all cursor-pointer ${
                     selectedNiche === key
-                      ? "bg-indigo-600/20 border-indigo-500 text-white shadow-md font-bold"
-                      : "bg-[#050609] border-white/[0.06] text-slate-400 hover:text-white"
+                      ? "bg-[#bbf246]/15 border-[#bbf246] text-white shadow-md font-bold"
+                      : "bg-[#050609] border-white/[0.06] text-slate-400 hover:text-white hover:border-white/20"
                   }`}
                 >
                   {data.label}
@@ -166,7 +166,7 @@ export function TenantOnboardingWizard({ isOpen, onClose, onComplete }: Props) {
 
             <Button
               onClick={() => { play("click"); setCurrentStep(3); }}
-              className="w-full h-12 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+              className="w-full h-12 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#bbf246]/20 transition-all hover:scale-105"
             >
               Confirm Target Niche <ArrowRight size={14} />
             </Button>
@@ -190,12 +190,12 @@ export function TenantOnboardingWizard({ isOpen, onClose, onComplete }: Props) {
                   placeholder="e.g. Bandra, Mumbai or South Delhi"
                   value={targetCity}
                   onChange={(e) => setTargetCity(e.target.value)}
-                  className="h-12 pl-10 bg-[#050609] border-white/10 text-white font-mono text-xs rounded-xl"
+                  className="h-12 pl-10 bg-[#050609] border-white/10 text-white font-mono text-xs rounded-xl focus:border-[#bbf246]"
                 />
               </div>
 
               <div className="p-4 bg-[#050609] rounded-2xl border border-white/[0.06] space-y-2 text-xs font-mono text-slate-300">
-                <p className="font-bold text-emerald-400 flex items-center gap-1.5">
+                <p className="font-bold text-[#bbf246] flex items-center gap-1.5">
                   <ShieldCheck size={14} /> Automated Ingestion Profile:
                 </p>
                 <p>• Scraper: Apify Google Maps Places Extractor</p>
@@ -206,7 +206,7 @@ export function TenantOnboardingWizard({ isOpen, onClose, onComplete }: Props) {
 
             <Button
               onClick={() => { play("click"); setCurrentStep(4); }}
-              className="w-full h-12 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+              className="w-full h-12 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#bbf246]/20 transition-all hover:scale-105"
             >
               Review & Launch Node <ArrowRight size={14} />
             </Button>
@@ -216,21 +216,21 @@ export function TenantOnboardingWizard({ isOpen, onClose, onComplete }: Props) {
         {/* STEP 4: LAUNCH NODE */}
         {currentStep === 4 && (
           <div className="space-y-5 text-center">
-            <div className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-full bg-[#bbf246]/10 border border-[#bbf246]/30 text-[#bbf246] flex items-center justify-center mx-auto shadow-lg shadow-[#bbf246]/20">
               <Zap size={28} />
             </div>
 
             <div className="space-y-1">
               <h4 className="text-lg font-bold text-white font-display">Ready For Autonomous Ingestion</h4>
               <p className="text-xs font-mono text-slate-400">
-                Node: <strong className="text-white">{agencyName || "My Agency"}</strong> • Niche: <strong className="text-indigo-400">{selectedNiche}</strong> • City: <strong className="text-emerald-400">{targetCity}</strong>
+                Node: <strong className="text-white">{agencyName || "My Agency"}</strong> • Niche: <strong className="text-[#bbf246]">{selectedNiche}</strong> • City: <strong className="text-emerald-400">{targetCity}</strong>
               </p>
             </div>
 
             <Button
               onClick={handleFinishOnboarding}
               disabled={isDeploying}
-              className="w-full h-14 bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-600 hover:from-emerald-600 hover:to-indigo-700 text-white font-bold text-xs sm:text-sm uppercase tracking-wider rounded-2xl flex items-center justify-center gap-2 cursor-pointer shadow-2xl"
+              className="w-full h-14 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl flex items-center justify-center gap-2 cursor-pointer shadow-2xl shadow-[#bbf246]/30 transition-all hover:scale-[1.02]"
             >
               {isDeploying ? (
                 <>

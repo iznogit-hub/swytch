@@ -20,7 +20,7 @@ interface Props {
 export function WhatsAppQRModal({
   isOpen,
   onClose,
-  organizationName = "Portal-Z Node",
+  organizationName = "Exorrhiza Node",
   onConnected
 }: Props) {
   const { play } = useSfx();
@@ -72,7 +72,7 @@ export function WhatsAppQRModal({
         <div className="flex justify-between items-start border-b border-white/[0.08] pb-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
+              <span className="bg-[#bbf246]/10 text-[#bbf246] border border-[#bbf246]/30 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
                 MULTI-TENANT NODE
               </span>
             </div>
@@ -80,7 +80,7 @@ export function WhatsAppQRModal({
               Pair WhatsApp Client
             </h3>
             <p className="text-xs text-slate-400 font-mono mt-0.5">
-              Node: <span className="text-indigo-400 font-bold">{organizationName}</span>
+              Node: <span className="text-[#bbf246] font-bold">{organizationName}</span>
             </p>
           </div>
           <button
@@ -101,8 +101,8 @@ export function WhatsAppQRModal({
                 <div className="w-full h-full border-2 border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center bg-slate-50 p-2 relative group">
                   {/* Stylized QR representation */}
                   <QrCode size={160} className="text-slate-900" />
-                  <div className="absolute inset-0 bg-indigo-600/10 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl flex items-center justify-center">
-                    <span className="text-[10px] font-mono font-bold bg-black text-white px-2 py-1 rounded-md shadow-md">
+                  <div className="absolute inset-0 bg-[#bbf246]/10 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl flex items-center justify-center">
+                    <span className="text-[10px] font-mono font-bold bg-black text-[#bbf246] px-2 py-1 rounded-md shadow-md border border-[#bbf246]/40">
                       Scan with WhatsApp
                     </span>
                   </div>
@@ -114,7 +114,7 @@ export function WhatsAppQRModal({
               <span>Code expires in: <strong className="text-amber-400">{secondsRemaining}s</strong></span>
               <button
                 onClick={handleRefreshQR}
-                className="text-indigo-400 hover:text-indigo-300 ml-1 cursor-pointer flex items-center gap-0.5"
+                className="text-[#bbf246] hover:underline ml-1 cursor-pointer flex items-center gap-0.5"
               >
                 <RefreshCw size={11} /> Refresh
               </button>
@@ -131,20 +131,20 @@ export function WhatsAppQRModal({
             {/* Simulate Scan Button (for testing) */}
             <Button
               onClick={handleSimulateScan}
-              className="w-full h-11 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg cursor-pointer flex items-center justify-center gap-1.5"
+              className="w-full h-11 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow-lg shadow-[#bbf246]/20 cursor-pointer flex items-center justify-center gap-1.5 transition-all hover:scale-105"
             >
               <Smartphone size={14} /> Simulate 1-Tap QR Scan (Pair Session)
             </Button>
           </div>
         ) : (
           <div className="space-y-6 text-center py-4">
-            <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto animate-bounce-slow">
+            <div className="w-16 h-16 rounded-full bg-[#bbf246]/10 border border-[#bbf246]/30 text-[#bbf246] flex items-center justify-center mx-auto shadow-lg shadow-[#bbf246]/20">
               <CheckCircle2 size={32} />
             </div>
 
             <div>
               <h4 className="text-lg font-bold text-white font-display">Session Active & Online</h4>
-              <p className="text-xs font-mono text-emerald-400 mt-1">
+              <p className="text-xs font-mono text-[#bbf246] mt-1 font-bold">
                 Connected Number: +91 98765 43210
               </p>
               <p className="text-xs font-mono text-slate-400 mt-2">
@@ -154,7 +154,7 @@ export function WhatsAppQRModal({
 
             <Button
               onClick={() => { play("click"); onClose(); }}
-              className="w-full h-11 bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs rounded-xl shadow-lg cursor-pointer"
+              className="w-full h-11 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow-lg cursor-pointer"
             >
               Return to Cockpit
             </Button>

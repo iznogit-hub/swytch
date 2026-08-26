@@ -60,12 +60,12 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link 
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" 
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Syne:wght@700;800;900&display=swap" 
           rel="stylesheet" 
         />
       </head>
       <body
-        className="font-sans bg-[#08090e] text-slate-100 antialiased selection:bg-indigo-600 selection:text-white overflow-x-hidden min-h-screen"
+        className="font-sans bg-[#050508] text-slate-100 antialiased selection:bg-[#ccff00] selection:text-black overflow-x-hidden min-h-screen"
       >
         <ThemeProvider
           attribute="class"
@@ -78,26 +78,26 @@ export default function RootLayout({
               <RealtimeProvider>
 
                 {/* ⚡ MAIN CONTENT WRAPPER */}
-                <div className="relative flex flex-col min-h-screen bg-[#08090e] text-slate-100">
+                <div className="relative flex flex-col min-h-screen bg-[#050508] text-slate-100">
                   {children}
                 </div>
 
-                {/* 🔔 NOTIFICATION SYSTEM (Obsidian Aurora Glass) */}
+                {/* 🔔 NOTIFICATION SYSTEM (Obsidian Electric Lime Glass) */}
                 <Toaster 
                   position="bottom-right" 
                   theme="dark"
                   toastOptions={{
                     duration: 4000,
                     style: {
-                      background: 'rgba(14, 18, 27, 0.95)',
-                      backdropFilter: 'blur(16px)',
-                      border: '1px solid rgba(255, 255, 255, 0.12)',
+                      background: 'rgba(9, 10, 15, 0.95)',
+                      backdropFilter: 'blur(20px)',
+                      border: '1px solid rgba(187, 242, 70, 0.25)',
                       color: '#f8fafc',
                       fontFamily: 'var(--font-sans)',
                       fontSize: '13px',
                       fontWeight: '600',
                       borderRadius: '16px',
-                      boxShadow: '0 20px 40px -10px rgba(0,0,0,0.7), 0 0 20px -5px rgba(99,102,241,0.3)',
+                      boxShadow: '0 20px 40px -10px rgba(0,0,0,0.8), 0 0 25px -5px rgba(204,255,0,0.25)',
                     },
                   }} 
                 />

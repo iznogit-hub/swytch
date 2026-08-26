@@ -483,8 +483,8 @@ export default function DashboardPage() {
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#bbf246]/10 border border-[#bbf246]/30 text-[#bbf246] text-[10px] font-mono uppercase tracking-widest font-bold">
                         <Sparkles size={12} /> Instant Deployment Protocol
                       </div>
-                      <h1 className="text-3xl md:text-5xl font-extrabold text-white font-display tracking-tight">
-                        Industry <span className="lime-accent-text">Frameworks</span>
+                      <h1 className="text-3xl md:text-5xl font-extrabold text-white font-3d-title tracking-tight">
+                        Industry <span className="lime-accent-text font-3d-lime">Frameworks</span>
                       </h1>
                       <p className="text-xs font-medium text-slate-400 max-w-2xl">
                         Production-engineered Next.js 16 architectures built for speed, direct UPI payments, and high-ticket customer acquisition.
@@ -1028,8 +1028,8 @@ export default function DashboardPage() {
                     <div className="space-y-6">
                       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-white/[0.08] pb-6">
                         <div className="space-y-1">
-                          <h1 className="text-3xl md:text-5xl font-extrabold text-white font-display flex items-center gap-3">
-                            Playbooks <BookOpen className="text-indigo-400" size={36} />
+                          <h1 className="text-3xl md:text-5xl font-extrabold text-white font-3d-title flex items-center gap-3">
+                            Playbooks <BookOpen className="text-[#bbf246]" size={36} />
                           </h1>
                           <p className="text-xs font-medium text-slate-400">
                             Actionable growth protocols, scripts, and monetization blueprints. Complete quizzes to level up your rank.
@@ -1043,7 +1043,7 @@ export default function DashboardPage() {
                               value={playbookSearch}
                               onChange={(e) => setPlaybookSearch(e.target.value)}
                               placeholder="Search 20 playbooks..." 
-                              className="pl-10 h-11 bg-[#050609] border-white/10 text-white font-mono text-xs rounded-xl focus:border-indigo-500"
+                              className="pl-10 h-11 bg-[#050609] border-white/10 text-white font-mono text-xs rounded-xl focus:border-[#bbf246]"
                             />
                           </div>
                         </div>
@@ -1077,7 +1077,7 @@ export default function DashboardPage() {
                           return (
                             <div 
                               key={pb.id}
-                              className="glass-card rounded-3xl overflow-hidden border border-white/[0.08] hover:border-indigo-500/40 transition-all flex flex-col justify-between group shadow-xl"
+                              className="glass-card rounded-3xl overflow-hidden border border-white/[0.08] hover:border-[#bbf246]/40 transition-all flex flex-col justify-between group shadow-xl"
                             >
                               <div>
                                 <div className="relative aspect-[4/3] bg-slate-950 overflow-hidden">
@@ -1094,7 +1094,7 @@ export default function DashboardPage() {
                                 </div>
 
                                 <div className="p-5 space-y-2">
-                                  <h3 className="font-extrabold text-base text-white font-display group-hover:text-indigo-400 transition-colors">
+                                  <h3 className="font-extrabold text-base text-white font-display group-hover:text-[#bbf246] transition-colors">
                                     {pb.title}
                                   </h3>
                                   <p className="text-xs text-slate-400 leading-relaxed font-sans line-clamp-2">
@@ -1127,8 +1127,8 @@ export default function DashboardPage() {
               {activeTab === "PROJECTS" && (
                 <div className="space-y-8 animate-in fade-in duration-300">
                   <div className="border-b border-white/[0.08] pb-6">
-                    <h1 className="text-3xl md:text-5xl font-extrabold text-white font-display flex items-center gap-3">
-                      Projects Hub <HardDrive className="text-indigo-400" size={36} />
+                    <h1 className="text-3xl md:text-5xl font-extrabold text-white font-3d-title flex items-center gap-3">
+                      Projects Hub <HardDrive className="text-[#bbf246]" size={36} />
                     </h1>
                     <p className="text-xs font-medium text-slate-400 mt-1">
                       Real-time telemetry, active deployment nodes, and automated delivery progress.
@@ -1140,7 +1140,7 @@ export default function DashboardPage() {
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/[0.08] pb-4">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-mono font-bold text-indigo-400 uppercase tracking-wider">Automated Deployment Pipeline</span>
+                          <span className="text-xs font-mono font-bold text-[#bbf246] uppercase tracking-wider">Automated Deployment Pipeline</span>
                           <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
                             NEXT.JS 16
                           </span>
@@ -1435,7 +1435,7 @@ export default function DashboardPage() {
           <div className="glass-card max-w-lg w-full rounded-3xl border border-white/10 p-6 md:p-8 space-y-6 shadow-2xl relative">
             <div className="flex justify-between items-start border-b border-white/[0.08] pb-4">
               <div>
-                <span className="text-[10px] font-mono font-bold text-indigo-400 uppercase tracking-widest">{inspectItem.category}</span>
+                <span className="text-[10px] font-mono font-bold text-[#bbf246] uppercase tracking-widest">{inspectItem.category}</span>
                 <h3 className="text-2xl font-extrabold text-white font-display mt-0.5">{inspectItem.title}</h3>
               </div>
               <button 
@@ -1502,7 +1502,7 @@ export default function DashboardPage() {
           <div className="glass-card max-w-2xl w-full rounded-3xl border border-white/10 p-6 md:p-8 space-y-6 shadow-2xl relative max-h-[90vh] flex flex-col">
             <div className="flex justify-between items-center border-b border-white/[0.08] pb-4 shrink-0">
               <div className="flex items-center gap-3">
-                <Code2 className="text-indigo-400" size={22} />
+                <Code2 className="text-[#bbf246]" size={22} />
                 <div>
                   <h3 className="text-xl font-extrabold text-white font-display">{viewingCodeComponent.name}</h3>
                   <span className="text-[10px] font-mono text-slate-400">React 19 + Tailwind CSS v4 Component</span>
