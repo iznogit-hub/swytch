@@ -55,13 +55,13 @@
 }
 
 /* ==========================================================================
-   2. TAILWIND V4 THEME ENGINE - Exorrhiza Neon, 3D & Obsidian Typography
+   2. TAILWIND V4 THEME ENGINE - Crisp, Compact Typography & Neon Obsidian
    ========================================================================== */
 @theme inline {
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-syne: 'Syne', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-outfit: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-tight: 'Inter Tight', 'Outfit', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --color-background: var(--background);
@@ -159,47 +159,49 @@
 }
 
 /* ==========================================================================
-   4. SYSTEM UTILITIES & 3D TYPOGRAPHY AESTHETICS
+   4. SYSTEM UTILITIES & SLEEK COMPACT 3D TYPOGRAPHY
    ========================================================================== */
 @layer utilities {
-  .font-syne {
-    font-family: var(--font-syne);
-  }
-
   .font-outfit {
     font-family: var(--font-outfit);
   }
 
-  /* 3D Headings with Specular Depths */
+  .font-tight {
+    font-family: var(--font-tight);
+  }
+
+  /* Sleek, Compact 3D Headings with Tight Tracking */
   .font-3d-title {
-    font-family: var(--font-syne);
-    letter-spacing: -0.03em;
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.04em;
     text-shadow: 
-      0 1px 0 #1e2130,
-      0 2px 0 #141622,
-      0 3px 0 #0d0e17,
+      0 1px 1px rgba(255, 255, 255, 0.2),
+      0 2px 4px rgba(0, 0, 0, 0.9),
       0 4px 12px rgba(0, 0, 0, 0.8),
-      0 0 25px rgba(204, 255, 0, 0.15);
+      0 0 25px rgba(204, 255, 0, 0.12);
   }
 
   .font-3d-lime {
-    font-family: var(--font-syne);
+    font-family: var(--font-display);
+    font-weight: 800;
     color: #ccff00;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.035em;
     text-shadow: 
       0 1px 0 #a3e635,
-      0 2px 0 #65a30d,
-      0 3px 0 #3f6212,
-      0 4px 15px rgba(0, 0, 0, 0.9),
-      0 0 30px rgba(204, 255, 0, 0.45);
+      0 2px 0 #4d7c0f,
+      0 3px 8px rgba(0, 0, 0, 0.9),
+      0 0 25px rgba(204, 255, 0, 0.5);
   }
 
   .font-3d-chrome {
-    font-family: var(--font-syne);
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.04em;
     background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 40%, #94a3b8 70%, #cbd5e1 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.9));
+    filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.9));
   }
 
   .glass-card {
