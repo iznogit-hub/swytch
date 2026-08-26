@@ -9,7 +9,8 @@ import {
   ShieldAlert, Settings, LogOut, Check, Search, Filter, Cpu,
   ExternalLink, Copy, CheckCheck, RefreshCw, Smartphone, ChevronRight,
   TrendingUp, Award, Compass, Send, User, ChevronDown, Rocket,
-  Phone, HelpCircle, HardDrive, Network, Server, ArrowUpRight
+  Phone, HelpCircle, HardDrive, Network, Server, ArrowUpRight,
+  Bot, Crosshair
 } from "lucide-react";
 import { useAuth } from "@/lib/context/auth-context";
 import { useSfx } from "@/hooks/use-sfx";
@@ -364,8 +365,11 @@ export default function DashboardPage() {
                   activeTab === "ADVISOR" ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/20" : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
                 )}
               >
-                <Terminal size={18} />
-                <span className="hidden lg:block font-display">Amber Architect</span>
+                <Bot size={18} className="text-indigo-400" />
+                <span className="hidden lg:block font-display">AURA AI Advisor</span>
+                <span className="hidden lg:inline-block ml-auto bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-1.5 py-0.5 rounded-full text-[9px] font-mono font-bold">
+                  AI
+                </span>
               </button>
 
               <button
@@ -497,6 +501,58 @@ export default function DashboardPage() {
                           </div>
                         </div>
                       ))}
+                    </div>
+                  </div>
+
+                  {/* 👑 VIP NETWORK & INFLUENCER PR BROADCASTER QUICK ACTION CARD */}
+                  <div className="p-6 md:p-8 rounded-3xl bg-gradient-to-br from-pink-950/40 via-[#0e121b] to-purple-950/30 border-2 border-pink-500/30 shadow-2xl shadow-purple-500/10 space-y-6 relative overflow-hidden group">
+                    <div className="absolute -top-12 -right-12 w-36 h-36 bg-pink-500/15 rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />
+
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-white/[0.08] pb-4">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-pink-500/30">
+                          <Crown size={20} />
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-mono font-bold text-pink-400 uppercase tracking-widest">Inbound PR Growth Multiplier</span>
+                            <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
+                              LIVE ROUTE
+                            </span>
+                          </div>
+                          <h3 className="text-xl font-extrabold text-white font-display">VIP Network & PR Broadcaster</h3>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <Link
+                          href="/vip/naina"
+                          className="h-9 px-4 rounded-xl bg-white/[0.06] hover:bg-white/10 text-pink-300 font-bold text-xs flex items-center gap-1.5 border border-pink-500/30 transition-all"
+                        >
+                          <ExternalLink size={13} /> View /vip/naina
+                        </Link>
+                        <Link
+                          href="/overseer"
+                          className="h-9 px-5 bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 hover:from-pink-600 hover:to-indigo-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center gap-1.5 shadow-lg shadow-pink-500/20 transition-all cursor-pointer"
+                        >
+                          <Zap size={13} /> Launch Broadcaster
+                        </Link>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="p-4 rounded-2xl bg-[#050609] border border-white/[0.06] space-y-1">
+                        <span className="text-[10px] font-mono font-bold text-pink-400 uppercase">1. Dynamic PR Landing</span>
+                        <p className="text-xs text-slate-300 font-sans">Custom URL per influencer (/vip/[handle]) with embedded Reel social proof.</p>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-[#050609] border border-white/[0.06] space-y-1">
+                        <span className="text-[10px] font-mono font-bold text-purple-400 uppercase">2. Safe Group Spintax</span>
+                        <p className="text-xs text-slate-300 font-sans">Organic peer discovery copy drops designed for joined WhatsApp/Telegram groups.</p>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-[#050609] border border-white/[0.06] space-y-1">
+                        <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase">3. Anti-Ban Jitter Mesh</span>
+                        <p className="text-xs text-slate-300 font-sans">3-12 min randomized delays between group drops. 0% restriction risk.</p>
+                      </div>
                     </div>
                   </div>
 
@@ -725,30 +781,40 @@ export default function DashboardPage() {
 
                               {/* 🚀 LIVE PLAYBOOK EXECUTION ACTION HOOK */}
                               {mod.executionAction && (
-                                <div className="mt-5 p-5 rounded-2xl bg-gradient-to-br from-[#0c1224] to-[#060812] border border-indigo-500/30 space-y-3 shadow-xl">
-                                  <div className="flex justify-between items-start gap-2">
-                                    <div>
-                                      <span className="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
-                                        {mod.executionAction.badgeLabel || "Live Automation Hook"}
+                                <div className="mt-6 p-6 rounded-3xl bg-gradient-to-br from-indigo-950/40 via-[#0e121b] to-purple-950/30 border-2 border-indigo-500/40 space-y-4 shadow-2xl shadow-indigo-500/10 relative overflow-hidden group">
+                                  <div className="absolute -top-10 -right-10 w-28 h-28 bg-indigo-500/20 rounded-full blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
+
+                                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                                    <div className="flex items-center gap-2">
+                                      <span className="bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                                        {mod.executionAction.badgeLabel || "1-Click Automation Hook"}
                                       </span>
-                                      <h4 className="text-sm font-extrabold text-white font-display mt-1">
-                                        {mod.executionAction.title}
-                                      </h4>
-                                      <p className="text-xs font-mono text-slate-300 mt-0.5">
-                                        {mod.executionAction.description}
-                                      </p>
+                                      <span className="text-[10px] font-mono text-slate-400">
+                                        Target: <strong className="text-white">{mod.executionAction.targetNiche || "Local Business"}</strong>
+                                      </span>
                                     </div>
+                                    <span className="text-[10px] font-mono text-emerald-400 font-bold">READY TO TRIGGER</span>
                                   </div>
 
-                                  <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/[0.06]">
-                                    <span className="text-[10px] font-mono text-slate-400">
-                                      Targets: <strong className="text-indigo-400">{mod.executionAction.targetNiche || "Local Business"}</strong> • 1-Click Automation
+                                  <div>
+                                    <h4 className="text-base font-extrabold text-white font-display">
+                                      {mod.executionAction.title}
+                                    </h4>
+                                    <p className="text-xs font-sans text-slate-300 mt-1 leading-relaxed">
+                                      {mod.executionAction.description}
+                                    </p>
+                                  </div>
+
+                                  <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/[0.08]">
+                                    <span className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
+                                      <Cpu size={13} className="text-indigo-400" /> Direct pipeline integration • Zero manual steps
                                     </span>
                                     <Link
                                       href={mod.executionAction.targetRoute || "/overseer"}
-                                      className="h-9 px-4 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 shadow-md cursor-pointer"
+                                      className="h-11 px-6 bg-gradient-to-r from-indigo-500 via-indigo-600 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 shadow-xl shadow-indigo-500/30 hover:scale-105 active:scale-95 transition-all cursor-pointer"
                                     >
-                                      <Zap size={13} /> {mod.executionAction.buttonLabel}
+                                      <Zap size={15} /> {mod.executionAction.buttonLabel} <ArrowRight size={14} />
                                     </Link>
                                   </div>
                                 </div>
@@ -953,6 +1019,39 @@ export default function DashboardPage() {
                     </div>
                   </div>
 
+                  {/* 👑 VIP NETWORK & INFLUENCER PR BROADCASTER CARD */}
+                  <div className="p-6 rounded-3xl bg-gradient-to-br from-pink-950/30 via-[#0e121b] to-purple-950/20 border border-pink-500/30 shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400">
+                        <Crown size={18} />
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] font-mono font-bold text-pink-400 uppercase">PR Event Multiplier</span>
+                          <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.2 rounded-full text-[9px] font-mono font-bold">
+                            SAFE DISPATCH
+                          </span>
+                        </div>
+                        <h4 className="text-base font-extrabold text-white font-display mt-0.5">VIP Influencer Distribution Engine</h4>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 w-full sm:w-auto">
+                      <Link
+                        href="/vip/naina"
+                        className="flex-1 sm:flex-initial h-9 px-4 rounded-xl bg-white/[0.06] hover:bg-white/10 text-pink-300 font-bold text-xs flex items-center justify-center gap-1.5 border border-pink-500/30 transition-all"
+                      >
+                        <ExternalLink size={13} /> View Landing
+                      </Link>
+                      <Link
+                        href="/overseer"
+                        className="flex-1 sm:flex-initial h-9 px-4 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 shadow-md transition-all cursor-pointer"
+                      >
+                        <Zap size={13} /> Open Cockpit
+                      </Link>
+                    </div>
+                  </div>
+
                   {/* Unlocked Assets Grid */}
                   <div className="space-y-4">
                     <h3 className="text-lg font-bold text-white font-display">Unlocked Digital Assets ({ownedTemplates.length + ownedComponents.length + ownedPlaybooks.length})</h3>
@@ -983,54 +1082,108 @@ export default function DashboardPage() {
               )}
 
               {/* ────────────────────────────────────────────────────────── */}
-              {/* TAB 5: AMBER ADVISOR & SUPPORT                             */}
+              {/* TAB 5: AURA AI GROWTH ADVISOR & DIRECT SUPPORT             */}
               {/* ────────────────────────────────────────────────────────── */}
               {activeTab === "ADVISOR" && (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 animate-in fade-in duration-300">
-                  <div className="lg:col-span-4 space-y-6">
-                    <PlayerStatusCard userData={userData} />
-                  </div>
+                <div className="space-y-8 animate-in fade-in duration-300">
+                  
+                  {/* 🤖 AURA AI ARCHITECT BANNER */}
+                  <div className="p-6 md:p-8 rounded-3xl bg-gradient-to-br from-indigo-950/40 via-[#0e121b] to-purple-950/30 border-2 border-indigo-500/30 shadow-2xl shadow-indigo-500/10 space-y-6 relative overflow-hidden group">
+                    <div className="absolute -top-12 -right-12 w-40 h-40 bg-indigo-500/15 rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />
 
-                  <div className="lg:col-span-8 space-y-6">
-                    <div className="glass-card p-6 md:p-8 rounded-3xl border border-white/10 space-y-6 shadow-2xl">
-                      <div className="border-b border-white/[0.08] pb-4">
-                        <h2 className="text-2xl font-extrabold text-white font-display flex items-center gap-2.5">
-                          <Terminal size={24} className="text-indigo-400" /> Direct Line to Amber
-                        </h2>
-                        <p className="text-xs text-slate-400 mt-1">
-                          Need custom features, custom domain setup, or payment splitting? Dispatch a message directly to the engineering room.
-                        </p>
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/[0.08] pb-4">
+                      <div className="flex items-center gap-3.5">
+                        <div className="relative w-12 h-12 rounded-2xl overflow-hidden border-2 border-indigo-500/40 shrink-0 shadow-lg shadow-indigo-500/20">
+                          <img src="/avatars/cyber_1.jpg" alt="AURA AI" className="w-full h-full object-cover" />
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest">AURA AI Copilot</span>
+                            <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
+                              ZERO-TYPING HUD
+                            </span>
+                          </div>
+                          <h2 className="text-2xl font-extrabold text-white font-display">Strategic Growth Architect</h2>
+                        </div>
                       </div>
 
-                      <div className="space-y-4">
-                        <textarea 
-                          value={advisorInput}
-                          onChange={(e) => setAdvisorInput(e.target.value)}
-                          placeholder="Type your message, domain question, or custom request..." 
-                          className="w-full h-36 bg-[#050609] border border-white/10 p-4 text-white font-mono text-xs rounded-2xl transition-all resize-none outline-none focus:border-indigo-500 placeholder:text-slate-600"
-                        />
+                      <Link
+                        href="/advisor"
+                        className="h-11 px-6 bg-gradient-to-r from-indigo-500 via-indigo-600 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center gap-2 shadow-xl shadow-indigo-500/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                      >
+                        <Bot size={16} /> Launch Fullscreen Advisor <ArrowRight size={15} />
+                      </Link>
+                    </div>
 
-                        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-                          <a 
-                            href={`https://wa.me/919638812047?text=Hi%20Amber,%20I'm%20on%20the%20Loyalties%20Dashboard!`} 
-                            target="_blank" 
-                            rel="noreferrer"
-                            className="text-xs font-mono text-emerald-400 hover:underline flex items-center gap-1.5"
-                          >
-                            <Phone size={14} /> Prefer WhatsApp Direct? Click Here
-                          </a>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      {[
+                        { title: "Maps Domination", prompt: "How to close ₹15,000 Local SEO retainers?", tag: "Playbook" },
+                        { title: "Cafe Loyalty SaaS", prompt: "How to set up WhatsApp stamp cards?", tag: "Retention" },
+                        { title: "God-Mode Audits", prompt: "How does PageSpeed + Meta Ads scoring work?", tag: "Outreach" },
+                        { title: "VIP PR Broadcaster", prompt: "How to broadcast influencer Reels to 50+ groups?", tag: "PR Event" },
+                      ].map((c, i) => (
+                        <Link
+                          key={i}
+                          href="/advisor"
+                          className="p-3.5 rounded-2xl bg-[#050609] border border-white/[0.06] hover:border-indigo-500/40 transition-all flex flex-col justify-between space-y-1.5 group/chip"
+                        >
+                          <span className="text-[9px] font-mono font-bold text-indigo-400 uppercase">{c.tag}</span>
+                          <p className="text-xs font-bold text-slate-300 group-hover/chip:text-indigo-300 font-display transition-colors">
+                            {c.prompt}
+                          </p>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
 
-                          <Button 
-                            onClick={handleSendAdvisorTicket}
-                            disabled={isSendingAdvisorMsg || !advisorInput.trim()}
-                            className="w-full sm:w-auto h-11 px-8 bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg cursor-pointer"
-                          >
-                            <Send size={14} className="mr-2" /> Dispatch Ticket
-                          </Button>
+                  {/* 2-Column: Player Status & Direct Engineering Dispatch */}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div className="lg:col-span-4 space-y-6">
+                      <PlayerStatusCard userData={userData} />
+                    </div>
+
+                    <div className="lg:col-span-8 space-y-6">
+                      <div className="glass-card p-6 md:p-8 rounded-3xl border border-white/10 space-y-6 shadow-2xl">
+                        <div className="border-b border-white/[0.08] pb-4">
+                          <h2 className="text-2xl font-extrabold text-white font-display flex items-center gap-2.5">
+                            <Terminal size={24} className="text-indigo-400" /> Direct Line to Amber Engineering
+                          </h2>
+                          <p className="text-xs text-slate-400 mt-1">
+                            Need custom features, bespoke domain setup, or payment splitting? Dispatch a direct message to our development team.
+                          </p>
+                        </div>
+
+                        <div className="space-y-4">
+                          <textarea 
+                            value={advisorInput}
+                            onChange={(e) => setAdvisorInput(e.target.value)}
+                            placeholder="Type your message, custom domain question, or feature request..." 
+                            className="w-full h-36 bg-[#050609] border border-white/10 p-4 text-white font-mono text-xs rounded-2xl transition-all resize-none outline-none focus:border-indigo-500 placeholder:text-slate-600"
+                          />
+
+                          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+                            <a 
+                              href={`https://wa.me/919638812047?text=Hi%20Amber,%20I'm%20on%20the%20Loyalties%20Dashboard!`} 
+                              target="_blank" 
+                              rel="noreferrer"
+                              className="text-xs font-mono text-emerald-400 hover:underline flex items-center gap-1.5"
+                            >
+                              <Phone size={14} /> Prefer WhatsApp Direct? Click Here
+                            </a>
+
+                            <Button 
+                              onClick={handleSendAdvisorTicket}
+                              disabled={isSendingAdvisorMsg || !advisorInput.trim()}
+                              className="w-full sm:w-auto h-11 px-8 bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg cursor-pointer"
+                            >
+                              <Send size={14} className="mr-2" /> Dispatch Ticket
+                            </Button>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
+
                 </div>
               )}
 
