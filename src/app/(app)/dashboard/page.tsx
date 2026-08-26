@@ -10,7 +10,7 @@ import {
   ExternalLink, Copy, CheckCheck, RefreshCw, Smartphone, ChevronRight,
   TrendingUp, Award, Compass, Send, User, ChevronDown, Rocket,
   Phone, HelpCircle, HardDrive, Network, Server, ArrowUpRight,
-  Bot, Crosshair
+  Bot, Crosshair, Radio, Users, Share2, Plus
 } from "lucide-react";
 import { useAuth } from "@/lib/context/auth-context";
 import { useSfx } from "@/hooks/use-sfx";
@@ -67,6 +67,21 @@ export default function DashboardPage() {
   // Advisor Chat
   const [advisorInput, setAdvisorInput] = useState("");
   const [isSendingAdvisorMsg, setIsSendingAdvisorMsg] = useState(false);
+
+  // Community Intelligence Feeds Ingestion State
+  const [feedNiche, setFeedNiche] = useState<string>("tattoo");
+  const [feedLink, setFeedLink] = useState<string>("");
+  const [feedGroupName, setFeedGroupName] = useState<string>("");
+  const [feedCity, setFeedCity] = useState<string>("Delhi NCR");
+  const [connectedNodes, setConnectedNodes] = useState<any[]>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const saved = localStorage.getItem("loyalties_community_nodes");
+        if (saved) return JSON.parse(saved);
+      } catch {}
+    }
+    return [];
+  });
 
   // Gamification & Deployment states
   const userXP = userData?.wallet?.popCoins || 1350;
@@ -157,6 +172,53 @@ export default function DashboardPage() {
     } catch (e) {
       toast.error("Failed to complete transaction. Please check connection.");
     }
+  };
+
+  const handleConnectCommunityFeed = async () => {
+    if (!feedLink.trim()) {
+      play("error");
+      toast.error("Please provide a Telegram (t.me/...) or WhatsApp group link.");
+      return;
+    }
+
+    play("success");
+    const isTg = feedLink.includes("t.me");
+    const nicheObj = NICHE_DATA[feedNiche] || { label: feedNiche };
+
+    const newNode = {
+      id: `node_${Date.now()}`,
+      name: feedGroupName.trim() || `${nicheObj.label} ${isTg ? "Telegram Guild" : "WhatsApp Group"}`,
+      platform: isTg ? "telegram" : "whatsapp",
+      inviteUrl: feedLink.trim(),
+      city: feedCity.trim() || "Delhi NCR",
+      nicheCategory: feedNiche,
+      memberCount: 250,
+      extractedMembersCount: 45,
+      activeSignalsCount: 0,
+      status: "monitoring",
+      addedAt: new Date().toISOString(),
+      isPublicNode: false,
+    };
+
+    const updated = [newNode, ...connectedNodes];
+    setConnectedNodes(updated);
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem("loyalties_community_nodes", JSON.stringify(updated));
+      } catch {}
+    }
+
+    try {
+      await updateDeployment({
+        currentMilestone: `Connected Community Node: ${newNode.name}`,
+      });
+    } catch {}
+
+    setFeedLink("");
+    setFeedGroupName("");
+    toast.success(`Node Connected: ${newNode.name}`, {
+      description: `Radar active for ${nicheObj.label} in ${newNode.city}. Initializing social listening...`,
+    });
   };
 
   const handleAnswerQuiz = (questionId: string, answer: "A" | "B" | "C", correctAnswer: "A" | "B" | "C") => {
@@ -554,6 +616,143 @@ export default function DashboardPage() {
                         <p className="text-xs text-slate-300 font-sans">3-12 min randomized delays between group drops. 0% restriction risk.</p>
                       </div>
                     </div>
+                  </div>
+
+                  {/* 📡 COMMUNITY INTELLIGENCE FEEDS (TELEGRAM & WHATSAPP) */}
+                  <div className="p-6 md:p-8 rounded-3xl bg-gradient-to-br from-cyan-950/30 via-[#0e121b] to-indigo-950/30 border-2 border-cyan-500/30 shadow-2xl shadow-cyan-500/10 space-y-6 relative overflow-hidden group">
+                    <div className="absolute -top-12 -right-12 w-36 h-36 bg-cyan-500/15 rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />
+
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-white/[0.08] pb-4">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-cyan-500/30">
+                          <Radio size={20} className="animate-pulse" />
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest">Zero-Cloud Radar Mesh</span>
+                            <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
+                              {connectedNodes.length} NODES CONNECTED
+                            </span>
+                          </div>
+                          <h3 className="text-xl font-extrabold text-white font-display">Community Intelligence Feeds (Telegram & WhatsApp)</h3>
+                        </div>
+                      </div>
+
+                      <Link
+                        href="/overseer"
+                        className="h-9 px-4 rounded-xl bg-white/[0.06] hover:bg-white/10 text-cyan-300 font-bold text-xs flex items-center gap-1.5 border border-cyan-500/30 transition-all"
+                      >
+                        <Compass size={13} /> Open Overseer Radar <ArrowRight size={13} />
+                      </Link>
+                    </div>
+
+                    {/* 3-Step Linear Flow Pills */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <div className="p-3.5 rounded-2xl bg-[#050609] border border-white/[0.06] flex items-center gap-3">
+                        <span className="w-7 h-7 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-mono font-bold text-xs shrink-0">1</span>
+                        <div>
+                          <p className="text-xs font-bold text-white font-display">Select Target Niche</p>
+                          <p className="text-[10px] font-mono text-slate-400">Match with one of 26+ frameworks</p>
+                        </div>
+                      </div>
+                      <div className="p-3.5 rounded-2xl bg-[#050609] border border-white/[0.06] flex items-center gap-3">
+                        <span className="w-7 h-7 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 flex items-center justify-center font-mono font-bold text-xs shrink-0">2</span>
+                        <div>
+                          <p className="text-xs font-bold text-white font-display">Drop Group Node Link</p>
+                          <p className="text-[10px] font-mono text-slate-400">Telegram (t.me) or WhatsApp</p>
+                        </div>
+                      </div>
+                      <div className="p-3.5 rounded-2xl bg-[#050609] border border-white/[0.06] flex items-center gap-3">
+                        <span className="w-7 h-7 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-mono font-bold text-xs shrink-0">3</span>
+                        <div>
+                          <p className="text-xs font-bold text-white font-display">Monitor Inquiries</p>
+                          <p className="text-[10px] font-mono text-slate-400">Watch live buying signals in Overseer</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Ingestion Form */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+                      <div>
+                        <label className="text-[10px] font-mono text-slate-400 block mb-1 font-bold uppercase">1. Niche Framework</label>
+                        <select
+                          value={feedNiche}
+                          onChange={(e) => setFeedNiche(e.target.value)}
+                          className="w-full h-11 px-3 bg-[#050609] border border-white/10 text-white font-mono text-xs rounded-xl focus:border-cyan-500 cursor-pointer"
+                        >
+                          {Object.entries(NICHE_DATA).map(([id, n]) => (
+                            <option key={id} value={id}>
+                              {n.label} (₹{n.basePrice.toLocaleString()})
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="text-[10px] font-mono text-slate-400 block mb-1 font-bold uppercase">2. Group Invite Link</label>
+                        <Input
+                          placeholder="t.me/... or chat.whatsapp.com/..."
+                          value={feedLink}
+                          onChange={(e) => setFeedLink(e.target.value)}
+                          className="h-11 bg-[#050609] border-white/10 text-white font-mono text-xs rounded-xl focus:border-cyan-500"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="text-[10px] font-mono text-slate-400 block mb-1 font-bold uppercase">3. Target City / Region</label>
+                        <Input
+                          placeholder="City (e.g. Delhi NCR, Bandra)"
+                          value={feedCity}
+                          onChange={(e) => setFeedCity(e.target.value)}
+                          className="h-11 bg-[#050609] border-white/10 text-white font-mono text-xs rounded-xl focus:border-cyan-500"
+                        />
+                      </div>
+
+                      <div className="flex items-end">
+                        <Button
+                          onClick={handleConnectCommunityFeed}
+                          className="w-full h-11 bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-600 hover:to-indigo-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95 transition-all"
+                        >
+                          <Zap size={14} /> Connect & Initialize Radar
+                        </Button>
+                      </div>
+                    </div>
+
+                    {/* Connected Nodes List / Empty State */}
+                    <div className="pt-2 border-t border-white/[0.08]">
+                      {connectedNodes.length === 0 ? (
+                        <div className="p-6 rounded-2xl bg-[#050609]/60 border border-dashed border-white/10 text-center space-y-2">
+                          <Compass size={24} className="text-cyan-400 mx-auto animate-spin-slow" />
+                          <p className="text-xs font-bold text-slate-300 font-display">No active intelligence feeds connected</p>
+                          <p className="text-[11px] font-mono text-slate-500 max-w-sm mx-auto">
+                            Drop your Telegram or WhatsApp group links above to begin listening for high-intent local customer inquiries.
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="space-y-2.5">
+                          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+                            Active Listening Nodes ({connectedNodes.length})
+                          </span>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            {connectedNodes.map((node, i) => (
+                              <div key={i} className="p-3.5 rounded-2xl bg-[#050609] border border-white/[0.06] flex items-center justify-between gap-2">
+                                <div className="overflow-hidden">
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                                    <p className="text-xs font-bold text-white truncate font-display">{node.name}</p>
+                                  </div>
+                                  <p className="text-[10px] font-mono text-slate-400 mt-0.5">{node.city} • {node.platform.toUpperCase()}</p>
+                                </div>
+                                <span className="text-[9px] font-mono font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-2 py-0.5 rounded-full shrink-0">
+                                  MONITORING
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
                   </div>
 
                   {/* Filter Pills */}

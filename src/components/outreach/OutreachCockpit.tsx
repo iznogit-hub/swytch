@@ -64,52 +64,41 @@ export function OutreachCockpit() {
   const [isIngesting, setIsIngesting] = useState<boolean>(false);
 
   // ─── COMMUNITY RADAR STATE ───
-  const [groups, setGroups] = useState<CommunityGroup[]>(() => CommunityRadarEngine.getCuratedCommunityNodes());
+  const [groups, setGroups] = useState<CommunityGroup[]>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const saved = localStorage.getItem("loyalties_community_nodes");
+        if (saved) return JSON.parse(saved);
+      } catch {}
+    }
+    return [];
+  });
   const [newGroupLink, setNewGroupLink] = useState<string>("");
   const [newGroupName, setNewGroupName] = useState<string>("");
   const [newGroupCity, setNewGroupCity] = useState<string>("Delhi NCR");
   const [newGroupNiche, setNewGroupNiche] = useState<string>("interior_design");
 
-  // Live Radar Signals
-  const [radarSignals, setRadarSignals] = useState<InquiryRadarSignal[]>([
-    {
-      id: "sig_sample_1",
-      groupId: "node_south_delhi_home",
-      groupName: "South Delhi Homeowners & Architects",
-      platform: "whatsapp",
-      senderName: "Rahul Saxena",
-      senderPhoneOrHandle: "+919811234567",
-      messageText: "Hey guys, can someone recommend a reliable interior architect for a 3BHK turnkey renovation in Greater Kailash? Budget is flexible.",
-      detectedKeywords: ["recommend", "interior", "architect", "3bhk", "renovation", "budget"],
-      matchedNicheKey: "interior_design",
-      intentConfidence: 0.95,
-      suggestedQuickResponse: "Hey Rahul! 👋 Saw your inquiry about Interior Designers & Architects in South Delhi Homeowners. Our studio handles turnkey 3BHK projects locally. Check our live Before/After 3D portfolio & instant quote breakdown here: https://portal-z.com/niche/interior_design?ref=gk_lead",
-      status: "pending_review",
-      timestamp: new Date().toISOString(),
-    },
-    {
-      id: "sig_sample_2",
-      groupId: "node_delhi_creatives",
-      groupName: "Delhi NCR Creatives & Freelancers Hub",
-      platform: "telegram",
-      senderName: "Pooja Malhotra",
-      senderPhoneOrHandle: "@poojam_delhi",
-      messageText: "Looking for a wedding cinematographer & photographer for 3-day festivities this December in Delhi. Please share portfolio links!",
-      detectedKeywords: ["looking for", "wedding", "cinematographer", "photographer", "portfolio"],
-      matchedNicheKey: "film_camera",
-      intentConfidence: 0.92,
-      suggestedQuickResponse: "Hi Pooja! ✨ Saw your wedding cinematography request in Delhi NCR Creatives. We specialize in 4K full-bleed cinematic wedding reels. Take a look at our live pre-wedding galleries & package pricing: https://portal-z.com/niche/film_camera",
-      status: "pending_review",
-      timestamp: new Date(Date.now() - 1000 * 60 * 18).toISOString(),
+  // Live Radar Signals (Starts clean and empty until nodes detect active inquiries)
+  const [radarSignals, setRadarSignals] = useState<InquiryRadarSignal[]>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const saved = localStorage.getItem("loyalties_radar_signals");
+        if (saved) return JSON.parse(saved);
+      } catch {}
     }
-  ]);
+    return [];
+  });
 
-  // Value Drop Campaigns
-  const [valueDrops, setValueDrops] = useState<ValueDropCampaign[]>([
-    CommunityRadarEngine.generateValueDrop("interior_design", "Portal-Z Design Collective", "Delhi NCR"),
-    CommunityRadarEngine.generateValueDrop("tattoo", "Inksmith Studio", "Bandra, Mumbai"),
-    CommunityRadarEngine.generateValueDrop("boba", "Velvet Roast Cafe", "Bengaluru"),
-  ]);
+  // Value Drop Campaigns (Starts clean until user triggers niche generation)
+  const [valueDrops, setValueDrops] = useState<ValueDropCampaign[]>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const saved = localStorage.getItem("loyalties_value_drops");
+        if (saved) return JSON.parse(saved);
+      } catch {}
+    }
+    return [];
+  });
 
   // VIP PR Broadcast State
   const [vipHandle, setVipHandle] = useState<string>("naina");
@@ -341,13 +330,19 @@ export function OutreachCockpit() {
       nicheCategory: newGroupNiche,
       memberCount: 250,
       extractedMembersCount: 85,
-      activeSignalsCount: 3,
+      activeSignalsCount: 0,
       status: "monitoring",
       addedAt: new Date().toISOString(),
       isPublicNode: false,
     };
 
-    setGroups([newGroup, ...groups]);
+    const updated = [newGroup, ...groups];
+    setGroups(updated);
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem("loyalties_community_nodes", JSON.stringify(updated));
+      } catch {}
+    }
     setNewGroupLink("");
     setNewGroupName("");
     toast.success(`Connected group node: ${newGroup.name}! Inquiry Radar active.`);
@@ -832,125 +827,147 @@ export function OutreachCockpit() {
               <span className="text-xs font-mono text-slate-400">Social Listening Active</span>
             </div>
 
-            <div className="grid grid-cols-1 gap-5">
-              {radarSignals.map((signal) => (
-                <div
-                  key={signal.id}
-                  className="glass-card p-6 rounded-3xl border border-rose-500/20 bg-gradient-to-b from-rose-950/20 to-transparent space-y-4 shadow-xl"
-                >
-                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-extrabold text-white text-base">{signal.senderName}</span>
-                        <span className="text-xs font-mono text-slate-400">({signal.senderPhoneOrHandle || "Member"})</span>
-                        <span className="bg-rose-500/20 text-rose-300 border border-rose-500/30 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
-                          {(signal.intentConfidence * 100).toFixed(0)}% INTENT
-                        </span>
-                      </div>
-                      <p className="text-xs text-slate-400 font-mono mt-0.5">
-                        Group: <span className="text-indigo-400 font-bold">{signal.groupName}</span> ({signal.platform.toUpperCase()})
-                      </p>
-                    </div>
-                    <span className="text-[10px] font-mono text-slate-400">{signal.timestamp.split("T")[1]?.slice(0, 5)}</span>
-                  </div>
-
-                  {/* Captured Message */}
-                  <div className="p-4 bg-black/60 rounded-2xl border border-white/[0.08] text-xs font-mono text-slate-200">
-                    &quot;{signal.messageText}&quot;
-                  </div>
-
-                  {/* Suggested 1-Tap Quick Response */}
-                  <div className="space-y-2">
-                    <div className="flex justify-between items-center text-[10px] font-mono uppercase text-slate-400 font-bold">
-                      <span>Generated 1-Tap Quick Response Drop:</span>
-                      <span className="text-emerald-400">Non-spam • Verified Showcase</span>
-                    </div>
-                    <textarea
-                      value={signal.suggestedQuickResponse}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setRadarSignals(prev => prev.map(s => s.id === signal.id ? { ...s, suggestedQuickResponse: val } : s));
-                      }}
-                      rows={3}
-                      className="w-full p-3.5 bg-[#050609] border border-white/10 rounded-2xl text-xs font-mono text-slate-200 focus:border-indigo-500 focus:outline-none"
-                    />
-                  </div>
-
-                  {/* 1-Tap Response Actions */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono text-slate-400">Trigger Keywords:</span>
-                      {signal.detectedKeywords.map((k, i) => (
-                        <span key={i} className="text-[10px] font-mono bg-white/[0.06] px-2 py-0.5 rounded-md text-slate-300">
-                          #{k}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <a
-                        href={signal.platform === "telegram" ? `https://t.me/share/url?url=${encodeURIComponent(signal.suggestedQuickResponse)}` : `https://wa.me/?text=${encodeURIComponent(signal.suggestedQuickResponse)}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="h-10 px-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-md cursor-pointer"
-                      >
-                        <Send size={13} /> Drop 1-Tap Quick Response
-                      </a>
-                    </div>
-                  </div>
+            {radarSignals.length === 0 ? (
+              <div className="glass-card p-10 rounded-3xl text-center border border-white/[0.08] space-y-3">
+                <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 mx-auto">
+                  <Radio size={22} className="animate-pulse" />
                 </div>
-              ))}
-            </div>
+                <h4 className="text-base font-bold text-white font-display">No Active Inquiry Signals</h4>
+                <p className="text-xs text-slate-400 font-mono max-w-md mx-auto">
+                  Radar is active across your connected group nodes. When members in your WhatsApp or Telegram groups ask for recommendations or services, intent alerts and 1-tap quick response drops will appear here.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-5">
+                {radarSignals.map((signal) => (
+                  <div
+                    key={signal.id}
+                    className="glass-card p-6 rounded-3xl border border-rose-500/20 bg-gradient-to-b from-rose-950/20 to-transparent space-y-4 shadow-xl"
+                  >
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="font-extrabold text-white text-base">{signal.senderName}</span>
+                          <span className="text-xs font-mono text-slate-400">({signal.senderPhoneOrHandle || "Member"})</span>
+                          <span className="bg-rose-500/20 text-rose-300 border border-rose-500/30 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
+                            {(signal.intentConfidence * 100).toFixed(0)}% INTENT
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-400 font-mono mt-0.5">
+                          Group: <span className="text-indigo-400 font-bold">{signal.groupName}</span> ({signal.platform.toUpperCase()})
+                        </p>
+                      </div>
+                      <span className="text-[10px] font-mono text-slate-400">{signal.timestamp.split("T")[1]?.slice(0, 5)}</span>
+                    </div>
+
+                    {/* Captured Message */}
+                    <div className="p-4 bg-black/60 rounded-2xl border border-white/[0.08] text-xs font-mono text-slate-200">
+                      &quot;{signal.messageText}&quot;
+                    </div>
+
+                    {/* Suggested 1-Tap Quick Response */}
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center text-[10px] font-mono uppercase text-slate-400 font-bold">
+                        <span>Generated 1-Tap Quick Response Drop:</span>
+                        <span className="text-emerald-400">Non-spam • Verified Showcase</span>
+                      </div>
+                      <textarea
+                        value={signal.suggestedQuickResponse}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setRadarSignals(prev => prev.map(s => s.id === signal.id ? { ...s, suggestedQuickResponse: val } : s));
+                        }}
+                        rows={3}
+                        className="w-full p-3.5 bg-[#050609] border border-white/10 rounded-2xl text-xs font-mono text-slate-200 focus:border-indigo-500 focus:outline-none"
+                      />
+                    </div>
+
+                    {/* 1-Tap Response Actions */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-mono text-slate-400">Trigger Keywords:</span>
+                        {signal.detectedKeywords.map((k, i) => (
+                          <span key={i} className="text-[10px] font-mono bg-white/[0.06] px-2 py-0.5 rounded-md text-slate-300">
+                            #{k}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <a
+                          href={signal.platform === "telegram" ? `https://t.me/share/url?url=${encodeURIComponent(signal.suggestedQuickResponse)}` : `https://wa.me/?text=${encodeURIComponent(signal.suggestedQuickResponse)}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="h-10 px-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-md cursor-pointer"
+                        >
+                          <Send size={13} /> Drop 1-Tap Quick Response
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* 👥 CONNECTED COMMUNITY NODES LIBRARY */}
           <div className="space-y-4">
             <h3 className="text-base font-bold text-white font-display flex items-center gap-2">
               <Users size={16} className="text-indigo-400" />
-              Connected Group Nodes & Warm CRM Sync
+              Connected Group Nodes & Warm CRM Sync ({groups.length})
             </h3>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {groups.map((g) => (
-                <div key={g.id} className="glass-card p-5 rounded-3xl border border-white/10 space-y-3 shadow-lg">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <h4 className="font-bold text-white text-sm">{g.name}</h4>
-                      <p className="text-[10px] font-mono text-slate-400 mt-0.5">{g.city} • {g.nicheCategory}</p>
+            {groups.length === 0 ? (
+              <div className="glass-card p-10 rounded-3xl text-center border border-white/[0.08] space-y-3">
+                <Compass size={32} className="text-indigo-400 mx-auto" />
+                <h4 className="text-base font-bold text-white font-display">No Community Nodes Connected</h4>
+                <p className="text-xs text-slate-400 font-mono max-w-md mx-auto">
+                  Paste your joined WhatsApp group links (chat.whatsapp.com/...) or Telegram channels (t.me/...) above to initialize social listening.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {groups.map((g) => (
+                  <div key={g.id} className="glass-card p-5 rounded-3xl border border-white/10 space-y-3 shadow-lg">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <h4 className="font-bold text-white text-sm">{g.name}</h4>
+                        <p className="text-[10px] font-mono text-slate-400 mt-0.5">{g.city} • {g.nicheCategory}</p>
+                      </div>
+                      <span className="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
+                        {g.platform.toUpperCase()}
+                      </span>
                     </div>
-                    <span className="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
-                      {g.platform.toUpperCase()}
-                    </span>
-                  </div>
 
-                  <div className="p-3 bg-[#050609] rounded-xl border border-white/[0.06] text-xs font-mono text-slate-300 space-y-1">
-                    <p className="flex justify-between">
-                      <span className="text-slate-400">Total Members:</span>
-                      <span className="font-bold text-white">{g.memberCount}</span>
-                    </p>
-                    <p className="flex justify-between">
-                      <span className="text-slate-400">Synced Contacts:</span>
-                      <span className="font-bold text-emerald-400">{g.extractedMembersCount}</span>
-                    </p>
-                    <p className="flex justify-between">
-                      <span className="text-slate-400">Active Signals:</span>
-                      <span className="font-bold text-rose-400">{g.activeSignalsCount}</span>
-                    </p>
-                  </div>
+                    <div className="p-3 bg-[#050609] rounded-xl border border-white/[0.06] text-xs font-mono text-slate-300 space-y-1">
+                      <p className="flex justify-between">
+                        <span className="text-slate-400">Total Members:</span>
+                        <span className="font-bold text-white">{g.memberCount}</span>
+                      </p>
+                      <p className="flex justify-between">
+                        <span className="text-slate-400">Synced Contacts:</span>
+                        <span className="font-bold text-emerald-400">{g.extractedMembersCount}</span>
+                      </p>
+                      <p className="flex justify-between">
+                        <span className="text-slate-400">Active Signals:</span>
+                        <span className="font-bold text-rose-400">{g.activeSignalsCount}</span>
+                      </p>
+                    </div>
 
-                  <div className="flex items-center gap-2 pt-1">
-                    <a
-                      href={g.inviteUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex-1 text-center py-2 bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 rounded-xl text-xs font-mono border border-white/[0.08]"
-                    >
-                      Open Group
-                    </a>
+                    <div className="flex items-center gap-2 pt-1">
+                      <a
+                        href={g.inviteUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex-1 text-center py-2 bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 rounded-xl text-xs font-mono border border-white/[0.08]"
+                      >
+                        Open Group
+                      </a>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -961,48 +978,82 @@ export function OutreachCockpit() {
       {subMode === "VALUE_DROPS" && (
         <div className="space-y-6">
           <div className="glass-card p-6 rounded-3xl border border-white/10 space-y-3">
-            <h3 className="text-base font-bold text-white font-display flex items-center gap-2">
-              <Share2 size={18} className="text-amber-400" />
-              Scheduled Value Drop Engine (High-Value Educational Posts)
-            </h3>
-            <p className="text-xs text-slate-400 font-mono">
-              Instead of spamming sales pitches, post curated weekly guides and perks that establish immediate local authority. Staggered with 45-minute gaps to keep accounts 100% safe.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {valueDrops.map((drop, idx) => (
-              <div key={idx} className="glass-card p-6 rounded-3xl border border-white/10 space-y-4 shadow-xl">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h4 className="font-bold text-base text-white">{drop.title}</h4>
-                    <p className="text-xs text-slate-400 font-mono mt-0.5">Niche: <span className="text-amber-400 font-bold">{drop.nicheKey}</span></p>
-                  </div>
-                  <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
-                    {drop.staggerDelayMinutes}m Stagger Delay
-                  </span>
-                </div>
-
-                <div className="p-4 bg-[#050609] rounded-2xl border border-white/[0.06] text-xs font-mono text-slate-200 whitespace-pre-wrap leading-relaxed">
-                  {drop.content}
-                </div>
-
-                <div className="flex items-center justify-between gap-3 pt-2">
-                  <span className="text-[10px] font-mono text-slate-400">
-                    🛡️ Safety Guard: 1 Group / 45 Min
-                  </span>
-                  <a
-                    href={`https://wa.me/?text=${encodeURIComponent(drop.content)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="h-10 px-5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-md cursor-pointer"
-                  >
-                    <Share2 size={13} /> 1-Tap Drop to Groups
-                  </a>
-                </div>
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+              <div>
+                <h3 className="text-base font-bold text-white font-display flex items-center gap-2">
+                  <Share2 size={18} className="text-amber-400" />
+                  Scheduled Value Drop Engine (High-Value Educational Posts)
+                </h3>
+                <p className="text-xs text-slate-400 font-mono mt-0.5">
+                  Curated weekly guides and perks that establish immediate local authority. Staggered with 45-minute gaps to keep accounts 100% safe.
+                </p>
               </div>
-            ))}
+              <Button
+                onClick={() => {
+                  const newDrop = CommunityRadarEngine.generateValueDrop(ingestNiche, "Portal-Z Growth Studio", ingestCity);
+                  setValueDrops(prev => [newDrop, ...prev]);
+                  toast.success("Value drop generated with tailored spintax!");
+                }}
+                className="h-10 px-4 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md cursor-pointer shrink-0"
+              >
+                <Plus size={14} className="mr-1" /> Generate Value Drop
+              </Button>
+            </div>
           </div>
+
+          {valueDrops.length === 0 ? (
+            <div className="glass-card p-12 rounded-3xl text-center border border-white/[0.08] space-y-4">
+              <Sparkles size={36} className="text-amber-400 mx-auto" />
+              <h3 className="text-lg font-bold text-white font-display">No Value Drops Generated</h3>
+              <p className="text-xs text-slate-400 font-mono max-w-md mx-auto">
+                Generate value drop guides tailored to your niche. Drop them directly into local WhatsApp and Telegram groups to drive inbound client requests.
+              </p>
+              <Button
+                onClick={() => {
+                  const newDrop = CommunityRadarEngine.generateValueDrop(ingestNiche, "Portal-Z Growth Studio", ingestCity);
+                  setValueDrops(prev => [newDrop, ...prev]);
+                  toast.success("Value drop generated with tailored spintax!");
+                }}
+                className="h-10 px-5 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md cursor-pointer"
+              >
+                <Plus size={14} className="mr-1" /> Generate Value Drop
+              </Button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {valueDrops.map((drop, idx) => (
+                <div key={idx} className="glass-card p-6 rounded-3xl border border-white/10 space-y-4 shadow-xl">
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <h4 className="font-bold text-base text-white">{drop.title}</h4>
+                      <p className="text-xs text-slate-400 font-mono mt-0.5">Niche: <span className="text-amber-400 font-bold">{drop.nicheKey}</span></p>
+                    </div>
+                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
+                      {drop.staggerDelayMinutes}m Stagger Delay
+                    </span>
+                  </div>
+
+                  <div className="p-4 bg-[#050609] rounded-2xl border border-white/[0.06] text-xs font-mono text-slate-200 whitespace-pre-wrap leading-relaxed">
+                    {drop.content}
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 pt-2">
+                    <span className="text-[10px] font-mono text-slate-400">
+                      🛡️ Safety Guard: 1 Group / 45 Min
+                    </span>
+                    <a
+                      href={`https://wa.me/?text=${encodeURIComponent(drop.content)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="h-10 px-5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-md cursor-pointer"
+                    >
+                      <Share2 size={13} /> 1-Tap Drop to Groups
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
