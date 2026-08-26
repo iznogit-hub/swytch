@@ -1,10 +1,9 @@
-import * as fs from "fs";
-import * as path from "path";
 import { OutreachLead } from "./types";
 
 /**
  * ==============================================================================
  * AAA ENTERPRISE: IDEMPOTENCY, 30-DAY ANTI-DUPLICATE & DEAD LETTER QUEUE (DLQ)
+ * Browser-safe and Node.js daemon compatible.
  * ==============================================================================
  */
 
@@ -22,34 +21,68 @@ export interface DLQItem {
   status: "PENDING_REVIEW" | "RETRY_QUEUED" | "DISCARDED";
 }
 
+// In-memory fallback for client-side execution
+const inMemoryBlacklist = new Set<string>();
+const inMemoryDLQ: DLQItem[] = [];
+const inMemoryHistory: Record<string, { lastSentAt: string; leadId: string; businessName?: string }> = {};
+
+function getNodeModules() {
+  if (typeof window === "undefined") {
+    try {
+      const fs = eval('require("fs")');
+      const path = eval('require("path")');
+      return { fs, path };
+    } catch {
+      return { fs: null, path: null };
+    }
+  }
+  return { fs: null, path: null };
+}
+
 export class IdempotencyEngine {
-  private static blacklistPath = path.resolve(process.cwd(), "data", "blacklist.json");
-  private static dlqPath = path.resolve(process.cwd(), "data", "dlq_queue.json");
-  private static dispatchHistoryPath = path.resolve(process.cwd(), "data", "dispatch_history.json");
+  private static getPaths() {
+    const { path } = getNodeModules();
+    if (!path) return { blacklist: "", dlq: "", history: "", dataDir: "" };
+    const dataDir = path.resolve(process.cwd(), "data");
+    return {
+      dataDir,
+      blacklist: path.resolve(dataDir, "blacklist.json"),
+      dlq: path.resolve(dataDir, "dlq_queue.json"),
+      history: path.resolve(dataDir, "dispatch_history.json"),
+    };
+  }
 
   /**
    * Initializes local storage files if they don't exist
    */
   private static ensureFilesExist(): void {
-    const dataDir = path.resolve(process.cwd(), "data");
-    if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
+    const { fs } = getNodeModules();
+    if (!fs) return;
+    const paths = this.getPaths();
+    if (!fs.existsSync(paths.dataDir)) fs.mkdirSync(paths.dataDir, { recursive: true });
 
-    if (!fs.existsSync(this.blacklistPath)) fs.writeFileSync(this.blacklistPath, JSON.stringify([]));
-    if (!fs.existsSync(this.dlqPath)) fs.writeFileSync(this.dlqPath, JSON.stringify([]));
-    if (!fs.existsSync(this.dispatchHistoryPath)) fs.writeFileSync(this.dispatchHistoryPath, JSON.stringify({}));
+    if (!fs.existsSync(paths.blacklist)) fs.writeFileSync(paths.blacklist, JSON.stringify([]));
+    if (!fs.existsSync(paths.dlq)) fs.writeFileSync(paths.dlq, JSON.stringify([]));
+    if (!fs.existsSync(paths.history)) fs.writeFileSync(paths.history, JSON.stringify({}));
   }
 
   /**
    * 1. Checks if a phone number is on the Global Blacklist / DNC list
    */
   public static isBlacklisted(phone: string): boolean {
+    const cleanPhone = phone.replace(/\D/g, "");
+    const { fs } = getNodeModules();
+    if (!fs) {
+      return inMemoryBlacklist.has(cleanPhone);
+    }
+
     this.ensureFilesExist();
     try {
-      const cleanPhone = phone.replace(/\D/g, "");
-      const list: string[] = JSON.parse(fs.readFileSync(this.blacklistPath, "utf-8"));
+      const paths = this.getPaths();
+      const list: string[] = JSON.parse(fs.readFileSync(paths.blacklist, "utf-8"));
       return list.includes(cleanPhone);
     } catch {
-      return false;
+      return inMemoryBlacklist.has(cleanPhone);
     }
   }
 
@@ -57,13 +90,19 @@ export class IdempotencyEngine {
    * Adds a phone number to the Global Blacklist (triggered on "STOP" / opt-out)
    */
   public static addToBlacklist(phone: string, reason = "USER_OPT_OUT_STOP"): void {
+    const cleanPhone = phone.replace(/\D/g, "");
+    inMemoryBlacklist.add(cleanPhone);
+
+    const { fs } = getNodeModules();
+    if (!fs) return;
+
     this.ensureFilesExist();
     try {
-      const cleanPhone = phone.replace(/\D/g, "");
-      const list: string[] = JSON.parse(fs.readFileSync(this.blacklistPath, "utf-8"));
+      const paths = this.getPaths();
+      const list: string[] = JSON.parse(fs.readFileSync(paths.blacklist, "utf-8"));
       if (!list.includes(cleanPhone)) {
         list.push(cleanPhone);
-        fs.writeFileSync(this.blacklistPath, JSON.stringify(list, null, 2));
+        fs.writeFileSync(paths.blacklist, JSON.stringify(list, null, 2));
         console.log(`🚫 [BLACKLIST ADDED]: +${cleanPhone} added to DNC list (${reason})`);
       }
     } catch (e) {
@@ -75,7 +114,6 @@ export class IdempotencyEngine {
    * 2. 30-Day Idempotency Guard: Verifies this lead/phone has not been contacted in the last 30 days
    */
   public static canDispatchLead(lead: OutreachLead): { allowed: boolean; reason?: string } {
-    this.ensureFilesExist();
     const cleanPhone = lead.phone.replace(/\D/g, "");
 
     // 1. Blacklist check
@@ -83,10 +121,24 @@ export class IdempotencyEngine {
       return { allowed: false, reason: "Phone number is on the Global Blacklist (DNC)." };
     }
 
-    // 2. 30-day send history check
+    // 2. In-memory check
+    const memRecord = inMemoryHistory[cleanPhone];
+    if (memRecord) {
+      const lastSentDate = new Date(memRecord.lastSentAt);
+      const daysSince = (Date.now() - lastSentDate.getTime()) / (1000 * 60 * 60 * 24);
+      if (daysSince < 30) {
+        return { allowed: false, reason: `30-Day Idempotency Guard: Contacted ${daysSince.toFixed(1)} days ago.` };
+      }
+    }
+
+    const { fs } = getNodeModules();
+    if (!fs) return { allowed: true };
+
+    this.ensureFilesExist();
     try {
+      const paths = this.getPaths();
       const history: Record<string, { lastSentAt: string; leadId: string }> = JSON.parse(
-        fs.readFileSync(this.dispatchHistoryPath, "utf-8")
+        fs.readFileSync(paths.history, "utf-8")
       );
 
       const record = history[cleanPhone];
@@ -112,11 +164,21 @@ export class IdempotencyEngine {
    * Records a confirmed delivery in the dispatch history
    */
   public static recordSuccessfulDispatch(lead: OutreachLead): void {
-    this.ensureFilesExist();
     const cleanPhone = lead.phone.replace(/\D/g, "");
+    inMemoryHistory[cleanPhone] = {
+      lastSentAt: new Date().toISOString(),
+      leadId: lead.id,
+      businessName: lead.businessName,
+    };
+
+    const { fs } = getNodeModules();
+    if (!fs) return;
+
+    this.ensureFilesExist();
     try {
+      const paths = this.getPaths();
       const history: Record<string, { lastSentAt: string; leadId: string; businessName: string }> = JSON.parse(
-        fs.readFileSync(this.dispatchHistoryPath, "utf-8")
+        fs.readFileSync(paths.history, "utf-8")
       );
 
       history[cleanPhone] = {
@@ -125,7 +187,7 @@ export class IdempotencyEngine {
         businessName: lead.businessName,
       };
 
-      fs.writeFileSync(this.dispatchHistoryPath, JSON.stringify(history, null, 2));
+      fs.writeFileSync(paths.history, JSON.stringify(history, null, 2));
     } catch (e) {
       console.error("Failed to record dispatch history:", e);
     }
@@ -135,14 +197,6 @@ export class IdempotencyEngine {
    * 3. Routes a failed dispatch into the Dead Letter Queue (DLQ)
    */
   public static routeToDLQ(lead: OutreachLead, failedReason: string): DLQItem {
-    this.ensureFilesExist();
-    let dlqList: DLQItem[] = [];
-    try {
-      dlqList = JSON.parse(fs.readFileSync(this.dlqPath, "utf-8"));
-    } catch {
-      dlqList = [];
-    }
-
     const dlqItem: DLQItem = {
       id: `dlq_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
       leadId: lead.id,
@@ -157,9 +211,27 @@ export class IdempotencyEngine {
       status: "PENDING_REVIEW",
     };
 
-    dlqList.push(dlqItem);
-    fs.writeFileSync(this.dlqPath, JSON.stringify(dlqList, null, 2));
-    console.log(`⚠️ [ROUTED TO DLQ]: Lead "${lead.businessName}" (${lead.phone}) -> Reason: ${failedReason}`);
+    inMemoryDLQ.push(dlqItem);
+
+    const { fs } = getNodeModules();
+    if (!fs) return dlqItem;
+
+    this.ensureFilesExist();
+    try {
+      const paths = this.getPaths();
+      let dlqList: DLQItem[] = [];
+      try {
+        dlqList = JSON.parse(fs.readFileSync(paths.dlq, "utf-8"));
+      } catch {
+        dlqList = [];
+      }
+
+      dlqList.push(dlqItem);
+      fs.writeFileSync(paths.dlq, JSON.stringify(dlqList, null, 2));
+      console.log(`⚠️ [ROUTED TO DLQ]: Lead "${lead.businessName}" (${lead.phone}) -> Reason: ${failedReason}`);
+    } catch (e) {
+      console.error("Failed to write DLQ:", e);
+    }
 
     return dlqItem;
   }
@@ -168,11 +240,15 @@ export class IdempotencyEngine {
    * Retrieves all active Dead Letter Queue items
    */
   public static getDLQItems(): DLQItem[] {
+    const { fs } = getNodeModules();
+    if (!fs) return inMemoryDLQ;
+
     this.ensureFilesExist();
     try {
-      return JSON.parse(fs.readFileSync(this.dlqPath, "utf-8"));
+      const paths = this.getPaths();
+      return JSON.parse(fs.readFileSync(paths.dlq, "utf-8"));
     } catch {
-      return [];
+      return inMemoryDLQ;
     }
   }
 }
