@@ -10,7 +10,7 @@ import {
 describe("The 5 Growth Multiplier Engines", () => {
   it("Engine 1: Review Shield redirects 5 stars to Google Maps and 1-3 stars to private box", () => {
     const googleUrl = "https://g.page/r/test/review";
-    const privateUrl = "https://portal-z.com/feedback/123";
+    const privateUrl = "https://loyalties.space/feedback/123";
 
     const pos = ReviewShieldEngine.resolveRedirect(5, googleUrl, privateUrl);
     expect(pos.isPublicBooster).toBe(true);

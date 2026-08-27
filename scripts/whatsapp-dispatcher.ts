@@ -65,7 +65,7 @@ export class WhatsAppDispatcherDaemon {
 
   public async start() {
     console.log(`\n================================================================`);
-    console.log(`⚡ [Portal-Z] WhatsApp Human-in-the-Loop Dispatcher Daemon`);
+    console.log(`⚡ [Loyalties Space] WhatsApp Human-in-the-Loop Dispatcher Daemon`);
     console.log(`🛡️  Mode: ${CONFIG.simulateMode ? "SIMULATION (Dry Run)" : "LIVE BAILEYS CLIENT"}`);
     console.log(`⏱️  Pacing: ${CONFIG.minDelaySeconds}s - ${CONFIG.maxDelaySeconds}s Jitter`);
     console.log(`🕒 Working Hours: ${CONFIG.businessHoursStart}:00 to 19:30 Local Time`);

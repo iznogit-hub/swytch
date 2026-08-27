@@ -158,7 +158,7 @@ export function GrowthEnginesSimulator({
     play("click");
     const msg = MissedCallRescueEngine.generateRescueMessage(
       businessName,
-      `https://portal-z.com/niche/${nicheKey}?source=missed_call`,
+      `https://loyalties.space/niche/${nicheKey}?source=missed_call`,
       isAfterHours
     );
     setMissedCallMessage(msg);
@@ -185,7 +185,7 @@ export function GrowthEnginesSimulator({
       "Pooja",
       businessName,
       500,
-      `https://portal-z.com/niche/${nicheKey}?ref=friend_pooja`
+      `https://loyalties.space/niche/${nicheKey}?ref=friend_pooja`
     );
     setReferralInvite(msg);
   };
@@ -196,7 +196,7 @@ export function GrowthEnginesSimulator({
       "Vikram",
       businessName,
       nicheLabel,
-      `https://portal-z.com/niche/${nicheKey}/book`,
+      `https://loyalties.space/niche/${nicheKey}/book`,
       15,
       35
     );

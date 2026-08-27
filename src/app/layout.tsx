@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   keywords: ["Exorrhiza", "Loyalties Space", "Autonomous Growth OS", "Local Business Intelligence", "High Performance Next.js"],
   authors: [{ name: "Exorrhiza by Loyalties Space" }],
   creator: "Exorrhiza",
-  metadataBase: new URL("https://loyalties.network"),
+  metadataBase: new URL("https://loyalties.space"),
   openGraph: {
     title: "Exorrhiza by Loyalties Space | Autonomous Local Business Intelligence OS",
     description: "Modular architectures, automated Google Maps audits, Spintax outreach, and VIP PR broadcaster for modern businesses.",

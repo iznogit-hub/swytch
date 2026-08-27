@@ -561,7 +561,7 @@ export default function Home() {
             {Array(10).fill("").map((_, i) => (
                 <div key={i} className="flex items-center gap-8 mx-8">
                     <span className="text-sm font-black italic text-cyan-400 uppercase tracking-widest drop-shadow-[0_0_5px_rgba(34,211,238,0.8)]">
-                        LOYALTIES NETWORK DOMINATES THE GRID
+                        LOYALTIES SPACE DOMINATES THE GRID
                     </span>
                     <Flame size={16} className="text-blue-500" />
                     <span className="text-sm font-mono text-white/60 uppercase">

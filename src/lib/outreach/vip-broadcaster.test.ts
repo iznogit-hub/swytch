@@ -4,7 +4,7 @@ import { VIPBroadcasterEngine } from "./vip-broadcaster";
 describe("VIPBroadcasterEngine", () => {
   it("generates natural Spintax drops with influencer handle and VIP link", () => {
     const handle = "naina_growth";
-    const vipLink = "https://loyalties.network/vip/naina_growth";
+    const vipLink = "https://loyalties.space/vip/naina_growth";
 
     const dropCasual = VIPBroadcasterEngine.generateGroupPRDrop(handle, vipLink, "casual");
     expect(dropCasual).toContain("naina_growth");
@@ -29,7 +29,7 @@ describe("VIPBroadcasterEngine", () => {
     const logs = await VIPBroadcasterEngine.dispatchToGroupsSafely({
       influencerName: "Naina",
       influencerHandle: "@naina",
-      vipLink: "https://loyalties.network/vip/naina",
+      vipLink: "https://loyalties.space/vip/naina",
       targetGroups: [
         { id: "grp_delhi_founders", name: "Delhi NCR Startup Hub", platform: "whatsapp" },
         { id: "grp_blr_d2c", name: "Bengaluru D2C Founders", platform: "telegram" },

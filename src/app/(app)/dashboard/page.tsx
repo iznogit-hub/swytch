@@ -257,7 +257,7 @@ export default function DashboardPage() {
       
       {/* ─── STICKY QUICK-CONNECT ─── */}
       <a 
-        href={`https://wa.me/919638812047?text=Hi%20Amber,%20I'm%20setting%20up%20my%20website%20on%20Loyalties%20Network!`}
+        href={`https://wa.me/919638812047?text=Hi%20Amber,%20I'm%20setting%20up%20my%20website%20on%20Loyalties%20Space!`}
         target="_blank"
         rel="noreferrer"
         className="fixed bottom-6 right-6 z-[100] bg-gradient-to-r from-emerald-500 to-teal-600 text-white p-4 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all group border border-emerald-400/30"

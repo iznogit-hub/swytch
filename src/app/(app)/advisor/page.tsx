@@ -78,7 +78,7 @@ const KNOWLEDGE_BASE: AIKnowledgeTopic[] = [
       "3. Share it across relevant business groups with 3-12 min natural delays.",
       "4. Direct all interested leads straight to your WhatsApp inbox."
     ],
-    copySnippet: "Hey everyone, did anyone see @naina's video on how local businesses are saving 20% commission on orders? I got their private VIP link if anyone wants to check it out: https://loyalties.network/vip/naina",
+    copySnippet: "Hey everyone, did anyone see @naina's video on how local businesses are saving 20% commission on orders? I got their private VIP link if anyone wants to check it out: https://loyalties.space/vip/naina",
     toolActionLink: { label: "View VIP Demo Page", href: "/vip/naina" }
   },
 

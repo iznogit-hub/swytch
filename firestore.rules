@@ -68,7 +68,7 @@ service cloud.firestore {
     }
 
     // ==========================================
-    // 2. PORTAL-Z OUTREACH LEADS (HITL COCKPIT)
+    // 2. LOYALTIES SPACE OUTREACH LEADS (HITL COCKPIT)
     // ==========================================
     
     match /outreach_leads/{leadId} {

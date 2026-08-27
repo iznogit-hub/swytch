@@ -2,7 +2,7 @@ import { SpintaxEngine } from "./spintax-engine";
 
 /**
  * ==============================================================================
- * PORTAL-Z: SAFE VIP PR GROUP BROADCASTER ENGINE
+ * LOYALTIES SPACE: SAFE VIP PR GROUP BROADCASTER ENGINE
  * Drives massive inbound acquisition by broadcasting authentic PR/Influencer events
  * into joined WhatsApp and Telegram groups with aggressive anti-ban human jitter.
  * ==============================================================================
@@ -60,7 +60,7 @@ const TEMPLATE_INSIDER_DROP = `
  * Template 3: Direct Tactical Opportunity (FOMO & Limited allocation)
  */
 const TEMPLATE_TACTICAL_DROP = `
-{Hey team|Hi guys}, @{{INFLUENCER_HANDLE}} just shared an exclusive VIP invite for the Portal-Z ₹9,999 Growth Engine:
+{Hey team|Hi guys}, @{{INFLUENCER_HANDLE}} just shared an exclusive VIP invite for the Loyalties Space ₹9,999 Growth Engine:
 
 ⚡ Sub-second mobile speed (100/100 Google PageSpeed)
 ⚡ 15-second missed call WhatsApp auto-rescue

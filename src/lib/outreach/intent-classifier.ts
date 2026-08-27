@@ -17,7 +17,7 @@ export class IntentClassifier {
   public static classify(
     text: string,
     lead: OutreachLead,
-    baseUrl = "https://portal-z.com"
+    baseUrl = "https://loyalties.space"
   ): IntentClassificationResult {
     const sanitized = text.toLowerCase().trim();
     const nicheHook = getNicheHook(lead.nicheKey);

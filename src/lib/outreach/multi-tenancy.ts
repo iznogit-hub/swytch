@@ -12,8 +12,8 @@ export class MultiTenantEngine {
       "org_default_founder",
       {
         id: "org_default_founder",
-        name: "Portal-Z HQ (Founder Node)",
-        ownerEmail: "founder@portal-z.com",
+        name: "Loyalties Space HQ (Founder Node)",
+        ownerEmail: "founder@loyalties.space",
         phone: "+919638812047",
         tier: "founder_override",
         status: "active",

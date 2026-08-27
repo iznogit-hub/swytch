@@ -7,7 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/admin/", "/api/"], // Protect admin and API routes
     },
-    // TODO: Replace with your actual deployed domain
-    sitemap: "https://bee-popper.vercel.app/sitemap.xml", 
+    sitemap: "https://loyalties.space/sitemap.xml",
   };
 }

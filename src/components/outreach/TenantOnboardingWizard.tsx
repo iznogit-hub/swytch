@@ -53,7 +53,7 @@ export function TenantOnboardingWizard({ isOpen, onClose, onComplete }: Props) {
     setTimeout(() => {
       const org = MultiTenantEngine.createOrganization({
         name: agencyName,
-        ownerEmail: ownerEmail || "client@portal-z.com",
+        ownerEmail: ownerEmail || "client@loyalties.space",
         phone: phone || "+919876543210",
         tier: "growth_saas_2999",
       });

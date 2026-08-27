@@ -116,7 +116,7 @@ export function OutreachCockpit() {
       const logs = await VIPBroadcasterEngine.dispatchToGroupsSafely({
         influencerName: cleanH,
         influencerHandle: cleanH,
-        vipLink: `https://loyalties.network/vip/${cleanH}`,
+        vipLink: `https://loyalties.space/vip/${cleanH}`,
         targetGroups: groups.map(g => ({
           id: g.id,
           name: g.name,
@@ -990,7 +990,7 @@ export function OutreachCockpit() {
               </div>
               <Button
                 onClick={() => {
-                  const newDrop = CommunityRadarEngine.generateValueDrop(ingestNiche, "Portal-Z Growth Studio", ingestCity);
+                  const newDrop = CommunityRadarEngine.generateValueDrop(ingestNiche, "Loyalties Space Growth Studio", ingestCity);
                   setValueDrops(prev => [newDrop, ...prev]);
                   toast.success("Value drop generated with tailored spintax!");
                 }}
@@ -1010,7 +1010,7 @@ export function OutreachCockpit() {
               </p>
               <Button
                 onClick={() => {
-                  const newDrop = CommunityRadarEngine.generateValueDrop(ingestNiche, "Portal-Z Growth Studio", ingestCity);
+                  const newDrop = CommunityRadarEngine.generateValueDrop(ingestNiche, "Loyalties Space Growth Studio", ingestCity);
                   setValueDrops(prev => [newDrop, ...prev]);
                   toast.success("Value drop generated with tailored spintax!");
                 }}
@@ -1281,7 +1281,7 @@ export function OutreachCockpit() {
                   <div className="p-4 rounded-2xl bg-[#050609] border border-white/10 font-mono text-xs text-slate-300 whitespace-pre-wrap leading-relaxed">
                     {VIPBroadcasterEngine.generateGroupPRDrop(
                       vipHandle,
-                      `https://loyalties.network/vip/${vipHandle.replace(/^@/, "")}`,
+                      `https://loyalties.space/vip/${vipHandle.replace(/^@/, "")}`,
                       vipVariant
                     )}
                   </div>
@@ -1313,7 +1313,7 @@ export function OutreachCockpit() {
       <WhatsAppQRModal
         isOpen={isQRModalOpen}
         onClose={() => setIsQRModalOpen(false)}
-        organizationName="Portal-Z Live Node"
+        organizationName="Loyalties Space Live Node"
         onConnected={(phone) => setTenantPhone(phone)}
       />
 

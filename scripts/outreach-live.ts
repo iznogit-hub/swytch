@@ -6,7 +6,7 @@ import { generateSyntheticBatch } from "./ingest-leads";
 
 /**
  * ==============================================================================
- * PORTAL-Z: UNIFIED LIVE OUTREACH & INQUIRY RADAR DAEMON ORCHESTRATOR
+ * LOYALTIES SPACE: UNIFIED LIVE OUTREACH & INQUIRY RADAR DAEMON ORCHESTRATOR
  * ==============================================================================
  * Single CLI command to run:
  * 1. Safe Paced WhatsApp Outbound Dispatcher (180s - 420s Jitter)
@@ -59,7 +59,7 @@ async function main() {
 
   // Handle graceful shutdown
   process.on("SIGINT", () => {
-    console.log(`\n\x1b[33m%s\x1b[0m`, `🛑 Gracefully shutting down Portal-Z Outreach Daemon...`);
+    console.log(`\n\x1b[33m%s\x1b[0m`, `🛑 Gracefully shutting down Loyalties Space Outreach Daemon...`);
     process.exit(0);
   });
 

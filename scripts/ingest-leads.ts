@@ -136,7 +136,7 @@ async function runCli() {
   }
 
   console.log(`\n======================================================`);
-  console.log(`🚀 [Portal-Z] God-Mode Lead Ingestion & Enrichment Engine`);
+  console.log(`🚀 [Loyalties Space] God-Mode Lead Ingestion & Enrichment Engine`);
   console.log(`======================================================`);
 
   const isMock = args.includes("--mock") || args.length === 0;

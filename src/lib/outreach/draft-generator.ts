@@ -39,7 +39,7 @@ We just launched a {dedicated|custom high-speed} {{NICHE_LABEL}} {framework|port
  * Variant 2: The ₹9,999 Growth Pack Value Proposition
  */
 const TEMPLATE_GROWTH_PACK = `
-{Hey|Hi|Hello} {{GREETING_TARGET}} — {quick note from the portal-z team|hope you're having a productive week}. {Saw your {{RATING}}★ profile on Google Maps in {{CITY}}|Checked out {{BUSINESS_NAME}} in {{CITY}}}.
+{Hey|Hi|Hello} {{GREETING_TARGET}} — {quick note from the Loyalties Space team|hope you're having a productive week}. {Saw your {{RATING}}★ profile on Google Maps in {{CITY}}|Checked out {{BUSINESS_NAME}} in {{CITY}}}.
 
 We {designed|built} a complete {₹9,999 Growth Setup|growth framework} for {{NICHE_LABEL}} businesses:
 • {{GROWTH_FEATURE_1}}
@@ -114,7 +114,7 @@ export class DraftGenerator {
       }
     }
 
-    const baseUrl = options.baseUrl || "https://portal-z.com";
+    const baseUrl = options.baseUrl || "https://loyalties.space";
     const nicheHook = getNicheHook(lead.nicheKey);
     const rawNicheData = NICHE_DATA[lead.nicheKey] || {};
 

@@ -122,7 +122,7 @@ export function SystemContextMenu() {
         <ContextItem
           icon={Shield}
           label="Support Uplink"
-          onClick={() => window.open("mailto:support@bubblepops.com")}
+          onClick={() => window.open("mailto:support@loyalties.space")}
         />
 
         <div className="h-px bg-white/10 my-1" />

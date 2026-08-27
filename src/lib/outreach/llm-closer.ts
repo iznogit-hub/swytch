@@ -29,10 +29,10 @@ export class AutonomousLLMCloser {
     conversationHistory?: ConversationTurn[];
     baseUrl?: string;
   }): Promise<CloserActionResponse> {
-    const baseUrl = params.baseUrl || "https://portal-z.com";
+    const baseUrl = params.baseUrl || "https://loyalties.space";
     const nicheHook = getNicheHook(params.lead.nicheKey);
     const demoUrl = `${baseUrl}${nicheHook.demoPath}?ref=${encodeURIComponent(params.lead.id)}&source=llm_closer`;
-    const paymentUrl = `https://rzp.io/l/portal-z-growth-${encodeURIComponent(params.lead.businessName.replace(/\s+/g, "-").toLowerCase())}`;
+    const paymentUrl = `https://rzp.io/l/loyalties-growth-${encodeURIComponent(params.lead.businessName.replace(/\s+/g, "-").toLowerCase())}`;
 
     const text = params.incomingMessage.toLowerCase().trim();
 

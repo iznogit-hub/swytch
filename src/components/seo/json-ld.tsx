@@ -4,14 +4,13 @@ export function JsonLd() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "BubblePops Zaibatsu",
-    url: "https://bubblepops.com",
-    logo: "https://bubblepops.com/logo.png",
+    name: "Exorrhiza by Loyalties Space",
+    url: "https://loyalties.space",
+    logo: "https://loyalties.space/favicon.ico",
     description:
-      "The elite algorithmic growth cartel for Instagram creators. Join the Inner Circle.",
+      "Autonomous Local Business Intelligence OS and Growth Engines for High-Growth Local Businesses.",
     sameAs: [
-      "https://instagram.com/bubblepops",
-      "https://twitter.com/bubblepops",
+      "https://twitter.com/loyalties_space",
     ],
     founders: [
       {

@@ -6,7 +6,7 @@ import { AutonomousLLMCloser } from "../src/lib/outreach/llm-closer";
 
 /**
  * ==============================================================================
- * PORTAL-Z: DISTRIBUTED MULTI-TENANT WORKER CLUSTER & ANTI-BAN PROXY MESH
+ * LOYALTIES SPACE: DISTRIBUTED MULTI-TENANT WORKER CLUSTER & ANTI-BAN PROXY MESH
  * ==============================================================================
  */
 

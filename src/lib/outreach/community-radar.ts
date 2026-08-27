@@ -119,7 +119,7 @@ export class CommunityRadarEngine {
     group: CommunityGroup,
     senderName = "Group Member",
     senderContact?: string,
-    baseUrl = "https://portal-z.com"
+    baseUrl = "https://loyalties.space"
   ): InquiryRadarSignal | null {
     let score = 0;
     const detectedKeywords: string[] = [];
@@ -184,7 +184,7 @@ export class CommunityRadarEngine {
     nicheKey: string,
     businessName: string,
     city: string,
-    baseUrl = "https://portal-z.com"
+    baseUrl = "https://loyalties.space"
   ): ValueDropCampaign {
     const nicheHook = getNicheHook(nicheKey);
     const demoUrl = `${baseUrl}${nicheHook.demoPath}?ref=valdrop_${nicheKey}`;
