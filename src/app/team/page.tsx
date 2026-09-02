@@ -53,6 +53,7 @@ const ROLE_DESCRIPTIONS: Record<SwytchRole, { label: string; color: string; desc
 export default function TeamManagementPage() {
   const [members, setMembers] = useState<TeamMemberData[]>([]);
   const [currentUser, setCurrentUser] = useState(firebaseAuth.getCurrentUser());
+  const [authReady, setAuthReady] = useState(false);
   const [emailInput, setEmailInput] = useState('');
   const [roleInput, setRoleInput] = useState<SwytchRole>('creator');
   const [isInviting, setIsInviting] = useState(false);
@@ -60,11 +61,28 @@ export default function TeamManagementPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
-    setMembers(firebaseAuth.getTeamMembers());
+    // Resolve immediately if user is already in memory (returning user)
+    const initial = firebaseAuth.getCurrentUser();
+    if (initial?.uid) {
+      setCurrentUser(initial);
+      setMembers(firebaseAuth.getTeamMembers());
+      setAuthReady(true);
+    }
+
     const unsub = firebaseAuth.onAuthStateChange((user) => {
-      if (user) setCurrentUser(user);
+      if (user) {
+        setCurrentUser(user);
+        setMembers(firebaseAuth.getTeamMembers());
+      }
+      setAuthReady(true);
     });
-    return unsub;
+
+    // Safety: resolve after 300ms max so UI never hangs
+    const timeout = setTimeout(() => setAuthReady(true), 300);
+    return () => {
+      unsub();
+      clearTimeout(timeout);
+    };
   }, []);
 
   const handleInvite = async (e: React.FormEvent) => {
@@ -249,15 +267,45 @@ export default function TeamManagementPage() {
         <div className="rounded-3xl border border-zinc-800 bg-[#111115] p-6 space-y-4 shadow-xl">
           <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
             <h2 className="text-sm font-bold text-white uppercase tracking-wider font-mono">
-              Active Team Roster ({members.length})
+              Active Team Roster {authReady ? `(${members.length})` : ''}
             </h2>
             <span className="text-xs text-zinc-400 font-mono">
-              Firebase Auth Claims Synced
+              {authReady ? 'Firebase Auth Claims Synced' : 'Syncing auth...'}
             </span>
           </div>
 
+          {/* Auth loading skeleton */}
+          {!authReady && (
+            <div className="flex flex-col items-center justify-center py-10 gap-3 text-zinc-500">
+              <div className="h-5 w-5 rounded-full border-2 border-zinc-700 border-t-violet-500 animate-spin" />
+              <p className="text-xs font-mono">Connecting to Firebase Auth...</p>
+            </div>
+          )}
+
+          {/* Unauthenticated empty state */}
+          {authReady && members.length === 0 && (
+            <div className="flex flex-col items-center justify-center py-10 gap-4 text-center">
+              <div className="h-14 w-14 rounded-2xl bg-zinc-800/60 border border-zinc-700 flex items-center justify-center">
+                <Lock className="h-6 w-6 text-zinc-500" />
+              </div>
+              <div className="space-y-1">
+                <p className="text-sm font-bold text-zinc-300">Log in to see your team roster</p>
+                <p className="text-xs text-zinc-500 max-w-xs">
+                  Sign in as <code className="text-violet-400">iznoatwork@gmail.com</code> to manage Shining Tarot&apos;s team members and invite new collaborators.
+                </p>
+              </div>
+              <a
+                href="/auth/login"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-xs shadow-lg shadow-violet-600/30 transition"
+              >
+                <Zap className="h-3.5 w-3.5" />
+                Sign In to Swytch OS
+              </a>
+            </div>
+          )}
+
           <div className="space-y-3">
-            {members.map((member) => {
+            {authReady && members.map((member) => {
               const roleMeta = ROLE_DESCRIPTIONS[member.role] || ROLE_DESCRIPTIONS.viewer;
               const isActive = member.status === 'active';
               const inviteLink = `https://loyalties.space/onboarding?invite=${member.id}`;

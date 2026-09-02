@@ -72,6 +72,13 @@ function OnboardingContent() {
   const [isLinkingUid, setIsLinkingUid] = useState(false);
   const [step0Joined, setStep0Joined] = useState(false);
 
+  // Fast auth-ready: resolves from memory (<1ms) or from onAuthStateChange (<150ms cap)
+  const [authReady, setAuthReady] = useState(() => {
+    // Synchronous check — if user is already in memory, resolve immediately
+    const u = firebaseAuth.getCurrentUser();
+    return !!(u?.uid);
+  });
+
   // Step 1 States (Role Matrix)
   const [selectedRolePreview, setSelectedRolePreview] = useState<SwytchRole>('creator');
 
@@ -110,6 +117,13 @@ function OnboardingContent() {
 
   // Step 0 Auto-Detection on Mount
   useEffect(() => {
+    // Hard cap: never show spinner for more than 150ms
+    const timeout = setTimeout(() => setAuthReady(true), 150);
+    const unsub = firebaseAuth.onAuthStateChange(() => {
+      clearTimeout(timeout);
+      setAuthReady(true);
+    });
+
     const allMembers = firebaseAuth.getTeamMembers();
 
     if (inviteCode) {
@@ -119,7 +133,7 @@ function OnboardingContent() {
         setInviteEmail(match.email);
         setCurrentRole(match.role);
         setSelectedRolePreview(match.role);
-        return;
+        return () => { unsub(); clearTimeout(timeout); };
       }
     }
 
@@ -130,6 +144,8 @@ function OnboardingContent() {
       setCurrentRole(active.role);
       setSelectedRolePreview(active.role);
     }
+
+    return () => { unsub(); clearTimeout(timeout); };
   }, [inviteCode]);
 
   // Log Step Telemetry to Firestore
@@ -284,6 +300,18 @@ function OnboardingContent() {
     setVideoModalContent(content);
     setVideoModalOpen(true);
   };
+
+  if (!authReady) {
+    return (
+      <div className="min-h-screen bg-[#070709] flex flex-col items-center justify-center gap-4 text-zinc-400 font-mono text-xs">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-violet-600 to-indigo-500 shadow-[0_0_20px_rgba(139,92,246,0.4)]">
+          <span className="text-white text-lg font-black">⚡</span>
+        </div>
+        <div className="h-4 w-4 rounded-full border-2 border-zinc-700 border-t-violet-500 animate-spin" />
+        <span className="text-zinc-500">Loading Swytch OS 7-Step Walkthrough...</span>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#070709] text-zinc-100 selection:bg-violet-600 selection:text-white pb-24">
