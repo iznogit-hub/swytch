@@ -181,20 +181,19 @@ export default function LoginPage() {
             <div className="grid grid-cols-2 gap-2 pt-1">
               <button
                 type="button"
-                onClick={() => handleQuickLogin('amber@shiningtarot.com', 'Amber (Owner)')}
+                onClick={() => handleQuickLogin('iznoatwork@gmail.com', 'Amber (Owner)')}
                 className="h-11 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 text-xs font-bold text-white transition flex items-center justify-center gap-2"
               >
                 <span className="h-2 w-2 rounded-full bg-emerald-400" />
                 <span>Amber (Owner)</span>
               </button>
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('naina@shiningtarot.com', 'Naina 850k (Creator)')}
+              <Link
+                href="/onboarding/naina"
                 className="h-11 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 text-xs font-bold text-white transition flex items-center justify-center gap-2"
               >
                 <span className="h-2 w-2 rounded-full bg-pink-400" />
-                <span>Naina (Creator)</span>
-              </button>
+                <span>Naina (Add Account)</span>
+              </Link>
             </div>
 
             {/* Team Onboarding & Invite Link */}

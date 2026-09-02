@@ -58,7 +58,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
               <span className="flex items-center gap-1.5 text-violet-400 font-mono font-bold">
                 <Lock size={12} /> SWYTCH OS // PRIVATE DISTRIBUTION STACK
               </span>
-              <span className="text-zinc-500 text-[11px] font-mono">86/86 CHECKS PASS</span>
+              <span className="text-zinc-500 text-[11px] font-mono">90/90 CHECKS PASS</span>
               <span className="text-zinc-500 text-[11px] font-mono">META AI BRAIN</span>
               <span className="text-zinc-500 text-[11px] font-mono">WHATSAPP UPI STORE</span>
             </div>

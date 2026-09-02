@@ -331,7 +331,7 @@ export default function TeamManagementPage() {
                         <option value="viewer">Viewer</option>
                       </select>
 
-                      {member.email !== 'amber@shiningtarot.com' && (
+                      {member.email !== 'iznoatwork@gmail.com' && member.role !== 'owner' && (
                         <button
                           onClick={() => handleRemove(member.id)}
                           className="p-1.5 rounded-lg border border-red-500/20 bg-red-950/20 text-red-400 hover:bg-red-950/40 transition"

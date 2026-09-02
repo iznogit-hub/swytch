@@ -9,9 +9,26 @@ import { firestoreLogs } from './firestore-logs';
 import { userTokenBridge } from './user-token-bridge';
 import { firestoreAnalytics } from './firestore-analytics';
 
-describe('SWYTCH OS 86-Feature Master Team Ready Suite', () => {
-  it('contains exactly 86 defined Meta platform, Meta AI, Survival Guard, Firebase & Team checks', () => {
-    expect(FEATURE_CHECKLIST.length).toBe(86);
+describe('SWYTCH OS 90-Feature Master Team Ready Suite', () => {
+  it('contains exactly 90 defined Meta platform, Meta AI, Survival Guard, Firebase, Team & Onboarding checks', () => {
+    expect(FEATURE_CHECKLIST.length).toBe(90);
+  });
+
+  describe('Batch 8: 7-Step Onboarding Walkthrough Features (87 - 90)', () => {
+    const batch8Items = FEATURE_CHECKLIST.filter((item) => item.id >= 87 && item.id <= 90);
+
+    it('contains exactly 4 Onboarding Walkthrough features', () => {
+      expect(batch8Items.length).toBe(4);
+    });
+
+    batch8Items.forEach((item) => {
+      it(`Feature ${item.id}: [${item.name}] passes live verification check`, async () => {
+        const result = await item.check();
+        expect(result.pass).toBe(true);
+        expect(result.details).toBeDefined();
+        expect(result.error).toBeUndefined();
+      });
+    });
   });
 
   describe('Batch 7: Team Management Features (83 - 86)', () => {
@@ -114,7 +131,7 @@ describe('SWYTCH OS 86-Feature Master Team Ready Suite', () => {
     // Deep Component Unit Tests for Firebase Integration
     describe('Layer 1: Firebase Auth & Role Claims', () => {
       it('authenticates Amber with role "owner" and grants full route access', async () => {
-        const amber = await firebaseAuth.signInWithEmail('amber@shiningtarot.com');
+        const amber = await firebaseAuth.signInWithEmail('iznoatwork@gmail.com');
         expect(amber.role).toBe('owner');
         expect(amber.uid).toBe('fb_usr_amber_owner');
         const check = firebaseAuth.canAccessRoute('/system', amber.role);
@@ -135,7 +152,7 @@ describe('SWYTCH OS 86-Feature Master Team Ready Suite', () => {
         const unsub = firebaseAuth.onAuthStateChange((user) => {
           if (user) capturedRole = user.role;
         });
-        await firebaseAuth.signInWithEmail('amber@shiningtarot.com');
+        await firebaseAuth.signInWithEmail('iznoatwork@gmail.com');
         expect(capturedRole).toBe('owner');
         unsub();
       });

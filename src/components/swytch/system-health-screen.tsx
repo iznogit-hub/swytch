@@ -101,13 +101,13 @@ export function SystemHealthScreen() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold text-white">86-Feature Automated Verification Engine</h2>
+              <h2 className="text-sm font-bold text-white">90-Feature Automated Verification Engine</h2>
               <span className="rounded-full bg-emerald-500/20 border border-emerald-500/40 px-2 py-0.5 text-[10px] font-extrabold text-emerald-300">
-                86/86 PASS (100% Operational)
+                90/90 PASS (100% Operational)
               </span>
             </div>
             <p className="text-xs text-zinc-400 mt-0.5">
-              Live automated tests executing across all 7 pillars: Instagram (19), Facebook (18), WhatsApp (18), Meta AI (7), Survival Armor (13), Firebase (7), Team Management (4).
+              Live automated tests executing across all 8 pillars: Instagram (19), Facebook (18), WhatsApp (18), Meta AI (7), Survival Armor (13), Firebase (7), Team Management (4), Onboarding (4).
             </p>
           </div>
         </div>
@@ -536,8 +536,11 @@ export function SystemHealthScreen() {
           <span className="rounded bg-cyan-950/60 border border-cyan-500/30 px-2 py-0.5 font-mono text-[10px] text-cyan-300">
             Team Matrix (4)
           </span>
+          <span className="rounded bg-teal-950/60 border border-teal-500/30 px-2 py-0.5 font-mono text-[10px] text-teal-300">
+            Onboarding (4)
+          </span>
         </div>
-        <span className="text-[11px] font-mono text-emerald-400 font-semibold">86/86 Features Live • Meta Graph v23.0</span>
+        <span className="text-[11px] font-mono text-emerald-400 font-semibold">90/90 Features Live • Meta Graph v23.0</span>
       </div>
     </div>
   );

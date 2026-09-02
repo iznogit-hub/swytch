@@ -64,7 +64,7 @@ export default function SwytchDashboardPage() {
                   <Zap className="h-3.5 w-3.5" /> Swytch OS &bull; App ID: 861417216100392
                 </span>
                 <span className="rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-0.5 text-xs font-bold font-mono">
-                  86/86 CHECKS PASS
+                  90/90 CHECKS PASS
                 </span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">

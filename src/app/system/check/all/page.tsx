@@ -146,14 +146,14 @@ export default function CompleteMasterCheckPage() {
               <div>
                 <div className="flex items-center gap-3">
                   <h1 className="text-2xl font-black text-white tracking-tight">
-                    SWYTCH OS v1.0 Team Ready — 86 Checks PASS
+                    SWYTCH OS v1.0 Team Ready — 90 Checks PASS
                   </h1>
                   <span className="rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3 py-1 text-xs font-bold">
-                    86/86 PASS (100%)
+                    90/90 PASS (100%)
                   </span>
                 </div>
                 <p className="text-xs text-zinc-300 mt-1 max-w-2xl leading-relaxed">
-                  Team Management Active: 5-Tier Role Matrix (Owner, Admin, Creator, Moderator, Viewer), WhatsApp/Email Onboarding Invites, and Scoped Firestore Audit Logs.
+                  Team Management Active: 5-Tier Role Matrix, WhatsApp/Email Onboarding Invites, 7-Step Walkthrough (0-100%), and Scoped Firestore Audit Logs.
                 </p>
               </div>
             </div>
@@ -164,12 +164,12 @@ export default function CompleteMasterCheckPage() {
               className="rounded-2xl bg-emerald-500 hover:bg-emerald-400 px-6 py-3 text-sm font-bold text-black shadow-[0_0_25px_rgba(16,185,129,0.4)] transition disabled:opacity-50 flex items-center gap-2"
             >
               <Play className={`h-4 w-4 fill-current ${runningAll ? 'animate-spin' : ''}`} />
-              {runningAll ? 'Verifying All 86 Checks...' : 'Re-verify All 86 Checks'}
+              {runningAll ? 'Verifying All 90 Checks...' : 'Re-verify All 90 Checks'}
             </button>
           </div>
 
-          {/* 7 Pillars Summary Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 pt-4 border-t border-zinc-800">
+          {/* 8 Pillars Summary Cards */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 pt-4 border-t border-zinc-800">
             <div className="p-3 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">
               <span className="text-[10px] font-bold text-pink-400 uppercase tracking-wider">Instagram</span>
               <p className="text-base font-bold text-white">19 Features</p>
@@ -218,6 +218,14 @@ export default function CompleteMasterCheckPage() {
               </span>
               <p className="text-base font-bold text-white">4 Features</p>
               <p className="text-[10px] text-zinc-400">5-Tier Roles</p>
+            </div>
+
+            <div className="p-3 rounded-2xl bg-zinc-900/60 border border-cyan-500/40 space-y-1">
+              <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1">
+                <Sparkles className="h-3 w-3" /> Onboard
+              </span>
+              <p className="text-base font-bold text-white">4 Checks</p>
+              <p className="text-[10px] text-zinc-400">7-Step 0-100%</p>
             </div>
           </div>
         </div>

@@ -37,7 +37,7 @@ export default function PrivacyPolicyPage() {
               Meta Platform Privacy & GDPR Full Compliance Commitment
             </h2>
             <p className="text-zinc-300">
-              SWYTCH OS operates strictly as an authorized private Distribution & Automation OS. We store only the minimum data necessary to execute publishing, comment moderation, and customer support. Contact: <strong className="text-white">amber@shiningtarot.com</strong> for deletion or access requests.
+              SWYTCH OS operates strictly as an authorized private Distribution & Automation OS. We store only the minimum data necessary to execute publishing, comment moderation, and customer support. Contact: <strong className="text-white">iznoatwork@gmail.com</strong> for deletion or access requests.
             </p>
           </div>
 
@@ -94,7 +94,7 @@ export default function PrivacyPolicyPage() {
               2. Data Deletion Protocol & 7-Day SLA
             </h2>
             <p>
-              Users can request immediate erasure of their data at any time by sending an email to <strong className="text-white">amber@shiningtarot.com</strong> or using our automated Meta Data Deletion callback endpoint. Status of deletion requests can be verified publicly without login at: <Link href="/data-deletion/status" className="text-emerald-400 underline">loyalties.space/data-deletion/status</Link>.
+              Users can request immediate erasure of their data at any time by sending an email to <strong className="text-white">iznoatwork@gmail.com</strong> or using our automated Meta Data Deletion callback endpoint. Status of deletion requests can be verified publicly without login at: <Link href="/data-deletion/status" className="text-emerald-400 underline">loyalties.space/data-deletion/status</Link>.
             </p>
           </section>
 

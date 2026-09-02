@@ -38,7 +38,7 @@ export interface TeamMemberData {
 // Default Known Tester Profiles
 export const AMBER_OWNER_PROFILE: SwytchUser = {
   uid: 'fb_usr_amber_owner',
-  email: 'amber@shiningtarot.com',
+  email: 'iznoatwork@gmail.com',
   displayName: 'Amber (Owner)',
   role: 'owner',
   orgId: 'shining-tarot',
@@ -49,13 +49,13 @@ export const AMBER_OWNER_PROFILE: SwytchUser = {
 
 export const NAINA_CREATOR_PROFILE: SwytchUser = {
   uid: 'fb_usr_naina_creator',
-  email: 'naina@shiningtarot.com',
+  email: '', // Empty: Naina will add her own email & accounts using onboarding
   displayName: 'Naina (850k Creator)',
   role: 'creator',
   orgId: 'shining-tarot',
   photoURL: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80',
-  instagramUserId: '17841400000000002',
-  instagramUsername: 'naina_850k',
+  instagramUserId: '',
+  instagramUsername: '',
 };
 
 // Seed Team Members Store
@@ -64,7 +64,7 @@ const STORE_MEMBERS: TeamMemberData[] = [
     id: 'mem_amber_owner',
     organizationId: 'shining-tarot',
     firebaseUid: 'fb_usr_amber_owner',
-    email: 'amber@shiningtarot.com',
+    email: 'iznoatwork@gmail.com',
     role: 'owner',
     instagramUserId: '17841400000000001',
     status: 'active',
@@ -74,11 +74,10 @@ const STORE_MEMBERS: TeamMemberData[] = [
     id: 'mem_naina_creator',
     organizationId: 'shining-tarot',
     firebaseUid: 'fb_usr_naina_creator',
-    email: 'naina@shiningtarot.com',
+    email: '', // Empty: Naina will add her own email & accounts using onboarding
     role: 'creator',
-    instagramUserId: '17841400000000002',
-    status: 'active',
-    joinedAt: '2026-08-15T12:00:00.000Z',
+    status: 'invited',
+    inviteCode: 'inv_naina_creator',
   },
 ];
 

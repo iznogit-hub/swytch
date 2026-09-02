@@ -69,7 +69,7 @@ export interface HumanEscalationLog {
 
 export interface TeamLog {
   id: string;
-  action: 'invite' | 'remove' | 'role_change' | 'accept';
+  action: 'invite' | 'remove' | 'role_change' | 'accept' | 'join' | 'onboarding_step' | 'onboarding_complete' | string;
   byFirebaseUid: string;
   targetEmail: string;
   role: string;
@@ -80,17 +80,9 @@ export interface TeamLog {
 const STORE_TEAM: TeamLog[] = [
   {
     id: 'log_team_1',
-    action: 'accept',
-    byFirebaseUid: 'fb_usr_naina_creator',
-    targetEmail: 'naina@shiningtarot.com',
-    role: 'creator',
-    timestamp: '2 days ago',
-  },
-  {
-    id: 'log_team_2',
     action: 'invite',
     byFirebaseUid: 'fb_usr_amber_owner',
-    targetEmail: 'amber@shiningtarot.com',
+    targetEmail: 'iznoatwork@gmail.com',
     role: 'owner',
     timestamp: '30 days ago',
   },

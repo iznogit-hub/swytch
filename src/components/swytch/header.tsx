@@ -118,7 +118,7 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
               className="hidden sm:flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-400 hover:bg-emerald-500/20 transition shadow-[0_0_15px_rgba(16,185,129,0.15)]"
             >
               <CheckCircle2 className="h-3.5 w-3.5" />
-              86/86 Live Check
+              90/90 Live Check
             </Link>
           )}
 

@@ -152,6 +152,10 @@ export class AIGuardEngine {
     };
   }
 
+  checkContent(text: string): AIGuardResult {
+    return this.aiGuardCheck(text);
+  }
+
   enqueueForApproval(item: Omit<AIApprovalItem, 'id' | 'createdAt' | 'status'>): AIApprovalItem {
     const newItem: AIApprovalItem = {
       ...item,

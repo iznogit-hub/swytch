@@ -76,7 +76,7 @@ export default function TermsOfServicePage() {
               5. Contact & Enterprise Queries
             </h2>
             <p>
-              For legal inquiries or enterprise permissions, contact: <strong className="text-white">amber@shiningtarot.com</strong>.
+              For legal inquiries or enterprise permissions, contact: <strong className="text-white">iznoatwork@gmail.com</strong>.
             </p>
           </section>
         </div>

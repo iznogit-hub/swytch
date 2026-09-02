@@ -5,7 +5,7 @@
 **Operating Mode:** Development Mode (Unpublished)  
 **Domains:** `loyalties.space` & `shiningtarot.com`  
 **Primary Users / Verified Testers:**  
-1. **Amber** (Owner) — `amber@shiningtarot.com` (Role: `owner`, Full Platform Access)  
+1. **Amber** (Owner) — `iznoatwork@gmail.com` (Role: `owner`, Full Platform Access)  
 2. **Naina** (Creator) — `@naina_850k` (Role: `creator`, Easy Mode Lock)  
 3. **Team Members** (Admins, Creators, Moderators, Viewers)  
 **Verification Status:** **86/86 PASS (100% Operational)**  
@@ -61,7 +61,7 @@ Swytch OS is a private high-velocity distribution operating system designed to a
 ## 2. The 6 Layers of Firebase Fusion
 
 ### Layer 1: Firebase Auth & Easy Mode Role Lock
-- **Amber (Owner)**: Authenticates via `signInWithEmail('amber@shiningtarot.com')`. Receives claim `{ role: "owner" }` with unrestricted access to Command Center, Publishing, Engagement Inbox, Real-Time Logs, System Health, and Billing.
+- **Amber (Owner)**: Authenticates via `signInWithEmail('iznoatwork@gmail.com')`. Receives claim `{ role: "owner" }` with unrestricted access to Command Center, Publishing, Engagement Inbox, Real-Time Logs, System Health, and Billing.
 - **Naina (Creator)**: Authenticates via Instagram Business OAuth bridged to Firebase custom token `{ role: "creator" }`. Locked into **2-Step Easy Mode** on `/`; attempts to navigate to complex administration menus (`/system`, `/billing`, `/settings`, `/live`, `/events`) are automatically redirected to `/?mode=easy&restricted=creator_lock` by [src/middleware.ts](file:///c:/Users/izno.DESKTOP-E9LV81P/Documents/GitHub/portal-z/src/middleware.ts).
 
 ### Layer 2: Firestore Real-Time Logs Collections
