@@ -105,7 +105,7 @@ export default function SwytchDashboardPage() {
             </div>
             <div>
               <p className="text-xl font-bold text-white">850k Reach</p>
-              <p className="text-xs text-zinc-400">@amber_tarot &bull; @naina_850k</p>
+              <p className="text-xs text-zinc-400">@st33ngy_n33ga &bull; @naina_850k</p>
             </div>
             <div className="pt-2 border-t border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-400 font-mono">
               <span>Token Vault: Active</span>

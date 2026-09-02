@@ -23,6 +23,7 @@ export interface SwytchUser {
   role: SwytchRole;
   orgId: string;
   photoURL?: string;
+  phoneNumber?: string;
   instagramUserId?: string;
   instagramUsername?: string;
 }
@@ -33,6 +34,7 @@ export interface TeamMemberData {
   firebaseUid?: string;
   email: string;
   role: SwytchRole;
+  phoneNumber?: string;
   instagramUserId?: string;
   status: 'invited' | 'active';
   invitedBy?: string;
@@ -48,8 +50,9 @@ export const AMBER_OWNER_PROFILE: SwytchUser = {
   role: 'owner',
   orgId: 'shining-tarot',
   photoURL: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80',
+  phoneNumber: '+919368812047',
   instagramUserId: '17841400000000001',
-  instagramUsername: 'amber_tarot',
+  instagramUsername: 'st33ngy_n33ga',
 };
 
 export const NAINA_CREATOR_PROFILE: SwytchUser = {
@@ -71,6 +74,7 @@ const STORE_MEMBERS: TeamMemberData[] = [
     firebaseUid: 'fb_usr_amber_owner',
     email: 'iznoatwork@gmail.com',
     role: 'owner',
+    phoneNumber: '+919368812047',
     instagramUserId: '17841400000000001',
     status: 'active',
     joinedAt: '2026-08-01T10:00:00.000Z',
@@ -156,7 +160,14 @@ export class FirebaseAuthService {
       }
       // Signed in with Google but email not in team yet → treat as owner if it's the main account
       if (email === 'iznoatwork@gmail.com') {
-        return { ...AMBER_OWNER_PROFILE, uid: realUser.uid, photoURL: realUser.photoURL || AMBER_OWNER_PROFILE.photoURL };
+        return {
+          ...AMBER_OWNER_PROFILE,
+          uid: realUser.uid,
+          photoURL: realUser.photoURL || AMBER_OWNER_PROFILE.photoURL,
+          displayName: realUser.displayName || AMBER_OWNER_PROFILE.displayName,
+          phoneNumber: realUser.phoneNumber || '+919368812047',
+          instagramUsername: 'st33ngy_n33ga',
+        };
       }
     }
     // Fallback: in-memory session (quick-login buttons, tester mode)

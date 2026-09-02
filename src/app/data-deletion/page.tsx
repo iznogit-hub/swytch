@@ -74,7 +74,7 @@ export default function DataDeletionPage() {
                 required
                 value={userId}
                 onChange={(e) => setUserId(e.target.value)}
-                placeholder="e.g. sarah_creator or +919876543210"
+                placeholder="e.g. st33ngy_n33ga or +919368812047"
                 className="w-full rounded-xl bg-zinc-900 border border-zinc-800 p-2.5 text-xs text-zinc-100 focus:border-red-500 focus:outline-none font-mono"
               />
               <button

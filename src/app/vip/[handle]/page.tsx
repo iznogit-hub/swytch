@@ -30,7 +30,8 @@ export default function VIPInfluencerPRPage() {
   }, []);
 
   const whatsappMessage = `Hey Swytch OS, I saw @${handle}'s VIP Collab link. I want access to the Swytch Distribution Network.`;
-  const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(whatsappMessage)}`;
+  const ownerPhone = process.env.NEXT_PUBLIC_WHATSAPP_PHONE || '919368812047';
+  const whatsappUrl = `https://wa.me/${ownerPhone}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <main className="min-h-screen bg-[#0a0a0a] text-slate-100 font-sans selection:bg-violet-600 selection:text-white relative overflow-x-hidden">

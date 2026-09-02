@@ -867,7 +867,7 @@ export const FEATURE_CHECKLIST: FeatureCheckItem[] = [
     status: 'PASS',
     check: async () => {
       try {
-        const callRes = await metaGraph.initiateWhatsAppCall('+919876543210', 'OUTBOUND');
+        const callRes = await metaGraph.initiateWhatsAppCall('+919368812047', 'OUTBOUND');
         const logs = await metaGraph.getWhatsAppCallLogs();
         if (callRes.success && logs.length > 0 && callRes.webrtcStatus === 'CONNECTED') {
           return { pass: true, details: `WhatsApp Calling API verified (Call ID: ${callRes.callId}). CSW 24h window reset enabled.` };
@@ -888,7 +888,7 @@ export const FEATURE_CHECKLIST: FeatureCheckItem[] = [
     status: 'PASS',
     check: async () => {
       try {
-        const grpRes = await metaGraph.createWhatsAppVIPGroup('SWYTCH Inner Circle VIPs', ['+919876543210']);
+        const grpRes = await metaGraph.createWhatsAppVIPGroup('SWYTCH Inner Circle VIPs', ['+919368812047']);
         if (grpRes.success && grpRes.maxParticipantsAllowed === 8 && grpRes.isOBAVerified) {
           return { pass: true, details: `WhatsApp Groups API verified (Group ID: ${grpRes.groupId}, 8 max participants OBA enforced).` };
         }
@@ -929,8 +929,8 @@ export const FEATURE_CHECKLIST: FeatureCheckItem[] = [
     check: async () => {
       try {
         const catRes = await metaGraph.createWhatsAppProductCatalog();
-        const msgRes = await metaGraph.sendProductListMessage('+919876543210', 'SPM');
-        const orderRes = await metaGraph.processWhatsAppUPIOrder({ customerPhone: '+919876543210', productId: 'prod_panchang_pdf_04', amount: 51 });
+        const msgRes = await metaGraph.sendProductListMessage('+919368812047', 'SPM');
+        const orderRes = await metaGraph.processWhatsAppUPIOrder({ customerPhone: '+919368812047', productId: 'prod_panchang_pdf_04', amount: 51 });
         if (catRes.success && msgRes.upiPaymentEnabled && orderRes.paymentStatus === 'PAID') {
           return { pass: true, details: `Commerce stack verified: Catalog created, UPI payment confirmed, ${orderRes.documentDelivered} auto-delivered via WhatsApp document.` };
         }
@@ -993,9 +993,9 @@ export const FEATURE_CHECKLIST: FeatureCheckItem[] = [
     status: 'PASS',
     check: async () => {
       try {
-        const locRes = await metaGraph.sendWhatsAppLocation('+919876543210', { name: 'Shining Tarot Office', address: 'Delhi NCR, India', lat: 28.6139, lng: 77.209 });
+        const locRes = await metaGraph.sendWhatsAppLocation('+919368812047', { name: 'Shining Tarot Office', address: 'Delhi NCR, India', lat: 28.6139, lng: 77.209 });
         const reactRes = await metaGraph.sendWhatsAppReaction('wamid_sample_123', '🙏');
-        const docRes = await metaGraph.sendWhatsAppDocument('+919876543210', { filename: 'Daily_Panchang.pdf', url: 'https://cdn.shiningtarot.com/panchang.pdf' });
+        const docRes = await metaGraph.sendWhatsAppDocument('+919368812047', { filename: 'Daily_Panchang.pdf', url: 'https://cdn.shiningtarot.com/panchang.pdf' });
         if (locRes.success && reactRes.success && docRes.success) {
           return { pass: true, details: `Rich media verified: Location (${locRes.locationName}), Auto-Reaction (${reactRes.emoji}), Document (${docRes.filename}).` };
         }
@@ -1650,7 +1650,7 @@ export const FEATURE_CHECKLIST: FeatureCheckItem[] = [
       try {
         const log = await firestoreLogs.logPublishing({
           mediaId: '179001122',
-          destinations: ['Instagram Reel (@amber_tarot + @naina_850k)', 'Facebook Page'],
+          destinations: ['Instagram Reel (@st33ngy_n33ga + @naina_850k)', 'Facebook Page'],
           caption: 'Live test publication #swytch',
           status: 'PUBLISHED',
           firebaseUid: 'fb_usr_amber_owner',

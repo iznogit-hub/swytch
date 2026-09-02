@@ -54,11 +54,11 @@ export function TenantOnboardingWizard({ isOpen, onClose, onComplete }: Props) {
       const org = MultiTenantEngine.createOrganization({
         name: agencyName,
         ownerEmail: ownerEmail || "client@loyalties.space",
-        phone: phone || "+919876543210",
+        phone: phone || "+919368812047",
         tier: "growth_saas_2999",
       });
 
-      MultiTenantEngine.updateSessionStatus(org.id, "ONLINE", phone || "+919876543210");
+      MultiTenantEngine.updateSessionStatus(org.id, "ONLINE", phone || "+919368812047");
       setIsDeploying(false);
       toast.success(`Autonomous Growth Node Deployed for ${agencyName}!`);
       onComplete(org.id, selectedNiche, targetCity);

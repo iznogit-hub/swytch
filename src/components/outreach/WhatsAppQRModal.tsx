@@ -49,7 +49,7 @@ export function WhatsAppQRModal({
     play("success");
     setStep("CONNECTED");
     toast.success("WhatsApp Node Connected successfully!");
-    if (onConnected) onConnected("+919876543210");
+    if (onConnected) onConnected("+919368812047");
   };
 
   const handleRefreshQR = () => {

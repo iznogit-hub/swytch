@@ -28,7 +28,7 @@ export default function WhatsAppGroupsPage() {
     if (!groupName.trim()) return;
 
     setCreating(true);
-    const res = await metaGraph.createWhatsAppVIPGroup(groupName, ['+919876543210', '+919123456789']);
+    const res = await metaGraph.createWhatsAppVIPGroup(groupName, ['+919368812047', '+919123456789']);
     setGroups([
       {
         id: res.groupId,

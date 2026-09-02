@@ -21,7 +21,7 @@ export class MultiTenantEngine {
         usedQuotaThisMonth: 142,
         whatsappSession: {
           status: "ONLINE",
-          connectedPhone: "+919638812047",
+          connectedPhone: "+919368812047",
           lastPing: new Date().toISOString(),
         },
         createdAt: "2026-01-01T00:00:00.000Z",

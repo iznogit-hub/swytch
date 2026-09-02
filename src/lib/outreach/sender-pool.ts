@@ -19,7 +19,7 @@ export interface SenderNode {
 export class SenderPoolManager {
   private static pool: SenderNode[] = [
     {
-      phone: "+919638812047",
+      phone: "+919368812047",
       label: "Node-01 (Primary Founder Node)",
       accountAgeDays: 45,
       dailyCap: 50,

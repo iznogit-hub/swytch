@@ -90,7 +90,7 @@ export class UserTokenBridgeService {
         error: `Token decrypt failed across all keyring keys: ${err.message}`,
       });
 
-      console.error(`[CRITICAL TOKEN ALERT] WhatsApp Alert sent to Amber (+919876543210): Token decrypt failed, restore backup.`);
+      console.error(`[CRITICAL TOKEN ALERT] WhatsApp Alert sent to Amber (+919368812047): Token decrypt failed, restore backup.`);
       throw err;
     }
   }

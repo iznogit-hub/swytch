@@ -43,7 +43,7 @@ export default function NainaTesterPortalPage() {
                   </span>
                 </div>
                 <p className="text-xs text-zinc-400 mt-1">
-                  Private 2-Step Collab Publishing Gateway &bull; Co-authoring with Amber (@amber_tarot)
+                  Private 2-Step Collab Publishing Gateway &bull; Co-authoring with Amber (@st33ngy_n33ga)
                 </p>
               </div>
             </div>
@@ -73,7 +73,7 @@ export default function NainaTesterPortalPage() {
             <div className="p-3.5 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">
               <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Collab Co-Author</span>
               <p className="text-xl font-black text-emerald-400">Active</p>
-              <p className="text-[11px] text-zinc-400">@amber_tarot connected</p>
+              <p className="text-[11px] text-zinc-400">@st33ngy_n33ga connected</p>
             </div>
 
             <div className="p-3.5 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">

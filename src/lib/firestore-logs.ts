@@ -116,7 +116,7 @@ const STORE_PUBLISHING: PublishingLog[] = [
   {
     id: 'log_pub_1',
     mediaId: '179001122',
-    destinations: ['Instagram Reel (@amber_tarot + @naina_850k)', 'Facebook Page', 'Broadcast Channel'],
+    destinations: ['Instagram Reel (@st33ngy_n33ga + @naina_850k)', 'Facebook Page', 'Broadcast Channel'],
     caption: 'Vedic Panchang 2026 Edition is live! ✨ #swytch',
     productTag: '78-Card Tarot Deck (x: 0.45, y: 0.65)',
     status: 'PUBLISHED',

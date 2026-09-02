@@ -118,7 +118,7 @@ function NainaOnboardingContent() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-800/80 text-xs text-zinc-400">
-            <span>Collab Partner: <strong className="text-white">Amber (@amber_tarot)</strong></span>
+            <span>Collab Partner: <strong className="text-white">Amber (@st33ngy_n33ga)</strong></span>
             <span>Platform Engine: <strong className="text-emerald-400">Meta Graph v23.0</strong></span>
             <Link href="/onboarding" className="text-violet-400 hover:text-violet-300 font-mono underline">
               &larr; Poora 90/90 System Onboarding dekhein (Main Walkthrough)
@@ -216,7 +216,7 @@ function NainaOnboardingContent() {
                 Sirf 2 Clicks Mein Collab Reel Publish Aur Followers Ko Auto-DM
               </h3>
               <p className="text-xs sm:text-sm text-zinc-300">
-                Naina ji, aapko kisi complex Meta developer settings ki zaroorat nahi hai. Aapki Reels automatically Amber (@amber_tarot) ke saath co-author hongi.
+                Naina ji, aapko kisi complex Meta developer settings ki zaroorat nahi hai. Aapki Reels automatically Amber (@st33ngy_n33ga) ke saath co-author hongi.
               </p>
             </div>
 
@@ -233,7 +233,7 @@ function NainaOnboardingContent() {
                   Reel upload karte waqt co-author mein <strong className="text-white">Amber Tarot</strong> pehle se selected rahega. Isse dono accounts ki reach combine hokar 1M+ audience tak pahuchegi.
                 </p>
                 <div className="rounded-xl bg-black/50 border border-zinc-800 p-3 text-[11px] font-mono text-pink-300">
-                  {nainaIgHandle ? (nainaIgHandle.startsWith('@') ? nainaIgHandle : `@${nainaIgHandle}`) : '@aapka_instagram'} + @amber_tarot &bull; 78-Card VIP Tag Auto-Attached
+                  {nainaIgHandle ? (nainaIgHandle.startsWith('@') ? nainaIgHandle : `@${nainaIgHandle}`) : '@aapka_instagram'} + @st33ngy_n33ga &bull; 78-Card VIP Tag Auto-Attached
                 </div>
               </div>
 
@@ -289,7 +289,7 @@ function NainaOnboardingContent() {
                 <div className="rounded-xl bg-emerald-950/40 border border-emerald-500/40 p-4 font-mono text-xs text-emerald-300 space-y-1 animate-in fade-in">
                   <p className="font-bold">&check; Reel publish ho gayi: "Vedic Nakshatra Spread 2026"</p>
                   <p className="text-[11px] text-zinc-300">
-                    Collab partners: {nainaIgHandle ? (nainaIgHandle.startsWith('@') ? nainaIgHandle : `@${nainaIgHandle}`) : '@aapka_instagram'} &amp; @amber_tarot &bull; Auto-DM responder active: &apos;LINK&apos; comments pe ₹1,499 deck link bheja ja raha hai.
+                    Collab partners: {nainaIgHandle ? (nainaIgHandle.startsWith('@') ? nainaIgHandle : `@${nainaIgHandle}`) : '@aapka_instagram'} &amp; @st33ngy_n33ga &bull; Auto-DM responder active: &apos;LINK&apos; comments pe ₹1,499 deck link bheja ja raha hai.
                   </p>
                 </div>
               )}
