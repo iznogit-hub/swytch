@@ -1,4 +1,4 @@
-# Swytch OS: Master Architecture & Platform Specification (82 Checks Complete)
+# Swytch OS: Master Architecture & Platform Specification (86 Checks Complete)
 
 **App ID:** `861417216100392`  
 **Official App Name:** `Swytch` (Swytch OS)  
@@ -7,9 +7,10 @@
 **Primary Users / Verified Testers:**  
 1. **Amber** (Owner) — `amber@shiningtarot.com` (Role: `owner`, Full Platform Access)  
 2. **Naina** (Creator) — `@naina_850k` (Role: `creator`, Easy Mode Lock)  
-**Verification Status:** **82/82 PASS (100% Operational)**  
+3. **Team Members** (Admins, Creators, Moderators, Viewers)  
+**Verification Status:** **86/86 PASS (100% Operational)**  
 **Type-Check Status:** `tsc --noEmit` **0 errors**  
-**Automated Tests:** `vitest run` **171/171 tests passed** (17 test files)
+**Automated Tests:** `vitest run` **181/181 tests passed** (17 test files)
 
 ---
 
@@ -112,8 +113,9 @@ Replaces standard console logging with live queryable Firestore documents:
 │ 4. Meta AI Brain - Llama 3 (Features 56 - 62) │ 7 Features    │ Viral Hooks, Smart DM, Sentiment, Hinglish Parser      │
 │ 5. Survival Guards - Armor (Features 63 - 75) │ 13 Guards     │ AI Leash, Webhook Fortress, Keyring, Public Deletion   │
 │ 6. Firebase Fusion (Features 76 - 82)         │ 7 Features    │ Auth Role Claims, Firestore Logs, Token Bridge, Rules  │
+│ 7. Team Management (Features 83 - 86)         │ 4 Features    │ 5-Tier Roles, /team Page, Onboarding, Scoped Logs      │
 ├───────────────────────────────────────────────┼───────────────┼────────────────────────────────────────────────────────┤
-│ TOTAL PLATFORM COVERAGE                       │ 82 Features   │ 100% Operational & Live (82/82 PASS)                   │
+│ TOTAL PLATFORM COVERAGE                       │ 86 Features   │ 100% Operational & Live (86/86 PASS)                   │
 └───────────────────────────────────────────────┴───────────────┴────────────────────────────────────────────────────────┘
 ```
 
@@ -200,6 +202,10 @@ Replaces standard console logging with live queryable Firestore documents:
 80. `prisma_token_vault_firebase_link`: Resolves Prisma encrypted tokens via Firebase Uid.
 81. `firestore_security_rules_enforcement`: Owner reads all logs; Creator restricted to own logs.
 82. `offline_persistence_queued_logs`: Firestore IndexedDB offline persistence and recovery.
+83. `team_invite_member`: Multi-role invite flow (admin/creator/moderator/viewer) with WhatsApp/Email share links and `logs_team` audit recording.
+84. `team_role_enforcement_middleware`: Middleware enforcement across 5 roles (creator locked to `/`, moderator locked to `/engagement` + `/system/logs`, viewer locked to `/analytics`, admin restricted from `/system`/`/billing`/`/team`).
+85. `team_firestore_rules_role_based`: Firestore ACL protecting `team_members` and scoping `logs_*` based on caller role.
+86. `team_onboarding_new_member`: Auto-accept invite, status activation, and dynamic landing page routing based on assigned role.
 
 ---
 
@@ -214,11 +220,11 @@ npm run type-check
 ### Automated Test Suite:
 ```bash
 npm run test:run
-# Output: 17 test files passed, 171/171 tests passed (100% pass rate)
+# Output: 17 test files passed, 181/181 tests passed (100% pass rate)
 ```
 
 ### Live System Check URL:
-Navigate to [/system/check/all](file:///c:/Users/izno.DESKTOP-E9LV81P/Documents/GitHub/portal-z/src/app/system/check/all/page.tsx) to inspect all 82 live checks and trigger 1-click re-verification.
+Navigate to [/system/check/all](file:///c:/Users/izno.DESKTOP-E9LV81P/Documents/GitHub/portal-z/src/app/system/check/all/page.tsx) to inspect all 86 live checks and trigger 1-click re-verification.
 
 ---
 

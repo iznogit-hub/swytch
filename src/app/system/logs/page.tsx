@@ -3,33 +3,47 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
-  FileText,
   ArrowLeft,
   Search,
+  Filter,
   Download,
   CheckCircle2,
-  XCircle,
+  AlertTriangle,
   Radio,
   Send,
   Bot,
   Key,
   Trash2,
   UserCheck,
-  Filter,
+  FileText,
+  Clock,
+  Shield,
+  Users,
 } from 'lucide-react';
 import { SWYTCHHeader } from '@/components/swytch/header';
-import { firestoreLogs } from '@/lib/firestore-logs';
+import {
+  firestoreLogs,
+  WebhookLog,
+  PublishingLog,
+  AILog,
+  TokenVaultLog,
+  DataDeletionLog,
+  HumanEscalationLog,
+  TeamLog,
+} from '@/lib/firestore-logs';
 import { firebaseAuth } from '@/lib/firebase-auth';
 
-export default function FirestoreSystemLogsPage() {
-  const [activeTab, setActiveTab] = useState<'webhooks' | 'publishing' | 'ai' | 'token_vault' | 'deletion' | 'human'>('webhooks');
+export default function SystemLogsPage() {
+  const [activeTab, setActiveTab] = useState<
+    'webhooks' | 'publishing' | 'ai' | 'token_vault' | 'deletion' | 'human' | 'team'
+  >('webhooks');
+  const [currentUser, setCurrentUser] = useState(firebaseAuth.getCurrentUser());
   const [searchQuery, setSearchQuery] = useState('');
-  const [user, setUser] = useState(firebaseAuth.getCurrentUser());
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
     const unsubAuth = firebaseAuth.onAuthStateChange((u) => {
-      if (u) setUser(u);
+      if (u) setCurrentUser(u);
     });
     const unsubLogs = firestoreLogs.onSnapshot(() => {
       setTick((t) => t + 1);
@@ -40,12 +54,13 @@ export default function FirestoreSystemLogsPage() {
     };
   }, []);
 
-  const webhooks = firestoreLogs.getWebhooks(user.role, user.uid);
-  const publishing = firestoreLogs.getPublishing(user.role, user.uid);
-  const aiLogs = firestoreLogs.getAI(user.role, user.uid);
-  const tokenVault = firestoreLogs.getTokenVault();
-  const dataDeletion = firestoreLogs.getDataDeletion();
-  const humanEscalations = firestoreLogs.getHumanEscalations();
+  const webhooks = firestoreLogs.getWebhooks(currentUser.role, currentUser.uid);
+  const publishing = firestoreLogs.getPublishing(currentUser.role, currentUser.uid);
+  const aiLogs = firestoreLogs.getAI(currentUser.role, currentUser.uid);
+  const tokenVault = firestoreLogs.getTokenVault(currentUser.role);
+  const dataDeletion = firestoreLogs.getDataDeletion(currentUser.role);
+  const humanEscalations = firestoreLogs.getHumanEscalations(currentUser.role);
+  const teamLogs = firestoreLogs.getTeamLogs(currentUser.role);
 
   const handleExportCSV = () => {
     let rows: string[][] = [];
@@ -58,6 +73,9 @@ export default function FirestoreSystemLogsPage() {
     } else if (activeTab === 'ai') {
       rows = [['ID', 'Function', 'Confidence', 'Allowed', 'Input', 'Timestamp']];
       aiLogs.forEach((a) => rows.push([a.id, a.function, String(a.confidence), String(a.guardCheck.allowed), a.input, a.timestamp]));
+    } else if (activeTab === 'team') {
+      rows = [['ID', 'Action', 'ByUid', 'TargetEmail', 'Role', 'Timestamp']];
+      teamLogs.forEach((t) => rows.push([t.id, t.action, t.byFirebaseUid, t.targetEmail, t.role, t.timestamp]));
     }
 
     const csvContent = 'data:text/csv;charset=utf-8,' + rows.map((e) => e.join(',')).join('\n');
@@ -169,6 +187,16 @@ export default function FirestoreSystemLogsPage() {
           >
             <UserCheck className="h-3.5 w-3.5" />
             Human Escalations ({humanEscalations.length})
+          </button>
+
+          <button
+            onClick={() => setActiveTab('team')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${
+              activeTab === 'team' ? 'bg-violet-600 text-white shadow' : 'text-zinc-400 hover:text-white'
+            }`}
+          >
+            <Users className="h-3.5 w-3.5" />
+            Team Logs ({teamLogs.length})
           </button>
         </div>
 
@@ -320,6 +348,37 @@ export default function FirestoreSystemLogsPage() {
                       {h.status}
                     </span>
                     <p className="text-[10px] text-zinc-500">{h.timestamp}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* TAB 7: TEAM LOGS */}
+          {activeTab === 'team' && (
+            <div className="space-y-3">
+              {teamLogs.map((t) => (
+                <div
+                  key={t.id}
+                  className="p-4 rounded-xl border border-zinc-800 bg-zinc-900/60 flex items-center justify-between"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-xs font-bold text-white">{t.targetEmail}</span>
+                      <span className="rounded bg-violet-500/20 text-violet-300 border border-violet-500/30 px-2 py-0.5 text-[9px] font-bold uppercase">
+                        ROLE: {t.role}
+                      </span>
+                    </div>
+                    <p className="text-xs text-zinc-400">
+                      Action: <strong className="text-zinc-200 uppercase">{t.action}</strong> by{' '}
+                      <span className="font-mono text-[10px]">{t.byFirebaseUid}</span>
+                    </p>
+                  </div>
+                  <div className="text-right space-y-1">
+                    <span className="rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold">
+                      RECORDED
+                    </span>
+                    <p className="text-[10px] text-zinc-500">{t.timestamp}</p>
                   </div>
                 </div>
               ))}

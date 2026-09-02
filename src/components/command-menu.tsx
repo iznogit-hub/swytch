@@ -70,7 +70,7 @@ export function CommandMenu() {
       <CommandList>
         <CommandEmpty>No directives found.</CommandEmpty>
         
-        <CommandGroup heading="Exorrhiza Navigation">
+        <CommandGroup heading="Swytch OS Navigation">
           <CommandItem onSelect={() => runCommand(() => router.push("/advisor"))}>
             <Zap className="mr-2 h-4 w-4 text-[#ccff00]" />
             <span className="font-bold text-[#ccff00]">AURA // AI Growth Advisor</span>

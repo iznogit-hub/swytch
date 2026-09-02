@@ -108,7 +108,7 @@ const CyberHeroDemo = () => (
 
 const UsVsThemDemo = () => (
   <div className="min-h-[70vh] bg-[#050508] flex flex-col items-center justify-center p-6 md:p-10 rounded-3xl border border-white/10">
-    <h2 className="text-3xl font-extrabold text-white font-display mb-10">Traditional Agencies vs <span className="text-[#ccff00]">Exorrhiza OS</span></h2>
+    <h2 className="text-3xl font-extrabold text-white font-display mb-10">Traditional Agencies vs <span className="text-violet-400">Swytch OS</span></h2>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl">
       <div className="bg-rose-950/20 border border-rose-500/20 rounded-3xl p-6 space-y-4">
         <h3 className="text-lg font-bold text-rose-400 border-b border-rose-500/20 pb-3 font-display">Generic Agencies</h3>
@@ -118,8 +118,8 @@ const UsVsThemDemo = () => (
           <li className="flex items-center gap-2.5"><XIcon size={16} className="text-rose-500"/> Bloated WordPress themes</li>
         </ul>
       </div>
-      <div className="bg-[#ccff00]/10 border border-[#ccff00]/30 rounded-3xl p-6 space-y-4 shadow-xl">
-        <h3 className="text-lg font-bold text-[#ccff00] border-b border-[#ccff00]/20 pb-3 font-display">Exorrhiza OS</h3>
+      <div className="bg-violet-500/10 border border-violet-500/30 rounded-3xl p-6 space-y-4 shadow-xl">
+        <h3 className="text-lg font-bold text-violet-400 border-b border-violet-500/20 pb-3 font-display">Swytch OS</h3>
         <ul className="space-y-3 text-xs text-slate-200">
           <li className="flex items-center gap-2.5"><CheckCircle2 size={16} className="text-[#ccff00]"/> Instant 24hr Live Turnaround</li>
           <li className="flex items-center gap-2.5"><CheckCircle2 size={16} className="text-[#ccff00]"/> Zero Commission Direct UPI</li>

@@ -47,14 +47,14 @@ export function Navbar() {
         {/* LEFT: LOGO */}
         <Link href="/" className="flex items-center gap-3 group" onClick={() => play("click")}>
           <div className="relative flex items-center justify-center w-10 h-10 bg-[#0c0e14] border border-[#ccff00]/30 rounded-2xl group-hover:border-[#ccff00] transition-all shadow-[0_0_20px_rgba(204,255,0,0.15)] group-hover:scale-105">
-             <Zap size={18} className="text-[#ccff00] group-hover:animate-pulse" />
+             <Zap size={18} className="text-violet-400 group-hover:animate-pulse fill-violet-400" />
           </div>
           <div className="flex flex-col">
-             <span className="font-display font-extrabold uppercase tracking-tight text-white leading-none text-xl group-hover:text-[#ccff00] transition-colors">
-               EXORRHIZA
+             <span className="font-display font-extrabold uppercase tracking-tight text-white leading-none text-xl group-hover:text-violet-400 transition-colors">
+               SWYTCH OS
              </span>
-             <span className="font-mono text-[9px] text-[#ccff00] tracking-[0.2em] uppercase mt-1 hidden sm:block font-bold">
-               BY LOYALTIES SPACE
+             <span className="font-mono text-[9px] text-violet-400 tracking-[0.2em] uppercase mt-1 hidden sm:block font-bold">
+               DISTRIBUTION ENGINE
              </span>
           </div>
         </Link>

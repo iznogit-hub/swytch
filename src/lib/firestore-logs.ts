@@ -67,7 +67,34 @@ export interface HumanEscalationLog {
   timestamp: string;
 }
 
+export interface TeamLog {
+  id: string;
+  action: 'invite' | 'remove' | 'role_change' | 'accept';
+  byFirebaseUid: string;
+  targetEmail: string;
+  role: string;
+  timestamp: string;
+}
+
 // In-Memory Real-Time Observable Collections
+const STORE_TEAM: TeamLog[] = [
+  {
+    id: 'log_team_1',
+    action: 'accept',
+    byFirebaseUid: 'fb_usr_naina_creator',
+    targetEmail: 'naina@shiningtarot.com',
+    role: 'creator',
+    timestamp: '2 days ago',
+  },
+  {
+    id: 'log_team_2',
+    action: 'invite',
+    byFirebaseUid: 'fb_usr_amber_owner',
+    targetEmail: 'amber@shiningtarot.com',
+    role: 'owner',
+    timestamp: '30 days ago',
+  },
+];
 const STORE_WEBHOOKS: WebhookLog[] = [
   {
     id: 'log_wh_1',
@@ -263,32 +290,57 @@ export class FirestoreLogsService {
     return log;
   }
 
-  // Getters
-  getWebhooks(role: 'owner' | 'creator', firebaseUid?: string): WebhookLog[] {
-    if (role === 'owner') return STORE_WEBHOOKS;
-    return STORE_WEBHOOKS.filter((w) => w.firebaseUid === firebaseUid);
+  /**
+   * Log Team Event
+   */
+  async logTeam(entry: Omit<TeamLog, 'id' | 'timestamp'>): Promise<TeamLog> {
+    const log: TeamLog = {
+      ...entry,
+      id: `team_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+      timestamp: 'Just now',
+    };
+    STORE_TEAM.unshift(log);
+    notify();
+    return log;
   }
 
-  getPublishing(role: 'owner' | 'creator', firebaseUid?: string): PublishingLog[] {
-    if (role === 'owner') return STORE_PUBLISHING;
-    return STORE_PUBLISHING.filter((p) => p.firebaseUid === firebaseUid);
+  // Role-Scoped Getters
+  getWebhooks(role: string = 'owner', firebaseUid?: string): WebhookLog[] {
+    if (role === 'owner' || role === 'admin' || role === 'moderator') return STORE_WEBHOOKS;
+    if (role === 'creator') return STORE_WEBHOOKS.filter((w) => w.firebaseUid === firebaseUid);
+    return [];
   }
 
-  getAI(role: 'owner' | 'creator', firebaseUid?: string): AILog[] {
-    if (role === 'owner') return STORE_AI;
-    return STORE_AI.filter((a) => a.firebaseUid === firebaseUid);
+  getPublishing(role: string = 'owner', firebaseUid?: string): PublishingLog[] {
+    if (role === 'owner' || role === 'admin') return STORE_PUBLISHING;
+    if (role === 'creator') return STORE_PUBLISHING.filter((p) => p.firebaseUid === firebaseUid);
+    return [];
   }
 
-  getTokenVault(): TokenVaultLog[] {
-    return STORE_TOKEN_VAULT;
+  getAI(role: string = 'owner', firebaseUid?: string): AILog[] {
+    if (role === 'owner' || role === 'admin') return STORE_AI;
+    if (role === 'creator') return STORE_AI.filter((a) => a.firebaseUid === firebaseUid);
+    return [];
   }
 
-  getDataDeletion(): DataDeletionLog[] {
-    return STORE_DATA_DELETION;
+  getTokenVault(role: string = 'owner'): TokenVaultLog[] {
+    if (role === 'owner') return STORE_TOKEN_VAULT;
+    return [];
   }
 
-  getHumanEscalations(): HumanEscalationLog[] {
-    return STORE_HUMAN_ESCALATION;
+  getDataDeletion(role: string = 'owner'): DataDeletionLog[] {
+    if (role === 'owner' || role === 'admin') return STORE_DATA_DELETION;
+    return [];
+  }
+
+  getHumanEscalations(role: string = 'owner'): HumanEscalationLog[] {
+    if (role === 'owner' || role === 'admin' || role === 'moderator') return STORE_HUMAN_ESCALATION;
+    return [];
+  }
+
+  getTeamLogs(role: string = 'owner'): TeamLog[] {
+    if (role === 'owner' || role === 'admin') return STORE_TEAM;
+    return [];
   }
 
   /**

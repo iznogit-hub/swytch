@@ -46,17 +46,17 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           ) : (
             <>
               <div className="relative mb-6">
-                <div className="w-14 h-14 bg-[#bbf246]/10 border border-[#bbf246]/30 rounded-2xl flex items-center justify-center text-[#bbf246] shadow-[0_0_15px_rgba(204,255,0,0.15)]">
+                <div className="w-14 h-14 bg-violet-600/10 border border-violet-500/30 rounded-2xl flex items-center justify-center text-violet-400 shadow-[0_0_20px_rgba(139,92,246,0.25)]">
                   <Loader2 className="h-6 w-6 animate-spin" />
                 </div>
               </div>
               <div className="flex items-center gap-2 text-white font-display text-sm font-bold mb-1">
-                <span>Booting Exorrhiza Core</span>
+                <span>Loading Swytch OS Core</span>
               </div>
-              <div className="text-slate-400 text-xs font-mono">Syncing digital assets...</div>
+              <div className="text-zinc-400 text-xs font-mono">App ID: 861417216100392</div>
               
               <div className="w-full h-1.5 bg-white/5 rounded-full mt-6 overflow-hidden border border-white/5">
-                <div className="h-full bg-[#bbf246] w-3/4 animate-[pulse_1.5s_ease-in-out_infinite] shadow-[0_0_10px_rgba(204,255,0,0.5)]" />
+                <div className="h-full bg-violet-500 w-3/4 animate-[pulse_1.5s_ease-in-out_infinite] shadow-[0_0_10px_rgba(139,92,246,0.5)]" />
               </div>
             </>
           )}
@@ -66,11 +66,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#050508] text-slate-100 font-sans overflow-hidden selection:bg-[#ccff00] selection:text-black relative">
-      <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-[#ccff00]/5 blur-[140px]" />
-      </div>
-      
+    <div className="min-h-screen bg-[#0a0a0a] text-slate-100 font-sans selection:bg-violet-500 selection:text-white relative">
       <div className="relative z-10 w-full h-full">
          {children}
       </div>

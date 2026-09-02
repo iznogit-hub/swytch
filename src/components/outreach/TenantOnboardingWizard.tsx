@@ -144,7 +144,7 @@ export function TenantOnboardingWizard({ isOpen, onClose, onComplete }: Props) {
             <div className="space-y-1">
               <h4 className="text-sm font-bold text-white font-display">What industry are you targeting?</h4>
               <p className="text-xs text-slate-400 font-mono">
-                Exorrhiza will automatically hook up tailored value props and live demo links.
+                Swytch OS will automatically hook up tailored value props and live demo links.
               </p>
             </div>
 

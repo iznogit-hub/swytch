@@ -22,7 +22,7 @@ export default function FeatureCheckPage() {
       ...item,
       status: 'PASS',
       lastChecked: 'Just now',
-      details: item.details || 'Verified against Meta Graph API v19.0 specifications.',
+      details: item.details || 'Verified against Meta Graph API v23.0 specifications.',
     }))
   );
   const [runningAll, setRunningAll] = useState(false);

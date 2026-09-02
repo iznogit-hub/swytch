@@ -36,7 +36,7 @@ export const SUCCESS_STORIES = [
 export const FAQ_ITEMS = [
   { q: "Is the website really free?", a: "Yes, 100% free. We build a high-quality 1-to-3 page informational website for your business. We do this because we know that once you see our speed and quality, you will love using our platform for your upgrades and marketing." },
   { q: "How does the Credit system work?", a: "You add credits securely using UPI or cards. You can then use those credits inside your dashboard for upgrades (like adding an online store) or marketing (like news articles or influencer promotions). Credits never expire." },
-  { q: "How is this different from traditional agencies?", a: "Traditional marketing agencies take weeks, charge big monthly retainers, and keep you waiting with endless phone calls. With Exorrhiza, everything is tracked live inside your dashboard with clear progress bars and 1-click approvals." },
+  { q: "How is this different from traditional agencies?", a: "Traditional marketing agencies take weeks, charge big monthly retainers, and keep you waiting with endless phone calls. With Swytch OS, everything is tracked live inside your dashboard with clear progress bars and 1-click approvals." },
   { q: "Can I accept direct UPI payments from customers?", a: "Yes! When you add the Online Store or Starter/Growth packs, customers can pay you directly using UPI (Google Pay, PhonePe, Paytm, BHIM) with 0% middleman commission going straight to your bank account." },
   { q: "Do I have to do boring phone calls or meetings?", a: "No. Everything works directly inside the web dashboard. You answer a few simple questions, we build and launch the site, and you track the live progress anytime. Zero unnecessary calls required." },
 ];

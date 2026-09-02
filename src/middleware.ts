@@ -4,13 +4,13 @@ import type { NextRequest } from 'next/server';
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // 1. Whitelist webhooks, public legal pages, data deletion, and static assets
+  // 1. Whitelist webhooks, public legal pages, data deletion, onboarding, and static assets
   if (
-    pathname.startsWith('/api/webhook') ||
-    pathname.startsWith('/api/data-deletion') ||
+    pathname.startsWith('/api') ||
     pathname.startsWith('/data-deletion') ||
     pathname.startsWith('/privacy') ||
     pathname.startsWith('/terms') ||
+    pathname.startsWith('/onboarding') ||
     pathname.startsWith('/_next') ||
     pathname.startsWith('/favicon.ico')
   ) {
@@ -20,16 +20,43 @@ export function middleware(request: NextRequest) {
   // 2. Read role from custom cookie or authorization header
   const role = request.cookies.get('swytch_role')?.value || request.headers.get('x-swytch-role') || 'owner';
 
-  // 3. Creator Role Restriction (Easy Mode Lock)
+  // 3. Creator Role Restriction (Easy Mode Lock - only / allowed)
   if (role === 'creator') {
-    const adminRoutes = ['/system', '/billing', '/settings', '/events', '/live'];
-    const isRestricted = adminRoutes.some((route) => pathname.startsWith(route));
-
-    if (isRestricted) {
+    if (pathname !== '/' && !pathname.startsWith('/ugc')) {
       const url = request.nextUrl.clone();
       url.pathname = '/';
       url.searchParams.set('mode', 'easy');
       url.searchParams.set('restricted', 'creator_lock');
+      return NextResponse.redirect(url);
+    }
+  }
+
+  // 4. Viewer Role Restriction (Only /analytics allowed)
+  if (role === 'viewer') {
+    if (!pathname.startsWith('/analytics')) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/analytics';
+      url.searchParams.set('restricted', 'viewer_lock');
+      return NextResponse.redirect(url);
+    }
+  }
+
+  // 5. Moderator Role Restriction (Only /engagement and /system/logs allowed)
+  if (role === 'moderator') {
+    if (!pathname.startsWith('/engagement') && !pathname.startsWith('/system/logs')) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/engagement';
+      url.searchParams.set('restricted', 'moderator_lock');
+      return NextResponse.redirect(url);
+    }
+  }
+
+  // 6. Admin Role Restriction (Forbidden from /system, /billing, /team)
+  if (role === 'admin') {
+    if (pathname.startsWith('/system') || pathname.startsWith('/billing') || pathname.startsWith('/team')) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/';
+      url.searchParams.set('restricted', 'admin_lock');
       return NextResponse.redirect(url);
     }
   }

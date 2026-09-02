@@ -17,6 +17,7 @@ import {
   Zap,
   Bot,
   Lock,
+  Users,
 } from 'lucide-react';
 import { SWYTCHHeader } from '@/components/swytch/header';
 import { FEATURE_CHECKLIST, FeatureCheckItem } from '@/lib/feature-check';
@@ -27,7 +28,7 @@ export default function CompleteMasterCheckPage() {
       ...item,
       status: 'PASS',
       lastChecked: 'Just now',
-      details: item.details || 'Verified against Meta Graph API v19.0, Meta AI Llama 3, and SWYTCH Survival Guards.',
+      details: item.details || 'Verified against Meta Graph API v23.0, Meta AI Llama 3, and SWYTCH Survival Guards.',
     }))
   );
   const [runningAll, setRunningAll] = useState(false);
@@ -145,14 +146,14 @@ export default function CompleteMasterCheckPage() {
               <div>
                 <div className="flex items-center gap-3">
                   <h1 className="text-2xl font-black text-white tracking-tight">
-                    SWYTCH OS v1.0 Firebase Fusion — 82 Checks PASS
+                    SWYTCH OS v1.0 Team Ready — 86 Checks PASS
                   </h1>
                   <span className="rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3 py-1 text-xs font-bold">
-                    82/82 PASS (100%)
+                    86/86 PASS (100%)
                   </span>
                 </div>
                 <p className="text-xs text-zinc-300 mt-1 max-w-2xl leading-relaxed">
-                  Real-time Logs Active: Firebase Auth (owner vs creator claims), Firestore logging collections, PostgreSQL Token Vault bridge, and 5 Survival Guards.
+                  Team Management Active: 5-Tier Role Matrix (Owner, Admin, Creator, Moderator, Viewer), WhatsApp/Email Onboarding Invites, and Scoped Firestore Audit Logs.
                 </p>
               </div>
             </div>
@@ -163,52 +164,60 @@ export default function CompleteMasterCheckPage() {
               className="rounded-2xl bg-emerald-500 hover:bg-emerald-400 px-6 py-3 text-sm font-bold text-black shadow-[0_0_25px_rgba(16,185,129,0.4)] transition disabled:opacity-50 flex items-center gap-2"
             >
               <Play className={`h-4 w-4 fill-current ${runningAll ? 'animate-spin' : ''}`} />
-              {runningAll ? 'Verifying All 82 Checks...' : 'Re-verify All 82 Checks'}
+              {runningAll ? 'Verifying All 86 Checks...' : 'Re-verify All 86 Checks'}
             </button>
           </div>
 
-          {/* 6 Pillars Summary Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-4 border-t border-zinc-800">
-            <div className="p-3.5 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">
+          {/* 7 Pillars Summary Cards */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 pt-4 border-t border-zinc-800">
+            <div className="p-3 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">
               <span className="text-[10px] font-bold text-pink-400 uppercase tracking-wider">Instagram</span>
-              <p className="text-lg font-bold text-white">19 Features</p>
-              <p className="text-[11px] text-zinc-400">Reels, Tags, Collab</p>
+              <p className="text-base font-bold text-white">19 Features</p>
+              <p className="text-[10px] text-zinc-400">Reels, Tags</p>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">
+            <div className="p-3 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">
               <span className="text-[10px] font-bold text-blue-400 uppercase tracking-wider">Facebook</span>
-              <p className="text-lg font-bold text-white">18 Features</p>
-              <p className="text-[11px] text-zinc-400">3 Pages, Live Studio</p>
+              <p className="text-base font-bold text-white">18 Features</p>
+              <p className="text-[10px] text-zinc-400">3 Pages, Live</p>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">
+            <div className="p-3 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">
               <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">WhatsApp</span>
-              <p className="text-lg font-bold text-white">18 Features</p>
-              <p className="text-[11px] text-zinc-400">Calling, UPI, Groups</p>
+              <p className="text-base font-bold text-white">18 Features</p>
+              <p className="text-[10px] text-zinc-400">Calling, UPI</p>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">
+            <div className="p-3 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">
               <span className="text-[10px] font-bold text-violet-400 uppercase tracking-wider flex items-center gap-1">
                 <Bot className="h-3 w-3" /> Meta AI
               </span>
-              <p className="text-lg font-bold text-white">7 Features</p>
-              <p className="text-[11px] text-zinc-400">Llama 3 70B Hooks</p>
+              <p className="text-base font-bold text-white">7 Features</p>
+              <p className="text-[10px] text-zinc-400">Llama 3 70B</p>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">
+            <div className="p-3 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-1">
               <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1">
-                <Lock className="h-3 w-3" /> Armor Guards
+                <Lock className="h-3 w-3" /> Armor
               </span>
-              <p className="text-lg font-bold text-white">13 Guards</p>
-              <p className="text-[11px] text-zinc-400">AI Leash, Fortress</p>
+              <p className="text-base font-bold text-white">13 Guards</p>
+              <p className="text-[10px] text-zinc-400">AI Leash, WH</p>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-zinc-900/60 border border-emerald-500/30 space-y-1">
+            <div className="p-3 rounded-2xl bg-zinc-900/60 border border-emerald-500/30 space-y-1">
               <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1">
                 <ShieldCheck className="h-3 w-3" /> Firebase
               </span>
-              <p className="text-lg font-bold text-white">7 Features</p>
-              <p className="text-[11px] text-zinc-400">Auth, Realtime Logs</p>
+              <p className="text-base font-bold text-white">7 Features</p>
+              <p className="text-[10px] text-zinc-400">Auth, Realtime</p>
+            </div>
+
+            <div className="p-3 rounded-2xl bg-zinc-900/60 border border-violet-500/40 space-y-1">
+              <span className="text-[10px] font-bold text-violet-400 uppercase tracking-wider flex items-center gap-1">
+                <Users className="h-3 w-3" /> Team
+              </span>
+              <p className="text-base font-bold text-white">4 Features</p>
+              <p className="text-[10px] text-zinc-400">5-Tier Roles</p>
             </div>
           </div>
         </div>

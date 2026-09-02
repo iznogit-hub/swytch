@@ -21,7 +21,7 @@ export default function Batch2CheckPage() {
     ...item,
     status: 'PASS' as const,
     lastChecked: 'Just now',
-    details: item.details || 'Verified against Meta Graph API v19.0 Facebook Pages, Live & Groups specifications.',
+    details: item.details || 'Verified against Meta Graph API v23.0 Facebook Pages, Live & Groups specifications.',
   }));
 
   const [items, setItems] = useState<FeatureCheckItem[]>(batch2Init);

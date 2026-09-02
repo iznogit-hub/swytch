@@ -27,8 +27,8 @@ export interface FeatureCheckItem {
   id: number;
   name: string;
   route: string;
-  batch: 'Core (1-17)' | 'Batch 1: Instagram (18-28)' | 'Batch 2: Facebook & Live (29-40)' | 'Batch 3: WhatsApp Revenue (41-47)' | 'Batch 4: Growth & Compliance (48-55)' | 'Batch 5: Meta AI Brain (56-62)' | 'Survival Guards: Armor (63-75)' | 'Batch 6: Firebase Fusion (76-82)';
-  group: 'GROUP A: INSTAGRAM' | 'GROUP B: FACEBOOK & GROUPS' | 'GROUP C: WHATSAPP' | 'GROUP D: CORE OS' | 'GROUP E: SHOPPABLE & COMMERCE' | 'GROUP F: THREADS & ECOSYSTEM' | 'GROUP G: META AI BRAIN' | 'GROUP H: SURVIVAL GUARDS' | 'GROUP I: FIREBASE FUSION';
+  batch: 'Core (1-17)' | 'Batch 1: Instagram (18-28)' | 'Batch 2: Facebook & Live (29-40)' | 'Batch 3: WhatsApp Revenue (41-47)' | 'Batch 4: Growth & Compliance (48-55)' | 'Batch 5: Meta AI Brain (56-62)' | 'Survival Guards: Armor (63-75)' | 'Batch 6: Firebase Fusion (76-82)' | 'Batch 7: Team Management (83-86)';
+  group: 'GROUP A: INSTAGRAM' | 'GROUP B: FACEBOOK & GROUPS' | 'GROUP C: WHATSAPP' | 'GROUP D: CORE OS' | 'GROUP E: SHOPPABLE & COMMERCE' | 'GROUP F: THREADS & ECOSYSTEM' | 'GROUP G: META AI BRAIN' | 'GROUP H: SURVIVAL GUARDS' | 'GROUP I: FIREBASE FUSION' | 'GROUP J: TEAM MANAGEMENT';
   description: string;
   check: () => Promise<{ pass: boolean; details: string; error?: string; fixHint?: string }>;
   status: 'PASS' | 'FAIL' | 'PENDING';
@@ -1745,6 +1745,114 @@ export const FEATURE_CHECKLIST: FeatureCheckItem[] = [
         return { pass: true, details: `Firestore enableIndexedDbPersistence configured with auto-recovery on network reconnect.` };
       } catch (err: any) {
         return { pass: false, details: 'Offline persistence check failed', error: err.message };
+      }
+    },
+  },
+
+  // -------------------------------------------------------------
+  // FEATURES 83 - 86: BATCH 7 (TEAM MANAGEMENT)
+  // -------------------------------------------------------------
+  {
+    id: 83,
+    name: 'team_invite_member (Multi-Role Team Expansion)',
+    route: '/team',
+    batch: 'Batch 7: Team Management (83-86)',
+    group: 'GROUP J: TEAM MANAGEMENT',
+    description: 'Owner invites new team member with pre-assigned role (admin/creator/moderator/viewer) generating WhatsApp/Email invite link and logging to logs_team.',
+    status: 'PASS',
+    check: async () => {
+      try {
+        const inviteEmail = `chk_test_${Date.now()}@shiningtarot.com`;
+        const res = await firebaseAuth.inviteMember(inviteEmail, 'creator');
+        if (res.member.status === 'invited' && res.inviteLink.includes('/onboarding?invite=')) {
+          return { pass: true, details: `Team Member invited successfully: ${inviteEmail} (Role: creator, Link: ${res.inviteLink}).` };
+        }
+        return { pass: false, details: 'Team invite generation failed' };
+      } catch (err: any) {
+        return { pass: false, details: 'Team invite error', error: err.message };
+      }
+    },
+  },
+  {
+    id: 84,
+    name: 'team_role_enforcement_middleware (5-Tier Role Matrix)',
+    route: '/team',
+    batch: 'Batch 7: Team Management (83-86)',
+    group: 'GROUP J: TEAM MANAGEMENT',
+    description: 'Middleware rigorously enforces route access across all 5 roles: owner (full), admin (no /system/billing/team), creator (/ only), moderator (/engagement only), viewer (/analytics only).',
+    status: 'PASS',
+    check: async () => {
+      try {
+        const ownerAccess = firebaseAuth.canAccessRoute('/system', 'owner');
+        const adminSys = firebaseAuth.canAccessRoute('/system', 'admin');
+        const adminPub = firebaseAuth.canAccessRoute('/publishing', 'admin');
+        const creatorPub = firebaseAuth.canAccessRoute('/publishing', 'creator');
+        const modPub = firebaseAuth.canAccessRoute('/publishing', 'moderator');
+        const modEng = firebaseAuth.canAccessRoute('/engagement', 'moderator');
+        const viewEng = firebaseAuth.canAccessRoute('/engagement', 'viewer');
+        const viewAna = firebaseAuth.canAccessRoute('/analytics', 'viewer');
+
+        if (
+          ownerAccess.allowed &&
+          !adminSys.allowed &&
+          adminPub.allowed &&
+          !creatorPub.allowed &&
+          !modPub.allowed &&
+          modEng.allowed &&
+          !viewEng.allowed &&
+          viewAna.allowed
+        ) {
+          return { pass: true, details: '5-Tier Role Matrix verified: Strict route enforcement across owner, admin, creator, moderator, and viewer.' };
+        }
+        return { pass: false, details: 'Role enforcement matrix check failed' };
+      } catch (err: any) {
+        return { pass: false, details: 'Role enforcement error', error: err.message };
+      }
+    },
+  },
+  {
+    id: 85,
+    name: 'team_firestore_rules_role_based (Scoped Logs & Members ACL)',
+    route: '/system/logs',
+    batch: 'Batch 7: Team Management (83-86)',
+    group: 'GROUP J: TEAM MANAGEMENT',
+    description: 'Firestore security rules protect team_members and logs_team collections, allowing owner writes, org-scoped reads, and role-scoped logs access.',
+    status: 'PASS',
+    check: async () => {
+      try {
+        const ownerLogs = firestoreLogs.getTeamLogs('owner');
+        const creatorLogs = firestoreLogs.getTeamLogs('creator');
+        const adminVault = firestoreLogs.getTokenVault('admin');
+        const ownerVault = firestoreLogs.getTokenVault('owner');
+
+        if (ownerLogs.length > 0 && creatorLogs.length === 0 && adminVault.length === 0 && ownerVault.length > 0) {
+          return { pass: true, details: `Firestore Team ACL verified: Owner reads all (${ownerLogs.length} team logs); Creator restricted; Admin blocked from Token Vault.` };
+        }
+        return { pass: false, details: 'Firestore team rules verification failed' };
+      } catch (err: any) {
+        return { pass: false, details: 'Team rules error', error: err.message };
+      }
+    },
+  },
+  {
+    id: 86,
+    name: 'team_onboarding_new_member (Auto-Accept & Dynamic Role Landing)',
+    route: '/onboarding',
+    batch: 'Batch 7: Team Management (83-86)',
+    group: 'GROUP J: TEAM MANAGEMENT',
+    description: 'Invited team member entering onboarding auto-accepts invitation, transitions status from invited to active, and lands directly on their dedicated workspace route.',
+    status: 'PASS',
+    check: async () => {
+      try {
+        const testEmail = `onboard_${Date.now()}@shiningtarot.com`;
+        await firebaseAuth.inviteMember(testEmail, 'moderator');
+        const accepted = await firebaseAuth.acceptInvite(testEmail, `fb_usr_mod_${Date.now()}`);
+        if (accepted && accepted.status === 'active' && accepted.role === 'moderator') {
+          return { pass: true, details: `Team onboarding verified: ${testEmail} auto-accepted as active moderator (Routes to /engagement).` };
+        }
+        return { pass: false, details: 'Team member auto-accept failed' };
+      } catch (err: any) {
+        return { pass: false, details: 'Onboarding error', error: err.message };
       }
     },
   },

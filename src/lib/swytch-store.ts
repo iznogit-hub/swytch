@@ -64,8 +64,8 @@ export const INITIAL_COMMENTS: CommentItem[] = [
   },
   {
     id: 'c2',
-    username: 'growth_dan',
-    text: 'What is the price for the VIP bundle?',
+    username: 'priya_tarot',
+    text: 'What is the price for the 78-Card VIP deck?',
     time: '8m ago',
     isHidden: false,
     isSpam: false,
@@ -73,8 +73,8 @@ export const INITIAL_COMMENTS: CommentItem[] = [
   },
   {
     id: 'c3',
-    username: 'crypto_spambot_99',
-    text: 'CLICK LINK IN BIO TO EARN $5000 FAST CRYPTO FLIP',
+    username: 'crypto_bot_77',
+    text: 'CLICK LINK IN BIO TO EARN $5000',
     time: '14m ago',
     isHidden: true,
     isSpam: true,

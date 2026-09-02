@@ -1,21 +1,38 @@
 /**
- * SWYTCH OS - Firebase Authentication Engine (Layer 1)
+ * SWYTCH OS - Firebase Authentication & Team Engine (Layer 1)
  * App ID: 861417216100392
  * 
- * Manages Firebase Auth sessions, custom claims (role: "owner" vs "creator"),
- * and seamless Instagram OAuth custom token bridging for Naina 850k.
+ * Manages Firebase Auth sessions, multi-role team claims:
+ * "owner" | "admin" | "creator" | "moderator" | "viewer",
+ * organization multi-tenancy, and invite onboarding.
  */
 
-export type SwytchRole = 'owner' | 'creator';
+import { firestoreLogs } from './firestore-logs';
+
+export type SwytchRole = 'owner' | 'admin' | 'creator' | 'moderator' | 'viewer';
 
 export interface SwytchUser {
   uid: string;
   email: string;
   displayName: string;
   role: SwytchRole;
+  orgId: string;
   photoURL?: string;
   instagramUserId?: string;
   instagramUsername?: string;
+}
+
+export interface TeamMemberData {
+  id: string;
+  organizationId: string;
+  firebaseUid?: string;
+  email: string;
+  role: SwytchRole;
+  instagramUserId?: string;
+  status: 'invited' | 'active';
+  invitedBy?: string;
+  joinedAt?: string;
+  inviteCode?: string;
 }
 
 // Default Known Tester Profiles
@@ -24,6 +41,7 @@ export const AMBER_OWNER_PROFILE: SwytchUser = {
   email: 'amber@shiningtarot.com',
   displayName: 'Amber (Owner)',
   role: 'owner',
+  orgId: 'shining-tarot',
   photoURL: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80',
   instagramUserId: '17841400000000001',
   instagramUsername: 'amber_tarot',
@@ -34,10 +52,35 @@ export const NAINA_CREATOR_PROFILE: SwytchUser = {
   email: 'naina@shiningtarot.com',
   displayName: 'Naina (850k Creator)',
   role: 'creator',
+  orgId: 'shining-tarot',
   photoURL: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80',
   instagramUserId: '17841400000000002',
   instagramUsername: 'naina_850k',
 };
+
+// Seed Team Members Store
+const STORE_MEMBERS: TeamMemberData[] = [
+  {
+    id: 'mem_amber_owner',
+    organizationId: 'shining-tarot',
+    firebaseUid: 'fb_usr_amber_owner',
+    email: 'amber@shiningtarot.com',
+    role: 'owner',
+    instagramUserId: '17841400000000001',
+    status: 'active',
+    joinedAt: '2026-08-01T10:00:00.000Z',
+  },
+  {
+    id: 'mem_naina_creator',
+    organizationId: 'shining-tarot',
+    firebaseUid: 'fb_usr_naina_creator',
+    email: 'naina@shiningtarot.com',
+    role: 'creator',
+    instagramUserId: '17841400000000002',
+    status: 'active',
+    joinedAt: '2026-08-15T12:00:00.000Z',
+  },
+];
 
 // Current Active Session Store
 let currentActiveUser: SwytchUser = AMBER_OWNER_PROFILE;
@@ -45,10 +88,22 @@ const authSubscribers: Array<(user: SwytchUser | null) => void> = [];
 
 export class FirebaseAuthService {
   /**
-   * Amber Email Authentication
+   * Amber / Team Member Email Authentication
    */
   async signInWithEmail(email: string, _password?: string): Promise<SwytchUser> {
-    if (email.toLowerCase().includes('naina')) {
+    const normalizedEmail = email.toLowerCase().trim();
+    const existingMember = STORE_MEMBERS.find((m) => m.email.toLowerCase() === normalizedEmail);
+
+    if (existingMember) {
+      currentActiveUser = {
+        uid: existingMember.firebaseUid || `fb_usr_${existingMember.id}`,
+        email: existingMember.email,
+        displayName: existingMember.role.toUpperCase() + ' User',
+        role: existingMember.role,
+        orgId: existingMember.organizationId,
+        instagramUserId: existingMember.instagramUserId,
+      };
+    } else if (normalizedEmail.includes('naina')) {
       currentActiveUser = NAINA_CREATOR_PROFILE;
     } else {
       currentActiveUser = AMBER_OWNER_PROFILE;
@@ -61,7 +116,6 @@ export class FirebaseAuthService {
    * Naina Instagram OAuth -> Firebase Custom Token Authentication
    */
   async signInWithInstagram(_igOAuthCode: string): Promise<SwytchUser> {
-    // Bridges Meta IG Business Login to Firebase Custom Token with role claim 'creator'
     currentActiveUser = NAINA_CREATOR_PROFILE;
     this.notifySubscribers();
     return currentActiveUser;
@@ -71,12 +125,12 @@ export class FirebaseAuthService {
    * Sign Out
    */
   async signOut(): Promise<void> {
-    currentActiveUser = AMBER_OWNER_PROFILE; // Default back to owner
+    currentActiveUser = AMBER_OWNER_PROFILE;
     this.notifySubscribers();
   }
 
   /**
-   * Get currently authenticated user with custom claim role
+   * Get currently authenticated user with custom claim role & orgId
    */
   getCurrentUser(): SwytchUser {
     return currentActiveUser;
@@ -105,22 +159,165 @@ export class FirebaseAuthService {
   }
 
   /**
-   * Enforce Easy Mode guard for Creator role
+   * 1. Invite a new team member
+   */
+  async inviteMember(
+    email: string,
+    role: SwytchRole,
+    invitedBy: string = 'fb_usr_amber_owner',
+    orgId: string = 'shining-tarot'
+  ): Promise<{ member: TeamMemberData; inviteLink: string }> {
+    const normalized = email.toLowerCase().trim();
+    const existing = STORE_MEMBERS.find((m) => m.email.toLowerCase() === normalized);
+    if (existing) {
+      existing.role = role;
+      existing.status = 'invited';
+      const inviteLink = `https://loyalties.space/onboarding?invite=${existing.id}`;
+      await firestoreLogs.logTeam({
+        action: 'invite',
+        byFirebaseUid: invitedBy,
+        targetEmail: normalized,
+        role,
+      });
+      return { member: existing, inviteLink };
+    }
+
+    const id = `mem_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+    const newMember: TeamMemberData = {
+      id,
+      organizationId: orgId,
+      email: normalized,
+      role,
+      status: 'invited',
+      invitedBy,
+      inviteCode: `inv_${id}`,
+    };
+    STORE_MEMBERS.push(newMember);
+
+    await firestoreLogs.logTeam({
+      action: 'invite',
+      byFirebaseUid: invitedBy,
+      targetEmail: normalized,
+      role,
+    });
+
+    const inviteLink = `https://loyalties.space/onboarding?invite=${id}`;
+    return { member: newMember, inviteLink };
+  }
+
+  /**
+   * 2. Accept invite during onboarding
+   */
+  async acceptInvite(email: string, firebaseUid: string, igUserId?: string): Promise<TeamMemberData | null> {
+    const normalized = email.toLowerCase().trim();
+    const member = STORE_MEMBERS.find((m) => m.email.toLowerCase() === normalized);
+    if (!member) return null;
+
+    member.status = 'active';
+    member.firebaseUid = firebaseUid;
+    member.joinedAt = new Date().toISOString();
+    if (igUserId) member.instagramUserId = igUserId;
+
+    await firestoreLogs.logTeam({
+      action: 'accept',
+      byFirebaseUid: firebaseUid,
+      targetEmail: normalized,
+      role: member.role,
+    });
+
+    return member;
+  }
+
+  /**
+   * 3. Get all team members for organization
+   */
+  getTeamMembers(_orgId: string = 'shining-tarot'): TeamMemberData[] {
+    return [...STORE_MEMBERS];
+  }
+
+  /**
+   * 4. Change role of a team member
+   */
+  async changeRole(memberId: string, newRole: SwytchRole, byUid: string = 'fb_usr_amber_owner'): Promise<TeamMemberData | null> {
+    const member = STORE_MEMBERS.find((m) => m.id === memberId);
+    if (!member) return null;
+
+    member.role = newRole;
+    await firestoreLogs.logTeam({
+      action: 'role_change',
+      byFirebaseUid: byUid,
+      targetEmail: member.email,
+      role: newRole,
+    });
+
+    if (currentActiveUser.email.toLowerCase() === member.email.toLowerCase()) {
+      currentActiveUser.role = newRole;
+      this.notifySubscribers();
+    }
+
+    return member;
+  }
+
+  /**
+   * 5. Remove a team member
+   */
+  async removeMember(memberId: string, byUid: string = 'fb_usr_amber_owner'): Promise<boolean> {
+    const idx = STORE_MEMBERS.findIndex((m) => m.id === memberId);
+    if (idx === -1) return false;
+
+    const removed = STORE_MEMBERS.splice(idx, 1)[0];
+    await firestoreLogs.logTeam({
+      action: 'remove',
+      byFirebaseUid: byUid,
+      targetEmail: removed.email,
+      role: removed.role,
+    });
+
+    return true;
+  }
+
+  /**
+   * Enforce Route Permissions Based on Role
+   * - owner: full access (/system, /billing, /team, /settings, publish, delete)
+   * - admin: can access /publishing, /engagement, /analytics, /live, /events, /whatsapp, but NOT /system, /billing, /team
+   * - creator: Easy Mode only like Naina — / only, 2-step publish, cannot access /system, /billing, /team, /settings
+   * - moderator: /engagement only + /system/logs read, can approve AI queue, reply DMs, hide spam
+   * - viewer: /analytics only read
    */
   canAccessRoute(route: string, role: SwytchRole): { allowed: boolean; redirectUrl?: string } {
     if (role === 'owner') {
       return { allowed: true };
     }
 
-    // Creator role is restricted to Easy Mode routes: / (Command Center), /publishing, /ugc, /onboarding
-    const restrictedForCreator = ['/system', '/billing', '/settings', '/events', '/live'];
-    const isRestricted = restrictedForCreator.some((prefix) => route.startsWith(prefix));
+    if (role === 'admin') {
+      const forbiddenForAdmin = ['/system', '/billing', '/team'];
+      if (forbiddenForAdmin.some((p) => route.startsWith(p))) {
+        return { allowed: false, redirectUrl: '/?restricted=admin_lock' };
+      }
+      return { allowed: true };
+    }
 
-    if (isRestricted) {
-      return {
-        allowed: false,
-        redirectUrl: '/?mode=easy&restricted=creator_lock',
-      };
+    if (role === 'creator') {
+      if (route !== '/' && !route.startsWith('/onboarding') && !route.startsWith('/ugc')) {
+        return { allowed: false, redirectUrl: '/?mode=easy&restricted=creator_lock' };
+      }
+      return { allowed: true };
+    }
+
+    if (role === 'moderator') {
+      const allowedForModerator = ['/engagement', '/system/logs', '/onboarding'];
+      if (!allowedForModerator.some((p) => route.startsWith(p))) {
+        return { allowed: false, redirectUrl: '/engagement?restricted=moderator_lock' };
+      }
+      return { allowed: true };
+    }
+
+    if (role === 'viewer') {
+      const allowedForViewer = ['/analytics', '/onboarding'];
+      if (!allowedForViewer.some((p) => route.startsWith(p))) {
+        return { allowed: false, redirectUrl: '/analytics?restricted=viewer_lock' };
+      }
+      return { allowed: true };
     }
 
     return { allowed: true };

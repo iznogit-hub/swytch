@@ -4,11 +4,11 @@ export function JsonLd() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Exorrhiza by Loyalties Space",
+    name: "Swytch OS by Loyalties Space",
     url: "https://loyalties.space",
     logo: "https://loyalties.space/favicon.ico",
     description:
-      "Autonomous Local Business Intelligence OS and Growth Engines for High-Growth Local Businesses.",
+      "Enterprise Distribution OS: Unified Collab Reels, Automated Comment-to-DM, Meta AI Brain, and WhatsApp UPI Commerce.",
     sameAs: [
       "https://twitter.com/loyalties_space",
     ],

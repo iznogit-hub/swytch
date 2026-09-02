@@ -1,5 +1,5 @@
 /**
- * SWYTCH OS - Meta Graph API v19.0 Master Client (55 Features)
+ * SWYTCH OS - Meta Graph API v23.0 Master Client (55 Features)
  * App ID: 861417216100392
  * Complete coverage across Instagram, Facebook, Messenger, Threads, and WhatsApp.
  */
@@ -7,7 +7,8 @@
 import { checkRateLimit, canSendAutoDM, recordDMSent, isSpamComment } from './legal-guard';
 
 export const META_APP_ID = process.env.META_APP_ID || '861417216100392';
-export const GRAPH_API_BASE = 'https://graph.facebook.com/v19.0';
+export const GRAPH_API_VERSION = process.env.NEXT_PUBLIC_META_GRAPH_VERSION || 'v23.0';
+export const GRAPH_API_BASE = `https://graph.facebook.com/${GRAPH_API_VERSION}`;
 
 export interface ProductItem {
   id: string;

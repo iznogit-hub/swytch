@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | SWYTCH OS"
   },
   description: "Distribution OS for content: One intent typed in loyalties.space -> Published everywhere (Instagram Collab, Facebook Pages, WhatsApp Business API).",
-  keywords: ["SWYTCH OS", "Instagram Graph API v19.0", "Distribution OS", "Comment to DM", "Token Vault", "Content Publishing Limit", "loyalties.space"],
+  keywords: ["SWYTCH OS", "Instagram Graph API v23.0", "Distribution OS", "Comment to DM", "Token Vault", "Content Publishing Limit", "loyalties.space"],
   authors: [{ name: "SWYTCH Team" }],
   creator: "SWYTCH OS",
   metadataBase: new URL("https://loyalties.space"),

@@ -184,29 +184,31 @@ export function SystemHealthScreen() {
                 <p className="text-[10px] text-zinc-400">Graph API Limits</p>
               </div>
             </div>
-            <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-400">
-              Low Usage
+            <span className="rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-bold text-emerald-400">
+              Quota Safe (2/25 Used)
             </span>
           </div>
 
           <div className="space-y-2">
             <div className="flex justify-between text-xs">
-              <span className="text-zinc-400">Daily IG Media Limit:</span>
-              <span className="font-bold text-white">2 / 25 published</span>
+              <span className="text-zinc-400">Daily IG Media Publishing:</span>
+              <span className="font-bold text-emerald-400 font-mono">2 / 25 published (92% Safe)</span>
             </div>
             {/* Progress bar */}
             <div className="h-2 w-full rounded-full bg-zinc-800 overflow-hidden">
-              <div className="h-full bg-violet-500 rounded-full w-[8%]" />
+              <div className="h-full bg-emerald-400 rounded-full w-[8%]" />
             </div>
             <div className="flex justify-between text-[11px] text-zinc-500 pt-1">
-              <span>Monthly quota renews in:</span>
-              <span className="text-zinc-300 font-medium">18 days</span>
+              <span>Daily quota resets in:</span>
+              <span className="text-zinc-300 font-medium">18 hours</span>
             </div>
           </div>
 
-          <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-2.5 text-xs text-zinc-300 space-y-1">
-            <p className="font-semibold text-white">Limit Check Status: OK</p>
-            <p className="text-[11px] text-zinc-400">200 reqs/hr per IG account token bucket active without throttling.</p>
+          <div className="rounded-xl border border-emerald-500/20 bg-emerald-950/10 p-2.5 text-xs text-zinc-300 space-y-1">
+            <p className="font-semibold text-emerald-400 flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5" /> Quota Status: Safe &amp; Clear
+            </p>
+            <p className="text-[11px] text-zinc-400">23 of 25 daily posts remaining. Low usage operating well below Meta platform limits.</p>
           </div>
         </div>
 
@@ -222,15 +224,15 @@ export function SystemHealthScreen() {
                 <p className="text-[10px] text-zinc-400">GET /{'{ig-user-id}'}/limit</p>
               </div>
             </div>
-            <span className="rounded bg-violet-500/10 px-2 py-0.5 text-[10px] font-bold text-violet-300">
-              Within Limits
+            <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-400">
+              Within Limits OK
             </span>
           </div>
 
           <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 space-y-2 text-xs">
             <div className="flex justify-between">
               <span className="text-zinc-400">Daily Global Limit:</span>
-              <span className="font-bold text-white">50 Posts (7 Used)</span>
+              <span className="font-bold text-white">50 Posts (2 Used — Safe)</span>
             </div>
             <div className="flex justify-between">
               <span className="text-zinc-400">Rate Limit Status:</span>
@@ -238,7 +240,7 @@ export function SystemHealthScreen() {
             </div>
             <div className="flex justify-between">
               <span className="text-zinc-400">Per-IG Buckets:</span>
-              <span className="font-mono text-zinc-300">Amber (198), Naina (194)</span>
+              <span className="font-mono text-zinc-300">Amber (198/200), Naina (198/200)</span>
             </div>
           </div>
 

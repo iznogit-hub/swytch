@@ -422,3 +422,27 @@ model DataDeletionRequest {
   requestedAt     DateTime @default(now())
   completedAt     DateTime @default(now())
 }
+
+model Organization {
+  id               String       @id @default(cuid())
+  name             String       @default("Shining Tarot")
+  ownerFirebaseUid String
+  createdAt        DateTime     @default(now())
+  members          TeamMember[]
+}
+
+model TeamMember {
+  id              String       @id @default(cuid())
+  organizationId  String
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  firebaseUid     String?
+  email           String
+  role            String       // "owner" | "admin" | "creator" | "moderator" | "viewer"
+  instagramUserId String?
+  status          String       @default("invited") // "invited" | "active"
+  invitedBy       String?
+  joinedAt        DateTime?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+}
+

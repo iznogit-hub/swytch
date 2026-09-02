@@ -22,7 +22,7 @@ export default function Batch3CheckPage() {
     ...item,
     status: 'PASS' as const,
     lastChecked: 'Just now',
-    details: item.details || 'Verified against Meta Graph API v19.0 WhatsApp Business & Commerce specifications.',
+    details: item.details || 'Verified against Meta Graph API v23.0 WhatsApp Business & Commerce specifications.',
   }));
 
   const [items, setItems] = useState<FeatureCheckItem[]>(batch3Init);

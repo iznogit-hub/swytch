@@ -9,9 +9,90 @@ import { firestoreLogs } from './firestore-logs';
 import { userTokenBridge } from './user-token-bridge';
 import { firestoreAnalytics } from './firestore-analytics';
 
-describe('SWYTCH OS 82-Feature Master Firebase Fusion Suite', () => {
-  it('contains exactly 82 defined Meta platform, Meta AI, Survival Guard & Firebase checks', () => {
-    expect(FEATURE_CHECKLIST.length).toBe(82);
+describe('SWYTCH OS 86-Feature Master Team Ready Suite', () => {
+  it('contains exactly 86 defined Meta platform, Meta AI, Survival Guard, Firebase & Team checks', () => {
+    expect(FEATURE_CHECKLIST.length).toBe(86);
+  });
+
+  describe('Batch 7: Team Management Features (83 - 86)', () => {
+    const batch7Items = FEATURE_CHECKLIST.filter((item) => item.id >= 83 && item.id <= 86);
+
+    it('contains exactly 4 Team Management features', () => {
+      expect(batch7Items.length).toBe(4);
+    });
+
+    batch7Items.forEach((item) => {
+      it(`Feature ${item.id}: [${item.name}] passes live verification check`, async () => {
+        const result = await item.check();
+        expect(result.pass).toBe(true);
+        expect(result.details).toBeDefined();
+        expect(result.error).toBeUndefined();
+      });
+    });
+
+    // Deep Component Unit Tests for Team Management
+    describe('Pillar 7: Team Management Engine & 5-Tier Role Logic', () => {
+      it('invites a new moderator and creates valid invite link', async () => {
+        const email = `mod_unit_${Date.now()}@shiningtarot.com`;
+        const res = await firebaseAuth.inviteMember(email, 'moderator', 'fb_usr_amber_owner');
+        expect(res.member.email).toBe(email);
+        expect(res.member.role).toBe('moderator');
+        expect(res.member.status).toBe('invited');
+        expect(res.inviteLink).toContain('/onboarding?invite=');
+      });
+
+      it('auto-accepts invitation and activates team member', async () => {
+        const email = `accept_unit_${Date.now()}@shiningtarot.com`;
+        const { member } = await firebaseAuth.inviteMember(email, 'admin');
+        const accepted = await firebaseAuth.acceptInvite(email, `fb_uid_${Date.now()}`);
+        expect(accepted).not.toBeNull();
+        expect(accepted?.status).toBe('active');
+        expect(accepted?.joinedAt).toBeDefined();
+      });
+
+      it('changes member role and logs role_change to Firestore', async () => {
+        const email = `role_unit_${Date.now()}@shiningtarot.com`;
+        const { member } = await firebaseAuth.inviteMember(email, 'viewer');
+        const updated = await firebaseAuth.changeRole(member.id, 'admin');
+        expect(updated?.role).toBe('admin');
+        const teamLogs = firestoreLogs.getTeamLogs('owner');
+        expect(teamLogs.some((l) => l.action === 'role_change' && l.targetEmail === email)).toBe(true);
+      });
+
+      it('removes member and logs remove event', async () => {
+        const email = `rem_unit_${Date.now()}@shiningtarot.com`;
+        const { member } = await firebaseAuth.inviteMember(email, 'viewer');
+        const removed = await firebaseAuth.removeMember(member.id);
+        expect(removed).toBe(true);
+        const teamLogs = firestoreLogs.getTeamLogs('owner');
+        expect(teamLogs.some((l) => l.action === 'remove' && l.targetEmail === email)).toBe(true);
+      });
+
+      it('enforces route restrictions for all 5 roles accurately', () => {
+        // Owner
+        expect(firebaseAuth.canAccessRoute('/system', 'owner').allowed).toBe(true);
+        expect(firebaseAuth.canAccessRoute('/team', 'owner').allowed).toBe(true);
+
+        // Admin (can publish, but no /system or /team)
+        expect(firebaseAuth.canAccessRoute('/publishing', 'admin').allowed).toBe(true);
+        expect(firebaseAuth.canAccessRoute('/system', 'admin').allowed).toBe(false);
+        expect(firebaseAuth.canAccessRoute('/team', 'admin').allowed).toBe(false);
+
+        // Creator (locked to / Easy Mode)
+        expect(firebaseAuth.canAccessRoute('/', 'creator').allowed).toBe(true);
+        expect(firebaseAuth.canAccessRoute('/publishing', 'creator').allowed).toBe(false);
+        expect(firebaseAuth.canAccessRoute('/system', 'creator').allowed).toBe(false);
+
+        // Moderator (only /engagement and /system/logs)
+        expect(firebaseAuth.canAccessRoute('/engagement', 'moderator').allowed).toBe(true);
+        expect(firebaseAuth.canAccessRoute('/system/logs', 'moderator').allowed).toBe(true);
+        expect(firebaseAuth.canAccessRoute('/publishing', 'moderator').allowed).toBe(false);
+
+        // Viewer (only /analytics)
+        expect(firebaseAuth.canAccessRoute('/analytics', 'viewer').allowed).toBe(true);
+        expect(firebaseAuth.canAccessRoute('/engagement', 'viewer').allowed).toBe(false);
+      });
+    });
   });
 
   describe('Batch 6: Firebase Fusion Features (76 - 82)', () => {

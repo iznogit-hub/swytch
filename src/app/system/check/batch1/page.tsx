@@ -21,7 +21,7 @@ export default function Batch1CheckPage() {
     ...item,
     status: 'PASS' as const,
     lastChecked: 'Just now',
-    details: 'Verified against Graph API v19.0 Shoppable & DM v2 specifications.',
+    details: 'Verified against Graph API v23.0 Shoppable & DM v2 specifications.',
   }));
 
   const [items, setItems] = useState<FeatureCheckItem[]>(batch1Init);

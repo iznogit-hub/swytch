@@ -20,7 +20,7 @@ interface Props {
 export function WhatsAppQRModal({
   isOpen,
   onClose,
-  organizationName = "Exorrhiza Node",
+  organizationName = "Swytch OS Node",
   onConnected
 }: Props) {
   const { play } = useSfx();

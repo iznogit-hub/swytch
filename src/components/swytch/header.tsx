@@ -16,8 +16,10 @@ import {
   ShieldCheck,
   Zap,
   CheckCircle2,
+  Users,
 } from 'lucide-react';
 import { INITIAL_ACCOUNTS, SWYTCHAccount } from '@/lib/swytch-store';
+import { firebaseAuth } from '@/lib/firebase-auth';
 
 interface HeaderProps {
   accounts?: SWYTCHAccount[];
@@ -29,9 +31,19 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [selectedAcc, setSelectedAcc] = useState<SWYTCHAccount>(accounts[0]);
   const [searchQuery, setSearchQuery] = useState('');
+  const [currentUser, setCurrentUser] = useState(firebaseAuth.getCurrentUser());
+  const [memberCount, setMemberCount] = useState(firebaseAuth.getTeamMembers().length);
 
-  // Save selected account in session/state
-  const isNaina = selectedAcc.id === 'naina_850k';
+  useEffect(() => {
+    const unsub = firebaseAuth.onAuthStateChange((user) => {
+      if (user) setCurrentUser(user);
+      setMemberCount(firebaseAuth.getTeamMembers().length);
+    });
+    return unsub;
+  }, []);
+
+  const isNaina = selectedAcc.id === 'naina_850k' || currentUser.role === 'creator';
+  const isOwner = currentUser.role === 'owner';
 
   const navItems = [
     { name: 'Command Center', href: '/', icon: Zap },
@@ -42,6 +54,7 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
           { name: 'Engagement Inbox', href: '/engagement', icon: MessageSquare },
           { name: 'Analytics', href: '/analytics', icon: BarChart3 },
           { name: 'Real-Time Logs', href: '/system/logs', icon: Activity },
+          ...(isOwner ? [{ name: `Team (${memberCount})`, href: '/team', icon: Users }] : []),
           { name: 'System Health', href: '/system', icon: ShieldCheck },
           { name: 'Playbooks', href: '/playbooks', icon: BookOpen },
         ]),

@@ -389,7 +389,7 @@ export default function AdminDashboardPage() {
                       </div>
 
                       <div className="p-4 bg-[#050609] rounded-2xl border border-white/[0.06] max-h-36 overflow-y-auto font-mono text-xs text-emerald-400 leading-relaxed custom-scrollbar whitespace-pre-wrap">
-                        {client.deployment?.adminFeedback || "> [EXORRHIZA]: Connected."}
+                        {client.deployment?.adminFeedback || "> [SWYTCH OS]: Connected."}
                       </div>
 
                       <div className="flex gap-2">

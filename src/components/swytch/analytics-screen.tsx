@@ -18,24 +18,24 @@ import {
 } from 'lucide-react';
 
 export function AnalyticsScreen() {
-  const [competitorInput, setCompetitorInput] = useState('techgrowth_hq');
+  const [competitorInput, setCompetitorInput] = useState('tarotreadings_daily');
   const [competitorData, setCompetitorData] = useState({
-    username: 'techgrowth_hq',
-    followers: '95.3k',
-    growth: '+4.1%',
-    avgLikes: '1.84k',
-    avgSaves: '312',
+    username: 'tarotreadings_daily',
+    followers: '142.8k',
+    growth: '+6.4%',
+    avgLikes: '3.84k',
+    avgSaves: '920',
     recentPosts: [
-      { caption: '5 AI tools scaling creators in 2026', likes: '2.1k', comments: '145' },
-      { caption: 'Behind the scenes of 850k distribution', likes: '1.8k', comments: '98' },
+      { caption: 'Daily Tarot Pick a Card: Wealth & Career in 2026', likes: '4.1k', comments: '345' },
+      { caption: '78-Card Rider-Waite luxury deck reading #tarot', likes: '3.2k', comments: '218' },
     ],
   });
-  const [hashtagInput, setHashtagInput] = useState('sustainableliving');
+  const [hashtagInput, setHashtagInput] = useState('tarotreading');
   const [hashtags, setHashtags] = useState([
-    { name: '#sustainableliving', posts: '24.5k', engRate: '5.2%' },
-    { name: '#creatorgrowth', posts: '68.9k', engRate: '6.1%' },
-    { name: '#contentdistribution', posts: '18.2k', engRate: '5.7%' },
-    { name: '#swytchos', posts: '12.4k', engRate: '7.8%' },
+    { name: '#tarotreading', posts: '124.5k', engRate: '6.8%' },
+    { name: '#vedicastrology', posts: '98.9k', engRate: '7.1%' },
+    { name: '#tarotcards', posts: '88.2k', engRate: '6.4%' },
+    { name: '#swytchos', posts: '22.4k', engRate: '8.5%' },
   ]);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
@@ -128,7 +128,7 @@ export function AnalyticsScreen() {
             Meta Graph Insights & Analytics
           </h1>
           <p className="text-xs text-zinc-400">
-            Realtime metrics from Instagram Graph API v19.0 (Amber + Naina 850k aggregate).
+            Realtime metrics from Instagram Graph API v23.0 (Amber + Naina 850k aggregate).
           </p>
         </div>
 

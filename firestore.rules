@@ -140,7 +140,78 @@ service cloud.firestore {
     }
 
     // ==========================================
-    // 8. DEFAULT DENY (ZERO TRUST)
+    // 8. SWYTCH OS TEAM & AUDIT LOGS
+    // ==========================================
+
+    function isRole(r) {
+      return request.auth != null && request.auth.token.role == r;
+    }
+
+    function isOwnerRole() {
+      return isAdmin() || isRole('owner');
+    }
+
+    function isAdminRole() {
+      return isOwnerRole() || isRole('admin');
+    }
+
+    function isCreatorRole() {
+      return isRole('creator');
+    }
+
+    function isModeratorRole() {
+      return isRole('moderator');
+    }
+
+    function isViewerRole() {
+      return isRole('viewer');
+    }
+
+    match /team_members/{memberId} {
+      allow read: if isAuth();
+      allow write: if isOwnerRole();
+    }
+
+    match /logs_team/{logId} {
+      allow read: if isOwnerRole() || isAdminRole();
+      allow write: if isOwnerRole();
+    }
+
+    match /logs_webhooks/{logId} {
+      allow read: if isOwnerRole() || isAdminRole() || isModeratorRole() || (isCreatorRole() && resource.data.firebaseUid == request.auth.uid);
+      allow write: if isAuth();
+    }
+
+    match /logs_publishing/{logId} {
+      allow read: if isOwnerRole() || isAdminRole() || (isCreatorRole() && resource.data.firebaseUid == request.auth.uid);
+      allow write: if isAuth();
+    }
+
+    match /logs_ai/{logId} {
+      allow read: if isOwnerRole() || isAdminRole() || (isCreatorRole() && resource.data.firebaseUid == request.auth.uid);
+      allow write: if isAuth();
+    }
+
+    match /logs_token_vault/{logId} {
+      allow read, write: if isOwnerRole();
+    }
+
+    match /logs_data_deletion/{logId} {
+      allow read, write: if isOwnerRole() || isAdminRole();
+    }
+
+    match /logs_human_escalation/{logId} {
+      allow read: if isOwnerRole() || isAdminRole() || isModeratorRole();
+      allow write: if isAuth();
+    }
+
+    match /analytics_daily/{dateId} {
+      allow read: if isOwnerRole() || isAdminRole() || isCreatorRole() || isModeratorRole() || isViewerRole();
+      allow write: if isOwnerRole();
+    }
+
+    // ==========================================
+    // 9. DEFAULT DENY (ZERO TRUST)
     // ==========================================
     
     match /{document=**} {
@@ -148,3 +219,4 @@ service cloud.firestore {
     }
   }
 }
+

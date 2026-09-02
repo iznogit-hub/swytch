@@ -76,7 +76,7 @@ export function PublisherScreen() {
             Low Usage Safe (200 reqs/hr)
           </span>
           <span className="rounded-full bg-violet-500/10 px-2.5 py-1 text-[11px] font-medium text-violet-300 border border-violet-500/20">
-            Graph API v19.0
+            Graph API v23.0
           </span>
         </div>
       </div>
