@@ -46,7 +46,7 @@ export function OutreachCockpit() {
   const [subMode, setSubMode] = useState<OutreachSubMode>("MAPS_OUTBOUND");
   const [isQRModalOpen, setIsQRModalOpen] = useState(false);
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
-  const [tenantPhone, setTenantPhone] = useState("+919638812047");
+  const [tenantPhone, setTenantPhone] = useState("+919368812047");
   
   // Leads & Pipeline State
   const [leads, setLeads] = useState<OutreachLead[]>([]);
@@ -145,7 +145,11 @@ export function OutreachCockpit() {
         setLoading(false);
       },
       (err) => {
-        console.warn("Firestore outreach sync notice:", err);
+        // Fallback gracefully when running under strict custom zero-trust Firestore rules
+        try {
+          const cached = localStorage.getItem("loyalties_outreach_leads");
+          if (cached) setLeads(JSON.parse(cached));
+        } catch {}
         setLoading(false);
       }
     );
