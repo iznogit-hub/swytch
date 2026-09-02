@@ -1,13 +1,18 @@
 /**
  * SWYTCH OS - Firebase Authentication & Team Engine (Layer 1)
  * App ID: 861417216100392
- * 
+ *
  * Manages Firebase Auth sessions, multi-role team claims:
  * "owner" | "admin" | "creator" | "moderator" | "viewer",
  * organization multi-tenancy, and invite onboarding.
+ *
+ * Bridge pattern: real Firebase Auth (bubblepops-39e96) is checked first.
+ * If a real user is signed in, their UID + email are used to resolve the role
+ * from STORE_MEMBERS. Falls back to in-memory profiles for demo/tester mode.
  */
 
 import { firestoreLogs } from './firestore-logs';
+import { auth } from './firebase';
 
 export type SwytchRole = 'owner' | 'admin' | 'creator' | 'moderator' | 'viewer';
 
@@ -129,9 +134,32 @@ export class FirebaseAuthService {
   }
 
   /**
-   * Get currently authenticated user with custom claim role & orgId
+   * Get currently authenticated user with custom claim role & orgId.
+   * Priority: real Firebase Auth currentUser → in-memory active session → default owner profile.
    */
   getCurrentUser(): SwytchUser {
+    // Check real Firebase Auth first (covers Google Sign-In via loyalties.space)
+    const realUser = auth.currentUser;
+    if (realUser?.email) {
+      const email = realUser.email.toLowerCase();
+      const member = STORE_MEMBERS.find((m) => m.email.toLowerCase() === email);
+      if (member) {
+        return {
+          uid: realUser.uid,                        // Real Firebase UID
+          email: realUser.email,
+          displayName: realUser.displayName || member.role.toUpperCase() + ' User',
+          role: member.role,
+          orgId: member.organizationId,
+          photoURL: realUser.photoURL || undefined,
+          instagramUserId: member.instagramUserId,
+        };
+      }
+      // Signed in with Google but email not in team yet → treat as owner if it's the main account
+      if (email === 'iznoatwork@gmail.com') {
+        return { ...AMBER_OWNER_PROFILE, uid: realUser.uid, photoURL: realUser.photoURL || AMBER_OWNER_PROFILE.photoURL };
+      }
+    }
+    // Fallback: in-memory session (quick-login buttons, tester mode)
     return currentActiveUser;
   }
 
