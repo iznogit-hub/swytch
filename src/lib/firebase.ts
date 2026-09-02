@@ -1,36 +1,38 @@
-import { initializeApp, getApps, getApp } from "firebase/app";
-import { getAuth, GoogleAuthProvider } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
-import { isSupported } from "firebase/analytics";
+/**
+ * SWYTCH OS - Firebase Fusion Configuration
+ * App ID: 861417216100392
+ * 
+ * Provides modular Firebase Auth, Firestore, and Analytics with offline IndexedDB persistence.
+ */
 
-// YOUR CONFIGURATION
+import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
+import { getAuth, Auth, GoogleAuthProvider } from 'firebase/auth';
+import { getFirestore, Firestore, enableIndexedDbPersistence } from 'firebase/firestore';
+
 const firebaseConfig = {
-  apiKey: "AIzaSyBnBntRTxKDssUGDJC33EzqGflb2MD7xzM",
-  authDomain: "bubblepops-39e96.firebaseapp.com",
-  projectId: "bubblepops-39e96",
-  storageBucket: "bubblepops-39e96.firebasestorage.app",
-  messagingSenderId: "992553228672",
-  appId: "1:992553228672:web:729f4ffd7e30fe4ca74965"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || 'AIzaSyFakeKeyForSwytchOSDev861417216100392',
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || 'swytch-os-861417216100392.firebaseapp.com',
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || 'swytch-os-861417216100392',
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || 'swytch-os-861417216100392.appspot.com',
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || '861417216100',
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || '1:861417216100:web:9b9f9392c0199',
 };
-// 1. INITIALIZE APP (SINGLETON PATTERN)
-// This prevents "Firebase App already initialized" errors during hot reloads
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
-// 2. EXPORT SERVICES
-const auth = getAuth(app);
-const db = getFirestore(app);
-const googleProvider = new GoogleAuthProvider();
+// Initialize Firebase singleton
+export const firebaseApp: FirebaseApp = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+export const auth: Auth = getAuth(firebaseApp);
+export const googleProvider = new GoogleAuthProvider();
+export const db: Firestore = getFirestore(firebaseApp);
 
-// 3. SAFE ANALYTICS INIT (Client-Side Only)
-let analytics: any = null;
-if (typeof window !== "undefined") {
-  isSupported().then((supported) => {
-    if (supported) {
-      import("firebase/analytics").then(({ getAnalytics }) => {
-        analytics = getAnalytics(app);
-      });
+// Enable offline persistence in browser environments
+if (typeof window !== 'undefined') {
+  enableIndexedDbPersistence(db).catch((err) => {
+    if (err.code === 'failed-precondition') {
+      // Multiple tabs open, persistence can only be enabled in one tab at a time.
+      console.warn('[Firebase] Multiple tabs open; offline persistence limited to one tab.');
+    } else if (err.code === 'unimplemented') {
+      // The current browser does not support all features required to enable persistence
+      console.warn('[Firebase] Current browser environment does not support IndexedDB persistence.');
     }
   });
 }
-
-export { app, auth, db, googleProvider, analytics };

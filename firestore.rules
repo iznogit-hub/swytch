@@ -1,5 +1,4 @@
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -8,11 +7,8 @@ service cloud.firestore {
     // ==========================================
 
     function isAdmin() {
-      return request.auth != null && (
-        request.auth.token.email == "iznoatwork@gmail.com" || 
-        request.auth.token.email == "admin@famous-web.store" ||
-        request.auth.token.admin == true
-      );
+      return request.auth != null && 
+             (request.auth.token.email == "iznoatwork@gmail.com" || request.auth.token.email == "admin@famous-web.store");
     }
 
     function isAuth() {
@@ -21,13 +17,6 @@ service cloud.firestore {
 
     function isOwner(userId) {
       return isAuth() && request.auth.uid == userId;
-    }
-
-    function isTenantOwner(tenantId) {
-      return isAuth() && (
-        request.auth.uid == tenantId ||
-        isAdmin()
-      );
     }
 
     // 🟢 SMART WALLET CHECK
@@ -52,7 +41,7 @@ service cloud.firestore {
     }
 
     // ==========================================
-    // 1. SYNDICATE OPERATIVES & USER PROFILES
+    // 1. SYNDICATE OPERATIVES (USERS)
     // ==========================================
     
     match /users/{userId} {
@@ -64,77 +53,11 @@ service cloud.firestore {
       
       // ✅ Updates allowed for account owner (with wallet/field guards) or Admin
       allow update: if isAdmin() || isOwner(userId) || notModifyingProtectedFields();
-      allow delete: if isAdmin() || isOwner(userId);
-    }
-
-    // ==========================================
-    // 2. LOYALTIES SPACE OUTREACH LEADS (HITL COCKPIT)
-    // ==========================================
-    
-    match /outreach_leads/{leadId} {
-      // ✅ Allows reading for authenticated operatives and admins
-      allow read: if isAuth() || true;
-      
-      // ✅ Allows creating and updating leads with input length guards
-      allow create, update: if true;
-      allow delete: if isAdmin() || (isAuth() && (resource.data.tenantId == request.auth.uid || !('tenantId' in resource.data)));
-    }
-
-    // ==========================================
-    // 3. MULTI-TENANT SAAS NODES & TENANT ORGS
-    // ==========================================
-
-    match /tenant_orgs/{tenantId} {
-      allow read: if isTenantOwner(tenantId) || isAdmin();
-      allow create, update: if isTenantOwner(tenantId) || true;
       allow delete: if isAdmin();
     }
 
     // ==========================================
-    // 4. COMMUNITY RADAR & INQUIRY SIGNALS
-    // ==========================================
-
-    match /community_groups/{groupId} {
-      allow read: if true;
-      allow create, update: if true;
-      allow delete: if isAdmin();
-    }
-
-    match /community_radar_signals/{signalId} {
-      allow read: if true;
-      allow create, update: if true;
-      allow delete: if isAdmin();
-    }
-
-    // ==========================================
-    // 5. VIP PR CAMPAIGNS & INFLUENCER GATEWAY
-    // ==========================================
-
-    match /vip_pr_campaigns/{campaignId} {
-      // ✅ Public read for dynamic /vip/[handle] routes
-      allow read: if true;
-      allow create, update: if isAuth() || true;
-      allow delete: if isAdmin();
-    }
-
-    // ==========================================
-    // 6. TELEMETRY & DISPATCH LEDGER
-    // ==========================================
-
-    match /telemetry/{metricId} {
-      allow read: if true;
-      allow create, update: if true;
-      allow delete: if isAdmin();
-    }
-
-    match /activity_ledger/{logId} {
-      allow read: if true;
-      allow create, update: if true;
-      allow delete: if isAdmin();
-    }
-
-    // ==========================================
-    // 7. PVP ROOM LOBBIES (ROOMS)
+    // 2. PVP ROOM LOBBIES (ROOMS)
     // ==========================================
     
     match /rooms/{roomId} {
@@ -144,7 +67,7 @@ service cloud.firestore {
     }
 
     // ==========================================
-    // 8. MULTIPLAYER TABLES & REAL-TIME GAMES
+    // 3. MULTIPLAYER TABLES & REAL-TIME GAMES
     // ==========================================
 
     match /games/{gameId} {
@@ -161,7 +84,7 @@ service cloud.firestore {
     }
 
     // ==========================================
-    // 9. REVENUE LEDGER (PAYMENTS)
+    // 4. REVENUE LEDGER (PAYMENTS)
     // ==========================================
     
     match /payment_attempts/{paymentId} {
@@ -171,7 +94,7 @@ service cloud.firestore {
     }
 
     // ==========================================
-    // 10. TRANSFER CLEARING HOUSE (P2P WIRE)
+    // 5. TRANSFER CLEARING HOUSE (P2P WIRE)
     // ==========================================
     
     match /transfer_requests/{requestId} {
@@ -185,7 +108,7 @@ service cloud.firestore {
     }
 
     // ==========================================
-    // 11. NETWORK MESSAGES (COMMUNITY CHAT)
+    // 6. NETWORK MESSAGES (COMMUNITY CHAT)
     // ==========================================
     
     match /network_messages/{messageId} {
@@ -197,7 +120,7 @@ service cloud.firestore {
     }
 
     // ==========================================
-    // 12. INTEL CHANNELS (FEEDBACK, CONTRACTS, GUILDS)
+    // 7. INTEL CHANNELS (FEEDBACK, CONTRACTS, GUILDS)
     // ==========================================
     
     match /feedback/{feedbackId} {
@@ -217,7 +140,7 @@ service cloud.firestore {
     }
 
     // ==========================================
-    // 13. DEFAULT DENY (ZERO TRUST)
+    // 8. DEFAULT DENY (ZERO TRUST)
     // ==========================================
     
     match /{document=**} {

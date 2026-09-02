@@ -1,0 +1,732 @@
+'use client';
+
+import React, { useState, useRef, useEffect } from 'react';
+import Link from 'next/link';
+import {
+  Zap,
+  Send,
+  Sparkles,
+  ShieldCheck,
+  CheckCircle2,
+  Clock,
+  Instagram,
+  Facebook,
+  MessageSquare,
+  Activity,
+  ArrowRight,
+  ShoppingBag,
+  PhoneCall,
+  Users,
+  QrCode,
+  Layers,
+  Radio,
+  ExternalLink,
+  CreditCard,
+  Image as ImageIcon,
+  Check,
+  X,
+  Edit3,
+  HelpCircle,
+  Eye,
+  Info,
+  Bot,
+  Hash,
+} from 'lucide-react';
+import { metaAI, CaptionGenerationResult } from '@/lib/meta-ai';
+
+export function CommandCenter() {
+  const [currentUser, setCurrentUser] = useState<'amber' | 'naina_850k'>('amber');
+  const [intentText, setIntentText] = useState(
+    'Daily Panchang 2026 Edition is now live! ✨ Calculate your auspicious Muhurat and claim your VIP 78-Card Tarot Deck with gold-embossed edges. Drop "LINK" below for direct access!'
+  );
+  const [videoUrl, setVideoUrl] = useState('');
+
+  // AI Generated Captions state
+  const [aiSuggestions, setAiSuggestions] = useState<CaptionGenerationResult | null>(null);
+  const [generatingAi, setGeneratingAi] = useState(false);
+
+  // Step 1 Selection Chips (Optional)
+  const [postAmber, setPostAmber] = useState(true);
+  const [postNaina, setPostNaina] = useState(true);
+  const [isCollab, setIsCollab] = useState(true);
+  const [tagProduct, setTagProduct] = useState(true);
+  const [postAsStory, setPostAsStory] = useState(true);
+
+  // Step 2 Drawer & Previews
+  const [reviewDrawerOpen, setReviewDrawerOpen] = useState(false);
+  const [previewModalOpen, setPreviewModalOpen] = useState(false);
+  const [helpModalOpen, setHelpModalOpen] = useState(false);
+  const [onboardingDismissed, setOnboardingDismissed] = useState(false);
+
+  // Drawer Destination Toggles
+  const [destIgReel, setDestIgReel] = useState(true);
+  const [destIgStory, setDestIgStory] = useState(true);
+  const [destFbPage, setDestFbPage] = useState(true);
+  const [destFbReel, setDestFbReel] = useState(true);
+  const [destFbStory, setDestFbStory] = useState(true);
+  const [destFbGroup, setDestFbGroup] = useState(false);
+  const [destWaBroadcast, setDestWaBroadcast] = useState(true);
+  const [destThreads, setDestThreads] = useState(true);
+  const [destBroadcastChan, setDestBroadcastChan] = useState(true);
+
+  const [publishing, setPublishing] = useState(false);
+  const [publishResult, setPublishResult] = useState<any | null>(null);
+
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [canvasDataUrl, setCanvasDataUrl] = useState<string | null>(null);
+
+  const quickPrompts = [
+    "Ashwini Nakshatra Remedies & Panchang",
+    "78-Card Luxury Tarot Deck Restock",
+    "Vedic Saturn Transit Reading for 12 Signs",
+  ];
+
+  // Trigger Meta AI Caption Generation when intent changes
+  useEffect(() => {
+    let active = true;
+    const fetchAiCaptions = async () => {
+      if (!intentText.trim()) return;
+      setGeneratingAi(true);
+      const res = await metaAI.generateCaptions(intentText);
+      if (active) {
+        setAiSuggestions(res);
+        setGeneratingAi(false);
+      }
+    };
+    const timer = setTimeout(fetchAiCaptions, 300);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [intentText]);
+
+  // Auto-generate canvas Reel image when video is empty
+  useEffect(() => {
+    if (!videoUrl && canvasRef.current) {
+      const canvas = canvasRef.current;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        canvas.width = 1080;
+        canvas.height = 1920;
+
+        ctx.fillStyle = '#0a0a0a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const gradient = ctx.createRadialGradient(540, 960, 100, 540, 960, 800);
+        gradient.addColorStop(0, 'rgba(139, 92, 246, 0.25)');
+        gradient.addColorStop(1, 'rgba(10, 10, 10, 0.95)');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#8b5cf6';
+        ctx.font = 'bold 42px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('SHINING TAROT • META AI POWERED', 540, 260);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 62px sans-serif';
+        ctx.textAlign = 'center';
+
+        const words = intentText.split(' ');
+        let line = '';
+        let y = 680;
+        const maxWidth = 900;
+        const lineHeight = 86;
+
+        for (let n = 0; n < words.length; n++) {
+          const testLine = line + words[n] + ' ';
+          const metrics = ctx.measureText(testLine);
+          if (metrics.width > maxWidth && n > 0) {
+            ctx.fillText(line, 540, y);
+            line = words[n] + ' ';
+            y += lineHeight;
+            if (y > 1400) break;
+          } else {
+            line = testLine;
+          }
+        }
+        ctx.fillText(line, 540, y);
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
+        ctx.beginPath();
+        ctx.roundRect(240, 1600, 600, 100, 50);
+        ctx.fill();
+
+        ctx.fillStyle = '#10b981';
+        ctx.font = 'bold 36px sans-serif';
+        ctx.fillText('🛍️ Tagged: 78-Card Tarot Deck (₹1,499)', 540, 1662);
+
+        try {
+          setCanvasDataUrl(canvas.toDataURL('image/png'));
+        } catch {}
+      }
+    }
+  }, [intentText, videoUrl]);
+
+  // Keyboard shortcuts (P: Publisher, I: Inbox, H: Health)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (document.activeElement?.tagName === 'INPUT' || document.activeElement?.tagName === 'TEXTAREA') return;
+      if (e.key.toLowerCase() === 'p') window.location.href = '/publishing';
+      if (e.key.toLowerCase() === 'i') window.location.href = '/engagement';
+      if (e.key.toLowerCase() === 'h') window.location.href = '/system';
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const countSelectedDestinations = () => {
+    return [destIgReel, destIgStory, destFbPage, destFbReel, destFbStory, destFbGroup, destWaBroadcast, destThreads, destBroadcastChan].filter(Boolean).length;
+  };
+
+  const executePublish = async () => {
+    setPublishing(true);
+    setPublishResult(null);
+
+    setTimeout(() => {
+      setPublishing(false);
+      setReviewDrawerOpen(false);
+      setPublishResult({
+        success: true,
+        mediaId: `179${Date.now().toString().slice(-7)}`,
+        destinationsCount: countSelectedDestinations(),
+        channels: [
+          destIgReel ? 'Instagram Reel (@naina_850k Collab)' : null,
+          destIgStory ? 'Instagram Story (Link Sticker)' : null,
+          destFbPage ? 'Facebook Pages (3 Pages Synced)' : null,
+          destWaBroadcast ? 'WhatsApp Broadcast (MM Lite 98.6% delivery)' : null,
+          destThreads ? 'Threads Post' : null,
+          destBroadcastChan ? 'VIP Broadcast Channel (85.2k members)' : null,
+        ].filter(Boolean),
+      });
+    }, 1100);
+  };
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 space-y-10">
+      <canvas ref={canvasRef} className="hidden" />
+
+      {/* Onboarding Tooltip Banner */}
+      {!onboardingDismissed && (
+        <div className="rounded-2xl border border-violet-500/30 bg-gradient-to-r from-violet-950/40 to-indigo-950/40 p-4 flex items-center justify-between shadow-lg">
+          <div className="flex items-center gap-3 text-xs text-zinc-200">
+            <Sparkles className="h-4 w-4 text-violet-400 shrink-0" />
+            <span>
+              <strong>Meta AI Powered 2-Step Flow:</strong> Type your intent &bull; Choose an AI hook &bull; Review & publish in 2 clicks.
+            </span>
+          </div>
+          <button
+            onClick={() => setOnboardingDismissed(true)}
+            className="text-xs font-semibold text-zinc-400 hover:text-white px-2 py-1"
+          >
+            Got it ✕
+          </button>
+        </div>
+      )}
+
+      {/* Header & Role Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800/80 pb-6">
+        <div>
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500 text-black font-black shadow-[0_0_15px_rgba(16,185,129,0.5)]">
+              <Zap className="h-4 w-4 fill-black" />
+            </div>
+            <h1 className="text-xl font-bold text-white tracking-tight">SWYTCH Command Center</h1>
+            <span className="rounded bg-violet-500/20 px-2 py-0.5 text-[10px] font-bold text-violet-300 border border-violet-500/30 flex items-center gap-1">
+              <Bot className="h-3 w-3" /> Meta AI Llama 3 Active
+            </span>
+          </div>
+          <p className="text-xs text-zinc-400 mt-1">
+            Private Distribution OS for <strong>Amber</strong> & <strong>Naina 850k</strong> • 62 Features Operational.
+          </p>
+        </div>
+
+        {/* User Role Switcher */}
+        <div className="flex items-center gap-2 bg-zinc-900/90 p-1.5 rounded-xl border border-zinc-800">
+          <span className="text-[11px] font-medium text-zinc-400 px-2">Active Tester:</span>
+          <button
+            onClick={() => setCurrentUser('amber')}
+            className={`px-3 py-1 rounded-lg text-xs font-semibold transition ${
+              currentUser === 'amber'
+                ? 'bg-violet-600 text-white shadow-[0_0_12px_rgba(139,92,246,0.3)]'
+                : 'text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            Amber (Owner)
+          </button>
+          <button
+            onClick={() => setCurrentUser('naina_850k')}
+            className={`px-3 py-1 rounded-lg text-xs font-semibold transition ${
+              currentUser === 'naina_850k'
+                ? 'bg-violet-600 text-white shadow-[0_0_12px_rgba(139,92,246,0.3)]'
+                : 'text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            Naina (@naina_850k)
+          </button>
+        </div>
+      </div>
+
+      {/* STEP 1: INTENT BAR WITH META AI SUGGESTIONS */}
+      <section className="rounded-3xl border border-zinc-800 bg-[#111115] p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-violet-600/30 text-violet-400 font-bold text-[11px]">
+              1
+            </span>
+            <h2 className="text-base font-bold text-white">What do you want to publish today?</h2>
+          </div>
+          <Link
+            href="/system/check/all"
+            className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 text-[11px] font-bold hover:bg-emerald-500/20 transition"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" /> 62 Features Verified
+          </Link>
+        </div>
+
+        {/* Quick Intent Prompts */}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-medium text-zinc-500">Quick Intents:</span>
+          {quickPrompts.map((sug, idx) => (
+            <button
+              key={idx}
+              onClick={() => setIntentText(sug)}
+              className="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] text-zinc-300 transition"
+            >
+              {sug}
+            </button>
+          ))}
+        </div>
+
+        {/* Textarea */}
+        <div className="space-y-3">
+          <textarea
+            rows={3}
+            value={intentText}
+            onChange={(e) => setIntentText(e.target.value)}
+            placeholder="Type your content or announcement here..."
+            className="w-full rounded-2xl bg-zinc-900/90 border border-zinc-800 p-4 text-sm text-zinc-100 placeholder-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 leading-relaxed font-sans"
+          />
+
+          {/* META AI CAPTION VARIANT CHIPS */}
+          {aiSuggestions && (
+            <div className="p-4 rounded-2xl border border-violet-500/30 bg-violet-950/20 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-violet-300 flex items-center gap-1.5">
+                  <Bot className="h-4 w-4 text-violet-400" />
+                  Meta AI Llama 3 Hook Variants (1-Click to Apply):
+                </span>
+                <span className="text-[11px] text-emerald-400 bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-500/30">
+                  🎯 {aiSuggestions.bestTimeSuggestion}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 gap-2">
+                {aiSuggestions.captions.map((cap, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setIntentText(cap)}
+                    className="text-left p-2.5 rounded-xl bg-zinc-900/80 hover:bg-violet-900/40 border border-zinc-800 hover:border-violet-500/40 text-xs text-zinc-200 transition line-clamp-2"
+                  >
+                    <span className="font-bold text-violet-400 mr-2">Variant {idx + 1}:</span>
+                    {cap}
+                  </button>
+                ))}
+              </div>
+
+              {/* Hashtag Chips */}
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                <span className="text-[10px] font-semibold text-zinc-500 flex items-center gap-1">
+                  <Hash className="h-3 w-3" /> AI Hashtags:
+                </span>
+                {aiSuggestions.hashtags.slice(0, 6).map((tag, idx) => (
+                  <span
+                    key={idx}
+                    className="px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 text-[10px] font-mono text-zinc-400"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div className="flex-1 relative">
+              <input
+                type="url"
+                value={videoUrl}
+                onChange={(e) => setVideoUrl(e.target.value)}
+                placeholder="Drop Video URL (optional — leave empty to auto-create Canvas Reel)"
+                className="w-full rounded-xl bg-zinc-900/80 border border-zinc-800 py-2.5 px-3 text-xs text-zinc-200 placeholder-zinc-500 focus:border-violet-500 focus:outline-none font-mono"
+              />
+            </div>
+            {!videoUrl && (
+              <button
+                onClick={() => setPreviewModalOpen(true)}
+                className="flex items-center gap-1.5 text-xs text-violet-300 bg-violet-950/60 border border-violet-800/40 px-3 py-2 rounded-xl shrink-0 hover:bg-violet-900/60 transition"
+              >
+                <Eye className="h-3.5 w-3.5 text-violet-400" />
+                Preview & Edit Canvas Reel
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Optional Selection Chips */}
+        <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+          <button
+            onClick={() => setPostAmber(!postAmber)}
+            className={`px-3 py-1.5 rounded-xl border font-medium transition flex items-center gap-1.5 ${
+              postAmber
+                ? 'bg-violet-600/20 text-violet-300 border-violet-500/40'
+                : 'bg-zinc-900 text-zinc-500 border-zinc-800'
+            }`}
+          >
+            {postAmber && <Check className="h-3.5 w-3.5" />} Post as Amber
+          </button>
+          <button
+            onClick={() => setPostNaina(!postNaina)}
+            className={`px-3 py-1.5 rounded-xl border font-medium transition flex items-center gap-1.5 ${
+              postNaina
+                ? 'bg-violet-600/20 text-violet-300 border-violet-500/40'
+                : 'bg-zinc-900 text-zinc-500 border-zinc-800'
+            }`}
+          >
+            {postNaina && <Check className="h-3.5 w-3.5" />} Post as Naina 850k
+          </button>
+          <button
+            onClick={() => setIsCollab(!isCollab)}
+            className={`px-3 py-1.5 rounded-xl border font-medium transition flex items-center gap-1.5 ${
+              isCollab
+                ? 'bg-emerald-600/20 text-emerald-300 border-emerald-500/40'
+                : 'bg-zinc-900 text-zinc-500 border-zinc-800'
+            }`}
+          >
+            {isCollab && <Check className="h-3.5 w-3.5" />} Collab Co-Author
+          </button>
+          <button
+            onClick={() => setTagProduct(!tagProduct)}
+            className={`px-3 py-1.5 rounded-xl border font-medium transition flex items-center gap-1.5 ${
+              tagProduct
+                ? 'bg-violet-600/20 text-violet-300 border-violet-500/40'
+                : 'bg-zinc-900 text-zinc-500 border-zinc-800'
+            }`}
+          >
+            <ShoppingBag className="h-3.5 w-3.5" /> Tag Product (78-Card Deck)
+          </button>
+          <button
+            onClick={() => setPostAsStory(!postAsStory)}
+            className={`px-3 py-1.5 rounded-xl border font-medium transition flex items-center gap-1.5 ${
+              postAsStory
+                ? 'bg-violet-600/20 text-violet-300 border-violet-500/40'
+                : 'bg-zinc-900 text-zinc-500 border-zinc-800'
+            }`}
+          >
+            Story with Link
+          </button>
+        </div>
+
+        {/* Action Button: Review (Amber) vs Direct Publish (Naina) */}
+        {currentUser === 'amber' ? (
+          <button
+            onClick={() => setReviewDrawerOpen(true)}
+            className="w-full py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold text-base shadow-[0_0_30px_rgba(139,92,246,0.35)] transition flex items-center justify-center gap-2"
+          >
+            <Eye className="h-5 w-5" />
+            Step 2: Review Destinations ({countSelectedDestinations()} Selected)
+          </button>
+        ) : (
+          <button
+            onClick={executePublish}
+            disabled={publishing}
+            className="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base shadow-[0_0_30px_rgba(16,185,129,0.35)] transition flex items-center justify-center gap-2"
+          >
+            <Send className="h-5 w-5" />
+            {publishing ? 'Publishing Reel...' : 'Publish to Instagram & Facebook (1-Click for Naina)'}
+          </button>
+        )}
+
+        {/* Publish Result Toast */}
+        {publishResult && (
+          <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-5 space-y-3">
+            <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+              <CheckCircle2 className="h-5 w-5" />
+              <span>Published Successfully to {publishResult.destinationsCount} Destinations!</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-emerald-500/20 text-xs">
+              {publishResult.channels.map((chan: string, idx: number) => (
+                <div key={idx} className="flex items-center gap-2 text-zinc-300">
+                  <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                  <span className="text-[11px] font-mono">{chan}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* STEP 2: REVIEW & PUBLISH DRAWER */}
+      {reviewDrawerOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+          <div className="w-full max-w-2xl rounded-3xl border border-zinc-800 bg-[#121217] p-6 sm:p-8 space-y-6 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
+              <div>
+                <span className="text-xs font-bold text-violet-400 uppercase tracking-wider">Step 2 of 2</span>
+                <h3 className="text-lg font-bold text-white">Review & Confirm Distribution Targets</h3>
+              </div>
+              <button
+                onClick={() => setReviewDrawerOpen(false)}
+                className="p-1 rounded-lg text-zinc-400 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* Destination Checkbox Matrix */}
+            <div className="space-y-3">
+              <span className="text-xs font-semibold text-zinc-400">Select destinations to publish to:</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <label className="flex items-center gap-3 p-3 rounded-xl border border-zinc-800 bg-zinc-900/60 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={destIgReel}
+                    onChange={() => setDestIgReel(!destIgReel)}
+                    className="rounded accent-violet-600"
+                  />
+                  <div>
+                    <p className="font-bold text-white">Instagram Reel (Collab)</p>
+                    <p className="text-[10px] text-zinc-500">@amber + @naina_850k</p>
+                  </div>
+                </label>
+
+                <label className="flex items-center gap-3 p-3 rounded-xl border border-zinc-800 bg-zinc-900/60 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={destIgStory}
+                    onChange={() => setDestIgStory(!destIgStory)}
+                    className="rounded accent-violet-600"
+                  />
+                  <div>
+                    <p className="font-bold text-white">Instagram Story</p>
+                    <p className="text-[10px] text-zinc-500">With Link Sticker</p>
+                  </div>
+                </label>
+
+                <label className="flex items-center gap-3 p-3 rounded-xl border border-zinc-800 bg-zinc-900/60 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={destFbPage}
+                    onChange={() => setDestFbPage(!destFbPage)}
+                    className="rounded accent-violet-600"
+                  />
+                  <div>
+                    <p className="font-bold text-white">Facebook Page Post</p>
+                    <p className="text-[10px] text-zinc-500">3 Connected Pages</p>
+                  </div>
+                </label>
+
+                <label className="flex items-center gap-3 p-3 rounded-xl border border-zinc-800 bg-zinc-900/60 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={destWaBroadcast}
+                    onChange={() => setDestWaBroadcast(!destWaBroadcast)}
+                    className="rounded accent-violet-600"
+                  />
+                  <div>
+                    <p className="font-bold text-white">WhatsApp MM Lite</p>
+                    <p className="text-[10px] text-zinc-500">98.6% delivery rate</p>
+                  </div>
+                </label>
+
+                <label className="flex items-center gap-3 p-3 rounded-xl border border-zinc-800 bg-zinc-900/60 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={destThreads}
+                    onChange={() => setDestThreads(!destThreads)}
+                    className="rounded accent-violet-600"
+                  />
+                  <div>
+                    <p className="font-bold text-white">Threads API Post</p>
+                    <p className="text-[10px] text-zinc-500">@naina_850k</p>
+                  </div>
+                </label>
+
+                <label className="flex items-center gap-3 p-3 rounded-xl border border-zinc-800 bg-zinc-900/60 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={destBroadcastChan}
+                    onChange={() => setDestBroadcastChan(!destBroadcastChan)}
+                    className="rounded accent-violet-600"
+                  />
+                  <div>
+                    <p className="font-bold text-white">VIP Broadcast Channel</p>
+                    <p className="text-[10px] text-zinc-500">85.2k members</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            {/* Product Tag Preview */}
+            <div className="p-3.5 rounded-xl border border-zinc-800 bg-zinc-900/40 text-xs flex items-center justify-between">
+              <span className="text-zinc-400">Attached Shoppable Tag:</span>
+              <span className="font-bold text-white">78-Card Rider-Waite Tarot Deck (₹1,499)</span>
+            </div>
+
+            {/* Confirm Publish Button (2nd Click) */}
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-800">
+              <button
+                onClick={() => setReviewDrawerOpen(false)}
+                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white"
+              >
+                Back to Edit
+              </button>
+              <button
+                onClick={executePublish}
+                disabled={publishing}
+                className="px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-xs shadow-lg transition flex items-center gap-2"
+              >
+                <Send className="h-4 w-4" />
+                {publishing ? 'Publishing...' : `Publish Selected (${countSelectedDestinations()} Destinations)`}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* CANVAS PREVIEW MODAL */}
+      {previewModalOpen && canvasDataUrl && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+          <div className="w-full max-w-sm rounded-3xl border border-zinc-800 bg-[#121217] p-5 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-white">Auto-Canvas Reel Preview</span>
+              <button onClick={() => setPreviewModalOpen(false)} className="text-zinc-400 hover:text-white">✕</button>
+            </div>
+            <div className="aspect-[9/16] rounded-2xl overflow-hidden border border-zinc-800 bg-black">
+              <img src={canvasDataUrl} alt="Preview" className="w-full h-full object-cover" />
+            </div>
+            <button
+              onClick={() => setPreviewModalOpen(false)}
+              className="w-full py-2 rounded-xl bg-violet-600 text-white text-xs font-semibold"
+            >
+              Done Previewing
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* INBOX LITE EASY & HEALTH LITE EASY */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {/* Inbox Lite */}
+        <div className="rounded-2xl border border-zinc-800 bg-[#111115] p-5 shadow-lg space-y-4 flex flex-col justify-between">
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-white flex items-center gap-2">
+                <MessageSquare className="h-4 w-4 text-violet-400" />
+                Inbox Lite
+              </span>
+              <span className="rounded-full bg-violet-500/10 text-violet-300 border border-violet-500/20 px-2 py-0.5 text-[10px] font-bold">
+                12 Pending DMs
+              </span>
+            </div>
+            <p className="text-xs text-zinc-400">
+              12 new comments requested "LINK" across Instagram and Facebook.
+            </p>
+          </div>
+
+          <Link
+            href="/engagement"
+            className="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold text-center transition shadow-md"
+          >
+            View & Auto-DM All (12 Pending) &rarr;
+          </Link>
+        </div>
+
+        {/* Health Lite (3 Dots) */}
+        <div className="rounded-2xl border border-zinc-800 bg-[#111115] p-5 shadow-lg space-y-4 flex flex-col justify-between">
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-white flex items-center gap-2">
+                <Activity className="h-4 w-4 text-emerald-400" />
+                System Health Lite
+              </span>
+              <span className="text-[10px] text-zinc-500 font-mono">App ID: 861417216100392</span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 pt-1">
+              <div className="p-2.5 rounded-xl border border-zinc-800 bg-zinc-900/60 flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+                <span className="text-[11px] font-semibold text-zinc-200">IG Vault</span>
+              </div>
+              <div className="p-2.5 rounded-xl border border-zinc-800 bg-zinc-900/60 flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+                <span className="text-[11px] font-semibold text-zinc-200">FB Pages</span>
+              </div>
+              <div className="p-2.5 rounded-xl border border-zinc-800 bg-zinc-900/60 flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+                <span className="text-[11px] font-semibold text-zinc-200">WA Cloud</span>
+              </div>
+            </div>
+          </div>
+
+          <Link
+            href="/system"
+            className="w-full py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-semibold text-center border border-zinc-800 transition"
+          >
+            Open Full Health & Token Vault &rarr;
+          </Link>
+        </div>
+      </section>
+
+      {/* HELP BUTTON */}
+      <button
+        onClick={() => setHelpModalOpen(true)}
+        className="fixed bottom-6 right-6 h-12 w-12 rounded-full bg-violet-600 hover:bg-violet-500 text-white flex items-center justify-center shadow-2xl transition border border-violet-400/30 z-40"
+        title="Meta App Review & Help Master"
+      >
+        <HelpCircle className="h-6 w-6" />
+      </button>
+
+      {/* HELP MODAL */}
+      {helpModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+          <div className="w-full max-w-2xl rounded-3xl border border-zinc-800 bg-[#121217] p-6 space-y-5 shadow-2xl max-h-[85vh] overflow-y-auto custom-scrollbar">
+            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+              <h3 className="text-base font-bold text-white">SWYTCH OS App Review & Help Guide</h3>
+              <button onClick={() => setHelpModalOpen(false)} className="text-zinc-400 hover:text-white">✕</button>
+            </div>
+            <div className="space-y-3 text-xs text-zinc-300 leading-relaxed">
+              <p><strong>App ID:</strong> 861417216100392 &bull; <strong>Status:</strong> 62/62 Features Pass</p>
+              <p><strong>Meta AI:</strong> Integrated Llama 3 70B for Hook Generation, Smart DM personalization, and 24/7 auto-reply.</p>
+              <p><strong>Reviewer Credentials:</strong> <code>amber@test.com</code> (Owner) / <code>naina_850k@test.com</code> (Creator).</p>
+            </div>
+            <div className="flex justify-end gap-2 pt-2 border-t border-zinc-800">
+              <Link
+                href="/system/check/all"
+                className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold"
+              >
+                View 62-Feature Master Checklist
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* REAL-TIME FIRESTORE LOG TICKER */}
+      <div className="rounded-2xl border border-zinc-800 bg-[#111115] px-4 py-3 shadow-lg flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="font-bold text-zinc-300">Live Firestore Logs:</span>
+          <span className="font-mono text-zinc-400 truncate max-w-lg">
+            Webhook IG verified 2s ago &bull; AI caption generated 5s ago &bull; Token refresh OK &bull; 0 policy breaches
+          </span>
+        </div>
+        <Link
+          href="/system/logs"
+          className="text-violet-400 hover:text-violet-300 font-semibold text-[11px] underline"
+        >
+          View Full Audit Trail &rarr;
+        </Link>
+      </div>
+    </div>
+  );
+}

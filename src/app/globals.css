@@ -2,7 +2,8 @@
 @import "tw-animate-css";
 
 /* ==========================================================================
-   1. CORE RENDERING & BASE STYLES - Exorrhiza Obsidian & Electric Lime
+   SWYTCH OS - Distribution Engine Core Theme
+   Dark mode: #0a0a0a background, #8b5cf6 purple accent, Linear / Vercel UI
    ========================================================================== */
 @layer base {
   :root {
@@ -14,23 +15,21 @@
     text-rendering: optimizeLegibility;
     -webkit-tap-highlight-color: transparent;
     scrollbar-width: thin;
-    scrollbar-color: #ccff00 #050508;
-    background-color: #050508;
+    scrollbar-color: #8b5cf6 #0a0a0a;
+    background-color: #0a0a0a;
     color: #f8fafc;
   }
 
   body {
-    @apply text-slate-100 overflow-x-hidden bg-[#050508];
-    background-color: #050508;
+    @apply text-slate-100 overflow-x-hidden bg-[#0a0a0a];
+    background-color: #0a0a0a;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
   }
 
   ::selection {
-    background-color: #ccff00;
-    color: #000000;
-    text-shadow: none;
+    background-color: #8b5cf6;
+    color: #ffffff;
   }
 
   * {
@@ -42,27 +41,21 @@
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #050508;
+    background: #0a0a0a;
   }
   ::-webkit-scrollbar-thumb {
-    background: #181926;
+    background: #1e1e24;
     border-radius: 6px;
     transition: background 0.2s;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #ccff00;
+    background: #8b5cf6;
   }
 }
 
-/* ==========================================================================
-   2. TAILWIND V4 THEME ENGINE - Crisp, Compact Typography & Neon Obsidian
-   ========================================================================== */
 @theme inline {
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-outfit: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-tight: 'Inter Tight', 'Outfit', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Outfit', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -82,200 +75,77 @@
 
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-
-  --animate-marquee: marquee 28s linear infinite;
-  --animate-fade-in: fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-shimmer: shimmer 2.5s linear infinite;
-  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-glow: glow 3s ease-in-out infinite alternate;
-  --animate-lime-glow: lime-glow 2.5s ease-in-out infinite alternate;
-
-  @keyframes marquee {
-    0% { transform: translate3d(0%, 0, 0); }
-    100% { transform: translate3d(-100%, 0, 0); }
-  }
-  @keyframes fade-in {
-    0% { opacity: 0; transform: translate3d(0, 16px, 0); }
-    100% { opacity: 1; transform: translate3d(0, 0, 0); }
-  }
-  @keyframes shimmer {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-  }
-  @keyframes glow {
-    from {
-      box-shadow: 0 0 15px -5px rgba(204, 255, 0, 0.4), 0 0 30px -10px rgba(187, 242, 70, 0.2);
-    }
-    to {
-      box-shadow: 0 0 25px 0px rgba(204, 255, 0, 0.6), 0 0 50px -5px rgba(204, 255, 0, 0.3);
-    }
-  }
-  @keyframes lime-glow {
-    from {
-      box-shadow: 0 0 15px rgba(204, 255, 0, 0.3);
-    }
-    to {
-      box-shadow: 0 0 35px rgba(204, 255, 0, 0.6), 0 0 10px rgba(255, 255, 255, 0.4);
-    }
-  }
 }
 
-/* ==========================================================================
-   3. CSS VARIABLES - EXORRHIZA (Midnight Obsidian & Highlighter Lime)
-   ========================================================================== */
 :root {
-  --radius: 1rem;
-  --background: #050508;
+  --radius: 0.75rem;
+  --background: #0a0a0a;
   --foreground: #f8fafc;
-  --card: #09090f;
+  --card: #111115;
   --card-foreground: #f8fafc;
-  --popover: #09090f;
+  --popover: #111115;
   --popover-foreground: #f8fafc;
-  --primary: #ccff00;
-  --primary-foreground: #000000;
-  --secondary: #12131c;
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --secondary: #18181f;
   --secondary-foreground: #e2e8f0;
-  --muted: #12131c;
+  --muted: #18181f;
   --muted-foreground: #94a3b8;
-  --accent: #191c10;
-  --accent-foreground: #ccff00;
-  --destructive: #f43f5e;
+  --accent: #231d36;
+  --accent-foreground: #a78bfa;
+  --destructive: #ef4444;
   --destructive-foreground: #ffffff;
   --border: rgba(255, 255, 255, 0.08);
   --input: rgba(255, 255, 255, 0.08);
-  --ring: #ccff00;
-  --chart-1: #ccff00;
-  --chart-2: #bbf246;
-  --chart-3: #10b981;
-  --chart-4: #38bdf8;
-  --chart-5: #f59e0b;
+  --ring: #8b5cf6;
 }
 
-/* ==========================================================================
-   4. SYSTEM UTILITIES & SLEEK COMPACT 3D TYPOGRAPHY
-   ========================================================================== */
 @layer utilities {
-  .font-outfit {
-    font-family: var(--font-outfit);
-  }
-
-  .font-tight {
-    font-family: var(--font-tight);
-  }
-
-  /* Sleek, Compact 3D Headings with Tight Tracking */
-  .font-3d-title {
-    font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    text-shadow: 
-      0 1px 1px rgba(255, 255, 255, 0.2),
-      0 2px 4px rgba(0, 0, 0, 0.9),
-      0 4px 12px rgba(0, 0, 0, 0.8),
-      0 0 25px rgba(204, 255, 0, 0.12);
-  }
-
-  .font-3d-lime {
-    font-family: var(--font-display);
-    font-weight: 800;
-    color: #ccff00;
-    letter-spacing: -0.035em;
-    text-shadow: 
-      0 1px 0 #a3e635,
-      0 2px 0 #4d7c0f,
-      0 3px 8px rgba(0, 0, 0, 0.9),
-      0 0 25px rgba(204, 255, 0, 0.5);
-  }
-
-  .font-3d-chrome {
-    font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 40%, #94a3b8 70%, #cbd5e1 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.9));
-  }
-
   .glass-card {
-    background: rgba(9, 10, 15, 0.75);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: rgba(17, 17, 21, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
   }
 
   .glass-card-hover {
-    background: rgba(9, 10, 15, 0.75);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: rgba(17, 17, 21, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .glass-card-hover:hover {
-    background: rgba(14, 15, 24, 0.85);
-    border-color: rgba(204, 255, 0, 0.35);
+    background: rgba(24, 24, 32, 0.85);
+    border-color: rgba(139, 92, 246, 0.4);
     transform: translateY(-2px);
-    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7), 0 0 25px -5px rgba(204, 255, 0, 0.15), inset 0 1px 0 0 rgba(204, 255, 0, 0.2);
+    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.8), 0 0 20px -5px rgba(139, 92, 246, 0.2);
   }
 
-  .glass-panel {
-    background: rgba(6, 7, 11, 0.88);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  .btn-purple {
+    background-color: #8b5cf6;
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.35);
+    transition: all 0.2s ease;
+  }
+  .btn-purple:hover {
+    background-color: #7c3aed;
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.55);
+    transform: translateY(-1px);
   }
 
-  /* Solid Electric Lime Button with Neon Drop Glow */
-  .btn-lime {
-    background-color: #ccff00;
-    color: #000000;
-    font-weight: 900;
-    box-shadow: 0 0 25px rgba(204, 255, 0, 0.35);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .btn-lime:hover {
-    background-color: #d8ff33;
-    box-shadow: 0 0 35px rgba(204, 255, 0, 0.55), 0 0 10px rgba(255, 255, 255, 0.4);
-    transform: translateY(-1px) scale(1.02);
-  }
-  .btn-lime:active {
-    transform: scale(0.98);
-  }
-
-  .lime-gradient-text {
-    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 30%, #ccff00 80%, #a3e635 100%);
+  .purple-gradient-text {
+    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 40%, #c4b5fd 75%, #8b5cf6 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
-  .lime-accent-text {
-    background: linear-gradient(135deg, #ccff00 0%, #bbf246 50%, #4ade80 100%);
+  .purple-accent-text {
+    background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #6d28d9 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-  }
-
-  .aurora-accent-text {
-    background: linear-gradient(135deg, #ccff00 0%, #a3e635 50%, #38bdf8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .text-glow-lime {
-    text-shadow: 0 0 15px rgba(204, 255, 0, 0.6), 0 0 30px rgba(204, 255, 0, 0.25);
-  }
-
-  .glow-box-lime {
-    box-shadow: 0 0 25px -5px rgba(204, 255, 0, 0.4);
   }
 
   .custom-scrollbar::-webkit-scrollbar {
@@ -290,20 +160,9 @@
     border-radius: 9999px;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #ccff00;
+    background: #8b5cf6;
   }
 
   .scrollbar-hide::-webkit-scrollbar { display: none; }
   .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-}
-
-a[href*="liveblocks.io"], #liveblocks-badge {
-  display: none !important; opacity: 0 !important; pointer-events: none !important; width: 0 !important; height: 0 !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
-  }
 }

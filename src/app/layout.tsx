@@ -11,27 +11,27 @@ import { RealtimeProvider } from "@/providers/realtime-provider";
 // --- METADATA ---
 export const metadata: Metadata = {
   title: {
-    default: "Exorrhiza by Loyalties Space | Autonomous Local Business Intelligence OS",
-    template: "%s | Exorrhiza by Loyalties Space"
+    default: "SWYTCH OS | Enterprise Distribution Engine",
+    template: "%s | SWYTCH OS"
   },
-  description: "Autonomous lead discovery, diagnostic audits, Spintax outreach, and 5 retention growth engines for high-growth local businesses.",
-  keywords: ["Exorrhiza", "Loyalties Space", "Autonomous Growth OS", "Local Business Intelligence", "High Performance Next.js"],
-  authors: [{ name: "Exorrhiza by Loyalties Space" }],
-  creator: "Exorrhiza",
+  description: "Distribution OS for content: One intent typed in loyalties.space -> Published everywhere (Instagram Collab, Facebook Pages, WhatsApp Business API).",
+  keywords: ["SWYTCH OS", "Instagram Graph API v19.0", "Distribution OS", "Comment to DM", "Token Vault", "Content Publishing Limit", "loyalties.space"],
+  authors: [{ name: "SWYTCH Team" }],
+  creator: "SWYTCH OS",
   metadataBase: new URL("https://loyalties.space"),
   openGraph: {
-    title: "Exorrhiza by Loyalties Space | Autonomous Local Business Intelligence OS",
-    description: "Modular architectures, automated Google Maps audits, Spintax outreach, and VIP PR broadcaster for modern businesses.",
+    title: "SWYTCH OS | Enterprise Distribution Engine",
+    description: "Publish everywhere with Instagram Collab, Comment-to-DM automation, and multi-account switching.",
     url: "/",
-    siteName: "Exorrhiza by Loyalties Space",
-    locale: "en_IN",
+    siteName: "SWYTCH OS",
+    locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Exorrhiza | Autonomous Local Business Intelligence OS",
-    description: "Launch your autonomous local growth pipeline with zero cloud costs.",
-    creator: "@exorrhiza_os",
+    title: "SWYTCH OS | Distribution Engine",
+    description: "One intent typed -> Published everywhere.",
+    creator: "@swytch_os",
   },
   icons: {
     icon: "/favicon.ico",
@@ -39,13 +39,12 @@ export const metadata: Metadata = {
   },
 };
 
-// --- VIEWPORT ---
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#050508",
+  themeColor: "#0a0a0a",
 };
 
 export default function RootLayout({
@@ -60,12 +59,12 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link 
-          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" 
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@600;700;800;900&display=swap" 
           rel="stylesheet" 
         />
       </head>
       <body
-        className="font-sans bg-[#050508] text-slate-100 antialiased selection:bg-[#ccff00] selection:text-black overflow-x-hidden min-h-screen"
+        className="font-sans bg-[#0a0a0a] text-slate-100 antialiased selection:bg-violet-600 selection:text-white overflow-x-hidden min-h-screen"
       >
         <ThemeProvider
           attribute="class"
@@ -78,26 +77,26 @@ export default function RootLayout({
               <RealtimeProvider>
 
                 {/* ⚡ MAIN CONTENT WRAPPER */}
-                <div className="relative flex flex-col min-h-screen bg-[#050508] text-slate-100">
+                <div className="relative flex flex-col min-h-screen bg-[#0a0a0a] text-slate-100">
                   {children}
                 </div>
 
-                {/* 🔔 NOTIFICATION SYSTEM (Obsidian Electric Lime Glass) */}
+                {/* 🔔 NOTIFICATION SYSTEM (SWYTCH Purple Glass) */}
                 <Toaster 
                   position="bottom-right" 
                   theme="dark"
                   toastOptions={{
                     duration: 4000,
                     style: {
-                      background: 'rgba(9, 10, 15, 0.95)',
+                      background: 'rgba(17, 17, 21, 0.95)',
                       backdropFilter: 'blur(20px)',
-                      border: '1px solid rgba(187, 242, 70, 0.25)',
+                      border: '1px solid rgba(139, 92, 246, 0.3)',
                       color: '#f8fafc',
                       fontFamily: 'var(--font-sans)',
                       fontSize: '13px',
                       fontWeight: '600',
-                      borderRadius: '16px',
-                      boxShadow: '0 20px 40px -10px rgba(0,0,0,0.8), 0 0 25px -5px rgba(204,255,0,0.25)',
+                      borderRadius: '12px',
+                      boxShadow: '0 20px 40px -10px rgba(0,0,0,0.8), 0 0 25px -5px rgba(139,92,246,0.25)',
                     },
                   }} 
                 />

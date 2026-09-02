@@ -1,0 +1,424 @@
+// SWYTCH OS Prisma Schema - App ID: 861417216100392
+// Database: PostgreSQL with Prisma ORM
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  image         String?
+  role          String    @default("tester") // amber (owner), naina (creator/tester)
+  firebaseUid   String?   @unique
+  isAnonymized  Boolean   @default(false)
+  anonymizedAt  DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  accounts      Account[]
+  tokens        Token[]
+  posts         Post[]
+}
+
+model Account {
+  id                String   @id @default(cuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type              String
+  provider          String   // "facebook", "instagram_business_login", "threads"
+  providerAccountId String
+  name              String
+  igUserId          String?  @unique
+  igUsername        String?  // e.g. @amber, @naina_850k
+  fbPageId          String?
+  threadsUserId     String?
+  followersCount    Int      @default(0)
+  isTester          Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Token {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  igUserId        String?
+  encryptedToken  String   // AES-256-GCM ciphertext
+  iv              String   // Base64 Initialization Vector (12 bytes)
+  authTag         String   // Base64 Authentication Tag (16 bytes)
+  expiresAt       DateTime // 60 days from issue
+  lastRefreshedAt DateTime @default(now())
+  refreshCount    Int      @default(0) // fail alert if > 5 retries
+  keyVersion      Int      @default(1) // for key rotation
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId])
+  @@index([igUserId])
+}
+
+model ProductCatalog {
+  id          String   @id @default(cuid())
+  productId   String   @unique
+  name        String   // e.g. "78-Card Rider-Waite Tarot Deck", "Personalized Panchang PDF"
+  price       Float    // e.g. 1499.0, 51.0
+  currency    String   @default("INR")
+  url         String   // e.g. "https://shiningtarot.com/shop/deck"
+  imageUrl    String
+  inStock     Boolean  @default(true)
+  category    String   @default("SPIRITUAL_GOODS")
+  isDigital   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Subscription {
+  id              String   @id @default(cuid())
+  igUserId        String
+  tierName        String   // "VIP Daily Panchang & Tarot"
+  monthlyPriceINR Float    @default(99.0)
+  subscriberCount Int      @default(142)
+  status          String   @default("ACTIVE")
+  createdAt       DateTime @default(now())
+}
+
+model BroadcastChannel {
+  id              String   @id @default(cuid())
+  igUserId        String
+  channelId       String   @unique
+  name            String   // "Naina 850k VIP Inner Circle"
+  memberCount     Int      @default(85200)
+  isExclusive     Boolean  @default(true)
+  createdAt       DateTime @default(now())
+}
+
+model PageInsight {
+  id                    String   @id @default(cuid())
+  pageId                String
+  date                  DateTime @default(now())
+  pageImpressions       Int      @default(0)
+  pageEngagedUsers      Int      @default(0)
+  pagePostEngagements   Int      @default(0)
+  pageVideoViews        Int      @default(0)
+  createdAt             DateTime @default(now())
+
+  @@index([pageId, date])
+}
+
+model WhatsAppProfile {
+  id            String   @id @default(cuid())
+  phoneNumberId String   @unique
+  about         String   @default("Official Shining Tarot & Vedic Guidance OS")
+  description   String   @default("Daily Panchang, 78-Card Tarot Deck & Vedic Consultations.")
+  email         String   @default("vip@shiningtarot.com")
+  websites      String[] @default(["https://shiningtarot.com", "https://loyalties.space"])
+  vertical      String   @default("ENTERTAINMENT")
+  updatedAt     DateTime @updatedAt
+}
+
+model Post {
+  id                    String    @id @default(cuid())
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  igUserId              String
+  caption               String
+  videoUrl              String
+  coverUrl              String?
+  mediaType             String    @default("REELS") // REELS, FEED, STORY, FB_REEL, THREADS
+  isCollab              Boolean   @default(false)
+  collaborators         String[]  @default([])
+  collabStatus          String    @default("ACCEPTED")
+  productTags           Json?
+  isPaidPartnership     Boolean   @default(false)
+  brandPartnerName      String?
+  audioTitle            String?
+  audioUrl              String?
+  postAsStory           Boolean   @default(false)
+  postAsFbReel          Boolean   @default(true)
+  postAsFbStory         Boolean   @default(true)
+  postToFbGroups        Boolean   @default(false)
+  postToThreads         Boolean   @default(false)
+  postToBroadcastChannel Boolean  @default(false)
+  isSubscriberOnly      Boolean   @default(false)
+  groupPostMode         String    @default("PAGE") // "PERSONAL", "PAGE", "ANONYMOUS"
+  pageMentions          String[]  @default([])
+  useMMLiteBroadcast    Boolean   @default(true)
+  enableWhatsAppCallCTA Boolean   @default(true)
+  attachWhatsAppFlowId  String?
+  includeWhatsAppUPI    Boolean   @default(true)
+  storyLinkStickerUrl   String?
+  storyLinkStickerText  String?
+  publishToPages        Boolean   @default(true)
+  pageIds               String[]  @default([])
+  scheduledPublishTime  DateTime?
+  publishedAt           DateTime?
+  creationId            String?
+  igMediaId             String?
+  fbReelId              String?
+  fbStoryId             String?
+  threadsPostId         String?
+  status                String    @default("QUEUED")
+  errorMessage          String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+}
+
+model WhatsAppCallLog {
+  id              String   @id @default(cuid())
+  callId          String   @unique
+  fromPhone       String
+  toPhone         String
+  direction       String   // "INBOUND" | "OUTBOUND"
+  status          String   // "COMPLETED" | "MISSED" | "IN_PROGRESS"
+  durationSec     Int      @default(0)
+  cswWindowReset  Boolean  @default(true)
+  initiatedAt     DateTime @default(now())
+}
+
+model WhatsAppGroup {
+  id              String   @id @default(cuid())
+  groupId         String   @unique
+  name            String
+  participants    String[] // Max 8 participants
+  isOBAVerified   Boolean  @default(true)
+  createdAt       DateTime @default(now())
+}
+
+model WhatsAppOrder {
+  id              String   @id @default(cuid())
+  orderId         String   @unique
+  customerPhone   String
+  productId       String
+  productName     String
+  amount          Float
+  currency        String   @default("INR")
+  paymentMethod   String   @default("UPI")
+  paymentStatus   String   @default("PAID")
+  deliveryStatus  String   @default("DELIVERED_PDF")
+  createdAt       DateTime @default(now())
+}
+
+model WhatsAppFlow {
+  id              String   @id @default(cuid())
+  flowId          String   @unique
+  name            String
+  status          String   @default("PUBLISHED")
+  schemaJson      Json
+  submissionsCount Int     @default(0)
+  createdAt       DateTime @default(now())
+}
+
+model WhatsAppQRCode {
+  id              String   @id @default(cuid())
+  qrId            String   @unique
+  codeUrl         String
+  prefilledMessage String
+  scansCount      Int      @default(0)
+  createdAt       DateTime @default(now())
+}
+
+model Comment {
+  id                String   @id @default(cuid())
+  platform          String   @default("INSTAGRAM") // INSTAGRAM, FACEBOOK_PAGE, THREADS
+  igMediaId         String?
+  fbPostId          String?
+  threadsMediaId    String?
+  igCommentId       String?  @unique
+  fbCommentId       String?  @unique
+  fromIgUserId      String?
+  fromFbUserId      String?
+  fromUsername      String
+  fromUserAvatar    String?
+  text              String
+  isSpam            Boolean  @default(false)
+  isHidden          Boolean  @default(false)
+  dmTriggered       Boolean  @default(false)
+  privateReplySent  Boolean  @default(false)
+  humanAgentWindowUntil DateTime?
+  dmLogId           String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([igMediaId])
+  @@index([fbPostId])
+}
+
+model FacebookLiveVideo {
+  id            String   @id @default(cuid())
+  title         String
+  description   String?
+  pageId        String?
+  groupId       String?
+  targetType    String   // "PAGE", "GROUP", "PAGE_AND_GROUP"
+  streamUrl     String
+  secureStreamUrl String
+  status        String   @default("LIVE_NOW")
+  viewerCount   Int      @default(0)
+  startedAt     DateTime @default(now())
+  endedAt       DateTime?
+}
+
+model FacebookEvent {
+  id          String   @id @default(cuid())
+  pageId      String
+  name        String
+  description String
+  startTime   DateTime
+  endTime     DateTime?
+  location    String
+  coverUrl    String?
+  rsvpCount   Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model FacebookWebhookEvent {
+  id          String   @id @default(cuid())
+  field       String   // feed, ratings, mention, messaging, calls, orders, flows, threads
+  pageId      String
+  payload     Json
+  receivedAt  DateTime @default(now())
+}
+
+model DMLog {
+  id            String   @id @default(cuid())
+  platform      String   @default("INSTAGRAM")
+  igUserId      String?
+  pageId        String?
+  recipientId   String
+  recipientUser String
+  commentId     String?
+  messageText   String
+  keyword       String?
+  isPrivateReply Boolean @default(false)
+  usedHumanAgentTag Boolean @default(false)
+  status        String   @default("SENT")
+  sentAt        DateTime @default(now())
+  repliedAt     DateTime?
+  responseTimeMs Int?
+
+  @@index([recipientId])
+}
+
+model Blocklist {
+  id            String   @id @default(cuid())
+  userId        String   // Recipient ID or Phone
+  platform      String   @default("INSTAGRAM")
+  username      String?
+  reason        String   @default("STOP_KEYWORD")
+  optedOutAt    DateTime @default(now())
+
+  @@unique([userId])
+}
+
+model AutoDMConfig {
+  id                  String   @id @default("default_config")
+  igUserId            String   @unique
+  keywordsEnabled     Boolean  @default(true)
+  keywords            String[] @default(["link", "price", "info", "demo", "app", "website"])
+  spamFiltersEnabled  Boolean  @default(true)
+  hideOffensive       Boolean  @default(true)
+  filterLowEffort     Boolean  @default(true)
+  dmTemplate          String   @default("Hey {username}! Thanks for asking — here's the link: {product_link} — Reply STOP to stop")
+  productLink         String   @default("https://shiningtarot.com/vip")
+  includeProductLink  Boolean  @default(true)
+  addOptOutNote       Boolean  @default(true)
+  cooldownHours       Int      @default(24)
+  updatedAt           DateTime @updatedAt
+}
+
+model IceBreakersConfig {
+  id          String   @id @default("default_ice_breakers")
+  igUserId    String   @unique
+  items       Json
+  persistentMenu Json?
+  updatedAt   DateTime @updatedAt
+}
+
+model Insight {
+  id              String   @id @default(cuid())
+  igUserId        String
+  date            DateTime @default(now())
+  saves           Int      @default(0)
+  shares          Int      @default(0)
+  reach           Int      @default(0)
+  likes           Int      @default(0)
+  comments        Int      @default(0)
+  profileVisits   Int      @default(0)
+  websiteClicks   Int      @default(0)
+  storyExits      Int      @default(0)
+  storyImpressions Int     @default(0)
+  storyReach      Int      @default(0)
+  storyReplies    Int      @default(0)
+  storyTapsForward Int     @default(0)
+  storyTapsBack   Int      @default(0)
+  fbReelPlays     Int      @default(0)
+  fbReelReach     Int      @default(0)
+  threadsViews    Int      @default(0)
+  threadsLikes    Int      @default(0)
+  mmLiteDeliveryRate Float @default(98.4)
+  createdAt       DateTime @default(now())
+
+  @@index([igUserId, date])
+}
+
+model Competitor {
+  id              String   @id @default(cuid())
+  platform        String   @default("INSTAGRAM")
+  username        String   @unique
+  pageId          String?
+  followersCount  Int      @default(0)
+  growthRate      Float    @default(0.0)
+  avgLikes        Int      @default(0)
+  avgSaves        Int      @default(0)
+  bestPostTitle   String?
+  lastQueriedAt   DateTime @default(now())
+}
+
+model Hashtag {
+  id              String   @id @default(cuid())
+  name            String   @unique
+  postsCount      Int      @default(0)
+  avgEngagement   Float    @default(0.0)
+  lastQueriedAt   DateTime @default(now())
+}
+
+model TaggedUGC {
+  id            String   @id @default(cuid())
+  igMediaId     String   @unique
+  caption       String
+  username      String
+  mediaUrl      String
+  mediaType     String
+  permalink     String
+  isApproved    Boolean  @default(false)
+  isReposted    Boolean  @default(false)
+  taggedAt      DateTime @default(now())
+}
+
+model WhatsAppBroadcast {
+  id            String   @id @default(cuid())
+  accountPhone  String   @default("+1 (****) 8842")
+  templateName  String   @default("swytch_launch_v1")
+  recipientCount Int     @default(150)
+  deliveredCount Int     @default(148)
+  clicksCount    Int     @default(54)
+  usedMMLite    Boolean  @default(true)
+  deliveryRate  Float    @default(98.6)
+  status        String   @default("COMPLETED")
+  sentAt        DateTime @default(now())
+}
+
+model DataDeletionRequest {
+  id              String   @id @default(cuid())
+  confirmationCode String  @unique // "SWYTCH-DEL-{userId}-{timestamp}"
+  userId          String
+  status          String   @default("COMPLETED")
+  requestedAt     DateTime @default(now())
+  completedAt     DateTime @default(now())
+}
