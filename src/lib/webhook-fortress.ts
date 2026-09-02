@@ -39,7 +39,7 @@ export class WebhookFortress {
   private appSecret: string;
 
   constructor() {
-    this.appSecret = process.env.META_APP_SECRET || 'dev_secret_861417216100392';
+    this.appSecret = process.env.META_APP_SECRET || '0a2ecc05f90d7a16802d9e6a202dde90';
   }
 
   /**

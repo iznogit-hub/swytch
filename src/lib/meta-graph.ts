@@ -87,7 +87,7 @@ export class MetaGraphClient {
 
   constructor() {
     this.appId = META_APP_ID;
-    this.appSecret = process.env.META_APP_SECRET || 'dev_secret_861417216100392';
+    this.appSecret = process.env.META_APP_SECRET || '0a2ecc05f90d7a16802d9e6a202dde90';
   }
 
   // -------------------------------------------------------------
