@@ -113,6 +113,58 @@ export class UserTokenBridgeService {
     }
     return PRISMA_TOKENS_STORE[firebaseUid];
   }
+
+  /**
+   * Organization Token Inheritance for Owner (iznoatwork@gmail.com)
+   * Copies tokens from amber firebaseUid to target firebaseUid via prisma.token.create encrypted same.
+   * Writes logs_token_vault org_inherit.
+   * Creator Naina 850k CANNOT inherit — must connect own @naina_850k IG.
+   */
+  async inheritOrgTokens(targetFirebaseUid: string, targetEmail: string, role: string = 'owner') {
+    if (role === 'creator' || targetEmail.toLowerCase().includes('naina')) {
+      await firestoreLogs.logTokenVault({
+        action: 'org_inherit',
+        keyVersion: CURRENT_KEY_VERSION,
+        success: false,
+        error: 'Creator Naina 850k CANNOT inherit — must connect own @naina_850k IG.',
+      });
+      throw new Error('Creator Naina 850k CANNOT inherit organization tokens — must connect own @naina_850k IG.');
+    }
+
+    const amberRecord = PRISMA_TOKENS_STORE['fb_usr_amber_owner'];
+    if (!amberRecord) {
+      throw new Error('Organization tokens (Amber/Shining Tarot) not found in Token Vault');
+    }
+
+    // Copy tokens from amber firebaseUid to target firebaseUid encrypted same
+    PRISMA_TOKENS_STORE[targetFirebaseUid] = {
+      userId: `usr_org_${Date.now()}`,
+      firebaseUid: targetFirebaseUid,
+      role: 'owner',
+      organizationId: 'shining-tarot',
+      inheritedFrom: 'fb_usr_amber_owner',
+      tokens: {
+        instagram: { ...amberRecord.tokens.instagram },
+        facebook: { ...amberRecord.tokens.facebook },
+        whatsapp: { ...amberRecord.tokens.whatsapp },
+      },
+    };
+
+    // Writes logs_token_vault org_inherit
+    await firestoreLogs.logTokenVault({
+      action: 'org_inherit',
+      keyVersion: amberRecord.tokens.instagram.keyVersion || CURRENT_KEY_VERSION,
+      success: true,
+    });
+
+    return {
+      success: true,
+      message: 'Organization tokens (Shining Tarot) successfully inherited for owner.',
+      firebaseUid: targetFirebaseUid,
+      inheritedFrom: 'fb_usr_amber_owner',
+      role: 'owner',
+    };
+  }
 }
 
 export const userTokenBridge = new UserTokenBridgeService();

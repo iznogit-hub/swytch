@@ -18,8 +18,10 @@ import {
   ArrowUpRight,
   Send,
   Sparkles,
+  Building2,
 } from 'lucide-react';
 import { INITIAL_SCHEDULED_JOBS, ScheduledJob } from '@/lib/swytch-store';
+import { firebaseAuth } from '@/lib/firebase-auth';
 
 export function SystemHealthScreen() {
   const [tokenExpiryDays, setTokenExpiryDays] = useState(42);
@@ -27,6 +29,8 @@ export function SystemHealthScreen() {
   const [keyVersion, setKeyVersion] = useState(1);
   const [refreshingToken, setRefreshingToken] = useState(false);
   const [refreshSuccess, setRefreshSuccess] = useState<string | null>(null);
+  const [inheritingTokens, setInheritingTokens] = useState(false);
+  const [inheritStatus, setInheritStatus] = useState<{ success: boolean; message: string } | null>(null);
   const [broadcastModalOpen, setBroadcastModalOpen] = useState(false);
   const [broadcastSent, setBroadcastSent] = useState(false);
   const [activeDayTab, setActiveDayTab] = useState('Mon 16 Sep');
@@ -59,6 +63,42 @@ export function SystemHealthScreen() {
         setTokenExpiryDays(60);
         setRefreshSuccess('Token Vault successfully rotated (AES-256-GCM) — Valid for 60 days.');
       }, 800);
+    }
+  };
+
+  const handleInheritOrgTokens = async () => {
+    setInheritingTokens(true);
+    setInheritStatus(null);
+
+    try {
+      const currentUser = firebaseAuth.getCurrentUser();
+      const res = await fetch('/api/tokens/inherit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: currentUser?.email || 'iznoatwork@gmail.com',
+          firebaseUid: currentUser?.uid || 'fb_usr_amber_owner',
+          role: currentUser?.role || 'owner',
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to inherit organization tokens');
+      }
+
+      setInheritStatus({
+        success: true,
+        message: '✓ Organization tokens (Shining Tarot) copied to your Token Vault & logged to Firestore.',
+      });
+      setTokenExpiryDays(60);
+    } catch (err: any) {
+      setInheritStatus({
+        success: false,
+        message: err.message || 'Token inheritance error',
+      });
+    } finally {
+      setInheritingTokens(false);
     }
   };
 
@@ -197,6 +237,27 @@ export function SystemHealthScreen() {
                 {refreshSuccess}
               </p>
             )}
+
+            {/* Organization Token Inheritance for Owner iznoatwork@gmail.com */}
+            <div className="pt-2 border-t border-zinc-800/80">
+              <button
+                onClick={handleInheritOrgTokens}
+                disabled={inheritingTokens}
+                className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs transition shadow-[0_0_15px_rgba(16,185,129,0.25)] flex items-center justify-center gap-2 disabled:opacity-50"
+              >
+                <Building2 className="h-3.5 w-3.5" />
+                {inheritingTokens ? 'Inheriting Shining Tarot Tokens...' : 'Use Organization Tokens (Shining Tarot)'}
+              </button>
+              <p className="text-[10px] text-zinc-400 text-center mt-1.5 leading-normal">
+                Owner <code className="text-zinc-300">iznoatwork@gmail.com</code> inherits Amber&apos;s Token Vault. Creator Naina 850k connects own IG.
+              </p>
+              {inheritStatus && (
+                <p className={`text-[11px] mt-2 flex items-center gap-1 font-mono ${inheritStatus.success ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  {inheritStatus.success ? <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> : <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-rose-400" />}
+                  {inheritStatus.message}
+                </p>
+              )}
+            </div>
           </div>
         </div>
 

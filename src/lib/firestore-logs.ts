@@ -43,7 +43,7 @@ export interface AILog {
 
 export interface TokenVaultLog {
   id: string;
-  action: 'refresh' | 'decrypt' | 'rotate' | 'backup';
+  action: 'refresh' | 'decrypt' | 'rotate' | 'backup' | 'org_inherit' | string;
   keyVersion: number;
   success: boolean;
   error?: string;

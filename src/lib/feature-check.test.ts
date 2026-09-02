@@ -262,6 +262,26 @@ describe('SWYTCH OS 90-Feature Master Team Ready Suite', () => {
         expect(tokens.role).toBe('creator');
         expect(tokens.instagramToken).toContain('naina_ig_850k');
       });
+
+      it('inherits organization tokens for owner iznoatwork@gmail.com and writes logs_token_vault org_inherit', async () => {
+        const inheritRes = await userTokenBridge.inheritOrgTokens('fb_usr_iznoatwork', 'iznoatwork@gmail.com', 'owner');
+        expect(inheritRes.success).toBe(true);
+        expect(inheritRes.inheritedFrom).toBe('fb_usr_amber_owner');
+
+        const userTokens = await userTokenBridge.getUserTokens('fb_usr_iznoatwork');
+        expect(userTokens.instagramToken).toContain('amber_ig');
+
+        const logs = firestoreLogs.getTokenVault('owner');
+        const orgInheritLog = logs.find((l) => l.action === 'org_inherit');
+        expect(orgInheritLog).toBeDefined();
+        expect(orgInheritLog?.success).toBe(true);
+      });
+
+      it('strictly prevents creator Naina 850k from inheriting organization tokens', async () => {
+        await expect(
+          userTokenBridge.inheritOrgTokens('fb_usr_naina_creator', 'naina@example.com', 'creator')
+        ).rejects.toThrow(/Creator Naina 850k CANNOT inherit/);
+      });
     });
   });
 
