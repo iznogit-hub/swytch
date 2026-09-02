@@ -1,8 +1,8 @@
 import axios from "axios";
 
-const CLIENT_ID = process.env.NEXT_PUBLIC_META_CLIENT_ID;
-const CLIENT_SECRET = process.env.META_CLIENT_SECRET;
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL; // e.g., http://localhost:3000
+const CLIENT_ID = process.env.NEXT_PUBLIC_META_CLIENT_ID || process.env.META_APP_ID || "861417216100392";
+const CLIENT_SECRET = process.env.META_CLIENT_SECRET || process.env.META_APP_SECRET || "0a2ecc05f90d7a16802d9e6a202dde90";
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://loyalties.space";
 const REDIRECT_URI = `${APP_URL}/api/auth/instagram/callback`;
 
 const GRAPH_API_VERSION = process.env.NEXT_PUBLIC_META_GRAPH_VERSION || "v23.0";
