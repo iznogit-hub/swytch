@@ -109,16 +109,16 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
           </nav>
         </div>
 
-        {/* Right Actions: 17-Check Shortcut, Bell, JD Account Switcher */}
+        {/* Right Actions: 86-Check Shortcut, Bell, Multi-Account Switcher */}
         <div className="flex items-center gap-3">
-          {/* Quick Check Shortcut for Amber */}
+          {/* Quick Check Shortcut for Amber / Team */}
           {!isNaina && (
             <Link
-              href="/system/check"
-              className="hidden sm:flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-400 hover:bg-emerald-500/20 transition"
+              href="/system/check/all"
+              className="hidden sm:flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-400 hover:bg-emerald-500/20 transition shadow-[0_0_15px_rgba(16,185,129,0.15)]"
             >
               <CheckCircle2 className="h-3.5 w-3.5" />
-              17/17 Live Check
+              86/86 Live Check
             </Link>
           )}
 

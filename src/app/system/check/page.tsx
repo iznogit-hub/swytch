@@ -115,13 +115,25 @@ export default function FeatureCheckPage() {
               href="/system/check/batch1"
               className="flex items-center gap-1.5 rounded-lg border border-violet-500/30 bg-violet-600/10 px-2.5 py-1 text-xs font-semibold text-violet-300 hover:bg-violet-600/20 transition"
             >
-              <ShoppingBag className="h-3.5 w-3.5 text-violet-400" /> Batch 1: Instagram (11/11)
+              <ShoppingBag className="h-3.5 w-3.5 text-violet-400" /> Batch 1: IG (11/11)
             </Link>
             <Link
               href="/system/check/batch2"
               className="flex items-center gap-1.5 rounded-lg border border-blue-500/30 bg-blue-600/10 px-2.5 py-1 text-xs font-semibold text-blue-300 hover:bg-blue-600/20 transition"
             >
-              <Facebook className="h-3.5 w-3.5 text-blue-400" /> Batch 2: Facebook & Live (12/12)
+              <Facebook className="h-3.5 w-3.5 text-blue-400" /> Batch 2: FB &amp; Live (12/12)
+            </Link>
+            <Link
+              href="/system/check/batch3"
+              className="flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-600/10 px-2.5 py-1 text-xs font-semibold text-emerald-300 hover:bg-emerald-600/20 transition"
+            >
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" /> Batch 3: WhatsApp (7/7)
+            </Link>
+            <Link
+              href="/system/check/all"
+              className="flex items-center gap-1.5 rounded-lg border border-purple-500/40 bg-purple-600/20 px-2.5 py-1 text-xs font-bold text-purple-200 hover:bg-purple-600/30 transition shadow-[0_0_15px_rgba(168,85,247,0.2)]"
+            >
+              <CheckCircle2 className="h-3.5 w-3.5 text-purple-300" /> Complete 86 Dossier
             </Link>
             <span className="text-xs font-mono text-zinc-500">App ID: 861417216100392</span>
           </div>
@@ -135,7 +147,7 @@ export default function FeatureCheckPage() {
             </div>
             <div>
               <div className="flex items-center gap-2.5">
-                <h1 className="text-lg font-bold text-white">40-Feature Master Automated Live Verification</h1>
+                <h1 className="text-lg font-bold text-white">86-Feature Master Automated Live Verification</h1>
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${
                     failCount === 0
@@ -143,11 +155,11 @@ export default function FeatureCheckPage() {
                       : 'bg-red-500/10 text-red-400 border-red-500/20'
                   }`}
                 >
-                  {failCount === 0 ? '40/40 PASS — All Systems Operational' : `${passCount}/40 PASS`}
+                  {failCount === 0 ? '86/86 PASS — All Systems Operational' : `${passCount}/86 PASS`}
                 </span>
               </div>
               <p className="text-xs text-zinc-400 mt-1">
-                Continuous testing for Core (1-17), Instagram Commerce (18-28), and Facebook Pages, Live Studio & Groups (29-40).
+                Continuous live synchronization across Instagram Empire (19), Facebook Pages &amp; Live (18), WhatsApp Revenue (18), Meta AI Brain (7), Survival Armor (13), Firebase Fusion (7), and Team Management (4).
               </p>
             </div>
           </div>
@@ -158,7 +170,7 @@ export default function FeatureCheckPage() {
             className="flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_0_20px_rgba(139,92,246,0.35)] hover:bg-violet-500 transition disabled:opacity-50"
           >
             <Play className={`h-3.5 w-3.5 fill-current ${runningAll ? 'animate-spin' : ''}`} />
-            {runningAll ? 'Verifying All 40 Features...' : 'Run Master Verification (40/40)'}
+            {runningAll ? 'Verifying All 86 Features...' : 'Run Master Verification (86/86)'}
           </button>
         </div>
 

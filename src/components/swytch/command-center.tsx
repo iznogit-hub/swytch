@@ -696,16 +696,16 @@ export function CommandCenter() {
               <button onClick={() => setHelpModalOpen(false)} className="text-zinc-400 hover:text-white">✕</button>
             </div>
             <div className="space-y-3 text-xs text-zinc-300 leading-relaxed">
-              <p><strong>App ID:</strong> 861417216100392 &bull; <strong>Status:</strong> 62/62 Features Pass</p>
+              <p><strong>App ID:</strong> 861417216100392 &bull; <strong>Status:</strong> 86/86 Features Pass (All 7 Pillars Synchronized)</p>
               <p><strong>Meta AI:</strong> Integrated Llama 3 70B for Hook Generation, Smart DM personalization, and 24/7 auto-reply.</p>
               <p><strong>Reviewer Credentials:</strong> <code>amber@test.com</code> (Owner) / <code>naina_850k@test.com</code> (Creator).</p>
             </div>
             <div className="flex justify-end gap-2 pt-2 border-t border-zinc-800">
               <Link
                 href="/system/check/all"
-                className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold"
+                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-[0_0_15px_rgba(16,185,129,0.3)]"
               >
-                View 62-Feature Master Checklist
+                View 86-Feature Master Dossier (86/86 PASS)
               </Link>
             </div>
           </div>

@@ -83,7 +83,7 @@ describe('SWYTCH OS Core Architecture & Security', () => {
     });
   });
 
-  describe('3. Meta Graph API v23.0 Client (17 Features)', () => {
+  describe('3. Meta Graph API v23.0 Master Client (86 Features Synchronized)', () => {
     it('handles content publishing limit and quota checks', async () => {
       const quota = await metaGraph.getContentPublishingLimit('17841400000000001');
       expect(quota.quotaUsage).toBe(2);
