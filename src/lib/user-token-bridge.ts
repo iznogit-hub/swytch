@@ -46,13 +46,13 @@ export interface UserTokenVaultRecord {
  */
 function createInitialStore(): Record<string, UserTokenVaultRecord> {
   const isProd = process.env.NODE_ENV === 'production';
-  const liveToken = process.env.META_ACCESS_TOKEN || process.env.INSTAGRAM_ACCESS_TOKEN;
+  const liveToken = process.env.PAGE_ACCESS_TOKEN || process.env.META_ACCESS_TOKEN || process.env.INSTAGRAM_ACCESS_TOKEN;
 
   // In production, populate only if live access token is configured; otherwise require database/OAuth storage
   if (isProd) {
     const store: Record<string, UserTokenVaultRecord> = {};
     if (liveToken) {
-      const fbToken = process.env.FACEBOOK_PAGE_TOKEN || liveToken;
+      const fbToken = process.env.PAGE_ACCESS_TOKEN || process.env.FACEBOOK_PAGE_TOKEN || liveToken;
       const waToken = process.env.WHATSAPP_ACCESS_TOKEN || liveToken;
       const liveVault = {
         instagram: encryptToken(liveToken, CURRENT_KEY_VERSION),

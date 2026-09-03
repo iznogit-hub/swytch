@@ -840,7 +840,8 @@ export class MetaGraphClient {
     const allResponses: Array<{ code: number; headers: Record<string, string>; body: string }> = [];
 
     for (const chunk of chunks) {
-      const isMock = process.env.NODE_ENV === 'test' || !accessToken || !process.env.META_ACCESS_TOKEN;
+      const activeEnvToken = process.env.PAGE_ACCESS_TOKEN || process.env.META_ACCESS_TOKEN;
+      const isMock = process.env.NODE_ENV === 'test' || (!accessToken && !activeEnvToken);
 
       if (isMock) {
         for (const req of chunk) {
@@ -865,7 +866,7 @@ export class MetaGraphClient {
           }
         }
       } else {
-        const token = accessToken || process.env.META_ACCESS_TOKEN;
+        const token = accessToken || activeEnvToken;
         const formattedBatch = chunk.map((r) => ({
           method: r.method,
           relative_url: r.relative_url,
