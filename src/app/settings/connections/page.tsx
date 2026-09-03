@@ -35,7 +35,7 @@ interface ProfileInfo {
 }
 
 interface PlatformConnection {
-  status: 'CONNECTED' | 'ERROR';
+  status: 'CONNECTED' | 'DISCONNECTED' | 'ERROR';
   latencyMs: number;
   lastChecked: string;
   [key: string]: any;
@@ -104,7 +104,6 @@ export default function ConnectionsPage() {
       });
 
       if (res.ok) {
-        // Add audit record
         setAuditLogs((prev) => [
           {
             id: `aud_${Date.now()}`,
@@ -166,6 +165,46 @@ export default function ConnectionsPage() {
           setTokenSaveStatus(null);
           fetchConnections(data?.activeProfile.userId);
         }, 1000);
+      } else {
+        const err = await res.json();
+        setTokenSaveStatus(`Failed: ${err.error}`);
+      }
+    } catch (e: any) {
+      setTokenSaveStatus(`Error: ${e.message}`);
+    }
+  };
+
+  const handleDisconnectToken = async (platform: 'instagram' | 'facebook' | 'whatsapp') => {
+    try {
+      setTokenSaveStatus('Disconnecting channel from Token Vault...');
+      const res = await fetch('/api/connections', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'disconnect_token',
+          platform,
+          userId: data?.activeProfile.userId,
+        }),
+      });
+
+      if (res.ok) {
+        setTokenSaveStatus('✔ Disconnected successfully!');
+        setAuditLogs((prev) => [
+          {
+            id: `aud_${Date.now()}`,
+            action: `Disconnected ${platform.toUpperCase()} Token`,
+            keyVersion: 1,
+            timestamp: 'Just now',
+            status: 'SUCCESS',
+          },
+          ...prev,
+        ]);
+        setTimeout(() => {
+          setTokenModal({ open: false, platform: null });
+          setNewTokenValue('');
+          setTokenSaveStatus(null);
+          fetchConnections(data?.activeProfile.userId);
+        }, 800);
       } else {
         const err = await res.json();
         setTokenSaveStatus(`Failed: ${err.error}`);
@@ -273,184 +312,319 @@ export default function ConnectionsPage() {
         {/* 2. PLATFORM STATUS CARDS (3 GRID LAYOUT) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* CARD 1: INSTAGRAM */}
-          <div className="bg-neutral-900/60 border border-white/10 hover:border-pink-500/40 transition-all rounded-2xl p-6 backdrop-blur-xl flex flex-col justify-between space-y-6 group shadow-lg">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  <div className="p-3 bg-gradient-to-tr from-pink-600 via-rose-500 to-amber-500 rounded-xl shadow-md">
-                    <Instagram className="w-6 h-6 text-white" />
+          {(() => {
+            const ig = data?.connections?.instagram;
+            const isConnected = ig?.status === 'CONNECTED';
+            const isError = ig?.status === 'ERROR';
+
+            return (
+              <div className={`bg-neutral-900/60 border ${isConnected ? 'border-pink-500/40' : isError ? 'border-red-500/40' : 'border-white/10'} hover:border-pink-500/60 transition-all rounded-2xl p-6 backdrop-blur-xl flex flex-col justify-between space-y-6 group shadow-lg`}>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                      <div className="p-3 bg-gradient-to-tr from-pink-600 via-rose-500 to-amber-500 rounded-xl shadow-md">
+                        <Instagram className="w-6 h-6 text-white" />
+                      </div>
+                      <div>
+                        <h2 className="text-base font-bold text-white">Instagram Direct & Reels</h2>
+                        <p className="text-xs text-neutral-400">Content Publishing & DMs</p>
+                      </div>
+                    </div>
+
+                    {isConnected ? (
+                      <div className="flex items-center space-x-1.5 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                        <span className="text-[11px] font-semibold text-emerald-400">CONNECTED</span>
+                      </div>
+                    ) : isError ? (
+                      <div className="flex items-center space-x-1.5 bg-red-500/10 border border-red-500/30 px-2.5 py-1 rounded-full">
+                        <AlertCircle className="w-3 h-3 text-red-400" />
+                        <span className="text-[11px] font-semibold text-red-400">AUTH ERROR</span>
+                      </div>
+                    ) : (
+                      <div className="flex items-center space-x-1.5 bg-neutral-800 border border-white/10 px-2.5 py-1 rounded-full">
+                        <span className="w-2 h-2 rounded-full bg-neutral-500" />
+                        <span className="text-[11px] font-semibold text-neutral-400">NOT CONNECTED</span>
+                      </div>
+                    )}
                   </div>
-                  <div>
-                    <h2 className="text-base font-bold text-white">Instagram Direct & Reels</h2>
-                    <p className="text-xs text-neutral-400">Content Publishing & DMs</p>
+
+                  <div className="space-y-2 bg-black/40 border border-white/5 rounded-xl p-3.5 text-xs">
+                    {isConnected ? (
+                      <>
+                        <div className="flex justify-between">
+                          <span className="text-neutral-400">Handle:</span>
+                          <span className="text-white font-mono font-semibold">{ig?.handle || (isNaina ? '@naina_850k' : '@amber')}</span>
+                        </div>
+                        {ig?.followers && (
+                          <div className="flex justify-between">
+                            <span className="text-neutral-400">Followers:</span>
+                            <span className="text-amber-300 font-semibold">{ig.followers}</span>
+                          </div>
+                        )}
+                        <div className="flex justify-between">
+                          <span className="text-neutral-400">Graph API Latency:</span>
+                          <span className="text-emerald-400 font-mono">{ig?.latencyMs || 0}ms</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-neutral-400">Status:</span>
+                          <span className="text-emerald-400 font-semibold">Active Keyring v1</span>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="py-2 text-center space-y-1">
+                        <p className="text-neutral-400 text-xs">No active Instagram token in Vault</p>
+                        <p className="text-[10px] text-neutral-500 font-mono">
+                          {isNaina ? 'Connect @naina_850k to unlock creator distribution' : 'Connect @amber to manage root publishing'}
+                        </p>
+                      </div>
+                    )}
                   </div>
                 </div>
-                <div className="flex items-center space-x-1.5 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-[11px] font-semibold text-emerald-400">CONNECTED</span>
+
+                <div className="pt-2 flex items-center gap-2">
+                  {isConnected ? (
+                    <>
+                      <button
+                        onClick={() => handlePingTest('instagram')}
+                        disabled={pingingPlatform === 'instagram'}
+                        className="flex-1 flex items-center justify-center space-x-1.5 bg-white/5 hover:bg-white/10 border border-white/10 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+                      >
+                        <RefreshCw className={`w-3.5 h-3.5 ${pingingPlatform === 'instagram' ? 'animate-spin' : ''}`} />
+                        <span>{pingingPlatform === 'instagram' ? 'Pinging...' : 'Test Ping'}</span>
+                      </button>
+                      <button
+                        onClick={() => setTokenModal({ open: true, platform: 'instagram' })}
+                        className="flex items-center justify-center space-x-1 bg-pink-500/10 hover:bg-pink-500/20 text-pink-300 border border-pink-500/30 px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+                      >
+                        <Key className="w-3.5 h-3.5" />
+                        <span>Update</span>
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      onClick={() => setTokenModal({ open: true, platform: 'instagram' })}
+                      className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white py-2.5 rounded-xl text-xs font-bold shadow-lg shadow-pink-600/30 transition-all cursor-pointer"
+                    >
+                      <Key className="w-3.5 h-3.5" />
+                      <span>+ Connect Instagram Account</span>
+                    </button>
+                  )}
                 </div>
               </div>
-
-              <div className="space-y-2 bg-black/40 border border-white/5 rounded-xl p-3.5 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-neutral-400">Handle:</span>
-                  <span className="text-white font-mono font-semibold">{data?.connections.instagram.handle || (isNaina ? '@naina_850k' : '@amber')}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-neutral-400">Followers:</span>
-                  <span className="text-amber-300 font-semibold">{data?.connections.instagram.followers || (isNaina ? '850,000+' : '12,400')}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-neutral-400">Graph API Latency:</span>
-                  <span className="text-emerald-400 font-mono">{data?.connections.instagram.latencyMs || 28}ms</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-neutral-400">Collaborator Co-Auth:</span>
-                  <span className="text-purple-300 font-semibold">Enabled</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-2 flex items-center gap-2">
-              <button
-                onClick={() => handlePingTest('instagram')}
-                disabled={pingingPlatform === 'instagram'}
-                className="flex-1 flex items-center justify-center space-x-1.5 bg-white/5 hover:bg-white/10 border border-white/10 py-2 rounded-lg text-xs font-medium transition-colors"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${pingingPlatform === 'instagram' ? 'animate-spin' : ''}`} />
-                <span>{pingingPlatform === 'instagram' ? 'Pinging...' : 'Test Ping'}</span>
-              </button>
-              <button
-                onClick={() => setTokenModal({ open: true, platform: 'instagram' })}
-                className="flex items-center justify-center space-x-1 bg-pink-500/10 hover:bg-pink-500/20 text-pink-300 border border-pink-500/30 px-3 py-2 rounded-lg text-xs font-medium transition-colors"
-              >
-                <Key className="w-3.5 h-3.5" />
-                <span>Update Token</span>
-              </button>
-            </div>
-          </div>
+            );
+          })()}
 
           {/* CARD 2: FACEBOOK */}
-          <div className="bg-neutral-900/60 border border-white/10 hover:border-blue-500/40 transition-all rounded-2xl p-6 backdrop-blur-xl flex flex-col justify-between space-y-6 group shadow-lg">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  <div className="p-3 bg-gradient-to-tr from-blue-600 to-cyan-600 rounded-xl shadow-md">
-                    <Facebook className="w-6 h-6 text-white" />
+          {(() => {
+            const fb = data?.connections?.facebook;
+            const isConnected = fb?.status === 'CONNECTED';
+            const isError = fb?.status === 'ERROR';
+
+            return (
+              <div className={`bg-neutral-900/60 border ${isConnected ? 'border-blue-500/40' : isError ? 'border-red-500/40' : 'border-white/10'} hover:border-blue-500/60 transition-all rounded-2xl p-6 backdrop-blur-xl flex flex-col justify-between space-y-6 group shadow-lg`}>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                      <div className="p-3 bg-gradient-to-tr from-blue-600 to-cyan-600 rounded-xl shadow-md">
+                        <Facebook className="w-6 h-6 text-white" />
+                      </div>
+                      <div>
+                        <h2 className="text-base font-bold text-white">Facebook Empire Pages</h2>
+                        <p className="text-xs text-neutral-400">Page Feeds & RTMP Live</p>
+                      </div>
+                    </div>
+
+                    {isConnected ? (
+                      <div className="flex items-center space-x-1.5 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                        <span className="text-[11px] font-semibold text-emerald-400">CONNECTED</span>
+                      </div>
+                    ) : isError ? (
+                      <div className="flex items-center space-x-1.5 bg-red-500/10 border border-red-500/30 px-2.5 py-1 rounded-full">
+                        <AlertCircle className="w-3 h-3 text-red-400" />
+                        <span className="text-[11px] font-semibold text-red-400">AUTH ERROR</span>
+                      </div>
+                    ) : (
+                      <div className="flex items-center space-x-1.5 bg-neutral-800 border border-white/10 px-2.5 py-1 rounded-full">
+                        <span className="w-2 h-2 rounded-full bg-neutral-500" />
+                        <span className="text-[11px] font-semibold text-neutral-400">NOT CONNECTED</span>
+                      </div>
+                    )}
                   </div>
-                  <div>
-                    <h2 className="text-base font-bold text-white">Facebook Empire Pages</h2>
-                    <p className="text-xs text-neutral-400">Page Feeds & RTMP Live</p>
+
+                  <div className="space-y-2 bg-black/40 border border-white/5 rounded-xl p-3.5 text-xs">
+                    {isConnected ? (
+                      <>
+                        <div className="flex justify-between">
+                          <span className="text-neutral-400">Page Name:</span>
+                          <span className="text-white font-semibold">{fb?.pageName || 'Shining Tarot Page'}</span>
+                        </div>
+                        {fb?.id && (
+                          <div className="flex justify-between">
+                            <span className="text-neutral-400">Page ID:</span>
+                            <span className="text-neutral-300 font-mono">{fb.id}</span>
+                          </div>
+                        )}
+                        <div className="flex justify-between">
+                          <span className="text-neutral-400">Graph API Latency:</span>
+                          <span className="text-emerald-400 font-mono">{fb?.latencyMs || 0}ms</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-neutral-400">RTMP Broadcast:</span>
+                          <span className="text-cyan-400 font-semibold">Ready</span>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="py-2 text-center space-y-1">
+                        <p className="text-neutral-400 text-xs">No Facebook Page token in Vault</p>
+                        <p className="text-[10px] text-neutral-500 font-mono">
+                          Add a Facebook Page Access Token to enable cross-posting & live streams
+                        </p>
+                      </div>
+                    )}
                   </div>
                 </div>
-                <div className="flex items-center space-x-1.5 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-[11px] font-semibold text-emerald-400">CONNECTED</span>
+
+                <div className="pt-2 flex items-center gap-2">
+                  {isConnected ? (
+                    <>
+                      <button
+                        onClick={() => handlePingTest('facebook')}
+                        disabled={pingingPlatform === 'facebook'}
+                        className="flex-1 flex items-center justify-center space-x-1.5 bg-white/5 hover:bg-white/10 border border-white/10 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+                      >
+                        <RefreshCw className={`w-3.5 h-3.5 ${pingingPlatform === 'facebook' ? 'animate-spin' : ''}`} />
+                        <span>{pingingPlatform === 'facebook' ? 'Pinging...' : 'Test Ping'}</span>
+                      </button>
+                      <button
+                        onClick={() => setTokenModal({ open: true, platform: 'facebook' })}
+                        className="flex items-center justify-center space-x-1 bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 border border-blue-500/30 px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+                      >
+                        <Key className="w-3.5 h-3.5" />
+                        <span>Update</span>
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      onClick={() => setTokenModal({ open: true, platform: 'facebook' })}
+                      className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white py-2.5 rounded-xl text-xs font-bold shadow-lg shadow-blue-600/30 transition-all cursor-pointer"
+                    >
+                      <Key className="w-3.5 h-3.5" />
+                      <span>+ Connect Facebook Page</span>
+                    </button>
+                  )}
                 </div>
               </div>
-
-              <div className="space-y-2 bg-black/40 border border-white/5 rounded-xl p-3.5 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-neutral-400">Page Name:</span>
-                  <span className="text-white font-semibold">{data?.connections.facebook.pageName || (isNaina ? 'Naina Global Studio' : 'Shining Tarot Official')}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-neutral-400">Page ID:</span>
-                  <span className="text-neutral-300 font-mono">{data?.connections.facebook.id || '109283746200001'}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-neutral-400">RTMP Studio:</span>
-                  <span className="text-cyan-400 font-semibold flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
-                    Ready (OBS Linked)
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-neutral-400">Graph API Latency:</span>
-                  <span className="text-emerald-400 font-mono">{data?.connections.facebook.latencyMs || 34}ms</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-2 flex items-center gap-2">
-              <button
-                onClick={() => handlePingTest('facebook')}
-                disabled={pingingPlatform === 'facebook'}
-                className="flex-1 flex items-center justify-center space-x-1.5 bg-white/5 hover:bg-white/10 border border-white/10 py-2 rounded-lg text-xs font-medium transition-colors"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${pingingPlatform === 'facebook' ? 'animate-spin' : ''}`} />
-                <span>{pingingPlatform === 'facebook' ? 'Pinging...' : 'Test Ping'}</span>
-              </button>
-              <button
-                onClick={() => setTokenModal({ open: true, platform: 'facebook' })}
-                className="flex items-center justify-center space-x-1 bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 border border-blue-500/30 px-3 py-2 rounded-lg text-xs font-medium transition-colors"
-              >
-                <Key className="w-3.5 h-3.5" />
-                <span>Update Token</span>
-              </button>
-            </div>
-          </div>
+            );
+          })()}
 
           {/* CARD 3: WHATSAPP */}
-          <div className="bg-neutral-900/60 border border-white/10 hover:border-emerald-500/40 transition-all rounded-2xl p-6 backdrop-blur-xl flex flex-col justify-between space-y-6 group shadow-lg">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  <div className="p-3 bg-gradient-to-tr from-emerald-600 to-teal-500 rounded-xl shadow-md">
-                    <MessageCircle className="w-6 h-6 text-white" />
+          {(() => {
+            const wa = data?.connections?.whatsapp;
+            const isConnected = wa?.status === 'CONNECTED';
+            const isError = wa?.status === 'ERROR';
+
+            return (
+              <div className={`bg-neutral-900/60 border ${isConnected ? 'border-emerald-500/40' : isError ? 'border-red-500/40' : 'border-white/10'} hover:border-emerald-500/60 transition-all rounded-2xl p-6 backdrop-blur-xl flex flex-col justify-between space-y-6 group shadow-lg`}>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                      <div className="p-3 bg-gradient-to-tr from-emerald-600 to-teal-500 rounded-xl shadow-md">
+                        <MessageCircle className="w-6 h-6 text-white" />
+                      </div>
+                      <div>
+                        <h2 className="text-base font-bold text-white">WhatsApp Cloud API</h2>
+                        <p className="text-xs text-neutral-400">Commerce & India UPI</p>
+                      </div>
+                    </div>
+
+                    {isConnected ? (
+                      <div className="flex items-center space-x-1.5 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                        <span className="text-[11px] font-semibold text-emerald-400">CONNECTED</span>
+                      </div>
+                    ) : isError ? (
+                      <div className="flex items-center space-x-1.5 bg-red-500/10 border border-red-500/30 px-2.5 py-1 rounded-full">
+                        <AlertCircle className="w-3 h-3 text-red-400" />
+                        <span className="text-[11px] font-semibold text-red-400">AUTH ERROR</span>
+                      </div>
+                    ) : (
+                      <div className="flex items-center space-x-1.5 bg-neutral-800 border border-white/10 px-2.5 py-1 rounded-full">
+                        <span className="w-2 h-2 rounded-full bg-neutral-500" />
+                        <span className="text-[11px] font-semibold text-neutral-400">NOT CONNECTED</span>
+                      </div>
+                    )}
                   </div>
-                  <div>
-                    <h2 className="text-base font-bold text-white">WhatsApp Cloud API</h2>
-                    <p className="text-xs text-neutral-400">Commerce & India UPI</p>
+
+                  <div className="space-y-2 bg-black/40 border border-white/5 rounded-xl p-3.5 text-xs">
+                    {isConnected ? (
+                      <>
+                        <div className="flex justify-between">
+                          <span className="text-neutral-400">Phone:</span>
+                          <span className="text-white font-mono font-semibold">{wa?.phone || '+91 93688 12047'}</span>
+                        </div>
+                        {wa?.wabaId && (
+                          <div className="flex justify-between">
+                            <span className="text-neutral-400">WABA ID:</span>
+                            <span className="text-neutral-300 font-mono">{wa.wabaId}</span>
+                          </div>
+                        )}
+                        <div className="flex justify-between">
+                          <span className="text-neutral-400">Customer Service Window:</span>
+                          <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                            <Clock className="w-3 h-3 text-emerald-400" />
+                            Active (22h open)
+                          </span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-neutral-400">UPI Commerce:</span>
+                          <span className="text-emerald-400 font-mono">Verified (₹ INR)</span>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="py-2 text-center space-y-1">
+                        <p className="text-neutral-400 text-xs">WhatsApp Cloud API not linked</p>
+                        <p className="text-[10px] text-neutral-500 font-mono">
+                          Add a System User token to activate automated DMs, broadcasts, and UPI flows
+                        </p>
+                      </div>
+                    )}
                   </div>
                 </div>
-                <div className="flex items-center space-x-1.5 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-[11px] font-semibold text-emerald-400">CONNECTED</span>
+
+                <div className="pt-2 flex items-center gap-2">
+                  {isConnected ? (
+                    <>
+                      <button
+                        onClick={() => handlePingTest('whatsapp')}
+                        disabled={pingingPlatform === 'whatsapp'}
+                        className="flex-1 flex items-center justify-center space-x-1.5 bg-white/5 hover:bg-white/10 border border-white/10 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+                      >
+                        <RefreshCw className={`w-3.5 h-3.5 ${pingingPlatform === 'whatsapp' ? 'animate-spin' : ''}`} />
+                        <span>{pingingPlatform === 'whatsapp' ? 'Pinging...' : 'Test Ping'}</span>
+                      </button>
+                      <button
+                        onClick={() => setTokenModal({ open: true, platform: 'whatsapp' })}
+                        className="flex items-center justify-center space-x-1 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+                      >
+                        <Key className="w-3.5 h-3.5" />
+                        <span>Update</span>
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      onClick={() => setTokenModal({ open: true, platform: 'whatsapp' })}
+                      className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white py-2.5 rounded-xl text-xs font-bold shadow-lg shadow-emerald-600/30 transition-all cursor-pointer"
+                    >
+                      <Key className="w-3.5 h-3.5" />
+                      <span>+ Connect WhatsApp Cloud API</span>
+                    </button>
+                  )}
                 </div>
               </div>
-
-              <div className="space-y-2 bg-black/40 border border-white/5 rounded-xl p-3.5 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-neutral-400">Phone:</span>
-                  <span className="text-white font-mono font-semibold">{data?.connections.whatsapp.phone || '+91 93688 12047'}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-neutral-400">WABA ID:</span>
-                  <span className="text-neutral-300 font-mono">394857201948271</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-neutral-400">Customer Service Window:</span>
-                  <span className="text-emerald-400 font-semibold flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-emerald-400" />
-                    Active (22h open)
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-neutral-400">UPI Commerce:</span>
-                  <span className="text-emerald-400 font-mono">Verified (₹ INR)</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-2 flex items-center gap-2">
-              <button
-                onClick={() => handlePingTest('whatsapp')}
-                disabled={pingingPlatform === 'whatsapp'}
-                className="flex-1 flex items-center justify-center space-x-1.5 bg-white/5 hover:bg-white/10 border border-white/10 py-2 rounded-lg text-xs font-medium transition-colors"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${pingingPlatform === 'whatsapp' ? 'animate-spin' : ''}`} />
-                <span>{pingingPlatform === 'whatsapp' ? 'Pinging...' : 'Test Ping'}</span>
-              </button>
-              <button
-                onClick={() => setTokenModal({ open: true, platform: 'whatsapp' })}
-                className="flex items-center justify-center space-x-1 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-2 rounded-lg text-xs font-medium transition-colors"
-              >
-                <Key className="w-3.5 h-3.5" />
-                <span>Update Token</span>
-              </button>
-            </div>
-          </div>
+            );
+          })()}
         </div>
 
         {/* 3. AUDIT & SAFETY LOG FOOTER */}
@@ -460,7 +634,7 @@ export default function ConnectionsPage() {
               <Activity className="w-4 h-4 text-purple-400" />
               <h3 className="text-sm font-semibold text-white">Token Vault Audit Trail (Firestore logs_token_vault)</h3>
             </div>
-            <span className="text-[11px] text-neutral-500">Auto-synced with Cryptographic Keyring</span>
+            <span className="text-[11px] text-neutral-500 font-mono">Keyring v1 (AES-256-GCM)</span>
           </div>
 
           <div className="divide-y divide-white/5 text-xs">
@@ -483,36 +657,41 @@ export default function ConnectionsPage() {
         </div>
       </div>
 
-      {/* UPDATE TOKEN MODAL */}
+      {/* UPDATE / CONNECT TOKEN MODAL */}
       {tokenModal.open && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-neutral-900 border border-white/10 rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2.5">
                 <Lock className="w-5 h-5 text-purple-400" />
-                <h3 className="text-base font-bold text-white capitalize">
-                  Update {tokenModal.platform} Access Token
-                </h3>
+                <div>
+                  <h3 className="text-base font-bold text-white capitalize">
+                    {data?.connections?.[tokenModal.platform!]?.status === 'CONNECTED' ? 'Update' : 'Connect'} {tokenModal.platform} Channel
+                  </h3>
+                  <p className="text-[10px] text-purple-300 font-mono">
+                    Target: {isNaina ? 'Naina (@naina_850k)' : 'Amber (Owner)'}
+                  </p>
+                </div>
               </div>
               <button
                 onClick={() => setTokenModal({ open: false, platform: null })}
-                className="text-neutral-400 hover:text-white text-xs"
+                className="text-neutral-400 hover:text-white text-xs cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
             <p className="text-xs text-neutral-400">
-              The token will be encrypted immediately using AES-256-GCM before saving into the tenant store.
+              Paste the access token below. It will be encrypted with AES-256-GCM before entering the Token Vault.
             </p>
 
             <div className="space-y-1.5">
-              <label className="text-xs text-neutral-300 font-medium">New Access Token String</label>
+              <label className="text-xs text-neutral-300 font-medium">Access Token String</label>
               <input
                 type="password"
                 value={newTokenValue}
                 onChange={(e) => setNewTokenValue(e.target.value)}
-                placeholder="EAAB... or long-lived secret"
+                placeholder="EAAB... or long-lived secret token"
                 className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-purple-500 font-mono"
               />
             </div>
@@ -521,19 +700,33 @@ export default function ConnectionsPage() {
               <p className="text-xs font-mono text-purple-300">{tokenSaveStatus}</p>
             )}
 
-            <div className="flex items-center justify-end space-x-2 pt-2">
-              <button
-                onClick={() => setTokenModal({ open: false, platform: null })}
-                className="px-3.5 py-2 rounded-xl text-xs text-neutral-400 hover:text-white transition-colors"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleSaveToken}
-                className="px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-xl text-xs font-semibold shadow-lg transition-all"
-              >
-                Encrypt & Store
-              </button>
+            <div className="flex items-center justify-between pt-2">
+              {data?.connections?.[tokenModal.platform!]?.status === 'CONNECTED' ? (
+                <button
+                  type="button"
+                  onClick={() => handleDisconnectToken(tokenModal.platform!)}
+                  className="px-3 py-2 rounded-xl text-xs text-red-400 hover:bg-red-500/10 border border-red-500/20 transition-colors cursor-pointer"
+                >
+                  Disconnect Channel
+                </button>
+              ) : (
+                <span />
+              )}
+              <div className="flex items-center space-x-2">
+                <button
+                  onClick={() => setTokenModal({ open: false, platform: null })}
+                  className="px-3.5 py-2 rounded-xl text-xs text-neutral-400 hover:text-white transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleSaveToken}
+                  disabled={!newTokenValue.trim()}
+                  className="px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-xl text-xs font-semibold shadow-lg transition-all cursor-pointer disabled:opacity-50"
+                >
+                  Encrypt &amp; Save
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -3,9 +3,24 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import {
-  Terminal, Zap, Crosshair, Users, ShieldCheck,
-  LogOut, Globe, Moon, Sun, Briefcase, LayoutGrid, Component, BookOpen, FolderGit2,
-  Send, Activity
+  Zap,
+  Users,
+  ShieldCheck,
+  LogOut,
+  Send,
+  Activity,
+  Instagram,
+  Facebook,
+  Phone,
+  Radio,
+  BarChart3,
+  MessageSquare,
+  Key,
+  Sparkles,
+  QrCode,
+  Tag,
+  Headphones,
+  LayoutGrid,
 } from "lucide-react";
 import {
   CommandDialog,
@@ -47,11 +62,14 @@ export function CommandMenu() {
     };
   }, [play]);
 
-  const runCommand = React.useCallback((command: () => unknown) => {
-    play("click");
-    setOpen(false);
-    command();
-  }, [play]);
+  const runCommand = React.useCallback(
+    (command: () => unknown) => {
+      play("click");
+      setOpen(false);
+      command();
+    },
+    [play]
+  );
 
   const handleLogout = async () => {
     play("off");
@@ -67,90 +85,141 @@ export function CommandMenu() {
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
-      <CommandInput placeholder="Execute command or search studio..." />
-      <CommandList>
+      <CommandInput placeholder="Execute command or jump to workspace..." />
+      <CommandList className="bg-[#050508] text-white">
         <CommandEmpty>No directives found.</CommandEmpty>
-        
-        <CommandGroup heading="Swytch OS Navigation">
+
+        {/* 1. INSTAGRAM PILLAR */}
+        <CommandGroup heading="Instagram Creator Pillar">
           <CommandItem onSelect={() => runCommand(() => router.push("/publishing"))}>
-            <Send className="mr-2 h-4 w-4 text-violet-400" />
-            <span className="font-bold text-violet-300">Publishing Studio // Distribution Engine</span>
+            <Instagram className="mr-2 h-4 w-4 text-pink-400" />
+            <span className="font-bold text-pink-300">Reels Publisher (Dual-Tenant Collab)</span>
             <CommandShortcut>PUB</CommandShortcut>
           </CommandItem>
-          <CommandItem onSelect={() => runCommand(() => router.push("/team"))}>
-            <Users className="mr-2 h-4 w-4 text-pink-400" />
-            <span className="font-bold text-pink-300">Team &amp; Channel Connections</span>
-            <CommandShortcut>TEAM</CommandShortcut>
-          </CommandItem>
-          <CommandItem onSelect={() => runCommand(() => router.push("/system"))}>
-            <Activity className="mr-2 h-4 w-4 text-amber-400" />
-            <span className="font-bold text-amber-300">System Diagnostics &amp; PM2 Health</span>
-            <CommandShortcut>SYS</CommandShortcut>
-          </CommandItem>
           <CommandItem onSelect={() => runCommand(() => router.push("/analytics/algo-matrix"))}>
-            <Zap className="mr-2 h-4 w-4 text-violet-400" />
-            <span className="font-bold text-violet-300">Algo-Matrix // Algorithmic Intelligence</span>
+            <BarChart3 className="mr-2 h-4 w-4 text-pink-400" />
+            <span>Algo-Matrix (0s-60s Retention Radar)</span>
             <CommandShortcut>MTRX</CommandShortcut>
           </CommandItem>
-          <CommandItem onSelect={() => runCommand(() => router.push("/settings/connections"))}>
-            <Terminal className="mr-2 h-4 w-4 text-emerald-400" />
-            <span>Connections &amp; Account Switcher</span>
-            <CommandShortcut>CONN</CommandShortcut>
+          <CommandItem onSelect={() => runCommand(() => router.push("/ugc"))}>
+            <Tag className="mr-2 h-4 w-4 text-pink-400" />
+            <span>UGC Wall (Customer Testimonials)</span>
+            <CommandShortcut>UGC</CommandShortcut>
           </CommandItem>
-          <CommandItem onSelect={() => runCommand(() => router.push("/advisor"))}>
-            <Zap className="mr-2 h-4 w-4 text-[#ccff00]" />
-            <span className="font-bold text-[#ccff00]">AURA // AI Growth Advisor</span>
-            <CommandShortcut>AI</CommandShortcut>
+          <CommandItem onSelect={() => runCommand(() => router.push("/engagement"))}>
+            <MessageSquare className="mr-2 h-4 w-4 text-pink-400" />
+            <span>Comment-to-DM Inbound Automation</span>
+            <CommandShortcut>INBOX</CommandShortcut>
           </CommandItem>
+        </CommandGroup>
+
+        <CommandSeparator className="bg-zinc-800" />
+
+        {/* 2. FACEBOOK PILLAR */}
+        <CommandGroup heading="Facebook Broadcast Pillar">
+          <CommandItem onSelect={() => runCommand(() => router.push("/live"))}>
+            <Radio className="mr-2 h-4 w-4 text-blue-400" />
+            <span className="font-bold text-blue-300">Live RTMP Broadcast Studio</span>
+            <CommandShortcut>LIVE</CommandShortcut>
+          </CommandItem>
+          <CommandItem onSelect={() => runCommand(() => router.push("/publishing"))}>
+            <Facebook className="mr-2 h-4 w-4 text-blue-400" />
+            <span>Facebook Page Distribution &amp; Stories</span>
+            <CommandShortcut>PAGE</CommandShortcut>
+          </CommandItem>
+        </CommandGroup>
+
+        <CommandSeparator className="bg-zinc-800" />
+
+        {/* 3. WHATSAPP PILLAR */}
+        <CommandGroup heading="WhatsApp Commerce Pillar">
+          <CommandItem onSelect={() => runCommand(() => router.push("/whatsapp/groups"))}>
+            <Users className="mr-2 h-4 w-4 text-emerald-400" />
+            <span className="font-bold text-emerald-300">VIP Broadcast Groups</span>
+            <CommandShortcut>WA</CommandShortcut>
+          </CommandItem>
+          <CommandItem onSelect={() => runCommand(() => router.push("/whatsapp/calls"))}>
+            <Headphones className="mr-2 h-4 w-4 text-emerald-400" />
+            <span>WebRTC 1-on-1 Consultation Calls</span>
+            <CommandShortcut>CALL</CommandShortcut>
+          </CommandItem>
+          <CommandItem onSelect={() => runCommand(() => router.push("/whatsapp/qr"))}>
+            <QrCode className="mr-2 h-4 w-4 text-emerald-400" />
+            <span>Dynamic QR Code Lead Generator</span>
+            <CommandShortcut>QR</CommandShortcut>
+          </CommandItem>
+        </CommandGroup>
+
+        <CommandSeparator className="bg-zinc-800" />
+
+        {/* 4. CORE OS & SECURITY */}
+        <CommandGroup heading="Core OS &amp; Token Keyring">
           <CommandItem onSelect={() => runCommand(() => router.push("/dashboard"))}>
-            <LayoutGrid className="mr-2 h-4 w-4 text-[#ccff00]" />
-            <span>Dashboard // Playbooks &amp; Frameworks</span>
+            <LayoutGrid className="mr-2 h-4 w-4 text-pink-400" />
+            <span className="font-bold text-white">Dashboard Cockpit</span>
             <CommandShortcut>HQ</CommandShortcut>
           </CommandItem>
-          <CommandItem onSelect={() => runCommand(() => router.push("/vip/naina"))}>
-            <Crosshair className="mr-2 h-4 w-4 text-[#bbf246]" />
-            <span>VIP PR Influencer Gateway</span>
-            <CommandShortcut>VIP</CommandShortcut>
+          <CommandItem onSelect={() => runCommand(() => router.push("/advisor"))}>
+            <Sparkles className="mr-2 h-4 w-4 text-pink-400" />
+            <span className="font-bold text-pink-300">Llama 3 AI Copilot</span>
+            <CommandShortcut>AI</CommandShortcut>
           </CommandItem>
-          <CommandItem onSelect={() => runCommand(() => router.push("/niche/tattoo/demo"))}>
-            <Users className="mr-2 h-4 w-4 text-[#bbf246]" />
-            <span>Growth Engines Simulator</span>
-            <CommandShortcut>SIM</CommandShortcut>
+          <CommandItem onSelect={() => runCommand(() => router.push("/settings/connections"))}>
+            <Key className="mr-2 h-4 w-4 text-emerald-400" />
+            <span>Token Vault (AES-256 Keyring)</span>
+            <CommandShortcut>VAULT</CommandShortcut>
           </CommandItem>
-          <CommandItem onSelect={() => runCommand(() => router.push("/"))}>
-            <Globe className="mr-2 h-4 w-4 text-[#ccff00]" />
-            <span>Public Home // AI Drop Hub</span>
+          <CommandItem onSelect={() => runCommand(() => router.push("/team"))}>
+            <Users className="mr-2 h-4 w-4 text-violet-400" />
+            <span>Team &amp; Creator Profiles</span>
+            <CommandShortcut>TEAM</CommandShortcut>
+          </CommandItem>
+          <CommandItem onSelect={() => runCommand(() => router.push("/system/check/all"))}>
+            <ShieldCheck className="mr-2 h-4 w-4 text-emerald-400" />
+            <span>90/90 System Master Checks</span>
+            <CommandShortcut>90</CommandShortcut>
+          </CommandItem>
+          <CommandItem onSelect={() => runCommand(() => router.push("/system/logs"))}>
+            <Activity className="mr-2 h-4 w-4 text-amber-400" />
+            <span>Real-Time Firestore Activity Logs</span>
+            <CommandShortcut>LOGS</CommandShortcut>
           </CommandItem>
         </CommandGroup>
 
         {isAdmin && (
-           <>
-            <CommandSeparator className="bg-white/10" />
-            <CommandGroup heading="Administration">
-                <CommandItem onSelect={() => runCommand(() => router.push("/overseer"))} className="data-[selected=true]:bg-amber-950/20 data-[selected=true]:text-amber-400">
-                    <ShieldCheck className="mr-2 h-4 w-4 text-amber-400" />
-                    <span className="text-amber-400 font-bold">Overseer Command Console</span>
-                    <CommandShortcut>ADM</CommandShortcut>
-                </CommandItem>
+          <>
+            <CommandSeparator className="bg-zinc-800" />
+            <CommandGroup heading="Overseer Control">
+              <CommandItem
+                onSelect={() => runCommand(() => router.push("/overseer"))}
+                className="data-[selected=true]:bg-pink-950/20 data-[selected=true]:text-pink-400"
+              >
+                <ShieldCheck className="mr-2 h-4 w-4 text-pink-400" />
+                <span className="text-pink-400 font-bold">Overseer Deployments &amp; Tokens</span>
+                <CommandShortcut>ADM</CommandShortcut>
+              </CommandItem>
             </CommandGroup>
-           </>
+          </>
         )}
 
         {userData && (
-            <>
-                <CommandSeparator className="bg-white/10" />
-                <CommandGroup>
-                    <CommandItem onSelect={handleLogout} className="data-[selected=true]:bg-rose-950/20">
-                        <LogOut className="mr-2 h-4 w-4 text-rose-500" />
-                        <span>Sign Out Account</span>
-                    </CommandItem>
-                </CommandGroup>
-            </>
+          <>
+            <CommandSeparator className="bg-zinc-800" />
+            <CommandGroup>
+              <CommandItem onSelect={handleLogout} className="data-[selected=true]:bg-rose-950/20">
+                <LogOut className="mr-2 h-4 w-4 text-rose-500" />
+                <span>Sign Out Account</span>
+              </CommandItem>
+            </CommandGroup>
+          </>
         )}
       </CommandList>
-      <div className="border-t border-white/10 p-2.5 bg-[#050609] text-[10px] text-slate-500 font-mono flex justify-between items-center uppercase">
-         <span>LOYALTIES EMPIRE OS v3.2</span>
-         <div className="flex gap-2 font-bold text-slate-400"><span>CTRL</span><span>K</span></div>
+      <div className="border-t border-zinc-800 p-2.5 bg-black text-[10px] text-zinc-500 font-mono flex justify-between items-center uppercase">
+        <span className="text-pink-400 font-bold">SWYTCH OS v3.2 &bull; Graph API v23.0</span>
+        <div className="flex gap-2 font-bold text-zinc-400">
+          <span>CTRL</span>
+          <span>K</span>
+        </div>
       </div>
     </CommandDialog>
   );

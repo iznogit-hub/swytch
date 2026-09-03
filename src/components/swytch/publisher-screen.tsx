@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Send,
   Video,
@@ -36,7 +36,8 @@ export function PublisherScreen() {
   const [videoUrl, setVideoUrl] = useState('https://assets.mixkit.co/videos/preview/mixkit-vertical-video-of-a-woman-posing-for-the-camera-40766-large.mp4');
   const [coverUrl, setCoverUrl] = useState('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80');
   const [targetAmber, setTargetAmber] = useState(true);
-  const [targetNaina, setTargetNaina] = useState(true);
+  const [targetNaina, setTargetNaina] = useState(false);
+  const [nainaConnected, setNainaConnected] = useState<boolean | null>(null);
   const [targetFbPage, setTargetFbPage] = useState(false);
   const [productTag, setProductTag] = useState('78-Card Luxury Tarot Deck');
   const [scheduleOption, setScheduleOption] = useState<'NOW' | 'OPTIMAL' | 'CUSTOM'>('NOW');
@@ -45,6 +46,17 @@ export function PublisherScreen() {
   const [publishStage, setPublishStage] = useState<number>(0); // 0: Idle, 1: Container, 2: Transcoding, 3: Releasing, 4: Live
   const [publishSuccess, setPublishSuccess] = useState<string | null>(null);
   const [quotaRemaining, setQuotaRemaining] = useState(25);
+
+  useEffect(() => {
+    fetch('/api/connections?userId=fb_usr_naina_creator')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const isConn = d?.connections?.instagram?.status === 'CONNECTED';
+        setNainaConnected(isConn);
+        if (isConn) setTargetNaina(true);
+      })
+      .catch(() => setNainaConnected(false));
+  }, []);
 
   // Drag & Drop Media Asset + Real Staging Upload Pipeline
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -110,6 +122,11 @@ export function PublisherScreen() {
   };
 
   const handlePublish = async () => {
+    if (targetNaina && nainaConnected === false) {
+      toast.error('Cannot collab with @naina_850k: her accounts are disconnected. Please configure her tokens in Settings > Connections.');
+      return;
+    }
+
     setPublishing(true);
     setPublishStage(1);
     setPublishSuccess(null);
@@ -215,7 +232,13 @@ export function PublisherScreen() {
                 {/* Pill 2: Naina Collab */}
                 <button
                   type="button"
-                  onClick={() => setTargetNaina(!targetNaina)}
+                  onClick={() => {
+                    if (nainaConnected === false) {
+                      toast.error('Naina creator account is not connected. Please configure her tokens in Settings > Connections.');
+                      return;
+                    }
+                    setTargetNaina(!targetNaina);
+                  }}
                   className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition cursor-pointer ${
                     targetNaina
                       ? 'border-pink-500 bg-pink-600/20 text-white shadow-[0_0_15px_rgba(236,72,153,0.2)]'
@@ -226,7 +249,13 @@ export function PublisherScreen() {
                     NA
                   </div>
                   <span>Naina Collab (@naina_850k)</span>
-                  <span className="text-[9px] bg-pink-500/20 text-pink-300 px-1.5 py-0.5 rounded font-mono">850k</span>
+                  <span
+                    className={`text-[9px] px-1.5 py-0.5 rounded font-mono ${
+                      nainaConnected ? 'bg-pink-500/20 text-pink-300' : 'bg-neutral-800 text-neutral-400'
+                    }`}
+                  >
+                    {nainaConnected ? 'Connected' : 'Unlinked'}
+                  </span>
                   {targetNaina ? (
                     <CheckCircle2 className="h-3.5 w-3.5 text-pink-400" />
                   ) : (
@@ -575,51 +604,62 @@ export function PublisherScreen() {
 
             {/* Reel Container */}
             <div className="relative aspect-[9/16] w-full rounded-[26px] overflow-hidden bg-zinc-900 flex flex-col justify-between p-4">
-              {/* Fake Video Player Background */}
-              <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: `url(${coverUrl})` }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/90" />
-              </div>
+              {/* Real Video Player or Staged Poster */}
+              {videoUrl ? (
+                <video
+                  src={videoUrl}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              ) : (
+                <div
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{ backgroundImage: `url(${coverUrl})` }}
+                >
+                  <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/90" />
+                </div>
+              )}
 
               {/* Reel Header */}
               <div className="relative z-10 pt-4 flex items-center justify-between text-white text-xs font-semibold">
                 <div className="flex items-center gap-1.5">
-                  <Instagram className="h-4 w-4" />
+                  <Instagram className="h-4 w-4 text-pink-400" />
                   <span>Reels</span>
                 </div>
-                <div className="flex items-center gap-1 text-[10px] bg-black/40 backdrop-blur-md px-2 py-0.5 rounded-full border border-white/10">
-                  <Users className="h-3 w-3 text-violet-400" />
+                <div className="flex items-center gap-1 text-[10px] bg-black/60 backdrop-blur-md px-2 py-0.5 rounded-full border border-pink-500/20 text-pink-300">
+                  <Users className="h-3 w-3 text-pink-400" />
                   <span>Collab Active</span>
                 </div>
               </div>
 
-              {/* Right Floating Actions (Likes, Comments, Shares, Saves) */}
+              {/* Right Floating Actions (Authentic Preview Indicators) */}
               <div className="absolute right-3 bottom-20 z-20 flex flex-col items-center gap-4 text-white">
                 <div className="flex flex-col items-center gap-1">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-black/40 backdrop-blur-md text-white hover:text-red-400 transition">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-black/60 backdrop-blur-md text-white hover:text-pink-400 transition">
                     <Heart className="h-5 w-5" />
                   </div>
-                  <span className="text-[10px] font-medium">8.4k</span>
+                  <span className="text-[9px] font-mono text-zinc-400">Preview</span>
                 </div>
                 <div className="flex flex-col items-center gap-1">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-black/40 backdrop-blur-md text-white">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-black/60 backdrop-blur-md text-white">
                     <MessageCircle className="h-5 w-5" />
                   </div>
-                  <span className="text-[10px] font-medium">342</span>
+                  <span className="text-[9px] font-mono text-zinc-400">0</span>
                 </div>
                 <div className="flex flex-col items-center gap-1">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-black/40 backdrop-blur-md text-white">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-black/60 backdrop-blur-md text-white">
                     <Share2 className="h-5 w-5" />
                   </div>
-                  <span className="text-[10px] font-medium">1.2k</span>
+                  <span className="text-[9px] font-mono text-zinc-400">Share</span>
                 </div>
                 <div className="flex flex-col items-center gap-1">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-black/40 backdrop-blur-md text-white">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-black/60 backdrop-blur-md text-white">
                     <Bookmark className="h-5 w-5" />
                   </div>
-                  <span className="text-[10px] font-medium">4.8k</span>
+                  <span className="text-[9px] font-mono text-zinc-400">Save</span>
                 </div>
               </div>
 

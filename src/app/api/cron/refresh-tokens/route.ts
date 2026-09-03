@@ -30,15 +30,23 @@ export async function GET(request: NextRequest) {
       const results = [];
 
       for (const acc of accounts) {
+        const tenantUid = acc.id === 'acc_amber_owner' ? 'fb_usr_amber_owner' : 'fb_usr_naina_creator';
+        const currentTokens = await userTokenBridge.getUserTokens(tenantUid).catch(() => null);
+        const existingToken = currentTokens?.instagramToken;
+
+        if (!existingToken) {
+          console.log(`[Token Vault Cron] Skipping ${tenantUid}: no active token configured in vault.`);
+          continue;
+        }
+
         // 2. Exchange for new 60-day long lived token
-        const tokenResult = await metaGraph.exchangeForLongLivedToken(`mock_token_${acc.igUserId}`);
+        const tokenResult = await metaGraph.exchangeForLongLivedToken(existingToken);
 
         // 3. Encrypt with current keyVersion
         const encrypted = encryptToken(tokenResult.accessToken, CURRENT_KEY_VERSION);
         const expiresAt = new Date(Date.now() + tokenResult.expiresIn * 1000);
 
         // 4. Safely persist in tenant store without corrupting other sessions
-        const tenantUid = acc.id === 'acc_amber_owner' ? 'fb_usr_amber_owner' : 'fb_usr_naina_creator';
         try {
           await userTokenBridge.updateUserTokens(tenantUid, {
             instagram: tokenResult.accessToken,

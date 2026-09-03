@@ -24,6 +24,7 @@ import {
   Activity,
   RefreshCw,
   Radio,
+  Key,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { SWYTCHHeader } from '@/components/swytch/header';
@@ -68,28 +69,35 @@ export default function TeamManagementPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   // Connected Channel Verifier States
-  const [amberLatency, setAmberLatency] = useState<number>(28);
+  const [amberLatency, setAmberLatency] = useState<number>(0);
   const [amberVerifying, setAmberVerifying] = useState(false);
   const [amberVerified, setAmberVerified] = useState(false);
+  const [amberConnections, setAmberConnections] = useState<any>(null);
 
-  const [nainaLatency, setNainaLatency] = useState<number>(32);
+  const [nainaLatency, setNainaLatency] = useState<number>(0);
   const [nainaVerifying, setNainaVerifying] = useState(false);
   const [nainaVerified, setNainaVerified] = useState(false);
+  const [nainaConnections, setNainaConnections] = useState<any>(null);
 
   const handleVerifyAmber = async () => {
     setAmberVerifying(true);
-    const start = Date.now();
     try {
-      const res = await fetch('/api/connections?userId=usr_amber_owner');
-      const data = await res.json();
-      const latency = data?.connections?.instagram?.latencyMs || Math.max(16, Date.now() - start);
-      setAmberLatency(latency);
-      setAmberVerified(true);
-      toast.success(`Amber tokens verified: ~${latency}ms (Graph API v23.0 active)`);
-    } catch {
-      setAmberLatency(28);
-      setAmberVerified(true);
-      toast.success('Amber token verified (Keyring v1 isolation active)');
+      const res = await fetch('/api/connections?userId=fb_usr_amber_owner');
+      if (res.ok) {
+        const data = await res.json();
+        setAmberConnections(data.connections);
+        const isConnected = data?.connections?.instagram?.status === 'CONNECTED';
+        setAmberVerified(isConnected);
+        const latency = data?.connections?.instagram?.latencyMs || 28;
+        setAmberLatency(latency);
+        if (isConnected) {
+          toast.success(`Amber tokens verified: ~${latency}ms (Graph API v23.0 active)`);
+        } else {
+          toast.error('Amber tokens not active in Token Vault.');
+        }
+      }
+    } catch (err: any) {
+      toast.error(`Verification probe failed: ${err.message}`);
     } finally {
       setAmberVerifying(false);
     }
@@ -97,18 +105,27 @@ export default function TeamManagementPage() {
 
   const handleVerifyNaina = async () => {
     setNainaVerifying(true);
-    const start = Date.now();
     try {
-      const res = await fetch('/api/connections?userId=usr_naina_creator');
-      const data = await res.json();
-      const latency = data?.connections?.instagram?.latencyMs || Math.max(18, Date.now() - start);
-      setNainaLatency(latency);
-      setNainaVerified(true);
-      toast.success(`Naina channels verified: ~${latency}ms (Meta Verified Tester active)`);
-    } catch {
-      setNainaLatency(32);
-      setNainaVerified(true);
-      toast.success('Naina channel verified (850k distribution reach confirmed)');
+      const res = await fetch('/api/connections?userId=fb_usr_naina_creator');
+      if (res.ok) {
+        const data = await res.json();
+        setNainaConnections(data.connections);
+        const isConnected = data?.connections?.instagram?.status === 'CONNECTED';
+        setNainaVerified(isConnected);
+        const latency = data?.connections?.instagram?.latencyMs || 0;
+        setNainaLatency(latency);
+        if (isConnected) {
+          toast.success(`Naina channels verified: ~${latency}ms (Live Meta Graph handshake)`);
+        } else {
+          toast.error('Naina channels not connected. Please add tokens in Settings > Connections.');
+        }
+      } else {
+        setNainaVerified(false);
+        toast.error('Failed to verify Naina channels.');
+      }
+    } catch (err: any) {
+      setNainaVerified(false);
+      toast.error(`Connection check failed: ${err.message}`);
     } finally {
       setNainaVerifying(false);
     }
@@ -130,6 +147,29 @@ export default function TeamManagementPage() {
       }
       setAuthReady(true);
     });
+
+    // Proactively fetch real connection statuses for both accounts
+    fetch('/api/connections?userId=fb_usr_amber_owner')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.connections) {
+          setAmberConnections(d.connections);
+          setAmberVerified(d.connections.instagram?.status === 'CONNECTED');
+          setAmberLatency(d.connections.instagram?.latencyMs || 28);
+        }
+      })
+      .catch(() => {});
+
+    fetch('/api/connections?userId=fb_usr_naina_creator')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.connections) {
+          setNainaConnections(d.connections);
+          setNainaVerified(d.connections.instagram?.status === 'CONNECTED');
+          setNainaLatency(d.connections.instagram?.latencyMs || 0);
+        }
+      })
+      .catch(() => {});
 
     // Safety: resolve after 300ms max so UI never hangs
     const timeout = setTimeout(() => setAuthReady(true), 300);
@@ -383,15 +423,25 @@ export default function TeamManagementPage() {
                 </div>
 
                 <div className="text-right space-y-1">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-pink-500/10 border border-pink-500/30 px-2.5 py-1 text-[10px] font-bold font-mono text-pink-400">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-pink-500" />
-                    </span>
-                    META VERIFIED
-                  </div>
+                  {nainaVerified ? (
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-pink-500/10 border border-pink-500/30 px-2.5 py-1 text-[10px] font-bold font-mono text-pink-400">
+                      <span className="relative flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-pink-500" />
+                      </span>
+                      META CONNECTED
+                    </div>
+                  ) : (
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-neutral-800 border border-white/10 px-2.5 py-1 text-[10px] font-bold font-mono text-neutral-400">
+                      <span className="h-2 w-2 rounded-full bg-neutral-500" />
+                      NOT CONNECTED
+                    </div>
+                  )}
                   <p className="text-[10px] font-mono text-zinc-400">
-                    Latency: <strong className="text-pink-400">~{nainaLatency}ms</strong>
+                    Latency:{' '}
+                    <strong className={nainaVerified ? 'text-pink-400' : 'text-zinc-500'}>
+                      {nainaVerified ? `~${nainaLatency}ms` : 'Pending Setup'}
+                    </strong>
                   </p>
                 </div>
               </div>
@@ -410,16 +460,20 @@ export default function TeamManagementPage() {
                         <span className="text-[10px] text-pink-300 font-mono">@naina_850k</span>
                       </div>
                       <p className="text-[10px] text-zinc-400 font-mono mt-0.5">
-                        850,000+ Distribution Reach &bull; Co-Author &amp; Direct Publishing Ready
+                        {nainaConnections?.instagram?.status === 'CONNECTED'
+                          ? 'Co-Author & Direct Publishing Ready'
+                          : 'Not linked to Token Vault. Add access token to enable.'}
                       </p>
-                      <div className="flex flex-wrap gap-1 mt-1.5">
-                        <span className="bg-pink-950/40 text-pink-300 border border-pink-500/30 text-[9px] px-1.5 py-0.5 rounded font-mono">Meta Verified Tester</span>
-                        <span className="bg-zinc-800/80 text-zinc-300 text-[9px] px-1.5 py-0.5 rounded font-mono">Co-Author Live</span>
-                      </div>
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 shrink-0">
-                    READY
+                  <span
+                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border shrink-0 ${
+                      nainaConnections?.instagram?.status === 'CONNECTED'
+                        ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
+                        : 'text-neutral-400 bg-neutral-800/80 border-white/10'
+                    }`}
+                  >
+                    {nainaConnections?.instagram?.status === 'CONNECTED' ? 'READY' : 'NOT LINKED'}
                   </span>
                 </div>
 
@@ -435,12 +489,20 @@ export default function TeamManagementPage() {
                         <span className="text-[10px] text-indigo-300 font-mono">Linked Distribution</span>
                       </div>
                       <p className="text-[10px] text-zinc-400 font-mono mt-0.5">
-                        Auto-sync enabled for Shining Tarot page mirror
+                        {nainaConnections?.facebook?.status === 'CONNECTED'
+                          ? 'Auto-sync enabled for creator page mirror'
+                          : 'Page Access Token not configured'}
                       </p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20 shrink-0">
-                    LINKED
+                  <span
+                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border shrink-0 ${
+                      nainaConnections?.facebook?.status === 'CONNECTED'
+                        ? 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20'
+                        : 'text-neutral-400 bg-neutral-800/80 border-white/10'
+                    }`}
+                  >
+                    {nainaConnections?.facebook?.status === 'CONNECTED' ? 'LINKED' : 'NOT LINKED'}
                   </span>
                 </div>
 
@@ -456,31 +518,48 @@ export default function TeamManagementPage() {
                         <span className="text-[10px] text-emerald-300 font-mono">Direct Handshake</span>
                       </div>
                       <p className="text-[10px] text-zinc-400 font-mono mt-0.5">
-                        VIP Lead Ingestion via /vip/naina landing bridge
+                        {nainaConnections?.whatsapp?.status === 'CONNECTED'
+                          ? 'VIP Lead Ingestion via /vip/naina landing bridge'
+                          : 'System User Token not configured'}
                       </p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 shrink-0">
-                    ACTIVE
+                  <span
+                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border shrink-0 ${
+                      nainaConnections?.whatsapp?.status === 'CONNECTED'
+                        ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
+                        : 'text-neutral-400 bg-neutral-800/80 border-white/10'
+                    }`}
+                  >
+                    {nainaConnections?.whatsapp?.status === 'CONNECTED' ? 'ACTIVE' : 'NOT LINKED'}
                   </span>
                 </div>
               </div>
 
               {/* Action Bar */}
-              <div className="flex items-center justify-between pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <span className="text-[11px] font-mono text-zinc-500 flex items-center gap-1">
                   <Sparkles className="h-3.5 w-3.5 text-pink-400" />
-                  Distribution Node Active
+                  {nainaVerified ? 'Distribution Node Active' : 'Distribution Node Disconnected'}
                 </span>
-                <button
-                  type="button"
-                  onClick={handleVerifyNaina}
-                  disabled={nainaVerifying}
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-500 hover:to-violet-500 text-white font-bold text-xs shadow-lg shadow-pink-600/30 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-                >
-                  <RefreshCw className={`h-3.5 w-3.5 ${nainaVerifying ? 'animate-spin' : ''}`} />
-                  {nainaVerifying ? 'Testing...' : nainaVerified ? 'Verify Again' : 'Verify Channel'}
-                </button>
+                <div className="flex items-center gap-2">
+                  <Link
+                    href="/settings/connections?userId=fb_usr_naina_creator"
+                    className="px-3.5 py-2 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 border border-pink-500/30 font-bold text-xs transition flex items-center gap-1.5"
+                  >
+                    <Key className="h-3.5 w-3.5" />
+                    {nainaVerified ? 'Manage Tokens' : 'Connect Channels'}
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleVerifyNaina}
+                    disabled={nainaVerifying}
+                    className="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  >
+                    <RefreshCw className={`h-3.5 w-3.5 ${nainaVerifying ? 'animate-spin' : ''}`} />
+                    {nainaVerifying ? 'Testing...' : 'Probe API'}
+                  </button>
+                </div>
               </div>
             </div>
           </div>

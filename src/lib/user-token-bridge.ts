@@ -50,13 +50,18 @@ function createInitialStore(): Record<string, UserTokenVaultRecord> {
   if (isRealBrowser) {
     return {};
   }
+  const isTest = process.env.NODE_ENV === 'test' || Boolean(process.env.VITEST);
   const liveToken = process.env.PAGE_ACCESS_TOKEN || process.env.META_ACCESS_TOKEN || process.env.INSTAGRAM_ACCESS_TOKEN;
 
   // In live or local development with real Meta access token configured, seed live token vault
-  if (liveToken && !liveToken.includes('mock')) {
+  if (!isTest && liveToken && !liveToken.includes('mock')) {
     const fbToken = process.env.PAGE_ACCESS_TOKEN || process.env.FACEBOOK_PAGE_TOKEN || liveToken;
     const waToken = process.env.WHATSAPP_ACCESS_TOKEN || liveToken;
-    const nainaToken = process.env.NAINA_ACCESS_TOKEN || liveToken;
+    
+    // Naina (Creator) must have her own tokens configured; DO NOT fall back to Amber's token!
+    const nainaToken = process.env.NAINA_ACCESS_TOKEN;
+    const nainaFbToken = process.env.NAINA_FACEBOOK_PAGE_TOKEN;
+    const nainaWaToken = process.env.NAINA_WHATSAPP_ACCESS_TOKEN;
 
     const amberVault = {
       instagram: encryptToken(liveToken, CURRENT_KEY_VERSION),
@@ -64,10 +69,12 @@ function createInitialStore(): Record<string, UserTokenVaultRecord> {
       whatsapp: encryptToken(waToken, CURRENT_KEY_VERSION),
     };
 
+    const emptyPayload: EncryptedTokenPayload = { ciphertext: '', iv: '', authTag: '', keyVersion: CURRENT_KEY_VERSION };
+
     const nainaVault = {
-      instagram: encryptToken(nainaToken, CURRENT_KEY_VERSION),
-      facebook: encryptToken(fbToken, CURRENT_KEY_VERSION),
-      whatsapp: encryptToken(waToken, CURRENT_KEY_VERSION),
+      instagram: nainaToken ? encryptToken(nainaToken, CURRENT_KEY_VERSION) : emptyPayload,
+      facebook: nainaFbToken ? encryptToken(nainaFbToken, CURRENT_KEY_VERSION) : emptyPayload,
+      whatsapp: nainaWaToken ? encryptToken(nainaWaToken, CURRENT_KEY_VERSION) : emptyPayload,
     };
 
     return {
@@ -155,14 +162,23 @@ export class UserTokenBridgeService {
     }
 
     try {
-      const igToken = decryptToken(record.tokenVault.instagram);
-      const fbToken = decryptToken(record.tokenVault.facebook);
-      const waToken = decryptToken(record.tokenVault.whatsapp);
+      const decryptSafe = (payload?: EncryptedTokenPayload): string => {
+        if (!payload || !payload.ciphertext) return '';
+        try {
+          return decryptToken(payload);
+        } catch {
+          return '';
+        }
+      };
+
+      const igToken = decryptSafe(record.tokenVault.instagram);
+      const fbToken = decryptSafe(record.tokenVault.facebook);
+      const waToken = decryptSafe(record.tokenVault.whatsapp);
 
       // Log successful decryption to Firestore audit trail
       await firestoreLogs.logTokenVault({
         action: 'decrypt',
-        keyVersion: record.tokenVault.instagram.keyVersion,
+        keyVersion: record.tokenVault.instagram?.keyVersion || CURRENT_KEY_VERSION,
         success: true,
       });
 
@@ -173,7 +189,7 @@ export class UserTokenBridgeService {
         instagramToken: igToken,
         facebookPageToken: fbToken,
         whatsappToken: waToken,
-        keyVersion: record.tokenVault.instagram.keyVersion,
+        keyVersion: record.tokenVault.instagram?.keyVersion || CURRENT_KEY_VERSION,
       };
     } catch (err: any) {
       await firestoreLogs.logTokenVault({
@@ -231,15 +247,22 @@ export class UserTokenBridgeService {
       throw new Error(`Cannot update tokens: User not found for Firebase UID ${firebaseUid}`);
     }
 
+    const emptyPayload = { ciphertext: '', iv: '', authTag: '', keyVersion: CURRENT_KEY_VERSION };
     const updatedVault = { ...record.tokenVault };
     if (partialTokens.instagram !== undefined) {
-      updatedVault.instagram = encryptToken(partialTokens.instagram, CURRENT_KEY_VERSION);
+      updatedVault.instagram = partialTokens.instagram?.trim()
+        ? encryptToken(partialTokens.instagram.trim(), CURRENT_KEY_VERSION)
+        : emptyPayload;
     }
     if (partialTokens.facebook !== undefined) {
-      updatedVault.facebook = encryptToken(partialTokens.facebook, CURRENT_KEY_VERSION);
+      updatedVault.facebook = partialTokens.facebook?.trim()
+        ? encryptToken(partialTokens.facebook.trim(), CURRENT_KEY_VERSION)
+        : emptyPayload;
     }
     if (partialTokens.whatsapp !== undefined) {
-      updatedVault.whatsapp = encryptToken(partialTokens.whatsapp, CURRENT_KEY_VERSION);
+      updatedVault.whatsapp = partialTokens.whatsapp?.trim()
+        ? encryptToken(partialTokens.whatsapp.trim(), CURRENT_KEY_VERSION)
+        : emptyPayload;
     }
 
     // Tenant isolation: mutate only this tenant's record
@@ -255,6 +278,16 @@ export class UserTokenBridgeService {
       keyVersion: CURRENT_KEY_VERSION,
       success: true,
     });
+  }
+
+  /**
+   * Disconnect a specific platform token for a user
+   */
+  async disconnectUserToken(
+    firebaseUid: string,
+    platform: 'instagram' | 'facebook' | 'whatsapp'
+  ): Promise<void> {
+    await this.updateUserTokens(firebaseUid, { [platform]: '' });
   }
 
   /**

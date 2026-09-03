@@ -5,7 +5,7 @@ import { firestoreLogs } from '@/lib/firestore-logs';
 export const dynamic = 'force-dynamic';
 
 export interface PlatformConnection {
-  status: 'CONNECTED' | 'ERROR';
+  status: 'CONNECTED' | 'DISCONNECTED' | 'ERROR';
   latencyMs: number;
   lastChecked: string;
   [key: string]: any;
@@ -174,42 +174,42 @@ export async function GET(request: NextRequest) {
       },
       connections: {
         instagram: {
-          status: igPing.success ? 'CONNECTED' : 'ERROR',
-          error: igPing.error,
-          statusCode: igPing.statusCode,
+          status: !tokens.instagramToken ? 'DISCONNECTED' : igPing.success ? 'CONNECTED' : 'ERROR',
+          error: !tokens.instagramToken ? 'Not connected. Access token not configured in Token Vault.' : igPing.error,
+          statusCode: !tokens.instagramToken ? 404 : igPing.statusCode,
           handle: isNaina ? '@naina_850k' : '@amber',
           username: isNaina ? 'naina_850k' : 'st33ngy_n33ga',
-          id: igPing.data?.id || (isNaina ? '17841400000000002' : '10227481109972449'),
-          name: igPing.data?.name || (isNaina ? 'Naina 850k' : 'Amber Kumar'),
-          followers: isNaina ? '850,000+' : '12,400',
-          pageId: isNaina ? '109283746200002' : '109283746200001',
-          latencyMs: igPing.latencyMs,
+          id: tokens.instagramToken ? (igPing.data?.id || (isNaina ? '17841400000000002' : '10227481109972449')) : null,
+          name: tokens.instagramToken ? (igPing.data?.name || (isNaina ? 'Naina 850k' : 'Amber Kumar')) : null,
+          followers: tokens.instagramToken ? (isNaina ? '850,000+' : '12,400') : null,
+          pageId: tokens.instagramToken ? (isNaina ? '109283746200002' : '109283746200001') : null,
+          latencyMs: tokens.instagramToken ? igPing.latencyMs : 0,
           lastChecked: now,
         },
         facebook: {
-          status: fbPing.success ? 'CONNECTED' : 'ERROR',
-          error: fbPing.error,
-          statusCode: fbPing.statusCode,
-          pageName: isNaina ? 'Naina Global Studio' : 'Shining Tarot FB Page',
-          accountName: fbPing.data?.name || 'Amber Kumar',
-          id: fbPing.data?.id || (isNaina ? '109283746200002' : '10227481109972449'),
-          category: 'Spiritual & Community',
-          rtmpReady: true,
-          latencyMs: fbPing.latencyMs,
+          status: !tokens.facebookPageToken ? 'DISCONNECTED' : fbPing.success ? 'CONNECTED' : 'ERROR',
+          error: !tokens.facebookPageToken ? 'Not connected. Facebook Page token not configured in Token Vault.' : fbPing.error,
+          statusCode: !tokens.facebookPageToken ? 404 : fbPing.statusCode,
+          pageName: tokens.facebookPageToken ? (isNaina ? 'Naina Global Studio' : 'Shining Tarot FB Page') : null,
+          accountName: tokens.facebookPageToken ? (fbPing.data?.name || 'Amber Kumar') : null,
+          id: tokens.facebookPageToken ? (fbPing.data?.id || (isNaina ? '109283746200002' : '10227481109972449')) : null,
+          category: tokens.facebookPageToken ? 'Spiritual & Community' : null,
+          rtmpReady: Boolean(tokens.facebookPageToken),
+          latencyMs: tokens.facebookPageToken ? fbPing.latencyMs : 0,
           lastChecked: now,
         },
         whatsapp: {
-          status: waPing.success ? 'CONNECTED' : 'ERROR',
-          error: waPing.error,
-          statusCode: waPing.statusCode,
-          wabaId: waPing.data?.id || '394857201948271',
-          businessName: isNaina ? 'Naina Vedic Guidance' : 'Shining Tarot WABA',
-          phone: isNaina ? '+91 98765 43210' : '+91 93688 12047',
-          cswActive: true,
-          cswRemainingHours: 22,
-          catalogStatus: 'SYNCED',
-          upiEnabled: true,
-          latencyMs: waPing.latencyMs,
+          status: !tokens.whatsappToken ? 'DISCONNECTED' : waPing.success ? 'CONNECTED' : 'ERROR',
+          error: !tokens.whatsappToken ? 'Not connected. WhatsApp Cloud token not configured in Token Vault.' : waPing.error,
+          statusCode: !tokens.whatsappToken ? 404 : waPing.statusCode,
+          wabaId: tokens.whatsappToken ? (waPing.data?.id || '394857201948271') : null,
+          businessName: tokens.whatsappToken ? (isNaina ? 'Naina Vedic Guidance' : 'Shining Tarot WABA') : null,
+          phone: tokens.whatsappToken ? (isNaina ? '+91 98765 43210' : '+91 93688 12047') : null,
+          cswActive: Boolean(tokens.whatsappToken),
+          cswRemainingHours: tokens.whatsappToken ? 22 : 0,
+          catalogStatus: tokens.whatsappToken ? 'SYNCED' : 'UNSYNCED',
+          upiEnabled: Boolean(tokens.whatsappToken),
+          latencyMs: tokens.whatsappToken ? waPing.latencyMs : 0,
           lastChecked: now,
         },
       },
@@ -306,6 +306,30 @@ export async function POST(request: NextRequest) {
         userId: targetUser,
         updatedAt: new Date().toISOString(),
         message: `Successfully encrypted and stored ${platform} token in Token Vault for tenant ${targetUser}.`,
+      });
+    }
+
+    // ACTION 3: Disconnect token in vault
+    if (action === 'disconnect_token') {
+      const { platform, userId } = body;
+
+      if (!platform || !['instagram', 'facebook', 'whatsapp'].includes(platform)) {
+        return NextResponse.json(
+          { error: 'Invalid platform. Must be instagram, facebook, or whatsapp.' },
+          { status: 400 }
+        );
+      }
+
+      const cookieUser = request.cookies.get('swytch_active_tenant')?.value;
+      const targetUser = userId || cookieUser || 'fb_usr_amber_owner';
+
+      await userTokenBridge.disconnectUserToken(targetUser, platform);
+
+      return NextResponse.json({
+        success: true,
+        platform,
+        userId: targetUser,
+        message: `Successfully disconnected ${platform} for tenant ${targetUser}.`,
       });
     }
 

@@ -1,104 +1,130 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import { Activity, Shield, Coins, Globe, Crown, Sparkles } from "lucide-react";
+import { ShieldCheck, Instagram, Facebook, MessageCircle, Radio, Key } from "lucide-react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-export default function PlayerStatusCard({ userData, className }: { userData: any, className?: string }) {
-  const [imgError, setImgError] = useState(false);
-  
-  const credits = userData?.wallet?.credits || 1337;
-  const tier = userData?.membership?.tier?.toUpperCase() || "COMMANDER";
-  const avatarSrc = userData?.avatar || "/avatars/1.jpg"; 
+interface CreatorCardProps {
+  userData?: {
+    name?: string;
+    username?: string;
+    role?: 'owner' | 'creator';
+    handle?: string;
+    status?: 'CONNECTED' | 'DISCONNECTED';
+    latencyMs?: number;
+    instagramConnected?: boolean;
+    facebookConnected?: boolean;
+    whatsappConnected?: boolean;
+    userId?: string;
+  };
+  className?: string;
+}
+
+export default function PlayerStatusCard({ userData, className }: CreatorCardProps) {
+  const isOwner = userData?.role === 'owner';
+  const handle = userData?.handle || (isOwner ? "@amber" : "@naina_850k");
+  const name = userData?.name || (isOwner ? "Amber" : "Naina");
+  const isConnected = userData?.status === 'CONNECTED';
+  const latency = userData?.latencyMs || 0;
+  const userId = userData?.userId || (isOwner ? "fb_usr_amber_owner" : "fb_usr_naina_creator");
 
   return (
-    <div className={cn("relative w-full aspect-[3/4] max-w-[320px] glass-card border border-white/10 flex flex-col shadow-2xl overflow-hidden group rounded-3xl", className)}>
-      
-      {/* 1. VISUAL LAYER (Avatar) */}
-      <div className="relative flex-1 bg-slate-900 flex items-center justify-center overflow-hidden">
-         {!imgError ? (
-            <Image 
-              src={avatarSrc} 
-              alt="Client Avatar" 
-              fill
-              className="object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
-              onError={() => setImgError(true)}
-              priority
-            />
-         ) : (
-            <div className="text-slate-600">
-              <Shield size={64} />
+    <div className={cn("relative w-full max-w-[340px] bg-gradient-to-br from-[#111115] via-[#16161b] to-black border border-white/10 rounded-3xl p-6 shadow-2xl flex flex-col justify-between space-y-5 overflow-hidden group", className)}>
+      {/* 1. HEADER */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className={cn(
+            "h-12 w-12 rounded-2xl flex items-center justify-center font-bold text-white text-base shadow-lg",
+            isOwner
+              ? "bg-gradient-to-tr from-purple-600 to-indigo-600 shadow-purple-600/30"
+              : "bg-gradient-to-tr from-pink-500 to-rose-600 shadow-pink-600/30"
+          )}>
+            {isOwner ? "AM" : "NA"}
+          </div>
+          <div>
+            <div className="flex items-center gap-1.5">
+              <h4 className="text-base font-bold text-white">{name}</h4>
+              <span className={cn(
+                "px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border",
+                isOwner
+                  ? "bg-purple-500/20 text-purple-300 border-purple-500/30"
+                  : "bg-pink-500/20 text-pink-300 border-pink-500/30"
+              )}>
+                {isOwner ? "OWNER" : "CREATOR"}
+              </span>
             </div>
-         )}
-         
-         <div className="absolute inset-0 bg-gradient-to-t from-[#08090e] via-black/20 to-transparent z-10" />
+            <p className="text-xs text-zinc-400 font-mono">{handle}</p>
+          </div>
+        </div>
 
-         {/* Tier Badge */}
-         <div className="absolute top-3 right-3 z-30">
-            <div className="flex items-center gap-1.5 bg-black/80 backdrop-blur-md px-3 py-1 border border-[#bbf246]/30 rounded-full shadow-lg">
-               <Crown size={12} className="text-[#bbf246]" />
-               <span className="text-[10px] text-white font-mono font-bold uppercase tracking-wider">{tier}</span>
-            </div>
-         </div>
+        <div>
+          {isConnected ? (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              LIVE
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-neutral-800 text-neutral-400 border border-white/10">
+              <span className="h-1.5 w-1.5 rounded-full bg-neutral-500" />
+              OFFLINE
+            </span>
+          )}
+        </div>
       </div>
 
-      {/* 2. FOOTER: B2B STATUS */}
-      <div className="z-10 glass-panel border-t border-white/[0.08] p-5">
-         <div className="flex justify-between items-end mb-3">
-            <div>
-               <p className="text-[10px] text-slate-400 font-mono uppercase tracking-wider mb-0.5">Account User</p>
-               <p className="text-base font-extrabold text-white font-display leading-none truncate max-w-[140px]">
-                 {userData?.username || "Commander"}
-               </p>
-            </div>
-            <div className="text-right">
-               <p className="text-[10px] text-slate-400 font-mono uppercase tracking-wider mb-0.5">Loyalty PTS</p>
-               <p className="text-lg font-bold text-[#bbf246] font-mono leading-none tracking-tight flex items-center justify-end gap-1">
-                 <Coins size={15} className="text-[#bbf246]" />
-                 {credits.toLocaleString()}
-               </p>
-            </div>
-         </div>
+      {/* 2. CHANNELS SYNC STATUS */}
+      <div className="space-y-2 bg-black/40 border border-white/5 rounded-2xl p-4 text-xs">
+        <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400 mb-1">
+          <span>Channel Sync</span>
+          <span className="text-zinc-500 font-mono">
+            {isConnected ? `~${latency}ms` : 'Not linked'}
+          </span>
+        </div>
 
-         {/* Connected Channel Beacons */}
-         <div className="pt-3 border-t border-white/[0.06] mt-3 space-y-1.5">
-            <div className="flex items-center justify-between text-[10px] font-mono">
-               <span className="text-zinc-400 flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 -ml-3" />
-                  Meta Graph v23.0
-               </span>
-               <span className="text-emerald-400 font-bold">~28ms</span>
-            </div>
-            <div className="grid grid-cols-3 gap-1.5 text-center text-[9px] font-mono">
-               <div className="bg-black/50 border border-white/5 py-1 px-1 rounded-md text-zinc-300 flex items-center justify-center gap-1">
-                  <span className="h-1 w-1 rounded-full bg-emerald-400" />
-                  IG Sync
-               </div>
-               <div className="bg-black/50 border border-white/5 py-1 px-1 rounded-md text-zinc-300 flex items-center justify-center gap-1">
-                  <span className="h-1 w-1 rounded-full bg-indigo-400" />
-                  FB Page
-               </div>
-               <div className="bg-black/50 border border-white/5 py-1 px-1 rounded-md text-zinc-300 flex items-center justify-center gap-1">
-                  <span className="h-1 w-1 rounded-full bg-emerald-400" />
-                  WA v21
-               </div>
-            </div>
-         </div>
+        <div className="grid grid-cols-3 gap-2 text-center text-[10px] font-mono">
+          <div className={cn(
+            "py-1.5 px-2 rounded-xl border flex items-center justify-center gap-1.5 transition",
+            userData?.instagramConnected
+              ? "bg-pink-500/10 border-pink-500/30 text-pink-300"
+              : "bg-white/5 border-white/5 text-zinc-500"
+          )}>
+            <Instagram className="h-3 w-3" />
+            <span>IG</span>
+          </div>
+          <div className={cn(
+            "py-1.5 px-2 rounded-xl border flex items-center justify-center gap-1.5 transition",
+            userData?.facebookConnected
+              ? "bg-blue-500/10 border-blue-500/30 text-blue-300"
+              : "bg-white/5 border-white/5 text-zinc-500"
+          )}>
+            <Facebook className="h-3 w-3" />
+            <span>FB</span>
+          </div>
+          <div className={cn(
+            "py-1.5 px-2 rounded-xl border flex items-center justify-center gap-1.5 transition",
+            userData?.whatsappConnected
+              ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+              : "bg-white/5 border-white/5 text-zinc-500"
+          )}>
+            <MessageCircle className="h-3 w-3" />
+            <span>WA</span>
+          </div>
+        </div>
+      </div>
 
-         {/* Website Status Bar */}
-         <div className="w-full h-1.5 bg-white/5 relative overflow-hidden mt-3 rounded-full border border-white/5">
-            <div className="absolute inset-0 bg-[#bbf246] w-[100%] shadow-[0_0_10px_rgba(187,242,70,0.5)]" />
-         </div>
-         <div className="flex justify-between mt-2.5">
-             <span className="text-[10px] font-mono font-semibold text-[#bbf246] flex items-center gap-1 uppercase">
-                <Globe size={10} /> Active Network
-             </span>
-             <span className="text-[10px] font-mono text-emerald-400 uppercase flex items-center gap-1">
-                <Activity size={10} /> Verified Channel
-             </span>
-         </div>
+      {/* 3. FOOTER ACTIONS */}
+      <div className="flex items-center justify-between pt-1 border-t border-white/5">
+        <span className="text-[11px] font-mono text-zinc-500 flex items-center gap-1">
+          <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+          Keyring v1
+        </span>
+        <Link
+          href={`/settings/connections?userId=${encodeURIComponent(userId)}`}
+          className="text-xs font-semibold text-purple-400 hover:text-purple-300 flex items-center gap-1 transition"
+        >
+          <Key className="h-3 w-3" />
+          Configure Tokens
+        </Link>
       </div>
     </div>
   );
