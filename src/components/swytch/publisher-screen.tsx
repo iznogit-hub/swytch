@@ -160,17 +160,17 @@ export function PublisherScreen() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-8 text-white">
       {/* Top Banner / Quota Tracker */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-zinc-800 bg-[#111115] p-4 shadow-lg">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-zinc-800 bg-[#14141a] p-5 shadow-xl">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600/20 text-violet-400 border border-violet-500/30">
-            <TrendingUp className="h-5 w-5" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-pink-500/15 text-pink-200 border border-pink-300/30">
+            <TrendingUp className="h-5 w-5 text-[#ff2d78]" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-zinc-100">Content Publishing Limit Check</h3>
-            <p className="text-xs text-zinc-400">
-              Dev Mode Status: <span className="text-emerald-400 font-medium">Within Limits OK</span> • {25 - quotaRemaining}/25 Published Today • Daily Meta Quota Renews in 18d
+            <h3 className="text-sm font-semibold text-white">Content Publishing Limit Check</h3>
+            <p className="text-xs text-zinc-300">
+              Dev Mode Status: <span className="text-emerald-400 font-medium">Within Limits OK</span> &bull; {25 - quotaRemaining}/25 Published Today &bull; Daily Meta Quota Renews in 18d
             </p>
           </div>
         </div>
@@ -178,7 +178,7 @@ export function PublisherScreen() {
           <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-400 border border-emerald-500/20">
             Low Usage Safe (200 reqs/hr)
           </span>
-          <span className="rounded-full bg-violet-500/10 px-2.5 py-1 text-[11px] font-medium text-violet-300 border border-violet-500/20">
+          <span className="rounded-full bg-pink-500/15 px-2.5 py-1 text-[11px] font-medium text-pink-200 border border-pink-300/30">
             Graph API v23.0
           </span>
         </div>
@@ -187,13 +187,13 @@ export function PublisherScreen() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Column: Composer Form (7 Cols) */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="rounded-2xl border border-zinc-800 bg-[#111115] p-6 space-y-6 shadow-xl">
+          <div className="rounded-3xl border border-zinc-800 bg-[#14141a] p-6 sm:p-7 space-y-6 shadow-xl">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <Send className="h-5 w-5 text-violet-400" />
+              <h2 className="text-lg font-black text-[#ff2d78] flex items-center gap-2">
+                <Send className="h-5 w-5" />
                 Distribution Composer
               </h2>
-              <span className="text-xs text-zinc-400">One Intent → Everywhere</span>
+              <span className="text-xs text-zinc-400 font-mono">One Intent &rarr; Everywhere</span>
             </div>
 
             {/* 1. Target Account Quick-Toggles */}

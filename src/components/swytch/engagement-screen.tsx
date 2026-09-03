@@ -88,30 +88,30 @@ export function EngagementScreen() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-8 bg-[#050508] text-white min-h-screen">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-8 bg-[#0e0e12] text-white min-h-screen">
       {/* Subheader & Rule Quick Action */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-900 pb-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-6">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-rose-400 to-white">
+            <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#ff2d78] via-pink-400 to-white">
               Engagement &amp; Auto-DM Inbox
             </h1>
-            <span className="flex items-center gap-1 rounded-full bg-pink-500/10 px-2.5 py-0.5 text-[11px] font-mono font-bold text-pink-400 border border-pink-500/30">
+            <span className="flex items-center gap-1 rounded-full bg-pink-500/15 px-2.5 py-0.5 text-[11px] font-mono font-bold text-pink-200 border border-pink-300/30">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
               Webhooks Active
             </span>
           </div>
-          <p className="text-xs text-zinc-400 mt-1">
+          <p className="text-xs text-zinc-300 mt-1">
             Realtime comment moderation, legal 24h DM automation, AI Guard leash, and human escalation.
           </p>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex items-center gap-1.5 bg-black p-1 rounded-2xl border border-zinc-800">
+        <div className="flex items-center gap-1.5 bg-[#14141a] p-1 rounded-2xl border border-zinc-800">
           <button
             onClick={() => setActiveTab('inbox')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-              activeTab === 'inbox' ? 'bg-pink-600 text-white shadow-[0_0_15px_rgba(236,72,153,0.35)]' : 'text-zinc-400 hover:text-white'
+              activeTab === 'inbox' ? 'bg-gradient-to-r from-pink-600 to-[#ff2d78] text-white shadow-[0_0_15px_rgba(255,45,120,0.35)]' : 'text-zinc-400 hover:text-white'
             }`}
           >
             Live Inbound
@@ -119,12 +119,12 @@ export function EngagementScreen() {
           <button
             onClick={() => setActiveTab('ai_approval')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-              activeTab === 'ai_approval' ? 'bg-pink-600 text-white shadow-[0_0_15px_rgba(236,72,153,0.35)]' : 'text-zinc-400 hover:text-white'
+              activeTab === 'ai_approval' ? 'bg-gradient-to-r from-pink-600 to-[#ff2d78] text-white shadow-[0_0_15px_rgba(255,45,120,0.35)]' : 'text-zinc-400 hover:text-white'
             }`}
           >
             <span>AI Guard</span>
             {approvalList.length > 0 && (
-              <span className="rounded-full bg-pink-500/20 text-pink-300 px-1.5 py-0.2 text-[10px] font-bold">
+              <span className="rounded-full bg-pink-500/20 text-pink-200 px-1.5 py-0.2 text-[10px] font-bold">
                 {approvalList.length}
               </span>
             )}
@@ -132,7 +132,7 @@ export function EngagementScreen() {
           <button
             onClick={() => setActiveTab('human_needed')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-              activeTab === 'human_needed' ? 'bg-pink-600 text-white shadow-[0_0_15px_rgba(236,72,153,0.35)]' : 'text-zinc-400 hover:text-white'
+              activeTab === 'human_needed' ? 'bg-gradient-to-r from-pink-600 to-[#ff2d78] text-white shadow-[0_0_15px_rgba(255,45,120,0.35)]' : 'text-zinc-400 hover:text-white'
             }`}
           >
             <span>Human Needed</span>
@@ -146,12 +146,12 @@ export function EngagementScreen() {
       </div>
 
       {/* 3 Core Social Platform Switcher Tabs */}
-      <div className="flex items-center gap-2 border-b border-zinc-900 pb-2">
+      <div className="flex items-center gap-2 border-b border-zinc-800 pb-2">
         <button
           onClick={() => setPlatformFilter('all')}
           className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
             platformFilter === 'all'
-              ? 'bg-pink-500/20 text-pink-300 border border-pink-500/40 shadow-[0_0_15px_rgba(236,72,153,0.2)]'
+              ? 'bg-pink-500/20 text-pink-200 border border-pink-300/40 shadow-[0_0_15px_rgba(255,45,120,0.2)]'
               : 'text-zinc-400 hover:text-zinc-200 border border-transparent'
           }`}
         >
@@ -161,18 +161,18 @@ export function EngagementScreen() {
           onClick={() => setPlatformFilter('instagram')}
           className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
             platformFilter === 'instagram'
-              ? 'bg-pink-500/20 text-pink-300 border border-pink-500/40 shadow-[0_0_15px_rgba(236,72,153,0.2)]'
+              ? 'bg-pink-500/20 text-pink-200 border border-pink-300/40 shadow-[0_0_15px_rgba(255,45,120,0.2)]'
               : 'text-zinc-400 hover:text-zinc-200 border border-transparent'
           }`}
         >
-          <Instagram className="h-3.5 w-3.5 text-pink-400" />
+          <Instagram className="h-3.5 w-3.5 text-[#ff2d78]" />
           <span>Instagram Comments &amp; DMs</span>
         </button>
         <button
           onClick={() => setPlatformFilter('facebook')}
           className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
             platformFilter === 'facebook'
-              ? 'bg-pink-500/20 text-pink-300 border border-pink-500/40 shadow-[0_0_15px_rgba(236,72,153,0.2)]'
+              ? 'bg-pink-500/20 text-pink-200 border border-pink-300/40 shadow-[0_0_15px_rgba(255,45,120,0.2)]'
               : 'text-zinc-400 hover:text-zinc-200 border border-transparent'
           }`}
         >
@@ -183,7 +183,7 @@ export function EngagementScreen() {
           onClick={() => setPlatformFilter('whatsapp')}
           className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
             platformFilter === 'whatsapp'
-              ? 'bg-pink-500/20 text-pink-300 border border-pink-500/40 shadow-[0_0_15px_rgba(236,72,153,0.2)]'
+              ? 'bg-pink-500/20 text-pink-200 border border-pink-300/40 shadow-[0_0_15px_rgba(255,45,120,0.2)]'
               : 'text-zinc-400 hover:text-zinc-200 border border-transparent'
           }`}
         >
@@ -194,25 +194,25 @@ export function EngagementScreen() {
 
       {/* STATS OVERVIEW CARDS */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-3xl bg-black border border-zinc-800 space-y-2 shadow-xl">
-          <span className="text-[10px] font-mono text-pink-400 uppercase tracking-wider font-bold">Auto-DMs Sent Today</span>
+        <div className="p-5 rounded-3xl bg-[#14141a] border border-zinc-800 space-y-2 shadow-xl">
+          <span className="text-[10px] font-mono text-pink-300 uppercase tracking-wider font-bold">Auto-DMs Sent Today</span>
           <p className="text-2xl font-black text-white">{stats.sentToday}</p>
-          <p className="text-[11px] text-zinc-500 font-mono">24h Meta Window Active</p>
+          <p className="text-[11px] text-zinc-400 font-mono">24h Meta Window Active</p>
         </div>
-        <div className="p-5 rounded-3xl bg-black border border-zinc-800 space-y-2 shadow-xl">
-          <span className="text-[10px] font-mono text-pink-400 uppercase tracking-wider font-bold">AI Guard Accuracy</span>
+        <div className="p-5 rounded-3xl bg-[#14141a] border border-zinc-800 space-y-2 shadow-xl">
+          <span className="text-[10px] font-mono text-pink-300 uppercase tracking-wider font-bold">AI Guard Accuracy</span>
           <p className="text-2xl font-black text-white">99.8%</p>
           <p className="text-[11px] text-emerald-400 font-mono">0 Hallucinations Logged</p>
         </div>
-        <div className="p-5 rounded-3xl bg-black border border-zinc-800 space-y-2 shadow-xl">
-          <span className="text-[10px] font-mono text-pink-400 uppercase tracking-wider font-bold">Avg Inbound Latency</span>
+        <div className="p-5 rounded-3xl bg-[#14141a] border border-zinc-800 space-y-2 shadow-xl">
+          <span className="text-[10px] font-mono text-pink-300 uppercase tracking-wider font-bold">Avg Inbound Latency</span>
           <p className="text-2xl font-black text-white">{stats.avgResponseTime}</p>
-          <p className="text-[11px] text-zinc-500 font-mono">Sub-500ms Webhook Ack</p>
+          <p className="text-[11px] text-zinc-400 font-mono">Sub-500ms Webhook Ack</p>
         </div>
-        <div className="p-5 rounded-3xl bg-black border border-zinc-800 space-y-2 shadow-xl">
-          <span className="text-[10px] font-mono text-pink-400 uppercase tracking-wider font-bold">Active Keyword Triggers</span>
+        <div className="p-5 rounded-3xl bg-[#14141a] border border-zinc-800 space-y-2 shadow-xl">
+          <span className="text-[10px] font-mono text-pink-300 uppercase tracking-wider font-bold">Active Keyword Triggers</span>
           <p className="text-2xl font-black text-white">{keywords.length}</p>
-          <p className="text-[11px] text-pink-400 font-mono">{keywords.join(', ')}</p>
+          <p className="text-[11px] text-pink-200 font-mono">{keywords.join(', ')}</p>
         </div>
       </div>
 

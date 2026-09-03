@@ -208,16 +208,16 @@ export function CommandCenter() {
 
       {/* Onboarding Tooltip Banner */}
       {!onboardingDismissed && (
-        <div className="rounded-2xl border border-violet-500/30 bg-gradient-to-r from-violet-950/40 to-indigo-950/40 p-4 flex items-center justify-between shadow-lg">
+        <div className="rounded-2xl border border-pink-500/25 bg-gradient-to-r from-pink-950/20 to-[#14141a] p-4 flex items-center justify-between shadow-lg">
           <div className="flex items-center gap-3 text-xs text-zinc-200">
-            <Sparkles className="h-4 w-4 text-violet-400 shrink-0" />
+            <Sparkles className="h-4 w-4 text-[#ff2d78] shrink-0" />
             <span>
               <strong>Meta AI Powered 2-Step Flow:</strong> Type your intent &bull; Choose an AI hook &bull; Review & publish in 2 clicks.
             </span>
           </div>
           <button
             onClick={() => setOnboardingDismissed(true)}
-            className="text-xs font-semibold text-zinc-400 hover:text-white px-2 py-1"
+            className="text-xs font-semibold text-zinc-400 hover:text-white px-2 py-1 cursor-pointer"
           >
             Got it ✕
           </button>
@@ -228,16 +228,16 @@ export function CommandCenter() {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800/80 pb-6">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500 text-black font-black shadow-[0_0_15px_rgba(16,185,129,0.5)]">
-              <Zap className="h-4 w-4 fill-black" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-pink-600 to-[#ff2d78] text-white font-black shadow-[0_0_15px_rgba(255,45,120,0.5)]">
+              <Zap className="h-4 w-4 fill-white" />
             </div>
-            <h1 className="text-xl font-bold text-white tracking-tight">SWYTCH Command Center</h1>
-            <span className="rounded bg-violet-500/20 px-2 py-0.5 text-[10px] font-bold text-violet-300 border border-violet-500/30 flex items-center gap-1">
-              <Bot className="h-3 w-3" /> Meta AI Llama 3 Active
+            <h1 className="text-xl font-black text-white tracking-tight">SWYTCH Command Center</h1>
+            <span className="rounded-full bg-pink-500/15 px-2.5 py-0.5 text-[10px] font-bold text-pink-200 border border-pink-300/30 flex items-center gap-1 font-mono">
+              <Bot className="h-3 w-3 text-[#ff2d78]" /> Meta AI Llama 3 Active
             </span>
           </div>
-          <p className="text-xs text-zinc-400 mt-1">
-            Private Distribution OS for <strong>Amber</strong> & <strong>Naina 850k</strong> • 62 Features Operational.
+          <p className="text-xs text-zinc-300 mt-1">
+            Private Distribution OS for <strong>Amber</strong> &amp; <strong>Naina 850k</strong> &bull; Graph API v23.0 Handshake Active.
           </p>
         </div>
 

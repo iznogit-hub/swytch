@@ -71,21 +71,21 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-black/95 backdrop-blur-xl transition-colors">
+    <header className="sticky top-0 z-50 w-full border-b border-zinc-800 bg-[#0e0e12]/95 backdrop-blur-xl transition-colors">
       {/* Top 3-Platform Status Glow Bar */}
-      <div className="h-[2px] w-full bg-gradient-to-r from-pink-500 via-violet-500 to-emerald-400 opacity-80" />
+      <div className="h-[2px] w-full bg-gradient-to-r from-[#ff2d78] via-pink-400 to-emerald-400 opacity-80" />
 
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 gap-3">
         {/* Brand & 3-Platform Badges */}
         <div className="flex items-center gap-3 shrink-0">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-pink-600 to-rose-500 text-white shadow-[0_0_18px_rgba(236,72,153,0.45)] group-hover:scale-105 transition-transform">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-pink-600 to-[#ff2d78] text-white shadow-[0_0_18px_rgba(255,45,120,0.45)] group-hover:scale-105 transition-transform">
               <Zap className="h-4 w-4 fill-white" />
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-lg tracking-tight text-white">SWYTCH</span>
-                <span className="rounded-full bg-pink-500/10 px-2 py-0.5 text-[9px] font-mono font-bold text-pink-400 border border-pink-500/30">
+                <span className="rounded-full bg-pink-500/15 px-2 py-0.5 text-[9px] font-mono font-bold text-pink-200 border border-pink-300/30">
                   {isNaina ? 'CREATOR' : 'OS v3.2'}
                 </span>
               </div>
