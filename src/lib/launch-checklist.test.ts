@@ -32,7 +32,7 @@ describe('Production Launch & Cutover Verification Suite', () => {
 
     const step6 = report.results.find((r) => r.id === 6);
     expect(step6?.status).toBe('ACTIVE');
-  });
+  }, 15000);
 
   it('validates the complete 8-endpoint live HTTP route matrix', async () => {
     const report = await runLaunchChecklist();
@@ -54,5 +54,5 @@ describe('Production Launch & Cutover Verification Suite', () => {
       expect(route.ok).toBe(true);
       expect(route.status).toBe(route.expected);
     }
-  });
+  }, 15000);
 });

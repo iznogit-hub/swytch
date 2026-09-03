@@ -21,6 +21,7 @@ import {
   Tag,
   Headphones,
   LayoutGrid,
+  Flame,
 } from "lucide-react";
 import {
   CommandDialog,
@@ -86,7 +87,7 @@ export function CommandMenu() {
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
       <CommandInput placeholder="Execute command or jump to workspace..." />
-      <CommandList className="bg-[#050508] text-white">
+      <CommandList className="bg-[#0e0e12] text-white">
         <CommandEmpty>No directives found.</CommandEmpty>
 
         {/* 1. INSTAGRAM PILLAR */}
@@ -95,6 +96,11 @@ export function CommandMenu() {
             <Instagram className="mr-2 h-4 w-4 text-pink-400" />
             <span className="font-bold text-pink-300">Reels Publisher (Dual-Tenant Collab)</span>
             <CommandShortcut>PUB</CommandShortcut>
+          </CommandItem>
+          <CommandItem onSelect={() => runCommand(() => router.push("/analytics"))}>
+            <Flame className="mr-2 h-4 w-4 text-[#ff2d78]" />
+            <span className="font-bold text-pink-300">Viral Trends &amp; AI Radar</span>
+            <CommandShortcut>TRND</CommandShortcut>
           </CommandItem>
           <CommandItem onSelect={() => runCommand(() => router.push("/analytics/algo-matrix"))}>
             <BarChart3 className="mr-2 h-4 w-4 text-pink-400" />

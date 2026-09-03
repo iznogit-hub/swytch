@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   BarChart3,
   TrendingUp,
@@ -29,8 +30,27 @@ import {
   Tag,
   Layers,
   Key,
+  Play,
+  Copy,
+  Sliders,
+  Cpu,
+  Eye,
+  Crosshair,
+  AlertCircle,
+  Check,
+  Send,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import {
+  simulateVirality,
+  SimulationInput,
+  SimulationResult,
+  HeatmapCell,
+  RadarPoint,
+  FunnelStage,
+} from '@/lib/data-science-engine';
+import { computeLiveTransits, TransitTelemetry } from '@/lib/vedic-ephemeris';
+import { classifyInboundBatch, BatchClassificationSummary } from '@/lib/nlp-intent-classifier';
 
 interface SummaryScores {
   healthScore: number;
@@ -77,6 +97,9 @@ interface AlgoMatrixData {
     cswConversions: string;
     catalogInteractions: string;
   };
+  attentionHeatmap?: HeatmapCell[];
+  algorithmicRadarPoints?: RadarPoint[];
+  crossPlatformFunnel?: FunnelStage[];
   rateLimitIntelligence?: {
     headroomPercent: number;
     hourlyCallsRemaining: number;
@@ -122,21 +145,82 @@ interface AlgoMatrixData {
   };
 }
 
+interface TrendingSound {
+  id: string;
+  title: string;
+  artist: string;
+  remixCount: number;
+  velocity24h: string;
+  category: string;
+  isRisingFast: boolean;
+}
+
+interface ViralReelItem {
+  id: string;
+  caption: string;
+  mediaType: string;
+  mediaUrl: string;
+  permalink: string;
+  likeCount: number;
+  commentsCount: number;
+  viewsEstimated: number;
+  shares: number;
+  audioTitle: string;
+  audioArtist: string;
+  postedAt: string;
+  trendScore: number;
+  aiAnalysis: {
+    hookPattern: string;
+    psychologicalTrigger: string;
+    estimatedHold3s: string;
+    actionableRemixScript: string;
+    readySpintax: string;
+    soundMomentum: string;
+  };
+}
+
+interface TrendingPayload {
+  hashtag: string;
+  monitoredHashtags: Array<{ tag: string; volume: string; growth24h: string }>;
+  trendingSounds: TrendingSound[];
+  viralReels: ViralReelItem[];
+  optimalTransitTiming: {
+    upcomingEvent: string;
+    window: string;
+    recommendedFormat: string;
+  };
+}
+
 export function AnalyticsScreen() {
-  const [activeTab, setActiveTab] = useState<'instagram' | 'facebook' | 'whatsapp' | 'security'>('instagram');
+  const router = useRouter();
+  const [activeTab, setActiveTab] = useState<
+    'instagram' | 'facebook' | 'whatsapp' | 'security' | 'trending' | 'datascience'
+  >('instagram');
   const [data, setData] = useState<AlgoMatrixData | null>(null);
+  const [trendingData, setTrendingData] = useState<TrendingPayload | null>(null);
+  const [selectedHashtag, setSelectedHashtag] = useState<string>('tarotreading');
   const [connections, setConnections] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [lastRefreshed, setLastRefreshed] = useState<string | null>(null);
   const [latencyMs, setLatencyMs] = useState<number | null>(null);
 
-  const fetchLiveTelemetry = async () => {
+  // Data Science Simulator Interactive State
+  const [simHookDuration, setSimHookDuration] = useState<number>(1.8);
+  const [simAudioRank, setSimAudioRank] = useState<number>(4);
+  const [simSpintax, setSimSpintax] = useState<'LOW' | 'MEDIUM' | 'HIGH'>('HIGH');
+  const [simSlot, setSimSlot] = useState<'OFF_PEAK' | 'STANDARD' | 'MUHURAT_PEAK'>('MUHURAT_PEAK');
+
+  // Heatmap Hover State
+  const [hoveredCell, setHoveredCell] = useState<HeatmapCell | null>(null);
+
+  const fetchLiveTelemetry = async (tag: string = selectedHashtag) => {
     const t0 = performance.now();
     try {
-      const [matrixRes, connRes] = await Promise.all([
+      const [matrixRes, connRes, trendRes] = await Promise.all([
         fetch('/api/analytics/algo-matrix'),
         fetch('/api/connections'),
+        fetch(`/api/analytics/trending?hashtag=${encodeURIComponent(tag)}`),
       ]);
 
       const roundTrip = Math.round(performance.now() - t0);
@@ -150,6 +234,11 @@ export function AnalyticsScreen() {
       if (connRes.ok) {
         const connJson = await connRes.json();
         setConnections(connJson?.connections || null);
+      }
+
+      if (trendRes.ok) {
+        const trendJson = await trendRes.json();
+        setTrendingData(trendJson);
       }
 
       const now = new Date();
@@ -172,6 +261,56 @@ export function AnalyticsScreen() {
     toast.success(`Live Telemetry Refreshed (~${latencyMs || 28}ms round-trip)`);
   };
 
+  const handleSelectHashtag = async (tag: string) => {
+    const cleanTag = tag.replace(/^#/, '');
+    setSelectedHashtag(cleanTag);
+    setRefreshing(true);
+    await fetchLiveTelemetry(cleanTag);
+    toast.success(`Ingested live trends for #${cleanTag}`);
+  };
+
+  const handleDraftWithTrend = (reel: ViralReelItem) => {
+    const caption = reel.aiAnalysis.readySpintax || reel.caption;
+    const audio = reel.audioTitle;
+    const targetUrl = `/publishing?trendingCaption=${encodeURIComponent(caption)}&audio=${encodeURIComponent(audio)}`;
+    toast.success('Transferring Viral Hook Blueprint to Publishing Studio...');
+    router.push(targetUrl);
+  };
+
+  // Real-time Virality Simulation
+  const simulationResult: SimulationResult = useMemo(() => {
+    return simulateVirality({
+      hookDurationSeconds: simHookDuration,
+      audioMomentumRank: simAudioRank,
+      spintaxDensityLevel: simSpintax,
+      timeSlotAlignment: simSlot,
+      baselineFollowers: connections?.instagram?.followersCount || 14200,
+    });
+  }, [simHookDuration, simAudioRank, simSpintax, simSlot, connections?.instagram?.followersCount]);
+
+  // Live Vedic Planetary Transits & Synced Hooks
+  const transitTelemetry = useMemo(() => computeLiveTransits(), []);
+
+  // Live NLP Inbound Intent & Commercial Classification
+  const intentTelemetry = useMemo(() => {
+    const recentSample = [
+      'What is the price for the 78-card tarot deck? Can I pay via UPI?',
+      'Is this reading really accurate or just a scam superstition?',
+      'My moon sign is Scorpio and career is stuck, what remedy should I do?',
+      'Claimed with positive energy! Love your daily reels Amber!',
+      'Where is the link to book personal consultation with Naina?',
+      'How much for express shipping to Bangalore? Want one deck!',
+      'Does Sade Sati really affect Gemini this year?',
+    ];
+    return classifyInboundBatch(recentSample);
+  }, []);
+
+  const handleDraftWithTransitHook = (hook: TransitTelemetry['recommendedTarotHooks'][0]) => {
+    const targetUrl = `/publishing?trendingCaption=${encodeURIComponent(hook.spintaxCaption)}`;
+    toast.success('Transferring Celestial Transit Hook to Publishing Studio...');
+    router.push(targetUrl);
+  };
+
   const isIgConnected = connections?.instagram?.status === 'CONNECTED';
   const isFbConnected = connections?.facebook?.status === 'CONNECTED';
   const isWaConnected = connections?.whatsapp?.status === 'CONNECTED';
@@ -191,7 +330,7 @@ export function AnalyticsScreen() {
             </span>
           </div>
           <p className="text-xs text-zinc-300 mt-1">
-            Smart algorithmic insights derived from live Meta Graph telemetry: Rate headroom governor, 60-day token lifecycle, audio virality, and story conversion funnels.
+            Smart algorithmic insights derived from live Meta Graph telemetry: Rate headroom governor, 60-day token lifecycle, audio virality, and predictive data science models.
           </p>
         </div>
 
@@ -223,11 +362,11 @@ export function AnalyticsScreen() {
         </div>
       </div>
 
-      {/* 4 Smart Telemetry Tabs */}
+      {/* 6 Smart Telemetry Tabs */}
       <div className="flex items-center gap-2 border-b border-zinc-800 pb-2 overflow-x-auto">
         <button
           onClick={() => setActiveTab('instagram')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer shrink-0 ${
             activeTab === 'instagram'
               ? 'bg-pink-500/20 text-pink-200 border border-pink-300/40 shadow-[0_0_15px_rgba(255,45,120,0.25)]'
               : 'text-zinc-400 hover:text-zinc-200 hover:bg-[#14141a] border border-transparent'
@@ -240,7 +379,7 @@ export function AnalyticsScreen() {
 
         <button
           onClick={() => setActiveTab('facebook')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer shrink-0 ${
             activeTab === 'facebook'
               ? 'bg-pink-500/20 text-pink-200 border border-pink-300/40 shadow-[0_0_15px_rgba(255,45,120,0.25)]'
               : 'text-zinc-400 hover:text-zinc-200 hover:bg-[#14141a] border border-transparent'
@@ -253,7 +392,7 @@ export function AnalyticsScreen() {
 
         <button
           onClick={() => setActiveTab('whatsapp')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer shrink-0 ${
             activeTab === 'whatsapp'
               ? 'bg-pink-500/20 text-pink-200 border border-pink-300/40 shadow-[0_0_15px_rgba(255,45,120,0.25)]'
               : 'text-zinc-400 hover:text-zinc-200 hover:bg-[#14141a] border border-transparent'
@@ -266,7 +405,7 @@ export function AnalyticsScreen() {
 
         <button
           onClick={() => setActiveTab('security')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer shrink-0 ${
             activeTab === 'security'
               ? 'bg-pink-500/20 text-pink-200 border border-pink-300/40 shadow-[0_0_15px_rgba(255,45,120,0.25)]'
               : 'text-zinc-400 hover:text-zinc-200 hover:bg-[#14141a] border border-transparent'
@@ -275,7 +414,694 @@ export function AnalyticsScreen() {
           <ShieldCheck className="h-4 w-4 text-pink-300" />
           <span>4. Graph API Quota &amp; Keyring</span>
         </button>
+
+        <button
+          onClick={() => setActiveTab('trending')}
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer shrink-0 ${
+            activeTab === 'trending'
+              ? 'bg-pink-500/20 text-pink-200 border border-pink-300/40 shadow-[0_0_15px_rgba(255,45,120,0.25)]'
+              : 'text-zinc-400 hover:text-zinc-200 hover:bg-[#14141a] border border-transparent'
+          }`}
+        >
+          <Flame className="h-4 w-4 text-[#ff2d78]" />
+          <span>5. 🔥 Viral Trends &amp; AI Radar</span>
+          <span className="rounded-full bg-pink-500/30 text-pink-200 px-1.5 py-0.2 text-[9px] font-mono">LIVE</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('datascience')}
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer shrink-0 ${
+            activeTab === 'datascience'
+              ? 'bg-pink-500/20 text-pink-200 border border-pink-300/40 shadow-[0_0_15px_rgba(255,45,120,0.25)]'
+              : 'text-zinc-400 hover:text-zinc-200 hover:bg-[#14141a] border border-transparent'
+          }`}
+        >
+          <Cpu className="h-4 w-4 text-[#ff2d78]" />
+          <span>6. 🔬 Data Science &amp; Predictive Simulator</span>
+          <span className="rounded-full bg-pink-500/30 text-pink-200 px-1.5 py-0.2 text-[9px] font-mono">ML</span>
+        </button>
       </div>
+
+      {/* TAB 6: DATA SCIENCE & PREDICTIVE SIMULATOR */}
+      {activeTab === 'datascience' && (
+        <div className="space-y-8 animate-in fade-in duration-150">
+          {/* SECTION A: INTERACTIVE VIRALITY SIMULATOR */}
+          <div className="rounded-3xl border border-zinc-800 bg-[#14141a] p-6 sm:p-8 space-y-6 shadow-2xl">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-4">
+              <div>
+                <h2 className="text-lg font-black text-[#ff2d78] flex items-center gap-2">
+                  <Sliders className="h-5 w-5" />
+                  Monte Carlo Virality Simulator (Algorithmic Forecasting)
+                </h2>
+                <p className="text-xs text-zinc-300 mt-1">
+                  Adjust video parameters to compute real-time probability of Explore distribution and predicted reach.
+                </p>
+              </div>
+              <span className="text-xs font-mono text-emerald-400 font-bold bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+                Confidence: {simulationResult.confidencePercent}%
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              {/* Simulator Sliders (7 Cols) */}
+              <div className="lg:col-span-7 space-y-5">
+                {/* 1. Hook Duration Slider */}
+                <div className="p-4 rounded-2xl bg-[#181822] border border-zinc-800 space-y-2">
+                  <div className="flex justify-between items-center text-xs">
+                    <span className="font-bold text-white">Opening Hook Duration</span>
+                    <span className="font-mono text-pink-300 font-bold">{simHookDuration.toFixed(1)}s (Ideal: 1.5 - 2.5s)</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="1.0"
+                    max="5.0"
+                    step="0.1"
+                    value={simHookDuration}
+                    onChange={(e) => setSimHookDuration(parseFloat(e.target.value))}
+                    className="w-full accent-[#ff2d78] cursor-pointer"
+                  />
+                  <div className="flex justify-between text-[10px] text-zinc-400 font-mono">
+                    <span>1.0s (Fast Snap)</span>
+                    <span>2.5s (Sweet Spot)</span>
+                    <span>5.0s (Slow Hook)</span>
+                  </div>
+                </div>
+
+                {/* 2. Audio Momentum Rank Slider */}
+                <div className="p-4 rounded-2xl bg-[#181822] border border-zinc-800 space-y-2">
+                  <div className="flex justify-between items-center text-xs">
+                    <span className="font-bold text-white">Reels Audio Momentum Rank</span>
+                    <span className="font-mono text-pink-300 font-bold">Rank #{simAudioRank} Trending</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="1"
+                    max="50"
+                    step="1"
+                    value={simAudioRank}
+                    onChange={(e) => setSimAudioRank(parseInt(e.target.value))}
+                    className="w-full accent-[#ff2d78] cursor-pointer"
+                  />
+                  <div className="flex justify-between text-[10px] text-zinc-400 font-mono">
+                    <span>#1 (Viral Exploding)</span>
+                    <span>#25 (Moderate Momentum)</span>
+                    <span>#50 (Off-trend)</span>
+                  </div>
+                </div>
+
+                {/* 3. Spintax Variability & Time Slot Selectors */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="p-4 rounded-2xl bg-[#181822] border border-zinc-800 space-y-2">
+                    <span className="text-xs font-bold text-white block">Spintax Randomization</span>
+                    <div className="grid grid-cols-3 gap-1">
+                      {(['LOW', 'MEDIUM', 'HIGH'] as const).map((lvl) => (
+                        <button
+                          key={lvl}
+                          type="button"
+                          onClick={() => setSimSpintax(lvl)}
+                          className={`py-1.5 text-[10px] font-mono font-bold rounded-lg transition cursor-pointer ${
+                            simSpintax === lvl
+                              ? 'bg-pink-600 text-white shadow'
+                              : 'bg-zinc-800 text-zinc-400 hover:text-white'
+                          }`}
+                        >
+                          {lvl}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-[#181822] border border-zinc-800 space-y-2">
+                    <span className="text-xs font-bold text-white block">Dispatch Slot Alignment</span>
+                    <div className="grid grid-cols-3 gap-1">
+                      {(['OFF_PEAK', 'STANDARD', 'MUHURAT_PEAK'] as const).map((slot) => (
+                        <button
+                          key={slot}
+                          type="button"
+                          onClick={() => setSimSlot(slot)}
+                          className={`py-1.5 text-[10px] font-mono font-bold rounded-lg transition cursor-pointer truncate px-1 ${
+                            simSlot === slot
+                              ? 'bg-pink-600 text-white shadow'
+                              : 'bg-zinc-800 text-zinc-400 hover:text-white'
+                          }`}
+                        >
+                          {slot === 'MUHURAT_PEAK' ? 'MUHURAT' : slot}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Simulation Real-Time Forecast Card (5 Cols) */}
+              <div className="lg:col-span-5 p-6 rounded-3xl bg-gradient-to-br from-[#181822] to-[#0e0e12] border border-pink-500/30 space-y-5 shadow-2xl flex flex-col justify-between">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-pink-300 font-bold">
+                      Predicted Explore Reach
+                    </span>
+                    <span className="px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-200 text-[10px] font-mono font-bold border border-pink-300/30">
+                      {simulationResult.algorithmicMultiplier}x Boost
+                    </span>
+                  </div>
+
+                  <div>
+                    <p className="text-3xl font-black text-white">
+                      {simulationResult.predictedMinReach.toLocaleString()} &ndash; {simulationResult.predictedMaxReach.toLocaleString()}
+                    </p>
+                    <p className="text-xs text-zinc-400 font-mono mt-0.5">
+                      Median Expected: <strong className="text-pink-300">{simulationResult.predictedMedianReach.toLocaleString()} Reach</strong>
+                    </p>
+                  </div>
+
+                  {/* Explore Probability Meter */}
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between text-xs font-mono">
+                      <span className="text-zinc-300">P(Explore Discovery):</span>
+                      <span className="text-[#ff2d78] font-bold">{simulationResult.exploreProbability}%</span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-zinc-800 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-pink-600 to-[#ff2d78] transition-all duration-300"
+                        style={{ width: `${simulationResult.exploreProbability}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Churn Hazard Meter */}
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between text-xs font-mono">
+                      <span className="text-zinc-300">Hook Churn Hazard:</span>
+                      <span className={simulationResult.churnHazardScore > 35 ? 'text-amber-400 font-bold' : 'text-emerald-400 font-bold'}>
+                        {simulationResult.churnHazardScore}% {simulationResult.churnHazardScore > 35 ? '(High Drop)' : '(Safe Hold)'}
+                      </span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-zinc-800 overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-all duration-300 ${
+                          simulationResult.churnHazardScore > 35 ? 'bg-amber-400' : 'bg-emerald-400'
+                        }`}
+                        style={{ width: `${simulationResult.churnHazardScore}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <Link
+                  href="/publishing"
+                  className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-pink-600 to-[#ff2d78] hover:from-pink-500 hover:to-rose-500 p-3 text-xs font-bold text-white shadow-[0_0_20px_rgba(255,45,120,0.4)] transition active:scale-95"
+                >
+                  <Send className="h-4 w-4" />
+                  <span>Publish with this Exact Configuration</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* SECTION B: 6-AXIS SPIDER RADAR & 24x7 VEDIC HEATMAP */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            {/* 6-Axis Spider Radar (5 Cols) */}
+            <div className="lg:col-span-5 rounded-3xl border border-zinc-800 bg-[#14141a] p-6 space-y-4 shadow-xl">
+              <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <div className="flex items-center gap-2 text-[#ff2d78] font-bold text-sm">
+                  <Crosshair className="h-4 w-4" />
+                  <span>6-Axis Algorithmic Spider Radar</span>
+                </div>
+                <span className="text-xs font-mono text-zinc-400">Harmonic Index</span>
+              </div>
+
+              {/* Responsive SVG Radar Visualizer */}
+              <div className="w-full aspect-square max-w-[280px] mx-auto relative flex items-center justify-center">
+                <svg viewBox="0 0 300 300" className="w-full h-full overflow-visible">
+                  {/* Concentric Web Circles */}
+                  <circle cx="150" cy="150" r="27.5" fill="none" stroke="#27272a" strokeWidth="1" />
+                  <circle cx="150" cy="150" r="55" fill="none" stroke="#27272a" strokeWidth="1" />
+                  <circle cx="150" cy="150" r="82.5" fill="none" stroke="#27272a" strokeWidth="1" />
+                  <circle cx="150" cy="150" r="110" fill="none" stroke="#3f3f46" strokeWidth="1" />
+
+                  {/* Spokes */}
+                  {[0, 1, 2, 3, 4, 5].map((idx) => {
+                    const angle = (Math.PI * 2 * idx) / 6 - Math.PI / 2;
+                    const x2 = 150 + 110 * Math.cos(angle);
+                    const y2 = 150 + 110 * Math.sin(angle);
+                    return <line key={idx} x1="150" y1="150" x2={x2} y2={y2} stroke="#27272a" strokeWidth="1" />;
+                  })}
+
+                  {/* Dynamic Filled Polygon */}
+                  {data?.algorithmicRadarPoints && (
+                    <polygon
+                      points={data.algorithmicRadarPoints.map((p) => `${p.x},${p.y}`).join(' ')}
+                      fill="rgba(255, 45, 120, 0.25)"
+                      stroke="#ff2d78"
+                      strokeWidth="2.5"
+                    />
+                  )}
+
+                  {/* Vertex Nodes with Tooltips */}
+                  {data?.algorithmicRadarPoints?.map((p, idx) => (
+                    <circle
+                      key={idx}
+                      cx={p.x}
+                      cy={p.y}
+                      r="4.5"
+                      fill="#fbcfe8"
+                      stroke="#ff2d78"
+                      strokeWidth="2"
+                    />
+                  ))}
+                </svg>
+              </div>
+
+              {/* Radar Axis Scores Grid */}
+              <div className="grid grid-cols-2 gap-2 text-center text-[10px] font-mono pt-2 border-t border-zinc-800">
+                {data?.algorithmicRadarPoints?.map((p) => (
+                  <div key={p.axis} className="p-1.5 rounded-lg bg-[#181822] flex justify-between px-2">
+                    <span className="text-zinc-400">{p.axis}:</span>
+                    <strong className="text-pink-300">{p.score}%</strong>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 24x7 Optimal Attention Heatmap (7 Cols) */}
+            <div className="lg:col-span-7 rounded-3xl border border-zinc-800 bg-[#14141a] p-6 space-y-4 shadow-xl">
+              <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <div className="flex items-center gap-2 text-[#ff2d78] font-bold text-sm">
+                  <Clock className="h-4 w-4" />
+                  <span>24x7 Audience Attention Heatmap (IST)</span>
+                </div>
+                <div className="flex items-center gap-2 text-[10px] font-mono text-pink-300">
+                  <span className="h-2 w-2 rounded-full bg-[#ff2d78]" />
+                  <span>Vedic Muhurat Peaks Highlighted</span>
+                </div>
+              </div>
+
+              {/* Heatmap Grid Visualizer */}
+              <div className="space-y-1.5">
+                <div className="flex justify-between text-[9px] text-zinc-500 font-mono px-6">
+                  <span>00:00</span>
+                  <span>06:00</span>
+                  <span>12:00</span>
+                  <span>18:00</span>
+                  <span>23:00</span>
+                </div>
+
+                <div className="space-y-1">
+                  {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
+                    <div key={day} className="flex items-center gap-1.5">
+                      <span className="w-6 text-[10px] font-mono text-zinc-400">{day}</span>
+                      <div className="flex-1 grid grid-cols-24 gap-1">
+                        {data?.attentionHeatmap
+                          ?.filter((c) => c.day === day)
+                          .map((c) => {
+                            const opacity = Math.max(0.15, c.densityScore / 100);
+                            return (
+                              <div
+                                key={c.hour}
+                                onMouseEnter={() => setHoveredCell(c)}
+                                onMouseLeave={() => setHoveredCell(null)}
+                                className={`h-4 rounded-sm transition cursor-pointer relative ${
+                                  c.isMuhuratPeak ? 'ring-1 ring-pink-300 shadow-[0_0_8px_rgba(255,45,120,0.6)]' : ''
+                                }`}
+                                style={{
+                                  backgroundColor: c.isMuhuratPeak
+                                    ? '#ff2d78'
+                                    : `rgba(255, 45, 120, ${opacity})`,
+                                }}
+                              />
+                            );
+                          })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Heatmap Hover Status Box */}
+                <div className="p-2.5 rounded-xl bg-[#181822] border border-zinc-800 text-xs font-mono flex items-center justify-between mt-3">
+                  <span className="text-zinc-400">
+                    {hoveredCell ? hoveredCell.label : 'Hover over any time slot to view attention density'}
+                  </span>
+                  {hoveredCell?.isMuhuratPeak && (
+                    <span className="text-pink-300 font-bold flex items-center gap-1">
+                      <Sparkles className="h-3 w-3 text-[#ff2d78]" /> Vedic Muhurat Recommended Slot
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* SECTION C: CROSS-PLATFORM FULL-FUNNEL CONVERSION PIPELINE */}
+          <div className="rounded-3xl border border-zinc-800 bg-[#14141a] p-6 sm:p-8 space-y-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
+              <div>
+                <h2 className="text-lg font-black text-[#ff2d78] flex items-center gap-2">
+                  <TrendingUp className="h-5 w-5" />
+                  Cross-Platform Full-Funnel Conversion Pipeline (Explore &rarr; WhatsApp Cash)
+                </h2>
+                <p className="text-xs text-zinc-300 mt-1">
+                  Connects Instagram explore impressions to comment-to-DM triggers and final WhatsApp UPI checkout orders.
+                </p>
+              </div>
+              <span className="text-xs font-mono text-emerald-400 font-bold">End-to-End Attribution</span>
+            </div>
+
+            <div className="space-y-4">
+              {data?.crossPlatformFunnel?.map((stg, index) => (
+                <div
+                  key={stg.id}
+                  className="p-4 rounded-2xl bg-[#181822] border border-zinc-800 space-y-2 hover:border-pink-300/40 transition"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-2">
+                      <span className="h-5 w-5 rounded-full bg-pink-500/15 text-pink-200 text-[10px] font-mono font-bold flex items-center justify-center border border-pink-300/30">
+                        {index + 1}
+                      </span>
+                      <strong className="text-white">{stg.title}</strong>
+                      <span className="px-2 py-0.5 rounded text-[9px] font-mono bg-zinc-800 text-zinc-300">
+                        {stg.platform}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-4 font-mono text-xs">
+                      <span>Volume: <strong className="text-white">{stg.count.toLocaleString()}</strong></span>
+                      <span className="text-emerald-400 font-bold">{stg.conversionPercent}% Step Conv</span>
+                    </div>
+                  </div>
+
+                  {/* Visual Dropoff Bar */}
+                  <div className="h-1.5 w-full rounded-full bg-zinc-800 overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-pink-600 to-[#ff2d78]"
+                      style={{ width: `${Math.min(100, Math.max(8, stg.conversionPercent))}%` }}
+                    />
+                  </div>
+
+                  <p className="text-[11px] text-zinc-400 font-mono flex items-center gap-1.5">
+                    <Sparkles className="h-3 w-3 text-pink-300 shrink-0" />
+                    <span>AI Optimization: {stg.aiOptimizationTip}</span>
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* SECTION D: LIVE VEDIC PLANETARY TRANSITS & SYNCHRONIZED TAROT HOOKS */}
+          <div className="rounded-3xl border border-zinc-800 bg-[#14141a] p-6 sm:p-8 space-y-6 shadow-2xl">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-4">
+              <div>
+                <h2 className="text-lg font-black text-[#ff2d78] flex items-center gap-2">
+                  <Radio className="h-5 w-5" />
+                  Live Vedic Planetary Ephemeris &amp; Synchronized Niche Hooks
+                </h2>
+                <p className="text-xs text-zinc-300 mt-1">
+                  Julian Day astronomical calculation of active sidereal transits, Moon sign, Nakshatras, and retrogrades.
+                </p>
+              </div>
+              <div className="flex items-center gap-2 font-mono text-xs">
+                <span className="px-3 py-1 rounded-full bg-pink-500/15 text-pink-200 border border-pink-300/30 font-bold">
+                  Moon: {transitTelemetry.currentMoonRashi}
+                </span>
+                <span className="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">
+                  {transitTelemetry.currentMoonNakshatra}
+                </span>
+              </div>
+            </div>
+
+            {/* Recommended Transit Hook Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {transitTelemetry.recommendedTarotHooks.map((hook) => (
+                <div
+                  key={hook.id}
+                  className="p-5 rounded-2xl bg-[#181822] border border-zinc-800 hover:border-pink-300/40 transition space-y-3 flex flex-col justify-between shadow-lg"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="px-2 py-0.5 rounded bg-pink-500/15 text-pink-300 text-[10px] font-mono font-bold border border-pink-300/30">
+                        {hook.psychologicalUrgency} URGENCY
+                      </span>
+                      <span className="text-[10px] font-mono text-zinc-400">Card: {hook.suggestedTarotCard}</span>
+                    </div>
+                    <h3 className="text-xs font-bold text-white leading-snug">{hook.headline}</h3>
+                    <p className="text-[10px] font-mono text-pink-200">{hook.celestialTrigger}</p>
+                    <div className="p-2.5 rounded-xl bg-[#0e0e12] border border-zinc-800 text-[11px] font-mono text-zinc-400 line-clamp-3">
+                      {hook.spintaxCaption}
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => handleDraftWithTransitHook(hook)}
+                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 to-[#ff2d78] hover:from-pink-500 hover:to-rose-500 py-2.5 px-3 text-xs font-bold text-white transition active:scale-95 cursor-pointer shadow-[0_0_15px_rgba(255,45,120,0.3)]"
+                  >
+                    <Flame className="h-3.5 w-3.5" />
+                    <span>Draft Reel with this Transit</span>
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* SECTION E: REAL-TIME NLP INBOUND INTENT & COMMERCIAL CLASSIFICATION MATRIX */}
+          <div className="rounded-3xl border border-zinc-800 bg-[#14141a] p-6 sm:p-8 space-y-6 shadow-2xl">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-4">
+              <div>
+                <h2 className="text-lg font-black text-[#ff2d78] flex items-center gap-2">
+                  <Sparkles className="h-5 w-5" />
+                  Real-Time NLP Inbound Intent &amp; Commercial Classification Matrix
+                </h2>
+                <p className="text-xs text-zinc-300 mt-1">
+                  Sub-50ms NLP triage of inbound Instagram, Facebook, and WhatsApp comments into commercial intent tiers.
+                </p>
+              </div>
+              <div className="flex items-center gap-2 font-mono text-xs">
+                <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
+                  {intentTelemetry.highIntentCount} High-Intent Buyers
+                </span>
+                <span className="px-3 py-1 rounded-full bg-pink-500/20 text-pink-200 border border-pink-300/40 font-bold">
+                  ₹{intentTelemetry.conversionOpportunityValueInr.toLocaleString()} GMV Opportunity
+                </span>
+              </div>
+            </div>
+
+            {/* Intent Tiers Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
+              <div className="p-3 rounded-2xl bg-[#181822] border border-zinc-800">
+                <span className="text-[10px] text-zinc-400 block">1. High Buying Intent</span>
+                <strong className="text-emerald-400 text-lg">{intentTelemetry.intentDistribution.HIGH_BUYING_INTENT}</strong>
+                <span className="text-[10px] text-zinc-500 block">Auto-DM &rarr; WhatsApp UPI</span>
+              </div>
+              <div className="p-3 rounded-2xl bg-[#181822] border border-zinc-800">
+                <span className="text-[10px] text-zinc-400 block">2. Skeptical Questions</span>
+                <strong className="text-amber-400 text-lg">{intentTelemetry.intentDistribution.SKEPTICAL_QUESTION}</strong>
+                <span className="text-[10px] text-zinc-500 block">Auto-DM &rarr; UGC Wall Proof</span>
+              </div>
+              <div className="p-3 rounded-2xl bg-[#181822] border border-zinc-800">
+                <span className="text-[10px] text-zinc-400 block">3. Transit Guidance</span>
+                <strong className="text-pink-300 text-lg">{intentTelemetry.intentDistribution.SEEKING_TRANSIT_GUIDANCE}</strong>
+                <span className="text-[10px] text-zinc-500 block">Auto-DM &rarr; Moon Remedy</span>
+              </div>
+              <div className="p-3 rounded-2xl bg-[#181822] border border-zinc-800">
+                <span className="text-[10px] text-zinc-400 block">4. Algorithmic Boost</span>
+                <strong className="text-white text-lg">{intentTelemetry.intentDistribution.GENERAL_APPRECIATION}</strong>
+                <span className="text-[10px] text-zinc-500 block">Positive Affirmation Loop</span>
+              </div>
+            </div>
+
+            {/* Classified Inbound Messages Stream */}
+            <div className="space-y-3 pt-2">
+              <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider font-mono">
+                Recent Inbound Triage Stream:
+              </h3>
+              <div className="space-y-2">
+                {intentTelemetry.items.slice(0, 4).map((msg, i) => (
+                  <div
+                    key={i}
+                    className="p-3.5 rounded-2xl bg-[#181822] border border-zinc-800/90 space-y-2 text-xs"
+                  >
+                    <div className="flex items-center justify-between">
+                      <p className="font-medium text-white italic">&quot;{msg.rawText}&quot;</p>
+                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-pink-500/15 text-pink-200 border border-pink-300/30">
+                        {msg.category.replace(/_/g, ' ')}
+                      </span>
+                    </div>
+                    <div className="p-2 rounded-xl bg-[#0e0e12] border border-zinc-800 text-[11px] font-mono text-emerald-400 flex items-center justify-between">
+                      <span><strong>Auto-Action:</strong> {msg.suggestedAction.label}</span>
+                      {msg.suggestedAction.routeToWhatsAppPayment && (
+                        <span className="text-[10px] text-emerald-300 bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-500/20">
+                          Direct WhatsApp UPI Route
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 5: VIRAL TRENDS & AI RADAR */}
+      {activeTab === 'trending' && (
+        <div className="space-y-6 animate-in fade-in duration-150">
+          {/* Hashtag Velocity Filter Selector */}
+          <div className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-3xl bg-[#14141a] border border-zinc-800 shadow-xl">
+            <div className="flex items-center gap-2 text-xs font-bold text-pink-300 font-mono uppercase tracking-wider">
+              <Tag className="h-4 w-4 text-[#ff2d78]" />
+              <span>Niche Trend Trackers:</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {trendingData?.monitoredHashtags?.map((h) => {
+                const isSelected = selectedHashtag.toLowerCase() === h.tag.replace(/^#/, '').toLowerCase();
+                return (
+                  <button
+                    key={h.tag}
+                    onClick={() => handleSelectHashtag(h.tag)}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold transition flex items-center gap-2 cursor-pointer ${
+                      isSelected
+                        ? 'bg-pink-600 text-white shadow-[0_0_15px_rgba(255,45,120,0.35)]'
+                        : 'bg-[#181822] text-zinc-300 hover:text-white border border-zinc-800'
+                    }`}
+                  >
+                    <span>{h.tag}</span>
+                    <span className="text-[10px] text-pink-200 font-normal">{h.growth24h}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Surging Audio Velocity Radar */}
+          <div className="rounded-3xl border border-zinc-800 bg-[#131318] p-6 space-y-4 shadow-xl">
+            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+              <div className="flex items-center gap-2 text-[#ff2d78] font-bold text-sm">
+                <Music className="h-4 w-4" />
+                <span>Surging Reels Audio Tracks (Explore Multipliers)</span>
+              </div>
+              <span className="text-xs font-mono text-emerald-400">Audio API Live</span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {trendingData?.trendingSounds?.map((snd) => (
+                <div
+                  key={snd.id}
+                  className="p-4 rounded-2xl bg-[#181822] border border-zinc-800 hover:border-pink-300/40 transition space-y-2"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-200 text-[10px] font-mono font-bold border border-pink-300/30">
+                      {snd.category}
+                    </span>
+                    <span className="text-[11px] font-mono font-bold text-emerald-400">{snd.velocity24h}</span>
+                  </div>
+                  <p className="text-xs font-bold text-white truncate">{snd.title}</p>
+                  <p className="text-[10px] text-zinc-400 truncate">{snd.artist}</p>
+                  <div className="pt-2 border-t border-zinc-800 flex items-center justify-between text-[11px] font-mono">
+                    <span className="text-zinc-400">{snd.remixCount.toLocaleString()} remixes</span>
+                    <button
+                      onClick={() => {
+                        router.push(`/publishing?audio=${encodeURIComponent(snd.title)}`);
+                        toast.success(`Selected "${snd.title}" for Publishing Studio`);
+                      }}
+                      className="text-pink-300 hover:text-white font-bold cursor-pointer"
+                    >
+                      Use Sound &rarr;
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Top Viral Reels with Llama 3 Hook Deconstruction */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+              <div className="flex items-center gap-2">
+                <Flame className="h-5 w-5 text-[#ff2d78]" />
+                <h2 className="text-lg font-black text-[#ff2d78]">
+                  Deconstructed Top Viral Reels under {trendingData?.hashtag || '#tarotreading'}
+                </h2>
+              </div>
+              <span className="text-xs font-mono text-zinc-400">Llama 3 70B Hook Extraction</span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {trendingData?.viralReels?.map((reel) => (
+                <div
+                  key={reel.id}
+                  className="rounded-3xl border border-zinc-800 bg-[#14141a] p-6 space-y-5 shadow-2xl flex flex-col justify-between hover:border-pink-400/30 transition"
+                >
+                  <div className="space-y-4">
+                    {/* Header metrics */}
+                    <div className="flex items-center justify-between text-xs font-mono">
+                      <span className="px-2.5 py-1 rounded-xl bg-pink-500/15 text-pink-200 border border-pink-300/30 font-bold">
+                        Trend Score: {reel.trendScore}/100
+                      </span>
+                      <span className="text-zinc-400">{reel.postedAt}</span>
+                    </div>
+
+                    {/* Reel Preview Stats */}
+                    <div className="p-4 rounded-2xl bg-[#181822] border border-zinc-800 space-y-2 font-mono text-xs">
+                      <div className="flex justify-between">
+                        <span className="text-zinc-400">Est. Views:</span>
+                        <strong className="text-white">{reel.viewsEstimated.toLocaleString()}</strong>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-zinc-400">Likes / Shares:</span>
+                        <span className="text-pink-300 font-bold">
+                          {reel.likeCount.toLocaleString()} / {reel.shares.toLocaleString()}
+                        </span>
+                      </div>
+                      <div className="flex justify-between truncate">
+                        <span className="text-zinc-400">Audio:</span>
+                        <span className="text-zinc-300 truncate max-w-[180px]">{reel.audioTitle}</span>
+                      </div>
+                    </div>
+
+                    {/* Original Caption preview */}
+                    <p className="text-xs text-zinc-300 line-clamp-2 italic">
+                      &quot;{reel.caption}&quot;
+                    </p>
+
+                    {/* Llama 3 AI Deconstructed Hook */}
+                    <div className="p-4 rounded-2xl bg-gradient-to-br from-pink-950/20 to-[#181822] border border-pink-500/30 space-y-2.5">
+                      <div className="flex items-center gap-1.5 text-xs font-bold text-pink-300">
+                        <Sparkles className="h-3.5 w-3.5 text-[#ff2d78]" />
+                        <span>AI Deconstructed Hook Blueprint</span>
+                      </div>
+                      <div className="text-[11px] space-y-1 font-mono">
+                        <p className="text-white">
+                          <strong className="text-pink-200">Pattern:</strong> {reel.aiAnalysis.hookPattern}
+                        </p>
+                        <p className="text-zinc-300">
+                          <strong className="text-pink-200">Trigger:</strong> {reel.aiAnalysis.psychologicalTrigger}
+                        </p>
+                        <p className="text-emerald-400 font-bold">
+                          {reel.aiAnalysis.estimatedHold3s}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Spintax Ready-to-Publish Box */}
+                    <div className="p-3 rounded-xl bg-[#0e0e12] border border-zinc-800 text-[11px] font-mono text-zinc-300 line-clamp-3">
+                      <span className="text-pink-300 font-bold block mb-1">Generated Spintax:</span>
+                      {reel.aiAnalysis.readySpintax}
+                    </div>
+                  </div>
+
+                  {/* 1-Click Draft to Publisher Button */}
+                  <button
+                    onClick={() => handleDraftWithTrend(reel)}
+                    className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-pink-600 to-[#ff2d78] hover:from-pink-500 hover:to-rose-500 p-3.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(255,45,120,0.4)] transition active:scale-95 cursor-pointer"
+                  >
+                    <Flame className="h-4 w-4" />
+                    <span>Draft Reel with this Trend</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* TAB 1: INSTAGRAM CREATOR RADAR & AUDIO VIRALITY */}
       {activeTab === 'instagram' && (

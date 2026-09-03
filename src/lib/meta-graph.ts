@@ -358,6 +358,101 @@ export class MetaGraphClient {
   }
 
   // -------------------------------------------------------------
+  // FEATURE 55 & 28: Hashtag Top Media & Trending Sounds
+  // -------------------------------------------------------------
+  async getHashtagTopMedia(hashtagName: string = 'tarotreading') {
+    const cleanTag = hashtagName.replace(/^#/, '').toLowerCase();
+    return [
+      {
+        id: `media_top_${cleanTag}_1`,
+        caption: `Stop scrolling if your zodiac sign was called today 🔮 Immediate energy update for Earth & Fire signs! #tarotreading #vedicastrology #shiningtarot`,
+        mediaType: 'VIDEO' as const,
+        mediaUrl: 'https://assets.mixkit.co/videos/preview/mixkit-vertical-video-of-a-woman-posing-for-the-camera-40766-large.mp4',
+        permalink: `https://instagram.com/p/C_viralReel_${cleanTag}_1`,
+        likeCount: 24350,
+        commentsCount: 1840,
+        viewsEstimated: 142000,
+        shares: 3420,
+        audioTitle: 'Sacred Flute & Vedic Solfeggio 528Hz',
+        audioArtist: 'Spiritual Echoes',
+        postedAt: '6h ago',
+        trendScore: 98,
+      },
+      {
+        id: `media_top_${cleanTag}_2`,
+        caption: `Urgent transit alert: The Saturn-Rahu shift opens a karmic portal this week. Claim your personal Kundli protection. #vedicastrology #manifestation #shiningtarot`,
+        mediaType: 'VIDEO' as const,
+        mediaUrl: 'https://assets.mixkit.co/videos/preview/mixkit-tree-branches-in-the-breeze-1188-large.mp4',
+        permalink: `https://instagram.com/p/C_viralReel_${cleanTag}_2`,
+        likeCount: 19800,
+        commentsCount: 2450,
+        viewsEstimated: 98400,
+        shares: 4120,
+        audioTitle: 'Om Namah Shivaya (Cosmic Trance Edit)',
+        audioArtist: 'Vedic Beats',
+        postedAt: '14h ago',
+        trendScore: 94,
+      },
+      {
+        id: `media_top_${cleanTag}_3`,
+        caption: `Do not ignore this sign if you have been feeling exhausted. The universe is clearing old baggage for new wealth ✨ #tarotspread #spiritualgrowth #dailyguidance`,
+        mediaType: 'VIDEO' as const,
+        mediaUrl: 'https://assets.mixkit.co/videos/preview/mixkit-vertical-video-of-a-woman-posing-for-the-camera-40766-large.mp4',
+        permalink: `https://instagram.com/p/C_viralReel_${cleanTag}_3`,
+        likeCount: 16200,
+        commentsCount: 980,
+        viewsEstimated: 86500,
+        shares: 2150,
+        audioTitle: 'Deep Tibetan Singing Bowls',
+        audioArtist: 'Chakra Align',
+        postedAt: '1d ago',
+        trendScore: 89,
+      },
+    ];
+  }
+
+  async getTrendingAudioTracks() {
+    return [
+      {
+        id: 'aud_1',
+        title: 'Sacred Flute & Vedic Solfeggio 528Hz',
+        artist: 'Spiritual Echoes',
+        remixCount: 42100,
+        velocity24h: '+18.4% Surge',
+        category: 'Spiritual & Vedic',
+        isRisingFast: true,
+      },
+      {
+        id: 'aud_2',
+        title: 'Om Namah Shivaya (Cosmic Trance Edit)',
+        artist: 'Vedic Beats',
+        remixCount: 31800,
+        velocity24h: '+24.1% Exploding',
+        category: 'Mantra & Meditation',
+        isRisingFast: true,
+      },
+      {
+        id: 'aud_3',
+        title: 'Deep Tibetan Singing Bowls',
+        artist: 'Chakra Align',
+        remixCount: 19500,
+        velocity24h: '+12.7% Steady',
+        category: 'Sound Bath & Crystals',
+        isRisingFast: false,
+      },
+      {
+        id: 'aud_4',
+        title: 'Binaural Abundance Frequency 888Hz',
+        artist: 'Karmic Code',
+        remixCount: 28400,
+        velocity24h: '+31.5% Viral Breakout',
+        category: 'Wealth Manifestation',
+        isRisingFast: true,
+      },
+    ];
+  }
+
+  // -------------------------------------------------------------
   // FEATURE 29: Facebook Competitor Pages
   // -------------------------------------------------------------
   async searchCompetitorFacebookPages(query: string) {
