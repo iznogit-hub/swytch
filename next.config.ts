@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   // 1. Disable Strict Mode to prevent double-firing auth in dev
   reactStrictMode: false,
 
+  // 2. Prevent 308 redirects on trailing slashes for webhooks
+  skipTrailingSlashRedirect: true,
+
   // 2. Allow ALL image domains (Fixes image loading errors)
   images: {
     remotePatterns: [

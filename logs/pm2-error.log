@@ -83,3 +83,17 @@
 2026-09-03 19:40:05 +05:30: }
 2026-09-03 19:40:05 +05:30: 
 2026-09-03 19:40:05 +05:30: Node.js v24.18.0
+2026-09-03 20:17:32 +05:30: 
+2026-09-03 20:17:32 +05:30: node:internal/modules/run_main:107
+2026-09-03 20:17:32 +05:30:     triggerUncaughtException(
+2026-09-03 20:17:32 +05:30:     ^
+2026-09-03 20:17:32 +05:30: Error: tsx must be loaded with --import instead of --loader
+2026-09-03 20:17:32 +05:30: The --loader flag was deprecated in Node v20.6.0 and v18.19.0
+2026-09-03 20:17:32 +05:30:     at file:///C:/Users/izno.DESKTOP-E9LV81P/Documents/GitHub/portal-z/node_modules/tsx/dist/register-SoqaU4rg.mjs:1:1117
+2026-09-03 20:17:32 +05:30:     at AsyncLoaderHooksOnLoaderHookWorker.addCustomLoader (node:internal/modules/esm/hooks:212:24)
+2026-09-03 20:17:32 +05:30:     at AsyncLoaderHooksOnLoaderHookWorker.register (node:internal/modules/esm/hooks:186:16)
+2026-09-03 20:17:32 +05:30:     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+2026-09-03 20:17:32 +05:30:     at async initializeAsyncLoaderHooksOnLoaderHookWorker (node:internal/modules/esm/worker:76:5)
+2026-09-03 20:17:32 +05:30:     at async customizedModuleWorker (node:internal/modules/esm/worker:161:24)
+2026-09-03 20:17:32 +05:30: 
+2026-09-03 20:17:32 +05:30: Node.js v24.18.0
