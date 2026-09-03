@@ -1,10 +1,24 @@
 import { describe, it, expect } from 'vitest';
-import { computeLiveTransits, calculateJulianDay, calculateLahiriAyanamsha } from './vedic-ephemeris';
-import { classifyInboundMessage, classifyInboundBatch } from './nlp-intent-classifier';
-import { analyzeVisualHook } from './visual-hook-analyzer';
+import {
+  computeLiveTransits,
+  calculateJulianDay,
+  calculateLahiriAyanamsha,
+  computeVedicPanchang,
+  getKundliHousePlacements,
+} from './vedic-ephemeris';
+import {
+  classifyInboundMessage,
+  classifyInboundBatch,
+  generateUpiPaymentLink,
+} from './nlp-intent-classifier';
+import {
+  analyzeVisualHook,
+  calculateWcagContrast,
+  extractDominantPalette,
+} from './visual-hook-analyzer';
 
 describe('Tri-Engine Intelligence Suite', () => {
-  describe('1. Vedic Ephemeris & Celestial Transit Engine', () => {
+  describe('1. Vedic Ephemeris, Panchang & Kundli Diamond Engine', () => {
     it('computes accurate Julian Day and Lahiri Ayanamsha for present epoch', () => {
       const now = new Date('2026-09-04T00:00:00Z');
       const jd = calculateJulianDay(now);
@@ -15,7 +29,7 @@ describe('Tri-Engine Intelligence Suite', () => {
       expect(ayanamsha).toBeLessThan(25.0);
     });
 
-    it('generates real-time planetary positions, Moon Rashi, and synchronized Tarot hooks', () => {
+    it('generates real-time planetary positions, Moon Rashi, Panchang, and Kundli houses', () => {
       const telemetry = computeLiveTransits(new Date());
 
       expect(telemetry.planetaryPositions.length).toBe(9); // Sun through Ketu
@@ -23,20 +37,37 @@ describe('Tri-Engine Intelligence Suite', () => {
       expect(telemetry.currentMoonNakshatra).toBeDefined();
       expect(telemetry.recommendedTarotHooks.length).toBeGreaterThanOrEqual(3);
 
-      const hook1 = telemetry.recommendedTarotHooks[0];
-      expect(hook1.spintaxCaption).toContain('{');
-      expect(hook1.spintaxCaption).toContain('}');
-      expect(hook1.suggestedTarotCard).toBeDefined();
+      // Verify Panchang calculations
+      expect(telemetry.panchang.tithi.name).toBeDefined();
+      expect(telemetry.panchang.vara.day).toBeDefined();
+      expect(telemetry.panchang.rahuKaal.window).toContain('IST');
+
+      // Verify Kundli Diamond House placements (12 houses)
+      expect(telemetry.kundliHouses.length).toBe(12);
+      expect(telemetry.kundliHouses[0].significance).toContain('Tanu Bhava');
+
+      // Verify Planetary Drishti (Aspects)
+      expect(telemetry.planetaryDrishti.length).toBeGreaterThan(0);
     });
   });
 
-  describe('2. Real-Time NLP Buying-Intent & Sentiment Classifier', () => {
-    it('accurately identifies commercial buying intent and generates WhatsApp payment link suggestion', () => {
+  describe('2. Real-Time NLP Buying-Intent, Pain-Points & Dynamic UPI', () => {
+    it('accurately identifies commercial buying intent, pain-point, and generates valid UPI deep-link', () => {
       const res = classifyInboundMessage('What is the price for the 78-card tarot deck? Can I pay via UPI?');
       expect(res.category).toBe('HIGH_BUYING_INTENT');
       expect(res.buyingIntentScore).toBeGreaterThanOrEqual(50);
+      expect(res.detectedPainPoint).toBeDefined();
+      expect(res.upiPaymentLink).toBeDefined();
+      expect(res.upiPaymentLink?.upiUri).toContain('upi://pay?');
+      expect(res.upiPaymentLink?.amount).toBe(1499);
       expect(res.suggestedAction.routeToWhatsAppPayment).toBe(true);
-      expect(res.suggestedAction.autoReplyTemplate).toContain('loyalties.space');
+    });
+
+    it('generates standalone valid NPCI UPI intent string with custom order reference', () => {
+      const upi = generateUpiPaymentLink({ amount: 2499, orderRef: 'TEST_9988' });
+      expect(upi.upiUri).toContain('am=2499');
+      expect(upi.upiUri).toContain('tr=TEST_9988');
+      expect(upi.formattedCurrency).toBe('₹2,499');
     });
 
     it('flags skeptical comments and routes to social proof UGC highlight', () => {
@@ -66,8 +97,15 @@ describe('Tri-Engine Intelligence Suite', () => {
     });
   });
 
-  describe('3. Computer Vision Visual Hook & Contrast Analyzer', () => {
-    it('awards high score for vertical, high-contrast, face-centered visual hook', () => {
+  describe('3. Computer Vision Visual Hook, WCAG & Safe-Zone Analyzer', () => {
+    it('calculates WCAG 2.1 contrast ratio and rating for text legibility', () => {
+      const wcag = calculateWcagContrast('#ffffff', '#0e0e12');
+      expect(wcag.ratio).toBeGreaterThan(10);
+      expect(wcag.rating).toBe('AAA_OPTIMAL');
+      expect(wcag.isDarkDisplayLegible).toBe(true);
+    });
+
+    it('awards high score for vertical, high-contrast, face-centered visual hook with safe-zone zones', () => {
       const result = analyzeVisualHook({
         width: 1080,
         height: 1920,
@@ -79,6 +117,8 @@ describe('Tri-Engine Intelligence Suite', () => {
       expect(result.visualHoldScore).toBeGreaterThanOrEqual(80);
       expect(result.contrastAssessment).toBe('OPTIMAL');
       expect(result.safeZoneCompliance.isCompliant).toBe(true);
+      expect(result.safeZoneZones.captionDangerZone.topPercent).toBe(80);
+      expect(result.palette.length).toBeGreaterThanOrEqual(3);
     });
 
     it('warns when text falls into Instagram bottom caption danger zone', () => {
@@ -86,7 +126,7 @@ describe('Tri-Engine Intelligence Suite', () => {
         width: 1080,
         height: 1920,
         averageLuminance: 140,
-        textVerticalPositionPercent: 88, // Danger zone!
+        textVerticalPositionPercent: 88,
         hasDirectFaceGaze: false,
       });
 

@@ -48,6 +48,7 @@ export function PublisherScreen() {
   const [publishStage, setPublishStage] = useState<number>(0); // 0: Idle, 1: Container, 2: Transcoding, 3: Releasing, 4: Live
   const [publishSuccess, setPublishSuccess] = useState<string | null>(null);
   const [quotaRemaining, setQuotaRemaining] = useState(25);
+  const [showSafeZoneOverlay, setShowSafeZoneOverlay] = useState(true);
 
   useEffect(() => {
     fetch('/api/connections?userId=fb_usr_naina_creator')
@@ -657,6 +658,22 @@ export function PublisherScreen() {
 
         {/* Right Column: Live Instagram Reel Preview (5 Cols) */}
         <div className="lg:col-span-5 flex flex-col items-center">
+          <div className="w-full max-w-[340px] mb-3 flex items-center justify-between text-xs font-mono">
+            <span className="text-zinc-400">Preview Inspector</span>
+            <button
+              type="button"
+              onClick={() => setShowSafeZoneOverlay(!showSafeZoneOverlay)}
+              className={`px-2.5 py-1 rounded-xl text-[10px] font-bold transition cursor-pointer flex items-center gap-1.5 ${
+                showSafeZoneOverlay
+                  ? 'bg-pink-600 text-white shadow-[0_0_10px_rgba(255,45,120,0.4)]'
+                  : 'bg-zinc-800 text-zinc-400 hover:text-white'
+              }`}
+            >
+              <Crosshair className="h-3 w-3" />
+              <span>{showSafeZoneOverlay ? 'Safe-Zones Active' : 'Show Safe-Zones'}</span>
+            </button>
+          </div>
+
           <div className="w-full max-w-[340px] rounded-[36px] border-4 border-zinc-800 bg-black p-3 shadow-2xl relative overflow-hidden">
             {/* Phone Speaker & Notch */}
             <div className="absolute top-4 left-1/2 -translate-x-1/2 w-28 h-4 bg-zinc-900 rounded-full z-30" />
@@ -680,6 +697,32 @@ export function PublisherScreen() {
                 >
                   <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/90" />
                 </div>
+              )}
+
+              {/* Interactive Safe-Zone Guides Overlay */}
+              {showSafeZoneOverlay && (
+                <>
+                  <div className="absolute top-0 inset-x-0 h-[12%] bg-red-500/20 border-b border-dashed border-red-400/80 z-20 pointer-events-none flex items-center justify-center">
+                    <span className="text-[9px] font-mono text-red-200 bg-black/70 px-2 py-0.5 rounded shadow">
+                      Top Header Zone (12%)
+                    </span>
+                  </div>
+                  <div className="absolute bottom-0 inset-x-0 h-[22%] bg-red-500/20 border-t border-dashed border-red-400/80 z-20 pointer-events-none flex items-center justify-center">
+                    <span className="text-[9px] font-mono text-red-200 bg-black/70 px-2 py-0.5 rounded shadow">
+                      Caption Danger Zone (22%)
+                    </span>
+                  </div>
+                  <div className="absolute right-0 top-[12%] bottom-[22%] w-[16%] bg-amber-500/20 border-l border-dashed border-amber-400/80 z-20 pointer-events-none flex items-center justify-center">
+                    <span className="text-[8px] font-mono text-amber-200 bg-black/70 px-1 py-0.5 rounded rotate-90 whitespace-nowrap shadow">
+                      Actions (16%)
+                    </span>
+                  </div>
+                  <div className="absolute left-[8%] right-[18%] top-[14%] bottom-[24%] border border-dashed border-emerald-400/70 z-20 pointer-events-none flex items-center justify-center">
+                    <span className="text-[9px] font-mono text-emerald-300 bg-black/80 px-2 py-0.5 rounded border border-emerald-500/30 shadow">
+                      Safe Visual Sweet Spot
+                    </span>
+                  </div>
+                </>
               )}
 
               {/* Reel Header */}
@@ -755,6 +798,29 @@ export function PublisherScreen() {
             </div>
           </div>
           <p className="mt-3 text-xs text-zinc-500 font-mono">Live Instagram Reel Mockup (9:16)</p>
+
+          {/* Color Palette & WCAG 2.1 Legibility Swatches */}
+          <div className="w-full max-w-[340px] mt-4 p-4 rounded-2xl bg-[#14141a] border border-zinc-800 space-y-3 font-mono text-xs shadow-xl">
+            <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
+              <span className="text-zinc-300 font-bold">Dominant Color Palette</span>
+              <span className="text-pink-300 text-[10px] font-bold">
+                WCAG {visualAnalysis.wcagContrast.rating.replace(/_/g, ' ')}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              {visualAnalysis.palette.map((c) => (
+                <div key={c.hex} className="flex-1 p-2 rounded-xl bg-[#181822] border border-zinc-800 text-center space-y-1">
+                  <div className="h-4 w-full rounded-md shadow" style={{ backgroundColor: c.hex }} />
+                  <span className="text-[9px] text-zinc-300 block truncate">{c.hex}</span>
+                  <span className="text-[8px] text-zinc-500 block uppercase truncate">{c.role}</span>
+                </div>
+              ))}
+            </div>
+            <div className="text-[10px] text-zinc-400 flex justify-between pt-1">
+              <span>Dark Display Contrast:</span>
+              <strong className="text-emerald-400">{visualAnalysis.wcagContrast.ratio}:1 Ratio</strong>
+            </div>
+          </div>
         </div>
       </div>
     </div>

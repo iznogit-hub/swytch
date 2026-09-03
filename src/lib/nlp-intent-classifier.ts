@@ -1,7 +1,7 @@
 /**
  * SWYTCH OS - Real-Time NLP Buying-Intent & Sentiment Classifier
  * High-speed classification engine for incoming Instagram, Facebook, and WhatsApp comments & DMs.
- * Segments inbound audience interactions into commercial intent tiers with sub-50ms latency.
+ * Segments inbound audience interactions into commercial intent tiers and generates dynamic UPI links.
  */
 
 export type IntentCategory =
@@ -10,6 +10,17 @@ export type IntentCategory =
   | 'SEEKING_TRANSIT_GUIDANCE'
   | 'GENERAL_APPRECIATION';
 
+export interface UpiLinkDetails {
+  upiUri: string; // e.g. upi://pay?pa=...
+  webPayUrl: string;
+  payeeVpa: string;
+  payeeName: string;
+  amount: number;
+  transactionNote: string;
+  formattedCurrency: string;
+  qrPayload: string;
+}
+
 export interface ClassifiedIntent {
   rawText: string;
   category: IntentCategory;
@@ -17,6 +28,8 @@ export interface ClassifiedIntent {
   sentiment: 'POSITIVE' | 'NEUTRAL' | 'SKEPTICAL' | 'COMMERCIAL';
   urgencyLevel: 'URGENT' | 'HIGH' | 'NORMAL';
   matchedKeywords: string[];
+  detectedPainPoint?: string;
+  upiPaymentLink?: UpiLinkDetails;
   suggestedAction: {
     label: string;
     autoReplyTemplate: string;
@@ -52,7 +65,43 @@ const TRANSIT_GUIDANCE_PATTERNS = [
 ];
 
 /**
- * Classifies a single comment or message
+ * Generates an official NPCI compliant UPI Intent URI and QR code payload
+ */
+export function generateUpiPaymentLink(params: {
+  amount?: number;
+  payeeVpa?: string;
+  payeeName?: string;
+  orderRef?: string;
+  note?: string;
+}): UpiLinkDetails {
+  const {
+    amount = 1499,
+    payeeVpa = 'shiningtarot@upi',
+    payeeName = 'Shining Tarot Studio',
+    orderRef = `ST_${Date.now().toString().slice(-6)}`,
+    note = '78-Card Tarot Deck & Vedic Blueprint',
+  } = params;
+
+  const encodedName = encodeURIComponent(payeeName);
+  const encodedNote = encodeURIComponent(note);
+
+  const upiUri = `upi://pay?pa=${payeeVpa}&pn=${encodedName}&am=${amount}&tr=${orderRef}&tn=${encodedNote}&cu=INR`;
+  const webPayUrl = `https://loyalties.space/vip/amber?orderRef=${orderRef}&amount=${amount}`;
+
+  return {
+    upiUri,
+    webPayUrl,
+    payeeVpa,
+    payeeName,
+    amount,
+    transactionNote: note,
+    formattedCurrency: `₹${amount.toLocaleString('en-IN')}`,
+    qrPayload: upiUri,
+  };
+}
+
+/**
+ * Classifies a single comment or message with deep intent analysis
  */
 export function classifyInboundMessage(text: string): ClassifiedIntent {
   const clean = text.trim();
@@ -90,8 +139,13 @@ export function classifyInboundMessage(text: string): ClassifiedIntent {
 
   buyingScore = Math.min(100, buyingScore);
 
-  // Intent Decision
+  // Intent Decision 1: High Commercial Buying Intent
   if (buyingScore >= 40) {
+    const upiDetails = generateUpiPaymentLink({
+      amount: 1499,
+      note: '78-Card Tarot Deck VIP Order',
+    });
+
     return {
       rawText: clean,
       category: 'HIGH_BUYING_INTENT',
@@ -99,14 +153,17 @@ export function classifyInboundMessage(text: string): ClassifiedIntent {
       sentiment: 'COMMERCIAL',
       urgencyLevel: 'URGENT',
       matchedKeywords,
+      detectedPainPoint: 'Seeking direct purchase link, pricing, or instant checkout verification.',
+      upiPaymentLink: upiDetails,
       suggestedAction: {
-        label: 'Dispatch Instant WhatsApp VIP Link',
-        autoReplyTemplate: `Hey! ✨ Dropping the direct access link to the 78-Card Tarot Deck & VIP booking in your DMs now. You can also claim instantly via WhatsApp: https://loyalties.space/vip/amber`,
+        label: 'Dispatch Instant UPI Deep-Link & WhatsApp Order',
+        autoReplyTemplate: `Hey! ✨ Dropping the direct 1-click access link to the 78-Card Tarot Deck in your DMs now. You can also pay directly via instant UPI (${upiDetails.formattedCurrency}): ${upiDetails.webPayUrl}`,
         routeToWhatsAppPayment: true,
       },
     };
   }
 
+  // Intent Decision 2: Skeptical Question
   if (skepticalScore >= 30) {
     return {
       rawText: clean,
@@ -115,14 +172,16 @@ export function classifyInboundMessage(text: string): ClassifiedIntent {
       sentiment: 'SKEPTICAL',
       urgencyLevel: 'HIGH',
       matchedKeywords,
+      detectedPainPoint: 'Doubt regarding authenticity, accuracy, or delivery reliability.',
       suggestedAction: {
-        label: 'Send Social Proof & UGC Review Video',
+        label: 'Send Social Proof & UGC Review Wall',
         autoReplyTemplate: `Totally fair question! Check our pinned UGC Wall highlight with 450+ verified unboxings and client readings before deciding: https://loyalties.space/ugc`,
         routeToWhatsAppPayment: false,
       },
     };
   }
 
+  // Intent Decision 3: Seeking Transit Guidance
   if (guidanceScore >= 20) {
     return {
       rawText: clean,
@@ -131,6 +190,7 @@ export function classifyInboundMessage(text: string): ClassifiedIntent {
       sentiment: 'NEUTRAL',
       urgencyLevel: 'HIGH',
       matchedKeywords,
+      detectedPainPoint: 'Seeking remedy for a specific planetary transit, zodiac sign, or life dilemma.',
       suggestedAction: {
         label: 'Send Personalized Transit Card Link',
         autoReplyTemplate: `The celestial transit affects this house heavily right now. DM us your exact Moon Sign or DOB to pull your specific remedy card! 🌙`,
@@ -147,6 +207,7 @@ export function classifyInboundMessage(text: string): ClassifiedIntent {
     sentiment: 'POSITIVE',
     urgencyLevel: 'NORMAL',
     matchedKeywords: ['appreciation'],
+    detectedPainPoint: 'Positive alignment or affirmation comment boosting algorithmic velocity.',
     suggestedAction: {
       label: 'Send Algorithmic Engagement Booster',
       autoReplyTemplate: `Claimed! May this positive energy and clarity manifest in your life this week. 🙏✨`,
@@ -176,7 +237,6 @@ export function classifyInboundBatch(messages: string[]): BatchClassificationSum
     }
   }
 
-  // Estimated gross merchandise value (78-Card Tarot Deck: ₹1,499)
   const estValueInr = highIntentCount * 1499;
 
   return {

@@ -49,8 +49,14 @@ import {
   RadarPoint,
   FunnelStage,
 } from '@/lib/data-science-engine';
-import { computeLiveTransits, TransitTelemetry } from '@/lib/vedic-ephemeris';
-import { classifyInboundBatch, BatchClassificationSummary } from '@/lib/nlp-intent-classifier';
+import { computeLiveTransits, TransitTelemetry, KundliHouse } from '@/lib/vedic-ephemeris';
+import {
+  classifyInboundBatch,
+  classifyInboundMessage,
+  ClassifiedIntent,
+  generateUpiPaymentLink,
+  BatchClassificationSummary,
+} from '@/lib/nlp-intent-classifier';
 
 interface SummaryScores {
   healthScore: number;
@@ -309,6 +315,20 @@ export function AnalyticsScreen() {
     const targetUrl = `/publishing?trendingCaption=${encodeURIComponent(hook.spintaxCaption)}`;
     toast.success('Transferring Celestial Transit Hook to Publishing Studio...');
     router.push(targetUrl);
+  };
+
+  const [testComment, setTestComment] = useState('How much for the 78-card tarot deck? Can I pay via UPI?');
+  const [testedResult, setTestedResult] = useState<ClassifiedIntent | null>(() =>
+    classifyInboundMessage('How much for the 78-card tarot deck? Can I pay via UPI?')
+  );
+  const [selectedHouse, setSelectedHouse] = useState<KundliHouse | null>(null);
+
+  const handleTestTriage = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!testComment.trim()) return;
+    const res = classifyInboundMessage(testComment);
+    setTestedResult(res);
+    toast.success(`Classified as ${res.category.replace(/_/g, ' ')} (${res.buyingIntentScore}% Buying Score)`);
   };
 
   const isIgConnected = connections?.instagram?.status === 'CONNECTED';
@@ -806,16 +826,16 @@ export function AnalyticsScreen() {
             </div>
           </div>
 
-          {/* SECTION D: LIVE VEDIC PLANETARY TRANSITS & SYNCHRONIZED TAROT HOOKS */}
+          {/* SECTION D: LIVE VEDIC PLANETARY TRANSITS, PANCHANG & KUNDLI DIAMOND CHART */}
           <div className="rounded-3xl border border-zinc-800 bg-[#14141a] p-6 sm:p-8 space-y-6 shadow-2xl">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-4">
               <div>
                 <h2 className="text-lg font-black text-[#ff2d78] flex items-center gap-2">
                   <Radio className="h-5 w-5" />
-                  Live Vedic Planetary Ephemeris &amp; Synchronized Niche Hooks
+                  Live Vedic Ephemeris, Daily Panchang &amp; 12-House Kundli Radar
                 </h2>
                 <p className="text-xs text-zinc-300 mt-1">
-                  Julian Day astronomical calculation of active sidereal transits, Moon sign, Nakshatras, and retrogrades.
+                  Julian Day astronomical calculation of active sidereal transits, Chandra Kundli, Rahu Kaal, and Drishti aspects.
                 </p>
               </div>
               <div className="flex items-center gap-2 font-mono text-xs">
@@ -828,8 +848,100 @@ export function AnalyticsScreen() {
               </div>
             </div>
 
+            {/* Daily Vedic Panchang & Rahu Kaal Bar */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
+              <div className="p-3.5 rounded-2xl bg-[#181822] border border-zinc-800 space-y-1">
+                <span className="text-[10px] text-zinc-400 block">Tithi &amp; Paksha</span>
+                <strong className="text-white text-sm block">{transitTelemetry.panchang.tithi.name}</strong>
+                <span className="text-[10px] text-pink-300 block">{transitTelemetry.panchang.tithi.paksha} Phase</span>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-[#181822] border border-zinc-800 space-y-1">
+                <span className="text-[10px] text-zinc-400 block">Vara (Day Ruler)</span>
+                <strong className="text-white text-sm block">{transitTelemetry.panchang.vara.day}</strong>
+                <span className="text-[10px] text-emerald-400 block">{transitTelemetry.panchang.vara.rulingPlanet} Energy</span>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-[#181822] border border-zinc-800 space-y-1">
+                <span className="text-[10px] text-zinc-400 block">Yoga &amp; Karana</span>
+                <strong className="text-white text-sm block">{transitTelemetry.panchang.yoga}</strong>
+                <span className="text-[10px] text-zinc-400 block">{transitTelemetry.panchang.karana}</span>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-[#181822] border border-amber-500/30 space-y-1">
+                <span className="text-[10px] text-amber-400 font-bold block">Rahu Kaal Window</span>
+                <strong className="text-white text-sm block">{transitTelemetry.panchang.rahuKaal.window}</strong>
+                <span className="text-[10px] text-zinc-400 block truncate">Avoid New Ad Containers</span>
+              </div>
+            </div>
+
+            {/* 12-House Kundli Diamond Visualizer & House Breakdown */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              {/* Kundli SVG Diamond Chart (5 Cols) */}
+              <div className="lg:col-span-5 p-4 rounded-3xl bg-[#181822] border border-zinc-800 flex flex-col items-center shadow-xl">
+                <span className="text-[11px] font-mono font-bold text-pink-300 mb-2">Chandra Kundli (12-Bhava Diamond)</span>
+                <div className="w-[260px] h-[260px] relative">
+                  <svg viewBox="0 0 260 260" className="w-full h-full overflow-visible">
+                    {/* Outer Square */}
+                    <rect x="10" y="10" width="240" height="240" fill="#14141a" stroke="#ff2d78" strokeWidth="2" />
+                    {/* Main Diagonals */}
+                    <line x1="10" y1="10" x2="250" y2="250" stroke="#3f3f46" strokeWidth="1.5" />
+                    <line x1="250" y1="10" x2="10" y2="250" stroke="#3f3f46" strokeWidth="1.5" />
+                    {/* Inner Diamond (Connects midpoints of outer square) */}
+                    <polygon points="130,10 250,130 130,250 10,130" fill="none" stroke="#ff2d78" strokeWidth="1.8" />
+
+                    {/* House 1 (Top Center Rhombus) */}
+                    <text x="130" y="70" fill="#fbcfe8" fontSize="10" fontWeight="bold" textAnchor="middle">H1</text>
+                    <text x="130" y="90" fill="#ffffff" fontSize="9" textAnchor="middle">
+                      {transitTelemetry.kundliHouses[0]?.occupants.join(', ') || 'Empty'}
+                    </text>
+
+                    {/* House 4 (Right Rhombus) */}
+                    <text x="190" y="130" fill="#fbcfe8" fontSize="10" fontWeight="bold" textAnchor="middle">H4</text>
+                    <text x="190" y="145" fill="#ffffff" fontSize="9" textAnchor="middle">
+                      {transitTelemetry.kundliHouses[3]?.occupants.join(', ') || 'Empty'}
+                    </text>
+
+                    {/* House 7 (Bottom Center Rhombus) */}
+                    <text x="130" y="190" fill="#fbcfe8" fontSize="10" fontWeight="bold" textAnchor="middle">H7</text>
+                    <text x="130" y="205" fill="#ffffff" fontSize="9" textAnchor="middle">
+                      {transitTelemetry.kundliHouses[6]?.occupants.join(', ') || 'Empty'}
+                    </text>
+
+                    {/* House 10 (Left Rhombus) */}
+                    <text x="70" y="130" fill="#fbcfe8" fontSize="10" fontWeight="bold" textAnchor="middle">H10</text>
+                    <text x="70" y="145" fill="#ffffff" fontSize="9" textAnchor="middle">
+                      {transitTelemetry.kundliHouses[9]?.occupants.join(', ') || 'Empty'}
+                    </text>
+                  </svg>
+                </div>
+                <span className="text-[10px] font-mono text-zinc-500 mt-2">Vedic Chandra Lagna Geometry</span>
+              </div>
+
+              {/* 12-House Placements Table (7 Cols) */}
+              <div className="lg:col-span-7 space-y-2 max-h-[300px] overflow-y-auto pr-1">
+                {transitTelemetry.kundliHouses.map((h) => (
+                  <div
+                    key={h.houseNumber}
+                    onClick={() => setSelectedHouse(h)}
+                    className="p-2.5 rounded-xl bg-[#181822] border border-zinc-800 hover:border-pink-400/40 transition cursor-pointer flex items-center justify-between text-xs font-mono"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="h-5 w-5 rounded bg-pink-500/15 text-pink-300 font-bold flex items-center justify-center text-[10px]">
+                        H{h.houseNumber}
+                      </span>
+                      <strong className="text-white">{h.sign} ({h.signSanskrit})</strong>
+                      <span className="text-[10px] text-zinc-400 truncate max-w-[200px]">{h.significance}</span>
+                    </div>
+                    <div className="text-right">
+                      <span className={h.occupants.length > 0 ? 'text-pink-300 font-bold' : 'text-zinc-500'}>
+                        {h.occupants.length > 0 ? h.occupants.join(', ') : 'None'}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             {/* Recommended Transit Hook Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
               {transitTelemetry.recommendedTarotHooks.map((hook) => (
                 <div
                   key={hook.id}
@@ -867,10 +979,10 @@ export function AnalyticsScreen() {
               <div>
                 <h2 className="text-lg font-black text-[#ff2d78] flex items-center gap-2">
                   <Sparkles className="h-5 w-5" />
-                  Real-Time NLP Inbound Intent &amp; Commercial Classification Matrix
+                  Real-Time NLP Inbound Intent &amp; Commercial Lead Desk
                 </h2>
                 <p className="text-xs text-zinc-300 mt-1">
-                  Sub-50ms NLP triage of inbound Instagram, Facebook, and WhatsApp comments into commercial intent tiers.
+                  Sub-50ms NLP triage of inbound Instagram, Facebook, and WhatsApp comments with automated UPI deep-links.
                 </p>
               </div>
               <div className="flex items-center gap-2 font-mono text-xs">
@@ -882,6 +994,77 @@ export function AnalyticsScreen() {
                 </span>
               </div>
             </div>
+
+            {/* Interactive Live Triage Input Console */}
+            <form onSubmit={handleTestTriage} className="p-4 rounded-2xl bg-[#181822] border border-zinc-800 space-y-3">
+              <label className="text-xs font-bold text-zinc-300 uppercase tracking-wider font-mono flex items-center justify-between">
+                <span>Interactive Live Comment Intent Tester:</span>
+                <span className="text-[10px] text-pink-300">Live NLP Engine</span>
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={testComment}
+                  onChange={(e) => setTestComment(e.target.value)}
+                  placeholder="Paste any incoming Instagram or Facebook comment here..."
+                  className="flex-1 rounded-xl bg-[#0e0e12] border border-zinc-800 px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-pink-500 font-mono"
+                />
+                <button
+                  type="submit"
+                  className="px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-xs font-bold text-white transition active:scale-95 cursor-pointer shadow-[0_0_15px_rgba(255,45,120,0.3)] shrink-0"
+                >
+                  Triage Intent
+                </button>
+              </div>
+
+              {/* Tested Result Card */}
+              {testedResult && (
+                <div className="p-4 rounded-xl bg-[#0e0e12] border border-pink-500/30 space-y-3 mt-2 animate-in fade-in">
+                  <div className="flex items-center justify-between text-xs font-mono">
+                    <span className="px-2.5 py-1 rounded-lg bg-pink-500/20 text-pink-200 border border-pink-300/30 font-bold">
+                      {testedResult.category.replace(/_/g, ' ')}
+                    </span>
+                    <span className="text-emerald-400 font-bold">
+                      Buying Score: {testedResult.buyingIntentScore}/100
+                    </span>
+                  </div>
+
+                  {testedResult.detectedPainPoint && (
+                    <p className="text-[11px] text-zinc-300 font-mono">
+                      <strong className="text-pink-300">Detected Intent:</strong> {testedResult.detectedPainPoint}
+                    </p>
+                  )}
+
+                  {/* Dynamic UPI Payment Deep-Link if commercial */}
+                  {testedResult.upiPaymentLink && (
+                    <div className="p-3 rounded-xl bg-[#14141a] border border-emerald-500/30 flex items-center justify-between gap-3 text-xs font-mono">
+                      <div>
+                        <span className="text-emerald-400 font-bold block">NPCI UPI Intent Ready ({testedResult.upiPaymentLink.formattedCurrency})</span>
+                        <span className="text-[10px] text-zinc-400 truncate block max-w-[280px]">
+                          {testedResult.upiPaymentLink.upiUri}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard.writeText(testedResult.upiPaymentLink!.upiUri);
+                          toast.success('Copied UPI Intent Link to Clipboard!');
+                        }}
+                        className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition active:scale-95 cursor-pointer shrink-0"
+                      >
+                        Copy UPI Link
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Auto-Reply Suggestion */}
+                  <div className="p-2.5 rounded-lg bg-[#14141a] border border-zinc-800 text-[11px] font-mono text-zinc-300 space-y-1">
+                    <span className="text-pink-300 font-bold block">Generated Auto-DM Response:</span>
+                    <p className="italic text-zinc-200">&quot;{testedResult.suggestedAction.autoReplyTemplate}&quot;</p>
+                  </div>
+                </div>
+              )}
+            </form>
 
             {/* Intent Tiers Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
@@ -904,36 +1087,6 @@ export function AnalyticsScreen() {
                 <span className="text-[10px] text-zinc-400 block">4. Algorithmic Boost</span>
                 <strong className="text-white text-lg">{intentTelemetry.intentDistribution.GENERAL_APPRECIATION}</strong>
                 <span className="text-[10px] text-zinc-500 block">Positive Affirmation Loop</span>
-              </div>
-            </div>
-
-            {/* Classified Inbound Messages Stream */}
-            <div className="space-y-3 pt-2">
-              <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider font-mono">
-                Recent Inbound Triage Stream:
-              </h3>
-              <div className="space-y-2">
-                {intentTelemetry.items.slice(0, 4).map((msg, i) => (
-                  <div
-                    key={i}
-                    className="p-3.5 rounded-2xl bg-[#181822] border border-zinc-800/90 space-y-2 text-xs"
-                  >
-                    <div className="flex items-center justify-between">
-                      <p className="font-medium text-white italic">&quot;{msg.rawText}&quot;</p>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-pink-500/15 text-pink-200 border border-pink-300/30">
-                        {msg.category.replace(/_/g, ' ')}
-                      </span>
-                    </div>
-                    <div className="p-2 rounded-xl bg-[#0e0e12] border border-zinc-800 text-[11px] font-mono text-emerald-400 flex items-center justify-between">
-                      <span><strong>Auto-Action:</strong> {msg.suggestedAction.label}</span>
-                      {msg.suggestedAction.routeToWhatsAppPayment && (
-                        <span className="text-[10px] text-emerald-300 bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-500/20">
-                          Direct WhatsApp UPI Route
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                ))}
               </div>
             </div>
           </div>
