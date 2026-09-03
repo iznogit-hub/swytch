@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
 import crypto from 'crypto';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { storage } from '@/lib/firebase';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,8 +25,9 @@ const EXTENSION_MAP: Record<string, string> = {
 
 /**
  * POST /api/upload
- * Accepts multipart/form-data upload, stages on disk at public/uploads/reels/,
+ * Accepts multipart/form-data upload, streams directly to Firebase Storage under reels/,
  * and returns a public URL suitable for Meta Graph API container ingestion.
+ * Compatible with Vercel serverless functions (zero local filesystem dependencies).
  */
 export async function POST(req: NextRequest) {
   try {
@@ -61,40 +62,43 @@ export async function POST(req: NextRequest) {
     const ext = EXTENSION_MAP[mimeType] || file.name.split('.').pop() || 'mp4';
     const uniqueSuffix = `${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
     const filename = `reel-${uniqueSuffix}.${ext}`;
+    const storagePath = `reels/${filename}`;
 
-    // 4. Ensure destination directory exists
-    const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'reels');
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
-    }
-
-    // 5. Write file buffer to disk
-    const targetPath = path.join(uploadDir, filename);
+    // 4. Convert file to Uint8Array buffer
     const arrayBuffer = await file.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
-    fs.writeFileSync(targetPath, buffer);
+    const fileBuffer = new Uint8Array(arrayBuffer);
 
-    // 6. Build fully qualified public HTTPS URL
-    const host = req.headers.get('x-forwarded-host') || req.headers.get('host') || 'loyalties.space';
-    const proto = req.headers.get('x-forwarded-proto') || (host.includes('localhost') ? 'http' : 'https');
-    const publicUrl = `${proto}://${host}/uploads/reels/${filename}`;
+    // 5. Stream directly to Firebase Storage
+    const storageRef = ref(storage, storagePath);
+    const metadata = {
+      contentType: mimeType,
+      customMetadata: {
+        originalName: file.name,
+        uploadedAt: new Date().toISOString(),
+        appId: '861417216100392',
+      },
+    };
+
+    const snapshot = await uploadBytes(storageRef, fileBuffer, metadata);
+    const downloadUrl = await getDownloadURL(snapshot.ref);
 
     return NextResponse.json(
       {
         success: true,
-        url: publicUrl,
+        url: downloadUrl,
         filename,
         originalName: file.name,
         size: file.size,
         mimeType,
-        stagedPath: `/uploads/reels/${filename}`,
+        stagedPath: storagePath,
+        provider: 'FIREBASE_STORAGE',
       },
       { status: 201 }
     );
   } catch (err: any) {
-    console.error('[Upload API] Error:', err);
+    console.error('[Upload API - Firebase Storage] Error:', err);
     return NextResponse.json(
-      { error: err.message || 'Internal server error while staging file' },
+      { error: err.message || 'Internal server error while uploading to Firebase Storage' },
       { status: 500 }
     );
   }
@@ -102,17 +106,19 @@ export async function POST(req: NextRequest) {
 
 /**
  * GET /api/upload
- * Health check and directory status
+ * Storage provider health check and configuration status
  */
 export async function GET() {
-  const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'reels');
-  const exists = fs.existsSync(uploadDir);
-  const count = exists ? fs.readdirSync(uploadDir).length : 0;
+  const bucket =
+    process.env.FIREBASE_STORAGE_BUCKET ||
+    process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET ||
+    'bubblepops-39e96.firebasestorage.app';
 
   return NextResponse.json({
     status: 'READY',
-    uploadDirectory: '/uploads/reels',
-    fileCount: count,
+    provider: 'FIREBASE_STORAGE',
+    bucket,
+    storageDirectory: 'reels/',
     maxFileSizeMb: 200,
     allowedFormats: ['mp4', 'mov', 'jpg', 'png', 'webp'],
   });
