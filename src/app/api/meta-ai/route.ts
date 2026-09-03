@@ -3,6 +3,17 @@ import { metaAI } from '@/lib/meta-ai';
 
 export async function POST(req: NextRequest) {
   try {
+    // Enforce live LLAMA_API_KEY configuration - Zero-Mock live cutover
+    if (!process.env.LLAMA_API_KEY || process.env.LLAMA_API_KEY.includes('mock')) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'CRITICAL: LLAMA_API_KEY environment variable is missing or unconfigured. Live Meta AI / Llama 3 generation requires a production API key.',
+        },
+        { status: 500 }
+      );
+    }
+
     const body = await req.json();
 
     // Standalone Webhook Bridge: accepts { sender_id, message } and returns { reply }

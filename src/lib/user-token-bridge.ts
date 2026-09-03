@@ -7,6 +7,7 @@
  * while resolving authenticated sessions through Firebase UID.
  */
 
+import 'dotenv/config';
 import { decryptToken, encryptToken, CURRENT_KEY_VERSION, EncryptedTokenPayload } from './crypto';
 import { firestoreLogs } from './firestore-logs';
 
@@ -45,31 +46,46 @@ export interface UserTokenVaultRecord {
  * Seeded with Amber (Owner) and Naina (Creator) accounts, fully encrypted with AES-256-GCM.
  */
 function createInitialStore(): Record<string, UserTokenVaultRecord> {
-  const isProd = process.env.NODE_ENV === 'production';
   const liveToken = process.env.PAGE_ACCESS_TOKEN || process.env.META_ACCESS_TOKEN || process.env.INSTAGRAM_ACCESS_TOKEN;
 
-  // In production, populate only if live access token is configured; otherwise require database/OAuth storage
-  if (isProd) {
-    const store: Record<string, UserTokenVaultRecord> = {};
-    if (liveToken) {
-      const fbToken = process.env.PAGE_ACCESS_TOKEN || process.env.FACEBOOK_PAGE_TOKEN || liveToken;
-      const waToken = process.env.WHATSAPP_ACCESS_TOKEN || liveToken;
-      const liveVault = {
-        instagram: encryptToken(liveToken, CURRENT_KEY_VERSION),
-        facebook: encryptToken(fbToken, CURRENT_KEY_VERSION),
-        whatsapp: encryptToken(waToken, CURRENT_KEY_VERSION),
-      };
-      store.fb_usr_amber_owner = {
+  // In live or local development with real Meta access token configured, seed live token vault
+  if (liveToken && !liveToken.includes('mock')) {
+    const fbToken = process.env.PAGE_ACCESS_TOKEN || process.env.FACEBOOK_PAGE_TOKEN || liveToken;
+    const waToken = process.env.WHATSAPP_ACCESS_TOKEN || liveToken;
+    const nainaToken = process.env.NAINA_ACCESS_TOKEN || liveToken;
+
+    const amberVault = {
+      instagram: encryptToken(liveToken, CURRENT_KEY_VERSION),
+      facebook: encryptToken(fbToken, CURRENT_KEY_VERSION),
+      whatsapp: encryptToken(waToken, CURRENT_KEY_VERSION),
+    };
+
+    const nainaVault = {
+      instagram: encryptToken(nainaToken, CURRENT_KEY_VERSION),
+      facebook: encryptToken(fbToken, CURRENT_KEY_VERSION),
+      whatsapp: encryptToken(waToken, CURRENT_KEY_VERSION),
+    };
+
+    return {
+      fb_usr_amber_owner: {
         id: 'usr_amber_owner',
         userId: 'usr_amber_owner',
         firebaseUid: 'fb_usr_amber_owner',
         role: 'owner',
-        tokenVault: liveVault,
-        tokens: liveVault,
+        tokenVault: amberVault,
+        tokens: amberVault,
         updatedAt: new Date().toISOString(),
-      };
-    }
-    return store;
+      },
+      fb_usr_naina_creator: {
+        id: 'usr_naina_creator',
+        userId: 'usr_naina_creator',
+        firebaseUid: 'fb_usr_naina_creator',
+        role: 'creator',
+        tokenVault: nainaVault,
+        tokens: nainaVault,
+        updatedAt: new Date().toISOString(),
+      },
+    };
   }
 
   // Non-production (test/dev) deterministic seeded fixture
@@ -119,7 +135,10 @@ export class UserTokenBridgeService {
    * Resolve and decrypt Meta tokens for an authenticated Firebase user
    */
   async getUserTokens(firebaseUid: string): Promise<DecryptedUserTokens> {
-    const record = PRISMA_TOKENS_STORE[firebaseUid];
+    const record =
+      PRISMA_TOKENS_STORE[firebaseUid] ||
+      PRISMA_TOKENS_STORE[`fb_${firebaseUid}`] ||
+      Object.values(PRISMA_TOKENS_STORE).find((r) => r.userId === firebaseUid || r.id === firebaseUid);
 
     if (!record || !record.tokenVault) {
       await firestoreLogs.logTokenVault({

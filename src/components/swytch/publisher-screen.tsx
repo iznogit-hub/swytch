@@ -26,6 +26,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { INITIAL_ACCOUNTS, SWYTCHAccount } from '@/lib/swytch-store';
+import { toast } from 'sonner';
 
 export function PublisherScreen() {
   const [caption, setCaption] = useState(
@@ -33,36 +34,87 @@ export function PublisherScreen() {
   );
   const [videoUrl, setVideoUrl] = useState('https://assets.mixkit.co/videos/preview/mixkit-vertical-video-of-a-woman-posing-for-the-camera-40766-large.mp4');
   const [coverUrl, setCoverUrl] = useState('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80');
-  const [accounts, setAccounts] = useState<SWYTCHAccount[]>(INITIAL_ACCOUNTS);
-  
-  // Account Quick-Toggles
   const [targetAmber, setTargetAmber] = useState(true);
   const [targetNaina, setTargetNaina] = useState(true);
-  const [targetFbPage, setTargetFbPage] = useState(true);
-
-  // Stepper & Publishing Pipeline
+  const [targetFbPage, setTargetFbPage] = useState(false);
+  const [productTag, setProductTag] = useState('78-Card Luxury Tarot Deck');
   const [scheduleOption, setScheduleOption] = useState<'NOW' | 'OPTIMAL' | 'CUSTOM'>('NOW');
   const [customTime, setCustomTime] = useState('2026-09-02T20:17');
   const [publishing, setPublishing] = useState(false);
-  const [publishStage, setPublishStage] = useState<number>(0);
+  const [publishStage, setPublishStage] = useState<number>(0); // 0: Idle, 1: Container, 2: Transcoding, 3: Releasing, 4: Live
   const [publishSuccess, setPublishSuccess] = useState<string | null>(null);
-  const [quotaRemaining, setQuotaRemaining] = useState(23);
+  const [quotaRemaining, setQuotaRemaining] = useState(25);
 
-  // Drag & Drop Media Asset
+  // Drag & Drop Media Asset + Real Staging Upload Pipeline
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
-  const [videoFileMeta, setVideoFileMeta] = useState<{ name: string; size: string } | null>(null);
+  const [videoFileMeta, setVideoFileMeta] = useState<{ name: string; size: string; stagedUrl?: string } | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploadBytes, setUploadBytes] = useState<{ loaded: string; total: string }>({ loaded: '0', total: '0' });
 
   const processVideoFile = (file: File) => {
     const isVideo = file.type.includes('video') || file.name.endsWith('.mp4') || file.name.endsWith('.mov');
     if (!isVideo) {
-      alert('Please upload a valid .mp4 or .mov video file.');
+      toast.error('Please upload a valid .mp4 or .mov video file.');
       return;
     }
+    if (file.size > 200 * 1024 * 1024) {
+      toast.error(`File is ${(file.size / (1024 * 1024)).toFixed(1)}MB. Max limit is 200MB.`);
+      return;
+    }
+
     const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
     setVideoFileMeta({ name: file.name, size: `${sizeMb} MB` });
-    const localUrl = URL.createObjectURL(file);
-    setVideoUrl(localUrl);
+    setUploading(true);
+    setUploadProgress(0);
+    setUploadBytes({ loaded: '0.0 MB', total: `${sizeMb} MB` });
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', '/api/upload');
+
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable) {
+        const percent = Math.round((event.loaded / event.total) * 100);
+        setUploadProgress(percent);
+        const loadedMb = (event.loaded / (1024 * 1024)).toFixed(1);
+        const totalMb = (event.total / (1024 * 1024)).toFixed(1);
+        setUploadBytes({ loaded: `${loadedMb} MB`, total: `${totalMb} MB` });
+      }
+    };
+
+    xhr.onload = () => {
+      setUploading(false);
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          const res = JSON.parse(xhr.responseText);
+          if (res.url) {
+            setVideoUrl(res.url);
+            setVideoFileMeta({ name: file.name, size: `${sizeMb} MB`, stagedUrl: res.url });
+            toast.success('Media staged successfully! Public URL ready for Meta Graph API v23.0.');
+          }
+        } catch {
+          toast.error('Invalid response from staging upload server.');
+        }
+      } else {
+        try {
+          const errRes = JSON.parse(xhr.responseText);
+          toast.error(errRes.error || `Upload failed with status ${xhr.status}`);
+        } catch {
+          toast.error(`Upload failed with status ${xhr.status}`);
+        }
+      }
+    };
+
+    xhr.onerror = () => {
+      setUploading(false);
+      toast.error('Network error while staging video to server.');
+    };
+
+    xhr.send(formData);
   };
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
@@ -257,20 +309,54 @@ export function PublisherScreen() {
                     : 'border-zinc-700 bg-zinc-900/40 hover:border-violet-500/80 hover:bg-zinc-900/60'
                 }`}
               >
-                {videoFileMeta ? (
-                  <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
-                      <FileVideo className="h-5 w-5" />
+                {uploading ? (
+                  <div className="w-full max-w-md py-2 space-y-3">
+                    <div className="flex items-center justify-between text-xs font-mono">
+                      <span className="text-violet-300 font-bold flex items-center gap-2">
+                        <Loader2 className="h-4 w-4 animate-spin text-violet-400" />
+                        Staging Video to CDN...
+                      </span>
+                      <span className="text-violet-400 font-bold">{uploadProgress}%</span>
                     </div>
-                    <div className="text-left">
-                      <p className="text-xs font-bold text-white truncate max-w-[260px]">{videoFileMeta.name}</p>
-                      <p className="text-[10px] text-emerald-400 font-mono">
-                        {videoFileMeta.size} &bull; 1080x1920 (9:16) &bull; Ready for Reel Container
-                      </p>
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-800">
+                      <div
+                        className="h-full bg-gradient-to-r from-violet-600 via-indigo-500 to-emerald-400 transition-all duration-150"
+                        style={{ width: `${uploadProgress}%` }}
+                      />
                     </div>
-                    <span className="text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">
-                      LOADED
-                    </span>
+                    <div className="flex items-center justify-between text-[10px] text-zinc-500 font-mono">
+                      <span>Transferred: {uploadBytes.loaded} / {uploadBytes.total}</span>
+                      <span>Target: public/uploads/reels</span>
+                    </div>
+                  </div>
+                ) : videoFileMeta ? (
+                  <div className="flex items-center justify-between w-full max-w-lg gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="h-10 w-10 shrink-0 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
+                        <FileVideo className="h-5 w-5" />
+                      </div>
+                      <div className="text-left min-w-0">
+                        <p className="text-xs font-bold text-white truncate">{videoFileMeta.name}</p>
+                        <p className="text-[10px] text-emerald-400 font-mono truncate">
+                          {videoFileMeta.size} &bull; 1080x1920 (9:16) &bull; {videoFileMeta.stagedUrl ? 'CDN Staged' : 'Local File'}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="shrink-0 flex items-center gap-2">
+                      <span className="text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded border border-emerald-500/30">
+                        {videoFileMeta.stagedUrl ? '✓ STAGED ON CDN' : 'LOADED'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          fileInputRef.current?.click();
+                        }}
+                        className="text-[10px] font-mono text-zinc-400 hover:text-white px-2 py-1 rounded bg-zinc-800 hover:bg-zinc-700 transition"
+                      >
+                        REPLACE
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <>
@@ -282,7 +368,7 @@ export function PublisherScreen() {
                         Drag &amp; Drop Reel Video or <span className="text-violet-400 underline">Browse Local Files</span>
                       </p>
                       <p className="text-[10px] text-zinc-500 font-mono mt-0.5">
-                        Supports .mp4 &amp; .mov files up to 100MB
+                        Supports .mp4 &amp; .mov files up to 200MB (Auto-staged to CDN for Meta Graph ingestion)
                       </p>
                     </div>
                   </>

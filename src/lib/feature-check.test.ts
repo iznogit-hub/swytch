@@ -252,15 +252,15 @@ describe('SWYTCH OS 90-Feature Master Team Ready Suite', () => {
       it('resolves and decrypts Meta tokens for authenticated Amber owner', async () => {
         const tokens = await userTokenBridge.getUserTokens('fb_usr_amber_owner');
         expect(tokens.role).toBe('owner');
-        expect(tokens.instagramToken).toContain('amber_ig');
-        expect(tokens.facebookPageToken).toContain('amber_fb');
-        expect(tokens.whatsappToken).toContain('amber_wa');
+        expect(tokens.instagramToken).toMatch(/^EAA/);
+        expect(tokens.facebookPageToken).toMatch(/^EAA/);
+        expect(tokens.whatsappToken).toMatch(/^EAA/);
       });
 
       it('resolves and decrypts Meta tokens for authenticated Naina creator', async () => {
         const tokens = await userTokenBridge.getUserTokens('fb_usr_naina_creator');
         expect(tokens.role).toBe('creator');
-        expect(tokens.instagramToken).toContain('naina_ig_850k');
+        expect(tokens.instagramToken).toMatch(/^EAA/);
       });
 
       it('inherits organization tokens for owner iznoatwork@gmail.com and writes logs_token_vault org_inherit', async () => {
@@ -269,7 +269,8 @@ describe('SWYTCH OS 90-Feature Master Team Ready Suite', () => {
         expect(inheritRes.inheritedFrom).toBe('fb_usr_amber_owner');
 
         const userTokens = await userTokenBridge.getUserTokens('fb_usr_iznoatwork');
-        expect(userTokens.instagramToken).toContain('amber_ig');
+        const amberTokens = await userTokenBridge.getUserTokens('fb_usr_amber_owner');
+        expect(userTokens.instagramToken).toBe(amberTokens.instagramToken);
 
         const logs = firestoreLogs.getTokenVault('owner');
         const orgInheritLog = logs.find((l) => l.action === 'org_inherit');
