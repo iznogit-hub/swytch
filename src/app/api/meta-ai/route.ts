@@ -4,6 +4,16 @@ import { metaAI } from '@/lib/meta-ai';
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
+
+    // Standalone Webhook Bridge: accepts { sender_id, message } and returns { reply }
+    if (body.sender_id && body.message) {
+      const reply = await metaAI.metaAIReplyInDM(
+        body.message,
+        body.knowledgeBaseUrl || 'https://shiningtarot.com/faq'
+      );
+      return NextResponse.json({ reply, sender_id: body.sender_id }, { status: 200 });
+    }
+
     const { action, payload } = body;
 
     switch (action) {

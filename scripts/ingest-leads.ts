@@ -118,66 +118,11 @@ export function generateSyntheticBatch(nicheKey = "tattoo", city = "South Delhi"
 
 // --- CLI Runner ---
 async function runCli() {
-  const args = process.argv.slice(2);
-  const dataDir = path.resolve(process.cwd(), "data");
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true });
-  }
-
-  const outputPath = path.join(dataDir, "leads_queue.json");
-  let existingLeads: OutreachLead[] = [];
-
-  if (fs.existsSync(outputPath)) {
-    try {
-      existingLeads = JSON.parse(fs.readFileSync(outputPath, "utf-8"));
-    } catch {
-      existingLeads = [];
-    }
-  }
-
-  console.log(`\n======================================================`);
-  console.log(`🚀 [Loyalties Space] God-Mode Lead Ingestion & Enrichment Engine`);
-  console.log(`======================================================`);
-
-  const isMock = args.includes("--mock") || args.length === 0;
-  const nicheArg = args.find(a => a.startsWith("--niche="))?.split("=")[1] || "tattoo";
-  const cityArg = args.find(a => a.startsWith("--city="))?.split("=")[1] || "South Delhi";
-  const countArg = parseInt(args.find(a => a.startsWith("--count="))?.split("=")[1] || "5", 10);
-
-  let newLeads: OutreachLead[] = [];
-
-  if (isMock) {
-    console.log(`📡 Ingesting & Enriching ${countArg} targets for: [${nicheArg.toUpperCase()}] in [${cityArg}]...`);
-    newLeads = generateSyntheticBatch(nicheArg, cityArg, countArg);
-  } else {
-    const fileArg = args.find(a => a.startsWith("--file="))?.split("=")[1];
-    if (fileArg && fs.existsSync(fileArg)) {
-      const rawData = JSON.parse(fs.readFileSync(fileArg, "utf-8"));
-      console.log(`📂 Ingesting from file: ${fileArg} (${rawData.length} items)...`);
-      newLeads = (Array.isArray(rawData) ? rawData : [rawData]).map(r => transformRawMapsLead(r, nicheArg));
-    }
-  }
-
-  // Merge avoiding phone duplicates
-  const existingPhones = new Set(existingLeads.map(l => l.phone));
-  const addedLeads = newLeads.filter(l => !existingPhones.has(l.phone));
-  const merged = [...existingLeads, ...addedLeads];
-
-  fs.writeFileSync(outputPath, JSON.stringify(merged, null, 2));
-
-  console.log(`✅ Added & enriched ${addedLeads.length} new leads.`);
-  console.log(`📦 Total in queue (${outputPath}): ${merged.length}`);
-  
-  if (addedLeads[0]) {
-    console.log(`\nSample Enriched Lead:`);
-    console.log(`------------------------------------------------------`);
-    console.log(`🏢 Business: ${addedLeads[0].businessName} (${addedLeads[0].phone})`);
-    console.log(`⚡ God-Mode Score: ${addedLeads[0].enrichment?.godModeScore}/100`);
-    console.log(`📢 Meta Ads Running: ${addedLeads[0].enrichment?.isRunningMetaAds ? "YES" : "NO"}`);
-    console.log(`🎯 Leverage Angle: ${addedLeads[0].enrichment?.leverageAngle}`);
-    console.log(`📝 Generated Spintax Draft:\n${addedLeads[0].draftMessage}`);
-    console.log(`------------------------------------------------------\n`);
-  }
+  console.log('====================================================================');
+  console.log('ℹ️  [SWYTCH OS]: Lead Ingestion CLI Deactivated');
+  console.log('   Reason: Meta Developer Mode / Unverified App Constraints');
+  console.log('   Active Core: Scheduled Publishing, Algo-Matrix, Token Vault');
+  console.log('====================================================================');
 }
 
 if (require.main === module) {

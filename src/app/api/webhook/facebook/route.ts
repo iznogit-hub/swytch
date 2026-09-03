@@ -49,6 +49,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ status: 'DUPLICATE_SKIPPED', messageId }, { status: 200 });
     }
 
+    // DEVELOPER MODE STABILIZATION GUARD:
+    // Avoid outbound Graph API dispatch to external users without page_messaging approval.
     const queued = webhookFortress.enqueue('facebook', messageId, payload);
     return NextResponse.json({ status: 'QUEUED', queueId: queued.id }, { status: 200 });
   } catch (error: any) {

@@ -604,7 +604,7 @@ export const FEATURE_CHECKLIST: FeatureCheckItem[] = [
   {
     id: 29,
     name: 'Page Public Content & Metadata Access',
-    route: '/analytics/competitors-fb',
+    route: '/analytics/algo-matrix',
     batch: 'Batch 2: Facebook & Live (29-40)',
     group: 'GROUP B: FACEBOOK & GROUPS',
     description: 'Inspect 100+ public Tarot & Astrology Facebook Pages (fan_count, engagement rate, top posts) without scraping.',
@@ -921,7 +921,7 @@ export const FEATURE_CHECKLIST: FeatureCheckItem[] = [
   {
     id: 44,
     name: 'WhatsApp Commerce, Orders & India UPI Payments',
-    route: '/whatsapp/shop',
+    route: '/whatsapp/calls',
     batch: 'Batch 3: WhatsApp Revenue (41-47)',
     group: 'GROUP E: SHOPPABLE & COMMERCE',
     description: 'Native Product Catalog, SPM/MPM interactive messages, order webhooks, India UPI payments & PDF auto-delivery.',
@@ -963,7 +963,7 @@ export const FEATURE_CHECKLIST: FeatureCheckItem[] = [
   {
     id: 46,
     name: 'WhatsApp Flows (Native In-Chat Forms)',
-    route: '/whatsapp/flows',
+    route: '/whatsapp/groups',
     batch: 'Batch 3: WhatsApp Revenue (41-47)',
     group: 'GROUP C: WHATSAPP',
     description: 'POST /{waba-id}/flows JSON schema (date picker, time picker, location dropdown) with webhook Nakshatra calculation.',
@@ -1270,7 +1270,7 @@ export const FEATURE_CHECKLIST: FeatureCheckItem[] = [
   {
     id: 60,
     name: 'meta_ai_birth_extractor (Hinglish Parser)',
-    route: '/whatsapp/flows',
+    route: '/whatsapp/groups',
     batch: 'Batch 5: Meta AI Brain (56-62)',
     group: 'GROUP G: META AI BRAIN',
     description: 'Extracts exact Date of Birth, Time, and Location even from unstructured Hinglish conversational typos (e.g. "Mere bete ka 5am birth").',
@@ -1290,7 +1290,7 @@ export const FEATURE_CHECKLIST: FeatureCheckItem[] = [
   {
     id: 61,
     name: 'meta_ai_panchang_reader (Vedic Nakshatra Engine)',
-    route: '/whatsapp/flows',
+    route: '/whatsapp/groups',
     batch: 'Batch 5: Meta AI Brain (56-62)',
     group: 'GROUP G: META AI BRAIN',
     description: 'Generates personalized spiritual readings, planetary rulerships, auspicious Muhurat, and color remedies based on parsed Nakshatra.',

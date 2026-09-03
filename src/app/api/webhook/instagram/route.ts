@@ -117,6 +117,11 @@ export async function POST(request: NextRequest) {
     let enqueuedCount = 0;
     let duplicateCount = 0;
 
+    // DEVELOPER MODE STABILIZATION GUARD:
+    // In Developer Mode / Unverified status, outbound direct messages to external
+    // non-tester users are blocked by Meta with OAuth (#200) permissions errors.
+    // Webhook Fortress strictly ingests events into the local queue for auditing
+    // and telemetry, avoiding any premature outbound Graph API direct messaging calls.
     for (const event of events) {
       if (webhookFortress.isDuplicate(event.messageId)) {
         duplicateCount++;

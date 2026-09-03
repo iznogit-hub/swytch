@@ -3,7 +3,7 @@ import { userTokenBridge } from '../src/lib/user-token-bridge';
 import { webhookFortress } from '../src/lib/webhook-fortress';
 import { firestoreLogs } from '../src/lib/firestore-logs';
 import { proxy } from '../src/proxy';
-import { WorkerClusterManager } from './worker-cluster';
+import { WORKER_NODE } from './worker-cluster';
 import { GET as connectionsGET } from '../src/app/api/connections/route';
 import { GET as publishScheduledGET } from '../src/app/api/cron/publish-scheduled/route';
 import { GET as instagramWebhookGET } from '../src/app/api/webhook/instagram/route';

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import {
   BarChart3,
   TrendingUp,
@@ -15,21 +16,11 @@ import {
   Sparkles,
   Calendar,
   Flame,
+  Zap,
+  ArrowRight,
 } from 'lucide-react';
 
 export function AnalyticsScreen() {
-  const [competitorInput, setCompetitorInput] = useState('tarotreadings_daily');
-  const [competitorData, setCompetitorData] = useState({
-    username: 'tarotreadings_daily',
-    followers: '142.8k',
-    growth: '+6.4%',
-    avgLikes: '3.84k',
-    avgSaves: '920',
-    recentPosts: [
-      { caption: 'Daily Tarot Pick a Card: Wealth & Career in 2026', likes: '4.1k', comments: '345' },
-      { caption: '78-Card Rider-Waite luxury deck reading #tarot', likes: '3.2k', comments: '218' },
-    ],
-  });
   const [hashtagInput, setHashtagInput] = useState('tarotreading');
   const [hashtags, setHashtags] = useState([
     { name: '#tarotreading', posts: '124.5k', engRate: '6.8%' },
@@ -44,22 +35,6 @@ export function AnalyticsScreen() {
     setTimeout(() => {
       setIsRefreshing(false);
     }, 700);
-  };
-
-  const handleCompetitorSearch = () => {
-    if (competitorInput.trim()) {
-      setCompetitorData({
-        username: competitorInput.replace('@', ''),
-        followers: `${(Math.random() * 100 + 20).toFixed(1)}k`,
-        growth: `+${(Math.random() * 5 + 1).toFixed(1)}%`,
-        avgLikes: `${(Math.random() * 2 + 0.8).toFixed(1)}k`,
-        avgSaves: `${Math.floor(Math.random() * 400 + 100)}`,
-        recentPosts: [
-          { caption: `New breakdown for @${competitorInput.replace('@', '')}`, likes: '1.9k', comments: '112' },
-          { caption: 'Organic reach playbook test', likes: '1.4k', comments: '87' },
-        ],
-      });
-    }
   };
 
   const handleHashtagSearch = () => {
@@ -315,53 +290,42 @@ export function AnalyticsScreen() {
             </div>
           </div>
 
-          {/* Competitor Discovery & Hashtags */}
+          {/* Algo-Matrix & Hashtag Intelligence */}
           <div className="rounded-2xl border border-zinc-800 bg-[#111115] p-5 shadow-xl space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                <Search className="h-4 w-4 text-violet-400" />
-                Competitor & Hashtag Intelligence
+                <Zap className="h-4 w-4 text-violet-400" />
+                Algo-Matrix Intelligence Cockpit
               </h2>
-              <span className="text-[10px] text-zinc-500 font-mono">business_discovery</span>
+              <span className="text-[10px] text-zinc-500 font-mono">Dev Mode Verified</span>
             </div>
 
-            {/* Competitor Search */}
-            <div className="space-y-2">
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  value={competitorInput}
-                  onChange={(e) => setCompetitorInput(e.target.value)}
-                  placeholder="Competitor username (e.g. competitorA)..."
-                  className="flex-1 rounded-lg bg-zinc-900 border border-zinc-800 py-1.5 px-3 text-xs text-zinc-200 focus:border-violet-500 focus:outline-none"
-                />
-                <button
-                  onClick={handleCompetitorSearch}
-                  className="rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-violet-500"
-                >
-                  Analyze
-                </button>
-              </div>
-
-              {/* Competitor Card Result */}
-              <div className="p-3 rounded-xl border border-zinc-800 bg-zinc-900/70 text-xs space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-zinc-100">@{competitorData.username}</span>
-                  <span className="text-emerald-400 font-medium">{competitorData.growth} Growth</span>
+            {/* Algo-Matrix Live Teaser Card */}
+            <div className="p-4 rounded-xl border border-violet-500/30 bg-violet-950/20 text-xs space-y-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="font-bold text-white text-sm">Algorithmic Telemetry Matrix</h3>
+                  <p className="text-[11px] text-zinc-400">Viral ratios, retention curves & superfan signals</p>
                 </div>
-                <div className="grid grid-cols-3 gap-2 text-center text-[11px] pt-1">
-                  <div className="bg-zinc-800/60 p-1.5 rounded-lg">
-                    <p className="text-zinc-400 text-[10px]">Followers</p>
-                    <p className="font-bold text-white">{competitorData.followers}</p>
-                  </div>
-                  <div className="bg-zinc-800/60 p-1.5 rounded-lg">
-                    <p className="text-zinc-400 text-[10px]">Avg Likes</p>
-                    <p className="font-bold text-white">{competitorData.avgLikes}</p>
-                  </div>
-                  <div className="bg-zinc-800/60 p-1.5 rounded-lg">
-                    <p className="text-zinc-400 text-[10px]">Avg Saves</p>
-                    <p className="font-bold text-violet-400">{competitorData.avgSaves}</p>
-                  </div>
+                <Link
+                  href="/analytics/algo-matrix"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs transition shadow-[0_0_12px_rgba(139,92,246,0.3)]"
+                >
+                  Open Cockpit <ArrowRight className="h-3 w-3" />
+                </Link>
+              </div>
+              <div className="grid grid-cols-3 gap-2 text-center text-[11px] pt-1">
+                <div className="bg-black/40 border border-zinc-800 p-2 rounded-lg">
+                  <p className="text-zinc-500 text-[10px]">Viral Ratio</p>
+                  <p className="font-bold text-emerald-400">12.4%</p>
+                </div>
+                <div className="bg-black/40 border border-zinc-800 p-2 rounded-lg">
+                  <p className="text-zinc-500 text-[10px]">Shelf-Life</p>
+                  <p className="font-bold text-violet-300">8.9%</p>
+                </div>
+                <div className="bg-black/40 border border-zinc-800 p-2 rounded-lg">
+                  <p className="text-zinc-500 text-[10px]">MSI Score</p>
+                  <p className="font-bold text-cyan-300">18.2</p>
                 </div>
               </div>
             </div>

@@ -71,6 +71,16 @@ export function CommandMenu() {
         <CommandEmpty>No directives found.</CommandEmpty>
         
         <CommandGroup heading="Swytch OS Navigation">
+          <CommandItem onSelect={() => runCommand(() => router.push("/analytics/algo-matrix"))}>
+            <Zap className="mr-2 h-4 w-4 text-violet-400" />
+            <span className="font-bold text-violet-300">Algo-Matrix // Algorithmic Intelligence</span>
+            <CommandShortcut>MTRX</CommandShortcut>
+          </CommandItem>
+          <CommandItem onSelect={() => runCommand(() => router.push("/settings/connections"))}>
+            <Terminal className="mr-2 h-4 w-4 text-emerald-400" />
+            <span>Connections & Account Switcher</span>
+            <CommandShortcut>CONN</CommandShortcut>
+          </CommandItem>
           <CommandItem onSelect={() => runCommand(() => router.push("/advisor"))}>
             <Zap className="mr-2 h-4 w-4 text-[#ccff00]" />
             <span className="font-bold text-[#ccff00]">AURA // AI Growth Advisor</span>
