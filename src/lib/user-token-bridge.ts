@@ -46,6 +46,10 @@ export interface UserTokenVaultRecord {
  * Seeded with Amber (Owner) and Naina (Creator) accounts, fully encrypted with AES-256-GCM.
  */
 function createInitialStore(): Record<string, UserTokenVaultRecord> {
+  const isRealBrowser = typeof window !== 'undefined' && (typeof process === 'undefined' || !process.versions?.node);
+  if (isRealBrowser) {
+    return {};
+  }
   const liveToken = process.env.PAGE_ACCESS_TOKEN || process.env.META_ACCESS_TOKEN || process.env.INSTAGRAM_ACCESS_TOKEN;
 
   // In live or local development with real Meta access token configured, seed live token vault
