@@ -25,6 +25,7 @@ import {
   ShieldCheck,
   Layers,
 } from 'lucide-react';
+import { upload } from '@vercel/blob/client';
 import { INITIAL_ACCOUNTS, SWYTCHAccount } from '@/lib/swytch-store';
 import { toast } from 'sonner';
 
@@ -53,7 +54,7 @@ export function PublisherScreen() {
   const [uploadProgress, setUploadProgress] = useState(0);
   const [uploadBytes, setUploadBytes] = useState<{ loaded: string; total: string }>({ loaded: '0', total: '0' });
 
-  const processVideoFile = (file: File) => {
+  const processVideoFile = async (file: File) => {
     const isVideo = file.type.includes('video') || file.name.endsWith('.mp4') || file.name.endsWith('.mov');
     if (!isVideo) {
       toast.error('Please upload a valid .mp4 or .mov video file.');
@@ -70,51 +71,30 @@ export function PublisherScreen() {
     setUploadProgress(0);
     setUploadBytes({ loaded: '0.0 MB', total: `${sizeMb} MB` });
 
-    const formData = new FormData();
-    formData.append('file', file);
+    try {
+      const sanitizedName = file.name.replace(/[^a-zA-Z0-9_.-]/g, '_');
+      const blob = await upload(`reels/${sanitizedName}`, file, {
+        access: 'public',
+        handleUploadUrl: '/api/upload',
+        onUploadProgress: (progressEvent) => {
+          setUploadProgress(progressEvent.percentage);
+          const loadedMb = (progressEvent.loaded / (1024 * 1024)).toFixed(1);
+          const totalMb = (progressEvent.total / (1024 * 1024)).toFixed(1);
+          setUploadBytes({ loaded: `${loadedMb} MB`, total: `${totalMb} MB` });
+        },
+      });
 
-    const xhr = new XMLHttpRequest();
-    xhr.open('POST', '/api/upload');
-
-    xhr.upload.onprogress = (event) => {
-      if (event.lengthComputable) {
-        const percent = Math.round((event.loaded / event.total) * 100);
-        setUploadProgress(percent);
-        const loadedMb = (event.loaded / (1024 * 1024)).toFixed(1);
-        const totalMb = (event.total / (1024 * 1024)).toFixed(1);
-        setUploadBytes({ loaded: `${loadedMb} MB`, total: `${totalMb} MB` });
+      if (blob.url) {
+        setVideoUrl(blob.url);
+        setVideoFileMeta({ name: file.name, size: `${sizeMb} MB`, stagedUrl: blob.url });
+        toast.success('Media staged successfully via Vercel Blob! Public URL ready for Meta Graph API v23.0.');
       }
-    };
-
-    xhr.onload = () => {
+    } catch (err: any) {
+      console.error('[Vercel Blob Upload] Error:', err);
+      toast.error(err.message || 'Upload failed via Vercel Blob edge network');
+    } finally {
       setUploading(false);
-      if (xhr.status >= 200 && xhr.status < 300) {
-        try {
-          const res = JSON.parse(xhr.responseText);
-          if (res.url) {
-            setVideoUrl(res.url);
-            setVideoFileMeta({ name: file.name, size: `${sizeMb} MB`, stagedUrl: res.url });
-            toast.success('Media staged successfully! Public URL ready for Meta Graph API v23.0.');
-          }
-        } catch {
-          toast.error('Invalid response from staging upload server.');
-        }
-      } else {
-        try {
-          const errRes = JSON.parse(xhr.responseText);
-          toast.error(errRes.error || `Upload failed with status ${xhr.status}`);
-        } catch {
-          toast.error(`Upload failed with status ${xhr.status}`);
-        }
-      }
-    };
-
-    xhr.onerror = () => {
-      setUploading(false);
-      toast.error('Network error while staging video to server.');
-    };
-
-    xhr.send(formData);
+    }
   };
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
@@ -314,7 +294,7 @@ export function PublisherScreen() {
                     <div className="flex items-center justify-between text-xs font-mono">
                       <span className="text-violet-300 font-bold flex items-center gap-2">
                         <Loader2 className="h-4 w-4 animate-spin text-violet-400" />
-                        Staging Video to CDN...
+                        Staging Video to Vercel Blob CDN...
                       </span>
                       <span className="text-violet-400 font-bold">{uploadProgress}%</span>
                     </div>
@@ -326,7 +306,7 @@ export function PublisherScreen() {
                     </div>
                     <div className="flex items-center justify-between text-[10px] text-zinc-500 font-mono">
                       <span>Transferred: {uploadBytes.loaded} / {uploadBytes.total}</span>
-                      <span>Target: public/uploads/reels</span>
+                      <span>Target: Vercel Blob Edge Network</span>
                     </div>
                   </div>
                 ) : videoFileMeta ? (
@@ -338,13 +318,13 @@ export function PublisherScreen() {
                       <div className="text-left min-w-0">
                         <p className="text-xs font-bold text-white truncate">{videoFileMeta.name}</p>
                         <p className="text-[10px] text-emerald-400 font-mono truncate">
-                          {videoFileMeta.size} &bull; 1080x1920 (9:16) &bull; {videoFileMeta.stagedUrl ? 'CDN Staged' : 'Local File'}
+                          {videoFileMeta.size} &bull; 1080x1920 (9:16) &bull; {videoFileMeta.stagedUrl ? 'Vercel Blob Staged' : 'Local File'}
                         </p>
                       </div>
                     </div>
                     <div className="shrink-0 flex items-center gap-2">
                       <span className="text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded border border-emerald-500/30">
-                        {videoFileMeta.stagedUrl ? '✓ STAGED ON CDN' : 'LOADED'}
+                        {videoFileMeta.stagedUrl ? '✓ STAGED ON VERCEL BLOB' : 'LOADED'}
                       </span>
                       <button
                         type="button"

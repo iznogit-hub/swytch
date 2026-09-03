@@ -1,105 +1,49 @@
+import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
 import { NextRequest, NextResponse } from 'next/server';
-import crypto from 'crypto';
-import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { storage } from '@/lib/firebase';
 
 export const dynamic = 'force-dynamic';
 
-const MAX_FILE_SIZE = 200 * 1024 * 1024; // 200MB Limit
-
-const ALLOWED_MIME_TYPES = new Set([
-  'video/mp4',
-  'video/quicktime',
-  'image/jpeg',
-  'image/png',
-  'image/webp',
-]);
-
-const EXTENSION_MAP: Record<string, string> = {
-  'video/mp4': 'mp4',
-  'video/quicktime': 'mov',
-  'image/jpeg': 'jpg',
-  'image/png': 'png',
-  'image/webp': 'webp',
-};
-
 /**
  * POST /api/upload
- * Accepts multipart/form-data upload, streams directly to Firebase Storage under reels/,
- * and returns a public URL suitable for Meta Graph API container ingestion.
- * Compatible with Vercel serverless functions (zero local filesystem dependencies).
+ * Client-Side Upload Token Generator for Vercel Blob
+ * Bypasses Vercel Serverless 4.5MB request body limit by streaming video
+ * files directly from the browser to Vercel's global Edge Network.
  */
-export async function POST(req: NextRequest) {
+export async function POST(request: NextRequest): Promise<NextResponse> {
+  const body = (await request.json()) as HandleUploadBody;
+
   try {
-    const formData = await req.formData();
-    const file = formData.get('file') as File | null;
-
-    if (!file) {
-      return NextResponse.json(
-        { error: 'No file provided in form data. Field "file" is required.' },
-        { status: 400 }
-      );
-    }
-
-    // 1. Validate file size
-    if (file.size > MAX_FILE_SIZE) {
-      return NextResponse.json(
-        { error: `File size (${(file.size / (1024 * 1024)).toFixed(1)}MB) exceeds 200MB limit.` },
-        { status: 413 }
-      );
-    }
-
-    // 2. Validate MIME type
-    const mimeType = file.type || 'video/mp4';
-    if (!ALLOWED_MIME_TYPES.has(mimeType)) {
-      return NextResponse.json(
-        { error: `Unsupported MIME type "${mimeType}". Allowed types: mp4, mov, jpg, png, webp.` },
-        { status: 415 }
-      );
-    }
-
-    // 3. Generate unique, clean filename
-    const ext = EXTENSION_MAP[mimeType] || file.name.split('.').pop() || 'mp4';
-    const uniqueSuffix = `${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
-    const filename = `reel-${uniqueSuffix}.${ext}`;
-    const storagePath = `reels/${filename}`;
-
-    // 4. Convert file to Uint8Array buffer
-    const arrayBuffer = await file.arrayBuffer();
-    const fileBuffer = new Uint8Array(arrayBuffer);
-
-    // 5. Stream directly to Firebase Storage
-    const storageRef = ref(storage, storagePath);
-    const metadata = {
-      contentType: mimeType,
-      customMetadata: {
-        originalName: file.name,
-        uploadedAt: new Date().toISOString(),
-        appId: '861417216100392',
+    const jsonResponse = await handleUpload({
+      body,
+      request,
+      onBeforeGenerateToken: async (pathname: string) => {
+        return {
+          allowedContentTypes: [
+            'video/mp4',
+            'video/quicktime',
+            'image/jpeg',
+            'image/png',
+            'image/webp',
+          ],
+          maximumSizeInBytes: 200 * 1024 * 1024, // 200MB Limit
+          tokenPayload: JSON.stringify({
+            appId: '861417216100392',
+            pathname,
+          }),
+        };
       },
-    };
-
-    const snapshot = await uploadBytes(storageRef, fileBuffer, metadata);
-    const downloadUrl = await getDownloadURL(snapshot.ref);
-
-    return NextResponse.json(
-      {
-        success: true,
-        url: downloadUrl,
-        filename,
-        originalName: file.name,
-        size: file.size,
-        mimeType,
-        stagedPath: storagePath,
-        provider: 'FIREBASE_STORAGE',
+      onUploadCompleted: async ({ blob, tokenPayload }) => {
+        // Logged upon completion across Vercel edge
+        console.log('[Vercel Blob] Staged successfully:', blob.url, tokenPayload);
       },
-      { status: 201 }
-    );
-  } catch (err: any) {
-    console.error('[Upload API - Firebase Storage] Error:', err);
+    });
+
+    return NextResponse.json(jsonResponse);
+  } catch (error: any) {
+    console.error('[Upload API - Vercel Blob] Error:', error);
     return NextResponse.json(
-      { error: err.message || 'Internal server error while uploading to Firebase Storage' },
-      { status: 500 }
+      { error: error.message || 'Failed to generate Vercel Blob client upload token' },
+      { status: 400 } // Vercel Blob client uploader expects status 400 on error
     );
   }
 }
@@ -109,17 +53,11 @@ export async function POST(req: NextRequest) {
  * Storage provider health check and configuration status
  */
 export async function GET() {
-  const bucket =
-    process.env.FIREBASE_STORAGE_BUCKET ||
-    process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET ||
-    'bubblepops-39e96.firebasestorage.app';
-
   return NextResponse.json({
     status: 'READY',
-    provider: 'FIREBASE_STORAGE',
-    bucket,
-    storageDirectory: 'reels/',
+    provider: 'VERCEL_BLOB',
     maxFileSizeMb: 200,
     allowedFormats: ['mp4', 'mov', 'jpg', 'png', 'webp'],
+    clientUpload: true,
   });
 }

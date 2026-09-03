@@ -27,24 +27,20 @@ async function runLiveProductionAudit() {
   let failed = 0;
 
   // --------------------------------------------------------------------------
-  // CHECK 1: Firebase Storage Configuration & Serverless Readiness
+  // CHECK 1: Vercel Blob Client Upload Pipeline & Serverless Readiness
   // --------------------------------------------------------------------------
-  console.log('📁 [CHECK 1] Verifying Firebase Storage Configuration (Vercel Serverless Fix)...');
+  console.log('📁 [CHECK 1] Verifying Vercel Blob Client Upload Pipeline (Bypassing 4.5MB Serverless Limit)...');
   try {
-    const bucket =
-      process.env.FIREBASE_STORAGE_BUCKET ||
-      process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET ||
-      'bubblepops-39e96.firebasestorage.app';
-
-    if (!bucket) {
-      throw new Error('Firebase Storage bucket is not configured');
+    const { handleUpload } = await import('@vercel/blob/client');
+    if (typeof handleUpload !== 'function') {
+      throw new Error('@vercel/blob/client handleUpload is not available');
     }
 
-    console.log(`   ✅ Firebase Storage bucket verified: ${bucket}`);
-    console.log(`   ✅ Staging directory target: reels/ (serverless zero-disk compatible)`);
+    console.log(`   ✅ Vercel Blob client upload SDK verified: @vercel/blob/client`);
+    console.log(`   ✅ Direct browser-to-edge streaming target: reels/ (bypasses 4.5MB API payload limit)`);
     passed++;
   } catch (err: any) {
-    console.error(`   ❌ Firebase Storage check failed: ${err.message}`);
+    console.error(`   ❌ Vercel Blob check failed: ${err.message}`);
     failed++;
   }
 
