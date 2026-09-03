@@ -21,6 +21,11 @@ export const CURRENT_KEY_VERSION = 1;
  */
 export function resolveKey(envVar: string | undefined, version: number): Buffer {
   if (!envVar) {
+    // Prevent build-time static page collection crash on Vercel/CI
+    if (process.env.NEXT_PHASE === 'phase-production-build' || process.env.npm_lifecycle_event === 'build') {
+      return crypto.createHash('sha256').update(`build_phase_key_v${version}`).digest();
+    }
+
     if (process.env.NODE_ENV === 'production') {
       if (version === 1) {
         throw new Error(`CRITICAL: Missing encryption key for version v${version}`);
@@ -41,11 +46,8 @@ export function resolveKey(envVar: string | undefined, version: number): Buffer 
     : crypto.createHash('sha256').update(envVar).digest();
 }
 
-// Master Keyring Map (active v1, fallback v0)
-const KEYRING: Record<number, Buffer> = {
-  1: resolveKey(process.env.META_TOKEN_SECRET_V1 || process.env.TOKEN_VAULT_KEY_V1, 1),
-  0: resolveKey(process.env.META_TOKEN_SECRET_V0, 0),
-};
+// Master Keyring Map - lazily populated on demand
+const KEYRING: Record<number, Buffer> = {};
 
 export interface EncryptedTokenPayload {
   ciphertext: string;
@@ -57,7 +59,11 @@ export interface EncryptedTokenPayload {
 
 export function getKeyForVersion(version: number): Buffer {
   if (!KEYRING[version]) {
-    if (process.env.NODE_ENV !== 'production') {
+    if (version === 1) {
+      KEYRING[1] = resolveKey(process.env.META_TOKEN_SECRET_V1 || process.env.TOKEN_VAULT_KEY_V1, 1);
+    } else if (version === 0) {
+      KEYRING[0] = resolveKey(process.env.META_TOKEN_SECRET_V0 || process.env.TOKEN_VAULT_KEY_V0, 0);
+    } else if (process.env.NODE_ENV !== 'production') {
       KEYRING[version] = resolveKey(undefined, version);
     } else {
       throw new Error(`Unsupported keyring version: v${version}`);
