@@ -6,8 +6,9 @@
 
 import { checkRateLimit, canSendAutoDM, recordDMSent, isSpamComment } from './legal-guard';
 
+const isBuildPhase = process.env.NEXT_PHASE === 'phase-production-build' || process.env.npm_lifecycle_event === 'build';
 const envAppId = process.env.META_APP_ID;
-if (process.env.NODE_ENV === 'production' && !envAppId) {
+if (process.env.NODE_ENV === 'production' && !envAppId && !isBuildPhase) {
   throw new Error('CRITICAL: META_APP_ID environment variable is missing in production.');
 }
 export const META_APP_ID = envAppId || '861417216100392';
@@ -92,7 +93,7 @@ export class MetaGraphClient {
   constructor() {
     this.appId = META_APP_ID;
     const secret = process.env.META_APP_SECRET;
-    if (process.env.NODE_ENV === 'production' && !secret) {
+    if (process.env.NODE_ENV === 'production' && !secret && !isBuildPhase) {
       throw new Error('CRITICAL: META_APP_SECRET environment variable is missing in production.');
     }
     this.appSecret = secret || '0a2ecc05f90d7a16802d9e6a202dde90';

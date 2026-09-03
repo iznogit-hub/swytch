@@ -40,8 +40,9 @@ export class WebhookFortress {
   private appSecret: string;
 
   constructor() {
+    const isBuildPhase = process.env.NEXT_PHASE === 'phase-production-build' || process.env.npm_lifecycle_event === 'build';
     const secret = process.env.META_APP_SECRET;
-    if (process.env.NODE_ENV === 'production' && !secret) {
+    if (process.env.NODE_ENV === 'production' && !secret && !isBuildPhase) {
       throw new Error('CRITICAL: META_APP_SECRET environment variable is missing in production.');
     }
     this.appSecret = secret || '0a2ecc05f90d7a16802d9e6a202dde90';

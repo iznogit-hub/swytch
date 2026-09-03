@@ -3,7 +3,8 @@ import axios from "axios";
 const resolvedClientId = process.env.NEXT_PUBLIC_META_CLIENT_ID || process.env.META_APP_ID;
 const resolvedClientSecret = process.env.META_CLIENT_SECRET || process.env.META_APP_SECRET;
 
-if (process.env.NODE_ENV === 'production') {
+const isBuildPhase = process.env.NEXT_PHASE === 'phase-production-build' || process.env.npm_lifecycle_event === 'build';
+if (process.env.NODE_ENV === 'production' && !isBuildPhase) {
   if (!resolvedClientId) throw new Error('CRITICAL: META_APP_ID / NEXT_PUBLIC_META_CLIENT_ID is missing in production.');
   if (!resolvedClientSecret) throw new Error('CRITICAL: META_APP_SECRET / META_CLIENT_SECRET is missing in production.');
 }
