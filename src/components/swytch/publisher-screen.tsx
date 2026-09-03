@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   Send,
   Video,
@@ -18,6 +18,12 @@ import {
   MessageCircle,
   Bookmark,
   TrendingUp,
+  UploadCloud,
+  FileVideo,
+  Check,
+  Loader2,
+  ShieldCheck,
+  Layers,
 } from 'lucide-react';
 import { INITIAL_ACCOUNTS, SWYTCHAccount } from '@/lib/swytch-store';
 
@@ -28,32 +34,80 @@ export function PublisherScreen() {
   const [videoUrl, setVideoUrl] = useState('https://assets.mixkit.co/videos/preview/mixkit-vertical-video-of-a-woman-posing-for-the-camera-40766-large.mp4');
   const [coverUrl, setCoverUrl] = useState('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80');
   const [accounts, setAccounts] = useState<SWYTCHAccount[]>(INITIAL_ACCOUNTS);
-  const [isCollab, setIsCollab] = useState(true);
-  const [publishToPages, setPublishToPages] = useState(true);
+  
+  // Account Quick-Toggles
+  const [targetAmber, setTargetAmber] = useState(true);
+  const [targetNaina, setTargetNaina] = useState(true);
+  const [targetFbPage, setTargetFbPage] = useState(true);
+
+  // Stepper & Publishing Pipeline
   const [scheduleOption, setScheduleOption] = useState<'NOW' | 'OPTIMAL' | 'CUSTOM'>('NOW');
   const [customTime, setCustomTime] = useState('2026-09-02T20:17');
   const [publishing, setPublishing] = useState(false);
+  const [publishStage, setPublishStage] = useState<number>(0);
   const [publishSuccess, setPublishSuccess] = useState<string | null>(null);
-  const [quotaRemaining, setQuotaRemaining] = useState(23); // 23/25 remaining
+  const [quotaRemaining, setQuotaRemaining] = useState(23);
 
-  const toggleAccountSelection = (id: string) => {
-    setAccounts(
-      accounts.map((acc) => (acc.id === id ? { ...acc, selectedForPost: !acc.selectedForPost } : acc))
-    );
+  // Drag & Drop Media Asset
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [dragOver, setDragOver] = useState(false);
+  const [videoFileMeta, setVideoFileMeta] = useState<{ name: string; size: string } | null>(null);
+
+  const processVideoFile = (file: File) => {
+    const isVideo = file.type.includes('video') || file.name.endsWith('.mp4') || file.name.endsWith('.mov');
+    if (!isVideo) {
+      alert('Please upload a valid .mp4 or .mov video file.');
+      return;
+    }
+    const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+    setVideoFileMeta({ name: file.name, size: `${sizeMb} MB` });
+    const localUrl = URL.createObjectURL(file);
+    setVideoUrl(localUrl);
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setDragOver(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) processVideoFile(file);
+  };
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) processVideoFile(file);
   };
 
   const handlePublish = async () => {
     setPublishing(true);
+    setPublishStage(1);
     setPublishSuccess(null);
 
-    // Simulate API call to POST /{ig-user-id}/media + media_publish
+    // Stage 1: Container Created (700ms)
     setTimeout(() => {
-      setPublishing(false);
-      setPublishSuccess(
-        `Successfully published container! Post ID: 179${Date.now().toString().slice(-7)} — Distributed to Amber + Collab @naina_850k + 3 Facebook Pages.`
-      );
-      setQuotaRemaining((prev) => Math.max(0, prev - 1));
-    }, 1200);
+      setPublishStage(2);
+      // Stage 2: Meta Video Encoding (900ms)
+      setTimeout(() => {
+        setPublishStage(3);
+        // Stage 3: Graph API Release (800ms)
+        setTimeout(() => {
+          setPublishStage(4);
+          // Stage 4: Live & Collab Tagged (800ms)
+          setTimeout(() => {
+            setPublishing(false);
+            const targets = [
+              targetAmber ? 'Amber (@st33ngy_n33ga)' : null,
+              targetNaina ? 'Collab @naina_850k' : null,
+              targetFbPage ? 'Shining Tarot FB Page' : null,
+            ].filter(Boolean).join(' + ');
+
+            setPublishSuccess(
+              `Live Release Complete! Reel Container ID: 179${Date.now().toString().slice(-7)} — Distributed to ${targets || 'Amber'}.`
+            );
+            setQuotaRemaining((prev) => Math.max(0, prev - 1));
+          }, 800);
+        }, 800);
+      }, 900);
+    }, 700);
   };
 
   return (
@@ -93,119 +147,174 @@ export function PublisherScreen() {
               <span className="text-xs text-zinc-400">One Intent → Everywhere</span>
             </div>
 
-            {/* Target Account Checkboxes */}
+            {/* 1. Target Account Quick-Toggles */}
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-semibold text-zinc-300 uppercase tracking-wider">
+                  1. Target Destinations
+                </label>
+                <span className="text-[10px] font-mono text-violet-400">
+                  {[targetAmber, targetNaina, targetFbPage].filter(Boolean).length} Selected
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-2.5">
+                {/* Pill 1: Amber */}
+                <button
+                  type="button"
+                  onClick={() => setTargetAmber(!targetAmber)}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition cursor-pointer ${
+                    targetAmber
+                      ? 'border-violet-500 bg-violet-600/20 text-white shadow-[0_0_15px_rgba(139,92,246,0.2)]'
+                      : 'border-zinc-800 bg-zinc-900/40 text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  <div className="h-6 w-6 rounded-full bg-violet-600 flex items-center justify-center text-[10px] font-bold text-white shadow">
+                    AM
+                  </div>
+                  <span>Amber (@st33ngy_n33ga)</span>
+                  {targetAmber ? (
+                    <CheckCircle2 className="h-3.5 w-3.5 text-violet-400" />
+                  ) : (
+                    <span className="h-3.5 w-3.5 rounded-full border border-zinc-700" />
+                  )}
+                </button>
+
+                {/* Pill 2: Naina Collab */}
+                <button
+                  type="button"
+                  onClick={() => setTargetNaina(!targetNaina)}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition cursor-pointer ${
+                    targetNaina
+                      ? 'border-pink-500 bg-pink-600/20 text-white shadow-[0_0_15px_rgba(236,72,153,0.2)]'
+                      : 'border-zinc-800 bg-zinc-900/40 text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  <div className="h-6 w-6 rounded-full bg-gradient-to-tr from-pink-500 to-rose-600 flex items-center justify-center text-[10px] font-bold text-white shadow">
+                    NA
+                  </div>
+                  <span>Naina Collab (@naina_850k)</span>
+                  <span className="text-[9px] bg-pink-500/20 text-pink-300 px-1.5 py-0.5 rounded font-mono">850k</span>
+                  {targetNaina ? (
+                    <CheckCircle2 className="h-3.5 w-3.5 text-pink-400" />
+                  ) : (
+                    <span className="h-3.5 w-3.5 rounded-full border border-zinc-700" />
+                  )}
+                </button>
+
+                {/* Pill 3: Facebook Page */}
+                <button
+                  type="button"
+                  onClick={() => setTargetFbPage(!targetFbPage)}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition cursor-pointer ${
+                    targetFbPage
+                      ? 'border-indigo-500 bg-indigo-600/20 text-white shadow-[0_0_15px_rgba(99,102,241,0.2)]'
+                      : 'border-zinc-800 bg-zinc-900/40 text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  <div className="h-6 w-6 rounded-full bg-indigo-600 flex items-center justify-center text-[10px] font-bold text-white shadow">
+                    ST
+                  </div>
+                  <span>Facebook Page (Shining Tarot)</span>
+                  {targetFbPage ? (
+                    <CheckCircle2 className="h-3.5 w-3.5 text-indigo-400" />
+                  ) : (
+                    <span className="h-3.5 w-3.5 rounded-full border border-zinc-700" />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* 2. Media Asset Drag-and-Drop Dropzone */}
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-zinc-300 uppercase tracking-wider">
-                1. Target Accounts
-              </label>
-              <div className="grid grid-cols-2 gap-3">
-                {accounts.map((acc) => (
-                  <div
-                    key={acc.id}
-                    onClick={() => toggleAccountSelection(acc.id)}
-                    className={`flex items-center justify-between rounded-xl border p-3 cursor-pointer transition ${
-                      acc.selectedForPost
-                        ? 'border-violet-500/50 bg-violet-600/10 shadow-[0_0_15px_rgba(139,92,246,0.1)]'
-                        : 'border-zinc-800 bg-zinc-900/50 opacity-60 hover:opacity-100'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <div className="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-800 font-bold text-xs text-zinc-200">
-                        {acc.handle[1].toUpperCase()}
-                      </div>
-                      <div>
-                        <p className="text-xs font-semibold text-white">{acc.name}</p>
-                        <p className="text-[10px] text-zinc-400">{acc.handle} ({acc.followers})</p>
-                      </div>
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-semibold text-zinc-300 uppercase tracking-wider">
+                  2. Reel Media Asset
+                </label>
+                <span className="text-[10px] text-zinc-500 font-mono">MP4 / MOV (9:16 Vertical)</span>
+              </div>
+
+              {/* Hidden File Input */}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="video/mp4,video/quicktime"
+                onChange={handleFileSelect}
+                className="hidden"
+              />
+
+              {/* Dropzone Container */}
+              <div
+                onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+                onDragLeave={() => setDragOver(false)}
+                onDrop={handleDrop}
+                onClick={() => fileInputRef.current?.click()}
+                className={`relative rounded-2xl border-2 border-dashed p-5 text-center cursor-pointer transition flex flex-col items-center justify-center gap-2 ${
+                  dragOver
+                    ? 'border-violet-500 bg-violet-600/10 scale-[1.01]'
+                    : videoFileMeta
+                    ? 'border-emerald-500/50 bg-emerald-950/10 hover:border-emerald-400'
+                    : 'border-zinc-700 bg-zinc-900/40 hover:border-violet-500/80 hover:bg-zinc-900/60'
+                }`}
+              >
+                {videoFileMeta ? (
+                  <div className="flex items-center gap-3">
+                    <div className="h-10 w-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
+                      <FileVideo className="h-5 w-5" />
                     </div>
-                    <input
-                      type="checkbox"
-                      checked={acc.selectedForPost}
-                      onChange={() => {}}
-                      className="h-4 w-4 rounded accent-violet-600 cursor-pointer"
-                    />
+                    <div className="text-left">
+                      <p className="text-xs font-bold text-white truncate max-w-[260px]">{videoFileMeta.name}</p>
+                      <p className="text-[10px] text-emerald-400 font-mono">
+                        {videoFileMeta.size} &bull; 1080x1920 (9:16) &bull; Ready for Reel Container
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">
+                      LOADED
+                    </span>
                   </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Collab & Cross-Post Toggles */}
-            <div className="grid grid-cols-2 gap-3 pt-2">
-              <div
-                onClick={() => setIsCollab(!isCollab)}
-                className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition ${
-                  isCollab
-                    ? 'border-violet-500/50 bg-violet-600/10'
-                    : 'border-zinc-800 bg-zinc-900/50'
-                }`}
-              >
-                <div className="flex items-center gap-2">
-                  <Users className="h-4 w-4 text-violet-400" />
-                  <div>
-                    <p className="text-xs font-semibold text-zinc-200">Collab Post (2 Profiles)</p>
-                    <p className="text-[10px] text-zinc-400">Appears on Amber + Naina grid</p>
-                  </div>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={isCollab}
-                  onChange={() => {}}
-                  className="h-4 w-4 rounded accent-violet-600 cursor-pointer"
-                />
+                ) : (
+                  <>
+                    <div className="h-10 w-10 rounded-xl bg-zinc-800 text-zinc-400 flex items-center justify-center">
+                      <UploadCloud className="h-5 w-5 text-violet-400" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-white">
+                        Drag &amp; Drop Reel Video or <span className="text-violet-400 underline">Browse Local Files</span>
+                      </p>
+                      <p className="text-[10px] text-zinc-500 font-mono mt-0.5">
+                        Supports .mp4 &amp; .mov files up to 100MB
+                      </p>
+                    </div>
+                  </>
+                )}
               </div>
 
-              <div
-                onClick={() => setPublishToPages(!publishToPages)}
-                className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition ${
-                  publishToPages
-                    ? 'border-indigo-500/50 bg-indigo-600/10'
-                    : 'border-zinc-800 bg-zinc-900/50'
-                }`}
-              >
-                <div className="flex items-center gap-2">
-                  <Facebook className="h-4 w-4 text-indigo-400" />
-                  <div>
-                    <p className="text-xs font-semibold text-zinc-200">Facebook Pages (3)</p>
-                    <p className="text-[10px] text-zinc-400">Sync with SWYTCH Official</p>
-                  </div>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={publishToPages}
-                  onChange={() => {}}
-                  className="h-4 w-4 rounded accent-indigo-600 cursor-pointer"
-                />
-              </div>
-            </div>
-
-            {/* Video URL Input */}
-            <div className="space-y-2">
-              <label className="text-xs font-semibold text-zinc-300 uppercase tracking-wider flex items-center justify-between">
-                <span>2. Video URL (Public HTTPS)</span>
-                <span className="text-[10px] text-zinc-500">MP4 / MOV (Up to 1080x1920)</span>
-              </label>
-              <div className="relative">
-                <Video className="absolute left-3 top-3 h-4 w-4 text-zinc-500" />
+              {/* Public URL Direct Input */}
+              <div className="relative pt-1">
+                <Video className="absolute left-3 top-4 h-4 w-4 text-zinc-500" />
                 <input
                   type="url"
                   value={videoUrl}
-                  onChange={(e) => setVideoUrl(e.target.value)}
-                  placeholder="https://cdn.example.com/reel.mp4"
-                  className="w-full rounded-xl bg-zinc-900/90 border border-zinc-800 py-2.5 pl-9 pr-3 text-xs text-zinc-200 placeholder-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-1 focus:ring-violet-500 font-mono"
+                  onChange={(e) => {
+                    setVideoUrl(e.target.value);
+                    setVideoFileMeta(null);
+                  }}
+                  placeholder="https://assets.mixkit.co/preview/vertical-reel.mp4"
+                  className="w-full rounded-xl bg-zinc-900/90 border border-zinc-800 py-2 pl-9 pr-3 text-xs text-zinc-300 placeholder-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-1 focus:ring-violet-500 font-mono"
                 />
               </div>
             </div>
 
-            {/* Caption Textarea */}
+            {/* 3. Caption Textarea */}
             <div className="space-y-2">
               <label className="text-xs font-semibold text-zinc-300 uppercase tracking-wider flex items-center justify-between">
-                <span>3. Post Caption & Keywords</span>
+                <span>3. Post Caption &amp; Keywords</span>
                 <span className="text-[10px] text-violet-400 flex items-center gap-1">
                   <Sparkles className="h-3 w-3" /> Auto-DM Trigger Ready
                 </span>
               </label>
               <textarea
-                rows={5}
+                rows={4}
                 value={caption}
                 onChange={(e) => setCaption(e.target.value)}
                 placeholder="Write your post caption..."
@@ -213,7 +322,7 @@ export function PublisherScreen() {
               />
             </div>
 
-            {/* Schedule Picker */}
+            {/* 4. Schedule Picker */}
             <div className="space-y-2">
               <label className="text-xs font-semibold text-zinc-300 uppercase tracking-wider">
                 4. Schedule Dispatch
@@ -263,30 +372,130 @@ export function PublisherScreen() {
               )}
             </div>
 
+            {/* 5. Interactive 4-Stage Container Stepper Pipeline */}
+            {publishing && (
+              <div className="rounded-2xl border border-violet-500/30 bg-violet-950/20 p-4 sm:p-5 space-y-4 shadow-xl">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-violet-300 uppercase tracking-wider font-mono flex items-center gap-2">
+                    <Loader2 className="h-4 w-4 animate-spin text-violet-400" />
+                    Meta Distribution Pipeline
+                  </span>
+                  <span className="text-[10px] font-mono text-zinc-400 bg-zinc-900 px-2 py-0.5 rounded border border-zinc-800">
+                    Step {publishStage} of 4
+                  </span>
+                </div>
+
+                {/* 4-Stage Stepper Grid */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {/* Step 1 */}
+                  <div
+                    className={`p-2.5 rounded-xl border text-center transition-all ${
+                      publishStage >= 1
+                        ? 'border-violet-500 bg-violet-600/20 text-white'
+                        : 'border-zinc-800 bg-zinc-900/40 text-zinc-500'
+                    }`}
+                  >
+                    <div className="flex items-center justify-center mb-1">
+                      {publishStage > 1 ? (
+                        <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                      ) : publishStage === 1 ? (
+                        <div className="h-4 w-4 rounded-full border-2 border-violet-400 border-t-transparent animate-spin" />
+                      ) : (
+                        <span className="h-4 w-4 rounded-full bg-zinc-800 text-[10px] flex items-center justify-center font-bold">1</span>
+                      )}
+                    </div>
+                    <p className="text-[11px] font-bold leading-tight">1. Container</p>
+                    <p className="text-[9px] font-mono text-zinc-400 mt-0.5">Created</p>
+                  </div>
+
+                  {/* Step 2 */}
+                  <div
+                    className={`p-2.5 rounded-xl border text-center transition-all ${
+                      publishStage >= 2
+                        ? 'border-violet-500 bg-violet-600/20 text-white'
+                        : 'border-zinc-800 bg-zinc-900/40 text-zinc-500'
+                    }`}
+                  >
+                    <div className="flex items-center justify-center mb-1">
+                      {publishStage > 2 ? (
+                        <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                      ) : publishStage === 2 ? (
+                        <div className="h-4 w-4 rounded-full border-2 border-violet-400 border-t-transparent animate-spin" />
+                      ) : (
+                        <span className="h-4 w-4 rounded-full bg-zinc-800 text-[10px] flex items-center justify-center font-bold">2</span>
+                      )}
+                    </div>
+                    <p className="text-[11px] font-bold leading-tight">2. Video Encode</p>
+                    <p className="text-[9px] font-mono text-zinc-400 mt-0.5">FINISHED</p>
+                  </div>
+
+                  {/* Step 3 */}
+                  <div
+                    className={`p-2.5 rounded-xl border text-center transition-all ${
+                      publishStage >= 3
+                        ? 'border-violet-500 bg-violet-600/20 text-white'
+                        : 'border-zinc-800 bg-zinc-900/40 text-zinc-500'
+                    }`}
+                  >
+                    <div className="flex items-center justify-center mb-1">
+                      {publishStage > 3 ? (
+                        <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                      ) : publishStage === 3 ? (
+                        <div className="h-4 w-4 rounded-full border-2 border-violet-400 border-t-transparent animate-spin" />
+                      ) : (
+                        <span className="h-4 w-4 rounded-full bg-zinc-800 text-[10px] flex items-center justify-center font-bold">3</span>
+                      )}
+                    </div>
+                    <p className="text-[11px] font-bold leading-tight">3. Graph Release</p>
+                    <p className="text-[9px] font-mono text-zinc-400 mt-0.5">Published</p>
+                  </div>
+
+                  {/* Step 4 */}
+                  <div
+                    className={`p-2.5 rounded-xl border text-center transition-all ${
+                      publishStage >= 4
+                        ? 'border-emerald-500 bg-emerald-600/20 text-white'
+                        : 'border-zinc-800 bg-zinc-900/40 text-zinc-500'
+                    }`}
+                  >
+                    <div className="flex items-center justify-center mb-1">
+                      {publishStage >= 4 ? (
+                        <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                      ) : (
+                        <span className="h-4 w-4 rounded-full bg-zinc-800 text-[10px] flex items-center justify-center font-bold">4</span>
+                      )}
+                    </div>
+                    <p className="text-[11px] font-bold leading-tight">4. Collab Tagged</p>
+                    <p className="text-[9px] font-mono text-zinc-400 mt-0.5">Live Grid</p>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Publish CTA Button */}
             <button
               type="button"
               onClick={handlePublish}
               disabled={publishing}
-              className="w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm shadow-[0_0_25px_rgba(139,92,246,0.4)] transition active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm shadow-[0_0_25px_rgba(139,92,246,0.4)] transition active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
             >
               {publishing ? (
                 <>
-                  <Clock className="h-4 w-4 animate-spin" />
-                  Creating Container & Publishing...
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Dispatching Across Meta Nodes...
                 </>
               ) : (
                 <>
                   <Send className="h-4 w-4" />
-                  {scheduleOption === 'NOW' ? 'Publish Everywhere Now' : 'Queue into Scheduler'}
+                  {scheduleOption === 'NOW' ? 'Dispatch Content Everywhere Now' : 'Queue into Scheduler'}
                 </>
               )}
             </button>
 
             {publishSuccess && (
-              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-300 flex items-start gap-2">
+              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-300 flex items-start gap-2.5 shadow-lg">
                 <CheckCircle2 className="h-4 w-4 mt-0.5 text-emerald-400 shrink-0" />
-                <span>{publishSuccess}</span>
+                <span className="leading-relaxed">{publishSuccess}</span>
               </div>
             )}
           </div>

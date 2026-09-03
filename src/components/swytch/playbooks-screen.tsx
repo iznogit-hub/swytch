@@ -64,7 +64,7 @@ export function PlaybooksScreen() {
     {
       id: 'cross_channel_broadcast',
       title: 'Unified Omni-Channel Blitz (IG + FB + WhatsApp)',
-      badge: 'Full Distribution',
+      badge: 'Developer Sandbox (Internal Mode)',
       summary: 'One intent typed in the distribution composer publishes simultaneously across Instagram Reels, Stories with Link Stickers, Facebook Pages, and WhatsApp Business broadcasts.',
       steps: [
         'Draft video URL and caption in the Distribution Composer.',

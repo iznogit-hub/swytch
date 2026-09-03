@@ -10,7 +10,7 @@ import {
   Terminal, Megaphone, ShieldCheck, LayoutTemplate, Briefcase,
   Activity, Zap, Loader2, MessageSquare, Send, ShieldAlert, Cpu,
   Server, HardDrive, Sparkles, Phone, Copy, CheckCheck, Package,
-  ArrowUpRight, Share2, Layers
+  ArrowUpRight, Share2, Layers, ArrowRight
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -22,16 +22,15 @@ import Link from "next/link";
 
 // Import Data for reference mapping
 import { NICHE_DATA, MARKETING_PACKAGES } from "@/lib/niche-data";
-import { OutreachCockpit } from "@/components/outreach/OutreachCockpit";
 
-type TabState = "ORDERS" | "DEPLOYMENTS" | "PIPELINE" | "COMMS" | "OUTREACH";
+type TabState = "DEPLOYMENTS" | "CREATOR_ACCOUNTS" | "TOKEN_VAULT" | "SYSTEM_LOGS" | "ORDERS";
 
 export default function AdminDashboardPage() {
   const { userData } = useAuth(); 
   const router = useRouter();
   const { play } = useSfx();
   
-  const [activeTab, setActiveTab] = useState<TabState>("ORDERS");
+  const [activeTab, setActiveTab] = useState<TabState>("DEPLOYMENTS");
   const [clients, setClients] = useState<any[]>([]);
   const [vercelLinks, setVercelLinks] = useState<Record<string, string>>({});
   const [terminalLogs, setTerminalLogs] = useState<Record<string, string>>({});
@@ -174,13 +173,7 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Navigation Tabs */}
-          <div className="flex items-center glass-card p-1 rounded-2xl border border-white/10">
-            <button 
-              onClick={() => setActiveTab("ORDERS")} 
-              className={cn("px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer", activeTab === "ORDERS" ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md" : "text-slate-400 hover:text-white")}
-            >
-              Orders ({pendingOrders.length})
-            </button>
+          <div className="flex flex-wrap items-center glass-card p-1 rounded-2xl border border-white/10 gap-1">
             <button 
               onClick={() => setActiveTab("DEPLOYMENTS")} 
               className={cn("px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer", activeTab === "DEPLOYMENTS" ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md" : "text-slate-400 hover:text-white")}
@@ -188,17 +181,31 @@ export default function AdminDashboardPage() {
               Deployments ({activeDeployments.length})
             </button>
             <button 
-              onClick={() => setActiveTab("COMMS")} 
-              className={cn("px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer", activeTab === "COMMS" ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md" : "text-slate-400 hover:text-white")}
+              onClick={() => setActiveTab("CREATOR_ACCOUNTS")} 
+              className={cn("px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer flex items-center gap-1.5", activeTab === "CREATOR_ACCOUNTS" ? "bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-md" : "text-slate-400 hover:text-white")}
             >
-              Comms & Logs
+              <Users size={13} />
+              Creator Accounts (2)
             </button>
             <button 
-              onClick={() => setActiveTab("OUTREACH")} 
-              className={cn("px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer flex items-center gap-1.5", activeTab === "OUTREACH" ? "bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md" : "text-emerald-400 hover:text-white")}
+              onClick={() => setActiveTab("TOKEN_VAULT")} 
+              className={cn("px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer flex items-center gap-1.5", activeTab === "TOKEN_VAULT" ? "bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md" : "text-slate-400 hover:text-white")}
             >
-              <Megaphone size={13} />
-              Outreach Cockpit
+              <ShieldCheck size={13} />
+              Token Vault (v1)
+            </button>
+            <button 
+              onClick={() => setActiveTab("SYSTEM_LOGS")} 
+              className={cn("px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer flex items-center gap-1.5", activeTab === "SYSTEM_LOGS" ? "bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-md" : "text-slate-400 hover:text-white")}
+            >
+              <Activity size={13} />
+              System Logs
+            </button>
+            <button 
+              onClick={() => setActiveTab("ORDERS")} 
+              className={cn("px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer", activeTab === "ORDERS" ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md" : "text-slate-400 hover:text-white")}
+            >
+              Orders ({pendingOrders.length})
             </button>
           </div>
         </div>
@@ -367,54 +374,243 @@ export default function AdminDashboardPage() {
               </div>
             )}
 
-            {/* === TAB 3: LIVE COMMS & TERMINAL LOGS === */}
-            {activeTab === "COMMS" && (
+
+            {/* === TAB: CREATOR ACCOUNTS === */}
+            {activeTab === "CREATOR_ACCOUNTS" && (
               <div className="space-y-6">
                 <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-                  <h2 className="text-xl font-bold text-white font-display">Direct Client Telemetry & Terminal Broadcasting</h2>
-                  <span className="text-xs font-mono text-slate-400">{clients.length} Total Users</span>
+                  <div>
+                    <h2 className="text-xl font-bold text-white font-display">Creator Distribution Roster</h2>
+                    <p className="text-xs text-slate-400 font-mono mt-0.5">Active profiles configured for Multi-Platform Syndication & Co-Author Drops</p>
+                  </div>
+                  <span className="text-xs font-mono text-emerald-400 font-bold bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+                    2 Active Profiles
+                  </span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {clients.map((client) => (
-                    <div key={client.id} className="glass-card p-6 rounded-3xl border border-white/10 space-y-4 shadow-xl">
-                      <div className="flex justify-between items-start">
-                        <div>
-                          <h3 className="font-bold text-base text-white font-display">{client.deployment?.brandData?.name || client.username}</h3>
-                          <p className="text-xs text-slate-400 font-mono mt-0.5">{client.email}</p>
+                  {/* Amber Card */}
+                  <div className="glass-card p-6 rounded-3xl border border-violet-500/30 bg-gradient-to-br from-[#111115] via-[#161622] to-violet-950/20 space-y-5 shadow-2xl">
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-center gap-3.5">
+                        <div className="h-12 w-12 rounded-2xl bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center font-bold text-white text-base shadow-lg shadow-violet-600/30">
+                          AM
                         </div>
-                        <span className="text-[10px] font-mono text-[#bbf246] font-bold bg-[#bbf246]/10 px-2.5 py-1 rounded-full border border-[#bbf246]/20">
-                          {client.websiteStatus || "idle"}
-                        </span>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <h3 className="text-base font-extrabold text-white font-display">Amber</h3>
+                            <span className="rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30 px-2 py-0.5 text-[10px] font-bold font-mono">
+                              OWNER / TECH LEAD
+                            </span>
+                          </div>
+                          <p className="text-xs text-zinc-400 font-mono">@st33ngy_n33ga &bull; usr_amber_owner</p>
+                        </div>
                       </div>
+                      <span className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400 font-semibold bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        Full Access
+                      </span>
+                    </div>
 
-                      <div className="p-4 bg-[#050609] rounded-2xl border border-white/[0.06] max-h-36 overflow-y-auto font-mono text-xs text-emerald-400 leading-relaxed custom-scrollbar whitespace-pre-wrap">
-                        {client.deployment?.adminFeedback || "> [SWYTCH OS]: Connected."}
+                    <div className="grid grid-cols-3 gap-2 text-center text-xs pt-1 font-mono">
+                      <div className="bg-black/40 border border-white/5 p-2.5 rounded-xl">
+                        <p className="text-[10px] text-zinc-500">Instagram</p>
+                        <p className="text-emerald-400 font-bold mt-0.5">Live Sync</p>
                       </div>
-
-                      <div className="flex gap-2">
-                        <Input 
-                          value={terminalLogs[client.id] || ""}
-                          onChange={(e) => setTerminalLogs({...terminalLogs, [client.id]: e.target.value})}
-                          placeholder="Broadcast custom terminal line..." 
-                          className="flex-1 h-11 bg-[#050609] border-white/10 text-white font-mono text-xs rounded-xl focus:border-[#bbf246] px-4"
-                        />
-                        <Button 
-                          onClick={() => handlePushTerminalLog(client.id)}
-                          className="h-11 bg-[#bbf246] hover:bg-[#a3c46b] text-slate-950 font-black text-xs px-5 rounded-xl shadow-md cursor-pointer"
-                        >
-                          <Send size={14} />
-                        </Button>
+                      <div className="bg-black/40 border border-white/5 p-2.5 rounded-xl">
+                        <p className="text-[10px] text-zinc-500">Facebook</p>
+                        <p className="text-indigo-400 font-bold mt-0.5">Shining Tarot</p>
+                      </div>
+                      <div className="bg-black/40 border border-white/5 p-2.5 rounded-xl">
+                        <p className="text-[10px] text-zinc-500">Token Vault</p>
+                        <p className="text-violet-400 font-bold mt-0.5">Keyring v1</p>
                       </div>
                     </div>
-                  ))}
+
+                    <div className="flex gap-2 pt-2">
+                      <Link
+                        href="/publishing"
+                        className="flex-1 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-xs text-center shadow-lg transition"
+                      >
+                        Open Publishing Studio
+                      </Link>
+                      <Link
+                        href="/analytics/algo-matrix"
+                        className="py-2.5 px-4 rounded-xl border border-white/10 hover:border-violet-500/50 bg-black/40 text-zinc-300 hover:text-white font-bold text-xs transition"
+                      >
+                        Algo-Matrix
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Naina Card */}
+                  <div className="glass-card p-6 rounded-3xl border border-pink-500/30 bg-gradient-to-br from-[#111115] via-[#1a141e] to-pink-950/20 space-y-5 shadow-2xl">
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-center gap-3.5">
+                        <div className="h-12 w-12 rounded-2xl bg-gradient-to-tr from-pink-500 to-rose-600 flex items-center justify-center font-bold text-white text-base shadow-lg shadow-pink-600/30">
+                          NA
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <h3 className="text-base font-extrabold text-white font-display">Naina</h3>
+                            <span className="rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30 px-2 py-0.5 text-[10px] font-bold font-mono">
+                              CREATOR / TESTER
+                            </span>
+                          </div>
+                          <p className="text-xs text-zinc-400 font-mono">@naina_850k &bull; 850k+ Reach</p>
+                        </div>
+                      </div>
+                      <span className="flex items-center gap-1.5 text-[10px] font-mono text-pink-400 font-semibold bg-pink-500/10 px-2.5 py-1 rounded-full border border-pink-500/20">
+                        <span className="h-1.5 w-1.5 rounded-full bg-pink-400 animate-pulse" />
+                        Meta Verified
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 text-center text-xs pt-1 font-mono">
+                      <div className="bg-black/40 border border-white/5 p-2.5 rounded-xl">
+                        <p className="text-[10px] text-zinc-500">Distribution</p>
+                        <p className="text-pink-400 font-bold mt-0.5">850k Follows</p>
+                      </div>
+                      <div className="bg-black/40 border border-white/5 p-2.5 rounded-xl">
+                        <p className="text-[10px] text-zinc-500">Collab Reel</p>
+                        <p className="text-emerald-400 font-bold mt-0.5">Ready</p>
+                      </div>
+                      <div className="bg-black/40 border border-white/5 p-2.5 rounded-xl">
+                        <p className="text-[10px] text-zinc-500">VIP Funnel</p>
+                        <p className="text-cyan-400 font-bold mt-0.5">/vip/naina</p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-2 pt-2">
+                      <Link
+                        href="/naina"
+                        className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-violet-600 hover:from-pink-500 hover:to-violet-500 text-white font-bold text-xs text-center shadow-lg transition"
+                      >
+                        Naina Creator Portal
+                      </Link>
+                      <Link
+                        href="/vip/naina"
+                        className="py-2.5 px-4 rounded-xl border border-white/10 hover:border-pink-500/50 bg-black/40 text-zinc-300 hover:text-white font-bold text-xs transition"
+                      >
+                        VIP Gateway
+                      </Link>
+                    </div>
+                  </div>
                 </div>
               </div>
             )}
 
-            {/* === TAB 4: HUMAN-IN-THE-LOOP OUTREACH COCKPIT === */}
-            {activeTab === "OUTREACH" && (
-              <OutreachCockpit />
+            {/* === TAB: TOKEN VAULT === */}
+            {activeTab === "TOKEN_VAULT" && (
+              <div className="space-y-6">
+                <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+                  <div>
+                    <h2 className="text-xl font-bold text-white font-display">AES-256-GCM Token Vault</h2>
+                    <p className="text-xs text-slate-400 font-mono mt-0.5">Encrypted Credential Isolation for Meta App ID 861417216100392</p>
+                  </div>
+                  <Link
+                    href="/settings/connections"
+                    className="flex items-center gap-1.5 text-xs font-bold text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 px-3.5 py-1.5 rounded-xl border border-emerald-500/30 transition"
+                  >
+                    <ExternalLink size={13} />
+                    Open Connection Matrix
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
+                    <p className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">Active Keyring</p>
+                    <p className="text-lg font-bold text-white font-mono flex items-center gap-2">
+                      <ShieldCheck size={18} className="text-emerald-400" />
+                      Keyring v1 (AES-GCM)
+                    </p>
+                    <p className="text-xs text-zinc-500">Strict 256-bit authenticated encryption with IV & auth tag.</p>
+                  </div>
+                  <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
+                    <p className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">Token Rotation Cycle</p>
+                    <p className="text-lg font-bold text-white font-mono flex items-center gap-2">
+                      <Activity size={18} className="text-violet-400" />
+                      60-Day Auto Refresh
+                    </p>
+                    <p className="text-xs text-zinc-500">Supervised by background worker /api/cron/refresh-tokens.</p>
+                  </div>
+                  <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
+                    <p className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">Compliance SLA</p>
+                    <p className="text-lg font-bold text-white font-mono flex items-center gap-2">
+                      <CheckCircle2 size={18} className="text-cyan-400" />
+                      GDPR / CCPA Active
+                    </p>
+                    <p className="text-xs text-zinc-500">Signed HMAC verification enabled on /api/data-deletion.</p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* === TAB: SYSTEM LOGS === */}
+            {activeTab === "SYSTEM_LOGS" && (
+              <div className="space-y-6">
+                <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+                  <div>
+                    <h2 className="text-xl font-bold text-white font-display">System Diagnostics & Log Hub</h2>
+                    <p className="text-xs text-slate-400 font-mono mt-0.5">Stream audit logs across Ingress Fortresses, Publishing Jobs, and AI Workflows</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href="/system/webhooks"
+                      className="text-xs font-bold text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 px-3 py-1.5 rounded-xl border border-emerald-500/30 transition"
+                    >
+                      Webhook Fortress
+                    </Link>
+                    <Link
+                      href="/system/logs"
+                      className="text-xs font-bold text-violet-400 bg-violet-500/10 hover:bg-violet-500/20 px-3 py-1.5 rounded-xl border border-violet-500/30 transition"
+                    >
+                      Real-Time Logs
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-white font-display">Ingress Fortresses</span>
+                      <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">LIVE</span>
+                    </div>
+                    <p className="text-xs text-zinc-400 font-mono leading-relaxed">
+                      HMAC-SHA256 timingSafeEqual signatures validated on Instagram, Facebook, and WhatsApp webhooks.
+                    </p>
+                    <Link href="/system/webhooks" className="text-xs text-violet-400 hover:text-violet-300 font-bold flex items-center gap-1">
+                      Inspect Queue Stream <ArrowRight size={12} />
+                    </Link>
+                  </div>
+
+                  <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-white font-display">Cron Schedulers</span>
+                      <span className="text-[10px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20">HEALTHY</span>
+                    </div>
+                    <p className="text-xs text-zinc-400 font-mono leading-relaxed">
+                      Automated 5-minute queue drainer & 24h token rotation running under PM2 process supervision.
+                    </p>
+                    <Link href="/system/check/all" className="text-xs text-cyan-400 hover:text-cyan-300 font-bold flex items-center gap-1">
+                      Run 90-Item Check <ArrowRight size={12} />
+                    </Link>
+                  </div>
+
+                  <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-white font-display">Compliance Center</span>
+                      <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">VERIFIED</span>
+                    </div>
+                    <p className="text-xs text-zinc-400 font-mono leading-relaxed">
+                      Zero-auth public compliance endpoints active on /privacy, /terms, and /data-deletion/status.
+                    </p>
+                    <Link href="/data-deletion/status?code=SWYTCH-DEL-test" className="text-xs text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1">
+                      Test Compliance SLA <ArrowRight size={12} />
+                    </Link>
+                  </div>
+                </div>
+              </div>
             )}
 
           </div>

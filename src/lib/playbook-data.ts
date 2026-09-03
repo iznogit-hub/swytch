@@ -78,6 +78,7 @@ export interface PlaybookMeta {
   imageSrc: string;
   description: string;
   accent: string;
+  badgeLabel?: string;
 }
 
 // --- 3. ALL 20 METADATA PLAYBOOKS ---
@@ -213,7 +214,8 @@ export const ALL_PLAYBOOKS: PlaybookMeta[] = [
     price: 49,
     imageSrc: "/images/playbooks/thumb (14).jpg",
     description: "Proven message scripts to reach out and close international clients for video editing, design, and web development.",
-    accent: "text-blue-400"
+    accent: "text-blue-400",
+    badgeLabel: "Developer Sandbox (Internal Mode)"
   },
   {
     id: "influencer-dm-closer",
@@ -222,7 +224,8 @@ export const ALL_PLAYBOOKS: PlaybookMeta[] = [
     price: 49,
     imageSrc: "/images/playbooks/thumb (15).jpg",
     description: "How to message top creators directly and get hired as their personal video editor or thumbnail designer.",
-    accent: "text-purple-400"
+    accent: "text-purple-400",
+    badgeLabel: "Developer Sandbox (Internal Mode)"
   },
   {
     id: "viral-linkedin-storytelling",

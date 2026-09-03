@@ -4,7 +4,8 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import {
   Terminal, Zap, Crosshair, Users, ShieldCheck,
-  LogOut, Globe, Moon, Sun, Briefcase, LayoutGrid, Component, BookOpen, FolderGit2
+  LogOut, Globe, Moon, Sun, Briefcase, LayoutGrid, Component, BookOpen, FolderGit2,
+  Send, Activity
 } from "lucide-react";
 import {
   CommandDialog,
@@ -71,6 +72,21 @@ export function CommandMenu() {
         <CommandEmpty>No directives found.</CommandEmpty>
         
         <CommandGroup heading="Swytch OS Navigation">
+          <CommandItem onSelect={() => runCommand(() => router.push("/publishing"))}>
+            <Send className="mr-2 h-4 w-4 text-violet-400" />
+            <span className="font-bold text-violet-300">Publishing Studio // Distribution Engine</span>
+            <CommandShortcut>PUB</CommandShortcut>
+          </CommandItem>
+          <CommandItem onSelect={() => runCommand(() => router.push("/team"))}>
+            <Users className="mr-2 h-4 w-4 text-pink-400" />
+            <span className="font-bold text-pink-300">Team &amp; Channel Connections</span>
+            <CommandShortcut>TEAM</CommandShortcut>
+          </CommandItem>
+          <CommandItem onSelect={() => runCommand(() => router.push("/system"))}>
+            <Activity className="mr-2 h-4 w-4 text-amber-400" />
+            <span className="font-bold text-amber-300">System Diagnostics &amp; PM2 Health</span>
+            <CommandShortcut>SYS</CommandShortcut>
+          </CommandItem>
           <CommandItem onSelect={() => runCommand(() => router.push("/analytics/algo-matrix"))}>
             <Zap className="mr-2 h-4 w-4 text-violet-400" />
             <span className="font-bold text-violet-300">Algo-Matrix // Algorithmic Intelligence</span>
@@ -78,7 +94,7 @@ export function CommandMenu() {
           </CommandItem>
           <CommandItem onSelect={() => runCommand(() => router.push("/settings/connections"))}>
             <Terminal className="mr-2 h-4 w-4 text-emerald-400" />
-            <span>Connections & Account Switcher</span>
+            <span>Connections &amp; Account Switcher</span>
             <CommandShortcut>CONN</CommandShortcut>
           </CommandItem>
           <CommandItem onSelect={() => runCommand(() => router.push("/advisor"))}>
@@ -88,7 +104,7 @@ export function CommandMenu() {
           </CommandItem>
           <CommandItem onSelect={() => runCommand(() => router.push("/dashboard"))}>
             <LayoutGrid className="mr-2 h-4 w-4 text-[#ccff00]" />
-            <span>Dashboard // Playbooks & Frameworks</span>
+            <span>Dashboard // Playbooks &amp; Frameworks</span>
             <CommandShortcut>HQ</CommandShortcut>
           </CommandItem>
           <CommandItem onSelect={() => runCommand(() => router.push("/vip/naina"))}>
