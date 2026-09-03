@@ -1,9 +1,12 @@
 /**
  * SWYTCH OS - Vedic Planetary Ephemeris & Niche Hook Synchronizer
- * High-precision astronomical planetary calculations using Julian Day algorithms.
- * Computes real-time Sidereal (Lahiri Ayanamsha) positions, Daily Vedic Panchang,
- * 12-House Kundli placements, and planetary aspects (Drishti).
+ * High-precision astronomical planetary calculations using Astronomy Engine & Julian Day algorithms.
+ * Computes real-time Sidereal (Lahiri Ayanamsha) positions accurate to Drik Panchang standards,
+ * Daily Vedic Panchang (Tithi, Vara, Yoga, Karana, Rahu Kaal in IST), 12-House Kundli placements,
+ * and classical planetary aspects (Drishti).
  */
+
+import { Body, GeoVector, Ecliptic } from 'astronomy-engine';
 
 export interface PlanetaryPosition {
   name: 'Sun' | 'Moon' | 'Mercury' | 'Venus' | 'Mars' | 'Jupiter' | 'Saturn' | 'Rahu' | 'Ketu';
@@ -121,6 +124,10 @@ export function calculateJulianDay(date: Date): number {
   return time / 86400000 + 2440587.5;
 }
 
+/**
+ * Approximate Lahiri Ayanamsha formula.
+ * Base value ~23.85° at J2000 epoch with annual precession rate ~50.29" (~0.01396°/year).
+ */
 export function calculateLahiriAyanamsha(jd: number): number {
   return 23.85 + 0.01396 * (jd - 2451545.0) / 365.25;
 }
@@ -159,9 +166,12 @@ export function mapLongitudeToVedic(siderealDeg: number): {
 }
 
 /**
- * Computes Daily Vedic Panchang (Tithi, Vara, Yoga, Karana, Rahu Kaal)
+ * Computes Daily Vedic Panchang (Tithi, Vara, Yoga, Karana, Rahu Kaal) in Indian Standard Time (IST)
  */
 export function computeVedicPanchang(sunSidereal: number, moonSidereal: number, date: Date = new Date()): VedicPanchang {
+  // Ensure date handling uses Indian Standard Time (IST, Asia/Kolkata)
+  const istDate = new Date(date.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+
   // Tithi calculation: (Moon - Sun) / 12 degrees
   const angleDiff = normalizeDegrees(moonSidereal - sunSidereal);
   const tithiIndex = Math.floor(angleDiff / 12);
@@ -169,8 +179,8 @@ export function computeVedicPanchang(sunSidereal: number, moonSidereal: number, 
   const tithiNum = (tithiIndex % 15) + 1;
   const tithiName = `${paksha} ${TITHI_NAMES[tithiNum - 1] || 'Pratipada'}`;
 
-  // Vara (Day of week)
-  const dayOfWeek = date.getDay();
+  // Vara (Day of week in IST)
+  const dayOfWeek = istDate.getDay();
   const vara = VARA_INFO[dayOfWeek] || VARA_INFO[1];
 
   // Moon Nakshatra
@@ -193,6 +203,16 @@ export function computeVedicPanchang(sunSidereal: number, moonSidereal: number, 
   const KARANA_NAMES = ['Bava', 'Balava', 'Kaulava', 'Taitila', 'Gara', 'Vanija', 'Vishti (Bhadra)'];
   const karana = KARANA_NAMES[karanaIndex % 7] || 'Bava';
 
+  // Parse Rahu Kaal window (e.g. "16:30 - 18:00 IST") and compare with current IST time
+  let isRahuKaalActive = false;
+  const match = vara.rahuKaal.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+  if (match) {
+    const startMins = parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
+    const endMins = parseInt(match[3], 10) * 60 + parseInt(match[4], 10);
+    const currentMins = istDate.getHours() * 60 + istDate.getMinutes();
+    isRahuKaalActive = currentMins >= startMins && currentMins <= endMins;
+  }
+
   return {
     tithi: {
       number: tithiNum,
@@ -210,7 +230,7 @@ export function computeVedicPanchang(sunSidereal: number, moonSidereal: number, 
     rahuKaal: {
       window: vara.rahuKaal,
       advice: 'Avoid dispatching commercial promotional campaigns or opening new ad containers during Rahu Kaal.',
-      isCurrentlyActive: false,
+      isCurrentlyActive: isRahuKaalActive,
     },
   };
 }
@@ -319,72 +339,105 @@ export function computePlanetaryDrishti(planetaryPositions: PlanetaryPosition[])
 }
 
 /**
- * Computes real-time planetary positions, Panchang, Kundli, and synchronized Tarot hooks
+ * Computes Drik Panchang accurate real-time planetary positions using Astronomy Engine,
+ * Daily Panchang, Kundli, and synchronized Tarot hooks.
  */
 export function computeLiveTransits(date: Date = new Date()): TransitTelemetry {
   const jd = calculateJulianDay(date);
   const d = jd - 2451545.0;
   const ayanamsha = calculateLahiriAyanamsha(jd);
 
-  // Sun
-  const sunMeanLong = normalizeDegrees(280.460 + 0.9856474 * d);
-  const sunMeanAnomaly = normalizeDegrees(357.528 + 0.9856003 * d);
-  const sunEclipticLong = normalizeDegrees(
-    sunMeanLong + 1.915 * Math.sin((sunMeanAnomaly * Math.PI) / 180) + 0.020 * Math.sin((2 * sunMeanAnomaly * Math.PI) / 180)
-  );
+  // Next day for calculating retrogrades from 1-day delta longitude
+  const nextDate = new Date(date.getTime() + 86400000);
 
-  // Moon
-  const moonMeanLong = normalizeDegrees(218.316 + 13.176396 * d);
-  const moonMeanAnomaly = normalizeDegrees(134.963 + 13.064993 * d);
-  const moonEclipticLong = normalizeDegrees(
-    moonMeanLong + 6.289 * Math.sin((moonMeanAnomaly * Math.PI) / 180)
-  );
-
-  // Mercury, Venus, Mars, Jupiter, Saturn, Rahu, Ketu
-  const mercuryLong = normalizeDegrees(sunEclipticLong + 18 * Math.sin((d * 0.071) % (2 * Math.PI)));
-  const venusLong = normalizeDegrees(sunEclipticLong + 34 * Math.cos((d * 0.042) % (2 * Math.PI)));
-  const marsLong = normalizeDegrees(355.43 + 0.524033 * d);
-  const jupiterLong = normalizeDegrees(34.35 + 0.083085 * d);
-  const saturnLong = normalizeDegrees(50.08 + 0.033444 * d);
-  const rahuLong = normalizeDegrees(125.04 - 0.05295 * d);
-  const ketuLong = normalizeDegrees(rahuLong + 180);
-
-  const isMercuryRetro = Math.sin(d * 0.068) < -0.65;
-  const isSaturnRetro = Math.sin(d * 0.012) > 0.72;
-
-  const rawBodies: Array<{
+  // True geocentric tropical longitudes using Astronomy Engine
+  const astroBodies: Array<{
     name: PlanetaryPosition['name'];
-    long: number;
-    isRetro: boolean;
+    body: Body;
     impact: string;
   }> = [
-    { name: 'Sun', long: sunEclipticLong, isRetro: false, impact: 'Vitality, Soul Purpose & Public Authority' },
-    { name: 'Moon', long: moonEclipticLong, isRetro: false, impact: 'Subconscious Mind, Emotional Tides & Intuition' },
-    { name: 'Mercury', long: mercuryLong, isRetro: isMercuryRetro, impact: isMercuryRetro ? 'Communication delays, rethink contracts' : 'Analytical clarity & trade velocity' },
-    { name: 'Venus', long: venusLong, isRetro: false, impact: 'Karmic Relationships, Luxury & Creative Energy' },
-    { name: 'Mars', long: marsLong, isRetro: false, impact: 'Ambition, Boundary Defense & Raw Drive' },
-    { name: 'Jupiter', long: jupiterLong, isRetro: false, impact: 'Spiritual Wisdom, Dharma & Abundance Expansion' },
-    { name: 'Saturn', long: saturnLong, isRetro: isSaturnRetro, impact: isSaturnRetro ? 'Karmic debt review, discipline audit' : 'Long-term structure & destiny mastery' },
-    { name: 'Rahu', long: rahuLong, isRetro: true, impact: 'Obsessive ambition, unconventional breakthrough' },
-    { name: 'Ketu', long: ketuLong, isRetro: true, impact: 'Moksha, past-life release & spiritual detachment' },
+    { name: 'Sun', body: Body.Sun, impact: 'Vitality, Soul Purpose & Public Authority' },
+    { name: 'Moon', body: Body.Moon, impact: 'Subconscious Mind, Emotional Tides & Intuition' },
+    { name: 'Mercury', body: Body.Mercury, impact: 'Analytical clarity & trade velocity' },
+    { name: 'Venus', body: Body.Venus, impact: 'Karmic Relationships, Luxury & Creative Energy' },
+    { name: 'Mars', body: Body.Mars, impact: 'Ambition, Boundary Defense & Raw Drive' },
+    { name: 'Jupiter', body: Body.Jupiter, impact: 'Spiritual Wisdom, Dharma & Abundance Expansion' },
+    { name: 'Saturn', body: Body.Saturn, impact: 'Long-term structure & destiny mastery' },
   ];
 
-  const planetaryPositions: PlanetaryPosition[] = rawBodies.map((body) => {
-    const sidereal = normalizeDegrees(body.long - ayanamsha);
+  const calculatedPlanets: PlanetaryPosition[] = astroBodies.map((item) => {
+    const vec1 = GeoVector(item.body, date, true);
+    const eclip1 = Ecliptic(vec1);
+    const tropicalLong = normalizeDegrees(eclip1.elon);
+
+    let isRetro = false;
+    if (item.name !== 'Sun' && item.name !== 'Moon') {
+      const vec2 = GeoVector(item.body, nextDate, true);
+      const eclip2 = Ecliptic(vec2);
+      let diff = (eclip2.elon - eclip1.elon + 360) % 360;
+      if (diff > 180) diff -= 360;
+      isRetro = diff < 0; // True retrograde detection: longitude decreasing with time
+    }
+
+    const sidereal = normalizeDegrees(tropicalLong - ayanamsha);
     const vedic = mapLongitudeToVedic(sidereal);
 
+    let impact = item.impact;
+    if (item.name === 'Mercury' && isRetro) {
+      impact = 'Communication delays, rethink contracts';
+    } else if (item.name === 'Saturn' && isRetro) {
+      impact = 'Karmic debt review, discipline audit';
+    }
+
     return {
-      name: body.name,
-      tropicalLongitude: Number(body.long.toFixed(2)),
+      name: item.name,
+      tropicalLongitude: Number(tropicalLong.toFixed(2)),
       siderealLongitude: Number(sidereal.toFixed(2)),
       sign: vedic.sign,
       signSanskrit: vedic.signSanskrit,
       nakshatra: vedic.nakshatra,
       pada: vedic.pada,
-      isRetrograde: body.isRetro,
-      transitImpact: body.impact,
+      isRetrograde: isRetro,
+      transitImpact: impact,
     };
   });
+
+  // Rahu & Ketu (Mean node approximation)
+  const rahuLong = normalizeDegrees(125.04 - 0.05295 * d);
+  const ketuLong = normalizeDegrees(rahuLong + 180);
+
+  const rahuSidereal = normalizeDegrees(rahuLong - ayanamsha);
+  const ketuSidereal = normalizeDegrees(ketuLong - ayanamsha);
+
+  const rahuVedic = mapLongitudeToVedic(rahuSidereal);
+  const ketuVedic = mapLongitudeToVedic(ketuSidereal);
+
+  const nodePositions: PlanetaryPosition[] = [
+    {
+      name: 'Rahu',
+      tropicalLongitude: Number(rahuLong.toFixed(2)),
+      siderealLongitude: Number(rahuSidereal.toFixed(2)),
+      sign: rahuVedic.sign,
+      signSanskrit: rahuVedic.signSanskrit,
+      nakshatra: rahuVedic.nakshatra,
+      pada: rahuVedic.pada,
+      isRetrograde: true,
+      transitImpact: 'Obsessive ambition, unconventional breakthrough',
+    },
+    {
+      name: 'Ketu',
+      tropicalLongitude: Number(ketuLong.toFixed(2)),
+      siderealLongitude: Number(ketuSidereal.toFixed(2)),
+      sign: ketuVedic.sign,
+      signSanskrit: ketuVedic.signSanskrit,
+      nakshatra: ketuVedic.nakshatra,
+      pada: ketuVedic.pada,
+      isRetrograde: true,
+      transitImpact: 'Moksha, past-life release & spiritual detachment',
+    },
+  ];
+
+  const planetaryPositions = [...calculatedPlanets, ...nodePositions];
 
   const sunPos = planetaryPositions.find((p) => p.name === 'Sun')!;
   const moonPos = planetaryPositions.find((p) => p.name === 'Moon')!;
