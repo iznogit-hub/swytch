@@ -1,11 +1,14 @@
 /**
  * SWYTCH OS - Real-Time NLP Buying-Intent & Sentiment Classifier
- * High-speed classification engine for incoming Instagram, Facebook, and WhatsApp comments & DMs.
- * Segments inbound audience interactions into commercial intent tiers and generates dynamic UPI links.
+ * Bharat-first, Hinglish-native, UPI-commerce ready classification engine.
+ * Segments inbound audience comments/DMs into commercial intent tiers (including COD & Hinglish buying)
+ * and generates dynamic 3-tier NPCI UPI payment deep-links.
  */
 
 export type IntentCategory =
   | 'HIGH_BUYING_INTENT'
+  | 'HINGLISH_BUYING_INTENT'
+  | 'COD_QUERY'
   | 'SKEPTICAL_QUESTION'
   | 'SEEKING_TRANSIT_GUIDANCE'
   | 'GENERAL_APPRECIATION';
@@ -42,6 +45,7 @@ export interface BatchClassificationSummary {
   highIntentCount: number;
   conversionOpportunityValueInr: number;
   intentDistribution: Record<IntentCategory, number>;
+  hinglishRatio: number;
   items: ClassifiedIntent[];
 }
 
@@ -49,6 +53,20 @@ const BUYING_PATTERNS = [
   /price/i, /cost/i, /how much/i, /buy/i, /purchase/i, /link/i, /where to get/i,
   /deck/i, /tarot cards/i, /shipping/i, /order/i, /upi/i, /available/i, /cod/i,
   /dm me/i, /book reading/i, /consultation fee/i, /want one/i, /interested/i
+];
+
+const HINGLISH_BUYING_PATTERNS = [
+  /kitne ka/i, /kitne ka hai/i, /daam/i, /keemat/i, /kimat/i,
+  /price kya/i, /price kya hai/i, /kitne me/i, /kitne mein/i,
+  /chahiye/i, /chahiye mujhe/i, /bhejo/i, /bhej do/i, /bhejna/i,
+  /lena hai/i, /order kaise/i, /kaise milega/i, /kahaan milega/i,
+  /didi chahiye/i, /bhaiya chahiye/i, /de do/i, /dilwa do/i
+];
+
+const COD_PATTERNS = [
+  /cod/i, /cash on delivery/i, /ghar pe paise/i, /delivery pe/i,
+  /cod hai/i, /cod available/i, /cod hoga/i, /cod milega/i,
+  /cash me milega/i, /ghar aake paise/i
 ];
 
 const SKEPTICAL_PATTERNS = [
@@ -65,7 +83,7 @@ const TRANSIT_GUIDANCE_PATTERNS = [
 ];
 
 /**
- * Generates an official NPCI compliant UPI Intent URI and QR code payload
+ * Generates an official NPCI compliant UPI Intent URI and QR code payload with 3-tier Indian pricing
  */
 export function generateUpiPaymentLink(params: {
   amount?: number;
@@ -79,8 +97,21 @@ export function generateUpiPaymentLink(params: {
     payeeVpa = 'shiningtarot@upi',
     payeeName = 'Shining Tarot Studio',
     orderRef = `ST_${Date.now().toString().slice(-6)}`,
-    note = '78-Card Tarot Deck & Vedic Blueprint',
   } = params;
+
+  // 3-Tier Indian Pricing Note logic
+  let note = params.note;
+  if (!note) {
+    if (amount === 99) {
+      note = 'Mini Tarot Reading (1 Question)';
+    } else if (amount === 499) {
+      note = 'Full Kundli PDF + Remedy';
+    } else if (amount === 1499) {
+      note = '78-Card Tarot Deck + Blueprint';
+    } else {
+      note = '78-Card Tarot Deck + Blueprint';
+    }
+  }
 
   const encodedName = encodeURIComponent(payeeName);
   const encodedNote = encodeURIComponent(note);
@@ -101,36 +132,104 @@ export function generateUpiPaymentLink(params: {
 }
 
 /**
- * Classifies a single comment or message with deep intent analysis
+ * Classifies a single comment or message with Bharat-first, Hinglish-native intent analysis
  */
 export function classifyInboundMessage(text: string): ClassifiedIntent {
+  // Step 0: Normalize text
   const clean = text.trim();
+  const lower = clean.toLowerCase();
   const matchedKeywords: string[] = [];
+  const orderRef = `ST_${Date.now().toString().slice(-6)}`;
 
-  // Check 1: Buying Intent
+  // Step 1: Check COD first (highest priority for India)
+  let isCod = false;
+  for (const pat of COD_PATTERNS) {
+    const m = lower.match(pat);
+    if (m) {
+      matchedKeywords.push(m[0].toLowerCase());
+      isCod = true;
+    }
+  }
+
+  if (isCod) {
+    return {
+      rawText: clean,
+      category: 'COD_QUERY',
+      buyingIntentScore: 70,
+      sentiment: 'COMMERCIAL',
+      urgencyLevel: 'HIGH',
+      matchedKeywords,
+      detectedPainPoint: 'Wants Cash on Delivery, hesitant for prepaid UPI',
+      upiPaymentLink: undefined, // DO NOT send UPI for COD
+      suggestedAction: {
+        label: 'Route to WhatsApp COD Confirmation',
+        autoReplyTemplate: `Haan ji COD available hai! 😊 Delivery ke time cash de sakte ho. WhatsApp pe address bhejo: https://wa.me/919368812047?text=Hi%20COD%20Order%20${orderRef} — https://loyalties.space/ugc link for reviews`,
+        routeToWhatsAppPayment: false,
+      },
+    };
+  }
+
+  // Step 2: Check Hinglish Buying
+  let isHinglishBuying = false;
+  for (const pat of HINGLISH_BUYING_PATTERNS) {
+    const m = lower.match(pat);
+    if (m) {
+      matchedKeywords.push(m[0].toLowerCase());
+      isHinglishBuying = true;
+    }
+  }
+
+  if (isHinglishBuying) {
+    const upiDetails = generateUpiPaymentLink({ amount: 1499 });
+    return {
+      rawText: clean,
+      category: 'HINGLISH_BUYING_INTENT',
+      buyingIntentScore: 85, // Higher than English because Hinglish = more serious buyer in India
+      sentiment: 'COMMERCIAL',
+      urgencyLevel: 'URGENT',
+      matchedKeywords,
+      detectedPainPoint: 'Hinglish buyer seeking direct price and delivery in Hindi/English mix',
+      upiPaymentLink: upiDetails,
+      suggestedAction: {
+        label: 'Dispatch Instant Hinglish UPI Link & WhatsApp Order',
+        autoReplyTemplate: `Haan ji bilkul! 😊 78-Card Tarot Deck ka price ₹1,499 hai. Direct 1-click UPI link aapke DM me bhej raha hoon. Ya WhatsApp pe bhi order kar sakte ho: ${upiDetails.webPayUrl}`,
+        routeToWhatsAppPayment: true,
+      },
+    };
+  }
+
+  // Step 3 & 4: Check English Buying Intent
   let buyingScore = 15;
   for (const pat of BUYING_PATTERNS) {
-    const m = clean.match(pat);
+    const m = lower.match(pat);
     if (m) {
       matchedKeywords.push(m[0].toLowerCase());
       buyingScore += 25;
     }
   }
 
-  // Check 2: Skeptical
+  for (const pat of HINGLISH_BUYING_PATTERNS) {
+    const m = lower.match(pat);
+    if (m) {
+      matchedKeywords.push(m[0].toLowerCase());
+      buyingScore += 25;
+    }
+  }
+
+  // Check Skeptical
   let skepticalScore = 0;
   for (const pat of SKEPTICAL_PATTERNS) {
-    const m = clean.match(pat);
+    const m = lower.match(pat);
     if (m) {
       matchedKeywords.push(m[0].toLowerCase());
       skepticalScore += 30;
     }
   }
 
-  // Check 3: Transit Guidance
+  // Check Transit Guidance
   let guidanceScore = 0;
   for (const pat of TRANSIT_GUIDANCE_PATTERNS) {
-    const m = clean.match(pat);
+    const m = lower.match(pat);
     if (m) {
       matchedKeywords.push(m[0].toLowerCase());
       guidanceScore += 20;
@@ -139,7 +238,7 @@ export function classifyInboundMessage(text: string): ClassifiedIntent {
 
   buyingScore = Math.min(100, buyingScore);
 
-  // Intent Decision 1: High Commercial Buying Intent
+  // Intent Decision 1: High Commercial Buying Intent (English)
   if (buyingScore >= 40) {
     const upiDetails = generateUpiPaymentLink({
       amount: 1499,
@@ -217,33 +316,83 @@ export function classifyInboundMessage(text: string): ClassifiedIntent {
 }
 
 /**
- * Evaluates a batch of comments or webhook events
+ * Evaluates a batch of comments or webhook events with Bharat commerce revenue projections
  */
 export function classifyInboundBatch(messages: string[]): BatchClassificationSummary {
   const items = messages.map(classifyInboundMessage);
   const distribution: Record<IntentCategory, number> = {
     HIGH_BUYING_INTENT: 0,
+    HINGLISH_BUYING_INTENT: 0,
+    COD_QUERY: 0,
     SKEPTICAL_QUESTION: 0,
     SEEKING_TRANSIT_GUIDANCE: 0,
     GENERAL_APPRECIATION: 0,
   };
 
   let highIntentCount = 0;
+  let hinglishCount = 0;
+  let conversionOpportunityValueInr = 0;
 
   for (const item of items) {
     distribution[item.category] = (distribution[item.category] || 0) + 1;
+
     if (item.category === 'HIGH_BUYING_INTENT') {
       highIntentCount++;
+      conversionOpportunityValueInr += 1499;
+    } else if (item.category === 'HINGLISH_BUYING_INTENT') {
+      highIntentCount++;
+      hinglishCount++;
+      conversionOpportunityValueInr += 1499;
+    } else if (item.category === 'COD_QUERY') {
+      highIntentCount++;
+      conversionOpportunityValueInr += Math.round(1499 * 0.6); // 60% conversion for COD
+      if (HINGLISH_BUYING_PATTERNS.some((pat) => pat.test(item.rawText))) {
+        hinglishCount++;
+      }
+    } else {
+      if (
+        HINGLISH_BUYING_PATTERNS.some((pat) => pat.test(item.rawText)) ||
+        COD_PATTERNS.some((pat) => pat.test(item.rawText))
+      ) {
+        hinglishCount++;
+      }
     }
   }
 
-  const estValueInr = highIntentCount * 1499;
+  const hinglishRatio = messages.length > 0 ? Number((hinglishCount / messages.length).toFixed(2)) : 0;
 
   return {
     totalAnalyzed: messages.length,
     highIntentCount,
-    conversionOpportunityValueInr: estValueInr,
+    conversionOpportunityValueInr,
     intentDistribution: distribution,
+    hinglishRatio,
     items,
   };
+}
+
+/**
+ * Returns language demographic split for audience comments
+ */
+export function getLanguageStats(items: ClassifiedIntent[]): { english: number; hinglish: number; hindi: number } {
+  let english = 0;
+  let hinglish = 0;
+  let hindi = 0;
+
+  for (const item of items) {
+    if (/[\u0900-\u097F]/.test(item.rawText)) {
+      hindi++;
+    } else if (
+      item.category === 'HINGLISH_BUYING_INTENT' ||
+      item.category === 'COD_QUERY' ||
+      HINGLISH_BUYING_PATTERNS.some((pat) => pat.test(item.rawText)) ||
+      COD_PATTERNS.some((pat) => pat.test(item.rawText))
+    ) {
+      hinglish++;
+    } else {
+      english++;
+    }
+  }
+
+  return { english, hinglish, hindi };
 }

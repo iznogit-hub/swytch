@@ -83,6 +83,24 @@ describe('Tri-Engine Intelligence Suite', () => {
       expect(res.suggestedAction.autoReplyTemplate).toContain('remedy');
     });
 
+    it('detects Hinglish buying intent kitne ka hai and returns 85+ score', () => {
+      const res = classifyInboundMessage('didi kitne ka hai tarot deck? mujhe bhi chahiye');
+      expect(res.category).toBe('HINGLISH_BUYING_INTENT');
+      expect(res.buyingIntentScore).toBeGreaterThanOrEqual(85);
+      expect(res.sentiment).toBe('COMMERCIAL');
+      expect(res.upiPaymentLink).toBeDefined();
+      expect(res.suggestedAction.autoReplyTemplate).toContain('₹1,499');
+    });
+
+    it('detects COD query and does not generate UPI link', () => {
+      const res = classifyInboundMessage('bhaiya cash on delivery milega kya? COD available?');
+      expect(res.category).toBe('COD_QUERY');
+      expect(res.buyingIntentScore).toBe(70);
+      expect(res.upiPaymentLink).toBeUndefined();
+      expect(res.suggestedAction.autoReplyTemplate).toContain('COD available hai');
+      expect(res.suggestedAction.routeToWhatsAppPayment).toBe(false);
+    });
+
     it('evaluates batch comment stream and calculates commercial gross value', () => {
       const comments = [
         'How much for shipping to Delhi? Want one deck!',
