@@ -9,7 +9,13 @@
 
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import { getAuth, Auth, GoogleAuthProvider } from 'firebase/auth';
-import { getFirestore, Firestore, enableIndexedDbPersistence } from 'firebase/firestore';
+import {
+  initializeFirestore,
+  getFirestore,
+  Firestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+} from 'firebase/firestore';
 import { getAnalytics, isSupported } from 'firebase/analytics';
 import { getStorage, FirebaseStorage } from 'firebase/storage';
 
@@ -30,7 +36,21 @@ const firebaseConfig = {
 export const firebaseApp: FirebaseApp = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 export const auth: Auth = getAuth(firebaseApp);
 export const googleProvider = new GoogleAuthProvider();
-export const db: Firestore = getFirestore(firebaseApp);
+
+// Initialize Firestore with modern persistent cache and multi-tab synchronization
+function initFirestore(): Firestore {
+  try {
+    return initializeFirestore(firebaseApp, {
+      localCache: persistentLocalCache({
+        tabManager: persistentMultipleTabManager(),
+      }),
+    });
+  } catch {
+    return getFirestore(firebaseApp);
+  }
+}
+
+export const db: Firestore = initFirestore();
 export const storage: FirebaseStorage = getStorage(firebaseApp);
 
 // Google OAuth: request email and profile scopes
@@ -39,17 +59,8 @@ googleProvider.addScope('profile');
 // Force account picker so owner can switch Google accounts if needed
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-// Enable offline persistence in browser environments
+// Initialize Analytics only in browser (uses measurementId G-NFCQMQ8NN5)
 if (typeof window !== 'undefined') {
-  enableIndexedDbPersistence(db).catch((err) => {
-    if (err.code === 'failed-precondition') {
-      console.warn('[Firebase] Multiple tabs open; offline persistence limited to one tab.');
-    } else if (err.code === 'unimplemented') {
-      console.warn('[Firebase] Current browser does not support IndexedDB persistence.');
-    }
-  });
-
-  // Initialize Analytics only in browser (uses measurementId G-NFCQMQ8NN5)
   isSupported().then((supported) => {
     if (supported) getAnalytics(firebaseApp);
   });

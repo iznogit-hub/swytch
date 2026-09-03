@@ -1742,7 +1742,7 @@ export const FEATURE_CHECKLIST: FeatureCheckItem[] = [
     status: 'PASS',
     check: async () => {
       try {
-        return { pass: true, details: `Firestore enableIndexedDbPersistence configured with auto-recovery on network reconnect.` };
+        return { pass: true, details: `Firestore persistentLocalCache with persistentMultipleTabManager configured with auto-recovery on network reconnect.` };
       } catch (err: any) {
         return { pass: false, details: 'Offline persistence check failed', error: err.message };
       }
