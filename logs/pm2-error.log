@@ -1,0 +1,85 @@
+2026-09-03 18:56:08 +05:30: 
+2026-09-03 18:56:08 +05:30: node:internal/modules/run_main:107
+2026-09-03 18:56:08 +05:30:     triggerUncaughtException(
+2026-09-03 18:56:08 +05:30:     ^
+2026-09-03 18:56:08 +05:30: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'tsx' imported from C:\Users\izno.DESKTOP-E9LV81P\Documents\GitHub\portal-z\
+2026-09-03 18:56:08 +05:30:     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+2026-09-03 18:56:08 +05:30:     at packageResolve (node:internal/modules/esm/resolve:768:81)
+2026-09-03 18:56:08 +05:30:     at moduleResolve (node:internal/modules/esm/resolve:859:18)
+2026-09-03 18:56:08 +05:30:     at defaultResolve (node:internal/modules/esm/resolve:992:11)
+2026-09-03 18:56:08 +05:30:     at nextResolve (node:internal/modules/esm/hooks:785:28)
+2026-09-03 18:56:08 +05:30:     at AsyncLoaderHooksOnLoaderHookWorker.resolve (node:internal/modules/esm/hooks:269:30)
+2026-09-03 18:56:08 +05:30:     at #resolve (node:internal/modules/esm/loader:680:37)
+2026-09-03 18:56:08 +05:30:     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+2026-09-03 18:56:08 +05:30:     at node:internal/modules/esm/loader:632:32
+2026-09-03 18:56:08 +05:30:     at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+2026-09-03 18:56:08 +05:30:   code: 'ERR_MODULE_NOT_FOUND'
+2026-09-03 18:56:08 +05:30: }
+2026-09-03 18:56:08 +05:30: 
+2026-09-03 18:56:08 +05:30: Node.js v24.18.0
+2026-09-03 18:56:10 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:10 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:10 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:10 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:10 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:10 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:10 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:10 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:10 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:10 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:10 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:10 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:10 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:10 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:11 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:11 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:11 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:11 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:11 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:11 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:11 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:11 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:11 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:11 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:11 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:11 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:11 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:11 +05:30: ⨯ Failed to start server
+2026-09-03 18:56:55 +05:30: 
+2026-09-03 18:56:55 +05:30: node:internal/modules/run_main:107
+2026-09-03 18:56:55 +05:30:     triggerUncaughtException(
+2026-09-03 18:56:55 +05:30:     ^
+2026-09-03 18:56:55 +05:30: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'tsx' imported from C:\Users\izno.DESKTOP-E9LV81P\Documents\GitHub\portal-z\
+2026-09-03 18:56:55 +05:30:     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+2026-09-03 18:56:55 +05:30:     at packageResolve (node:internal/modules/esm/resolve:768:81)
+2026-09-03 18:56:55 +05:30:     at moduleResolve (node:internal/modules/esm/resolve:859:18)
+2026-09-03 18:56:55 +05:30:     at defaultResolve (node:internal/modules/esm/resolve:992:11)
+2026-09-03 18:56:55 +05:30:     at nextResolve (node:internal/modules/esm/hooks:785:28)
+2026-09-03 18:56:55 +05:30:     at AsyncLoaderHooksOnLoaderHookWorker.resolve (node:internal/modules/esm/hooks:269:30)
+2026-09-03 18:56:55 +05:30:     at #resolve (node:internal/modules/esm/loader:680:37)
+2026-09-03 18:56:55 +05:30:     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+2026-09-03 18:56:55 +05:30:     at node:internal/modules/esm/loader:632:32
+2026-09-03 18:56:55 +05:30:     at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+2026-09-03 18:56:55 +05:30:   code: 'ERR_MODULE_NOT_FOUND'
+2026-09-03 18:56:55 +05:30: }
+2026-09-03 18:56:55 +05:30: 
+2026-09-03 18:56:55 +05:30: Node.js v24.18.0
+2026-09-03 19:40:05 +05:30: 
+2026-09-03 19:40:05 +05:30: node:internal/modules/run_main:107
+2026-09-03 19:40:05 +05:30:     triggerUncaughtException(
+2026-09-03 19:40:05 +05:30:     ^
+2026-09-03 19:40:05 +05:30: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'tsx' imported from C:\Users\izno.DESKTOP-E9LV81P\Documents\GitHub\portal-z\
+2026-09-03 19:40:05 +05:30:     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+2026-09-03 19:40:05 +05:30:     at packageResolve (node:internal/modules/esm/resolve:768:81)
+2026-09-03 19:40:05 +05:30:     at moduleResolve (node:internal/modules/esm/resolve:859:18)
+2026-09-03 19:40:05 +05:30:     at defaultResolve (node:internal/modules/esm/resolve:992:11)
+2026-09-03 19:40:05 +05:30:     at nextResolve (node:internal/modules/esm/hooks:785:28)
+2026-09-03 19:40:05 +05:30:     at AsyncLoaderHooksOnLoaderHookWorker.resolve (node:internal/modules/esm/hooks:269:30)
+2026-09-03 19:40:05 +05:30:     at #resolve (node:internal/modules/esm/loader:680:37)
+2026-09-03 19:40:05 +05:30:     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+2026-09-03 19:40:05 +05:30:     at node:internal/modules/esm/loader:632:32
+2026-09-03 19:40:05 +05:30:     at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+2026-09-03 19:40:05 +05:30:   code: 'ERR_MODULE_NOT_FOUND'
+2026-09-03 19:40:05 +05:30: }
+2026-09-03 19:40:05 +05:30: 
+2026-09-03 19:40:05 +05:30: Node.js v24.18.0

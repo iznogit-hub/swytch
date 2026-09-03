@@ -26,6 +26,10 @@ const inMemoryBlacklist = new Set<string>();
 const inMemoryDLQ: DLQItem[] = [];
 const inMemoryHistory: Record<string, { lastSentAt: string; leadId: string; businessName?: string }> = {};
 
+// In-memory webhook message deduplication cache with TTL (24h)
+const webhookMessageCache = new Map<string, { timestamp: number; platform: string }>();
+const WEBHOOK_MESSAGE_TTL_MS = 24 * 60 * 60 * 1000;
+
 function getNodeModules() {
   if (typeof window === "undefined") {
     try {
@@ -250,5 +254,47 @@ export class IdempotencyEngine {
     } catch {
       return inMemoryDLQ;
     }
+  }
+
+  /**
+   * 4. Webhook Ingress Idempotency: Checks if an incoming webhook message ID has already been seen
+   */
+  public static isWebhookDuplicate(messageId: string): boolean {
+    if (!messageId) return false;
+    this.pruneExpiredWebhookMessages();
+    return webhookMessageCache.has(messageId);
+  }
+
+  /**
+   * Records a processed webhook message ID with platform metadata and timestamp
+   */
+  public static recordWebhookMessage(messageId: string, platform: string = "unknown"): void {
+    if (!messageId) return;
+    this.pruneExpiredWebhookMessages();
+    webhookMessageCache.set(messageId, {
+      timestamp: Date.now(),
+      platform,
+    });
+  }
+
+  /**
+   * Auto-evicts expired webhook records when cache exceeds boundary (preventing unbounded memory growth)
+   */
+  private static pruneExpiredWebhookMessages(): void {
+    const now = Date.now();
+    if (webhookMessageCache.size > 2000) {
+      for (const [mid, meta] of webhookMessageCache.entries()) {
+        if (now - meta.timestamp > WEBHOOK_MESSAGE_TTL_MS) {
+          webhookMessageCache.delete(mid);
+        }
+      }
+    }
+  }
+
+  /**
+   * Resets the webhook deduplication cache (used for testing and isolated verification)
+   */
+  public static resetWebhookCache(): void {
+    webhookMessageCache.clear();
   }
 }

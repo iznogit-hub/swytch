@@ -8,6 +8,13 @@ export class SpintaxEngine {
   /**
    * Resolves all `{a|b|c}` spintax blocks in a string recursively.
    */
+  public static parse(template: string, seed?: number): string {
+    return this.spin(template, seed);
+  }
+
+  /**
+   * Resolves all `{a|b|c}` spintax blocks in a string recursively.
+   */
   public static spin(template: string, seed?: number): string {
     let rng = seed !== undefined ? this.createSeededRng(seed) : Math.random;
     const spintaxRegex = /\{([^{}]+)\}/g;

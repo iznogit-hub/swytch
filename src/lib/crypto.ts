@@ -1,28 +1,50 @@
 /**
- * SWYTCH OS - Token Vault Cryptographic Service (Survival Guard 3)
+ * SWYTCH OS - Hardened Token Vault Cryptographic Service
  * App ID: 861417216100392
  * 
  * Algorithm: AES-256-GCM authenticated encryption
- * Features:
- * - Multi-key Keyring (v1 active, v0 fallback)
- * - Zero-downtime key rotation
- * - Backup dump routines for deploy resilience
+ * Strict 96-bit random IVs, 128-bit authentication tags, and multi-version keyring fallback.
  */
 
 import crypto from 'crypto';
-import fs from 'fs';
-import path from 'path';
 
-const ALGORITHM = 'aes-256-gcm';
-const IV_LENGTH = 12; // 96 bits for GCM
-const AUTH_TAG_LENGTH = 16; // 128 bits
+export const ALGORITHM = 'aes-256-gcm';
+export const IV_LENGTH = 12; // 96-bit nonce for AES-GCM
+export const AUTH_TAG_LENGTH = 16; // 128-bit authentication tag
 
 export const CURRENT_KEY_VERSION = 1;
 
-// Master Keyring Map
+/**
+ * Production key resolution:
+ * Ensures strict 32-byte keys for AES-256.
+ * In production, throws error if required environment secret is missing.
+ */
+export function resolveKey(envVar: string | undefined, version: number): Buffer {
+  if (!envVar) {
+    if (process.env.NODE_ENV === 'production') {
+      if (version === 1) {
+        throw new Error(`CRITICAL: Missing encryption key for version v${version}`);
+      }
+      // For legacy fallback v0, derive deterministic fallback from active production key
+      const masterKey = process.env.META_TOKEN_SECRET_V1 || process.env.TOKEN_VAULT_KEY_V1;
+      if (masterKey) {
+        return crypto.createHash('sha256').update(`${masterKey}_legacy_v0`).digest();
+      }
+      throw new Error(`CRITICAL: Missing encryption key for version v${version}`);
+    }
+    // Deterministic dev/test fallback
+    return crypto.createHash('sha256').update(`dev_fallback_key_v${version}`).digest();
+  }
+  // Ensure key is 32 bytes (256 bits)
+  return envVar.length === 64 && /^[0-9a-fA-F]+$/.test(envVar)
+    ? Buffer.from(envVar, 'hex')
+    : crypto.createHash('sha256').update(envVar).digest();
+}
+
+// Master Keyring Map (active v1, fallback v0)
 const KEYRING: Record<number, Buffer> = {
-  1: crypto.createHash('sha256').update(process.env.META_TOKEN_SECRET_V1 || 'swytch_master_vault_key_v1_861417216100392').digest(),
-  0: crypto.createHash('sha256').update(process.env.META_TOKEN_SECRET_V0 || 'swytch_master_vault_key_v0_fallback').digest(),
+  1: resolveKey(process.env.META_TOKEN_SECRET_V1 || process.env.TOKEN_VAULT_KEY_V1, 1),
+  0: resolveKey(process.env.META_TOKEN_SECRET_V0, 0),
 };
 
 export interface EncryptedTokenPayload {
@@ -34,12 +56,14 @@ export interface EncryptedTokenPayload {
 }
 
 export function getKeyForVersion(version: number): Buffer {
-  const key = KEYRING[version];
-  if (!key) {
-    // Fallback to active key
-    return KEYRING[CURRENT_KEY_VERSION];
+  if (!KEYRING[version]) {
+    if (process.env.NODE_ENV !== 'production') {
+      KEYRING[version] = resolveKey(undefined, version);
+    } else {
+      throw new Error(`Unsupported keyring version: v${version}`);
+    }
   }
-  return key;
+  return KEYRING[version];
 }
 
 /**
@@ -50,14 +74,14 @@ export function encryptToken(plainText: string, keyVersion: number = CURRENT_KEY
   const iv = crypto.randomBytes(IV_LENGTH);
 
   const cipher = crypto.createCipheriv(ALGORITHM, key, iv, { authTagLength: AUTH_TAG_LENGTH });
-  let encrypted = cipher.update(plainText, 'utf8', 'hex');
-  encrypted += cipher.final('hex');
+  let ciphertext = cipher.update(plainText, 'utf8', 'hex');
+  ciphertext += cipher.final('hex');
 
   const authTag = cipher.getAuthTag();
 
   return {
-    ciphertext: encrypted,
-    encryptedToken: encrypted,
+    ciphertext,
+    encryptedToken: ciphertext,
     iv: iv.toString('base64'),
     authTag: authTag.toString('base64'),
     keyVersion,
@@ -68,10 +92,14 @@ export function encryptToken(plainText: string, keyVersion: number = CURRENT_KEY
  * Decrypt token payload with automatic Keyring fallback support
  */
 export function decryptToken(payload: EncryptedTokenPayload): string {
+  if (!payload || !payload.ciphertext || !payload.iv || !payload.authTag) {
+    throw new Error('Integrity check failed: Token ciphertext tampered or key destroyed.');
+  }
+
   const iv = Buffer.from(payload.iv, 'base64');
   const authTag = Buffer.from(payload.authTag, 'base64');
 
-  // Attempt 1: Try specified keyVersion
+  // Attempt 1: Target specified key version
   try {
     const key = getKeyForVersion(payload.keyVersion);
     const decipher = crypto.createDecipheriv(ALGORITHM, key, iv, { authTagLength: AUTH_TAG_LENGTH });
@@ -80,10 +108,9 @@ export function decryptToken(payload: EncryptedTokenPayload): string {
     decrypted += decipher.final('utf8');
     return decrypted;
   } catch (err) {
-    // Attempt 2: Try fallback keys in keyring
-    const allVersions = Object.keys(KEYRING).map(Number);
-    for (const v of allVersions) {
-      if (v === payload.keyVersion) continue;
+    // Attempt 2: Traverse remaining keyring versions
+    const alternateVersions = Object.keys(KEYRING).map(Number).filter((v) => v !== payload.keyVersion);
+    for (const v of alternateVersions) {
       try {
         const fallbackKey = KEYRING[v];
         const decipher = crypto.createDecipheriv(ALGORITHM, fallbackKey, iv, { authTagLength: AUTH_TAG_LENGTH });
@@ -94,7 +121,7 @@ export function decryptToken(payload: EncryptedTokenPayload): string {
         return decrypted;
       } catch {}
     }
-    throw new Error(`Failed to decrypt token with active and fallback keyring versions.`);
+    throw new Error('Integrity check failed: Token ciphertext tampered or key destroyed.');
   }
 }
 

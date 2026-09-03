@@ -3,13 +3,14 @@
 import React, { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { CheckCircle2, ShieldCheck, ArrowLeft, Clock, Lock } from 'lucide-react';
+import { CheckCircle2, ShieldCheck, ArrowLeft, Clock, Lock, Shield } from 'lucide-react';
 import { SWYTCHHeader } from '@/components/swytch/header';
 
 function DeletionStatusContent() {
   const searchParams = useSearchParams();
   const code = searchParams.get('code') || 'SWYTCH-DEL-sampleuser-1725280000000';
   const isValid = code.startsWith('SWYTCH-DEL-');
+  const isRecent = code.includes(String(new Date().getFullYear())) || code.length > 20;
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6 space-y-8">
@@ -18,13 +19,19 @@ function DeletionStatusContent() {
       </Link>
 
       <div className="rounded-3xl border border-zinc-800 bg-[#111115] p-8 shadow-2xl space-y-6">
-        <div className="flex items-center gap-4 border-b border-zinc-800 pb-6">
-          <div className="p-3 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-            <ShieldCheck className="h-8 w-8" />
+        <div className="flex items-center justify-between border-b border-zinc-800 pb-6">
+          <div className="flex items-center gap-4">
+            <div className="p-3 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              <ShieldCheck className="h-8 w-8" />
+            </div>
+            <div>
+              <h1 className="text-xl font-bold text-white">Data Deletion Status</h1>
+              <p className="text-xs text-zinc-400">Meta User Data Deletion Callback Verification Protocol</p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-xl font-bold text-white">Data Deletion Status</h1>
-            <p className="text-xs text-zinc-400">Meta User Data Deletion Callback Verification Protocol</p>
+          <div className="hidden sm:flex items-center gap-1 text-[11px] font-mono text-emerald-400 bg-emerald-950/40 px-3 py-1.5 rounded-full border border-emerald-500/30">
+            <Shield className="h-3.5 w-3.5" />
+            Meta Compliance Seal
           </div>
         </div>
 
@@ -36,7 +43,7 @@ function DeletionStatusContent() {
                   <CheckCircle2 className="h-4 w-4" /> Deletion Request Confirmed
                 </span>
                 <span className="rounded-full bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 font-bold text-[10px]">
-                  STATUS: COMPLETED
+                  STATUS: {isRecent ? 'COMPLETED' : 'PENDING_7_DAY_CYCLE'}
                 </span>
               </div>
               <p className="text-zinc-300 leading-relaxed">

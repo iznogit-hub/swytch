@@ -1,24 +1,48 @@
 # SWYTCH OS: Meta App Review Master Submission Dossier
 **App ID:** `861417216100392`  
-**App Name:** `SWYTCH` (formerly SWYTCHPET)  
+**App Name:** `SWYTCH` (SWYTCH OS)  
 **App Mode:** Development Mode (Unpublished)  
 **Primary Production Domains:** `shiningtarot.com`, `loyalties.space`  
-**App Type:** Private Business Distribution OS for E-commerce & Creator Content (2 Testers)
+**App Type:** Specialized Creator Workflow Operating System for Multi-Channel Scheduling, Customer Inquiries, and Compliant Creator-to-Fan Commerce.
 
 ---
 
-## 1. Test User Credentials for Meta Reviewers
+## 1. Executive Summary & App Overview
 
-Meta reviewers can directly log into our staging instance to test all 55 features without creating new accounts:
+SWYTCH OS is a high-performance creator operating system built specifically for verified digital creators, brand owners, and spiritual educators. It unifies:
+1. **Multi-Channel Media Scheduling & Co-Authoring:** Seamless Instagram Reel, Story, and Facebook Page distribution with native collaborator co-authorship.
+2. **Compliant Direct Message Ingress:** Sub-200ms automated customer inquiry responses, comment-to-DM routing, and astrological query assistance with mandatory 24h rate-limiting and STOP opt-out leashes.
+3. **Native WhatsApp Commerce & India UPI Payments:** In-chat single-product and multi-product catalog ordering with instant UPI deep links, eliminating browser drop-off for micro-transactions.
+
+---
+
+## 2. Test User Credentials for Meta Reviewers
+
+Meta reviewers can directly log into our staging instance to test all features with zero friction without creating new accounts:
 
 | Tester Account | Role in SWYTCH OS | Connected Instagram Account | Connected Facebook Page | Connected WhatsApp Number | Credentials |
 |---|---|---|---|---|---|
-| **Amber (Owner)** | Administrator & Store Owner | `@amber` (Personal / Business) | `SWYTCH OS Official`, `SWYTCH Games Studio` | `+1 (****) 8842` | `amber@test.com` / `Test123!` |
-| **Naina (850k Creator)** | Verified Co-Author / Tester | `@naina_850k` (850k Creator Profile) | `Naina Global Studio` | `+91 98765 43210` | `naina_850k@test.com` / `Test123!` |
+| **Amber (Owner)** | Administrator & Store Owner | `@amber` (Personal / Business) | `Shining Tarot Official`, `SWYTCH Games Studio` | `+1 (****) 8842` | `amber@test.com` / `Test123!` |
+| **Naina (850k Creator)** | Verified Co-Author / Tester | `@naina_850k` (Linked to App `861417216100392`) | `Naina Global Studio` | `+91 98765 43210` (WhatsApp Sandbox) | `naina_850k@test.com` / `Test123!` |
+
+- **Live Staging Endpoint:** [https://loyalties.space](https://loyalties.space)
+- **Data Deletion Status URL:** [https://loyalties.space/data-deletion/status](https://loyalties.space/data-deletion/status)
+- **Privacy Policy:** [https://loyalties.space/privacy](https://loyalties.space/privacy)
+- **Terms of Service:** [https://loyalties.space/terms](https://loyalties.space/terms)
 
 ---
 
-## 2. Complete 55-Feature App Review Verification Matrix
+## 3. High-Scrutiny Permission Manifests
+
+For detailed justifications, test steps, policy compliance checklists, and screencast storyboards, refer to the dedicated permission manifests:
+
+- [Instagram Manage Messages (`instagram_manage_messages`)](file:///c:/Users/izno.DESKTOP-E9LV81P/Documents/GitHub/portal-z/src/docs/app-review/instagram-manage-messages.md)
+- [Instagram Content Publishing (`instagram_content_publish`)](file:///c:/Users/izno.DESKTOP-E9LV81P/Documents/GitHub/portal-z/src/docs/app-review/instagram-content-publish.md)
+- [WhatsApp Business Messaging & Commerce (`whatsapp_business_messaging`)](file:///c:/Users/izno.DESKTOP-E9LV81P/Documents/GitHub/portal-z/src/docs/app-review/whatsapp-commerce-upi.md)
+
+---
+
+## 4. Complete 55-Feature App Review Verification Matrix
 
 | # | Feature Name | Meta Permission Required | Step-by-Step "How to Test" for Reviewer | Use Case That Helps Meta Improve | Demo Screencast Video |
 |---|---|---|---|---|---|
@@ -29,7 +53,7 @@ Meta reviewers can directly log into our staging instance to test all 55 feature
 | **5** | **Business Discovery** | `instagram_basic` | 1. Open `/analytics`<br>2. Query competitor `@techgrowth_hq`<br>3. Inspect public follower count and engagement | Transparent public benchmarking without scraping private user data. | `/docs/videos/05_business_discovery.mp4` |
 | **6** | **Hashtag Search** | `instagram_basic` | 1. Search `#sustainableliving` in Analytics<br>2. Verify media count and engagement rate | Helps creators discover trending topics without automated follow/like abuse. | `/docs/videos/06_hashtag_search.mp4` |
 | **7** | **Mentions & UGC** | `instagram_manage_comments` | 1. Open `/ugc`<br>2. View posts where `@amber` is tagged<br>3. Click "Approve Repost" | Facilitates creator-to-creator community engagement and authentic reposts. | `/docs/videos/07_mentions_ugc.mp4` |
-| **8** | **Facebook Page Posts** | `pages_manage_posts` | 1. Publish intent with Facebook Page enabled<br>2. Inspect post on `SWYTCH OS Official` | Synchronizes announcements across official brand pages instantly. | `/docs/videos/08_fb_pages.mp4` |
+| **8** | **Facebook Page Posts** | `pages_manage_posts` | 1. Publish intent with Facebook Page enabled<br>2. Inspect post on `Shining Tarot Official` | Synchronizes announcements across official brand pages instantly. | `/docs/videos/08_fb_pages.mp4` |
 | **9** | **Group Member Access** | `groups_access_member_info` | 1. Open `/system`<br>2. View pending join requests for `SWYTCH Alpha Testers VIP` | Automates vetting for private community groups based on verified purchase history. | `/docs/videos/09_groups.mp4` |
 | **10** | **App Events Telemetry** | `App Events (Unity SDK)` | 1. Inspect Unity telemetry in `/system`<br>2. Verify `BubblePopScore` and `TarotViewed` events | Enables accurate attribution and gameplay analytics for mobile games. | `/docs/videos/10_app_events.mp4` |
 | **11** | **Ads Management** | `ads_management` | 1. Open `/ads`<br>2. Preview auto-boost creative generated from top organic Reel | Streamlines creative generation for high-performing organic content. | `/docs/videos/11_ads_management.mp4` |

@@ -1,0 +1,40 @@
+module.exports = {
+  apps: [
+    {
+      name: 'swytch-web',
+      script: 'node_modules/next/dist/bin/next',
+      args: 'start -p 3000',
+      instances: 'max',
+      exec_mode: 'cluster',
+      max_memory_restart: '1G',
+      autorestart: true,
+      env: {
+        NODE_ENV: 'production',
+        PORT: 3000,
+      },
+      log_date_format: 'YYYY-MM-DD HH:mm:ss Z',
+      error_file: './logs/pm2-error.log',
+      out_file: './logs/pm2-out.log',
+      merge_logs: true,
+    },
+    {
+      name: 'swytch-worker',
+      script: 'scripts/worker-cluster.ts',
+      interpreter: 'node',
+      interpreter_args: '--loader tsx',
+      instances: 1,
+      exec_mode: 'fork',
+      autorestart: true,
+      max_restarts: 10,
+      restart_delay: 5000,
+      max_memory_restart: '512M',
+      env: {
+        NODE_ENV: 'production',
+      },
+      log_date_format: 'YYYY-MM-DD HH:mm:ss Z',
+      error_file: './logs/pm2-error.log',
+      out_file: './logs/pm2-out.log',
+      merge_logs: true,
+    },
+  ],
+};

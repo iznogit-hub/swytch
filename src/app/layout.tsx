@@ -37,6 +37,14 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
   },
+  verification: {
+    other: {
+      'facebook-domain-verification': ['m0bgpv09bkycx4pudk1bhcmtdmjgfi'],
+    },
+  },
+  other: {
+    'facebook-domain-verification': 'm0bgpv09bkycx4pudk1bhcmtdmjgfi',
+  },
 };
 
 export const viewport: Viewport = {
@@ -55,6 +63,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
       <head>
+        <meta name="facebook-domain-verification" content="m0bgpv09bkycx4pudk1bhcmtdmjgfi" />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

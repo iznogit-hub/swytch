@@ -1,32 +1,55 @@
 # Meta App Review: `instagram_content_publish`
 
 ## 1. Feature Name & Permission
-- **Feature Name:** Instagram Content Publishing & Co-Author Collaboration
+- **Feature Name:** Instagram Content Publishing, Collaborator Co-Authorship & Story Scheduling
 - **Permission Requested:** `instagram_content_publish`
 
 ## 2. Test User Credentials
-- **Account 1 (Owner):** `amber@test.com` / `Test123!` (Instagram: `@amber`)
-- **Account 2 (Creator):** `naina_850k@test.com` / `Test123!` (Instagram: `@naina_850k`, 850k followers)
+- **Account 1 (Store Owner):** `amber@test.com` / `Test123!` (Instagram: `@amber`)
+- **Account 2 (Creator / Verified Tester):** `naina_850k@test.com` / `Test123!` (Instagram: `@naina_850k`, 850k followers)
+- **Staging Instance:** [https://loyalties.space](https://loyalties.space)
 
-## 3. Step-by-Step Instructions for Meta Reviewer
-1. Log in to [loyalties.space](https://loyalties.space) using the credentials:
-   - Email: `amber@test.com`
-   - Password: `Test123!`
-2. Navigate to the **Publisher / Command Center** (`/`).
-3. In Step 1 (Intent Bar), write a test announcement:
-   `"Welcome to the official Shining Tarot 2026 launch! ✨"`
-4. In the destination selection, verify both **Amber (Owner)** and **Naina 850k** are selected, and the **Collab** toggle is enabled.
-5. Click **Review & Publish**. The Review Drawer opens displaying the Instagram Reel container preview with co-author tag `@naina_850k`.
-6. Click **Publish Selected**.
-7. Verify that the success banner displays a valid Media Container ID and published Media ID.
-8. Log into Instagram as `@naina_850k` (Tester 2) and verify the Reel appears in the feed with Amber as co-author.
+---
 
-## 4. Use Case That Helps Meta Improve
-> **Creator & Brand Co-Author Efficiency:** Amber (brand owner) and Naina (850k creator) previously uploaded identical video files separately, causing duplicate content penalties, inconsistent view tracking, and server bloat. By utilizing `instagram_content_publish` with collaborative co-authorship, a single high-quality Reel is distributed across both audience bases simultaneously. This reduces platform storage redundancies, optimizes graph delivery, and provides a cleaner user experience for followers.
+## 3. Detailed Justification for `instagram_content_publish`
 
-## 5. Screencast Video Script (2-Minute Video)
-- **[0:00 - 0:25]**: Introduction to SWYTCH OS interface and connected tester accounts.
-- **[0:25 - 0:55]**: Writing intent, selecting co-author `@naina_850k`, and tagging product from `shiningtarot.com`.
-- **[0:55 - 1:25]**: Reviewing destination payload in the 2-step drawer and clicking Publish.
-- **[1:25 - 2:00]**: Verification on Instagram app showing co-authored Reel published live.
-- **Video Path:** `/docs/videos/01_ig_publish.mp4`
+SWYTCH OS centralizes publishing workflows between brand owner Amber and verified creator `@naina_850k`:
+
+1. **Reels Publishing with Collaborator Co-Authorship:**
+   - Rather than uploading duplicate video files across multiple accounts, SWYTCH OS uses `instagram_content_publish` with `collaborators: ['naina_850k']`.
+   - This creates a unified Instagram Reel distributed simultaneously across both `@amber` and `@naina_850k`, eliminating duplicate platform storage and unifying audience reach.
+
+2. **Ephemeral Story Publishing with Link Stickers:**
+   - Publishes time-sensitive daily Panchang stories with interactive link stickers leading to verified product catalogs on `shiningtarot.com`.
+
+3. **Catalog Product Tagging:**
+   - Seamlessly attaches shoppable product tags (e.g. *78-Card Rider-Waite Tarot Deck*) to published media containers, allowing fans to discover authentic creator merchandise.
+
+---
+
+## 4. Step-by-Step Instructions for Meta Reviewer
+
+1. Log in to [loyalties.space](https://loyalties.space) using `amber@test.com` / `Test123!`.
+2. Open the **Command Center / Publisher** (`/`).
+3. Enter the test announcement in the Intent Composer:
+   `"Full Moon Vedic Reading & 78-Card Tarot Spread with @naina_850k! 🌕✨"`
+4. In the destination matrix, enable **Instagram Reel** and check **Co-Author with @naina_850k**.
+5. Optionally attach a product tag (*78-Card Tarot Deck*).
+6. Click **Review & Preview**. Inspect the rendered mobile preview and publishing parameters.
+7. Click **Publish Selected** (or select a scheduled time for automated cron publishing).
+8. Verify that the response returns HTTP 200 with container ID and published media ID.
+9. Log into Instagram as `@naina_850k` to confirm the co-authored Reel appears live in the creator feed.
+
+---
+
+## 5. Screen Recording Storyboard (Draft Creation → Preview → Scheduling → Confirmation)
+
+- **Frame 1 [0:00 - 0:30] — Draft Creation:**
+  Creator composes caption, selects video asset, and toggles collaborator co-authoring with `@naina_850k`.
+- **Frame 2 [0:30 - 1:00] — Multi-Destination Preview:**
+  Reviewing the exact visual rendering in the 2-step review drawer with tagged product coordinates.
+- **Frame 3 [1:00 - 1:30] — Scheduling & Execution:**
+  Choosing instant publish or setting future timestamp for the automated `/api/cron/publish-scheduled` worker.
+- **Frame 4 [1:30 - 2:00] — Live Instagram Confirmation:**
+  Navigating to Instagram app to show the published post live on both profile grids with co-author tags.
+- **Video Reference:** `/docs/videos/01_ig_publish.mp4`

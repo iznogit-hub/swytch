@@ -4,12 +4,16 @@ import type { NextRequest } from 'next/server';
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // 1. Whitelist webhooks, public legal pages, data deletion, onboarding, and static assets
+  // 1. Public Compliance Whitelist (Zero Authentication Required)
+  // Ensures Meta crawler bots and incognito users can access compliance routes immediately
   if (
-    pathname.startsWith('/api') ||
+    pathname.startsWith('/api/data-deletion') ||
+    pathname.startsWith('/data-deletion/status') ||
     pathname.startsWith('/data-deletion') ||
     pathname.startsWith('/privacy') ||
     pathname.startsWith('/terms') ||
+    pathname.startsWith('/api/webhook') ||
+    pathname.startsWith('/api') ||
     pathname.startsWith('/onboarding') ||
     pathname.startsWith('/_next') ||
     pathname.startsWith('/favicon.ico')
@@ -17,10 +21,21 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // 2. Read role from custom cookie or authorization header
-  const role = request.cookies.get('swytch_role')?.value || request.headers.get('x-swytch-role') || 'owner';
+  // 2. Read role from custom cookie, header, or user identity
+  const userHeader = request.headers.get('x-swytch-user') || '';
+  let role = request.cookies.get('swytch_role')?.value || request.headers.get('x-swytch-role');
 
-  // 3. Creator Role Restriction (Easy Mode Lock - only / allowed)
+  if (!role) {
+    if (userHeader.toLowerCase() === 'iznoatwork@gmail.com') {
+      role = 'owner';
+    } else if (userHeader.toLowerCase().includes('naina')) {
+      role = 'creator';
+    } else {
+      role = 'owner';
+    }
+  }
+
+  // 3. Creator Role Restriction (@naina_850k: Easy Mode Lock - only / and /ugc allowed)
   if (role === 'creator') {
     if (pathname !== '/' && !pathname.startsWith('/ugc')) {
       const url = request.nextUrl.clone();
@@ -61,6 +76,7 @@ export function proxy(request: NextRequest) {
     }
   }
 
+  // 7. Owner (iznoatwork@gmail.com): Unrestricted access to all routes
   return NextResponse.next();
 }
 

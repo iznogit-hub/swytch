@@ -3,7 +3,13 @@ import { webhookFortress } from '@/lib/webhook-fortress';
 
 export const dynamic = 'force-dynamic';
 
-const VERIFY_TOKEN = process.env.META_VERIFY_TOKEN || 'swytch_meta_verify_token_dev_861417216100392';
+function getVerifyToken(): string {
+  const token = process.env.META_VERIFY_TOKEN;
+  if (process.env.NODE_ENV === 'production' && !token) {
+    throw new Error('CRITICAL: META_VERIFY_TOKEN environment variable is missing in production.');
+  }
+  return token || 'swytch_meta_verify_token_dev_861417216100392';
+}
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -11,8 +17,9 @@ export async function GET(request: NextRequest) {
   const mode = searchParams.get('hub.mode');
   const token = searchParams.get('hub.verify_token');
   const challenge = searchParams.get('hub.challenge');
+  const verifyToken = getVerifyToken();
 
-  if (mode === 'subscribe' && token === VERIFY_TOKEN && challenge) {
+  if (mode === 'subscribe' && token === verifyToken && challenge) {
     return new Response(challenge, {
       status: 200,
       headers: { 'Content-Type': 'text/plain' },

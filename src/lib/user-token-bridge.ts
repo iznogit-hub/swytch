@@ -1,15 +1,14 @@
 /**
- * SWYTCH OS - User Token Bridge (Layer 4)
+ * SWYTCH OS - Prisma User Token Bridge (Layer 4)
  * App ID: 861417216100392
  * 
  * Bridges Firebase Auth identities with Prisma Token Vault.
- * Keeps AES-256-GCM encrypted Meta access tokens inside PostgreSQL/Prisma
- * while resolving authenticated sessions through Firebase Uid.
+ * Keeps AES-256-GCM encrypted Meta access tokens isolated and protected
+ * while resolving authenticated sessions through Firebase UID.
  */
 
-import { decryptToken, encryptToken, CURRENT_KEY_VERSION } from './crypto';
+import { decryptToken, encryptToken, CURRENT_KEY_VERSION, EncryptedTokenPayload } from './crypto';
 import { firestoreLogs } from './firestore-logs';
-import { AMBER_OWNER_PROFILE, NAINA_CREATOR_PROFILE } from './firebase-auth';
 
 export interface DecryptedUserTokens {
   userId: string;
@@ -18,31 +17,102 @@ export interface DecryptedUserTokens {
   instagramToken: string;
   facebookPageToken: string;
   whatsappToken: string;
+  keyVersion?: number;
 }
 
-// In-Memory Prisma Token Store Mock
-const PRISMA_TOKENS_STORE: Record<string, any> = {
-  fb_usr_amber_owner: {
-    userId: 'usr_amber_owner',
-    firebaseUid: 'fb_usr_amber_owner',
-    role: 'owner',
-    tokens: {
-      instagram: encryptToken('EAAB861417216100392_amber_ig_long_lived_token', CURRENT_KEY_VERSION),
-      facebook: encryptToken('EAAB861417216100392_amber_fb_page_token', CURRENT_KEY_VERSION),
-      whatsapp: encryptToken('EAAB861417216100392_amber_wa_token', CURRENT_KEY_VERSION),
+export interface UserTokenVaultRecord {
+  id: string;
+  userId: string;
+  firebaseUid: string;
+  role: 'owner' | 'creator';
+  tokenVault: {
+    instagram: EncryptedTokenPayload;
+    facebook: EncryptedTokenPayload;
+    whatsapp: EncryptedTokenPayload;
+  };
+  tokens: {
+    instagram: EncryptedTokenPayload;
+    facebook: EncryptedTokenPayload;
+    whatsapp: EncryptedTokenPayload;
+  };
+  organizationId?: string;
+  inheritedFrom?: string;
+  updatedAt: string;
+}
+
+/**
+ * Global Isolated Tenant Store
+ * Seeded with Amber (Owner) and Naina (Creator) accounts, fully encrypted with AES-256-GCM.
+ */
+function createInitialStore(): Record<string, UserTokenVaultRecord> {
+  const isProd = process.env.NODE_ENV === 'production';
+  const liveToken = process.env.META_ACCESS_TOKEN || process.env.INSTAGRAM_ACCESS_TOKEN;
+
+  // In production, populate only if live access token is configured; otherwise require database/OAuth storage
+  if (isProd) {
+    const store: Record<string, UserTokenVaultRecord> = {};
+    if (liveToken) {
+      const fbToken = process.env.FACEBOOK_PAGE_TOKEN || liveToken;
+      const waToken = process.env.WHATSAPP_ACCESS_TOKEN || liveToken;
+      const liveVault = {
+        instagram: encryptToken(liveToken, CURRENT_KEY_VERSION),
+        facebook: encryptToken(fbToken, CURRENT_KEY_VERSION),
+        whatsapp: encryptToken(waToken, CURRENT_KEY_VERSION),
+      };
+      store.fb_usr_amber_owner = {
+        id: 'usr_amber_owner',
+        userId: 'usr_amber_owner',
+        firebaseUid: 'fb_usr_amber_owner',
+        role: 'owner',
+        tokenVault: liveVault,
+        tokens: liveVault,
+        updatedAt: new Date().toISOString(),
+      };
+    }
+    return store;
+  }
+
+  // Non-production (test/dev) deterministic seeded fixture
+  const amberTokens = {
+    instagram: encryptToken('EAAB861417216100392_amber_ig_long_lived_token', CURRENT_KEY_VERSION),
+    facebook: encryptToken('EAAB861417216100392_amber_fb_page_token', CURRENT_KEY_VERSION),
+    whatsapp: encryptToken('EAAB861417216100392_amber_wa_token', CURRENT_KEY_VERSION),
+  };
+
+  const nainaTokens = {
+    instagram: encryptToken('EAAB861417216100392_naina_ig_850k_token', CURRENT_KEY_VERSION),
+    facebook: encryptToken('EAAB861417216100392_naina_fb_page_token', CURRENT_KEY_VERSION),
+    whatsapp: encryptToken('EAAB861417216100392_naina_wa_token', CURRENT_KEY_VERSION),
+  };
+
+  return {
+    fb_usr_amber_owner: {
+      id: 'usr_amber_owner',
+      userId: 'usr_amber_owner',
+      firebaseUid: 'fb_usr_amber_owner',
+      role: 'owner',
+      tokenVault: amberTokens,
+      tokens: amberTokens,
+      updatedAt: new Date().toISOString(),
     },
-  },
-  fb_usr_naina_creator: {
-    userId: 'usr_naina_creator',
-    firebaseUid: 'fb_usr_naina_creator',
-    role: 'creator',
-    tokens: {
-      instagram: encryptToken('EAAB861417216100392_naina_ig_850k_token', CURRENT_KEY_VERSION),
-      facebook: encryptToken('EAAB861417216100392_naina_fb_page_token', CURRENT_KEY_VERSION),
-      whatsapp: encryptToken('EAAB861417216100392_naina_wa_token', CURRENT_KEY_VERSION),
+    fb_usr_naina_creator: {
+      id: 'usr_naina_creator',
+      userId: 'usr_naina_creator',
+      firebaseUid: 'fb_usr_naina_creator',
+      role: 'creator',
+      tokenVault: nainaTokens,
+      tokens: nainaTokens,
+      updatedAt: new Date().toISOString(),
     },
-  },
-};
+  };
+}
+
+// In-Memory Database-Ready Store with global persistence across module loads
+const GLOBAL_STORE_KEY = '__SWYTCH_PRISMA_TOKEN_VAULT__';
+if (!(globalThis as any)[GLOBAL_STORE_KEY]) {
+  (globalThis as any)[GLOBAL_STORE_KEY] = createInitialStore();
+}
+const PRISMA_TOKENS_STORE: Record<string, UserTokenVaultRecord> = (globalThis as any)[GLOBAL_STORE_KEY];
 
 export class UserTokenBridgeService {
   /**
@@ -51,48 +121,117 @@ export class UserTokenBridgeService {
   async getUserTokens(firebaseUid: string): Promise<DecryptedUserTokens> {
     const record = PRISMA_TOKENS_STORE[firebaseUid];
 
-    if (!record) {
+    if (!record || !record.tokenVault) {
       await firestoreLogs.logTokenVault({
         action: 'decrypt',
         keyVersion: CURRENT_KEY_VERSION,
         success: false,
-        error: `User not found for Firebase Uid: ${firebaseUid}`,
+        error: `Token record missing for Firebase UID: ${firebaseUid}`,
       });
-      throw new Error(`No token record found for Firebase UID ${firebaseUid}`);
+      throw new Error(`Token record missing for Firebase UID: ${firebaseUid}`);
     }
 
     try {
-      const igToken = decryptToken(record.tokens.instagram);
-      const fbToken = decryptToken(record.tokens.facebook);
-      const waToken = decryptToken(record.tokens.whatsapp);
+      const igToken = decryptToken(record.tokenVault.instagram);
+      const fbToken = decryptToken(record.tokenVault.facebook);
+      const waToken = decryptToken(record.tokenVault.whatsapp);
 
       // Log successful decryption to Firestore audit trail
       await firestoreLogs.logTokenVault({
         action: 'decrypt',
-        keyVersion: record.tokens.instagram.keyVersion,
+        keyVersion: record.tokenVault.instagram.keyVersion,
         success: true,
       });
 
       return {
-        userId: record.userId,
+        userId: record.userId || record.id,
         firebaseUid,
         role: record.role,
         instagramToken: igToken,
         facebookPageToken: fbToken,
         whatsappToken: waToken,
+        keyVersion: record.tokenVault.instagram.keyVersion,
       };
     } catch (err: any) {
-      // Alert to Amber via WhatsApp log if decryption fails
       await firestoreLogs.logTokenVault({
         action: 'decrypt',
         keyVersion: CURRENT_KEY_VERSION,
         success: false,
-        error: `Token decrypt failed across all keyring keys: ${err.message}`,
+        error: `Decryption failed: ${err.message}`,
       });
 
-      console.error(`[CRITICAL TOKEN ALERT] WhatsApp Alert sent to Amber (+919368812047): Token decrypt failed, restore backup.`);
+      console.error(`[CRITICAL TOKEN ALERT] Decryption failure for Firebase UID: ${firebaseUid}: ${err.message}`);
       throw err;
     }
+  }
+
+  /**
+   * Store new encrypted tokens for a tenant with strict tenant isolation
+   */
+  async storeUserTokens(
+    firebaseUid: string,
+    tokens: { instagram: string; facebook: string; whatsapp: string },
+    role: 'owner' | 'creator'
+  ): Promise<void> {
+    const encryptedPayload = {
+      instagram: encryptToken(tokens.instagram, CURRENT_KEY_VERSION),
+      facebook: encryptToken(tokens.facebook, CURRENT_KEY_VERSION),
+      whatsapp: encryptToken(tokens.whatsapp, CURRENT_KEY_VERSION),
+    };
+
+    PRISMA_TOKENS_STORE[firebaseUid] = {
+      id: `usr_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+      userId: `usr_${Date.now()}`,
+      firebaseUid,
+      role,
+      tokenVault: encryptedPayload,
+      tokens: encryptedPayload,
+      updatedAt: new Date().toISOString(),
+    };
+
+    await firestoreLogs.logTokenVault({
+      action: 'store',
+      keyVersion: CURRENT_KEY_VERSION,
+      success: true,
+    });
+  }
+
+  /**
+   * Safely update tokens for an existing tenant without mutating other tenants
+   */
+  async updateUserTokens(
+    firebaseUid: string,
+    partialTokens: Partial<{ instagram: string; facebook: string; whatsapp: string }>
+  ): Promise<void> {
+    const record = PRISMA_TOKENS_STORE[firebaseUid];
+    if (!record) {
+      throw new Error(`Cannot update tokens: User not found for Firebase UID ${firebaseUid}`);
+    }
+
+    const updatedVault = { ...record.tokenVault };
+    if (partialTokens.instagram !== undefined) {
+      updatedVault.instagram = encryptToken(partialTokens.instagram, CURRENT_KEY_VERSION);
+    }
+    if (partialTokens.facebook !== undefined) {
+      updatedVault.facebook = encryptToken(partialTokens.facebook, CURRENT_KEY_VERSION);
+    }
+    if (partialTokens.whatsapp !== undefined) {
+      updatedVault.whatsapp = encryptToken(partialTokens.whatsapp, CURRENT_KEY_VERSION);
+    }
+
+    // Tenant isolation: mutate only this tenant's record
+    PRISMA_TOKENS_STORE[firebaseUid] = {
+      ...record,
+      tokenVault: updatedVault,
+      tokens: updatedVault,
+      updatedAt: new Date().toISOString(),
+    };
+
+    await firestoreLogs.logTokenVault({
+      action: 'update',
+      keyVersion: CURRENT_KEY_VERSION,
+      success: true,
+    });
   }
 
   /**
@@ -100,15 +239,22 @@ export class UserTokenBridgeService {
    */
   linkFirebaseUser(firebaseUid: string, role: 'owner' | 'creator', igUserId?: string) {
     if (!PRISMA_TOKENS_STORE[firebaseUid]) {
+      const isProd = process.env.NODE_ENV === 'production';
+      const initialToken = isProd ? '' : `EAAB_token_${firebaseUid}`;
+      const defaultTokens = {
+        instagram: encryptToken(initialToken, CURRENT_KEY_VERSION),
+        facebook: encryptToken(initialToken, CURRENT_KEY_VERSION),
+        whatsapp: encryptToken(initialToken, CURRENT_KEY_VERSION),
+      };
+
       PRISMA_TOKENS_STORE[firebaseUid] = {
+        id: `usr_${Date.now()}`,
         userId: `usr_${Date.now()}`,
         firebaseUid,
         role,
-        tokens: {
-          instagram: encryptToken(`EAAB_token_${firebaseUid}`, CURRENT_KEY_VERSION),
-          facebook: encryptToken(`EAAB_fb_${firebaseUid}`, CURRENT_KEY_VERSION),
-          whatsapp: encryptToken(`EAAB_wa_${firebaseUid}`, CURRENT_KEY_VERSION),
-        },
+        tokenVault: defaultTokens,
+        tokens: defaultTokens,
+        updatedAt: new Date().toISOString(),
       };
     }
     return PRISMA_TOKENS_STORE[firebaseUid];
@@ -116,7 +262,7 @@ export class UserTokenBridgeService {
 
   /**
    * Organization Token Inheritance for Owner (iznoatwork@gmail.com)
-   * Copies tokens from amber firebaseUid to target firebaseUid via prisma.token.create encrypted same.
+   * Copies tokens from amber firebaseUid to target firebaseUid encrypted.
    * Writes logs_token_vault org_inherit.
    * Creator Naina 850k CANNOT inherit — must connect own @naina_850k IG.
    */
@@ -126,7 +272,7 @@ export class UserTokenBridgeService {
         action: 'org_inherit',
         keyVersion: CURRENT_KEY_VERSION,
         success: false,
-        error: 'Creator Naina 850k CANNOT inherit — must connect own @naina_850k IG.',
+        error: 'Creator Naina 850k CANNOT inherit organization tokens — must connect own @naina_850k IG.',
       });
       throw new Error('Creator Naina 850k CANNOT inherit organization tokens — must connect own @naina_850k IG.');
     }
@@ -136,24 +282,30 @@ export class UserTokenBridgeService {
       throw new Error('Organization tokens (Amber/Shining Tarot) not found in Token Vault');
     }
 
-    // Copy tokens from amber firebaseUid to target firebaseUid encrypted same
+    // Deep copy encrypted tokens to avoid shared object references
+    const amberTokens = await this.getUserTokens('fb_usr_amber_owner');
+    const inheritedVault = {
+      instagram: encryptToken(amberTokens.instagramToken, CURRENT_KEY_VERSION),
+      facebook: encryptToken(amberTokens.facebookPageToken, CURRENT_KEY_VERSION),
+      whatsapp: encryptToken(amberTokens.whatsappToken, CURRENT_KEY_VERSION),
+    };
+
     PRISMA_TOKENS_STORE[targetFirebaseUid] = {
+      id: `usr_org_${Date.now()}`,
       userId: `usr_org_${Date.now()}`,
       firebaseUid: targetFirebaseUid,
       role: 'owner',
       organizationId: 'shining-tarot',
       inheritedFrom: 'fb_usr_amber_owner',
-      tokens: {
-        instagram: { ...amberRecord.tokens.instagram },
-        facebook: { ...amberRecord.tokens.facebook },
-        whatsapp: { ...amberRecord.tokens.whatsapp },
-      },
+      tokenVault: inheritedVault,
+      tokens: inheritedVault,
+      updatedAt: new Date().toISOString(),
     };
 
     // Writes logs_token_vault org_inherit
     await firestoreLogs.logTokenVault({
       action: 'org_inherit',
-      keyVersion: amberRecord.tokens.instagram.keyVersion || CURRENT_KEY_VERSION,
+      keyVersion: CURRENT_KEY_VERSION,
       success: true,
     });
 
@@ -164,6 +316,17 @@ export class UserTokenBridgeService {
       inheritedFrom: 'fb_usr_amber_owner',
       role: 'owner',
     };
+  }
+
+  /**
+   * Reset store to initial state (useful for tests)
+   */
+  resetStore(): void {
+    const initial = createInitialStore();
+    for (const key of Object.keys(PRISMA_TOKENS_STORE)) {
+      delete PRISMA_TOKENS_STORE[key];
+    }
+    Object.assign(PRISMA_TOKENS_STORE, initial);
   }
 }
 

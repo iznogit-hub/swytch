@@ -3,10 +3,11 @@
  * App ID: 861417216100392
  * 
  * Guarantees sub-200ms responses, timingSafeEqual HMAC-SHA256 signature verification,
- * idempotent deduplication against Meta retries, and queue-first processing.
+ * idempotent deduplication against Meta retries via IdempotencyEngine, and queue-first processing.
  */
 
 import crypto from 'crypto';
+import { IdempotencyEngine } from './outreach/idempotency';
 
 export interface WebhookQueueItem {
   id: string;
@@ -19,7 +20,7 @@ export interface WebhookQueueItem {
   lastError?: string;
 }
 
-// In-memory idempotency cache (processed message IDs)
+// In-memory idempotency cache fallback
 const PROCESSED_MESSAGE_IDS = new Set<string>();
 
 // Queue storage
@@ -39,18 +40,25 @@ export class WebhookFortress {
   private appSecret: string;
 
   constructor() {
-    this.appSecret = process.env.META_APP_SECRET || '0a2ecc05f90d7a16802d9e6a202dde90';
+    const secret = process.env.META_APP_SECRET;
+    if (process.env.NODE_ENV === 'production' && !secret) {
+      throw new Error('CRITICAL: META_APP_SECRET environment variable is missing in production.');
+    }
+    this.appSecret = secret || '0a2ecc05f90d7a16802d9e6a202dde90';
   }
 
   /**
    * Verify HMAC-SHA256 signature using timingSafeEqual to prevent timing attacks.
+   * Parses sha256= prefix and verifies exact length matching before comparison.
    */
   verifySignature(rawBody: string, signatureHeader: string | null): boolean {
-    if (!signatureHeader) return false;
+    if (!signatureHeader || !rawBody) return false;
 
     try {
-      const parts = signatureHeader.split('=');
-      const signature = parts.length === 2 ? parts[1] : signatureHeader;
+      const signature = signatureHeader.replace(/^sha256=/, '').trim();
+      if (!signature || signature.length !== 64 || !/^[0-9a-fA-F]+$/.test(signature)) {
+        return false;
+      }
 
       const expectedHmac = crypto
         .createHmac('sha256', this.appSecret)
@@ -71,13 +79,17 @@ export class WebhookFortress {
   }
 
   /**
-   * Check idempotency. Returns true if already processed (duplicate), false if new.
+   * Check idempotency via IdempotencyEngine.
+   * Returns true if already processed (duplicate), false if new.
    */
   isDuplicate(messageId: string): boolean {
     if (!messageId) return false;
-    if (PROCESSED_MESSAGE_IDS.has(messageId)) {
+
+    if (IdempotencyEngine.isWebhookDuplicate(messageId) || PROCESSED_MESSAGE_IDS.has(messageId)) {
       return true;
     }
+
+    IdempotencyEngine.recordWebhookMessage(messageId, 'webhook');
     PROCESSED_MESSAGE_IDS.add(messageId);
     return false;
   }
@@ -100,7 +112,7 @@ export class WebhookFortress {
   }
 
   /**
-   * Process pending items in queue (called by cron)
+   * Process pending items in queue (called by worker cron)
    */
   processQueue(): { processed: number; failed: number } {
     let processed = 0;
@@ -124,6 +136,14 @@ export class WebhookFortress {
       totalFailed: WEBHOOK_QUEUE.filter((q) => q.status === 'FAILED').length,
       signatureVerificationStatus: 'VALID_TIMING_SAFE',
     };
+  }
+
+  /**
+   * Clear idempotency caches (for tests)
+   */
+  resetIdempotency(): void {
+    PROCESSED_MESSAGE_IDS.clear();
+    IdempotencyEngine.resetWebhookCache();
   }
 }
 
