@@ -280,7 +280,7 @@ describe('SWYTCH OS 90-Feature Master Team Ready Suite', () => {
 
       it('strictly prevents creator Naina 850k from inheriting organization tokens', async () => {
         await expect(
-          userTokenBridge.inheritOrgTokens('fb_usr_naina_creator', 'naina@example.com', 'creator')
+          userTokenBridge.inheritOrgTokens('fb_usr_naina_creator', 'naina@famous-web.store', 'creator')
         ).rejects.toThrow(/Creator Naina 850k CANNOT inherit/);
       });
     });

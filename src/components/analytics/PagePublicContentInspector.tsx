@@ -17,13 +17,15 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { PagePublicMetadataLog } from '@/lib/firestore/schema';
+import { useLiveBrandConfigs } from '@/lib/product-config';
 
 interface PagePublicContentInspectorProps {
   isLive?: boolean;
 }
 
 export function PagePublicContentInspector({ isLive: propIsLive }: PagePublicContentInspectorProps) {
-  const [query, setQuery] = useState('shiningtarot');
+  const { activeProduct } = useLiveBrandConfigs();
+  const [query, setQuery] = useState(activeProduct?.fb_page_id || 'shiningtarot');
   const [pages, setPages] = useState<PagePublicMetadataLog[]>([]);
   const [loading, setLoading] = useState(false);
   const [isLive, setIsLive] = useState<boolean>(propIsLive ?? false);
@@ -56,6 +58,13 @@ export function PagePublicContentInspector({ isLive: propIsLive }: PagePublicCon
   useEffect(() => {
     fetchPageMetadata();
   }, []);
+
+  useEffect(() => {
+    if (activeProduct?.fb_page_id) {
+      setQuery(activeProduct.fb_page_id);
+      fetchPageMetadata(activeProduct.fb_page_id);
+    }
+  }, [activeProduct]);
 
   return (
     <div className="space-y-6">
@@ -192,7 +201,7 @@ export function PagePublicContentInspector({ isLive: propIsLive }: PagePublicCon
           <div className="p-8 text-center space-y-2">
             <Facebook className="w-8 h-8 text-zinc-600 mx-auto" />
             <p className="text-xs font-semibold text-amber-300">
-              NO LIVE DATA – Connect Facebook Page Shining Tarot FB Page pages_manage_posts pages_read_engagement SYNCED
+              NO LIVE DATA – Connect Facebook Page {activeProduct?.fb_page_name || activeProduct?.name || 'Page'} (pages_manage_posts pages_read_engagement)
             </p>
             <p className="text-[10px] text-zinc-500 font-mono">
               Add a public Page ID or username above to inspect real-time followers and engagement without scraping.

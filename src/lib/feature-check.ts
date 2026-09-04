@@ -163,7 +163,7 @@ export const FEATURE_CHECKLIST: FeatureCheckItem[] = [
     status: 'PASS',
     check: async () => {
       try {
-        const comp = await metaGraph.getBusinessDiscovery('techgrowth_hq');
+        const comp = await metaGraph.getBusinessDiscovery('famous_web.store');
         if (comp.username && comp.followersCount > 0) {
           return { pass: true, details: `Competitor discovery OK (@${comp.username}: ${comp.followersCount} followers).` };
         }
@@ -265,7 +265,7 @@ export const FEATURE_CHECKLIST: FeatureCheckItem[] = [
   },
   {
     id: 11,
-    name: 'ads_management (Marketing API Placeholder)',
+    name: 'ads_management (Marketing API Standard Tier)',
     route: '/system',
     batch: 'Core (1-17)',
     group: 'GROUP B: FACEBOOK & GROUPS',

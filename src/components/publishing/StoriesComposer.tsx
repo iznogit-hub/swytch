@@ -15,16 +15,25 @@ import {
   Layers,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useLiveBrandConfigs } from '@/lib/product-config';
 
 interface StoriesComposerProps {
   isLive?: boolean;
 }
 
 export function StoriesComposer({ isLive: propIsLive }: StoriesComposerProps) {
+  const { activeProduct } = useLiveBrandConfigs();
   const [mediaFile, setMediaFile] = useState<File | null>(null);
   const [mediaPreviewUrl, setMediaPreviewUrl] = useState<string | null>(null);
-  const [linkSticker, setLinkSticker] = useState('https://shiningtarot.com/daily');
-  const [stickerText, setStickerText] = useState('Daily Panchang 🔮');
+  const [linkSticker, setLinkSticker] = useState(activeProduct?.url || 'https://shiningtarot.com');
+  const [stickerText, setStickerText] = useState(`${activeProduct?.name || 'Exclusive'} ✨`);
+
+  useEffect(() => {
+    if (activeProduct) {
+      setLinkSticker(activeProduct.url);
+      setStickerText(`${activeProduct.name} ✨`);
+    }
+  }, [activeProduct]);
   const [isPublishing, setIsPublishing] = useState(false);
   const [publishedStoryId, setPublishedStoryId] = useState<string | null>(null);
 

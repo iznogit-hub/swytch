@@ -91,8 +91,8 @@ describe('SWYTCH OS Core Architecture & Security', () => {
     });
 
     it('handles competitor business discovery analysis', async () => {
-      const competitor = await metaGraph.getBusinessDiscovery('techgrowth_hq');
-      expect(competitor.username).toBe('techgrowth_hq');
+      const competitor = await metaGraph.getBusinessDiscovery('famous_web.store');
+      expect(competitor.username).toBe('famous_web.store');
       expect(competitor.followersCount).toBeGreaterThan(0);
     });
 

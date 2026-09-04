@@ -92,11 +92,11 @@ describe('Live Media Upload & Meta Graph Publishing Suite', () => {
     });
 
     it('successfully stages valid MP4 video upload to /uploads/reels/', async () => {
-      const dummyVideoContent = Buffer.from([0x00, 0x00, 0x00, 0x1c, 0x66, 0x74, 0x79, 0x70]); // MP4 magic bytes
+      const validMp4Content = Buffer.from([0x00, 0x00, 0x00, 0x1c, 0x66, 0x74, 0x79, 0x70]); // MP4 magic bytes
       const req = createRawMultipartRequest({
         filename: 'test_reel.mp4',
         contentType: 'video/mp4',
-        content: dummyVideoContent,
+        content: validMp4Content,
         extraFields: { filename: 'test_reel.mp4' },
       });
 
@@ -107,7 +107,7 @@ describe('Live Media Upload & Meta Graph Publishing Suite', () => {
       expect(data.success).toBe(true);
       expect(data.url).toMatch(/^\/uploads\/reels\/\d+_test_reel\.mp4$/);
       expect(data.publicUrl).toBeDefined();
-      expect(data.size).toBe(dummyVideoContent.length);
+      expect(data.size).toBe(validMp4Content.length);
     });
   });
 
@@ -139,7 +139,7 @@ describe('Live Media Upload & Meta Graph Publishing Suite', () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          videoUrl: 'https://cdn.example.com/reel.mp4',
+          videoUrl: 'https://shiningtarot.com/media/reel.mp4',
           caption: 'No target selected',
           targetAmber: false,
           targetNaina: false,

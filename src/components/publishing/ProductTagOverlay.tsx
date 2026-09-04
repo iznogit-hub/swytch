@@ -15,12 +15,14 @@ import {
   Music,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useLiveBrandConfigs } from '@/lib/product-config';
 
 interface ProductTagOverlayProps {
   isLive?: boolean;
 }
 
 export function ProductTagOverlay({ isLive: propIsLive }: ProductTagOverlayProps) {
+  const { activeProduct } = useLiveBrandConfigs();
   const [reels, setReels] = useState<any[]>([]);
   const [selectedReel, setSelectedReel] = useState<any | null>(null);
   const [catalogs, setCatalogs] = useState<any[]>([]);
@@ -108,7 +110,7 @@ export function ProductTagOverlay({ isLive: propIsLive }: ProductTagOverlayProps
 
   const handleApplyTag = async () => {
     if (!selectedProduct) {
-      toast.error('No live catalog – Connect shiningtarot.com catalog in Business Manager first');
+      toast.error(`No live catalog – Connect ${activeProduct?.name || 'product'} catalog in Business Manager first`);
       return;
     }
 
@@ -311,9 +313,9 @@ export function ProductTagOverlay({ isLive: propIsLive }: ProductTagOverlayProps
               <div className="absolute bottom-4 left-4 right-14 text-white z-20 space-y-1.5">
                 <div className="flex items-center gap-2">
                   <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-purple-600 to-pink-600 border border-white flex items-center justify-center text-[9px] font-bold">
-                    ST
+                    {activeProduct?.name?.slice(0, 2).toUpperCase() || 'ST'}
                   </div>
-                  <span className="text-xs font-bold">@st33ngy_n33ga</span>
+                  <span className="text-xs font-bold">{activeProduct?.ig_username || '@st33ngy_n33ga'}</span>
                   <span className="text-[10px] px-2 py-0.5 rounded-full border border-white/40 text-white font-semibold">
                     Follow
                   </span>
@@ -325,7 +327,7 @@ export function ProductTagOverlay({ isLive: propIsLive }: ProductTagOverlayProps
 
                 <div className="flex items-center gap-1.5 text-[10px] text-zinc-300 font-mono">
                   <Music className="w-3 h-3 text-purple-400" />
-                  <span className="truncate">Original Audio • st33ngy_n33ga</span>
+                  <span className="truncate">Original Audio • {activeProduct?.ig_username?.replace('@', '') || 'st33ngy_n33ga'}</span>
                 </div>
 
                 {/* View Products Pill */}
@@ -477,7 +479,7 @@ export function ProductTagOverlay({ isLive: propIsLive }: ProductTagOverlayProps
             ) : (
               <div className="p-4 rounded-lg bg-[#0e0e12] border border-[#2a2a35] text-center space-y-1">
                 <p className="text-xs font-semibold text-amber-300">
-                  No live catalog – Connect shiningtarot.com catalog in Business Manager
+                  No live catalog – Connect {activeProduct?.domain || activeProduct?.name || 'product'} catalog in Business Manager
                 </p>
                 <p className="text-[10px] text-zinc-500 font-mono">
                   Catalog selector disabled until synced.

@@ -61,3 +61,25 @@ export const getLongLivedToken = async (code: string) => {
     throw new Error("Meta handshake failed.");
   }
 };
+
+// 3. INSTAGRAM IN-APP BROWSER DETECTION
+export const isInstagramBrowser = (): boolean => {
+  if (typeof navigator === 'undefined') return false;
+  return /Instagram/i.test(navigator.userAgent);
+};
+
+export const isMobileDevice = (): boolean => {
+  if (typeof navigator === 'undefined') return false;
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+};
+
+export const detectInAppEnvironment = () => {
+  const isIG = isInstagramBrowser();
+  const isMobile = isMobileDevice();
+  return {
+    isInstagram: isIG,
+    isMobile,
+    prefersLocationReplace: isIG,
+    allowPopups: !isIG,
+  };
+};

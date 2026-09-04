@@ -25,13 +25,15 @@ import {
 } from '@/lib/whatsapp/commerce';
 import { firestoreLogs, CommerceOrder, WhatsAppCommerceLog, CommerceProduct } from '@/lib/firestore-logs';
 import { toast } from 'sonner';
+import { useLiveBrandConfigs } from '@/lib/product-config';
 
 interface CommerceBuilderProps {
   isLive?: boolean;
 }
 
 export function CommerceBuilder({ isLive: propIsLive }: CommerceBuilderProps) {
-  const defaultTestPhone = process.env.NEXT_PUBLIC_WA_TEST_NUMBER || '+91 93688 12047';
+  const { activeProduct } = useLiveBrandConfigs();
+  const defaultTestPhone = activeProduct?.whatsapp_phone || process.env.NEXT_PUBLIC_WA_TEST_NUMBER || '+91 93688 12047';
 
   const [products, setProducts] = useState<CommerceProduct[]>([]);
   const [catalogs, setCatalogs] = useState<any[]>([]);
@@ -44,13 +46,21 @@ export function CommerceBuilder({ isLive: propIsLive }: CommerceBuilderProps) {
 
   const [messageType, setMessageType] = useState<'SPM' | 'MPM'>('MPM');
   const [recipientPhone, setRecipientPhone] = useState(defaultTestPhone);
-  const [upiId, setUpiId] = useState('shiningtarot@upi');
+  const [upiId, setUpiId] = useState(activeProduct?.upi_id || 'shiningtarot@upi');
   const [upiAmount, setUpiAmount] = useState(9999);
-  const [upiNote, setUpiNote] = useState('Tarot Masterclass VIP Cohort Seat');
+  const [upiNote, setUpiNote] = useState(`${activeProduct?.name || 'Exclusive'} VIP Order`);
   const [orders, setOrders] = useState<CommerceOrder[]>([]);
   const [commerceLogs, setCommerceLogs] = useState<WhatsAppCommerceLog[]>([]);
   const [isSending, setIsSending] = useState(false);
   const [lastDispatched, setLastDispatched] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (activeProduct) {
+      if (activeProduct.whatsapp_phone) setRecipientPhone(activeProduct.whatsapp_phone);
+      if (activeProduct.upi_id) setUpiId(activeProduct.upi_id);
+      setUpiNote(`${activeProduct.name} VIP Order`);
+    }
+  }, [activeProduct]);
 
   const fetchLiveCatalog = async () => {
     setLoadingCatalog(true);
@@ -76,7 +86,7 @@ export function CommerceBuilder({ isLive: propIsLive }: CommerceBuilderProps) {
     } catch (err) {
       setIsLive(false);
       setProducts([]);
-      setCatalogMessage('No live catalog – Connect shiningtarot.com catalog in Business Manager');
+      setCatalogMessage(`No live catalog – Connect ${activeProduct?.domain || 'product'} catalog in Business Manager`);
     } finally {
       setLoadingCatalog(false);
     }
@@ -94,7 +104,7 @@ export function CommerceBuilder({ isLive: propIsLive }: CommerceBuilderProps) {
     return () => unsub();
   }, []);
 
-  const upiPayload = waCommerce.generateUPIPayment(upiAmount, upiNote, upiId, 'Shining Tarot');
+  const upiPayload = waCommerce.generateUPIPayment(upiAmount, upiNote, upiId, activeProduct?.name || 'SWYTCH Commerce');
 
   const toggleProduct = (productId: string) => {
     if (selectedProducts.includes(productId)) {
@@ -226,10 +236,10 @@ export function CommerceBuilder({ isLive: propIsLive }: CommerceBuilderProps) {
               <div className="p-4 rounded-xl bg-[#0e0e12] border border-[#2a2a35] text-center space-y-2">
                 <PackageOpen className="w-8 h-8 text-amber-400 mx-auto" />
                 <p className="text-xs font-semibold text-white">
-                  No live catalog – Connect shiningtarot.com catalog in Business Manager
+                  No live catalog – Connect {activeProduct?.domain || activeProduct?.name || 'product'} catalog in Business Manager
                 </p>
                 <p className="text-[11px] text-slate-400 max-w-sm mx-auto">
-                  To dispatch SPM/MPM messages, connect your Meta Commerce catalog to WABA +91 93688 12047 in Meta Business Suite.
+                  To dispatch SPM/MPM messages, connect your Meta Commerce catalog to WABA {activeProduct?.whatsapp_phone || '+91 93688 12047'} in Meta Business Suite.
                 </p>
               </div>
             )}
@@ -291,7 +301,7 @@ export function CommerceBuilder({ isLive: propIsLive }: CommerceBuilderProps) {
               <div className="p-8 rounded-xl bg-[#0e0e12] border border-[#2a2a35] text-center space-y-2">
                 <AlertCircle className="w-8 h-8 text-amber-400 mx-auto" />
                 <p className="text-xs font-semibold text-amber-300">
-                  No live catalog – Connect shiningtarot.com catalog
+                  No live catalog – Connect {activeProduct?.domain || activeProduct?.name || 'product'} catalog
                 </p>
                 <p className="text-[11px] text-slate-500 max-w-sm mx-auto">
                   Zero products retrieved from Meta Graph API. No mock fallbacks are used.

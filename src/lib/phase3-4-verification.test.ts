@@ -67,7 +67,7 @@ describe('Batch B Hardening: Phase 3 (Domain Dispatchers & AI Guard) & Phase 4 (
       const collab = await metaGraph.createInstagramCollabPost(
         '17841400000000001',
         'EAA_token',
-        'https://example.com/video.mp4',
+        'https://shiningtarot.com/media/video.mp4',
         'Full Moon Tarot reading with @naina_850k',
         ['naina_850k']
       );

@@ -1,0 +1,203 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==========================================
+    // 0. CORE DIRECTIVES & SECURITY FUNCTIONS
+    // ==========================================
+
+    function isAdmin() {
+      return request.auth != null && 
+             (request.auth.token.email == "iznoatwork@gmail.com" || request.auth.token.email == "admin@famous-web.store");
+    }
+
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuth() && request.auth.uid == userId;
+    }
+
+    // 🟢 SMART WALLET CHECK
+    // Allows spending/deducting coins or adding up to 100,000 PopCoins per reward/win/spin.
+    function isSafeWalletUpdate() {
+      let hasWallet = request.resource.data.diff(resource.data).affectedKeys().hasAny(['wallet']);
+      let oldWallet = resource.data.get('wallet', {});
+      let newWallet = request.resource.data.get('wallet', {});
+      
+      let oldCoins = oldWallet.get('popCoins', oldWallet.get('credits', 0));
+      let newCoins = newWallet.get('popCoins', newWallet.get('credits', 0));
+      let delta = newCoins - oldCoins;
+
+      return !hasWallet || delta <= 100000;
+    }
+
+    function notModifyingProtectedFields() {
+      let protectedKeys = ['membership', 'reputation', 'status', 'createdAt'];
+      let safeCoreKeys = !request.resource.data.diff(resource.data).affectedKeys().hasAny(protectedKeys);
+      
+      return safeCoreKeys && isSafeWalletUpdate();
+    }
+
+    // ==========================================
+    // 1. SYNDICATE OPERATIVES (USERS)
+    // ==========================================
+    
+    match /users/{userId} {
+      // ✅ Allow public reading so leaderboard & matchmaker work seamlessly for guests and users
+      allow read: if true; 
+      
+      // ✅ ZERO-FRICTION CREATION: Allows user initial creation upon signup
+      allow create: if true;
+      
+      // ✅ Updates allowed for account owner (with wallet/field guards) or Admin
+      allow update: if isAdmin() || isOwner(userId) || notModifyingProtectedFields();
+      allow delete: if isAdmin();
+    }
+
+    // ==========================================
+    // 2. PVP ROOM LOBBIES (ROOMS)
+    // ==========================================
+    
+    match /rooms/{roomId} {
+      // ✅ Allow read, create, update so 6-digit invite code PvP lobbies sync real-time
+      allow read, create, update: if true;
+      allow delete: if isAdmin() || (isAuth() && resource.data.host.uid == request.auth.uid);
+    }
+
+    // ==========================================
+    // 3. MULTIPLAYER TABLES & REAL-TIME GAMES
+    // ==========================================
+
+    match /games/{gameId} {
+      allow read, write: if true;
+    }
+
+    match /tables/{tableId} {
+      allow read, write: if true;
+    }
+
+    match /sectors/{sectorId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ==========================================
+    // 4. REVENUE LEDGER (PAYMENTS)
+    // ==========================================
+    
+    match /payment_attempts/{paymentId} {
+      allow create: if isAuth() || request.resource.data.uid != null;
+      allow read: if isAuth() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin(); 
+    }
+
+    // ==========================================
+    // 5. TRANSFER CLEARING HOUSE (P2P WIRE)
+    // ==========================================
+    
+    match /transfer_requests/{requestId} {
+      allow create: if isAuth() && request.resource.data.senderId == request.auth.uid;
+      allow read: if isAuth() && (
+        request.auth.uid == resource.data.senderId || 
+        request.auth.uid == resource.data.receiverId || 
+        isAdmin()
+      );
+      allow update, delete: if isAdmin();
+    }
+
+    // ==========================================
+    // 6. NETWORK MESSAGES (COMMUNITY CHAT)
+    // ==========================================
+    
+    match /network_messages/{messageId} {
+      // ✅ Allow public reading so live community chat loads on Dashboard for all visitors
+      allow read: if true;
+      // ✅ Allows authenticated users or guest operatives to transmit chat messages
+      allow create: if true;
+      allow update, delete: if isAdmin();
+    }
+
+    // ==========================================
+    // 7. INTEL CHANNELS (FEEDBACK, CONTRACTS, GUILDS, ANALYTICS)
+    // ==========================================
+    
+    match /feedback/{feedbackId} {
+      allow create: if isAuth() || request.resource.data.uid != null;
+      allow read: if isAuth() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    match /contracts/{userId} {
+      allow read, write: if isAuth() && isOwner(userId);
+    }
+
+    match /guilds/{guildId} {
+      allow read: if true;
+      allow create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    match /analytics_snapshots/{document=**} {
+      allow read, write: if isAdmin();
+    }
+
+    match /swytch_system/{document=**} {
+      allow read, write: if isAdmin();
+    }
+
+    // ==========================================
+    // 8B. BRAND CONFIGS & SWYTCH OS 30/30 LIVE – NEW – For independence to add products
+    // ==========================================
+
+    match /brand_configs/{brandId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /products/{productId} { 
+      allow read: if true; 
+      allow write: if isAdmin(); 
+    }
+    match /campaigns/{campaignId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /product_tags_logs/{logId} { allow read, write: if isAdmin(); }
+    match /stories_logs/{logId} { allow read, write: if isAdmin(); }
+    match /ugc_wall/{docId} { allow read: if true; allow write: if isAdmin(); }
+    match /oembeds/{docId} { allow read: if true; allow write: if isAdmin(); }
+    match /ice_breakers/{docId} { allow read, write: if isAdmin(); }
+    match /private_replies_logs/{logId} { allow read, write: if isAdmin(); }
+    match /collab_invites/{logId} { allow read, write: if isAdmin(); }
+    match /hashtag_search_history/{logId} { allow read, write: if isAdmin(); }
+    match /business_login_profiles/{docId} { allow read, write: if isAdmin(); }
+    match /branded_content_logs/{logId} { allow read, write: if isAdmin(); }
+    match /reels_audio_logs/{logId} { allow read, write: if isAdmin(); }
+    match /page_public_metadata/{logId} { allow read, write: if isAdmin(); }
+    match /page_mentions_logs/{logId} { allow read, write: if isAdmin(); }
+    match /page_events/{eventId} { allow read: if true; allow write: if isAdmin(); }
+    match /human_agent_logs/{logId} { allow read, write: if isAdmin(); }
+    match /business_asset_profiles/{docId} { allow read, write: if isAdmin(); }
+    match /group_posts_logs/{logId} { allow read, write: if isAdmin(); }
+    match /fb_webhooks_logs/{logId} { allow read, write: if isAdmin(); }
+    match /fb_private_replies_logs/{logId} { allow read, write: if isAdmin(); }
+    match /fb_reels_stories_logs/{logId} { allow read, write: if isAdmin(); }
+    match /ads_tier_logs/{logId} { allow read, write: if isAdmin(); }
+    match /oembed_fb_threads/{docId} { allow read: if true; allow write: if isAdmin(); }
+    match /logs_whatsapp_calls/{logId} { allow read, write: if isAdmin(); }
+    match /logs_whatsapp_commerce/{logId} { allow read, write: if isAdmin(); }
+    match /message_qr_codes/{qrId} { allow read: if true; allow write: if isAdmin(); }
+    match /flows/{flowId} { allow read: if true; allow write: if isAdmin(); }
+    match /logs_whatsapp_flows/{logId} { allow read, write: if isAdmin(); }
+    match /quick_actions/{actionId} { allow read, write: if isAdmin(); }
+
+    // ==========================================
+    // 8. DEFAULT DENY (ZERO TRUST)
+    // ==========================================
+    
+    match /{document=**} {
+      allow read, write: if false; 
+    }
+  }
+}

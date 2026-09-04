@@ -13,13 +13,15 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageMentionLog } from '@/lib/firestore/schema';
+import { useLiveBrandConfigs } from '@/lib/product-config';
 
 interface PageMentionComposerProps {
   isLive?: boolean;
 }
 
 export function PageMentionComposer({ isLive: propIsLive }: PageMentionComposerProps) {
-  const [pageId, setPageId] = useState('shiningtarot');
+  const { activeProduct } = useLiveBrandConfigs();
+  const [pageId, setPageId] = useState(activeProduct?.fb_page_id || 'shiningtarot');
   const [mentionedPageId, setMentionedPageId] = useState('109283746');
   const [mentionedPageName, setMentionedPageName] = useState('Vedic Media Partners');
   const [message, setMessage] = useState('Thrilled to collaborate with our spiritual partners for the upcoming planetary shift masterclass!');
@@ -40,6 +42,12 @@ export function PageMentionComposer({ isLive: propIsLive }: PageMentionComposerP
   useEffect(() => {
     fetchMentionLogs();
   }, []);
+
+  useEffect(() => {
+    if (activeProduct?.fb_page_id) {
+      setPageId(activeProduct.fb_page_id);
+    }
+  }, [activeProduct]);
 
   const handlePublishMention = async () => {
     if (!message.trim() || !mentionedPageId.trim()) {
@@ -198,10 +206,10 @@ export function PageMentionComposer({ isLive: propIsLive }: PageMentionComposerP
             <div className="rounded-xl bg-[#18191a] border border-[#2a2a35] p-4 space-y-3 text-white">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-purple-600 to-blue-600 flex items-center justify-center font-bold text-xs text-white">
-                  ST
+                  {activeProduct?.name?.slice(0, 2).toUpperCase() || 'ST'}
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold leading-tight">Shining Tarot</h4>
+                  <h4 className="text-xs font-bold leading-tight">{activeProduct?.fb_page_name || activeProduct?.name || 'Shining Tarot'}</h4>
                   <p className="text-[10px] text-zinc-400 font-mono">Just now • 🌐 Public</p>
                 </div>
               </div>

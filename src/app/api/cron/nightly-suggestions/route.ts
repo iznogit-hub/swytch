@@ -1,33 +1,38 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { metaGraph } from '@/lib/meta-graph';
+import { metaAI } from '@/lib/meta-ai';
+import { getActiveProduct } from '@/lib/product-config';
 
 export const dynamic = 'force-dynamic';
 
 /**
  * Nightly AI Suggestions Cron
- * Runs every night to analyze competitor business_discovery & trending hashtags
- * Generates pre-filled captions and hashtag stacks for tomorrow's morning Command Center intent bar.
+ * Runs every night to generate optimal captions and hashtags
+ * tailored dynamically to the ACTIVE PRODUCT.
  */
 export async function GET(request: NextRequest) {
   try {
-    console.log('[Nightly Suggestions Cron] Running competitor discovery & hashtag trend analysis...');
+    const activeProduct = getActiveProduct();
+    console.log(`[Nightly Suggestions Cron] Generating suggestions for active product: ${activeProduct.name}...`);
 
-    // 1. Business Discovery on top competitor
-    const competitor = await metaGraph.getBusinessDiscovery('techgrowth_hq');
+    // 1. Query live trending hashtags for the active product's category
+    const hashtags = await metaGraph.searchHashtags(activeProduct.category || 'growth');
 
-    // 2. Hashtag Search on trending topics
-    const hashtags = await metaGraph.searchHashtags('creatorgrowth');
-
-    // 3. Generate optimal caption
-    const tagString = hashtags.map((h) => `#${h.name}`).join(' ');
-    const suggestedCaption = `The 850k Distribution Stack is live ⚡️\n\nOne intent -> Published to Amber & @naina_850k + 3 Facebook Pages instantly.\n\nComment "LINK" below to get VIP access before this week's cohort closes.\n\n${tagString}`;
+    // 2. Generate optimal caption via Meta AI Brain
+    const aiCaption = await metaAI.generateCaptions(
+      `Daily spotlight on ${activeProduct.name}`,
+      undefined,
+      hashtags,
+      undefined,
+      activeProduct
+    );
 
     return NextResponse.json({
       success: true,
       timestamp: new Date().toISOString(),
-      competitorAnalyzed: competitor.username,
-      hashtagsCount: hashtags.length,
-      suggestedCaption,
+      activeProduct: activeProduct.name,
+      suggestedCaption: aiCaption.captions[0],
+      hashtags: aiCaption.hashtags,
       readyForMorningIntent: true,
     });
   } catch (error: any) {

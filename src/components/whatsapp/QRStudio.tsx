@@ -17,16 +17,27 @@ import {
 } from 'lucide-react';
 import { firestoreLogs, MessageQRCode } from '@/lib/firestore-logs';
 import { metaGraph } from '@/lib/meta-graph';
+import { useLiveBrandConfigs } from '@/lib/product-config';
 
 export function QRStudio() {
-  const defaultTestPhone = (process.env.NEXT_PUBLIC_WA_TEST_NUMBER || '+91 93688 12047').replace(/[^0-9]/g, '');
+  const { activeProduct } = useLiveBrandConfigs();
+  const defaultTestPhone = (activeProduct?.whatsapp_phone || process.env.NEXT_PUBLIC_WA_TEST_NUMBER || '+91 93688 12047').replace(/[^0-9]/g, '');
 
-  const [campaignName, setCampaignName] = useState('Tarot Masterclass September Cohort');
-  const [prefilledMessage, setPrefilledMessage] = useState('Jai Shri Ram Panchang PDF');
+  const [campaignName, setCampaignName] = useState(`${activeProduct?.name || 'Exclusive'} VIP Cohort`);
+  const [prefilledMessage, setPrefilledMessage] = useState(activeProduct?.whatsapp_qr_prefilled || 'Inquiry for product');
   const [qrList, setQrList] = useState<MessageQRCode[]>([]);
   const [activeQR, setActiveQR] = useState<MessageQRCode | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+
+  useEffect(() => {
+    if (activeProduct) {
+      setCampaignName(`${activeProduct.name} VIP Cohort`);
+      if (activeProduct.whatsapp_qr_prefilled) {
+        setPrefilledMessage(activeProduct.whatsapp_qr_prefilled);
+      }
+    }
+  }, [activeProduct]);
 
   useEffect(() => {
     const list = firestoreLogs.getQRCodes();

@@ -168,7 +168,7 @@ export function FacebookReelsStoriesComposer({ isLive: propIsLive }: FacebookRee
                 type="url"
                 value={mediaUrl}
                 onChange={(e) => setMediaUrl(e.target.value)}
-                placeholder="https://cdn.example.com/video.mp4"
+                placeholder="https://shiningtarot.com/media/video.mp4"
                 className="w-full px-3 py-2 rounded-xl bg-[#0e0e12] border border-[#2a2a35] text-xs text-white font-mono focus:border-blue-500 focus:outline-none"
               />
             </div>
