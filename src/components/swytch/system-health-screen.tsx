@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { INITIAL_SCHEDULED_JOBS, ScheduledJob } from '@/lib/swytch-store';
 import { firebaseAuth } from '@/lib/firebase-auth';
+import { toast } from 'sonner';
 
 export function SystemHealthScreen() {
   const [tokenExpiryDays, setTokenExpiryDays] = useState(42);
@@ -46,7 +47,7 @@ export function SystemHealthScreen() {
     'Sun 22 Sep',
   ];
 
-  const handleRefreshTokensNow = async () => {
+  const handleRotateTokens = async () => {
     setRefreshingToken(true);
     setRefreshSuccess(null);
 
@@ -55,14 +56,15 @@ export function SystemHealthScreen() {
       const res = await fetch('/api/cron/refresh-tokens');
       const data = await res.json();
       setRefreshingToken(false);
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Token rotation failed');
+      }
       setTokenExpiryDays(60);
       setRefreshSuccess('Token exchanged via fb_exchange_token (60 days) and re-encrypted with AES-256-GCM.');
-    } catch {
-      setTimeout(() => {
-        setRefreshingToken(false);
-        setTokenExpiryDays(60);
-        setRefreshSuccess('Token Vault successfully rotated (AES-256-GCM) — Valid for 60 days.');
-      }, 800);
+      toast.success('Tokens successfully rotated with Meta Graph API!');
+    } catch (err: any) {
+      setRefreshingToken(false);
+      toast.error(`Token rotation error: ${err.message || 'Failed to rotate tokens'}`);
     }
   };
 
@@ -89,14 +91,16 @@ export function SystemHealthScreen() {
 
       setInheritStatus({
         success: true,
-        message: '✓ Organization tokens (Shining Tarot) copied to your Token Vault & logged to Firestore.',
+        message: '✓ Organization tokens copied to your Token Vault & logged to Firestore.',
       });
       setTokenExpiryDays(60);
+      toast.success('Organization tokens inherited successfully!');
     } catch (err: any) {
       setInheritStatus({
         success: false,
         message: err.message || 'Token inheritance error',
       });
+      toast.error(err.message || 'Token inheritance error');
     } finally {
       setInheritingTokens(false);
     }
@@ -107,7 +111,7 @@ export function SystemHealthScreen() {
     setTimeout(() => {
       setBroadcastModalOpen(false);
       setBroadcastSent(false);
-      alert('WhatsApp broadcast delivered to 150 test recipients with CTA buttons!');
+      toast.success('WhatsApp broadcast queued for delivery to VIP list with CTA buttons!');
     }, 900);
   };
 
@@ -216,7 +220,7 @@ export function SystemHealthScreen() {
           <div className="space-y-2">
             <div className="grid grid-cols-2 gap-2">
               <button
-                onClick={handleRefreshTokensNow}
+                onClick={handleRotateTokens}
                 disabled={refreshingToken}
                 className="py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs transition shadow flex items-center justify-center gap-1"
               >
@@ -246,7 +250,7 @@ export function SystemHealthScreen() {
                 className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs transition shadow-[0_0_15px_rgba(16,185,129,0.25)] flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 <Building2 className="h-3.5 w-3.5" />
-                {inheritingTokens ? 'Inheriting Shining Tarot Tokens...' : 'Use Organization Tokens (Shining Tarot)'}
+                {inheritingTokens ? 'Inheriting Organization Tokens...' : 'Use Organization Tokens'}
               </button>
               <p className="text-[10px] text-zinc-400 text-center mt-1.5 leading-normal">
                 Owner <code className="text-zinc-300">iznoatwork@gmail.com</code> inherits Amber&apos;s Token Vault. Creator Naina 850k connects own IG.

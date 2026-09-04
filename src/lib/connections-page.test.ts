@@ -26,7 +26,7 @@ describe('Dedicated Multi-Account Switcher & Connections Profile Suite', () => {
     expect(data.connections.instagram.status).toBe('CONNECTED');
     expect(data.connections.instagram.handle).toBe('@amber');
     expect(data.connections.facebook.status).toBe('CONNECTED');
-    expect(data.connections.facebook.pageName).toContain('Shining Tarot');
+    expect(data.connections.facebook.pageName).toBe('Connected Facebook Page');
 
     expect(data.connections.whatsapp.status).toBe('CONNECTED');
     expect(data.connections.whatsapp.phone).toBe('+91 93688 12047');

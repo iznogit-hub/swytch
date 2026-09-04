@@ -25,32 +25,41 @@ import {
   ShieldCheck,
   Layers,
   Crosshair,
+  Sliders,
+  Plus,
+  X,
 } from 'lucide-react';
-import { upload } from '@vercel/blob/client';
 import { INITIAL_ACCOUNTS, SWYTCHAccount } from '@/lib/swytch-store';
 import { analyzeVisualHook } from '@/lib/visual-hook-analyzer';
 import { toast } from 'sonner';
 
 export function PublisherScreen() {
-  const [caption, setCaption] = useState(
-    'Unlocking 10x organic distribution with SWYTCH OS 🚀 \n\nOne intent -> published everywhere. Tagging @naina_850k for the collab test! Drop "LINK" below for instant VIP access in your DMs. \n\n#distribution #creatorgrowth #swytch'
-  );
-  const [videoUrl, setVideoUrl] = useState('https://assets.mixkit.co/videos/preview/mixkit-vertical-video-of-a-woman-posing-for-the-camera-40766-large.mp4');
-  const [coverUrl, setCoverUrl] = useState('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80');
+  const [caption, setCaption] = useState('');
+  const [videoUrl, setVideoUrl] = useState('');
+  const [coverUrl, setCoverUrl] = useState('');
   const [targetAmber, setTargetAmber] = useState(true);
   const [targetNaina, setTargetNaina] = useState(false);
   const [nainaConnected, setNainaConnected] = useState<boolean | null>(null);
   const [targetFbPage, setTargetFbPage] = useState(false);
-  const [productTag, setProductTag] = useState('78-Card Luxury Tarot Deck');
+  const [availableFbPages, setAvailableFbPages] = useState<Array<{ id: string; name: string; category?: string }>>([]);
+  const [selectedFbPage, setSelectedFbPage] = useState<{ id: string; name: string } | null>(null);
+  const [showFbPageModal, setShowFbPageModal] = useState(false);
+  const [manualPageName, setManualPageName] = useState('');
+  const [manualPageId, setManualPageId] = useState('');
+  const [manualPageToken, setManualPageToken] = useState('');
+  const [savingFbPage, setSavingFbPage] = useState(false);
+  const [productTag, setProductTag] = useState('');
   const [scheduleOption, setScheduleOption] = useState<'NOW' | 'OPTIMAL' | 'CUSTOM'>('NOW');
-  const [customTime, setCustomTime] = useState('2026-09-02T20:17');
+  const [customTime, setCustomTime] = useState('');
   const [publishing, setPublishing] = useState(false);
-  const [publishStage, setPublishStage] = useState<number>(0); // 0: Idle, 1: Container, 2: Transcoding, 3: Releasing, 4: Live
+  const [publishStage, setPublishStage] = useState<number>(0);
   const [publishSuccess, setPublishSuccess] = useState<string | null>(null);
+  const [publishError, setPublishError] = useState<string | null>(null);
   const [quotaRemaining, setQuotaRemaining] = useState(25);
   const [showSafeZoneOverlay, setShowSafeZoneOverlay] = useState(true);
 
   useEffect(() => {
+    // 1. Check Naina connection
     fetch('/api/connections?userId=fb_usr_naina_creator')
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
@@ -59,6 +68,31 @@ export function PublisherScreen() {
         if (isConn) setTargetNaina(true);
       })
       .catch(() => setNainaConnected(false));
+
+    // 2. Fetch available Facebook Pages live from Meta Graph
+    fetch('/api/connections?action=facebook_pages')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (Array.isArray(d?.pages) && d.pages.length > 0) {
+          setAvailableFbPages(d.pages);
+          if (d.activePageName) {
+            setSelectedFbPage({ id: d.activePageId || d.pages[0].id, name: d.activePageName });
+          } else {
+            setSelectedFbPage({ id: d.pages[0].id, name: d.pages[0].name });
+          }
+        }
+      })
+      .catch(() => {});
+
+    // 3. Fetch real quota status
+    fetch('/api/publish')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (typeof d?.quotaRemaining === 'number') {
+          setQuotaRemaining(d.quotaRemaining);
+        }
+      })
+      .catch(() => {});
 
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -70,7 +104,7 @@ export function PublisherScreen() {
     }
   }, []);
 
-  // Drag & Drop Media Asset + Real Staging Upload Pipeline
+  // Drag & Drop Media Asset + Direct Multipart Staging Upload Pipeline
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
   const [videoFileMeta, setVideoFileMeta] = useState<{ name: string; size: string; stagedUrl?: string } | null>(null);
@@ -104,31 +138,59 @@ export function PublisherScreen() {
     setUploading(true);
     setUploadProgress(0);
     setUploadBytes({ loaded: '0.0 MB', total: `${sizeMb} MB` });
+    setPublishError(null);
 
-    try {
-      const sanitizedName = file.name.replace(/[^a-zA-Z0-9_.-]/g, '_');
-      const blob = await upload(`reels/${sanitizedName}`, file, {
-        access: 'public',
-        handleUploadUrl: '/api/upload',
-        onUploadProgress: (progressEvent) => {
-          setUploadProgress(progressEvent.percentage);
-          const loadedMb = (progressEvent.loaded / (1024 * 1024)).toFixed(1);
-          const totalMb = (progressEvent.total / (1024 * 1024)).toFixed(1);
-          setUploadBytes({ loaded: `${loadedMb} MB`, total: `${totalMb} MB` });
-        },
-      });
+    const formData = new FormData();
+    formData.append('file', file, file.name);
+    formData.append('filename', file.name);
 
-      if (blob.url) {
-        setVideoUrl(blob.url);
-        setVideoFileMeta({ name: file.name, size: `${sizeMb} MB`, stagedUrl: blob.url });
-        toast.success('Media staged successfully via Vercel Blob! Public URL ready for Meta Graph API v23.0.');
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', '/api/upload');
+
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable) {
+        const pct = Math.round((event.loaded / event.total) * 100);
+        setUploadProgress(pct);
+        const loadedMb = (event.loaded / (1024 * 1024)).toFixed(1);
+        const totalMb = (event.total / (1024 * 1024)).toFixed(1);
+        setUploadBytes({ loaded: `${loadedMb} MB`, total: `${totalMb} MB` });
       }
-    } catch (err: any) {
-      console.error('[Vercel Blob Upload] Error:', err);
-      toast.error(err.message || 'Upload failed via Vercel Blob edge network');
-    } finally {
+    };
+
+    xhr.onload = () => {
       setUploading(false);
-    }
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          const res = JSON.parse(xhr.responseText);
+          const stagedUrl = res.publicUrl || res.url;
+          setVideoUrl(stagedUrl);
+          setVideoFileMeta({ name: file.name, size: `${sizeMb} MB`, stagedUrl });
+          toast.success('Media staged successfully! Public URL ready for Meta Graph API v23.0.');
+        } catch {
+          setVideoUrl('');
+          setVideoFileMeta(null);
+          toast.error('Failed to parse staging response from server.');
+        }
+      } else {
+        setVideoUrl('');
+        setVideoFileMeta(null);
+        let errorMsg = 'Upload failed';
+        try {
+          const errRes = JSON.parse(xhr.responseText);
+          errorMsg = errRes.error || errorMsg;
+        } catch {}
+        toast.error(`Media Staging Error: ${errorMsg}`);
+      }
+    };
+
+    xhr.onerror = () => {
+      setUploading(false);
+      setVideoUrl('');
+      setVideoFileMeta(null);
+      toast.error('Network connection error while uploading to staging endpoint.');
+    };
+
+    xhr.send(formData);
   };
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
@@ -143,42 +205,113 @@ export function PublisherScreen() {
     if (file) processVideoFile(file);
   };
 
+  const handleSaveCustomPage = async () => {
+    if (!manualPageName.trim() && !manualPageId.trim()) {
+      toast.error('Please provide at least a Facebook Page name or Page ID.');
+      return;
+    }
+    setSavingFbPage(true);
+    try {
+      const res = await fetch('/api/connections', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'select_facebook_page',
+          pageName: manualPageName.trim(),
+          pageId: manualPageId.trim(),
+          pageAccessToken: manualPageToken.trim() || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to save custom page');
+      }
+
+      const newPage = { id: manualPageId.trim() || 'custom', name: manualPageName.trim() || manualPageId.trim() };
+      setSelectedFbPage(newPage);
+      setTargetFbPage(true);
+      setShowFbPageModal(false);
+      toast.success(`Active Facebook Page set to "${newPage.name}"`);
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to configure Facebook Page');
+    } finally {
+      setSavingFbPage(false);
+    }
+  };
+
   const handlePublish = async () => {
+    // 1. Strict Validation: Video asset
+    if (!videoUrl || !videoUrl.trim()) {
+      toast.error('No video staged! Please upload an MP4/MOV file or specify a public video URL first.');
+      return;
+    }
+
+    // 2. Collab validation
     if (targetNaina && nainaConnected === false) {
       toast.error('Cannot collab with @naina_850k: her accounts are disconnected. Please configure her tokens in Settings > Connections.');
+      return;
+    }
+
+    // 3. Facebook Page validation
+    if (targetFbPage && !selectedFbPage?.name && !selectedFbPage?.id) {
+      toast.error('Please select or configure your Facebook Page before publishing to Facebook.');
+      setShowFbPageModal(true);
       return;
     }
 
     setPublishing(true);
     setPublishStage(1);
     setPublishSuccess(null);
+    setPublishError(null);
 
-    // Stage 1: Container Created (700ms)
-    setTimeout(() => {
-      setPublishStage(2);
-      // Stage 2: Meta Video Encoding (900ms)
-      setTimeout(() => {
-        setPublishStage(3);
-        // Stage 3: Graph API Release (800ms)
-        setTimeout(() => {
-          setPublishStage(4);
-          // Stage 4: Live & Collab Tagged (800ms)
-          setTimeout(() => {
-            setPublishing(false);
-            const targets = [
-              targetAmber ? 'Amber (@st33ngy_n33ga)' : null,
-              targetNaina ? 'Collab @naina_850k' : null,
-              targetFbPage ? 'Shining Tarot FB Page' : null,
-            ].filter(Boolean).join(' + ');
+    try {
+      setPublishStage(2); // Transcode / Preparing
+      const res = await fetch('/api/publish', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          videoUrl,
+          caption,
+          targetAmber,
+          targetNaina,
+          targetFbPage,
+          fbPageId: selectedFbPage?.id,
+          fbPageName: selectedFbPage?.name,
+          productTag: productTag || undefined,
+          scheduleOption,
+          customTime: scheduleOption === 'CUSTOM' ? customTime : undefined,
+        }),
+      });
 
-            setPublishSuccess(
-              `Live Release Complete! Reel Container ID: 179${Date.now().toString().slice(-7)} — Distributed to ${targets || 'Amber'}.`
-            );
-            setQuotaRemaining((prev) => Math.max(0, prev - 1));
-          }, 800);
-        }, 800);
-      }, 900);
-    }, 700);
+      setPublishStage(3); // Release to live feed
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        setPublishing(false);
+        setPublishStage(0);
+        const errMsg = data.error || 'Publishing failed on Meta Graph API';
+        setPublishError(errMsg);
+        toast.error(`Meta Graph Error: ${errMsg}`);
+        return;
+      }
+
+      setPublishStage(4); // Live
+      setPublishing(false);
+
+      const targets = (data.destinations || []).join(' + ');
+      setPublishSuccess(
+        `Live Release Complete! Reel Media ID: ${data.mediaId} — Distributed to ${targets || 'Amber'}.`
+      );
+      setQuotaRemaining((prev) => Math.max(0, prev - 1));
+      toast.success('Successfully published live to Meta Graph API v23.0!');
+    } catch (err: any) {
+      setPublishing(false);
+      setPublishStage(0);
+      const errMsg = err.message || 'Network failure communicating with publishing server';
+      setPublishError(errMsg);
+      toast.error(errMsg);
+    }
   };
 
   return (
@@ -286,25 +419,44 @@ export function PublisherScreen() {
                 </button>
 
                 {/* Pill 3: Facebook Page */}
-                <button
-                  type="button"
-                  onClick={() => setTargetFbPage(!targetFbPage)}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition cursor-pointer ${
-                    targetFbPage
-                      ? 'border-indigo-500 bg-indigo-600/20 text-white shadow-[0_0_15px_rgba(99,102,241,0.2)]'
-                      : 'border-zinc-800 bg-zinc-900/40 text-zinc-400 hover:text-zinc-200'
-                  }`}
-                >
-                  <div className="h-6 w-6 rounded-full bg-indigo-600 flex items-center justify-center text-[10px] font-bold text-white shadow">
-                    ST
-                  </div>
-                  <span>Facebook Page (Shining Tarot)</span>
-                  {targetFbPage ? (
-                    <CheckCircle2 className="h-3.5 w-3.5 text-indigo-400" />
-                  ) : (
-                    <span className="h-3.5 w-3.5 rounded-full border border-zinc-700" />
-                  )}
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!selectedFbPage?.name && !selectedFbPage?.id) {
+                        setShowFbPageModal(true);
+                        return;
+                      }
+                      setTargetFbPage(!targetFbPage);
+                    }}
+                    className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition cursor-pointer ${
+                      targetFbPage
+                        ? 'border-indigo-500 bg-indigo-600/20 text-white shadow-[0_0_15px_rgba(99,102,241,0.2)]'
+                        : 'border-zinc-800 bg-zinc-900/40 text-zinc-400 hover:text-zinc-200'
+                    }`}
+                  >
+                    <div className="h-6 w-6 rounded-full bg-indigo-600 flex items-center justify-center text-[10px] font-bold text-white shadow">
+                      FB
+                    </div>
+                    <span className="truncate max-w-[170px]">
+                      {selectedFbPage?.name ? `FB: ${selectedFbPage.name}` : 'Facebook Page'}
+                    </span>
+                    {targetFbPage ? (
+                      <CheckCircle2 className="h-3.5 w-3.5 text-indigo-400 shrink-0" />
+                    ) : (
+                      <span className="h-3.5 w-3.5 rounded-full border border-zinc-700 shrink-0" />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowFbPageModal(true)}
+                    className="p-2 rounded-xl border border-zinc-800 bg-zinc-900/60 hover:border-indigo-500/50 hover:bg-zinc-800 text-zinc-400 hover:text-white text-xs transition cursor-pointer"
+                    title="Select Facebook Page from account or add manually"
+                  >
+                    <Sliders className="h-3.5 w-3.5 text-indigo-400" />
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -653,6 +805,13 @@ export function PublisherScreen() {
                 <span className="leading-relaxed">{publishSuccess}</span>
               </div>
             )}
+
+            {publishError && (
+              <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3.5 text-xs text-red-300 flex items-start gap-2.5 shadow-lg">
+                <AlertCircle className="h-4 w-4 mt-0.5 text-red-400 shrink-0" />
+                <span className="leading-relaxed">{publishError}</span>
+              </div>
+            )}
           </div>
         </div>
 
@@ -691,11 +850,21 @@ export function PublisherScreen() {
                   className="absolute inset-0 w-full h-full object-cover"
                 />
               ) : (
-                <div
-                  className="absolute inset-0 bg-cover bg-center"
-                  style={{ backgroundImage: `url(${coverUrl})` }}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/90" />
+                <div className="absolute inset-0 bg-[#0e0e14] flex flex-col items-center justify-center p-6 text-center">
+                  <div className="h-14 w-14 rounded-2xl bg-zinc-900/90 border border-zinc-800 flex items-center justify-center text-zinc-500 mb-3 shadow-inner">
+                    <FileVideo className="h-7 w-7 text-pink-500/70" />
+                  </div>
+                  <p className="text-xs font-bold text-zinc-200">No Reel Video Staged</p>
+                  <p className="text-[10px] text-zinc-500 mt-1 max-w-[200px]">
+                    Drag &amp; drop an MP4 / MOV file to preview real-time video playback &amp; safe-zones.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="mt-4 px-3.5 py-1.5 rounded-xl bg-violet-600/30 hover:bg-violet-600/50 border border-violet-500/40 text-[10px] text-violet-200 font-medium transition cursor-pointer"
+                  >
+                    Select Video File
+                  </button>
                 </div>
               )}
 
@@ -823,6 +992,128 @@ export function PublisherScreen() {
           </div>
         </div>
       </div>
+
+      {/* Modal: Facebook Page Selection & Manual Addition */}
+      {showFbPageModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+          <div className="w-full max-w-lg rounded-3xl border border-zinc-800 bg-[#14141a] p-6 space-y-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+              <div className="flex items-center gap-2">
+                <Facebook className="h-5 w-5 text-indigo-400" />
+                <h3 className="text-base font-bold text-white">Select or Add Facebook Page</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowFbPageModal(false)}
+                className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* List of Pages from Account */}
+            {availableFbPages.length > 0 && (
+              <div className="space-y-2">
+                <label className="text-xs font-semibold text-zinc-300 uppercase tracking-wider">
+                  Pages Discovered on Facebook Account
+                </label>
+                <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                  {availableFbPages.map((page) => (
+                    <div
+                      key={page.id}
+                      onClick={() => {
+                        setSelectedFbPage({ id: page.id, name: page.name });
+                        setTargetFbPage(true);
+                        setShowFbPageModal(false);
+                        toast.success(`Active Facebook Page set to "${page.name}"`);
+                      }}
+                      className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition ${
+                        selectedFbPage?.id === page.id
+                          ? 'border-indigo-500 bg-indigo-600/20 text-white'
+                          : 'border-zinc-800 bg-zinc-900/60 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-900'
+                      }`}
+                    >
+                      <div>
+                        <p className="text-xs font-bold">{page.name}</p>
+                        <p className="text-[10px] text-zinc-500 font-mono">
+                          ID: {page.id} {page.category ? `• ${page.category}` : ''}
+                        </p>
+                      </div>
+                      {selectedFbPage?.id === page.id ? (
+                        <Check className="h-4 w-4 text-indigo-400" />
+                      ) : (
+                        <span className="text-[10px] font-mono text-indigo-400 font-semibold">Select</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Manual Page Addition Form */}
+            <div className="space-y-3 border-t border-zinc-800/80 pt-4">
+              <label className="text-xs font-semibold text-zinc-300 uppercase tracking-wider flex items-center gap-1.5">
+                <Plus className="h-3.5 w-3.5 text-indigo-400" />
+                <span>Configure Page Manually</span>
+              </label>
+
+              <div className="space-y-2">
+                <div>
+                  <label className="text-[11px] text-zinc-400 block mb-1">Page Name (e.g. My Brand Page)</label>
+                  <input
+                    type="text"
+                    value={manualPageName}
+                    onChange={(e) => setManualPageName(e.target.value)}
+                    placeholder="Enter your Facebook Page Name"
+                    className="w-full rounded-xl bg-zinc-900 border border-zinc-800 p-2.5 text-xs text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[11px] text-zinc-400 block mb-1">Page ID (Optional / Meta Page ID)</label>
+                  <input
+                    type="text"
+                    value={manualPageId}
+                    onChange={(e) => setManualPageId(e.target.value)}
+                    placeholder="e.g. 109283746200001"
+                    className="w-full rounded-xl bg-zinc-900 border border-zinc-800 p-2.5 text-xs text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none font-mono"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[11px] text-zinc-400 block mb-1">Page Access Token (Optional)</label>
+                  <input
+                    type="password"
+                    value={manualPageToken}
+                    onChange={(e) => setManualPageToken(e.target.value)}
+                    placeholder="EAAB... (Leave blank to use default Token Vault)"
+                    className="w-full rounded-xl bg-zinc-900 border border-zinc-800 p-2.5 text-xs text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none font-mono"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowFbPageModal(false)}
+                  className="px-3 py-2 rounded-xl text-xs text-zinc-400 hover:text-white transition cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={savingFbPage}
+                  onClick={handleSaveCustomPage}
+                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
+                >
+                  {savingFbPage ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
+                  <span>Save &amp; Activate Page</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

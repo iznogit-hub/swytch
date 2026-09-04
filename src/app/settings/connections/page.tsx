@@ -64,6 +64,26 @@ export default function ConnectionsPage() {
     open: false,
     platform: null,
   });
+  const [manualFbPageName, setManualFbPageName] = useState('');
+  const [manualFbPageId, setManualFbPageId] = useState('');
+  const [discoveredPages, setDiscoveredPages] = useState<Array<{ id: string; name: string; category?: string }>>([]);
+  const [loadingDiscoveredPages, setLoadingDiscoveredPages] = useState(false);
+
+  const fetchFacebookPages = async () => {
+    setLoadingDiscoveredPages(true);
+    try {
+      const res = await fetch(`/api/connections?action=facebook_pages&userId=${data?.activeProfile?.userId || ''}`);
+      const json = await res.json();
+      if (json.success && Array.isArray(json.pages)) {
+        setDiscoveredPages(json.pages);
+      }
+    } catch (err) {
+      console.error('Error fetching Facebook pages:', err);
+    } finally {
+      setLoadingDiscoveredPages(false);
+    }
+  };
+
   const [newTokenValue, setNewTokenValue] = useState('');
   const [tokenSaveStatus, setTokenSaveStatus] = useState<string | null>(null);
 
@@ -154,6 +174,8 @@ export default function ConnectionsPage() {
           platform: tokenModal.platform,
           rawToken: newTokenValue.trim(),
           userId: data?.activeProfile.userId,
+          pageName: tokenModal.platform === 'facebook' && manualFbPageName.trim() ? manualFbPageName.trim() : undefined,
+          pageId: tokenModal.platform === 'facebook' && manualFbPageId.trim() ? manualFbPageId.trim() : undefined,
         }),
       });
 
@@ -162,6 +184,8 @@ export default function ConnectionsPage() {
         setTimeout(() => {
           setTokenModal({ open: false, platform: null });
           setNewTokenValue('');
+          setManualFbPageName('');
+          setManualFbPageId('');
           setTokenSaveStatus(null);
           fetchConnections(data?.activeProfile.userId);
         }, 1000);
@@ -458,7 +482,7 @@ export default function ConnectionsPage() {
                       <>
                         <div className="flex justify-between">
                           <span className="text-neutral-400">Page Name:</span>
-                          <span className="text-white font-semibold">{fb?.pageName || 'Shining Tarot Page'}</span>
+                          <span className="text-white font-semibold">{fb?.pageName || 'Facebook Page'}</span>
                         </div>
                         {fb?.id && (
                           <div className="flex justify-between">
@@ -695,6 +719,67 @@ export default function ConnectionsPage() {
                 className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-purple-500 font-mono"
               />
             </div>
+
+            {tokenModal.platform === 'facebook' && (
+              <div className="space-y-3 border-t border-white/10 pt-3">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs text-neutral-300 font-medium">Facebook Page (Choose or Enter Manually)</label>
+                  <button
+                    type="button"
+                    onClick={fetchFacebookPages}
+                    disabled={loadingDiscoveredPages}
+                    className="text-[10px] text-blue-400 hover:text-blue-300 underline font-mono cursor-pointer"
+                  >
+                    {loadingDiscoveredPages ? 'Loading Pages...' : 'Fetch Account Pages'}
+                  </button>
+                </div>
+
+                {discoveredPages.length > 0 && (
+                  <div className="space-y-1 max-h-32 overflow-y-auto pr-1">
+                    {discoveredPages.map((p) => (
+                      <div
+                        key={p.id}
+                        onClick={() => {
+                          setManualFbPageName(p.name);
+                          setManualFbPageId(p.id);
+                        }}
+                        className={`p-2 rounded-lg border text-xs cursor-pointer flex items-center justify-between transition ${
+                          manualFbPageId === p.id
+                            ? 'border-blue-500 bg-blue-500/20 text-white'
+                            : 'border-white/10 bg-black/40 text-neutral-300 hover:border-white/20'
+                        }`}
+                      >
+                        <span className="font-semibold truncate">{p.name}</span>
+                        <span className="text-[10px] font-mono text-neutral-500">ID: {p.id}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="space-y-2">
+                  <div>
+                    <label className="text-[11px] text-neutral-400 block mb-1">Page Name</label>
+                    <input
+                      type="text"
+                      value={manualFbPageName}
+                      onChange={(e) => setManualFbPageName(e.target.value)}
+                      placeholder="e.g. My Brand Page"
+                      className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[11px] text-neutral-400 block mb-1">Page ID (Optional)</label>
+                    <input
+                      type="text"
+                      value={manualFbPageId}
+                      onChange={(e) => setManualFbPageId(e.target.value)}
+                      placeholder="e.g. 109283746200001"
+                      className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500 font-mono"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
 
             {tokenSaveStatus && (
               <p className="text-xs font-mono text-purple-300">{tokenSaveStatus}</p>

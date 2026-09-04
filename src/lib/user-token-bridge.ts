@@ -19,6 +19,8 @@ export interface DecryptedUserTokens {
   facebookPageToken: string;
   whatsappToken: string;
   keyVersion?: number;
+  facebookPageId?: string;
+  facebookPageName?: string;
 }
 
 export interface UserTokenVaultRecord {
@@ -36,6 +38,8 @@ export interface UserTokenVaultRecord {
     facebook: EncryptedTokenPayload;
     whatsapp: EncryptedTokenPayload;
   };
+  facebookPageId?: string;
+  facebookPageName?: string;
   organizationId?: string;
   inheritedFrom?: string;
   updatedAt: string;
@@ -189,6 +193,8 @@ export class UserTokenBridgeService {
         instagramToken: igToken,
         facebookPageToken: fbToken,
         whatsappToken: waToken,
+        facebookPageId: record.facebookPageId,
+        facebookPageName: record.facebookPageName,
         keyVersion: record.tokenVault.instagram?.keyVersion || CURRENT_KEY_VERSION,
       };
     } catch (err: any) {
@@ -209,7 +215,7 @@ export class UserTokenBridgeService {
    */
   async storeUserTokens(
     firebaseUid: string,
-    tokens: { instagram: string; facebook: string; whatsapp: string },
+    tokens: { instagram: string; facebook: string; whatsapp: string; facebookPageId?: string; facebookPageName?: string },
     role: 'owner' | 'creator'
   ): Promise<void> {
     const encryptedPayload = {
@@ -225,6 +231,8 @@ export class UserTokenBridgeService {
       role,
       tokenVault: encryptedPayload,
       tokens: encryptedPayload,
+      facebookPageId: tokens.facebookPageId,
+      facebookPageName: tokens.facebookPageName,
       updatedAt: new Date().toISOString(),
     };
 
@@ -240,7 +248,7 @@ export class UserTokenBridgeService {
    */
   async updateUserTokens(
     firebaseUid: string,
-    partialTokens: Partial<{ instagram: string; facebook: string; whatsapp: string }>
+    partialTokens: Partial<{ instagram: string; facebook: string; whatsapp: string; facebookPageId: string; facebookPageName: string }>
   ): Promise<void> {
     const record = PRISMA_TOKENS_STORE[firebaseUid];
     if (!record) {
@@ -270,6 +278,8 @@ export class UserTokenBridgeService {
       ...record,
       tokenVault: updatedVault,
       tokens: updatedVault,
+      facebookPageId: partialTokens.facebookPageId !== undefined ? partialTokens.facebookPageId : record.facebookPageId,
+      facebookPageName: partialTokens.facebookPageName !== undefined ? partialTokens.facebookPageName : record.facebookPageName,
       updatedAt: new Date().toISOString(),
     };
 

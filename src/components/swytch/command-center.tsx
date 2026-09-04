@@ -121,13 +121,13 @@ export function CommandCenter() {
         ctx.fillStyle = '#8b5cf6';
         ctx.font = 'bold 42px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('SHINING TAROT • META AI POWERED', 540, 260);
+        ctx.fillText('SWYTCH OS • META AI POWERED', 540, 260);
 
         ctx.fillStyle = '#f8fafc';
         ctx.font = 'bold 62px sans-serif';
         ctx.textAlign = 'center';
 
-        const words = intentText.split(' ');
+        const words = (intentText || 'One Intent → Published Everywhere').split(' ');
         let line = '';
         let y = 680;
         const maxWidth = 900;
@@ -147,21 +147,16 @@ export function CommandCenter() {
         }
         ctx.fillText(line, 540, y);
 
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
-        ctx.beginPath();
-        ctx.roundRect(240, 1600, 600, 100, 50);
-        ctx.fill();
-
-        ctx.fillStyle = '#10b981';
-        ctx.font = 'bold 36px sans-serif';
-        ctx.fillText('🛍️ Tagged: 78-Card Tarot Deck (₹1,499)', 540, 1662);
+        ctx.fillStyle = '#a1a1aa';
+        ctx.font = '32px sans-serif';
+        ctx.fillText('Auto-DM Keyword: LINK', 540, 1600);
 
         try {
           setCanvasDataUrl(canvas.toDataURL('image/png'));
         } catch {}
       }
     }
-  }, [intentText, videoUrl]);
+  }, [videoUrl, intentText]);
 
   // Keyboard shortcuts (P: Publisher, I: Inbox, H: Health)
   useEffect(() => {
@@ -183,23 +178,62 @@ export function CommandCenter() {
     setPublishing(true);
     setPublishResult(null);
 
-    setTimeout(() => {
+    const effectiveVideoUrl = videoUrl.trim() || canvasDataUrl || '';
+    if (!effectiveVideoUrl) {
       setPublishing(false);
+      alert('Please enter a video URL or generate video canvas before publishing.');
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/publish', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          videoUrl: effectiveVideoUrl,
+          caption: aiSuggestions?.captions?.[0] || intentText || 'Published via SWYTCH OS',
+          targetAmber: postAmber,
+          targetNaina: postNaina,
+          targetFbPage: destFbPage,
+          productTag: tagProduct ? '78-Card Luxury Tarot Deck' : undefined,
+          scheduleOption: 'NOW',
+        }),
+      });
+
+      const data = await res.json();
+      setPublishing(false);
+
+      if (!res.ok || !data.success) {
+        const errMsg = data.error || 'Publishing failed on Meta Graph API';
+        setPublishResult({
+          success: false,
+          error: errMsg,
+        });
+        return;
+      }
+
       setReviewDrawerOpen(false);
       setPublishResult({
         success: true,
-        mediaId: `179${Date.now().toString().slice(-7)}`,
+        mediaId: data.mediaId,
         destinationsCount: countSelectedDestinations(),
         channels: [
           destIgReel ? 'Instagram Reel (@naina_850k Collab)' : null,
           destIgStory ? 'Instagram Story (Link Sticker)' : null,
-          destFbPage ? 'Facebook Pages (3 Pages Synced)' : null,
-          destWaBroadcast ? 'WhatsApp Broadcast (MM Lite 98.6% delivery)' : null,
+          destFbPage ? 'Facebook Pages (Synced)' : null,
+          destWaBroadcast ? 'WhatsApp Broadcast' : null,
           destThreads ? 'Threads Post' : null,
-          destBroadcastChan ? 'VIP Broadcast Channel (85.2k members)' : null,
+          destBroadcastChan ? 'VIP Broadcast Channel' : null,
         ].filter(Boolean),
       });
-    }, 1100);
+    } catch (err: any) {
+      setPublishing(false);
+      const errMsg = err.message || 'Network error during publish dispatch';
+      setPublishResult({
+        success: false,
+        error: errMsg,
+      });
+    }
   };
 
   return (
