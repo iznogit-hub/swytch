@@ -5,7 +5,7 @@
 - **Permission Requested:** `instagram_content_publish`
 
 ## 2. Test User Credentials
-- **Account 1 (Store Owner):** `amber@test.com` / `Test123!` (Instagram: `@amber`)
+- **Account 1 (Store Owner):** `amber@test.com` / `Test123!` (Instagram: `@st33ngy_n33ga`)
 - **Account 2 (Creator / Verified Tester):** `naina_850k@test.com` / `Test123!` (Instagram: `@naina_850k`, 850k followers)
 - **Staging Instance:** [https://loyalties.space](https://loyalties.space)
 
@@ -17,7 +17,7 @@ SWYTCH OS centralizes publishing workflows between brand owner Amber and verifie
 
 1. **Reels Publishing with Collaborator Co-Authorship:**
    - Rather than uploading duplicate video files across multiple accounts, SWYTCH OS uses `instagram_content_publish` with `collaborators: ['naina_850k']`.
-   - This creates a unified Instagram Reel distributed simultaneously across both `@amber` and `@naina_850k`, eliminating duplicate platform storage and unifying audience reach.
+   - This creates a unified Instagram Reel distributed simultaneously across both `@st33ngy_n33ga` and `@naina_850k`, eliminating duplicate platform storage and unifying audience reach.
 
 2. **Ephemeral Story Publishing with Link Stickers:**
    - Publishes time-sensitive daily Panchang stories with interactive link stickers leading to verified product catalogs on `shiningtarot.com`.

@@ -66,7 +66,7 @@ graph TD
     end
 
     subgraph Platform_Destinations["6. Meta Platform Targets (Graph API v23.0)"]
-        IG["Instagram Professional Feed & Reels<br/>(@amber / @naina_850k)"]
+        IG["Instagram Professional Feed & Reels<br/>(@st33ngy_n33ga / @naina_850k)"]
         FB["Facebook Pages & Groups<br/>(Dynamic /me/accounts)"]
         WA["WhatsApp Cloud API & CSW<br/>(24h Conversational Window)"]
         TH["Threads API<br/>(Text Publishing & Insights)"]
@@ -101,7 +101,7 @@ graph TD
   2. **Transcode Status Polling:** Queries container status (`GET /v23.0/{container_id}?fields=status_code,status`) in exponential backoff increments until state reaches `FINISHED` (or fails with `ERROR`).
   3. **Feed Release:** Dispatches `POST https://graph.facebook.com/v23.0/{ig_user_id}/media_publish` with parameter `creation_id={container_id}`.
 - **Multi-Account Co-Authorship:**
-  - Distributes posts to `@amber` (`usr_amber_owner`) and `@naina_850k` (`usr_naina_creator`).
+  - Distributes posts to `@st33ngy_n33ga` (`usr_amber_owner`) and `@naina_850k` (`usr_naina_creator`).
   - Supports simultaneous cross-posting to the user's selected Facebook Page.
 - **Real-Time Audit Logging:** Every publishing event (success, failure, latency, container IDs) is committed to Cloud Firestore in collection `logs_publishing`.
 
@@ -125,7 +125,7 @@ graph TD
   - Active Key: `v1`
   - Fallback Key: `v0` (enables transparent decryption and re-encryption during key rotation deployments).
 - **Tenant Isolation:**
-  - Multi-tenant partitioning guarantees `@amber` (`usr_amber_owner`) and `@naina_850k` (`usr_naina_creator`) credentials cannot intersect.
+  - Multi-tenant partitioning guarantees `@st33ngy_n33ga` (`usr_amber_owner`) and `@naina_850k` (`usr_naina_creator`) credentials cannot intersect.
 
 ### 3.5 Ingress Fortress & Webhook Challenge Engine
 - **Primary Sources:** `src/lib/webhook-fortress.ts`, `src/lib/idempotency.ts`

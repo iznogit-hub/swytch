@@ -5,7 +5,7 @@
 - **Permission Requested:** `instagram_manage_messages`
 
 ## 2. Test User Credentials & Accounts
-- **Account 1 (Store Owner):** `amber@test.com` / `Test123!` (Instagram: `@amber`)
+- **Account 1 (Store Owner):** `amber@test.com` / `Test123!` (Instagram: `@st33ngy_n33ga`)
 - **Account 2 (Creator / Verified Tester):** `naina_850k@test.com` / `Test123!` (Instagram: `@naina_850k`, App ID: `861417216100392`)
 - **Staging Instance:** [https://loyalties.space](https://loyalties.space)
 

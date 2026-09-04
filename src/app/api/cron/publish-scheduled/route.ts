@@ -43,7 +43,7 @@ export async function GET(request: NextRequest) {
     // Record successful publication to Firestore logs_publishing
     await firestoreLogs.logPublishing({
       mediaId: publishResult.mediaId || `media_${Date.now()}`,
-      destinations: ['@amber', 'Collab @naina_850k'],
+      destinations: ['@st33ngy_n33ga', 'Collab @naina_850k'],
       caption: scheduledItem.caption,
       productTag: '78-Card Tarot Deck',
       status: 'PUBLISHED',
@@ -56,7 +56,7 @@ export async function GET(request: NextRequest) {
       publishedCount: 1,
       items: [
         {
-          target: '@amber + Collab @naina_850k',
+          target: '@st33ngy_n33ga + Collab @naina_850k',
           mediaId: publishResult.mediaId,
           status: 'PUBLISHED',
         },

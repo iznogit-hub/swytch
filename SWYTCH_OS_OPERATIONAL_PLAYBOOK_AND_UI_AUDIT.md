@@ -4,7 +4,7 @@
 **Production Domain:** `https://loyalties.space`  
 **Secondary Domain:** `https://shiningtarot.com`  
 **Target Personas:**  
-- `@amber` (`usr_amber_owner`) — System Administrator / Tech Lead / Organization Owner  
+- `@st33ngy_n33ga` (`usr_amber_owner`) — System Administrator / Tech Lead / Organization Owner  
 - `@naina_850k` (`usr_naina_creator`) — Creator / Content Lead / Verified Meta Tester  
 
 Following Developer Mode stabilization (`commit 616bc91`), this document maps the active runtime architecture, user journeys, backend API handshakes, data persistence layers, UI audits, and Linear/Apple-grade polish opportunities.

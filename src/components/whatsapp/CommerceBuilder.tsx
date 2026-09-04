@@ -46,7 +46,7 @@ export function CommerceBuilder({ isLive: propIsLive }: CommerceBuilderProps) {
 
   const [messageType, setMessageType] = useState<'SPM' | 'MPM'>('MPM');
   const [recipientPhone, setRecipientPhone] = useState(defaultTestPhone);
-  const [upiId, setUpiId] = useState(activeProduct?.upi_id || 'shiningtarot@upi');
+  const [upiId, setUpiId] = useState(activeProduct?.upi_id || 'iznoatwork@okicici');
   const [upiAmount, setUpiAmount] = useState(9999);
   const [upiNote, setUpiNote] = useState(`${activeProduct?.name || 'Exclusive'} VIP Order`);
   const [orders, setOrders] = useState<CommerceOrder[]>([]);

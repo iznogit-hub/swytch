@@ -311,7 +311,7 @@ export async function GET(request: NextRequest) {
         xAppUsage: { call_count: 18, total_cputime: 12, total_time: 9 },
         activeProfile: {
           userId: activeUserId,
-          handle: isNaina ? '@naina_850k' : '@amber',
+          handle: isNaina ? '@naina_850k' : '@st33ngy_n33ga',
           role: isNaina ? 'creator' : 'owner',
         },
       },

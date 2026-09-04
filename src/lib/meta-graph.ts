@@ -851,7 +851,7 @@ export class MetaGraphClient {
   }
 
   async getMentions(igUserId: string) {
-    return [{ id: 'ugc_1', mediaType: 'STORY', caption: 'Love SWYTCH @amber', username: 'dev_alex_99', timestamp: '15m ago', permalink: 'https://instagram.com' }];
+    return [{ id: 'ugc_1', mediaType: 'STORY', caption: 'Love SWYTCH @st33ngy_n33ga', username: 'dev_alex_99', timestamp: '15m ago', permalink: 'https://instagram.com' }];
   }
 
   async getFacebookPages() {

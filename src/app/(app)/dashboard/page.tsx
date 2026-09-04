@@ -128,7 +128,7 @@ export default function SwytchDashboardPage() {
             <div>
               <p className="text-xl font-bold text-white truncate">
                 {connections?.instagram?.status === 'CONNECTED'
-                  ? connections?.instagram?.handle || '@amber'
+                  ? connections?.instagram?.handle || '@st33ngy_n33ga'
                   : 'Not Connected'}
               </p>
               <p className="text-xs text-zinc-300">
@@ -255,7 +255,7 @@ export default function SwytchDashboardPage() {
               </div>
               <h3 className="font-bold text-white group-hover:text-pink-300 transition text-sm">Dual-Tenant Reels Publisher</h3>
               <p className="text-xs text-zinc-300">
-                Co-Author between @amber and @naina_850k with Vercel Blob video staging.
+                Co-Author between @st33ngy_n33ga and @naina_850k with Vercel Blob video staging.
               </p>
             </Link>
 

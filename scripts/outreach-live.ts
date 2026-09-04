@@ -4,7 +4,7 @@
  * ==============================================================================
  * Under Meta Developer Mode & Unverified status, outbound messaging to non-testers
  * is blocked (OAuth #200). Cold outreach has been safely deactivated to stabilize
- * the system for private creator distribution (@amber and @naina_850k).
+ * the system for private creator distribution (@st33ngy_n33ga and @naina_850k).
  */
 
 async function main() {

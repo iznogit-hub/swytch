@@ -21,6 +21,7 @@ export interface DecryptedUserTokens {
   keyVersion?: number;
   facebookPageId?: string;
   facebookPageName?: string;
+  customFacebookPages?: Array<{ id: string; name: string; category?: string }>;
 }
 
 export interface UserTokenVaultRecord {
@@ -40,6 +41,7 @@ export interface UserTokenVaultRecord {
   };
   facebookPageId?: string;
   facebookPageName?: string;
+  customFacebookPages?: Array<{ id: string; name: string; category?: string }>;
   organizationId?: string;
   inheritedFrom?: string;
   updatedAt: string;
@@ -195,6 +197,7 @@ export class UserTokenBridgeService {
         whatsappToken: waToken,
         facebookPageId: record.facebookPageId,
         facebookPageName: record.facebookPageName,
+        customFacebookPages: record.customFacebookPages || [],
         keyVersion: record.tokenVault.instagram?.keyVersion || CURRENT_KEY_VERSION,
       };
     } catch (err: any) {
@@ -273,6 +276,16 @@ export class UserTokenBridgeService {
         : emptyPayload;
     }
 
+    // Maintain list of custom/additional Facebook pages
+    let customPages = record.customFacebookPages ? [...record.customFacebookPages] : [];
+    if (partialTokens.facebookPageName || partialTokens.facebookPageId) {
+      const pId = partialTokens.facebookPageId || 'custom_page';
+      const pName = partialTokens.facebookPageName || pId;
+      if (!customPages.some((p) => p.id === pId)) {
+        customPages.push({ id: pId, name: pName, category: 'Configured Page' });
+      }
+    }
+
     // Tenant isolation: mutate only this tenant's record
     PRISMA_TOKENS_STORE[firebaseUid] = {
       ...record,
@@ -280,6 +293,7 @@ export class UserTokenBridgeService {
       tokens: updatedVault,
       facebookPageId: partialTokens.facebookPageId !== undefined ? partialTokens.facebookPageId : record.facebookPageId,
       facebookPageName: partialTokens.facebookPageName !== undefined ? partialTokens.facebookPageName : record.facebookPageName,
+      customFacebookPages: customPages,
       updatedAt: new Date().toISOString(),
     };
 

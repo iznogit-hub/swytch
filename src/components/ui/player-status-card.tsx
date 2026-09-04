@@ -22,7 +22,7 @@ interface CreatorCardProps {
 
 export default function PlayerStatusCard({ userData, className }: CreatorCardProps) {
   const isOwner = userData?.role === 'owner';
-  const handle = userData?.handle || (isOwner ? "@amber" : "@naina_850k");
+  const handle = userData?.handle || (isOwner ? "@st33ngy_n33ga" : "@naina_850k");
   const name = userData?.name || (isOwner ? "Amber" : "Naina");
   const isConnected = userData?.status === 'CONNECTED';
   const latency = userData?.latencyMs || 0;

@@ -28,6 +28,7 @@ export interface ProductBrandConfig {
   whatsapp_qr_prefilled: string;
   catalog_id: string;
   upi_id: string;
+  upi_email?: string;
   write_about: string; // Product knowledge for AI training
   is_active: boolean;
   is_primary_active: boolean;
@@ -45,9 +46,9 @@ export const DEFAULT_SHINING_TAROT: ProductBrandConfig = {
   url: 'https://shiningtarot.com',
   domain: 'shiningtarot.com',
   ig_username: '@st33ngy_n33ga',
-  fb_page_name: 'Shining Tarot Official',
-  fb_page_id: 'shiningtarot',
-  fb_page_url: 'https://facebook.com/shiningtarot',
+  fb_page_name: 'Amber Kumar (turbo.meth)',
+  fb_page_id: 'turbo.meth',
+  fb_page_url: 'https://www.facebook.com/turbo.meth',
   fb_group_name: 'Shining Tarot VIP Circle',
   fb_group_id: '109283746',
   fb_group_url: 'https://facebook.com/groups/shiningtarotvip',
@@ -55,7 +56,8 @@ export const DEFAULT_SHINING_TAROT: ProductBrandConfig = {
   whatsapp_group_link: 'https://chat.whatsapp.com/invite/shiningtarotvip',
   whatsapp_qr_prefilled: 'Jai Shri Ram Panchang PDF',
   catalog_id: 'cat_shining_tarot_live',
-  upi_id: 'shiningtarot@upi',
+  upi_id: 'iznoatwork@okicici',
+  upi_email: 'iznoatwork@gmail.com',
   write_about:
     "Shining Tarot is India's premier Vedic astrology, panchang guidance, and luxury tarot portal. We provide authentic gold-embossed 78-card Tarot Decks, instant personalized Daily Panchang Kundli PDFs, nakshatra planetary transit remedies, and certified spiritual consultations. Brand tone is deeply respectful, insightful, authentic, and auspicious.",
   is_active: true,
@@ -186,7 +188,8 @@ export async function saveProductConfig(
     whatsapp_group_link: config.whatsapp_group_link || '',
     whatsapp_qr_prefilled: config.whatsapp_qr_prefilled || `Inquiry for ${config.name}`,
     catalog_id: config.catalog_id || '',
-    upi_id: config.upi_id || `${slug}@upi`,
+    upi_id: config.upi_id || 'iznoatwork@okicici',
+    upi_email: config.upi_email || 'iznoatwork@gmail.com',
     write_about: config.write_about || '',
     is_active: config.is_active ?? true,
     is_primary_active: isPrimary,

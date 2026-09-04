@@ -22,7 +22,7 @@ Meta reviewers can directly log into our staging instance to test all features w
 
 | Tester Account | Role in SWYTCH OS | Connected Instagram Account | Connected Facebook Page | Connected WhatsApp Number | Credentials |
 |---|---|---|---|---|---|
-| **Amber (Owner)** | Administrator & Store Owner | `@amber` (Personal / Business) | `Shining Tarot Official`, `SWYTCH Games Studio` | `+1 (****) 8842` | `amber@test.com` / `Test123!` |
+| **Amber (Owner)** | Administrator & Store Owner | `@st33ngy_n33ga` (Personal / Business) | `Amber Kumar (turbo.meth)`, `Shining Tarot Official` | `+1 (****) 8842` | `amber@test.com` / `Test123!` |
 | **Naina (850k Creator)** | Verified Co-Author / Tester | `@naina_850k` (Linked to App `861417216100392`) | `Naina Global Studio` | `+91 98765 43210` (WhatsApp Sandbox) | `naina_850k@test.com` / `Test123!` |
 
 - **Live Staging Endpoint:** [https://loyalties.space](https://loyalties.space)
@@ -52,7 +52,7 @@ For detailed justifications, test steps, policy compliance checklists, and scree
 | **4** | **Comment-to-DM Automation** | `instagram_manage_messages` | 1. Post comment "link" on test post<br>2. Verify DM received with VIP link<br>3. Verify 24h cooldown prevents duplicate DMs | Eliminates manual copy-paste DMs, reducing user fatigue and spam reports by 80% while upholding strict 24h cooldown and STOP compliance. | `/docs/videos/04_comment_to_dm.mp4` |
 | **5** | **Business Discovery** | `instagram_basic` | 1. Open `/analytics`<br>2. Query competitor `@famous_web.store`<br>3. Inspect public follower count and engagement | Transparent public benchmarking without scraping private user data. | `/docs/videos/05_business_discovery.mp4` |
 | **6** | **Hashtag Search** | `instagram_basic` | 1. Search `#sustainableliving` in Analytics<br>2. Verify media count and engagement rate | Helps creators discover trending topics without automated follow/like abuse. | `/docs/videos/06_hashtag_search.mp4` |
-| **7** | **Mentions & UGC** | `instagram_manage_comments` | 1. Open `/ugc`<br>2. View posts where `@amber` is tagged<br>3. Click "Approve Repost" | Facilitates creator-to-creator community engagement and authentic reposts. | `/docs/videos/07_mentions_ugc.mp4` |
+| **7** | **Mentions & UGC** | `instagram_manage_comments` | 1. Open `/ugc`<br>2. View posts where `@st33ngy_n33ga` is tagged<br>3. Click "Approve Repost" | Facilitates creator-to-creator community engagement and authentic reposts. | `/docs/videos/07_mentions_ugc.mp4` |
 | **8** | **Facebook Page Posts** | `pages_manage_posts` | 1. Publish intent with Facebook Page enabled<br>2. Inspect post on `Shining Tarot Official` | Synchronizes announcements across official brand pages instantly. | `/docs/videos/08_fb_pages.mp4` |
 | **9** | **Group Member Access** | `groups_access_member_info` | 1. Open `/system`<br>2. View pending join requests for `SWYTCH Alpha Testers VIP` | Automates vetting for private community groups based on verified purchase history. | `/docs/videos/09_groups.mp4` |
 | **10** | **App Events Telemetry** | `App Events (Unity SDK)` | 1. Inspect Unity telemetry in `/system`<br>2. Verify `BubblePopScore` and `TarotViewed` events | Enables accurate attribution and gameplay analytics for mobile games. | `/docs/videos/10_app_events.mp4` |

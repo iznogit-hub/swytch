@@ -119,7 +119,7 @@ export default function FirstMarketingCampaignPage() {
       product_tag: { x: 0.3, y: 0.7 },
       story_link_sticker_url: activeProduct.url,
       commerce_product_id: activeProduct.catalog_id ? `prod_${activeProduct.id}_primary` : 'prod_deck_78',
-      upi_id: activeProduct.upi_id || 'shiningtarot@upi',
+      upi_id: activeProduct.upi_id || 'iznoatwork@okicici',
       qr_code: `wa.me/message/${activeProduct.id.toUpperCase()}`,
       fb_page_id: activeProduct.fb_page_id || 'shiningtarot',
       ads_act_id: 'act_861417216100392',
@@ -385,7 +385,7 @@ export default function FirstMarketingCampaignPage() {
               </h2>
             </div>
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
-              LIVE Catalog: {activeProduct?.catalog_id || 'cat_shining_tarot_live'} – UPI: {activeProduct?.upi_id || 'shiningtarot@upi'}
+              LIVE Catalog: {activeProduct?.catalog_id || 'cat_shining_tarot_live'} – UPI: {activeProduct?.upi_id || 'iznoatwork@okicici'}
             </span>
           </div>
 

@@ -530,7 +530,7 @@ export function CommandCenter() {
                   />
                   <div>
                     <p className="font-bold text-white">Instagram Reel (Collab)</p>
-                    <p className="text-[10px] text-zinc-500">@amber + @naina_850k</p>
+                    <p className="text-[10px] text-zinc-500">@st33ngy_n33ga + @naina_850k</p>
                   </div>
                 </label>
 

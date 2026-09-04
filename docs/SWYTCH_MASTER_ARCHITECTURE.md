@@ -5,7 +5,7 @@
 **Operating Mode:** Development Mode (Meta Graph API v23.0 & Llama 3 70B Integration)  
 **Production Domains:** `loyalties.space` & `shiningtarot.com`  
 **Primary Users / Verified Testers:**  
-1. **`@amber` (`usr_amber_owner`)**: Organization Owner & Lead Architect (`iznoatwork@gmail.com`). Role: `owner`. Meta Asset ID: `10227481109972449`. Full Administrative Clearance.  
+1. **`@st33ngy_n33ga` (`usr_amber_owner`)**: Organization Owner & Lead Architect (`iznoatwork@gmail.com`). Role: `owner`. Meta Asset ID: `10227481109972449`. Full Administrative Clearance.  
 2. **`@naina_850k` (`usr_naina_creator`)**: Primary Talent & Content Lead. Verified Meta Developer Tester (850,000+ Audience Reach). 2-Step Easy Mode Lock.  
 3. **Team Members**: Admins, Creators, Moderators, Viewers.  
 **Verification Status:** **285/285 PASS (100% Operational Across 28 Test Suites)**  
@@ -66,7 +66,7 @@ graph TD
     end
 
     subgraph Platform_Destinations["6. Meta Platform Targets (Graph API v23.0)"]
-        IG["Instagram Professional Feed & Reels<br/>(@amber / @naina_850k)"]
+        IG["Instagram Professional Feed & Reels<br/>(@st33ngy_n33ga / @naina_850k)"]
         FB["Facebook Pages & Groups<br/>(Dynamic /me/accounts)"]
         WA["WhatsApp Cloud API & CSW<br/>(24h Conversational Window)"]
         TH["Threads API<br/>(Text Publishing & Insights)"]

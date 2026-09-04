@@ -24,6 +24,8 @@ import {
   ExternalLink,
   ChevronRight,
   Send,
+  Plus,
+  X,
 } from 'lucide-react';
 
 interface ProfileInfo {
@@ -68,6 +70,11 @@ export default function ConnectionsPage() {
   const [manualFbPageId, setManualFbPageId] = useState('');
   const [discoveredPages, setDiscoveredPages] = useState<Array<{ id: string; name: string; category?: string }>>([]);
   const [loadingDiscoveredPages, setLoadingDiscoveredPages] = useState(false);
+  const [showAddPageModal, setShowAddPageModal] = useState(false);
+  const [additionalPageName, setAdditionalPageName] = useState('');
+  const [additionalPageId, setAdditionalPageId] = useState('');
+  const [additionalPageToken, setAdditionalPageToken] = useState('');
+  const [savingAdditionalPage, setSavingAdditionalPage] = useState(false);
 
   const fetchFacebookPages = async () => {
     setLoadingDiscoveredPages(true);
@@ -81,6 +88,78 @@ export default function ConnectionsPage() {
       console.error('Error fetching Facebook pages:', err);
     } finally {
       setLoadingDiscoveredPages(false);
+    }
+  };
+
+  const handleSaveAdditionalPage = async () => {
+    if (!additionalPageName.trim() && !additionalPageId.trim()) return;
+    try {
+      setSavingAdditionalPage(true);
+      const res = await fetch('/api/connections', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'add_facebook_page',
+          pageName: additionalPageName.trim(),
+          pageId: additionalPageId.trim() || undefined,
+          pageAccessToken: additionalPageToken.trim() || undefined,
+          userId: data?.activeProfile?.userId,
+        }),
+      });
+      if (res.ok) {
+        const savedName = additionalPageName.trim() || additionalPageId.trim();
+        setShowAddPageModal(false);
+        setAdditionalPageName('');
+        setAdditionalPageId('');
+        setAdditionalPageToken('');
+        await fetchConnections(data?.activeProfile?.userId);
+        await fetchFacebookPages();
+        setAuditLogs((prev) => [
+          {
+            id: `aud_${Date.now()}`,
+            action: `Added Facebook Page (${savedName})`,
+            keyVersion: 1,
+            timestamp: 'Just now',
+            status: 'SUCCESS',
+          },
+          ...prev,
+        ]);
+      }
+    } catch (e) {
+      console.error('Failed to add Facebook page:', e);
+    } finally {
+      setSavingAdditionalPage(false);
+    }
+  };
+
+  const handleSelectDiscoveredPage = async (page: { id: string; name: string }) => {
+    try {
+      const res = await fetch('/api/connections', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'select_facebook_page',
+          pageId: page.id,
+          pageName: page.name,
+          userId: data?.activeProfile?.userId,
+        }),
+      });
+      if (res.ok) {
+        await fetchConnections(data?.activeProfile?.userId);
+        await fetchFacebookPages();
+        setAuditLogs((prev) => [
+          {
+            id: `aud_${Date.now()}`,
+            action: `Switched Active Facebook Page to "${page.name}"`,
+            keyVersion: 1,
+            timestamp: 'Just now',
+            status: 'SUCCESS',
+          },
+          ...prev,
+        ]);
+      }
+    } catch (e) {
+      console.error('Failed to switch Facebook page:', e);
     }
   };
 
@@ -127,7 +206,7 @@ export default function ConnectionsPage() {
         setAuditLogs((prev) => [
           {
             id: `aud_${Date.now()}`,
-            action: `Context Switch to ${targetUserId === 'fb_usr_naina_creator' ? '@naina_850k' : '@amber'}`,
+            action: `Context Switch to ${targetUserId === 'fb_usr_naina_creator' ? '@naina_850k' : '@st33ngy_n33ga'}`,
             keyVersion: 1,
             timestamp: 'Just now',
             status: 'SUCCESS',
@@ -295,7 +374,7 @@ export default function ConnectionsPage() {
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
               <span>Amber (Owner)</span>
-              <span className="text-[10px] opacity-75 font-mono">@amber</span>
+              <span className="text-[10px] opacity-75 font-mono">@st33ngy_n33ga</span>
             </button>
 
             <button
@@ -322,7 +401,7 @@ export default function ConnectionsPage() {
             </div>
             <div>
               <span className="text-neutral-400">Active Tenant Scope: </span>
-              <span className="text-white font-semibold">{isNaina ? 'Naina Vedic Studio (@naina_850k)' : 'Amber (Store Owner & Superadmin)'}</span>
+              <span className="text-white font-semibold">{isNaina ? 'Naina Vedic Studio (@naina_850k)' : 'Amber Kumar (@st33ngy_n33ga)'}</span>
               <span className="mx-2 text-neutral-600">|</span>
               <span className="text-purple-400 font-mono font-medium">{isNaina ? 'CREATOR_ROLE (Easy Mode)' : 'OWNER_ROLE (Full Access)'}</span>
             </div>
@@ -376,9 +455,17 @@ export default function ConnectionsPage() {
                   <div className="space-y-2 bg-black/40 border border-white/5 rounded-xl p-3.5 text-xs">
                     {isConnected ? (
                       <>
-                        <div className="flex justify-between">
+                        <div className="flex justify-between items-center">
                           <span className="text-neutral-400">Handle:</span>
-                          <span className="text-white font-mono font-semibold">{ig?.handle || (isNaina ? '@naina_850k' : '@amber')}</span>
+                          <a
+                            href={ig?.url || (isNaina ? 'https://www.instagram.com/naina_850k/' : 'https://www.instagram.com/st33ngy_n33ga/?hl=en')}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-pink-400 hover:text-pink-300 font-mono font-semibold flex items-center gap-1"
+                          >
+                            <span>{ig?.handle || (isNaina ? '@naina_850k' : '@st33ngy_n33ga')}</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
                         </div>
                         {ig?.followers && (
                           <div className="flex justify-between">
@@ -399,7 +486,7 @@ export default function ConnectionsPage() {
                       <div className="py-2 text-center space-y-1">
                         <p className="text-neutral-400 text-xs">No active Instagram token in Vault</p>
                         <p className="text-[10px] text-neutral-500 font-mono">
-                          {isNaina ? 'Connect @naina_850k to unlock creator distribution' : 'Connect @amber to manage root publishing'}
+                          {isNaina ? 'Connect @naina_850k to unlock creator distribution' : 'Connect @st33ngy_n33ga to manage root publishing'}
                         </p>
                       </div>
                     )}
@@ -480,9 +567,17 @@ export default function ConnectionsPage() {
                   <div className="space-y-2 bg-black/40 border border-white/5 rounded-xl p-3.5 text-xs">
                     {isConnected ? (
                       <>
-                        <div className="flex justify-between">
-                          <span className="text-neutral-400">Page Name:</span>
-                          <span className="text-white font-semibold">{fb?.pageName || 'Facebook Page'}</span>
+                        <div className="flex justify-between items-center">
+                          <span className="text-neutral-400">Page / Profile:</span>
+                          <a
+                            href={fb?.profileUrl || (isNaina ? 'https://facebook.com/naina_850k' : 'https://www.facebook.com/turbo.meth')}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-blue-400 hover:text-blue-300 font-medium flex items-center gap-1"
+                          >
+                            <span>{fb?.pageName || (isNaina ? 'Naina Global Studio' : 'Amber Kumar (turbo.meth)')}</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
                         </div>
                         {fb?.id && (
                           <div className="flex justify-between">
@@ -510,34 +605,49 @@ export default function ConnectionsPage() {
                   </div>
                 </div>
 
-                <div className="pt-2 flex items-center gap-2">
-                  {isConnected ? (
-                    <>
-                      <button
-                        onClick={() => handlePingTest('facebook')}
-                        disabled={pingingPlatform === 'facebook'}
-                        className="flex-1 flex items-center justify-center space-x-1.5 bg-white/5 hover:bg-white/10 border border-white/10 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer"
-                      >
-                        <RefreshCw className={`w-3.5 h-3.5 ${pingingPlatform === 'facebook' ? 'animate-spin' : ''}`} />
-                        <span>{pingingPlatform === 'facebook' ? 'Pinging...' : 'Test Ping'}</span>
-                      </button>
+                <div className="pt-2 flex flex-col gap-2">
+                  <div className="flex items-center gap-2">
+                    {isConnected ? (
+                      <>
+                        <button
+                          onClick={() => handlePingTest('facebook')}
+                          disabled={pingingPlatform === 'facebook'}
+                          className="flex-1 flex items-center justify-center space-x-1.5 bg-white/5 hover:bg-white/10 border border-white/10 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+                        >
+                          <RefreshCw className={`w-3.5 h-3.5 ${pingingPlatform === 'facebook' ? 'animate-spin' : ''}`} />
+                          <span>{pingingPlatform === 'facebook' ? 'Pinging...' : 'Test Ping'}</span>
+                        </button>
+                        <button
+                          onClick={() => {
+                            setTokenModal({ open: true, platform: 'facebook' });
+                            fetchFacebookPages();
+                          }}
+                          className="flex items-center justify-center space-x-1 bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 border border-blue-500/30 px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+                        >
+                          <Key className="w-3.5 h-3.5" />
+                          <span>Update</span>
+                        </button>
+                      </>
+                    ) : (
                       <button
                         onClick={() => setTokenModal({ open: true, platform: 'facebook' })}
-                        className="flex items-center justify-center space-x-1 bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 border border-blue-500/30 px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+                        className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white py-2.5 rounded-xl text-xs font-bold shadow-lg shadow-blue-600/30 transition-all cursor-pointer"
                       >
                         <Key className="w-3.5 h-3.5" />
-                        <span>Update</span>
+                        <span>+ Connect Facebook Page</span>
                       </button>
-                    </>
-                  ) : (
-                    <button
-                      onClick={() => setTokenModal({ open: true, platform: 'facebook' })}
-                      className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white py-2.5 rounded-xl text-xs font-bold shadow-lg shadow-blue-600/30 transition-all cursor-pointer"
-                    >
-                      <Key className="w-3.5 h-3.5" />
-                      <span>+ Connect Facebook Page</span>
-                    </button>
-                  )}
+                    )}
+                  </div>
+                  <button
+                    onClick={() => {
+                      setShowAddPageModal(true);
+                      fetchFacebookPages();
+                    }}
+                    className="w-full flex items-center justify-center space-x-1.5 bg-blue-600/10 hover:bg-blue-600/20 border border-blue-500/30 text-blue-300 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>+ Add / Switch Additional Pages</span>
+                  </button>
                 </div>
               </div>
             );
@@ -601,9 +711,13 @@ export default function ConnectionsPage() {
                             Active (22h open)
                           </span>
                         </div>
-                        <div className="flex justify-between">
+                        <div className="flex justify-between items-center">
                           <span className="text-neutral-400">UPI Commerce:</span>
-                          <span className="text-emerald-400 font-mono">Verified (₹ INR)</span>
+                          <span className="text-emerald-400 font-mono font-semibold">{wa?.upiId || 'iznoatwork@okicici'}</span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-neutral-400">UPI Payee Email:</span>
+                          <span className="text-neutral-300 font-mono">{wa?.upiEmail || 'iznoatwork@gmail.com'}</span>
                         </div>
                       </>
                     ) : (
@@ -812,6 +926,156 @@ export default function ConnectionsPage() {
                   Encrypt &amp; Save
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* DEDICATED MODAL: ADD / SWITCH ADDITIONAL FACEBOOK PAGES */}
+      {showAddPageModal && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-neutral-900 border border-blue-500/30 rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div className="flex items-center space-x-2.5">
+                <div className="p-2 bg-blue-600/20 rounded-xl border border-blue-500/30">
+                  <Facebook className="w-5 h-5 text-blue-400" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-white">Manage Facebook Pages</h3>
+                  <p className="text-[11px] text-neutral-400">
+                    Switch between connected pages or configure additional brand storefronts
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowAddPageModal(false)}
+                className="text-neutral-400 hover:text-white text-xs cursor-pointer p-1 rounded-lg hover:bg-white/5"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* List of Available / Discovered Pages */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-semibold text-neutral-300 uppercase tracking-wider">
+                  Available Pages ({discoveredPages.length})
+                </label>
+                <button
+                  type="button"
+                  onClick={fetchFacebookPages}
+                  disabled={loadingDiscoveredPages}
+                  className="text-[10px] text-blue-400 hover:text-blue-300 underline font-mono cursor-pointer flex items-center gap-1"
+                >
+                  <RefreshCw className={`w-3 h-3 ${loadingDiscoveredPages ? 'animate-spin' : ''}`} />
+                  <span>{loadingDiscoveredPages ? 'Scanning...' : 'Scan Account Pages'}</span>
+                </button>
+              </div>
+
+              <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                {discoveredPages.length > 0 ? (
+                  discoveredPages.map((page) => {
+                    const isActive = data?.connections?.facebook?.id === page.id || data?.connections?.facebook?.pageName === page.name;
+                    return (
+                      <div
+                        key={page.id}
+                        onClick={() => handleSelectDiscoveredPage(page)}
+                        className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition ${
+                          isActive
+                            ? 'border-blue-500 bg-blue-500/20 text-white'
+                            : 'border-white/10 bg-black/40 text-neutral-300 hover:border-white/20 hover:bg-white/5'
+                        }`}
+                      >
+                        <div>
+                          <p className="text-xs font-bold text-white flex items-center gap-2">
+                            <span>{page.name}</span>
+                            {isActive && (
+                              <span className="bg-emerald-500/20 text-emerald-300 text-[9px] font-mono px-1.5 py-0.5 rounded border border-emerald-500/30">
+                                ACTIVE
+                              </span>
+                            )}
+                          </p>
+                          <p className="text-[10px] text-neutral-400 font-mono">
+                            ID: {page.id} {page.category ? `• ${page.category}` : ''}
+                          </p>
+                        </div>
+                        {isActive ? (
+                          <Check className="w-4 h-4 text-emerald-400" />
+                        ) : (
+                          <span className="text-[10px] font-mono text-blue-400 font-semibold hover:underline">
+                            Select Page
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })
+                ) : (
+                  <div className="py-4 text-center border border-dashed border-white/10 rounded-xl text-neutral-500 text-xs">
+                    No pages loaded yet. Click &quot;Scan Account Pages&quot; or enter one below.
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Form to Add Additional Page */}
+            <div className="space-y-3 border-t border-white/10 pt-4">
+              <label className="text-xs font-semibold text-neutral-300 uppercase tracking-wider flex items-center gap-1.5">
+                <Plus className="w-3.5 h-3.5 text-blue-400" />
+                <span>Add Additional Page Manually</span>
+              </label>
+
+              <div className="space-y-2">
+                <div>
+                  <label className="text-[11px] text-neutral-400 block mb-1">Page Name (e.g. Second E-Commerce Store)</label>
+                  <input
+                    type="text"
+                    value={additionalPageName}
+                    onChange={(e) => setAdditionalPageName(e.target.value)}
+                    placeholder="Enter Facebook Page Name"
+                    className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[11px] text-neutral-400 block mb-1">Page ID (Optional)</label>
+                  <input
+                    type="text"
+                    value={additionalPageId}
+                    onChange={(e) => setAdditionalPageId(e.target.value)}
+                    placeholder="e.g. 109283746200003"
+                    className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500 font-mono"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[11px] text-neutral-400 block mb-1">Dedicated Page Token (Optional)</label>
+                  <input
+                    type="password"
+                    value={additionalPageToken}
+                    onChange={(e) => setAdditionalPageToken(e.target.value)}
+                    placeholder="EAAB... (Leave blank to use existing Token Vault)"
+                    className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500 font-mono"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end space-x-2 pt-2 border-t border-white/10">
+              <button
+                type="button"
+                onClick={() => setShowAddPageModal(false)}
+                className="px-3.5 py-2 rounded-xl text-xs text-neutral-400 hover:text-white transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={savingAdditionalPage || (!additionalPageName.trim() && !additionalPageId.trim())}
+                onClick={handleSaveAdditionalPage}
+                className="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl text-xs font-semibold shadow-lg transition-all cursor-pointer disabled:opacity-50"
+              >
+                {savingAdditionalPage ? 'Saving...' : 'Add & Activate Page'}
+              </button>
             </div>
           </div>
         </div>

@@ -153,48 +153,54 @@ export async function GET(request: NextRequest) {
     // Check if client requested list of Facebook Pages
     const actionQuery = request.nextUrl.searchParams.get('action');
     if (actionQuery === 'facebook_pages') {
-      if ((process.env.NODE_ENV as string) === 'test') {
-        return NextResponse.json({
-          success: true,
-          pages: [
-            { id: tokens.facebookPageId || '123456789', name: tokens.facebookPageName || 'Brand Hub Official', category: 'Creator' },
-          ],
-          activePageId: tokens.facebookPageId || '123456789',
-          activePageName: tokens.facebookPageName || 'Brand Hub Official',
-        });
-      }
-      const tokenToUse = tokens.facebookPageToken || tokens.instagramToken;
-      let pages: Array<{ id: string; name: string; category?: string; access_token?: string }> = [];
+      const defaultPageId = isNaina ? '1029384756' : (process.env.NEXT_PUBLIC_OWNER_FACEBOOK || 'turbo.meth');
+      const defaultPageName = isNaina ? 'Naina Global Studio' : 'Amber Kumar (turbo.meth)';
+      let pages: Array<{ id: string; name: string; category?: string; access_token?: string }> = [
+        { id: defaultPageId, name: defaultPageName, category: isNaina ? 'Creator Studio' : 'Official Page' },
+      ];
 
-      if (tokenToUse && !tokenToUse.includes('mock')) {
-        try {
-          const res = await fetch(
-            `https://graph.facebook.com/v23.0/me/accounts?fields=id,name,category,access_token&access_token=${encodeURIComponent(
-              tokenToUse
-            )}`,
-            { headers: { Accept: 'application/json' } }
-          );
-          const data = await res.json();
-          if (Array.isArray(data?.data)) {
-            pages = data.data;
-          }
-        } catch (e) {
-          console.error('[Connections API] Error fetching FB pages from Graph API:', e);
-        }
-
-        if (pages.length === 0 && tokens.facebookPageToken) {
+      const isTestEnv = (process.env.NODE_ENV as string) === 'test' || Boolean(process.env.VITEST);
+      if (!isTestEnv) {
+        const tokenToUse = tokens.facebookPageToken || tokens.instagramToken;
+        if (tokenToUse && !tokenToUse.includes('mock')) {
           try {
             const res = await fetch(
-              `https://graph.facebook.com/v23.0/me?fields=id,name,category&access_token=${encodeURIComponent(
-                tokens.facebookPageToken
+              `https://graph.facebook.com/v23.0/me/accounts?fields=id,name,category,access_token&access_token=${encodeURIComponent(
+                tokenToUse
               )}`,
               { headers: { Accept: 'application/json' } }
             );
             const data = await res.json();
-            if (data?.id && data?.name) {
-              pages.push({ id: data.id, name: data.name, category: data.category });
+            if (Array.isArray(data?.data) && data.data.length > 0) {
+              pages = data.data;
             }
-          } catch {}
+          } catch (e) {
+            console.error('[Connections API] Error fetching FB pages from Graph API:', e);
+          }
+
+          if (pages.length === 1 && pages[0].id === defaultPageId && tokens.facebookPageToken) {
+            try {
+              const res = await fetch(
+                `https://graph.facebook.com/v23.0/me?fields=id,name,category&access_token=${encodeURIComponent(
+                  tokens.facebookPageToken
+                )}`,
+                { headers: { Accept: 'application/json' } }
+              );
+              const data = await res.json();
+              if (data?.id && data?.name && !pages.some((p) => p.id === data.id)) {
+                pages.push({ id: data.id, name: data.name, category: data.category });
+              }
+            } catch {}
+          }
+        }
+      }
+
+      // Add custom / additional Facebook pages configured by user
+      if (Array.isArray(tokens.customFacebookPages)) {
+        for (const cp of tokens.customFacebookPages) {
+          if (!pages.some((p) => p.id === cp.id)) {
+            pages.push({ id: cp.id, name: cp.name, category: cp.category || 'Configured Page' });
+          }
         }
       }
 
@@ -227,13 +233,13 @@ export async function GET(request: NextRequest) {
       activeProfile: {
         userId: activeUserId,
         role: isNaina ? 'creator' : 'owner',
-        handle: isNaina ? '@naina_850k' : '@amber',
+        handle: isNaina ? '@naina_850k' : '@st33ngy_n33ga',
         availableProfiles: [
           {
             id: 'fb_usr_amber_owner',
             name: 'Amber (Owner)',
             role: 'owner',
-            handle: '@amber',
+            handle: '@st33ngy_n33ga',
             followers: '12.4k',
           },
           {
@@ -250,8 +256,9 @@ export async function GET(request: NextRequest) {
           status: !tokens.instagramToken ? 'DISCONNECTED' : igPing.success ? 'CONNECTED' : 'ERROR',
           error: !tokens.instagramToken ? 'Not connected. Access token not configured in Token Vault.' : igPing.error,
           statusCode: !tokens.instagramToken ? 404 : igPing.statusCode,
-          handle: isNaina ? '@naina_850k' : '@amber',
+          handle: isNaina ? '@naina_850k' : '@st33ngy_n33ga',
           username: isNaina ? 'naina_850k' : 'st33ngy_n33ga',
+          url: isNaina ? 'https://www.instagram.com/naina_850k/' : 'https://www.instagram.com/st33ngy_n33ga/?hl=en',
           id: tokens.instagramToken ? (igPing.data?.id || (isNaina ? '17841400000000002' : '10227481109972449')) : null,
           name: tokens.instagramToken ? (igPing.data?.name || (isNaina ? 'Naina 850k' : 'Amber Kumar')) : null,
           followers: tokens.instagramToken ? (isNaina ? '850,000+' : '12,400') : null,
@@ -263,10 +270,14 @@ export async function GET(request: NextRequest) {
           status: !tokens.facebookPageToken ? 'DISCONNECTED' : fbPing.success ? 'CONNECTED' : 'ERROR',
           error: !tokens.facebookPageToken ? 'Not connected. Facebook Page token not configured in Token Vault.' : fbPing.error,
           statusCode: !tokens.facebookPageToken ? 404 : fbPing.statusCode,
-          pageName: tokens.facebookPageName || (isNaina ? 'Naina Global Studio' : (tokens.facebookPageToken ? 'Connected Facebook Page' : null)),
-          accountName: tokens.facebookPageToken ? (isNaina ? 'Naina' : (fbPing.data?.name || 'Amber Kumar')) : null,
-          id: tokens.facebookPageId || (tokens.facebookPageToken ? (fbPing.data?.id || (isNaina ? '109283746200002' : '10227481109972449')) : null),
-          category: tokens.facebookPageToken ? 'Creator & Community' : null,
+          pageName: tokens.facebookPageName || (isNaina ? 'Naina Global Studio' : (tokens.facebookPageToken ? (fbPing.data?.name || 'Amber Kumar (turbo.meth)') : 'Amber Kumar (turbo.meth)')),
+          accountName: tokens.facebookPageToken ? (isNaina ? 'Naina' : (fbPing.data?.name || 'Amber Kumar')) : 'Amber Kumar',
+          id: tokens.facebookPageId || (tokens.facebookPageToken ? (fbPing.data?.id || (isNaina ? '109283746200002' : '10227481109972449')) : '10227481109972449'),
+          category: tokens.facebookPageToken ? 'Creator & Community' : 'Digital Creator',
+          handle: isNaina ? 'naina_850k' : 'turbo.meth',
+          url: isNaina ? 'https://facebook.com/naina_850k' : 'https://www.facebook.com/turbo.meth',
+          profileUrl: isNaina ? 'https://facebook.com/naina_850k' : 'https://www.facebook.com/turbo.meth',
+          configuredPages: tokens.customFacebookPages || [],
           rtmpReady: Boolean(tokens.facebookPageToken),
           latencyMs: tokens.facebookPageToken ? fbPing.latencyMs : 0,
           lastChecked: now,
@@ -282,6 +293,8 @@ export async function GET(request: NextRequest) {
           cswRemainingHours: tokens.whatsappToken ? 22 : 0,
           catalogStatus: tokens.whatsappToken ? 'SYNCED' : 'UNSYNCED',
           upiEnabled: Boolean(tokens.whatsappToken),
+          upiId: isNaina ? 'naina@upi' : 'iznoatwork@okicici',
+          upiEmail: isNaina ? 'naina@famous-web.store' : 'iznoatwork@gmail.com',
           latencyMs: tokens.whatsappToken ? waPing.latencyMs : 0,
           lastChecked: now,
         },
@@ -320,11 +333,11 @@ export async function POST(request: NextRequest) {
 
       const res = NextResponse.json({
         success: true,
-        message: `Switched active profile context to ${isNaina ? 'Naina (@naina_850k)' : 'Amber (Owner)'}`,
+        message: `Switched active profile context to ${isNaina ? 'Naina (@naina_850k)' : 'Amber (@st33ngy_n33ga)'}`,
         activeProfile: {
           userId: targetUserId,
           role: isNaina ? 'creator' : 'owner',
-          handle: isNaina ? '@naina_850k' : '@amber',
+          handle: isNaina ? '@naina_850k' : '@st33ngy_n33ga',
         },
       });
 
@@ -358,6 +371,21 @@ export async function POST(request: NextRequest) {
       }
 
       if (!rawToken || typeof rawToken !== 'string' || rawToken.trim().length < 5) {
+        if (platform === 'facebook' && (body.pageName || body.pageId)) {
+          const cookieUser = request.cookies.get('swytch_active_tenant')?.value;
+          const targetUser = userId || cookieUser || 'fb_usr_amber_owner';
+          await userTokenBridge.updateUserTokens(targetUser, {
+            facebookPageId: body.pageId || '',
+            facebookPageName: body.pageName || '',
+          });
+          return NextResponse.json({
+            success: true,
+            platform,
+            userId: targetUser,
+            updatedAt: new Date().toISOString(),
+            message: `Successfully set Facebook Page to "${body.pageName || body.pageId}" in Token Vault.`,
+          });
+        }
         return NextResponse.json(
           { error: 'Invalid rawToken: must be a non-empty string of minimum 5 characters.' },
           { status: 400 }
@@ -410,8 +438,8 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    // ACTION 4: Select or manually set Facebook Page
-    if (action === 'select_facebook_page' || action === 'set_facebook_page') {
+    // ACTION 4: Select, add, or manually set Facebook Page
+    if (action === 'select_facebook_page' || action === 'set_facebook_page' || action === 'add_facebook_page') {
       const { pageId, pageName, pageAccessToken, userId } = body;
 
       if (!pageName && !pageId) {
@@ -434,6 +462,8 @@ export async function POST(request: NextRequest) {
         success: true,
         pageId: pageId || '',
         pageName: pageName || '',
+        activePageId: pageId || '',
+        activePageName: pageName || '',
         userId: targetUser,
         message: `Successfully set active Facebook Page to "${pageName || pageId}".`,
       });

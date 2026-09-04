@@ -210,7 +210,7 @@ export default function AlgoMatrixPage() {
             >
               <div className="w-2 h-2 rounded-full bg-purple-400 animate-ping" />
               <span className="text-purple-300 font-mono font-medium">
-                {data?.rawUsageStats.activeProfile.handle || '@amber'}
+                {data?.rawUsageStats.activeProfile.handle || '@st33ngy_n33ga'}
               </span>
               <ChevronRight className="w-3.5 h-3.5 text-purple-400" />
             </Link>
