@@ -16,6 +16,8 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { metaGraph } from '@/lib/meta-graph';
+import { OEmbedConverterIG } from '@/components/playbooks/OEmbedConverterIG';
+import { MetaOEmbedConverter } from '@/components/playbooks/MetaOEmbedConverter';
 
 export function PlaybooksScreen() {
   const [selectedPlaybook, setSelectedPlaybook] = useState<string>('viral_collab');
@@ -237,6 +239,12 @@ export function PlaybooksScreen() {
           </div>
         </div>
       </div>
+
+      {/* Feature 21: Official Instagram oEmbed Conversion Studio */}
+      <OEmbedConverterIG />
+
+      {/* Feature 40: Meta oEmbed for Facebook & Threads */}
+      <MetaOEmbedConverter />
     </div>
   );
 }

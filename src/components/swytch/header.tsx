@@ -152,7 +152,7 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
 
           {/* 3. WHATSAPP PILLAR */}
           <Link
-            href="/whatsapp/groups"
+            href="/whatsapp"
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition ${
               pathname.startsWith('/whatsapp')
                 ? 'bg-pink-500/15 text-pink-300 border border-pink-500/30 shadow-[0_0_12px_rgba(236,72,153,0.2)]'

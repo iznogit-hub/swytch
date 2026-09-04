@@ -32,6 +32,7 @@ import {
 import { INITIAL_ACCOUNTS, SWYTCHAccount } from '@/lib/swytch-store';
 import { analyzeVisualHook } from '@/lib/visual-hook-analyzer';
 import { toast } from 'sonner';
+import { MMLiteToggle } from '@/components/publishing/MMLiteToggle';
 
 export function PublisherScreen() {
   const [caption, setCaption] = useState('');
@@ -678,6 +679,9 @@ export function PublisherScreen() {
                 />
               )}
             </div>
+
+            {/* Feature 43: Marketing Messages Lite Delivery Toggle */}
+            <MMLiteToggle />
 
             {/* 5. Interactive 4-Stage Container Stepper Pipeline */}
             {publishing && (

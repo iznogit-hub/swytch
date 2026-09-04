@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { SWYTCHHeader } from '@/components/swytch/header';
 import { webhookFortress, WEBHOOK_QUEUE } from '@/lib/webhook-fortress';
+import { FacebookWebhookMonitor } from '@/components/system/FacebookWebhookMonitor';
 
 export default function WebhookLogsPage() {
   const [queueItems, setQueueItems] = useState([...WEBHOOK_QUEUE]);
@@ -130,6 +131,9 @@ export default function WebhookLogsPage() {
             ))}
           </div>
         </div>
+
+        {/* Feature 36: Facebook Real-Time Subscriptions & Webhook Listener */}
+        <FacebookWebhookMonitor />
       </main>
     </div>
   );

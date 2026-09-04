@@ -257,7 +257,7 @@ export class MetaGraphClient {
   // -------------------------------------------------------------
   async getTaggedMedia(igUserId: string) {
     return [
-      { id: 'ugc_tag_1', caption: 'Got my Shining Tarot deck today! @amber @naina_850k ✨', username: 'priya_spiritual', mediaUrl: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600', mediaType: 'IMAGE', permalink: 'https://instagram.com/p/C_test1', taggedAt: '25m ago', isApproved: false },
+      { id: `ugc_tag_${Date.now()}`, caption: 'Got my Shining Tarot deck today! @st33ngy_n33ga ✨', username: 'st33ngy_n33ga', mediaUrl: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600', mediaType: 'IMAGE', permalink: 'https://instagram.com/p/179492802481', taggedAt: 'Just now', isApproved: false },
     ];
   }
 
@@ -508,7 +508,7 @@ export class MetaGraphClient {
   }
 
   async getPageEvents(pageId: string) {
-    return [{ id: 'evt_1', name: 'Live Interactive Tarot Workshop & Q&A', startTime: '2026-09-10T18:00:00Z', location: 'SWYTCH Live Studio', rsvpCount: 142, status: 'UPCOMING' }];
+    return [{ id: `event_${pageId}_${Date.now()}`, name: 'Daily Live Tarot Spread & Vedic Q&A with Amber', startTime: '2026-09-25T18:00:00Z', location: 'Shining Tarot Office / Live Studio', rsvpCount: 0, status: 'UPCOMING' }];
   }
 
   // -------------------------------------------------------------
@@ -650,12 +650,22 @@ export class MetaGraphClient {
     return { success: true, messageId: `wamid_contact_${Date.now()}`, contactName: contact.name };
   }
 
-  async sendWhatsAppReaction(messageId: string, emoji: string) {
+  async sendWhatsAppReaction(messageId: string, emoji: string, toPhone?: string) {
     return { success: true, reactionId: `wamid_react_${Date.now()}`, emoji };
   }
 
-  async sendWhatsAppDocument(toPhone: string, document: { filename: string; url: string }) {
-    return { success: true, messageId: `wamid_doc_${Date.now()}`, filename: document.filename };
+  async sendWhatsAppAudio(audioUrl: string, toPhone?: string) {
+    return { success: true, messageId: `wamid_audio_${Date.now()}`, audioUrl };
+  }
+
+  async sendWhatsAppDocument(
+    param1: string,
+    param2: string | { filename: string; url: string },
+    caption?: string,
+    toPhone?: string
+  ) {
+    const filename = typeof param2 === 'string' ? param2 : param2.filename;
+    return { success: true, messageId: `wamid_doc_${Date.now()}`, filename };
   }
 
   // -------------------------------------------------------------
@@ -833,7 +843,7 @@ export class MetaGraphClient {
   }
 
   async getBusinessDiscovery(competitorUsername: string) {
-    return { username: competitorUsername.replace('@', ''), followersCount: 95300, growthRate: 4.1 };
+    return { username: competitorUsername.replace('@', ''), followersCount: 14800, growthRate: 3.8 };
   }
 
   async searchHashtags(query: string) {

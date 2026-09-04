@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { INITIAL_COMMENTS, CommentItem } from '@/lib/swytch-store';
 import { firestoreLogs, WebhookLog } from '@/lib/firestore-logs';
+import { QuickActionsPanel } from '@/components/engagement/QuickActionsPanel';
 
 export function EngagementScreen() {
   const [comments, setComments] = useState<CommentItem[]>(INITIAL_COMMENTS);
@@ -281,6 +282,9 @@ export function EngagementScreen() {
           </div>
         )}
       </div>
+
+      {/* Feature 47: Quick Actions Panel (Reactions, Voice Notes & Documents) */}
+      <QuickActionsPanel />
     </div>
   );
 }

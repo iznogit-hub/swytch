@@ -29,6 +29,7 @@ import {
   ArrowUpRight,
   Filter,
 } from 'lucide-react';
+import { PagePublicContentInspector } from '@/components/analytics/PagePublicContentInspector';
 
 interface SummaryScores {
   healthScore: number;
@@ -215,6 +216,9 @@ export default function AlgoMatrixPage() {
             </Link>
           </div>
         </div>
+
+        {/* Feature 29: Facebook Page Public Content & Metadata Access Inspector */}
+        <PagePublicContentInspector />
 
         {/* Top 4 Key Algorithmic Telemetry Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
