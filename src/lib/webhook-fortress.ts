@@ -131,6 +131,25 @@ export class WebhookFortress {
     return { processed, failed };
   }
 
+  /**
+   * Log webhook events and verification status to Firestore webhook_logs
+   */
+  async logWebhookAudit(event: string, verified: boolean, details?: any): Promise<void> {
+    try {
+      const { firestoreLogs } = await import('./firestore-logs');
+      if (typeof firestoreLogs?.logQuickAction === 'function') {
+        await firestoreLogs.logQuickAction({
+          type: 'WEBHOOK_RECEIVED' as any,
+          content: `Webhook event: ${event} (verified: ${verified})`,
+          recipient_phone: 'META_GATEWAY',
+          status: verified ? ('PROCESSED' as any) : ('REJECTED' as any),
+          meta_id: details?.messageId || `wh_${Date.now()}`,
+          owner_id: 'webhook_fortress',
+        });
+      }
+    } catch {}
+  }
+
   getStats() {
     return {
       queueLength: WEBHOOK_QUEUE.filter((q) => q.status === 'QUEUED').length,

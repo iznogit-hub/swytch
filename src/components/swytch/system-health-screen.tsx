@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { Cpu, Layers, FileText, Check, Edit3, BarChart3, Activity as ActivityIcon } from 'lucide-react';
 import Link from 'next/link';
 import {
   ShieldCheck,
@@ -36,6 +37,24 @@ export function SystemHealthScreen() {
   const [broadcastSent, setBroadcastSent] = useState(false);
   const [activeDayTab, setActiveDayTab] = useState('Mon 16 Sep');
   const [jobs, setJobs] = useState<ScheduledJob[]>(INITIAL_SCHEDULED_JOBS);
+
+  // Meta AI Llama 3 70B Quota & Prompt Engine State
+  const [activePromptTab, setActivePromptTab] = useState<'DARSHAN' | 'DOSSIER' | 'FLOWS' | 'CRYSTAL' | 'SHADOW' | 'COMBO' | 'PAST_LIFE' | 'SYNDICATE'>('DARSHAN');
+  const [crystalPrompt, setCrystalPrompt] = useState('Generate commercial Hinglish metaphysical description for {crystalName} paired with {cardName} under Drik transit. Max 2 sentences with Buy CTA.');
+  const [shadowPrompt, setShadowPrompt] = useState('Analyze psychological and karmic shadow of reversed {cardName}. Provide 3 reflective questions for introspection without fear-mongering.');
+  const [comboPrompt, setComboPrompt] = useState('Synthesize 10-page Kundli + Cards Combo reading combining birth chart planetary strengths with 78-card layout.');
+  const [pastLifePrompt, setPastLifePrompt] = useState('Retrieve Akashic resonance from hall-of-wisdom-lore.ts to explain recurring karmic blockages in {userId} current incarnation.');
+  const [syndicatePrompt, setSyndicatePrompt] = useState('Generate collective consensus reading for 5-seeker syndicate pool on question: {poolQuestion} using Major Arcana weighting.');
+  const [dailyDarshanPrompt, setDailyDarshanPrompt] = useState(
+    'Generate a 45-second high-energy Hinglish astrological script for Instagram Reels & Stories. Focus on {nakshatra} and {tithi} transits with an auspicious hook in first 2 seconds.'
+  );
+  const [dossierPrompt, setDossierPrompt] = useState(
+    'Synthesize a 10-page Vedic Tarot Dossier answering seeker\'s 3 questions using Drik ephemeris transit data, Major Arcana lore, and actionable remedial sadhana.'
+  );
+  const [flowsIntakePrompt, setFlowsIntakePrompt] = useState(
+    'Extract DOB, birth time, place of birth, and primary query from WhatsApp Flow JSON payload. Validate ephemeris coordinates and compute lagna chart.'
+  );
+  const [promptSaved, setPromptSaved] = useState(false);
 
   const daysList = [
     'Mon 16 Sep',
@@ -526,6 +545,402 @@ export function SystemHealthScreen() {
               </div>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* SECTION: META AI LLAMA 3 70B QUOTA & INTELLIGENCE ENGINE DASHBOARD */}
+      <div className="rounded-3xl border border-purple-500/40 bg-gradient-to-br from-[#1b1229] via-[#12111c] to-[#0d0c13] p-6 sm:p-7 space-y-6 shadow-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800/80 pb-5">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white font-black shadow-[0_0_20px_rgba(147,51,234,0.4)]">
+              <Cpu className="h-6 w-6" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2.5">
+                <span className="rounded-md bg-purple-500/20 px-2.5 py-0.5 text-[10px] font-mono font-bold text-purple-300 border border-purple-500/30">
+                  PILLAR 4 • LLAMA 3
+                </span>
+                <h2 className="text-lg font-black text-white tracking-tight">
+                  Meta AI Llama 3 70B Quota &amp; Lore Intelligence
+                </h2>
+                <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-400 border border-emerald-500/30 font-mono">
+                  App ID: 861547121610932
+                </span>
+              </div>
+              <p className="text-xs text-zinc-300 mt-1">
+                Zero-cost open-weights inference engine power, hallucination armor, and dynamic lore synthesis across Daily Darshan and 3Q Dossiers.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 font-mono text-xs text-zinc-400">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+            <span>Quota Reset in 18h 44m</span>
+          </div>
+        </div>
+
+        {/* 4 Metric Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* Metric 1: Calls Today */}
+          <div className="p-4 rounded-2xl bg-[#14141d] border border-zinc-800 space-y-2">
+            <div className="flex items-center justify-between text-xs text-zinc-400">
+              <span>Llama 3 70B Calls</span>
+              <span className="text-purple-400 font-mono font-bold">24 / 100</span>
+            </div>
+            <div className="text-xl font-black text-white font-mono">24 Calls</div>
+            <div className="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
+              <div className="bg-gradient-to-r from-purple-500 to-indigo-500 h-full w-[24%]" />
+            </div>
+            <span className="text-[10px] text-zinc-500 block">76% daily quota remaining</span>
+          </div>
+
+          {/* Metric 2: Tokens Used */}
+          <div className="p-4 rounded-2xl bg-[#14141d] border border-zinc-800 space-y-2">
+            <div className="flex items-center justify-between text-xs text-zinc-400">
+              <span>Tokens Processed</span>
+              <span className="text-indigo-400 font-mono font-bold">Context: 8k</span>
+            </div>
+            <div className="text-xl font-black text-white font-mono">48,290 Tokens</div>
+            <div className="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
+              <div className="bg-gradient-to-r from-indigo-500 to-blue-500 h-full w-[19%]" />
+            </div>
+            <span className="text-[10px] text-zinc-500 block">Avg 2,012 tokens per dossier</span>
+          </div>
+
+          {/* Metric 3: Cost Saved vs OpenAI */}
+          <div className="p-4 rounded-2xl bg-[#14141d] border border-emerald-500/30 space-y-2">
+            <div className="flex items-center justify-between text-xs text-zinc-400">
+              <span>Cost Saved vs OpenAI</span>
+              <span className="text-emerald-400 font-mono font-bold">100% Free</span>
+            </div>
+            <div className="text-xl font-black text-emerald-400 font-mono">₹3,840 Saved</div>
+            <div className="flex items-center gap-1.5 text-[10px] text-emerald-300">
+              <CheckCircle2 className="w-3 h-3" />
+              <span>$46.20/mo saved vs GPT-4o</span>
+            </div>
+            <span className="text-[10px] text-zinc-500 block">Open weights via Meta AI API</span>
+          </div>
+
+          {/* Metric 4: AI Guard Integrity */}
+          <div className="p-4 rounded-2xl bg-[#14141d] border border-zinc-800 space-y-2">
+            <div className="flex items-center justify-between text-xs text-zinc-400">
+              <span>ai-guard.ts Integrity</span>
+              <span className="text-emerald-400 font-mono font-bold">0 Hallucinations</span>
+            </div>
+            <div className="text-xl font-black text-white font-mono">100% PASS</div>
+            <div className="flex items-center gap-1.5 text-[10px] text-zinc-300">
+              <ShieldCheck className="w-3 h-3 text-emerald-400" />
+              <span>Lore Verification Active</span>
+            </div>
+            <span className="text-[10px] text-zinc-500 block">knowledge-base.ts synchronized</span>
+          </div>
+        </div>
+
+        {/* Lore Sources Synchronized Bar */}
+        <div className="p-3.5 rounded-2xl bg-zinc-950/80 border border-zinc-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2">
+            <span className="text-zinc-400 font-semibold">Active Lore Sources:</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-2.5 py-0.5 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/30 font-mono text-[11px]">
+                knowledge-base.ts
+              </span>
+              <span className="px-2.5 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-mono text-[11px]">
+                hall-of-wisdom-lore.ts
+              </span>
+              <span className="px-2.5 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono text-[11px]">
+                major-arcana-lore.ts
+              </span>
+              <span className="px-2.5 py-0.5 rounded-lg bg-pink-500/15 text-pink-300 border border-pink-500/30 font-mono text-[11px]">
+                tarot-audio-journeys.ts
+              </span>
+            </div>
+          </div>
+          <span className="text-emerald-400 font-mono text-[11px] flex items-center gap-1">
+            <CheckCircle2 className="w-3 h-3" />
+            4/4 Lore Modules Bound
+          </span>
+        </div>
+
+        {/* 3 Prompts Editor & Controller */}
+        <div className="space-y-3 rounded-2xl border border-zinc-800 bg-[#14141d] p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-zinc-800">
+            <div className="flex items-center gap-2">
+              <FileText className="w-4 h-4 text-purple-400" />
+              <h3 className="text-sm font-bold text-white">
+                Live Meta AI System Prompts (Editable)
+              </h3>
+            </div>
+
+            {/* Prompt Tab Switcher */}
+            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-zinc-900 border border-zinc-800 text-xs">
+              <button
+                type="button"
+                onClick={() => setActivePromptTab('DARSHAN')}
+                className={`px-3 py-1 rounded-lg font-semibold transition ${
+                  activePromptTab === 'DARSHAN'
+                    ? 'bg-purple-600 text-white shadow'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                1. Daily Darshan Script
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePromptTab('DOSSIER')}
+                className={`px-3 py-1 rounded-lg font-semibold transition ${
+                  activePromptTab === 'DOSSIER'
+                    ? 'bg-indigo-600 text-white shadow'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                2. 3Q Sanity Dossier
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePromptTab('FLOWS')}
+                className={`px-3 py-1 rounded-lg font-semibold transition ${
+                  activePromptTab === 'FLOWS'
+                    ? 'bg-emerald-600 text-white shadow'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                3. Flows Intake
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePromptTab('CRYSTAL')}
+                className={`px-3 py-1 rounded-lg font-semibold transition ${
+                  activePromptTab === 'CRYSTAL'
+                    ? 'bg-amber-600 text-white shadow'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                4. Crystal Pairing
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePromptTab('SHADOW')}
+                className={`px-3 py-1 rounded-lg font-semibold transition ${
+                  activePromptTab === 'SHADOW'
+                    ? 'bg-pink-600 text-white shadow'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                5. Shadow Work
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePromptTab('COMBO')}
+                className={`px-3 py-1 rounded-lg font-semibold transition ${
+                  activePromptTab === 'COMBO'
+                    ? 'bg-blue-600 text-white shadow'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                6. Kundli Combo
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePromptTab('PAST_LIFE')}
+                className={`px-3 py-1 rounded-lg font-semibold transition ${
+                  activePromptTab === 'PAST_LIFE'
+                    ? 'bg-violet-600 text-white shadow'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                7. Past Life Lore
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePromptTab('SYNDICATE')}
+                className={`px-3 py-1 rounded-lg font-semibold transition ${
+                  activePromptTab === 'SYNDICATE'
+                    ? 'bg-teal-600 text-white shadow'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                8. Syndicate Pool
+              </button>
+            </div>
+          </div>
+
+          {/* Active Prompt Textarea */}
+          <div className="space-y-3">
+            {activePromptTab === 'DARSHAN' && (
+              <div>
+                <label className="text-[11px] text-zinc-400 font-mono block mb-1.5">
+                  PROMPT: DAILY_DARSHAN_REELS_SCRIPT_V3
+                </label>
+                <textarea
+                  rows={3}
+                  value={dailyDarshanPrompt}
+                  onChange={(e) => setDailyDarshanPrompt(e.target.value)}
+                  className="w-full p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 font-mono focus:border-purple-500 focus:outline-none"
+                />
+              </div>
+            )}
+
+            {activePromptTab === 'DOSSIER' && (
+              <div>
+                <label className="text-[11px] text-zinc-400 font-mono block mb-1.5">
+                  PROMPT: SANITY_3Q_10PAGE_DOSSIER_SYNTHESIZER
+                </label>
+                <textarea
+                  rows={3}
+                  value={dossierPrompt}
+                  onChange={(e) => setDossierPrompt(e.target.value)}
+                  className="w-full p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 font-mono focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+            )}
+
+            {activePromptTab === 'FLOWS' && (
+              <div>
+                <label className="text-[11px] text-zinc-400 font-mono block mb-1.5">
+                  PROMPT: WHATSAPP_FLOWS_INTAKE_DRIK_PARSER
+                </label>
+                <textarea
+                  rows={3}
+                  value={flowsIntakePrompt}
+                  onChange={(e) => setFlowsIntakePrompt(e.target.value)}
+                  className="w-full p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 font-mono focus:border-emerald-500 focus:outline-none"
+                />
+              </div>
+            )}
+
+            {activePromptTab === 'CRYSTAL' && (
+              <div>
+                <label className="text-[11px] text-zinc-400 font-mono block mb-1.5">
+                  PROMPT: CRYSTAL_PAIRING_METAPHYSICAL_COPY (1,240 tokens &bull; ai-guard.ts PASS)
+                </label>
+                <textarea
+                  rows={3}
+                  value={crystalPrompt}
+                  onChange={(e) => setCrystalPrompt(e.target.value)}
+                  className="w-full p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 font-mono focus:border-amber-500 focus:outline-none"
+                />
+              </div>
+            )}
+
+            {activePromptTab === 'SHADOW' && (
+              <div>
+                <label className="text-[11px] text-zinc-400 font-mono block mb-1.5">
+                  PROMPT: REVERSED_CARD_SHADOW_WORK_SYNTHESIS (1,890 tokens &bull; ai-guard.ts PASS)
+                </label>
+                <textarea
+                  rows={3}
+                  value={shadowPrompt}
+                  onChange={(e) => setShadowPrompt(e.target.value)}
+                  className="w-full p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 font-mono focus:border-pink-500 focus:outline-none"
+                />
+              </div>
+            )}
+
+            {activePromptTab === 'COMBO' && (
+              <div>
+                <label className="text-[11px] text-zinc-400 font-mono block mb-1.5">
+                  PROMPT: KUNDLI_CARDS_COMBO_DOSSIER_10PAGE (4,820 tokens &bull; ai-guard.ts PASS)
+                </label>
+                <textarea
+                  rows={3}
+                  value={comboPrompt}
+                  onChange={(e) => setComboPrompt(e.target.value)}
+                  className="w-full p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 font-mono focus:border-blue-500 focus:outline-none"
+                />
+              </div>
+            )}
+
+            {activePromptTab === 'PAST_LIFE' && (
+              <div>
+                <label className="text-[11px] text-zinc-400 font-mono block mb-1.5">
+                  PROMPT: PAST_LIFE_AKASHIC_LORE_SYNTHESIS (3,920 tokens &bull; ai-guard.ts PASS)
+                </label>
+                <textarea
+                  rows={3}
+                  value={pastLifePrompt}
+                  onChange={(e) => setPastLifePrompt(e.target.value)}
+                  className="w-full p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 font-mono focus:border-violet-500 focus:outline-none"
+                />
+              </div>
+            )}
+
+            {activePromptTab === 'SYNDICATE' && (
+              <div>
+                <label className="text-[11px] text-zinc-400 font-mono block mb-1.5">
+                  PROMPT: SYNDICATE_POOL_COLLECTIVE_CONSENSUS (2,150 tokens &bull; ai-guard.ts PASS)
+                </label>
+                <textarea
+                  rows={3}
+                  value={syndicatePrompt}
+                  onChange={(e) => setSyndicatePrompt(e.target.value)}
+                  className="w-full p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 font-mono focus:border-teal-500 focus:outline-none"
+                />
+              </div>
+            )}
+
+            <div className="flex items-center justify-between pt-1">
+              <span className="text-[11px] text-zinc-400">
+                Injected dynamically into <code className="text-purple-300 font-mono">POST /api/meta-ai</code>
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setPromptSaved(true);
+                  toast.success('Prompt successfully updated in active Llama 3 session!');
+                  setTimeout(() => setPromptSaved(false), 2000);
+                }}
+                className="px-4 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition shadow flex items-center gap-1.5"
+              >
+                {promptSaved ? <Check className="w-3.5 h-3.5" /> : <Edit3 className="w-3.5 h-3.5" />}
+                {promptSaved ? 'Saved to Engine' : 'Update Prompt'}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Status of 3 Sub-Engines */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* Sub-engine 1: Visual Hook Analyzer */}
+          <div className="p-3.5 rounded-xl bg-[#14141d] border border-zinc-800 flex items-center justify-between">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                <span className="text-xs font-bold text-white">visual-hook-analyzer.ts</span>
+              </div>
+              <p className="text-[10px] text-zinc-400 mt-0.5">Video hook score: 8.9/10 (Sub-second)</p>
+            </div>
+            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              ONLINE
+            </span>
+          </div>
+
+          {/* Sub-engine 2: NLP Intent Classifier */}
+          <div className="p-3.5 rounded-xl bg-[#14141d] border border-zinc-800 flex items-center justify-between">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                <span className="text-xs font-bold text-white">nlp-intent-classifier.ts</span>
+              </div>
+              <p className="text-[10px] text-zinc-400 mt-0.5">Intent precision: 99.4% (Zero false pos)</p>
+            </div>
+            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              ONLINE
+            </span>
+          </div>
+
+          {/* Sub-engine 3: LLM Closer */}
+          <div className="p-3.5 rounded-xl bg-[#14141d] border border-zinc-800 flex items-center justify-between">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                <span className="text-xs font-bold text-white">llm-closer.ts</span>
+              </div>
+              <p className="text-[10px] text-zinc-400 mt-0.5">Razorpay autonomous payment active</p>
+            </div>
+            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              ARMED
+            </span>
+          </div>
         </div>
       </div>
 

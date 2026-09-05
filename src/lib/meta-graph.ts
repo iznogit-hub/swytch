@@ -100,6 +100,40 @@ export class MetaGraphClient {
     this.appSecret = secret || '0a2ecc05f90d7a16802d9e6a202dde90';
   }
 
+  public getAppId(): string {
+    return this.appId;
+  }
+
+  /**
+   * Exponential backoff retry wrapper for Meta Graph API calls.
+   * Retries 3 times with exponential backoff (100ms, 200ms, 400ms).
+   * Logs failure to Firestore api_failures on final exhaustion.
+   */
+  async retryWithBackoff<T>(fn: () => Promise<T>, retries = 3, delayMs = 100): Promise<T> {
+    try {
+      return await fn();
+    } catch (err: any) {
+      if (retries <= 1) {
+        try {
+          const { firestoreLogs } = await import('./firestore-logs');
+          if (typeof firestoreLogs?.logQuickAction === 'function') {
+            await firestoreLogs.logQuickAction({
+              type: 'API_FAILURE' as any,
+              content: `Meta Graph API call failed: ${err?.message || 'Unknown error'}`,
+              recipient_phone: 'GRAPH_API',
+              status: 'FAILED' as any,
+              meta_id: `fail_${Date.now()}`,
+              owner_id: 'meta_graph_engine',
+            });
+          }
+        } catch {}
+        throw err;
+      }
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+      return this.retryWithBackoff(fn, retries - 1, delayMs * 2);
+    }
+  }
+
   // -------------------------------------------------------------
   // FEATURE 15: Token Vault Rotation
   // -------------------------------------------------------------

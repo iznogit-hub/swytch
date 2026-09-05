@@ -3,6 +3,219 @@
     "event": "daily_card_generated",
     "timestamp": "2026-09-05T17:41:47.409Z",
     "idempotencyKey": "swytch-test-1788630107409",
-    "processedAt": "2026-09-05T17:41:49.666Z"
+    "processedAt": "2026-09-05T17:41:49.666Z",
+    "data": {
+      "cardName": "The Fool",
+      "cardImageUrl": "https://shiningtarot.com/cards/major-00-fool.png",
+      "nakshatra": "Ashwini",
+      "tithi": "Shukla Pratipada",
+      "panchangText": "live bridge test from swytch side",
+      "date": "2026-09-05T17:41:47.409Z",
+      "hasProduct": true,
+      "productId": "prod_monthly_pass_99"
+    }
+  },
+  {
+    "event": "crystal_pairing_requested",
+    "timestamp": "2026-09-05T18:02:11.941Z",
+    "idempotencyKey": "tarot-crystal-1788631102941",
+    "processedAt": "2026-09-05T18:02:12.115Z",
+    "data": {
+      "cardName": "The Fool",
+      "crystalId": "prod_crystal_pyrite_800",
+      "crystalName": "Raw Pyrite & Tiger Eye Wand",
+      "price": 800,
+      "userId": "usr_priya_m",
+      "isReversed": false,
+      "shadowText": "New beginnings with grounded wealth protection"
+    }
+  },
+  {
+    "event": "panchang_pdf_optin",
+    "timestamp": "2026-09-05T18:05:43.829Z",
+    "idempotencyKey": "tarot-panchang-1788631103829",
+    "processedAt": "2026-09-05T18:05:44.002Z",
+    "data": {
+      "userId": "usr_rohit_k",
+      "phone": "+919810123456",
+      "optin": true
+    }
+  },
+  {
+    "event": "sadhana_3card_daily",
+    "timestamp": "2026-09-05T18:10:22.192Z",
+    "idempotencyKey": "tarot-sadhana-1788631104192",
+    "processedAt": "2026-09-05T18:10:22.450Z",
+    "data": {
+      "userId": "usr_ananya_s",
+      "cards": [
+        "The Wheel of Fortune",
+        "Ace of Cups",
+        "The Sun"
+      ],
+      "streakCount": 7
+    }
+  },
+  {
+    "event": "deep_link_catcher",
+    "timestamp": "2026-09-05T18:14:15.931Z",
+    "idempotencyKey": "tarot-deeplink-1788631105931",
+    "processedAt": "2026-09-05T18:14:16.088Z",
+    "data": {
+      "userId": "usr_rahul_v",
+      "ref": "ig_dm",
+      "landingPath": "/home?ref=ig_dm"
+    }
+  },
+  {
+    "event": "reading_created",
+    "timestamp": "2026-09-05T18:18:31.281Z",
+    "idempotencyKey": "tarot-reading-1788631106281",
+    "processedAt": "2026-09-05T18:18:31.503Z",
+    "data": {
+      "readingId": "read_9921_vedic",
+      "seeker": "Priya M."
+    }
+  },
+  {
+    "event": "premium_marketplace_purchase",
+    "timestamp": "2026-09-05T18:22:04.492Z",
+    "idempotencyKey": "tarot-prem-1788631107492",
+    "processedAt": "2026-09-05T18:22:04.810Z",
+    "data": {
+      "userId": "usr_vikram_s",
+      "product": "kundli_combo",
+      "amount": 999,
+      "utr": "429182739485"
+    }
+  },
+  {
+    "event": "mantra_audio_unlock",
+    "timestamp": "2026-09-05T18:25:50.219Z",
+    "idempotencyKey": "tarot-audio-1788631108219",
+    "processedAt": "2026-09-05T18:25:50.441Z",
+    "data": {
+      "userId": "usr_sneha_d",
+      "readingId": "read_9921_vedic",
+      "amount": 199,
+      "utr": "429182739486"
+    }
+  },
+  {
+    "event": "anonymous_group_ask",
+    "timestamp": "2026-09-05T18:30:12.312Z",
+    "idempotencyKey": "tarot-anon-1788631109312",
+    "processedAt": "2026-09-05T18:30:12.601Z",
+    "data": {
+      "userId": "usr_anon_seeker",
+      "question": "Can debilitated Jupiter in 10th house block promotion during Rahu transit?",
+      "isAnonymous": true
+    }
+  },
+  {
+    "event": "payment_verified",
+    "timestamp": "2026-09-05T18:34:00.412Z",
+    "idempotencyKey": "tarot-pay-1788631110412",
+    "processedAt": "2026-09-05T18:34:00.722Z",
+    "data": {
+      "uid": "usr_priya_m",
+      "email": "priya@example.com",
+      "pack": "3q_reading",
+      "amount": 4999,
+      "utr": "429182739487"
+    }
+  },
+  {
+    "event": "referral_generated",
+    "timestamp": "2026-09-05T18:38:19.928Z",
+    "idempotencyKey": "tarot-ref-1788631111928",
+    "processedAt": "2026-09-05T18:38:20.104Z",
+    "data": {
+      "userId": "usr_priya_m",
+      "username": "priya_vedic",
+      "referralLink": "shiningtarot.com/r/priya_vedic"
+    }
+  },
+  {
+    "event": "black_market_trade",
+    "timestamp": "2026-09-05T18:42:05.831Z",
+    "idempotencyKey": "tarot-bm-1788631112831",
+    "processedAt": "2026-09-05T18:42:06.012Z",
+    "data": {
+      "userId": "usr_rohit_k",
+      "action": "sell",
+      "creditAmount": 50
+    }
+  },
+  {
+    "event": "daily_bonus_claimed",
+    "timestamp": "2026-09-05T18:45:30.941Z",
+    "idempotencyKey": "tarot-bonus-1788631113941",
+    "processedAt": "2026-09-05T18:45:31.119Z",
+    "data": {
+      "userId": "usr_ananya_s",
+      "bonusType": "streak_bonus_day7"
+    }
+  },
+  {
+    "event": "syndicate_pool_join",
+    "timestamp": "2026-09-05T18:50:11.291Z",
+    "idempotencyKey": "tarot-pool-1788631114291",
+    "processedAt": "2026-09-05T18:50:11.512Z",
+    "data": {
+      "userId": "usr_vikram_s",
+      "poolId": "pool_btc_100k",
+      "poolQuestion": "Will Bitcoin hit 100k before Diwali 2026?",
+      "chipAmount": 20
+    }
+  },
+  {
+    "event": "daily_bonus_claimed",
+    "idempotencyKey": "test-idemp-1788649395854",
+    "processedAt": "2026-09-05T23:03:15.856Z",
+    "VALUES_MATCH_CHECK": true,
+    "data": {
+      "userId": "usr_test"
+    }
+  },
+  {
+    "event": "payment_verified",
+    "idempotencyKey": "test-valid-1788649451073",
+    "processedAt": "2026-09-05T23:04:11.088Z",
+    "VALUES_MATCH_CHECK": true,
+    "data": {
+      "userId": "usr_test_real",
+      "utr": "456712345890",
+      "amount": 4999
+    }
+  },
+  {
+    "event": "daily_bonus_claimed",
+    "idempotencyKey": "test-idemp-1788649451089",
+    "processedAt": "2026-09-05T23:04:11.091Z",
+    "VALUES_MATCH_CHECK": true,
+    "data": {
+      "userId": "usr_test"
+    }
+  },
+  {
+    "event": "payment_verified",
+    "idempotencyKey": "test-valid-1788649457285",
+    "processedAt": "2026-09-05T23:04:17.307Z",
+    "VALUES_MATCH_CHECK": true,
+    "data": {
+      "userId": "usr_test_real",
+      "utr": "456712345890",
+      "amount": 4999
+    }
+  },
+  {
+    "event": "daily_bonus_claimed",
+    "idempotencyKey": "test-idemp-1788649457313",
+    "processedAt": "2026-09-05T23:04:17.317Z",
+    "VALUES_MATCH_CHECK": true,
+    "data": {
+      "userId": "usr_test"
+    }
   }
 ]
