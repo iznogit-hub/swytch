@@ -29,7 +29,8 @@ export async function POST(request: NextRequest) {
     let history: any[] = [];
     if (fs.existsSync(historyPath)) {
       try {
-        history = JSON.parse(fs.readFileSync(historyPath, 'utf8'));
+        const parsed = JSON.parse(fs.readFileSync(historyPath, 'utf8'));
+        history = Array.isArray(parsed) ? parsed : [];
       } catch (e) {
         history = [];
       }
@@ -43,6 +44,10 @@ export async function POST(request: NextRequest) {
     try {
       switch (event) {
         case 'daily_card_generated': {
+          if (!data || !data.cardName || !data.cardImageUrl) {
+            console.error('Validation Error: cardName or cardImageUrl missing');
+            return NextResponse.json({ ok: true, error: 'Validation Error: cardName or cardImageUrl missing' });
+          }
           const { cardName, cardImageUrl, nakshatra, tithi, panchangText, date } = data;
           const storiesUrl = process.env.NEXT_PUBLIC_APP_URL 
             ? `${process.env.NEXT_PUBLIC_APP_URL}/api/instagram/stories` 
@@ -69,21 +74,27 @@ export async function POST(request: NextRequest) {
         }
         case 'payment_verified': {
           const { uid, email, pack, utr, amount } = data;
-          await waCommerce.fulfillOrder({
-            product: {
-              id: `pack_${pack}`,
-              product_retailer_id: `SKU-${pack}`,
-              name: `Shining Tarot Pack ${pack}`,
-              description: `Tarot PDF Dossier for ${email}`,
-              price_inr: amount || parseInt(pack, 10),
-              currency: 'INR',
-              category: 'DIGITAL_PDF',
-              image_url: 'https://shiningtarot.com/assets/pdf-icon.png',
-              available: true,
-            },
-            customerPhone: process.env.NEXT_PUBLIC_OWNER_WHATSAPP || '+919368812047',
-            customerName: uid || email,
-          }).catch(() => {});
+          if (!uid || !email || !utr) {
+            console.error('Validation Error: uid, email, or utr missing');
+            return NextResponse.json({ ok: true, error: 'Validation Error: uid, email, or utr missing' });
+          }
+          
+          const catalogUrl = process.env.NEXT_PUBLIC_APP_URL
+            ? `${process.env.NEXT_PUBLIC_APP_URL}/api/catalog/products?pack=${pack}`
+            : `http://localhost:3001/api/catalog/products?pack=${pack}`;
+            
+          const productRes = await fetch(catalogUrl).catch(() => null);
+          const productData = productRes ? await productRes.json().catch(() => null) : null;
+          
+          if (productData && productData.product) {
+            await waCommerce.fulfillOrder({
+              product: productData.product,
+              customerPhone: process.env.NEXT_PUBLIC_OWNER_WHATSAPP || '+919368812047',
+              customerName: uid || email,
+            }).catch(() => {});
+          } else {
+            console.error(`Product not found in catalog for pack: ${pack}`);
+          }
           break;
         }
         case 'reading_created': {

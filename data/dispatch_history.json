@@ -1,1 +1,8 @@
-{}
+[
+  {
+    "event": "daily_card_generated",
+    "timestamp": "2026-09-05T17:41:47.409Z",
+    "idempotencyKey": "swytch-test-1788630107409",
+    "processedAt": "2026-09-05T17:41:49.666Z"
+  }
+]
