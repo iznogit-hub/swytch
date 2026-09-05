@@ -177,6 +177,29 @@ export class WebhookHandlers {
       latencyMs: 45,
     };
   }
+
+  /**
+   * Instagram Comment Handler
+   */
+  async handleInstagramCommentEvent(payload: { commentId: string; fromUsername: string; text: string; mediaId?: string }) {
+    const { commentId, fromUsername, text: commentText, mediaId } = payload;
+    
+    // AFTER existing handling, ADD non-blocking:
+    if (commentText?.toLowerCase().includes('free tarot') || commentText?.toLowerCase().includes('free reading')) {
+      fetch(process.env.SHINING_TAROT_WEBHOOK_URL!, { 
+        method: 'POST', 
+        headers: { 'x-bridge-secret': process.env.SHINING_TAROT_BRIDGE_SECRET!, 'Content-Type': 'application/json' }, 
+        body: JSON.stringify({ 
+          event: 'ig_comment_free_tarot', 
+          data: { commentId, fromUsername, text: commentText, mediaId }, 
+          timestamp: new Date().toISOString(), 
+          idempotencyKey: commentId 
+        }) 
+      }).catch(()=>{});
+    }
+
+    return { success: true };
+  }
 }
 
 export const webhookHandlers = new WebhookHandlers();
