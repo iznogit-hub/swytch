@@ -124,7 +124,7 @@ export function HeroBackground() {
   return (
     <div className="absolute inset-0 w-full h-full z-0 overflow-hidden bg-black">
       <VideoStage 
-        src="/videos/naina.mp4" 
+        src="/videos/cyber_city.mp4" 
         overlayOpacity={0.4} 
         className="!absolute !w-full !h-full !object-cover opacity-30 mix-blend-screen" 
       />

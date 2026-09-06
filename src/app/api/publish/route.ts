@@ -90,8 +90,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     const isTest = process.env.NODE_ENV === 'test' || Boolean(process.env.VITEST);
     const igToken = tokens.instagramToken;
     const fbToken = tokens.facebookPageToken;
-    const isLiveIg = igToken && !igToken.includes('mock') && !igToken.includes('EAAB8614');
-    const isLiveFb = fbToken && !fbToken.includes('mock') && !fbToken.includes('EAAB8614');
+    const isLiveIg = !isTest && Boolean(igToken && !igToken.includes('mock') && !igToken.includes('EAAB8614'));
+    const isLiveFb = !isTest && Boolean(fbToken && !fbToken.includes('mock') && !fbToken.includes('EAAB8614'));
 
     let containerId: string | undefined;
     let mediaId: string | undefined;

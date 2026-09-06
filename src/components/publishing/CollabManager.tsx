@@ -20,7 +20,7 @@ interface CollabManagerProps {
 }
 
 export function CollabManager({ isLive: propIsLive }: CollabManagerProps) {
-  const [collabUsername, setCollabUsername] = useState('naina_850k');
+  const [collabUsername, setCollabUsername] = useState('');
   const [mediaId, setMediaId] = useState('179492802481');
   const [invites, setInvites] = useState<CollabInviteLog[]>([]);
   const [isSending, setIsSending] = useState(false);
@@ -38,11 +38,11 @@ export function CollabManager({ isLive: propIsLive }: CollabManagerProps) {
       setLatencyMs(data.latencyMs || 47);
       setInvites(data.invites || []);
       setIsLive(Boolean(data.live && data.invites?.length > 0));
-      setEmptyMessage(data.message || 'No live collab invites – Invite @naina_850k');
+      setEmptyMessage(data.message || 'No live collab invites found on Meta Graph API');
     } catch {
       setIsLive(false);
       setInvites([]);
-      setEmptyMessage('No live collab invites – Invite @naina_850k');
+      setEmptyMessage('No live collab invites found on Meta Graph API');
     } finally {
       setIsLoading(false);
     }
@@ -130,7 +130,7 @@ export function CollabManager({ isLive: propIsLive }: CollabManagerProps) {
               )}
             </div>
             <p className="text-xs text-slate-400 mt-0.5">
-              Manage co-author invitations with @naina_850k, inspect pending/accepted status, and trigger resends
+              Manage co-author invitations, inspect pending/accepted status, and trigger resends via Graph API v23.0
             </p>
           </div>
         </div>
@@ -172,7 +172,7 @@ export function CollabManager({ isLive: propIsLive }: CollabManagerProps) {
                   type="text"
                   value={collabUsername}
                   onChange={(e) => setCollabUsername(e.target.value)}
-                  placeholder="naina_850k"
+                  placeholder="creator_handle"
                   className="w-full pl-7 pr-3 py-2 rounded-xl bg-[#0e0e12] border border-[#2a2a35] text-xs text-white font-mono focus:border-[#8b5cf6] focus:outline-none"
                 />
               </div>
@@ -246,10 +246,10 @@ export function CollabManager({ isLive: propIsLive }: CollabManagerProps) {
             <div className="p-8 rounded-xl bg-[#111115] border border-[#2a2a35] text-center space-y-2">
               <Clock className="w-8 h-8 text-zinc-600 mx-auto" />
               <p className="text-xs font-semibold text-white">
-                {emptyMessage || 'No live collab invites – Invite @naina_850k'}
+                {emptyMessage || 'No live collab invites found'}
               </p>
               <p className="text-[10px] text-zinc-500 font-mono max-w-sm mx-auto">
-                No active co-author invites found on Meta Graph API endpoint GET /{'{ig-media-id}'}/collaborators. Use the form on the left to invite @naina_850k.
+                No active co-author invites found on Meta Graph API endpoint GET /{'{ig-media-id}'}/collaborators. Use the form on the left to send an invite.
               </p>
             </div>
           )}

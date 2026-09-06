@@ -58,7 +58,6 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
     return unsub;
   }, []);
 
-  const isNaina = selectedAcc.id === 'naina_850k' || currentUser.role === 'creator';
   const isOwner = currentUser.role === 'owner';
 
   const handleSelectAccount = (acc: SWYTCHAccount) => {
@@ -87,7 +86,7 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-lg tracking-tight text-white">SWYTCH</span>
                 <span className="rounded-full bg-pink-500/15 px-2 py-0.5 text-[9px] font-mono font-bold text-pink-200 border border-pink-300/30">
-                  {isNaina ? 'CREATOR' : 'OS v3.2'}
+                  OS v3.2 LIVE
                 </span>
               </div>
               <span className="text-[9px] text-zinc-400 font-mono tracking-wider">
@@ -315,7 +314,7 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
                     <Send className="h-4 w-4 text-blue-400" />
                     <div>
                       <p className="font-semibold leading-tight">Reels Publisher</p>
-                      <p className="text-[10px] text-zinc-500">Dual-Tenant Collab</p>
+                      <p className="text-[10px] text-zinc-500">IG &bull; FB &bull; WA</p>
                     </div>
                   </Link>
                   <Link
@@ -421,61 +420,23 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
             <span>90/90</span>
           </Link>
 
-          {/* Multi-Account Profile Switcher */}
+          {/* Dedicated Owner Profile Badge */}
           <div className="relative">
-            <button
-              onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/80 px-2.5 py-1.5 text-xs text-zinc-200 hover:border-zinc-700 transition"
+            <Link
+              href="/settings/connections"
+              className="flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/80 px-2.5 py-1.5 text-xs text-zinc-200 hover:border-pink-500/40 hover:bg-zinc-800/60 transition group"
             >
               <div className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-tr from-pink-500 to-rose-600 text-[10px] font-bold text-white shadow">
-                {selectedAcc.handle[1].toUpperCase()}
+                A
               </div>
               <div className="text-left hidden sm:block">
-                <p className="font-semibold leading-none text-zinc-100">{selectedAcc.name.split(' ')[0]}</p>
-                <p className="text-[10px] text-zinc-400">{selectedAcc.handle}</p>
+                <p className="font-semibold leading-none text-zinc-100 flex items-center gap-1.5">
+                  Amber Kumar
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                </p>
+                <p className="text-[10px] text-zinc-400">@st33ngy_n33ga &bull; Owner</p>
               </div>
-              <ChevronDown className="h-3.5 w-3.5 text-zinc-400" />
-            </button>
-
-            {dropdownOpen && (
-              <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-zinc-800 bg-[#0c0c10] p-2 shadow-2xl backdrop-blur-2xl z-50 animate-in fade-in zoom-in-95 duration-150">
-                <div className="px-2 py-1.5 text-[10px] font-mono font-bold text-pink-400 uppercase tracking-wider">
-                  Active Creator Profile
-                </div>
-                <div className="space-y-1">
-                  {accounts.map((acc) => (
-                    <button
-                      key={acc.id}
-                      onClick={() => handleSelectAccount(acc)}
-                      className={`flex w-full items-center justify-between rounded-xl p-2 text-xs transition ${
-                        selectedAcc.id === acc.id
-                          ? 'bg-pink-500/15 text-pink-200 border border-pink-500/30'
-                          : 'text-zinc-300 hover:bg-zinc-800/60'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2.5 text-left">
-                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-tr from-pink-600 to-rose-500 font-bold text-[10px] text-white">
-                          {acc.handle[1].toUpperCase()}
-                        </div>
-                        <div>
-                          <p className="font-medium text-white">{acc.name}</p>
-                          <p className="text-[10px] text-zinc-400">{acc.handle}</p>
-                        </div>
-                      </div>
-                      {selectedAcc.id === acc.id && <Check className="h-4 w-4 text-pink-400" />}
-                    </button>
-                  ))}
-                </div>
-                <div className="mt-2 border-t border-zinc-800/80 pt-2 px-2 flex items-center justify-between text-[10px] text-zinc-500">
-                  <span className="flex items-center gap-1 text-emerald-400">
-                    <ShieldCheck className="h-3 w-3" /> Token Keyring v1
-                  </span>
-                  <Link href="/settings/connections" className="text-pink-400 hover:text-pink-300 font-bold">
-                    Vault &rarr;
-                  </Link>
-                </div>
-              </div>
-            )}
+            </Link>
           </div>
         </div>
       </div>

@@ -26,16 +26,10 @@ export function proxy(request: NextRequest) {
   let role = request.cookies.get('swytch_role')?.value || request.headers.get('x-swytch-role');
 
   if (!role) {
-    if (userHeader.toLowerCase() === 'iznoatwork@gmail.com') {
-      role = 'owner';
-    } else if (userHeader.toLowerCase().includes('naina')) {
-      role = 'creator';
-    } else {
-      role = 'owner';
-    }
+    role = 'owner';
   }
 
-  // 3. Creator Role Restriction (@naina_850k: Easy Mode Lock - only / and /ugc allowed)
+  // 3. Creator Role Restriction (Locked to / and /ugc)
   if (role === 'creator') {
     if (pathname !== '/' && !pathname.startsWith('/ugc')) {
       const url = request.nextUrl.clone();

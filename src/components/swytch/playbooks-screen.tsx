@@ -38,17 +38,16 @@ export function PlaybooksScreen() {
   const playbooks = [
     {
       id: 'viral_collab',
-      title: '850k Collab Launch Playbook',
+      title: 'Viral Reel Launch Playbook',
       badge: 'High Conversion',
-      summary: 'Cross-profile co-authoring strategy that distributes 1 reel across 2 audience bases (Amber + Naina 850k) with instant Auto-DM trigger.',
+      summary: 'High-conversion distribution strategy for Instagram Reels (@st33ngy_n33ga) with instant Auto-DM lead generation trigger.',
       steps: [
-        'Select Amber (Owner) + Naina 850k in the Multi-Account Switcher.',
-        'Enable Collab Post toggle to trigger the Instagram co-author invite via API.',
+        'Draft your high-retention hook and caption in the Distribution Composer.',
         'Tag catalog product (78-Card Tarot Deck) directly on the Reel preview.',
         'Inject Auto-DM keyword trigger ("LINK" / "VIP") in the first line of the caption.',
         'Auto-DM sends personalized DM with shiningtarot.com link within 1.2s to every commenter.',
       ],
-      hook: '"Stop wasting 4 hours editing reels nobody sees. Here is the exact distribution engine we used to scale to 850k with 0 ad spend. Comment LINK to grab the blueprint."',
+      hook: '"Stop wasting 4 hours editing reels nobody sees. Here is the exact distribution engine we used to scale with 0 ad spend. Comment LINK to grab the blueprint."',
     },
     {
       id: 'comment_to_dm_funnel',
@@ -71,7 +70,7 @@ export function PlaybooksScreen() {
       steps: [
         'Draft video URL and caption in the Distribution Composer.',
         'Toggle "Also post as Story with Link Sticker" (Feature 19).',
-        'Select connected Facebook Pages (SWYTCH Official, Games Studio, Naina Studio).',
+        'Select connected Facebook Pages (Amber Kumar / turbo.meth).',
         'Queue WhatsApp broadcast to 150 test VIP numbers with interactive CTA buttons.',
       ],
       hook: '"Everything we publish now goes live across all 3 platforms within 10 seconds. Here is how you can set up the same automated distribution stack."',
@@ -135,7 +134,7 @@ export function PlaybooksScreen() {
               <span>Instagram oEmbed Builder (Feature 21)</span>
             </div>
             <p className="text-[11px] text-zinc-400">
-              Paste Naina's Reel URL to get embed HTML for shiningtarot.com/blog:
+              Paste your Instagram Reel or Post URL to get embed HTML for shiningtarot.com/blog:
             </p>
             <input
               type="url"

@@ -67,9 +67,7 @@ export function PublisherScreen() {
   const [videoUrl, setVideoUrl] = useState('');
   const [coverUrl, setCoverUrl] = useState('');
   const [targetAmber, setTargetAmber] = useState(true);
-  const [targetNaina, setTargetNaina] = useState(false);
-  const [nainaConnected, setNainaConnected] = useState<boolean | null>(null);
-  const [targetFbPage, setTargetFbPage] = useState(false);
+  const [targetFbPage, setTargetFbPage] = useState(true);
   const [availableFbPages, setAvailableFbPages] = useState<Array<{ id: string; name: string; category?: string }>>([]);
   const [selectedFbPage, setSelectedFbPage] = useState<{ id: string; name: string } | null>(null);
   const [showFbPageModal, setShowFbPageModal] = useState(false);
@@ -131,15 +129,15 @@ export function PublisherScreen() {
       })
       .catch(() => {});
 
-    // 1. Check Naina connection
-    fetch('/api/connections?userId=fb_usr_naina_creator')
+    // 1. Check user live connection
+    fetch('/api/connections')
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        const isConn = d?.connections?.instagram?.status === 'CONNECTED';
-        setNainaConnected(isConn);
-        if (isConn) setTargetNaina(true);
+        if (d?.connections?.facebook?.status === 'CONNECTED') {
+          setTargetFbPage(true);
+        }
       })
-      .catch(() => setNainaConnected(false));
+      .catch(() => {});
 
     // 2. Fetch available Facebook Pages live from Meta Graph
     fetch('/api/connections?action=facebook_pages')
@@ -355,13 +353,7 @@ export function PublisherScreen() {
       return;
     }
 
-    // 2. Collab validation
-    if (targetNaina && nainaConnected === false) {
-      toast.error('Cannot collab with @naina_850k: her accounts are disconnected. Please configure her tokens in Settings > Connections.');
-      return;
-    }
-
-    // 3. Facebook Page validation
+    // 2. Facebook Page validation
     if (targetFbPage && !selectedFbPage?.name && !selectedFbPage?.id) {
       toast.error('Please select or configure your Facebook Page before publishing to Facebook.');
       setShowFbPageModal(true);
@@ -382,7 +374,6 @@ export function PublisherScreen() {
           videoUrl,
           caption,
           targetAmber,
-          targetNaina,
           targetFbPage,
           fbPageId: selectedFbPage?.id,
           fbPageName: selectedFbPage?.name,
@@ -1035,7 +1026,7 @@ export function PublisherScreen() {
                   1. Target Destinations
                 </label>
                 <span className="text-[10px] font-mono text-violet-400">
-                  {[targetAmber, targetNaina, targetFbPage].filter(Boolean).length} Selected
+                  {[targetAmber, targetFbPage].filter(Boolean).length} Selected
                 </span>
               </div>
 
@@ -1053,43 +1044,9 @@ export function PublisherScreen() {
                   <div className="h-6 w-6 rounded-full bg-violet-600 flex items-center justify-center text-[10px] font-bold text-white shadow">
                     AM
                   </div>
-                  <span>Amber (@st33ngy_n33ga)</span>
+                  <span>Instagram (@st33ngy_n33ga)</span>
                   {targetAmber ? (
                     <CheckCircle2 className="h-3.5 w-3.5 text-violet-400" />
-                  ) : (
-                    <span className="h-3.5 w-3.5 rounded-full border border-zinc-700" />
-                  )}
-                </button>
-
-                {/* Pill 2: Naina Collab */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (nainaConnected === false) {
-                      toast.error('Naina creator account is not connected. Please configure her tokens in Settings > Connections.');
-                      return;
-                    }
-                    setTargetNaina(!targetNaina);
-                  }}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition cursor-pointer ${
-                    targetNaina
-                      ? 'border-pink-500 bg-pink-600/20 text-white shadow-[0_0_15px_rgba(236,72,153,0.2)]'
-                      : 'border-zinc-800 bg-zinc-900/40 text-zinc-400 hover:text-zinc-200'
-                  }`}
-                >
-                  <div className="h-6 w-6 rounded-full bg-gradient-to-tr from-pink-500 to-rose-600 flex items-center justify-center text-[10px] font-bold text-white shadow">
-                    NA
-                  </div>
-                  <span>Naina Collab (@naina_850k)</span>
-                  <span
-                    className={`text-[9px] px-1.5 py-0.5 rounded font-mono ${
-                      nainaConnected ? 'bg-pink-500/20 text-pink-300' : 'bg-neutral-800 text-neutral-400'
-                    }`}
-                  >
-                    {nainaConnected ? 'Connected' : 'Unlinked'}
-                  </span>
-                  {targetNaina ? (
-                    <CheckCircle2 className="h-3.5 w-3.5 text-pink-400" />
                   ) : (
                     <span className="h-3.5 w-3.5 rounded-full border border-zinc-700" />
                   )}
@@ -1612,20 +1569,14 @@ export function PublisherScreen() {
 
               {/* Reel Bottom Caption & Profile Overlay */}
               <div className="relative z-10 space-y-2 text-white">
-                {/* Collab Profiles */}
+                {/* Amber Profile */}
                 <div className="flex items-center gap-2">
-                  <div className="flex -space-x-2">
-                    <div className="h-7 w-7 rounded-full bg-violet-600 border-2 border-black flex items-center justify-center font-bold text-[10px]">
-                      A
-                    </div>
-                    <div className="h-7 w-7 rounded-full bg-indigo-600 border-2 border-black flex items-center justify-center font-bold text-[10px]">
-                      N
-                    </div>
+                  <div className="h-7 w-7 rounded-full bg-gradient-to-tr from-pink-500 to-violet-600 border-2 border-black flex items-center justify-center font-bold text-[10px]">
+                    AK
                   </div>
                   <div className="text-xs font-semibold leading-tight">
-                    <span>amber</span>
-                    <span className="text-zinc-400 font-normal"> and </span>
-                    <span>naina_850k</span>
+                    <span>@st33ngy_n33ga</span>
+                    <span className="text-zinc-400 font-normal"> &bull; Amber Kumar</span>
                   </div>
                 </div>
 

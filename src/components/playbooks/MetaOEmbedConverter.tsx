@@ -125,7 +125,7 @@ export function MetaOEmbedConverter({ isLive: propIsLive }: MetaOEmbedConverterP
                 type="button"
                 onClick={() => {
                   setPlatform('threads');
-                  setUrl('https://www.threads.net/@naina_850k/post/sample');
+                  setUrl('https://www.threads.net/@st33ngy_n33ga/post/sample');
                 }}
                 className={`flex-1 py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 ${
                   platform === 'threads'

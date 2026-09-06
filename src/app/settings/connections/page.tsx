@@ -191,6 +191,7 @@ export default function ConnectionsPage() {
 
   useEffect(() => {
     fetchConnections();
+    fetchFacebookPages();
   }, []);
 
   const handleSwitchProfile = async (targetUserId: string) => {
@@ -318,7 +319,6 @@ export default function ConnectionsPage() {
   };
 
   const activeUserId = data?.activeProfile.userId || 'fb_usr_amber_owner';
-  const isNaina = activeUserId === 'fb_usr_naina_creator';
 
   return (
     <div className="min-h-screen bg-black text-white p-6 md:p-10 font-sans">
@@ -361,35 +361,18 @@ export default function ConnectionsPage() {
             </div>
           </div>
 
-          {/* 1-Click Profile Switcher Controls */}
-          <div className="flex items-center bg-black/60 border border-white/10 p-1.5 rounded-xl space-x-1.5 w-full md:w-auto">
-            <button
-              onClick={() => handleSwitchProfile('fb_usr_amber_owner')}
-              disabled={switching}
-              className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-xs font-medium transition-all ${
-                !isNaina
-                  ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg'
-                  : 'text-neutral-400 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span>Amber (Owner)</span>
-              <span className="text-[10px] opacity-75 font-mono">@st33ngy_n33ga</span>
-            </button>
-
-            <button
-              onClick={() => handleSwitchProfile('fb_usr_naina_creator')}
-              disabled={switching}
-              className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-xs font-medium transition-all ${
-                isNaina
-                  ? 'bg-gradient-to-r from-pink-600 to-rose-600 text-white shadow-lg'
-                  : 'text-neutral-400 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>Naina (Creator)</span>
-              <span className="text-[10px] bg-white/20 px-1.5 py-0.5 rounded font-mono">850k</span>
-            </button>
+          {/* Owner Identity Status */}
+          <div className="flex items-center bg-black/60 border border-white/10 p-2.5 rounded-xl space-x-3 w-full md:w-auto">
+            <div className="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center border border-purple-500/40 font-bold text-purple-300">
+              A
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-white">Amber Kumar</span>
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              </div>
+              <span className="text-[10px] text-neutral-400 font-mono">@st33ngy_n33ga &bull; OWNER</span>
+            </div>
           </div>
         </div>
 
@@ -397,13 +380,13 @@ export default function ConnectionsPage() {
         <div className="bg-gradient-to-r from-purple-950/40 via-indigo-950/20 to-black border border-purple-500/20 rounded-xl p-4 flex items-center justify-between text-xs">
           <div className="flex items-center space-x-3">
             <div className="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center border border-purple-500/40 font-bold text-purple-300">
-              {isNaina ? 'N' : 'A'}
+              A
             </div>
             <div>
               <span className="text-neutral-400">Active Tenant Scope: </span>
-              <span className="text-white font-semibold">{isNaina ? 'Naina Vedic Studio (@naina_850k)' : 'Amber Kumar (@st33ngy_n33ga)'}</span>
+              <span className="text-white font-semibold">Amber Kumar (@st33ngy_n33ga)</span>
               <span className="mx-2 text-neutral-600">|</span>
-              <span className="text-purple-400 font-mono font-medium">{isNaina ? 'CREATOR_ROLE (Easy Mode)' : 'OWNER_ROLE (Full Access)'}</span>
+              <span className="text-purple-400 font-mono font-medium">OWNER_ROLE (Dedicated Studio)</span>
             </div>
           </div>
           <div className="flex items-center space-x-2">
@@ -458,12 +441,12 @@ export default function ConnectionsPage() {
                         <div className="flex justify-between items-center">
                           <span className="text-neutral-400">Handle:</span>
                           <a
-                            href={ig?.url || (isNaina ? 'https://www.instagram.com/naina_850k/' : 'https://www.instagram.com/st33ngy_n33ga/?hl=en')}
+                            href={ig?.url || 'https://www.instagram.com/st33ngy_n33ga/?hl=en'}
                             target="_blank"
                             rel="noreferrer"
                             className="text-pink-400 hover:text-pink-300 font-mono font-semibold flex items-center gap-1"
                           >
-                            <span>{ig?.handle || (isNaina ? '@naina_850k' : '@st33ngy_n33ga')}</span>
+                            <span>{ig?.handle || '@st33ngy_n33ga'}</span>
                             <ExternalLink className="w-3 h-3" />
                           </a>
                         </div>
@@ -486,7 +469,7 @@ export default function ConnectionsPage() {
                       <div className="py-2 text-center space-y-1">
                         <p className="text-neutral-400 text-xs">No active Instagram token in Vault</p>
                         <p className="text-[10px] text-neutral-500 font-mono">
-                          {isNaina ? 'Connect @naina_850k to unlock creator distribution' : 'Connect @st33ngy_n33ga to manage root publishing'}
+                          Connect @st33ngy_n33ga to manage publishing and reels
                         </p>
                       </div>
                     )}
@@ -570,12 +553,12 @@ export default function ConnectionsPage() {
                         <div className="flex justify-between items-center">
                           <span className="text-neutral-400">Page / Profile:</span>
                           <a
-                            href={fb?.profileUrl || (isNaina ? 'https://facebook.com/naina_850k' : 'https://www.facebook.com/turbo.meth')}
+                            href={fb?.profileUrl || 'https://www.facebook.com/turbo.meth'}
                             target="_blank"
                             rel="noreferrer"
                             className="text-blue-400 hover:text-blue-300 font-medium flex items-center gap-1"
                           >
-                            <span>{fb?.pageName || (isNaina ? 'Naina Global Studio' : 'Amber Kumar (turbo.meth)')}</span>
+                            <span>{fb?.pageName || 'Amber Kumar (turbo.meth)'}</span>
                             <ExternalLink className="w-3 h-3" />
                           </a>
                         </div>
@@ -807,7 +790,7 @@ export default function ConnectionsPage() {
                     {data?.connections?.[tokenModal.platform!]?.status === 'CONNECTED' ? 'Update' : 'Connect'} {tokenModal.platform} Channel
                   </h3>
                   <p className="text-[10px] text-purple-300 font-mono">
-                    Target: {isNaina ? 'Naina (@naina_850k)' : 'Amber (Owner)'}
+                    Target: Amber Kumar (Owner / @st33ngy_n33ga)
                   </p>
                 </div>
               </div>

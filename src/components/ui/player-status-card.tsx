@@ -21,12 +21,12 @@ interface CreatorCardProps {
 }
 
 export default function PlayerStatusCard({ userData, className }: CreatorCardProps) {
-  const isOwner = userData?.role === 'owner';
-  const handle = userData?.handle || (isOwner ? "@st33ngy_n33ga" : "@naina_850k");
-  const name = userData?.name || (isOwner ? "Amber" : "Naina");
+  const isOwner = userData?.role !== 'creator';
+  const handle = userData?.handle || "@st33ngy_n33ga";
+  const name = userData?.name || "Amber Kumar";
   const isConnected = userData?.status === 'CONNECTED';
   const latency = userData?.latencyMs || 0;
-  const userId = userData?.userId || (isOwner ? "fb_usr_amber_owner" : "fb_usr_naina_creator");
+  const userId = userData?.userId || "fb_usr_amber_owner";
 
   return (
     <div className={cn("relative w-full max-w-[340px] bg-gradient-to-br from-[#111115] via-[#16161b] to-black border border-white/10 rounded-3xl p-6 shadow-2xl flex flex-col justify-between space-y-5 overflow-hidden group", className)}>

@@ -304,7 +304,7 @@ export function AnalyticsScreen() {
       'Is this reading really accurate or just a scam superstition?',
       'My moon sign is Scorpio and career is stuck, what remedy should I do?',
       'Claimed with positive energy! Love your daily reels Amber!',
-      'Where is the link to book personal consultation with Naina?',
+      'Where is the link to book personal consultation with Amber?',
       'How much for express shipping to Bangalore? Want one deck!',
       'Does Sade Sati really affect Gemini this year?',
     ];

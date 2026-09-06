@@ -177,23 +177,16 @@ export default function LoginPage() {
               )}
             </button>
 
-            {/* Quick Tester Logins */}
-            <div className="grid grid-cols-2 gap-2 pt-1">
+            {/* Quick Owner Login */}
+            <div className="pt-1">
               <button
                 type="button"
-                onClick={() => handleQuickLogin('iznoatwork@gmail.com', 'Amber (Owner)')}
-                className="h-11 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 text-xs font-bold text-white transition flex items-center justify-center gap-2"
+                onClick={() => handleQuickLogin('iznoatwork@gmail.com', 'Amber Kumar (Owner)')}
+                className="w-full h-11 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 text-xs font-bold text-white transition flex items-center justify-center gap-2 cursor-pointer shadow-lg"
               >
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                <span>Amber (Owner)</span>
+                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span>Quick Sign In &bull; Amber Kumar (Owner)</span>
               </button>
-              <Link
-                href="/onboarding/naina"
-                className="h-11 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 text-xs font-bold text-white transition flex items-center justify-center gap-2"
-              >
-                <span className="h-2 w-2 rounded-full bg-pink-400" />
-                <span>Naina (Add Account)</span>
-              </Link>
             </div>
 
             {/* Team Onboarding & Invite Link */}

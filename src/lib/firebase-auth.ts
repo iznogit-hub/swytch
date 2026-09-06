@@ -46,24 +46,24 @@ export interface TeamMemberData {
 export const AMBER_OWNER_PROFILE: SwytchUser = {
   uid: 'fb_usr_amber_owner',
   email: 'iznoatwork@gmail.com',
-  displayName: 'Amber (Owner)',
+  displayName: 'Amber Kumar (Owner)',
   role: 'owner',
   orgId: 'shining-tarot',
-  photoURL: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80',
+  photoURL: 'https://platform-lookaside.fbsbx.com/platform/profilepic/?asid=10227481109972449&height=50&width=50&ext=1791323507&hash=AftWtnv-qtb12YRoZNWv0Ohh',
   phoneNumber: '+919368812047',
-  instagramUserId: '17841400000000001',
+  instagramUserId: '10227481109972449',
   instagramUsername: 'st33ngy_n33ga',
 };
 
 export const NAINA_CREATOR_PROFILE: SwytchUser = {
   uid: 'fb_usr_naina_creator',
-  email: '', // Empty: Naina will add her own email & accounts using onboarding
-  displayName: 'Naina (850k Creator)',
+  email: 'creator@swytch.space',
+  displayName: 'Amber Kumar (Creator)',
   role: 'creator',
   orgId: 'shining-tarot',
-  photoURL: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80',
-  instagramUserId: '',
-  instagramUsername: '',
+  photoURL: 'https://platform-lookaside.fbsbx.com/platform/profilepic/?asid=10227481109972449&height=50&width=50&ext=1791323507&hash=AftWtnv-qtb12YRoZNWv0Ohh',
+  instagramUserId: '10227481109972449',
+  instagramUsername: 'st33ngy_n33ga',
 };
 
 // Seed Team Members Store

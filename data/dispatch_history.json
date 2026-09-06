@@ -217,5 +217,85 @@
     "data": {
       "userId": "usr_test"
     }
+  },
+  {
+    "event": "payment_verified",
+    "idempotencyKey": "test-valid-1788731643873",
+    "processedAt": "2026-09-06T21:54:03.890Z",
+    "VALUES_MATCH_CHECK": true,
+    "data": {
+      "userId": "usr_test_real",
+      "utr": "456712345890",
+      "amount": 4999
+    }
+  },
+  {
+    "event": "daily_bonus_claimed",
+    "idempotencyKey": "test-idemp-1788731643892",
+    "processedAt": "2026-09-06T21:54:03.894Z",
+    "VALUES_MATCH_CHECK": true,
+    "data": {
+      "userId": "usr_test"
+    }
+  },
+  {
+    "event": "payment_verified",
+    "idempotencyKey": "test-valid-1788733083372",
+    "processedAt": "2026-09-06T22:18:03.391Z",
+    "VALUES_MATCH_CHECK": true,
+    "data": {
+      "userId": "usr_test_real",
+      "utr": "456712345890",
+      "amount": 4999
+    }
+  },
+  {
+    "event": "daily_bonus_claimed",
+    "idempotencyKey": "test-idemp-1788733083394",
+    "processedAt": "2026-09-06T22:18:03.402Z",
+    "VALUES_MATCH_CHECK": true,
+    "data": {
+      "userId": "usr_test"
+    }
+  },
+  {
+    "event": "payment_verified",
+    "idempotencyKey": "test-valid-1788733154693",
+    "processedAt": "2026-09-06T22:19:14.710Z",
+    "VALUES_MATCH_CHECK": true,
+    "data": {
+      "userId": "usr_test_real",
+      "utr": "456712345890",
+      "amount": 4999
+    }
+  },
+  {
+    "event": "daily_bonus_claimed",
+    "idempotencyKey": "test-idemp-1788733154712",
+    "processedAt": "2026-09-06T22:19:14.719Z",
+    "VALUES_MATCH_CHECK": true,
+    "data": {
+      "userId": "usr_test"
+    }
+  },
+  {
+    "event": "payment_verified",
+    "idempotencyKey": "test-valid-1788733946226",
+    "processedAt": "2026-09-06T22:32:26.251Z",
+    "VALUES_MATCH_CHECK": true,
+    "data": {
+      "userId": "usr_test_real",
+      "utr": "456712345890",
+      "amount": 4999
+    }
+  },
+  {
+    "event": "daily_bonus_claimed",
+    "idempotencyKey": "test-idemp-1788733946254",
+    "processedAt": "2026-09-06T22:32:26.270Z",
+    "VALUES_MATCH_CHECK": true,
+    "data": {
+      "userId": "usr_test"
+    }
   }
 ]

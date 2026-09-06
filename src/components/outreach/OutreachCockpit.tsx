@@ -101,7 +101,7 @@ export function OutreachCockpit() {
   });
 
   // VIP PR Broadcast State
-  const [vipHandle, setVipHandle] = useState<string>("naina");
+  const [vipHandle, setVipHandle] = useState<string>("st33ngy_n33ga");
   const [vipVariant, setVipVariant] = useState<"casual" | "insider" | "tactical">("casual");
   const [isBroadcastingPR, setIsBroadcastingPR] = useState<boolean>(false);
   const [broadcastLogs, setBroadcastLogs] = useState<GroupBroadcastLog[]>([]);
@@ -1214,7 +1214,7 @@ export function OutreachCockpit() {
                   <Input
                     value={vipHandle}
                     onChange={(e) => setVipHandle(e.target.value)}
-                    placeholder="e.g. naina or @naina_growth"
+                    placeholder="e.g. st33ngy_n33ga or @st33ngy_n33ga"
                     className="bg-[#050609] border-white/10 text-white font-mono text-xs h-11 rounded-xl"
                   />
                 </div>

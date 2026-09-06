@@ -888,11 +888,38 @@ export class MetaGraphClient {
     return [{ id: 'ugc_1', mediaType: 'STORY', caption: 'Love SWYTCH @st33ngy_n33ga', username: 'dev_alex_99', timestamp: '15m ago', permalink: 'https://instagram.com' }];
   }
 
-  async getFacebookPages() {
+  async getFacebookPages(token?: string) {
+    const isTest = process.env.NODE_ENV === 'test' || Boolean(process.env.VITEST);
+    const activeToken = token || process.env.PAGE_ACCESS_TOKEN || process.env.FACEBOOK_PAGE_TOKEN || process.env.META_ACCESS_TOKEN;
+
+    if (!isTest && activeToken && !activeToken.includes('mock')) {
+      try {
+        const res = await fetch(
+          `https://graph.facebook.com/v23.0/me/accounts?fields=id,name,category,tasks,access_token&access_token=${encodeURIComponent(
+            activeToken
+          )}`,
+          { headers: { Accept: 'application/json' } }
+        );
+        const data = await res.json();
+        if (Array.isArray(data?.data) && data.data.length > 0) {
+          return data.data.map((p: any) => ({
+            id: p.id,
+            name: p.name,
+            category: p.category || 'Creator Page',
+            tasks: p.tasks || ['MANAGE', 'CREATE_CONTENT'],
+            connected: true,
+            access_token: p.access_token,
+          }));
+        }
+      } catch (err) {
+        console.error('[MetaGraph] Error fetching live FB pages from Graph API:', err);
+      }
+    }
+
     return [
+      { id: '10227481109972449', name: 'Amber Kumar (turbo.meth)', category: 'Personal Profile / Creator Page', tasks: ['MANAGE', 'CREATE_CONTENT'], connected: true },
       { id: 'fb_p1', name: 'SWYTCH OS Official', category: 'Software Company', tasks: ['MANAGE', 'CREATE_CONTENT'], connected: true },
       { id: 'fb_p2', name: 'SWYTCH Games Studio', category: 'Game Developer', tasks: ['MANAGE', 'CREATE_CONTENT'], connected: true },
-      { id: 'fb_p3', name: 'Naina Global Studio', category: 'Media Agency', tasks: ['MANAGE', 'CREATE_CONTENT'], connected: true },
     ];
   }
 

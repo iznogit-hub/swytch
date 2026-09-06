@@ -37,17 +37,8 @@ export const INITIAL_ACCOUNTS: SWYTCHAccount[] = [
     name: 'Amber Kumar (Owner)',
     handle: '@st33ngy_n33ga',
     followers: '14.2k',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80',
+    avatar: 'https://platform-lookaside.fbsbx.com/platform/profilepic/?asid=10227481109972449&height=50&width=50&ext=1791323507&hash=AftWtnv-qtb12YRoZNWv0Ohh',
     isOwner: true,
-    selectedForPost: true,
-  },
-  {
-    id: 'naina_850k',
-    name: 'Naina 850k',
-    handle: '@naina_850k',
-    followers: '852.4k',
-    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80',
-    isOwner: false,
     selectedForPost: true,
   },
 ];

@@ -253,9 +253,9 @@ export default function SwytchDashboardPage() {
               <div className="p-2.5 rounded-xl bg-pink-500/15 text-pink-200 border border-pink-300/30 w-fit">
                 <Send className="h-5 w-5 text-[#ff2d78]" />
               </div>
-              <h3 className="font-bold text-white group-hover:text-pink-300 transition text-sm">Dual-Tenant Reels Publisher</h3>
+              <h3 className="font-bold text-white group-hover:text-pink-300 transition text-sm">Instagram Reels Publisher</h3>
               <p className="text-xs text-zinc-300">
-                Co-Author between @st33ngy_n33ga and @naina_850k with Vercel Blob video staging.
+                Direct publishing to @st33ngy_n33ga with Vercel Blob video staging and Graph API v23.0.
               </p>
             </Link>
 

@@ -272,7 +272,7 @@ export function SystemHealthScreen() {
                 {inheritingTokens ? 'Inheriting Organization Tokens...' : 'Use Organization Tokens'}
               </button>
               <p className="text-[10px] text-zinc-400 text-center mt-1.5 leading-normal">
-                Owner <code className="text-zinc-300">iznoatwork@gmail.com</code> inherits Amber&apos;s Token Vault. Creator Naina 850k connects own IG.
+                Owner <code className="text-zinc-300">iznoatwork@gmail.com</code> inherits Amber&apos;s Token Vault with live Graph API v23.0 credentials.
               </p>
               {inheritStatus && (
                 <p className={`text-[11px] mt-2 flex items-center gap-1 font-mono ${inheritStatus.success ? 'text-emerald-400' : 'text-rose-400'}`}>
@@ -352,12 +352,12 @@ export function SystemHealthScreen() {
             </div>
             <div className="flex justify-between">
               <span className="text-zinc-400">Per-IG Buckets:</span>
-              <span className="font-mono text-zinc-300">Amber (198/200), Naina (198/200)</span>
+              <span className="font-mono text-zinc-300">Amber (@st33ngy_n33ga) (198/200)</span>
             </div>
           </div>
 
           <p className="text-[10px] text-zinc-500">
-            Dedicated token buckets prevent Amber and Naina from interfering with each other's quota.
+            Dedicated token buckets regulate Graph API publishing quota safely.
           </p>
         </div>
 
@@ -435,7 +435,7 @@ export function SystemHealthScreen() {
               <span className="text-[10px] text-zinc-500">publish_pages OK</span>
             </div>
             <div className="p-2 rounded-lg bg-zinc-900/60 border border-zinc-800 flex justify-between items-center">
-              <span className="text-zinc-200">Naina Global Studio</span>
+              <span className="text-zinc-200">Amber Kumar (turbo.meth)</span>
               <span className="text-[10px] text-zinc-500">publish_pages OK</span>
             </div>
           </div>

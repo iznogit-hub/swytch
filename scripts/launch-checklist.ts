@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { NextRequest } from 'next/server';
 import { userTokenBridge } from '../src/lib/user-token-bridge';
 import { webhookFortress } from '../src/lib/webhook-fortress';

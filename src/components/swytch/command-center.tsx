@@ -61,7 +61,7 @@ interface DispatchEvent {
 }
 
 export function CommandCenter() {
-  const [currentUser, setCurrentUser] = useState<'amber' | 'naina_850k'>('amber');
+  const [currentUser] = useState<'amber'>('amber');
   const [intentText, setIntentText] = useState(
     'Daily Panchang 2026 Edition is now live! ✨ Calculate your auspicious Muhurat and claim your VIP 78-Card Tarot Deck with gold-embossed edges. Drop "LINK" below for direct access!'
   );
@@ -98,8 +98,8 @@ export function CommandCenter() {
 
   // Step 1 Selection Chips
   const [postAmber, setPostAmber] = useState(true);
-  const [postNaina, setPostNaina] = useState(true);
-  const [isCollab, setIsCollab] = useState(true);
+  const postNaina = false;
+  const [isCollab, setIsCollab] = useState(false);
   const [tagProduct, setTagProduct] = useState(true);
   const [postAsStory, setPostAsStory] = useState(true);
 
@@ -244,7 +244,6 @@ export function CommandCenter() {
           videoUrl: effectiveVideoUrl,
           caption: aiSuggestions?.captions?.[0] || intentText || 'Published via SWYTCH OS',
           targetAmber: postAmber,
-          targetNaina: postNaina,
           targetFbPage: destFbPage,
           productTag: tagProduct ? '78-Card Luxury Tarot Deck' : undefined,
           scheduleOption: 'NOW',
@@ -269,7 +268,7 @@ export function CommandCenter() {
         mediaId: data.mediaId,
         destinationsCount: countSelectedDestinations(),
         channels: [
-          destIgReel ? 'Instagram Reel (@naina_850k Collab)' : null,
+          destIgReel ? 'Instagram Reel (@st33ngy_n33ga)' : null,
           destIgStory ? 'Instagram Story (Link Sticker)' : null,
           destFbPage ? 'Facebook Pages (Synced)' : null,
           destWaBroadcast ? 'WhatsApp Broadcast' : null,
@@ -563,33 +562,15 @@ export function CommandCenter() {
             </span>
           </div>
           <p className="text-xs text-zinc-300 mt-1">
-            Private Distribution OS for <strong>Amber</strong> &amp; <strong>Naina 850k</strong> &bull; Graph API v23.0 Handshake Active.
+            Private Distribution OS for <strong>Amber Kumar</strong> (@st33ngy_n33ga) &bull; Graph API v23.0 Handshake Active.
           </p>
         </div>
 
-        {/* User Role Switcher */}
-        <div className="flex items-center gap-2 bg-zinc-900/90 p-1.5 rounded-xl border border-zinc-800">
-          <span className="text-[11px] font-medium text-zinc-400 px-2">Active Tester:</span>
-          <button
-            onClick={() => setCurrentUser('amber')}
-            className={`px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
-              currentUser === 'amber'
-                ? 'bg-violet-600 text-white shadow-[0_0_12px_rgba(139,92,246,0.3)]'
-                : 'text-zinc-400 hover:text-zinc-200'
-            }`}
-          >
-            Amber (Owner)
-          </button>
-          <button
-            onClick={() => setCurrentUser('naina_850k')}
-            className={`px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
-              currentUser === 'naina_850k'
-                ? 'bg-violet-600 text-white shadow-[0_0_12px_rgba(139,92,246,0.3)]'
-                : 'text-zinc-400 hover:text-zinc-200'
-            }`}
-          >
-            Naina (@naina_850k)
-          </button>
+        {/* Active Studio Status */}
+        <div className="flex items-center gap-2 bg-zinc-900/90 p-2 rounded-xl border border-zinc-800">
+          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="text-xs font-semibold text-white">Amber Kumar (Owner)</span>
+          <span className="text-[10px] font-mono text-pink-400 bg-pink-500/10 px-2 py-0.5 rounded-lg border border-pink-500/20">LIVE</span>
         </div>
       </div>
 
@@ -709,27 +690,17 @@ export function CommandCenter() {
                 : 'bg-zinc-900 text-zinc-500 border-zinc-800'
             }`}
           >
-            {postAmber && <Check className="h-3.5 w-3.5" />} Post as Amber
+            {postAmber && <Check className="h-3.5 w-3.5" />} Instagram (@st33ngy_n33ga)
           </button>
           <button
-            onClick={() => setPostNaina(!postNaina)}
+            onClick={() => setDestFbPage(!destFbPage)}
             className={`px-3 py-1.5 rounded-xl border font-medium transition flex items-center gap-1.5 cursor-pointer ${
-              postNaina
-                ? 'bg-violet-600/20 text-violet-300 border-violet-500/40'
+              destFbPage
+                ? 'bg-blue-600/20 text-blue-300 border-blue-500/40'
                 : 'bg-zinc-900 text-zinc-500 border-zinc-800'
             }`}
           >
-            {postNaina && <Check className="h-3.5 w-3.5" />} Post as Naina 850k
-          </button>
-          <button
-            onClick={() => setIsCollab(!isCollab)}
-            className={`px-3 py-1.5 rounded-xl border font-medium transition flex items-center gap-1.5 cursor-pointer ${
-              isCollab
-                ? 'bg-emerald-600/20 text-emerald-300 border-emerald-500/40'
-                : 'bg-zinc-900 text-zinc-500 border-zinc-800'
-            }`}
-          >
-            {isCollab && <Check className="h-3.5 w-3.5" />} Collab Co-Author
+            {destFbPage && <Check className="h-3.5 w-3.5" />} Facebook Page
           </button>
           <button
             onClick={() => setTagProduct(!tagProduct)}
@@ -753,7 +724,7 @@ export function CommandCenter() {
           </button>
         </div>
 
-        {/* Action Button: Review (Amber) vs Direct Publish (Naina) */}
+        {/* Action Button: Review Destinations */}
         {currentUser === 'amber' ? (
           <button
             onClick={() => setReviewDrawerOpen(true)}
@@ -769,7 +740,7 @@ export function CommandCenter() {
             className="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base shadow-[0_0_30px_rgba(16,185,129,0.35)] transition flex items-center justify-center gap-2 cursor-pointer"
           >
             <Send className="h-5 w-5" />
-            {publishing ? 'Publishing Reel...' : 'Publish to Instagram & Facebook (1-Click for Naina)'}
+            {publishing ? 'Publishing Reel...' : 'Publish to Instagram & Facebook'}
           </button>
         )}
 
@@ -821,8 +792,8 @@ export function CommandCenter() {
                     className="rounded accent-violet-600"
                   />
                   <div>
-                    <p className="font-bold text-white">Instagram Reel (Collab)</p>
-                    <p className="text-[10px] text-zinc-500">@st33ngy_n33ga + @naina_850k</p>
+                    <p className="font-bold text-white">Instagram Reel</p>
+                    <p className="text-[10px] text-zinc-500">@st33ngy_n33ga</p>
                   </div>
                 </label>
 
@@ -848,7 +819,7 @@ export function CommandCenter() {
                   />
                   <div>
                     <p className="font-bold text-white">Facebook Page Post</p>
-                    <p className="text-[10px] text-zinc-500">3 Connected Pages</p>
+                    <p className="text-[10px] text-zinc-500">Connected Facebook Pages</p>
                   </div>
                 </label>
 
@@ -860,8 +831,8 @@ export function CommandCenter() {
                     className="rounded accent-violet-600"
                   />
                   <div>
-                    <p className="font-bold text-white">WhatsApp MM Lite</p>
-                    <p className="text-[10px] text-zinc-500">98.6% delivery rate</p>
+                    <p className="font-bold text-white">WhatsApp Broadcast</p>
+                    <p className="text-[10px] text-zinc-500">+91 93688 12047</p>
                   </div>
                 </label>
 
@@ -874,7 +845,7 @@ export function CommandCenter() {
                   />
                   <div>
                     <p className="font-bold text-white">Threads API Post</p>
-                    <p className="text-[10px] text-zinc-500">@naina_850k</p>
+                    <p className="text-[10px] text-zinc-500">@st33ngy_n33ga</p>
                   </div>
                 </label>
 
@@ -1022,9 +993,9 @@ export function CommandCenter() {
               <button onClick={() => setHelpModalOpen(false)} className="text-zinc-400 hover:text-white cursor-pointer">✕</button>
             </div>
             <div className="space-y-3 text-xs text-zinc-300 leading-relaxed">
-              <p><strong>App ID:</strong> 861547121610932 &bull; <strong>Status:</strong> 90/90 Features Pass (All 8 Pillars Synchronized)</p>
+              <p><strong>App ID:</strong> 861417216100392 &bull; <strong>Status:</strong> All Features Connected (Graph API v23.0)</p>
               <p><strong>Meta AI:</strong> Integrated Llama 3 70B for Hook Generation, Smart DM personalization, and 24/7 auto-reply.</p>
-              <p><strong>Reviewer Credentials:</strong> <code>amber@test.com</code> (Owner) / <code>naina_850k@test.com</code> (Creator).</p>
+              <p><strong>Owner Credentials:</strong> <code>amber@test.com</code> (Amber Kumar / @st33ngy_n33ga).</p>
             </div>
             <div className="flex justify-end gap-2 pt-2 border-t border-zinc-800">
               <Link
