@@ -102,7 +102,7 @@ describe('Batch C Hardening: Rate-Limit Governor, WhatsApp Dispatcher & Secured 
     });
 
     it('leaky bucket local rate limiter enforces 200 standard and 25 publishing actions', () => {
-      const tenant = 'tenant_naina_850k';
+      const tenant = 'tenant_amber_850k';
 
       // Standard requests (200 limit)
       const res1 = checkTenantRateLimit(tenant, 'standard');
@@ -128,7 +128,7 @@ describe('Batch C Hardening: Rate-Limit Governor, WhatsApp Dispatcher & Secured 
   // =========================================================================
   describe('Objective 2: Hardened WhatsApp Dispatcher & Commerce Payloads', () => {
     it('SpintaxEngine.parse resolves template options into valid unique variations', () => {
-      const template = '{Hey|Hello|Namaste} @naina, {check out|explore} this daily panchang reading!';
+      const template = '{Hey|Hello|Namaste} @amber, {check out|explore} this daily panchang reading!';
       const possibleGreetings = ['Hey', 'Hello', 'Namaste'];
       const possibleVerbs = ['check out', 'explore'];
 
@@ -173,8 +173,8 @@ describe('Batch C Hardening: Rate-Limit Governor, WhatsApp Dispatcher & Secured 
     it('builds valid Indian Commerce UPI payment interactive payload', () => {
       const upiPayload = buildUPIMessage(
         '+919876543210',
-        'naina@upi',
-        'Naina Vedic Consultations',
+        'amber@upi',
+        'amber Vedic Consultations',
         499,
         'TXN_PAN_98124',
         'Your 45-Page Kundli Dossier is ready.'
@@ -182,7 +182,7 @@ describe('Batch C Hardening: Rate-Limit Governor, WhatsApp Dispatcher & Secured 
 
       expect(upiPayload.messaging_product).toBe('whatsapp');
       expect(upiPayload.interactive.type).toBe('order_details');
-      expect(upiPayload.interactive.action.parameters.payment_settings[0].payment_gateway.upi.payee_address).toBe('naina@upi');
+      expect(upiPayload.interactive.action.parameters.payment_settings[0].payment_gateway.upi.payee_address).toBe('amber@upi');
       expect(upiPayload.interactive.action.parameters.total_amount.value).toBe(49900); // 499 INR in paise
       expect(upiPayload.interactive.action.parameters.currency).toBe('INR');
     });

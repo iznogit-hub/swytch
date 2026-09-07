@@ -150,8 +150,7 @@ export class MetaGraphClient {
   // -------------------------------------------------------------
   async getConnectedAccounts() {
     return [
-      { id: 'acc_amber_owner', name: 'Amber (Owner Profile)', igUserId: '17841400000000001', igUsername: 'amber', followersCount: 14200, isTester: true },
-      { id: 'acc_naina_850k', name: 'Naina (850k Creator)', igUserId: '17841400000000002', igUsername: 'naina_850k', followersCount: 852400, isTester: true },
+      { id: 'acc_amber_owner', name: 'Amber (Owner Profile)', igUserId: '10227481109972449', igUsername: 'st33ngy_n33ga', followersCount: 14200, isTester: true },
     ];
   }
 
@@ -222,13 +221,13 @@ export class MetaGraphClient {
 
     // Feature 53: Threads Publishing
     if (params.postToThreads) {
-      const thRes = await this.publishThreadsPost('th_user_naina', params.caption);
+      const thRes = await this.publishThreadsPost('th_user_st33ngy', params.caption);
       threadsPostId = thRes.threadsPostId;
     }
 
     // Feature 54: Broadcast Channels
     if (params.postToBroadcastChannel) {
-      const chRes = await this.sendBroadcastChannelMessage('chan_naina_vip', params.caption);
+      const chRes = await this.sendBroadcastChannelMessage('chan_amber_vip', params.caption);
       channelMessageId = chRes.messageId;
     }
 
@@ -304,16 +303,16 @@ export class MetaGraphClient {
     const cleanUrl = url.trim() || 'https://www.instagram.com/p/C_sampleReel/';
     return {
       version: '1.0',
-      authorName: 'naina_850k',
-      authorUrl: 'https://www.instagram.com/naina_850k/',
+      authorName: 'st33ngy_n33ga',
+      authorUrl: 'https://www.instagram.com/st33ngy_n33ga/',
       width: 540,
       height: 720,
-      html: `<blockquote class="instagram-media" data-instgrm-permalink="${cleanUrl}" data-instgrm-version="14" style="background:#0a0a0a; border:1px solid #27272a; border-radius:16px; padding:16px; max-width:540px; margin:auto;"><a href="${cleanUrl}" target="_blank" style="color:#a78bfa; font-family:sans-serif; text-decoration:none; font-weight:bold;">View this Reel by @naina_850k on Instagram</a></blockquote><script async src="//www.instagram.com/embed.js"></script>`,
+      html: `<blockquote class="instagram-media" data-instgrm-permalink="${cleanUrl}" data-instgrm-version="14" style="background:#0a0a0a; border:1px solid #27272a; border-radius:16px; padding:16px; max-width:540px; margin:auto;"><a href="${cleanUrl}" target="_blank" style="color:#a78bfa; font-family:sans-serif; text-decoration:none; font-weight:bold;">View this Reel by @st33ngy_n33ga on Instagram</a></blockquote><script async src="//www.instagram.com/embed.js"></script>`,
     };
   }
 
   async getMetaOEmbed(platform: 'facebook' | 'threads', url: string) {
-    const cleanUrl = url.trim() || (platform === 'facebook' ? 'https://www.facebook.com/swytchos/posts/102938475' : 'https://www.threads.net/@naina_850k/post/sample');
+    const cleanUrl = url.trim() || (platform === 'facebook' ? 'https://www.facebook.com/swytchos/posts/102938475' : 'https://www.threads.net/@st33ngy_n33ga/post/sample');
     return {
       version: '1.0',
       platform,
@@ -351,7 +350,7 @@ export class MetaGraphClient {
   // FEATURE 24: Collaborator Invites
   // -------------------------------------------------------------
   async getCollaboratorStatus(igMediaId: string) {
-    return [{ username: 'naina_850k', status: 'ACCEPTED' as const, invitedAt: '2h ago' }];
+    return [{ username: 'st33ngy_n33ga', status: 'ACCEPTED' as const, invitedAt: '2h ago' }];
   }
 
   async resendCollaboratorInvite(igMediaId: string, collaborator: string) { return true; }
@@ -372,7 +371,7 @@ export class MetaGraphClient {
   // FEATURE 26: Business Login
   // -------------------------------------------------------------
   async authenticateWithInstagramBusinessLogin(authCode: string) {
-    return { id: '17841400000000002', username: 'naina_850k', accountType: 'CREATOR' as const, authMethod: 'INSTAGRAM_BUSINESS_LOGIN' as const };
+    return { id: '10227481109972449', username: 'st33ngy_n33ga', accountType: 'CREATOR' as const, authMethod: 'INSTAGRAM_BUSINESS_LOGIN' as const };
   }
 
   // -------------------------------------------------------------
@@ -784,7 +783,7 @@ export class MetaGraphClient {
       success: true,
       threadsPostId,
       text,
-      permalink: `https://www.threads.net/@naina_850k/post/${threadsPostId}`,
+      permalink: `https://www.threads.net/@st33ngy_n33ga/post/${threadsPostId}`,
     };
   }
 
@@ -917,9 +916,7 @@ export class MetaGraphClient {
     }
 
     return [
-      { id: '10227481109972449', name: 'Amber Kumar (turbo.meth)', category: 'Personal Profile / Creator Page', tasks: ['MANAGE', 'CREATE_CONTENT'], connected: true },
-      { id: 'fb_p1', name: 'SWYTCH OS Official', category: 'Software Company', tasks: ['MANAGE', 'CREATE_CONTENT'], connected: true },
-      { id: 'fb_p2', name: 'SWYTCH Games Studio', category: 'Game Developer', tasks: ['MANAGE', 'CREATE_CONTENT'], connected: true },
+      { id: '10227481109972449', name: 'Amber Kumar (turbo.meth)', category: 'Personal Profile / Creator Page', tasks: ['MANAGE', 'CREATE_CONTENT'], connected: true }
     ];
   }
 

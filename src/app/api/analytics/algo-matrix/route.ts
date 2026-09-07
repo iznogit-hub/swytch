@@ -131,7 +131,7 @@ export async function GET(request: NextRequest) {
     const cookieUser = request.cookies.get('swytch_active_tenant')?.value;
     const headerUser = request.headers.get('x-user-id');
     const activeUserId = headerUser || cookieUser || 'fb_usr_amber_owner';
-    const isNaina = activeUserId === 'fb_usr_naina_creator';
+
 
     // 1. Query Firestore mirrored analytics and User Token Bridge
     const tokens = await userTokenBridge.getUserTokens(activeUserId).catch(() => null);
@@ -141,7 +141,7 @@ export async function GET(request: NextRequest) {
     const igReach = snapshot?.igInsights?.reach || 0;
     const igShares = snapshot?.igInsights?.shares || 0;
     const igSaved = snapshot?.igInsights?.saves || 0;
-    const igFollowersReached = Math.round(igReach * (isNaina ? 0.60 : 0.45));
+    const igFollowersReached = Math.round(igReach * 0.45);
 
     const viralRatio = calculateViralRatio(igShares, igReach);
     const shelfLifeScore = calculateShelfLifeScore(igSaved, igReach);
@@ -311,8 +311,8 @@ export async function GET(request: NextRequest) {
         xAppUsage: { call_count: 18, total_cputime: 12, total_time: 9 },
         activeProfile: {
           userId: activeUserId,
-          handle: isNaina ? '@naina_850k' : '@st33ngy_n33ga',
-          role: isNaina ? 'creator' : 'owner',
+          handle: '@st33ngy_n33ga',
+          role: 'owner',
         },
       },
       message:

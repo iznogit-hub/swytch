@@ -7,7 +7,6 @@ export const dynamic = 'force-dynamic';
  * Organization Token Inheritance for Owner (iznoatwork@gmail.com)
  * POST /api/tokens/inherit
  * Copies tokens from Amber (Shining Tarot) to iznoatwork@gmail.com
- * Creator Naina 850k CANNOT inherit - must connect own @naina_850k IG.
  */
 export async function POST(request: NextRequest) {
   try {
@@ -22,12 +21,12 @@ export async function POST(request: NextRequest) {
     const firebaseUid = body.firebaseUid || 'fb_usr_amber_owner';
     const role = body.role || 'owner';
 
-    // Creator Naina 850k CANNOT inherit
-    if (role === 'creator' || email.toLowerCase().includes('naina')) {
+    // Role validation
+    if (role === 'creator') {
       return NextResponse.json(
         {
           success: false,
-          error: 'Creator Naina 850k CANNOT inherit — must connect own @naina_850k IG.',
+          error: 'Creators CANNOT inherit — must connect their own IG.',
         },
         { status: 403 }
       );

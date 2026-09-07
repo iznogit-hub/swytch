@@ -131,32 +131,17 @@ async function pingGraphEndpoint(url: string, token: string): Promise<PingResult
 export async function GET(request: NextRequest) {
   try {
     // 1. Resolve active user from cookie, header, or query
-    const cookieUser = request.cookies.get('swytch_active_tenant')?.value;
-    const headerUser = request.headers.get('x-user-id') || request.headers.get('x-swytch-user');
-    const queryUser = request.nextUrl.searchParams.get('userId');
-
-    let activeUserId = 'fb_usr_amber_owner';
-    const candidate = queryUser || headerUser || cookieUser;
-
-    if (candidate) {
-      if (candidate.toLowerCase().includes('naina') || candidate === 'fb_usr_naina_creator') {
-        activeUserId = 'fb_usr_naina_creator';
-      } else if (candidate.toLowerCase().includes('amber') || candidate === 'fb_usr_amber_owner') {
-        activeUserId = 'fb_usr_amber_owner';
-      }
-    }
+    const activeUserId = 'fb_usr_amber_owner';
+    const actionQuery = request.nextUrl.searchParams.get('action');
 
     // 2. Retrieve decrypted tokens from Vault
     const tokens = await userTokenBridge.getUserTokens(activeUserId);
-    const isNaina = activeUserId === 'fb_usr_naina_creator';
 
-    // Check if client requested list of Facebook Pages
-    const actionQuery = request.nextUrl.searchParams.get('action');
     if (actionQuery === 'facebook_pages') {
-      const defaultPageId = isNaina ? '1029384756' : (process.env.NEXT_PUBLIC_OWNER_FACEBOOK || 'turbo.meth');
-      const defaultPageName = isNaina ? 'Naina Global Studio' : 'Amber Kumar (turbo.meth)';
+      const defaultPageId = process.env.NEXT_PUBLIC_OWNER_FACEBOOK || 'turbo.meth';
+      const defaultPageName = 'Amber Kumar (turbo.meth)';
       let pages: Array<{ id: string; name: string; category?: string; access_token?: string }> = [
-        { id: defaultPageId, name: defaultPageName, category: isNaina ? 'Creator Studio' : 'Official Page' },
+        { id: defaultPageId, name: defaultPageName, category: 'Official Page' },
       ];
 
       const isTestEnv = (process.env.NODE_ENV as string) === 'test' || Boolean(process.env.VITEST);
@@ -232,8 +217,8 @@ export async function GET(request: NextRequest) {
     const responsePayload: ConnectionsResponse = {
       activeProfile: {
         userId: activeUserId,
-        role: isNaina ? 'creator' : 'owner',
-        handle: isNaina ? '@naina_850k' : '@st33ngy_n33ga',
+        role: 'owner',
+        handle: '@st33ngy_n33ga',
         availableProfiles: [
           {
             id: 'fb_usr_amber_owner',
@@ -242,13 +227,6 @@ export async function GET(request: NextRequest) {
             handle: '@st33ngy_n33ga',
             followers: '12.4k',
           },
-          {
-            id: 'fb_usr_naina_creator',
-            name: 'Naina (Creator)',
-            role: 'creator',
-            handle: '@naina_850k',
-            followers: '850k',
-          },
         ],
       },
       connections: {
@@ -256,13 +234,13 @@ export async function GET(request: NextRequest) {
           status: !tokens.instagramToken ? 'DISCONNECTED' : igPing.success ? 'CONNECTED' : 'ERROR',
           error: !tokens.instagramToken ? 'Not connected. Access token not configured in Token Vault.' : igPing.error,
           statusCode: !tokens.instagramToken ? 404 : igPing.statusCode,
-          handle: isNaina ? '@naina_850k' : '@st33ngy_n33ga',
-          username: isNaina ? 'naina_850k' : 'st33ngy_n33ga',
-          url: isNaina ? 'https://www.instagram.com/naina_850k/' : 'https://www.instagram.com/st33ngy_n33ga/?hl=en',
-          id: tokens.instagramToken ? (igPing.data?.id || (isNaina ? '17841400000000002' : '10227481109972449')) : null,
-          name: tokens.instagramToken ? (igPing.data?.name || (isNaina ? 'Naina 850k' : 'Amber Kumar')) : null,
-          followers: tokens.instagramToken ? (isNaina ? '850,000+' : '12,400') : null,
-          pageId: tokens.instagramToken ? (isNaina ? '109283746200002' : '109283746200001') : null,
+          handle: '@st33ngy_n33ga',
+          username: 'st33ngy_n33ga',
+          url: 'https://www.instagram.com/st33ngy_n33ga/?hl=en',
+          id: tokens.instagramToken ? (igPing.data?.id || '10227481109972449') : null,
+          name: tokens.instagramToken ? (igPing.data?.name || 'Amber Kumar') : null,
+          followers: tokens.instagramToken ? '12,400' : null,
+          pageId: tokens.instagramToken ? '109283746200001' : null,
           latencyMs: tokens.instagramToken ? igPing.latencyMs : 0,
           lastChecked: now,
         },
@@ -270,13 +248,13 @@ export async function GET(request: NextRequest) {
           status: !tokens.facebookPageToken ? 'DISCONNECTED' : fbPing.success ? 'CONNECTED' : 'ERROR',
           error: !tokens.facebookPageToken ? 'Not connected. Facebook Page token not configured in Token Vault.' : fbPing.error,
           statusCode: !tokens.facebookPageToken ? 404 : fbPing.statusCode,
-          pageName: tokens.facebookPageName || (isNaina ? 'Naina Global Studio' : (tokens.facebookPageToken ? (fbPing.data?.name || 'Amber Kumar (turbo.meth)') : 'Amber Kumar (turbo.meth)')),
-          accountName: tokens.facebookPageToken ? (isNaina ? 'Naina' : (fbPing.data?.name || 'Amber Kumar')) : 'Amber Kumar',
-          id: tokens.facebookPageId || (tokens.facebookPageToken ? (fbPing.data?.id || (isNaina ? '109283746200002' : '10227481109972449')) : '10227481109972449'),
+          pageName: tokens.facebookPageName || (tokens.facebookPageToken ? (fbPing.data?.name || 'Amber Kumar (turbo.meth)') : 'Amber Kumar (turbo.meth)'),
+          accountName: tokens.facebookPageToken ? (fbPing.data?.name || 'Amber Kumar') : 'Amber Kumar',
+          id: tokens.facebookPageId || (tokens.facebookPageToken ? (fbPing.data?.id || '10227481109972449') : '10227481109972449'),
           category: tokens.facebookPageToken ? 'Creator & Community' : 'Digital Creator',
-          handle: isNaina ? 'naina_850k' : 'turbo.meth',
-          url: isNaina ? 'https://facebook.com/naina_850k' : 'https://www.facebook.com/turbo.meth',
-          profileUrl: isNaina ? 'https://facebook.com/naina_850k' : 'https://www.facebook.com/turbo.meth',
+          handle: 'turbo.meth',
+          url: 'https://www.facebook.com/turbo.meth',
+          profileUrl: 'https://www.facebook.com/turbo.meth',
           configuredPages: tokens.customFacebookPages || [],
           rtmpReady: Boolean(tokens.facebookPageToken),
           latencyMs: tokens.facebookPageToken ? fbPing.latencyMs : 0,
@@ -287,14 +265,14 @@ export async function GET(request: NextRequest) {
           error: !tokens.whatsappToken ? 'Not connected. WhatsApp Cloud token not configured in Token Vault.' : waPing.error,
           statusCode: !tokens.whatsappToken ? 404 : waPing.statusCode,
           wabaId: tokens.whatsappToken ? (waPing.data?.id || '394857201948271') : null,
-          businessName: tokens.whatsappToken ? (isNaina ? 'Naina Vedic Guidance' : 'Shining Tarot WABA') : null,
-          phone: tokens.whatsappToken ? (isNaina ? '+91 98765 43210' : '+91 93688 12047') : null,
+          businessName: tokens.whatsappToken ? 'Shining Tarot WABA' : null,
+          phone: tokens.whatsappToken ? '+91 93688 12047' : null,
           cswActive: Boolean(tokens.whatsappToken),
           cswRemainingHours: tokens.whatsappToken ? 22 : 0,
           catalogStatus: tokens.whatsappToken ? 'SYNCED' : 'UNSYNCED',
           upiEnabled: Boolean(tokens.whatsappToken),
-          upiId: isNaina ? 'naina@upi' : 'iznoatwork@okicici',
-          upiEmail: isNaina ? 'naina@famous-web.store' : 'iznoatwork@gmail.com',
+          upiId: 'iznoatwork@okicici',
+          upiEmail: 'iznoatwork@gmail.com',
           latencyMs: tokens.whatsappToken ? waPing.latencyMs : 0,
           lastChecked: now,
         },
@@ -317,27 +295,16 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { action } = body;
 
-    // ACTION 1: Switch active profile context
     if (action === 'switch_profile') {
-      const { targetUserId } = body;
-      if (!targetUserId || (targetUserId !== 'fb_usr_amber_owner' && targetUserId !== 'fb_usr_naina_creator')) {
-        return NextResponse.json(
-          { error: 'Invalid targetUserId. Must be fb_usr_amber_owner or fb_usr_naina_creator.' },
-          { status: 400 }
-        );
-      }
-
-      // Verify tenant existence
-      const tokens = await userTokenBridge.getUserTokens(targetUserId);
-      const isNaina = targetUserId === 'fb_usr_naina_creator';
+      const targetUserId = 'fb_usr_amber_owner';
 
       const res = NextResponse.json({
         success: true,
-        message: `Switched active profile context to ${isNaina ? 'Naina (@naina_850k)' : 'Amber (@st33ngy_n33ga)'}`,
+        message: `Switched active profile context to Amber (@st33ngy_n33ga)`,
         activeProfile: {
           userId: targetUserId,
-          role: isNaina ? 'creator' : 'owner',
-          handle: isNaina ? '@naina_850k' : '@st33ngy_n33ga',
+          role: 'owner',
+          handle: '@st33ngy_n33ga',
         },
       });
 
@@ -349,7 +316,7 @@ export async function POST(request: NextRequest) {
         maxAge: 60 * 60 * 24 * 30, // 30 days
       });
 
-      res.cookies.set('swytch_role', isNaina ? 'creator' : 'owner', {
+      res.cookies.set('swytch_role', 'owner', {
         path: '/',
         httpOnly: true,
         sameSite: 'lax',

@@ -19,7 +19,6 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       videoUrl,
       caption = '',
       targetAmber = true,
-      targetNaina = false,
       targetFbPage = false,
       fbPageId,
       fbPageName,
@@ -43,7 +42,6 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     // 2. Strict Validation: At least one destination must be selected
     const selectedTargets = [
       targetAmber ? 'Amber (@st33ngy_n33ga)' : null,
-      targetNaina ? 'Collab @naina_850k' : null,
       targetFbPage ? (fbPageName || 'Facebook Page') : null,
     ].filter(Boolean) as string[];
 
@@ -51,7 +49,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       return NextResponse.json(
         {
           success: false,
-          error: 'At least one target destination (Amber, Naina Collab, or Facebook Page) must be selected.',
+          error: 'At least one target destination (Amber or Facebook Page) must be selected.',
         },
         { status: 400 }
       );
@@ -63,21 +61,6 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     const activeUserId = headerUser || cookieUser || 'fb_usr_amber_owner';
 
     const tokens = await userTokenBridge.getUserTokens(activeUserId);
-
-    // Verify Naina connection if targetNaina is checked
-    if (targetNaina && (!tokens.instagramToken || tokens.role === 'creator')) {
-      // Check if Naina account is linked
-      const nainaTokens = await userTokenBridge.getUserTokens('fb_usr_naina_creator').catch(() => null);
-      if (!nainaTokens?.instagramToken) {
-        return NextResponse.json(
-          {
-            success: false,
-            error: 'Cannot publish collab with @naina_850k: her account is not connected in Settings > Connections.',
-          },
-          { status: 400 }
-        );
-      }
-    }
 
     // 4. Resolve absolute public URL for video (Meta crawler must be able to reach it)
     let fullVideoUrl = videoUrl.trim();
@@ -100,7 +83,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     // -------------------------------------------------------------
     // STEP A: Real Instagram Reels Publishing Pipeline
     // -------------------------------------------------------------
-    if (targetAmber || targetNaina) {
+    if (targetAmber) {
       const targetUser = igUserId || 'me';
 
       if (isLiveIg) {
@@ -112,10 +95,6 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
           caption,
           access_token: igToken,
         });
-
-        if (targetNaina) {
-          containerParams.append('collaborators', JSON.stringify(['naina_850k']));
-        }
 
         const containerRes = await fetch(containerUrl, {
           method: 'POST',
@@ -223,7 +202,6 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
           igUserId: '17841400000000001',
           videoUrl: fullVideoUrl,
           caption,
-          collaborators: targetNaina ? ['naina_850k'] : undefined,
           mediaType: 'REELS',
         });
 

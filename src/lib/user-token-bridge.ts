@@ -88,17 +88,6 @@ function createInitialStore(): Record<string, UserTokenVaultRecord> {
         ],
         updatedAt: new Date().toISOString(),
       },
-      fb_usr_naina_creator: {
-        id: 'usr_naina_creator',
-        userId: 'usr_naina_creator',
-        firebaseUid: 'fb_usr_naina_creator',
-        role: 'creator',
-        tokenVault: amberVault,
-        tokens: amberVault,
-        facebookPageId: '10227481109972449',
-        facebookPageName: 'Amber Kumar (turbo.meth)',
-        updatedAt: new Date().toISOString(),
-      },
     };
   }
 
@@ -107,12 +96,6 @@ function createInitialStore(): Record<string, UserTokenVaultRecord> {
     instagram: encryptToken(liveToken.includes('mock') ? 'EAAB861417216100392_amber_ig_long_lived_token' : liveToken, CURRENT_KEY_VERSION),
     facebook: encryptToken(liveToken.includes('mock') ? 'EAAB861417216100392_amber_fb_page_token' : liveToken, CURRENT_KEY_VERSION),
     whatsapp: encryptToken(liveToken.includes('mock') ? 'EAAB861417216100392_amber_wa_token' : liveToken, CURRENT_KEY_VERSION),
-  };
-
-  const nainaTokens = {
-    instagram: encryptToken(isTest ? 'EAAB861417216100392_naina_ig_850k_token' : liveToken, CURRENT_KEY_VERSION),
-    facebook: encryptToken(isTest ? 'EAAB861417216100392_naina_fb_page_token' : liveToken, CURRENT_KEY_VERSION),
-    whatsapp: encryptToken(isTest ? 'EAAB861417216100392_naina_wa_token' : liveToken, CURRENT_KEY_VERSION),
   };
 
   return {
@@ -128,17 +111,6 @@ function createInitialStore(): Record<string, UserTokenVaultRecord> {
       customFacebookPages: [
         { id: '10227481109972449', name: 'Amber Kumar (turbo.meth)', category: 'Personal Profile / Creator Page' }
       ],
-      updatedAt: new Date().toISOString(),
-    },
-    fb_usr_naina_creator: {
-      id: 'usr_naina_creator',
-      userId: 'usr_naina_creator',
-      firebaseUid: 'fb_usr_naina_creator',
-      role: 'creator',
-      tokenVault: nainaTokens,
-      tokens: nainaTokens,
-      facebookPageId: isTest ? 'fb_page_naina_official' : '10227481109972449',
-      facebookPageName: isTest ? 'Naina Global Studio' : 'Amber Kumar (turbo.meth)',
       updatedAt: new Date().toISOString(),
     },
   };
@@ -356,14 +328,14 @@ export class UserTokenBridgeService {
    * Creator Naina 850k CANNOT inherit — must connect own @naina_850k IG.
    */
   async inheritOrgTokens(targetFirebaseUid: string, targetEmail: string, role: string = 'owner') {
-    if (role === 'creator' || targetEmail.toLowerCase().includes('naina')) {
+    if (role === 'creator') {
       await firestoreLogs.logTokenVault({
         action: 'org_inherit',
         keyVersion: CURRENT_KEY_VERSION,
         success: false,
-        error: 'Creator Naina 850k CANNOT inherit organization tokens — must connect own @naina_850k IG.',
+        error: 'Creator CANNOT inherit organization tokens.',
       });
-      throw new Error('Creator Naina 850k CANNOT inherit organization tokens — must connect own @naina_850k IG.');
+      throw new Error('Creator CANNOT inherit organization tokens.');
     }
 
     const amberRecord = PRISMA_TOKENS_STORE['fb_usr_amber_owner'];

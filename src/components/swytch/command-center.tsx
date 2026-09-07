@@ -98,7 +98,6 @@ export function CommandCenter() {
 
   // Step 1 Selection Chips
   const [postAmber, setPostAmber] = useState(true);
-  const postNaina = false;
   const [isCollab, setIsCollab] = useState(false);
   const [tagProduct, setTagProduct] = useState(true);
   const [postAsStory, setPostAsStory] = useState(true);

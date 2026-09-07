@@ -68,11 +68,7 @@ export default function LoginPage() {
         id: 'quick-auth',
         description: 'Redirecting to your workspace...',
       });
-      if (email.includes('naina')) {
-        router.push('/?mode=easy');
-      } else {
-        router.push('/');
-      }
+      router.push('/');
     } catch (err: any) {
       toast.error('Auth failed', { id: 'quick-auth', description: err.message });
     }
@@ -119,13 +115,7 @@ export default function LoginPage() {
           </div>
 
           {/* Quick Feature Grid */}
-          <div className="grid grid-cols-3 gap-2 py-1">
-            <div className="p-2.5 rounded-xl bg-zinc-900/60 border border-zinc-800 text-center space-y-0.5">
-              <span className="text-[10px] font-mono font-bold text-pink-400 flex items-center justify-center gap-1">
-                <Instagram size={11} /> 850k Collab
-              </span>
-              <p className="text-[9px] text-zinc-400 font-mono">Amber &times; Naina</p>
-            </div>
+          <div className="grid grid-cols-2 gap-2 py-1">
             <div className="p-2.5 rounded-xl bg-zinc-900/60 border border-zinc-800 text-center space-y-0.5">
               <span className="text-[10px] font-mono font-bold text-violet-400 flex items-center justify-center gap-1">
                 <Sparkles size={11} /> Meta AI

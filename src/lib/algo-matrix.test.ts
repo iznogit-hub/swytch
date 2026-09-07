@@ -152,18 +152,18 @@ describe('Tri-Platform Algorithmic Intelligence Engine & Aggregator Suite', () =
       expect(json.rawUsageStats.activeProfile.userId).toBe('fb_usr_amber_owner');
     });
 
-    it('switches profile context to Naina when specified in headers or cookies', async () => {
+    it('switches profile context to amber when specified in headers or cookies', async () => {
       const req = new NextRequest('https://loyalties.space/api/analytics/algo-matrix', {
         method: 'GET',
-        headers: { 'x-user-id': 'fb_usr_naina_creator' },
+        headers: { 'x-user-id': 'fb_usr_amber_creator' },
       });
 
       const res = await GET(req);
       expect(res.status).toBe(200);
 
       const json = await res.json();
-      expect(json.rawUsageStats.activeProfile.userId).toBe('fb_usr_naina_creator');
-      expect(json.rawUsageStats.activeProfile.handle).toBe('@naina_850k');
+      expect(json.rawUsageStats.activeProfile.userId).toBe('fb_usr_amber_creator');
+      expect(json.rawUsageStats.activeProfile.handle).toBe('@amber_850k');
     });
   });
 });

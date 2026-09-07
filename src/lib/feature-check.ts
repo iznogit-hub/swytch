@@ -19,7 +19,7 @@ import { webhookFortress } from './webhook-fortress';
 import { knowledgeBase } from './knowledge-base';
 import { encryptToken, decryptToken, rotateTokenKey, CURRENT_KEY_VERSION, createEncryptedTokenBackup } from './crypto';
 import { checkRateLimit, canSendAutoDM, recordDMSent, isSpamComment, evaluateCommentModeration } from './legal-guard';
-import { firebaseAuth, AMBER_OWNER_PROFILE, NAINA_CREATOR_PROFILE, SwytchRole } from './firebase-auth';
+import { firebaseAuth, AMBER_OWNER_PROFILE, SwytchRole } from './firebase-auth';
 import { firestoreLogs } from './firestore-logs';
 import { userTokenBridge } from './user-token-bridge';
 
@@ -56,7 +56,7 @@ export const FEATURE_CHECKLIST: FeatureCheckItem[] = [
           igUserId: '17841400000000001',
           videoUrl: 'https://cdn.loyalties.space/test-reel.mp4',
           caption: 'Automated check test post #swytch',
-          collaborators: ['naina_850k'],
+          collaborators: [],
           mediaType: 'REELS',
         });
         if (res.success && res.creationId && res.mediaId) {
@@ -362,12 +362,12 @@ export const FEATURE_CHECKLIST: FeatureCheckItem[] = [
     route: '/publishing',
     batch: 'Core (1-17)',
     group: 'GROUP D: CORE OS',
-    description: 'Manage 2 Tester profiles (Amber Owner + Naina 850k) with collaborative cross-posting.',
+    description: 'Manage 1 Tester profile (Amber Owner) with collaborative cross-posting.',
     status: 'PASS',
     check: async () => {
       try {
         const accounts = await metaGraph.getConnectedAccounts();
-        if (accounts.length === 2) return { pass: true, details: `2 Tester Accounts Connected: Amber & Naina 850k.` };
+        if (accounts.length === 1) return { pass: true, details: `1 Tester Account Connected: Amber.` };
         return { pass: false, details: 'Accounts missing' };
       } catch (err: any) {
         return { pass: false, details: 'Account error', error: err.message };

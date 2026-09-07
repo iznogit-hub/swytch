@@ -29,16 +29,7 @@ export function proxy(request: NextRequest) {
     role = 'owner';
   }
 
-  // 3. Creator Role Restriction (Locked to / and /ugc)
-  if (role === 'creator') {
-    if (pathname !== '/' && !pathname.startsWith('/ugc')) {
-      const url = request.nextUrl.clone();
-      url.pathname = '/';
-      url.searchParams.set('mode', 'easy');
-      url.searchParams.set('restricted', 'creator_lock');
-      return NextResponse.redirect(url);
-    }
-  }
+
 
   // 4. Viewer Role Restriction (Only /analytics allowed)
   if (role === 'viewer') {

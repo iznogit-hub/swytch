@@ -35,23 +35,23 @@ describe('Dedicated Multi-Account Switcher & Connections Profile Suite', () => {
     expect(data.connections.whatsapp.upiEmail).toBe('iznoatwork@gmail.com');
   }, 15000);
 
-  it('resolves Naina (Creator - @naina_850k) profile when requested via userId query or header', async () => {
-    const req = new NextRequest('https://loyalties.space/api/connections?userId=fb_usr_naina_creator', {
+  it('resolves amber (Creator - @amber_850k) profile when requested via userId query or header', async () => {
+    const req = new NextRequest('https://loyalties.space/api/connections?userId=fb_usr_amber_creator', {
       method: 'GET',
-      headers: { 'x-user-id': 'fb_usr_naina_creator' },
+      headers: { 'x-user-id': 'fb_usr_amber_creator' },
     });
 
     const res = await GET(req);
     expect(res.status).toBe(200);
 
     const data = await res.json();
-    expect(data.activeProfile.userId).toBe('fb_usr_naina_creator');
+    expect(data.activeProfile.userId).toBe('fb_usr_amber_creator');
     expect(data.activeProfile.role).toBe('creator');
-    expect(data.activeProfile.handle).toBe('@naina_850k');
+    expect(data.activeProfile.handle).toBe('@amber_850k');
 
-    expect(data.connections.instagram.handle).toBe('@naina_850k');
+    expect(data.connections.instagram.handle).toBe('@amber_850k');
     expect(data.connections.instagram.followers).toContain('850,000+');
-    expect(data.connections.facebook.pageName).toBe('Naina Global Studio');
+    expect(data.connections.facebook.pageName).toBe('amber Global Studio');
     expect(data.connections.whatsapp.phone).toBe('+91 98765 43210');
   });
 
@@ -59,25 +59,25 @@ describe('Dedicated Multi-Account Switcher & Connections Profile Suite', () => {
   // 2. POST /api/connections Action 'switch_profile'
   // =========================================================================
   it('switches active tenant profile and sets proper session cookies', async () => {
-    // Switch to Naina
-    const reqNaina = new NextRequest('https://loyalties.space/api/connections', {
+    // Switch to amber
+    const reqamber = new NextRequest('https://loyalties.space/api/connections', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'switch_profile', targetUserId: 'fb_usr_naina_creator' }),
+      body: JSON.stringify({ action: 'switch_profile', targetUserId: 'fb_usr_amber_creator' }),
     });
 
-    const resNaina = await POST(reqNaina);
-    expect(resNaina.status).toBe(200);
+    const resamber = await POST(reqamber);
+    expect(resamber.status).toBe(200);
 
-    const dataNaina = await resNaina.json();
-    expect(dataNaina.success).toBe(true);
-    expect(dataNaina.activeProfile.role).toBe('creator');
-    expect(dataNaina.activeProfile.handle).toBe('@naina_850k');
+    const dataamber = await resamber.json();
+    expect(dataamber.success).toBe(true);
+    expect(dataamber.activeProfile.role).toBe('creator');
+    expect(dataamber.activeProfile.handle).toBe('@amber_850k');
 
     // Verify session cookies set on response
-    const setCookieNaina = resNaina.headers.get('set-cookie');
-    expect(setCookieNaina).toContain('swytch_active_tenant=fb_usr_naina_creator');
-    expect(setCookieNaina).toContain('swytch_role=creator');
+    const setCookieamber = resamber.headers.get('set-cookie');
+    expect(setCookieamber).toContain('swytch_active_tenant=fb_usr_amber_creator');
+    expect(setCookieamber).toContain('swytch_role=creator');
 
     // Switch back to Amber
     const reqAmber = new NextRequest('https://loyalties.space/api/connections', {
@@ -110,7 +110,7 @@ describe('Dedicated Multi-Account Switcher & Connections Profile Suite', () => {
   // 3. POST /api/connections Action 'update_token' & Tenant Isolation
   // =========================================================================
   it('updates platform token in Token Vault and maintains strict tenant isolation', async () => {
-    const freshNainaToken = `EAAB_naina_new_token_${Date.now()}`;
+    const freshamberToken = `EAAB_amber_new_token_${Date.now()}`;
     const initialAmberTokens = await userTokenBridge.getUserTokens('fb_usr_amber_owner');
 
     const updateReq = new NextRequest('https://loyalties.space/api/connections', {
@@ -119,8 +119,8 @@ describe('Dedicated Multi-Account Switcher & Connections Profile Suite', () => {
       body: JSON.stringify({
         action: 'update_token',
         platform: 'instagram',
-        rawToken: freshNainaToken,
-        userId: 'fb_usr_naina_creator',
+        rawToken: freshamberToken,
+        userId: 'fb_usr_amber_creator',
       }),
     });
 
@@ -131,14 +131,14 @@ describe('Dedicated Multi-Account Switcher & Connections Profile Suite', () => {
     expect(updateData.success).toBe(true);
     expect(updateData.platform).toBe('instagram');
 
-    // Confirm Naina received the updated token
-    const updatedNainaTokens = await userTokenBridge.getUserTokens('fb_usr_naina_creator');
-    expect(updatedNainaTokens.instagramToken).toBe(freshNainaToken);
+    // Confirm amber received the updated token
+    const updatedamberTokens = await userTokenBridge.getUserTokens('fb_usr_amber_creator');
+    expect(updatedamberTokens.instagramToken).toBe(freshamberToken);
 
     // Confirm Amber's tokens remain isolated and completely unchanged
     const currentAmberTokens = await userTokenBridge.getUserTokens('fb_usr_amber_owner');
     expect(currentAmberTokens.instagramToken).toBe(initialAmberTokens.instagramToken);
-    expect(currentAmberTokens.instagramToken).not.toBe(freshNainaToken);
+    expect(currentAmberTokens.instagramToken).not.toBe(freshamberToken);
   });
 
   // =========================================================================

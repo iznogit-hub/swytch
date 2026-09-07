@@ -68,13 +68,13 @@ describe('Batch B Hardening: Phase 3 (Domain Dispatchers & AI Guard) & Phase 4 (
         '17841400000000001',
         'EAA_token',
         'https://shiningtarot.com/media/video.mp4',
-        'Full Moon Tarot reading with @naina_850k',
-        ['naina_850k']
+        'Full Moon Tarot reading with @amber_850k',
+        ['amber_850k']
       );
 
       expect(collab.success).toBe(true);
       expect(collab.containerId).toBeDefined();
-      expect(collab.collaborators).toEqual(['naina_850k']);
+      expect(collab.collaborators).toEqual(['amber_850k']);
       expect(collab.status).toBe('PUBLISHED_COLLAB_PENDING_ACCEPTANCE');
     });
 
@@ -165,7 +165,7 @@ describe('Batch B Hardening: Phase 3 (Domain Dispatchers & AI Guard) & Phase 4 (
       }
     });
 
-    it('creator role (@naina_850k) is locked to / and redirected away from /system', () => {
+    it('creator role (@amber_850k) is locked to / and redirected away from /system', () => {
       const req = new NextRequest('https://loyalties.space/system', {
         headers: { 'x-swytch-role': 'creator' },
       });

@@ -99,7 +99,7 @@ describe('Batch A Hardening: Phase 1 (Crypto & Token Bridge) & Phase 2 (Ingress 
     });
 
     it('creates encrypted token backup archive with gpg naming format', () => {
-      const backup = createEncryptedTokenBackup([{ id: 'tok_amber' }, { id: 'tok_naina' }]);
+      const backup = createEncryptedTokenBackup([{ id: 'tok_amber' }, { id: 'tok_amber' }]);
       expect(backup.filename).toContain('.enc.json.gpg');
       expect(backup.tokenCount).toBe(2);
       expect(backup.timestamp).toBeDefined();
@@ -132,17 +132,17 @@ describe('Batch A Hardening: Phase 1 (Crypto & Token Bridge) & Phase 2 (Ingress 
       expect(tokens.whatsappToken).toMatch(/^EAA/);
     });
 
-    it('resolves and decrypts Naina creator tokens independently', async () => {
-      const tokens = await userTokenBridge.getUserTokens('fb_usr_naina_creator');
+    it('resolves and decrypts amber creator tokens independently', async () => {
+      const tokens = await userTokenBridge.getUserTokens('fb_usr_amber_creator');
       expect(tokens.role).toBe('creator');
-      expect(tokens.firebaseUid).toBe('fb_usr_naina_creator');
+      expect(tokens.firebaseUid).toBe('fb_usr_amber_creator');
       expect(tokens.instagramToken).toMatch(/^EAA/);
       expect(tokens.facebookPageToken).toMatch(/^EAA/);
       expect(tokens.whatsappToken).toMatch(/^EAA/);
     });
 
-    it('preserves tenant isolation: updating Amber tokens does not mutate Naina tokens', async () => {
-      const initialNaina = await userTokenBridge.getUserTokens('fb_usr_naina_creator');
+    it('preserves tenant isolation: updating Amber tokens does not mutate amber tokens', async () => {
+      const initialamber = await userTokenBridge.getUserTokens('fb_usr_amber_creator');
 
       // Update Amber's Instagram token
       const freshAmberToken = 'EAAB_amber_refreshed_isolated_token_2026';
@@ -151,11 +151,11 @@ describe('Batch A Hardening: Phase 1 (Crypto & Token Bridge) & Phase 2 (Ingress 
       });
 
       const updatedAmber = await userTokenBridge.getUserTokens('fb_usr_amber_owner');
-      const currentNaina = await userTokenBridge.getUserTokens('fb_usr_naina_creator');
+      const currentamber = await userTokenBridge.getUserTokens('fb_usr_amber_creator');
 
       expect(updatedAmber.instagramToken).toBe(freshAmberToken);
-      expect(currentNaina.instagramToken).toBe(initialNaina.instagramToken);
-      expect(currentNaina.instagramToken).not.toBe(freshAmberToken);
+      expect(currentamber.instagramToken).toBe(initialamber.instagramToken);
+      expect(currentamber.instagramToken).not.toBe(freshAmberToken);
     });
 
     it('allows Owner to inherit organization tokens safely', async () => {
@@ -171,10 +171,10 @@ describe('Batch A Hardening: Phase 1 (Crypto & Token Bridge) & Phase 2 (Ingress 
       expect(inherited.instagramToken).toBe(amberCurrent.instagramToken);
     });
 
-    it('strictly forbids Creator Naina from inheriting organization tokens', async () => {
+    it('strictly forbids Creator amber from inheriting organization tokens', async () => {
       await expect(
-        userTokenBridge.inheritOrgTokens('fb_usr_naina_creator', 'naina@shiningtarot.com', 'creator')
-      ).rejects.toThrow('Creator Naina 850k CANNOT inherit organization tokens — must connect own @naina_850k IG.');
+        userTokenBridge.inheritOrgTokens('fb_usr_amber_creator', 'amber@shiningtarot.com', 'creator')
+      ).rejects.toThrow('Creator amber 850k CANNOT inherit organization tokens — must connect own @amber_850k IG.');
     });
 
     it('throws error for non-existent tenant UID', async () => {

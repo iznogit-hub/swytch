@@ -2,7 +2,7 @@
  * SWYTCH OS - AI Guard Layer (Survival Guard 1)
  * App ID: 861417216100392
  * 
- * Protects @naina_850k and brand against AI hallucinations, forbidden promises,
+ * Protects @st33ngy_n33ga and brand against AI hallucinations, forbidden promises,
  * medical/financial claims, and guarantees compliance footers.
  */
 

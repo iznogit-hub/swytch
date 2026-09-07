@@ -142,7 +142,7 @@ describe('Live Media Upload & Meta Graph Publishing Suite', () => {
           videoUrl: 'https://shiningtarot.com/media/reel.mp4',
           caption: 'No target selected',
           targetAmber: false,
-          targetNaina: false,
+          targetamber: false,
           targetFbPage: false,
         }),
       });
@@ -164,7 +164,7 @@ describe('Live Media Upload & Meta Graph Publishing Suite', () => {
           videoUrl: '/uploads/reels/test_reel.mp4',
           caption: testCaption,
           targetAmber: true,
-          targetNaina: false,
+          targetamber: false,
           targetFbPage: false,
           productTag: '78-Card Luxury Tarot Deck',
         }),

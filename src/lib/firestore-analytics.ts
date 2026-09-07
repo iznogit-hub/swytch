@@ -54,7 +54,7 @@ export const STORE_ANALYTICS_DAILY: DailyAnalyticsSnapshot[] = [
       deliveredRatio: '98.4%',
       freeConversationsRemaining: 1000,
     },
-    aiDailyBrief: 'Reels saves spiked +28% following Ashwini Nakshatra co-author post with @naina_850k.',
+    aiDailyBrief: 'Reels saves spiked +28% following Ashwini Nakshatra post.',
     timestamp: new Date().toISOString(),
   },
 ];

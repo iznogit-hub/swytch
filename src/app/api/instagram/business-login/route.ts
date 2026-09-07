@@ -77,9 +77,9 @@ export async function POST(request: NextRequest) {
   const { authCode } = body;
 
   const log = await firestoreLogs.logBusinessLogin({
-    ig_user_id: '17841400000000002',
-    username: 'naina_850k',
-    account_type: 'CREATOR',
+    ig_user_id: '10227481109972449',
+    username: 'st33ngy_n33ga',
+    account_type: 'BUSINESS',
     media_count: 852,
     login_method: 'INSTAGRAM_BUSINESS_LOGIN',
   });

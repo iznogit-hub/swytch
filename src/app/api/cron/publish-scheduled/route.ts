@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
       igUserId: '17841400000000001',
       videoUrl: 'https://cdn.loyalties.space/reels/demo-reel-01.mp4',
       caption: 'Unlocking 10x organic distribution with SWYTCH OS #creator #growth',
-      collaborators: ['naina_850k'],
+      collaborators: [],
       mediaType: 'REELS' as const,
       scheduledPublishTime: now,
     };
@@ -43,7 +43,7 @@ export async function GET(request: NextRequest) {
     // Record successful publication to Firestore logs_publishing
     await firestoreLogs.logPublishing({
       mediaId: publishResult.mediaId || `media_${Date.now()}`,
-      destinations: ['@st33ngy_n33ga', 'Collab @naina_850k'],
+      destinations: ['@st33ngy_n33ga'],
       caption: scheduledItem.caption,
       productTag: '78-Card Tarot Deck',
       status: 'PUBLISHED',
@@ -56,7 +56,7 @@ export async function GET(request: NextRequest) {
       publishedCount: 1,
       items: [
         {
-          target: '@st33ngy_n33ga + Collab @naina_850k',
+          target: '@st33ngy_n33ga',
           mediaId: publishResult.mediaId,
           status: 'PUBLISHED',
         },

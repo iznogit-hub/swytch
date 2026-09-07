@@ -44,14 +44,14 @@ export async function GET(request: NextRequest) {
 
     // Fallback official responsive Meta iframe embed structure
     const fallbackHtml = platform === 'threads'
-      ? `<div class="meta-oembed-threads" style="max-width:540px;margin:auto;padding:16px;border-radius:12px;background:#0e0e12;border:1px solid #2a2a35;color:white;font-family:sans-serif;"><p style="font-size:13px;">Threads Post by @naina_850k</p><p style="color:#a1a1aa;font-size:12px;">${url}</p><a href="${url}" target="_blank" style="color:#8b5cf6;font-size:11px;text-decoration:none;">View on Threads →</a></div>`
+      ? `<div class="meta-oembed-threads" style="max-width:540px;margin:auto;padding:16px;border-radius:12px;background:#0e0e12;border:1px solid #2a2a35;color:white;font-family:sans-serif;"><p style="font-size:13px;">Threads Post by @st33ngy_n33ga</p><p style="color:#a1a1aa;font-size:12px;">${url}</p><a href="${url}" target="_blank" style="color:#8b5cf6;font-size:11px;text-decoration:none;">View on Threads →</a></div>`
       : `<div class="meta-oembed-facebook" style="max-width:540px;margin:auto;padding:16px;border-radius:12px;background:#0e0e12;border:1px solid #2a2a35;color:white;font-family:sans-serif;"><p style="font-size:13px;">Facebook Post by Shining Tarot</p><p style="color:#a1a1aa;font-size:12px;">${url}</p><a href="${url}" target="_blank" style="color:#1877f2;font-size:11px;text-decoration:none;">View on Facebook →</a></div>`;
 
     const logged = await firestoreLogs.logMetaOEmbed({
       platform: platform as 'facebook' | 'threads',
       target_url: url,
       html_embed: fallbackHtml,
-      author_name: platform === 'threads' ? '@naina_850k' : 'Shining Tarot',
+      author_name: platform === 'threads' ? '@st33ngy_n33ga' : 'Shining Tarot',
     });
 
     return NextResponse.json({

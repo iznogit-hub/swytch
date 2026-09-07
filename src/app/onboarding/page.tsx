@@ -35,7 +35,7 @@ import {
   CheckCircle,
 } from 'lucide-react';
 import { SWYTCHHeader } from '@/components/swytch/header';
-import { firebaseAuth, AMBER_OWNER_PROFILE, NAINA_CREATOR_PROFILE, SwytchRole, TeamMemberData } from '@/lib/firebase-auth';
+import { firebaseAuth, AMBER_OWNER_PROFILE, SwytchRole, TeamMemberData } from '@/lib/firebase-auth';
 import { firestoreLogs } from '@/lib/firestore-logs';
 import { metaGraph } from '@/lib/meta-graph';
 import { aiGuard } from '@/lib/ai-guard';
@@ -163,7 +163,7 @@ function OnboardingContent() {
   };
 
   // Step 0: Firebase Auth Handler
-  const handleStep0Auth = async (mode: 'google' | 'magic' | 'preset_amber' | 'preset_naina') => {
+  const handleStep0Auth = async (mode: 'google' | 'magic' | 'preset_amber') => {
     setIsLinkingUid(true);
     await new Promise((r) => setTimeout(r, 600));
 
@@ -173,15 +173,6 @@ function OnboardingContent() {
     if (mode === 'preset_amber') {
       email = 'iznoatwork@gmail.com';
       role = 'owner';
-    } else if (mode === 'preset_naina') {
-      email = inviteEmail.trim().toLowerCase();
-      role = 'creator';
-      if (!email) {
-        setIsLinkingUid(false);
-        setCurrentRole('creator');
-        setSelectedRolePreview('creator');
-        return;
-      }
     } else if (!email) {
       email = 'new_team_member@shiningtarot.com';
     }
@@ -517,12 +508,6 @@ function OnboardingContent() {
                       className="px-3 py-1.5 rounded-xl bg-violet-950/60 hover:bg-violet-900/80 border border-violet-500/40 text-violet-300 text-xs font-bold transition flex items-center gap-1.5"
                     >
                       <User className="h-3 w-3" /> Amber (iznoatwork@gmail.com)
-                    </button>
-                    <button
-                      onClick={() => handleStep0Auth('preset_naina')}
-                      className="px-3 py-1.5 rounded-xl bg-pink-950/60 hover:bg-pink-900/80 border border-pink-500/40 text-pink-300 text-xs font-bold transition flex items-center gap-1.5"
-                    >
-                      <Instagram className="h-3 w-3" /> Naina (Add Creator Account)
                     </button>
                   </div>
                 </div>

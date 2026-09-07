@@ -138,11 +138,11 @@ describe('SWYTCH OS 90-Feature Master Team Ready Suite', () => {
         expect(check.allowed).toBe(true);
       });
 
-      it('authenticates Naina with role "creator" and locks to Easy Mode', async () => {
-        const naina = await firebaseAuth.signInWithInstagram('oauth_token_naina_850k');
-        expect(naina.role).toBe('creator');
-        expect(naina.uid).toBe('fb_usr_naina_creator');
-        const check = firebaseAuth.canAccessRoute('/system', naina.role);
+      it('authenticates amber with role "creator" and locks to Easy Mode', async () => {
+        const amber = await firebaseAuth.signInWithInstagram('oauth_token_amber_850k');
+        expect(amber.role).toBe('creator');
+        expect(amber.uid).toBe('fb_usr_amber_creator');
+        const check = firebaseAuth.canAccessRoute('/system', amber.role);
         expect(check.allowed).toBe(false);
         expect(check.redirectUrl).toContain('creator_lock');
       });
@@ -257,8 +257,8 @@ describe('SWYTCH OS 90-Feature Master Team Ready Suite', () => {
         expect(tokens.whatsappToken).toMatch(/^EAA/);
       });
 
-      it('resolves and decrypts Meta tokens for authenticated Naina creator', async () => {
-        const tokens = await userTokenBridge.getUserTokens('fb_usr_naina_creator');
+      it('resolves and decrypts Meta tokens for authenticated amber creator', async () => {
+        const tokens = await userTokenBridge.getUserTokens('fb_usr_amber_creator');
         expect(tokens.role).toBe('creator');
         expect(tokens.instagramToken).toMatch(/^EAA/);
       });
@@ -278,10 +278,10 @@ describe('SWYTCH OS 90-Feature Master Team Ready Suite', () => {
         expect(orgInheritLog?.success).toBe(true);
       });
 
-      it('strictly prevents creator Naina 850k from inheriting organization tokens', async () => {
+      it('strictly prevents creator amber 850k from inheriting organization tokens', async () => {
         await expect(
-          userTokenBridge.inheritOrgTokens('fb_usr_naina_creator', 'naina@famous-web.store', 'creator')
-        ).rejects.toThrow(/Creator Naina 850k CANNOT inherit/);
+          userTokenBridge.inheritOrgTokens('fb_usr_amber_creator', 'amber@famous-web.store', 'creator')
+        ).rejects.toThrow(/Creator amber 850k CANNOT inherit/);
       });
     });
   });

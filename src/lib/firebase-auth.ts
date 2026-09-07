@@ -55,16 +55,6 @@ export const AMBER_OWNER_PROFILE: SwytchUser = {
   instagramUsername: 'st33ngy_n33ga',
 };
 
-export const NAINA_CREATOR_PROFILE: SwytchUser = {
-  uid: 'fb_usr_naina_creator',
-  email: 'creator@swytch.space',
-  displayName: 'Amber Kumar (Creator)',
-  role: 'creator',
-  orgId: 'shining-tarot',
-  photoURL: 'https://platform-lookaside.fbsbx.com/platform/profilepic/?asid=10227481109972449&height=50&width=50&ext=1791323507&hash=AftWtnv-qtb12YRoZNWv0Ohh',
-  instagramUserId: '10227481109972449',
-  instagramUsername: 'st33ngy_n33ga',
-};
 
 // Seed Team Members Store
 const STORE_MEMBERS: TeamMemberData[] = [
@@ -78,15 +68,6 @@ const STORE_MEMBERS: TeamMemberData[] = [
     instagramUserId: '17841400000000001',
     status: 'active',
     joinedAt: '2026-08-01T10:00:00.000Z',
-  },
-  {
-    id: 'mem_naina_creator',
-    organizationId: 'shining-tarot',
-    firebaseUid: 'fb_usr_naina_creator',
-    email: '', // Empty: Naina will add her own email & accounts using onboarding
-    role: 'creator',
-    status: 'invited',
-    inviteCode: 'inv_naina_creator',
   },
 ];
 
@@ -111,8 +92,6 @@ export class FirebaseAuthService {
         orgId: existingMember.organizationId,
         instagramUserId: existingMember.instagramUserId,
       };
-    } else if (normalizedEmail.includes('naina')) {
-      currentActiveUser = NAINA_CREATOR_PROFILE;
     } else {
       currentActiveUser = AMBER_OWNER_PROFILE;
     }
@@ -121,10 +100,10 @@ export class FirebaseAuthService {
   }
 
   /**
-   * Naina Instagram OAuth -> Firebase Custom Token Authentication
+   * Instagram OAuth -> Firebase Custom Token Authentication
    */
   async signInWithInstagram(_igOAuthCode: string): Promise<SwytchUser> {
-    currentActiveUser = NAINA_CREATOR_PROFILE;
+    currentActiveUser = AMBER_OWNER_PROFILE;
     this.notifySubscribers();
     return currentActiveUser;
   }
@@ -318,7 +297,7 @@ export class FirebaseAuthService {
    * Enforce Route Permissions Based on Role
    * - owner: full access (/system, /billing, /team, /settings, publish, delete)
    * - admin: can access /publishing, /engagement, /analytics, /live, /events, /whatsapp, but NOT /system, /billing, /team
-   * - creator: Easy Mode only like Naina — / only, 2-step publish, cannot access /system, /billing, /team, /settings
+   * - creator: Easy Mode only — / only, 2-step publish, cannot access /system, /billing, /team, /settings
    * - moderator: /engagement only + /system/logs read, can approve AI queue, reply DMs, hide spam
    * - viewer: /analytics only read
    */
