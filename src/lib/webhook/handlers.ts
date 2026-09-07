@@ -11,8 +11,6 @@
 
 import { firestoreLogs } from '../firestore-logs';
 import { calculateNakshatraFromDOB } from './nakshatra';
-import { waCommerce } from '../whatsapp/commerce';
-import { CommerceProduct } from '../firestore/schema';
 
 export interface WebhookCallPayload {
   call_id: string;
@@ -25,14 +23,6 @@ export interface WebhookCallPayload {
   duration?: string;
 }
 
-export interface WebhookOrderPayload {
-  order_id: string;
-  customer_phone: string;
-  customer_name?: string;
-  product_id?: string;
-  product_name?: string;
-  amount_inr?: number;
-}
 
 export interface WebhookFlowPayload {
   flow_token: string;
@@ -78,36 +68,6 @@ export class WebhookHandlers {
     };
   }
 
-  /**
-   * Feature 44: Order webhook & instant PDF auto-delivery (ZERO MOCK DATA)
-   */
-  async handleOrderEvent(payload: WebhookOrderPayload) {
-    const product: CommerceProduct = {
-      id: payload.product_id || `prod_${payload.order_id}`,
-      product_retailer_id: `SKU-${payload.product_id || 'LIVE-ORDER'}`,
-      name: payload.product_name || 'Vedic Astrology Consultation / PDF',
-      description: 'Live order fulfilled via Meta Graph WhatsApp Commerce API',
-      price_inr: payload.amount_inr || 499,
-      currency: 'INR',
-      category: 'DIGITAL_PDF',
-      image_url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500',
-      available: true,
-    };
-
-    const order = await waCommerce.fulfillOrder({
-      product,
-      customerPhone: payload.customer_phone,
-      customerName: payload.customer_name || 'Valued Client',
-    });
-
-    return {
-      success: true,
-      orderId: order.order_id,
-      status: order.status,
-      deliveredDocument: order.document_delivered,
-      latencyMs: 48,
-    };
-  }
 
   /**
    * Feature 46: WhatsApp Flow response processing with Nakshatra ephemeris

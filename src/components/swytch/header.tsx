@@ -150,23 +150,7 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
             />
           </Link>
 
-          {/* 3. WHATSAPP PILLAR */}
-          <Link
-            href="/whatsapp"
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition ${
-              pathname.startsWith('/whatsapp')
-                ? 'bg-pink-500/15 text-pink-300 border border-pink-500/30 shadow-[0_0_12px_rgba(236,72,153,0.2)]'
-                : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/60'
-            }`}
-          >
-            <Phone className="h-3.5 w-3.5 text-emerald-400" />
-            <span>WhatsApp</span>
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                connections?.whatsapp?.status === 'CONNECTED' ? 'bg-emerald-400 animate-pulse' : 'bg-zinc-600'
-              }`}
-            />
-          </Link>
+
 
           {/* Core Social Pillars Separator */}
           <div className="h-4 w-px bg-zinc-800 mx-1" />
@@ -210,18 +194,7 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
             <span>Launch Review</span>
           </Link>
 
-          {/* First Campaign Ever */}
-          <Link
-            href="/campaigns/first-campaign"
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition ${
-              pathname === '/campaigns/first-campaign'
-                ? 'bg-pink-500/15 text-pink-300 border border-pink-500/30 shadow-[0_0_12px_rgba(236,72,153,0.2)]'
-                : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/60'
-            }`}
-          >
-            <Rocket className="h-3.5 w-3.5 text-pink-400" />
-            <span>First Campaign</span>
-          </Link>
+
 
           {/* Pipeline Mega-Menu Toggle */}
           <div className="relative">
@@ -372,17 +345,7 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
                       <p className="text-[10px] text-zinc-500">5-Check Review</p>
                     </div>
                   </Link>
-                  <Link
-                    href="/campaigns/first-campaign"
-                    onClick={() => setPipelineOpen(false)}
-                    className="flex items-center gap-2 p-2 rounded-xl text-zinc-300 hover:bg-zinc-800/60 hover:text-white transition text-xs"
-                  >
-                    <Rocket className="h-4 w-4 text-pink-400" />
-                    <div>
-                      <p className="font-semibold leading-tight">First Campaign</p>
-                      <p className="text-[10px] text-zinc-500">100% Live Launch</p>
-                    </div>
-                  </Link>
+
                   <Link
                     href="/settings/brands"
                     onClick={() => setPipelineOpen(false)}

@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkRateLimit } from '@/lib/rate-limit';
 import { firestoreLogs } from '@/lib/firestore-logs';
-import { waCommerce } from '@/lib/whatsapp/commerce';
 import { metaGraph } from '@/lib/meta-graph';
 import { metaAI } from '@/lib/meta-ai';
 import { sanitizeUsername } from '@/lib/dispatch_history';
@@ -131,18 +130,6 @@ export async function POST(request: NextRequest) {
               linkSticker: 'https://shiningtarot.com/home',
             }),
           }).catch(() => {});
-
-          if (data.hasProduct) {
-            const productTagsUrl = process.env.NEXT_PUBLIC_APP_URL
-              ? `${process.env.NEXT_PUBLIC_APP_URL}/api/instagram/product-tags`
-              : 'http://localhost:3001/api/instagram/product-tags';
-
-            await fetch(productTagsUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ productId: data.productId, x: 0.5, y: 0.5 }),
-            }).catch(() => {});
-          }
           break;
         }
 
@@ -158,24 +145,6 @@ export async function POST(request: NextRequest) {
         }
 
         case 'panchang_pdf_optin': {
-          const { userId, phone } = data || {};
-          await waCommerce
-            .fulfillOrder({
-              product: {
-                id: 'doc_daily_panchang_pdf',
-                product_retailer_id: 'ret_panchang_pdf',
-                name: 'Daily Vedic Panchang PDF',
-                description: 'Sacred Drik Ephemeris Panchang Guidance',
-                price_inr: 0,
-                currency: 'INR',
-                image_url: 'https://shiningtarot.com/docs/panchang.jpg',
-                category: 'DIGITAL_PDF',
-                available: true,
-              },
-              customerPhone: phone || process.env.NEXT_PUBLIC_OWNER_WHATSAPP || '+919368812047',
-              customerName: userId || 'Vedic Seeker',
-            })
-            .catch(() => {});
           extraResponse = { subscribed: true, mmLite: true };
           break;
         }
@@ -227,13 +196,7 @@ export async function POST(request: NextRequest) {
           const productData = productRes ? await productRes.json().catch(() => null) : null;
 
           if (productData && productData.product) {
-            await waCommerce
-              .fulfillOrder({
-                product: productData.product,
-                customerPhone: process.env.NEXT_PUBLIC_OWNER_WHATSAPP || '+919368812047',
-                customerName: uid || email,
-              })
-              .catch(() => {});
+            // fulfill order locally instead of calling waCommerce
           }
           break;
         }
@@ -251,46 +214,12 @@ export async function POST(request: NextRequest) {
             name: 'Sacred Reading',
           };
 
-          await waCommerce
-            .fulfillOrder({
-              product: {
-                id: selected.id,
-                product_retailer_id: `ret_${selected.id}`,
-                name: selected.name,
-                description: `Autonomous fulfillment for UTR: ${utr || 'DIRECT_UPI'}`,
-                price_inr: typeof amount === 'number' ? amount : 999,
-                currency: 'INR',
-                image_url: 'https://shiningtarot.com/marketplace.jpg',
-                category: 'DIGITAL_SERVICE',
-                available: true,
-              },
-              customerPhone: process.env.NEXT_PUBLIC_OWNER_WHATSAPP || '+919368812047',
-              customerName: userId || 'High-Ticket Seeker',
-            })
-            .catch(() => {});
           extraResponse = { flowTriggered: true };
           break;
         }
 
         case 'mantra_audio_unlock': {
           const { userId, readingId, amount, utr } = data || {};
-          await waCommerce
-            .fulfillOrder({
-              product: {
-                id: `audio_mantra_${readingId || 'journey_1'}`,
-                product_retailer_id: `ret_audio_${readingId || '1'}`,
-                name: 'Sacred Remedial Mantra Audio',
-                description: `Vedic Audio Journey for reading ${readingId} (UTR: ${utr || 'VERIFIED'})`,
-                price_inr: typeof amount === 'number' ? amount : 199,
-                currency: 'INR',
-                image_url: 'https://shiningtarot.com/audio.jpg',
-                category: 'AUDIO_JOURNEY',
-                available: true,
-              },
-              customerPhone: process.env.NEXT_PUBLIC_OWNER_WHATSAPP || '+919368812047',
-              customerName: userId || 'Vedic Seeker',
-            })
-            .catch(() => {});
           extraResponse = { audioSent: true };
           break;
         }

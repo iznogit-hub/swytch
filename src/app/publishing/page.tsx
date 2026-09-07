@@ -14,7 +14,6 @@ import {
 } from 'lucide-react';
 import { SWYTCHHeader } from '@/components/swytch/header';
 import { PublisherScreen } from '@/components/swytch/publisher-screen';
-import { ProductTagOverlay } from '@/components/publishing/ProductTagOverlay';
 import { StoriesComposer } from '@/components/publishing/StoriesComposer';
 import { CollabManager } from '@/components/publishing/CollabManager';
 import { BrandedContentManager } from '@/components/publishing/BrandedContentManager';
@@ -24,7 +23,6 @@ import { FacebookReelsStoriesComposer } from '@/components/publishing/FacebookRe
 
 type PublishingTab =
   | 'COMPOSER'
-  | 'PRODUCT_TAGS'
   | 'STORIES'
   | 'COLLAB'
   | 'BRANDED'
@@ -54,17 +52,7 @@ export default function PublishingPage() {
               Reels Composer
             </button>
 
-            <button
-              onClick={() => setActiveTab('PRODUCT_TAGS')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
-                activeTab === 'PRODUCT_TAGS'
-                  ? 'bg-[#ff2d78] text-white shadow-md shadow-[#ff2d78]/20'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <Tag className="w-3.5 h-3.5" />
-              Feature 18: Product Tags
-            </button>
+
 
             <button
               onClick={() => setActiveTab('STORIES')}
@@ -141,7 +129,6 @@ export default function PublishingPage() {
 
           {/* Active Tab View */}
           {activeTab === 'COMPOSER' && <PublisherScreen />}
-          {activeTab === 'PRODUCT_TAGS' && <ProductTagOverlay />}
           {activeTab === 'STORIES' && <StoriesComposer />}
           {activeTab === 'PAGE_MENTIONS' && <PageMentionComposer />}
           {activeTab === 'GROUP_POSTS' && <GroupPostComposer />}

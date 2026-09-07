@@ -744,7 +744,7 @@ export function CommandCenter() {
         )}
 
         {/* Publish Result Toast */}
-        {publishResult && (
+        {publishResult && publishResult.success && (
           <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-5 space-y-3">
             <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
               <CheckCircle2 className="h-5 w-5" />
@@ -757,6 +757,14 @@ export function CommandCenter() {
                   <span className="text-[11px] font-mono">{chan}</span>
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {publishResult && !publishResult.success && (
+          <div className="rounded-2xl border border-red-500/30 bg-red-950/20 p-5 space-y-3">
+            <div className="flex items-center gap-2 text-red-400 font-bold text-sm">
+              <span>Publishing Failed: {publishResult.error}</span>
             </div>
           </div>
         )}

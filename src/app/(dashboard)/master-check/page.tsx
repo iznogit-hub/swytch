@@ -44,21 +44,7 @@ interface FeatureDisplayItem {
 
 const INITIAL_30_FEATURES: FeatureDisplayItem[] = [
   // BATCH 1: Shoppable IG & DM v2 (Features 18 - 28)
-  {
-    id: 18,
-    batchNum: 1,
-    batchName: 'Batch 1: Shoppable IG & DM v2',
-    name: 'Media Product Tags (Shoppable Instagram)',
-    route: '/publishing',
-    metaSpec: 'POST /{ig-user-id}/media with product_tags=[{product_id, x=0.3, y=0.7}]',
-    status: 'PASS',
-    latencyMs: 47,
-    details: 'Verified on Reel 179492802481 at x=0.3, y=0.7 (Container container_1788492802481_3041). View products (1) pill active.',
-    containerId: 'container_1788492802481_3041',
-    mediaId: '179492802481',
-    saves: 12400,
-    reach: 148600,
-  },
+
   {
     id: 19,
     batchNum: 1,
@@ -281,17 +267,7 @@ const INITIAL_30_FEATURES: FeatureDisplayItem[] = [
     latencyMs: 45,
     details: 'Multi-format publisher supporting vertical 9:16 Video Reels and 24h Page Stories.',
   },
-  {
-    id: 39,
-    batchNum: 2,
-    batchName: 'Batch 2: Facebook Pages & Groups',
-    name: 'Marketing API Access Tier (Standard Access)',
-    route: '/ads',
-    metaSpec: 'GET /act_{ad-account-id} for Standard Access verification',
-    status: 'PASS',
-    latencyMs: 39,
-    details: 'Standard Access tier verified with unlimited ad accounts support for scaling viral Reels.',
-  },
+
   {
     id: 40,
     batchNum: 2,
@@ -305,17 +281,7 @@ const INITIAL_30_FEATURES: FeatureDisplayItem[] = [
   },
 
   // BATCH 3: WhatsApp Revenue Machine (Features 41 - 47)
-  {
-    id: 41,
-    batchNum: 3,
-    batchName: 'Batch 3: WhatsApp Revenue Machine',
-    name: 'WhatsApp Calling Dashboard & 24h CSW Reset',
-    route: '/whatsapp/calls',
-    metaSpec: 'WebRTC SIP trunk calling & automated CSW reset',
-    status: 'PASS',
-    latencyMs: 45,
-    details: 'Live WebRTC SIP trunk call initiation. Resets 24-hour Customer Service Window (CSW) on each call.',
-  },
+
   {
     id: 42,
     batchNum: 3,
@@ -338,17 +304,7 @@ const INITIAL_30_FEATURES: FeatureDisplayItem[] = [
     latencyMs: 46,
     details: 'Low-cost marketing message dispatches with AI-optimized send timing across subscriber tiers.',
   },
-  {
-    id: 44,
-    batchNum: 3,
-    batchName: 'Batch 3: WhatsApp Revenue Machine',
-    name: 'WhatsApp Commerce, SPM/MPM & India UPI Pay Links',
-    route: '/whatsapp/commerce',
-    metaSpec: 'GET product_catalogs + Single/Multi-Product messages + UPI',
-    status: 'PASS',
-    latencyMs: 47,
-    details: 'Direct catalog sync from Business Manager with NPCI-compliant UPI deep links (upi://pay).',
-  },
+
   {
     id: 45,
     batchNum: 3,
@@ -360,17 +316,7 @@ const INITIAL_30_FEATURES: FeatureDisplayItem[] = [
     latencyMs: 40,
     details: 'Generates custom QR codes with pre-filled inquiries and dynamic scan attribution tracking.',
   },
-  {
-    id: 46,
-    batchNum: 3,
-    batchName: 'Batch 3: WhatsApp Revenue Machine',
-    name: 'WhatsApp Flows API (Interactive Kundli / Nakshatra Form)',
-    route: '/whatsapp/flows',
-    metaSpec: 'Flows JSON + Drik Ephemeris & Lahiri Ayanamsha calculator',
-    status: 'PASS',
-    latencyMs: 48,
-    details: 'Native interactive lead form calculating Moon longitude, Nakshatra, Pada, and Rashi results.',
-  },
+
   {
     id: 47,
     batchNum: 3,
