@@ -31,18 +31,18 @@ describe('SWYTCH OS Core Architecture & Security', () => {
   });
 
   describe('2. Legal Guard & Per-IG Token Bucket Rate Limiting', () => {
-    it('provides isolated 200 reqs/hr buckets per IG account (Amber vs amber 850k)', () => {
+    it('provides isolated 200 reqs/hr buckets per IG account', () => {
       const amberIg = '17841400000000001';
-      const amberIg = '17841400000000002';
+      const otherIg = '17841400000000002';
 
       const amberCheck = checkRateLimit(amberIg, 5);
       expect(amberCheck.allowed).toBe(true);
       expect(amberCheck.remaining).toBe(195);
 
-      // amber should still have full quota of 200 (not affected by Amber's usage)
-      const amberCheck = checkRateLimit(amberIg, 1);
-      expect(amberCheck.allowed).toBe(true);
-      expect(amberCheck.remaining).toBe(199);
+      // other account should still have full quota of 200 (not affected by Amber's usage)
+      const otherCheck = checkRateLimit(otherIg, 1);
+      expect(otherCheck.allowed).toBe(true);
+      expect(otherCheck.remaining).toBe(199);
     });
 
     it('strictly enforces 24-hour DM cooldown per commenter', () => {
