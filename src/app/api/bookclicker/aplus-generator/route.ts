@@ -1,17 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { XAIEngine } from '@/lib/xai-engine';
 
 export const dynamic = 'force-dynamic';
 
-const GROQ_API_KEY = process.env.GROQ_API_KEY;
-
 export async function POST(request: NextRequest) {
-  if (!GROQ_API_KEY) {
-    return NextResponse.json(
-      { error: 'GROQ_API_KEY not configured. Please add it to your environment variables to use Llama 3.' },
-      { status: 401 }
-    );
-  }
-
   try {
     const { synopsis } = await request.json();
 
@@ -26,56 +18,37 @@ Output your response as a valid JSON object matching this schema exactly:
   "modules": [
     {
       "moduleType": "Standard Image Header With Text",
-      "imagePrompt": "A highly detailed Midjourney prompt to generate the hero image for this section.",
+      "imagePrompt": "A highly detailed image generation prompt for this section. Must be extremely descriptive.",
       "copyText": "The persuasive marketing copy that goes along with this module."
-    },
-    ...
+    }
   ]
 }
 Provide exactly 3 or 4 modules that flow logically for an Amazon book sales page. Do not include any other text outside the JSON block.`;
 
-    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${GROQ_API_KEY}`,
-      },
-      body: JSON.stringify({
-        model: 'llama3-70b-8192',
-        response_format: { type: "json_object" },
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: `Generate A+ content modules for this book:\n\n${synopsis}` }
-        ],
-        temperature: 0.7,
-        max_tokens: 2000,
-      }),
-    });
+    const parsedResponse = await XAIEngine.generateTextJSON(
+      systemPrompt, 
+      `Generate A+ content modules for this book:\n\n${synopsis}`
+    );
 
-    if (!res.ok) {
-      const errorData = await res.json().catch(() => null);
-      throw new Error(`Groq API error: ${errorData?.error?.message || res.statusText}`);
-    }
-
-    const data = await res.json();
-    let content = data.choices?.[0]?.message?.content || null;
-
-    if (!content) {
-      throw new Error('No response from Groq API.');
-    }
-
-    let parsedResponse;
-    try {
-      parsedResponse = JSON.parse(content);
-    } catch (e) {
-      throw new Error('Failed to parse Groq API response as JSON.');
+    // Now, for each module, actually generate the image using Grok!
+    if (parsedResponse.modules && Array.isArray(parsedResponse.modules)) {
+      for (const mod of parsedResponse.modules) {
+        if (mod.imagePrompt) {
+          try {
+            mod.generatedImageUrl = await XAIEngine.generateImage(mod.imagePrompt);
+          } catch (e) {
+            console.error('[A+ Gen] Failed to generate image for module', e);
+            mod.generatedImageUrl = null;
+          }
+        }
+      }
     }
 
     return NextResponse.json(parsedResponse);
   } catch (error: any) {
     console.error('[BookClicker A+ Generator Error]', error);
     return NextResponse.json(
-      { error: error.message || 'Failed to generate A+ content via Llama 3.' },
+      { error: error.message || 'Failed to generate A+ content via xAI.' },
       { status: 500 }
     );
   }

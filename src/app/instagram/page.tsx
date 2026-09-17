@@ -106,6 +106,16 @@ export default function InstagramHubPage() {
       status: 'Planned',
       statusColor: 'text-zinc-500 bg-zinc-800/50',
       gradient: 'from-sky-500/10 to-sky-500/5 hover:border-sky-500/30'
+    },
+    {
+      id: 'faceless-reels',
+      title: 'AI Faceless Reel Studio',
+      description: 'Generate aesthetic looping videos with TTS voiceovers using xAI (Grok).',
+      icon: <Sparkles className="h-6 w-6 text-pink-400" />,
+      href: '/instagram/faceless-reels',
+      status: 'Live',
+      statusColor: 'text-pink-400 bg-pink-500/10 border border-pink-500/20',
+      gradient: 'from-pink-500/10 to-pink-500/5 hover:border-pink-500/40 shadow-[0_0_15px_rgba(236,72,153,0.05)]'
     }
   ];
 

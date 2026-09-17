@@ -61,6 +61,15 @@ export default function BookClickerHubPage() {
       status: 'Live',
       statusColor: 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20',
       gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/40 shadow-[0_0_15px_rgba(52,211,153,0.05)]'
+    },
+    {
+      title: 'AI Book Trailer Studio',
+      description: 'Generate cinematic book trailers with AI voiceovers (TTS) and aesthetic background videos.',
+      icon: <Sparkles className="h-6 w-6 text-emerald-400" />,
+      href: '/bookclicker/trailer-studio',
+      status: 'Live',
+      statusColor: 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20',
+      gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/40 shadow-[0_0_15px_rgba(52,211,153,0.05)]'
     }
   ];
 

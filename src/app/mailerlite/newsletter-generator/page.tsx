@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Mail, Sparkles, AlertCircle, Copy, CheckCircle2, ArrowLeft } from 'lucide-react';
+import { Mail, Sparkles, AlertCircle, Copy, CheckCircle2, ArrowLeft, Image as ImageIcon, Mic } from 'lucide-react';
 import Link from 'next/link';
 
 export default function NewsletterGeneratorPage() {
@@ -9,8 +9,11 @@ export default function NewsletterGeneratorPage() {
   const [tone, setTone] = useState('');
   const [targetAudience, setTargetAudience] = useState('');
   
+  const [includeHeroImage, setIncludeHeroImage] = useState(true);
+  const [includeAudio, setIncludeAudio] = useState(false);
+  
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<string | null>(null);
+  const [result, setResult] = useState<{ email: string; heroImageUrl: string | null; audioBase64: string | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -27,13 +30,17 @@ export default function NewsletterGeneratorPage() {
       const res = await fetch('/api/mailerlite/generate-newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ topic, tone, targetAudience })
+        body: JSON.stringify({ topic, tone, targetAudience, includeHeroImage, includeAudio })
       });
       
       const data = await res.json();
       if (data.error) throw new Error(data.error);
       
-      setResult(data.email);
+      setResult({
+        email: data.email,
+        heroImageUrl: data.heroImageUrl || null,
+        audioBase64: data.audioBase64 || null
+      });
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -42,8 +49,8 @@ export default function NewsletterGeneratorPage() {
   };
 
   const copyToClipboard = () => {
-    if (result) {
-      navigator.clipboard.writeText(result);
+    if (result?.email) {
+      navigator.clipboard.writeText(result.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
@@ -61,8 +68,8 @@ export default function NewsletterGeneratorPage() {
           <Sparkles className="h-6 w-6" />
         </div>
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-white">Llama 3 Newsletter Generator</h1>
-          <p className="text-sm text-zinc-400">Draft witty, engaging emails in your unique voice ready for MailerLite.</p>
+          <h1 className="text-3xl font-extrabold tracking-tight text-white">xAI Newsletter Generator</h1>
+          <p className="text-sm text-zinc-400">Draft witty, engaging emails, headers, and audio podcasts using Grok-4.6.</p>
         </div>
       </div>
 
@@ -102,20 +109,43 @@ export default function NewsletterGeneratorPage() {
             </div>
           </div>
 
+          <div className="flex gap-4 p-4 rounded-xl border border-zinc-800 bg-black/30">
+            <label className="flex items-center gap-2 text-sm text-zinc-300 cursor-pointer">
+              <input 
+                type="checkbox" 
+                className="rounded border-zinc-700 bg-zinc-900 text-orange-500 focus:ring-orange-500 focus:ring-offset-black"
+                checked={includeHeroImage}
+                onChange={(e) => setIncludeHeroImage(e.target.checked)}
+              />
+              <ImageIcon className="w-4 h-4 text-zinc-500" />
+              Generate Hero Image
+            </label>
+            <label className="flex items-center gap-2 text-sm text-zinc-300 cursor-pointer">
+              <input 
+                type="checkbox" 
+                className="rounded border-zinc-700 bg-zinc-900 text-orange-500 focus:ring-orange-500 focus:ring-offset-black"
+                checked={includeAudio}
+                onChange={(e) => setIncludeAudio(e.target.checked)}
+              />
+              <Mic className="w-4 h-4 text-zinc-500" />
+              Generate Audio (TTS)
+            </label>
+          </div>
+
           <button 
             onClick={handleGenerate}
             disabled={loading}
             className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-400 text-black font-bold py-3 px-6 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? <Sparkles className="h-5 w-5 animate-pulse" /> : <Mail className="h-5 w-5" />}
-            {loading ? 'Llama 3 is Writing...' : 'Draft Newsletter'}
+            {loading ? 'Grok is Processing...' : 'Draft Newsletter'}
           </button>
         </div>
 
         {/* Output Section */}
         <div className="bg-[#111115] p-6 rounded-2xl border border-zinc-800 flex flex-col">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-bold text-white">Generated Email Output</h2>
+            <h2 className="text-lg font-bold text-white">Generated Newsletter</h2>
             {result && (
               <button 
                 onClick={copyToClipboard}
@@ -134,18 +164,41 @@ export default function NewsletterGeneratorPage() {
             </div>
           )}
 
-          <div className="flex-1 bg-black/40 border border-zinc-800 rounded-xl p-4 overflow-y-auto min-h-[300px]">
+          <div className="flex-1 bg-black/40 border border-zinc-800 rounded-xl p-4 overflow-y-auto min-h-[300px] flex flex-col gap-6">
             {loading ? (
-              <div className="h-full flex flex-col items-center justify-center text-zinc-500 gap-3">
+              <div className="h-full flex flex-col items-center justify-center text-zinc-500 gap-3 min-h-[200px]">
                 <Sparkles className="h-8 w-8 animate-spin text-orange-500/50" />
-                <p>Generating high-converting email copy...</p>
+                <p>Generating content via xAI...</p>
               </div>
             ) : result ? (
-              <pre className="text-sm text-zinc-300 whitespace-pre-wrap font-sans">
-                {result}
-              </pre>
+              <>
+                {result.heroImageUrl && (
+                  <div className="relative rounded-xl overflow-hidden border border-zinc-800/50">
+                    <img src={result.heroImageUrl} alt="Newsletter Hero" className="w-full h-auto object-cover" />
+                    <div className="absolute top-2 left-2 bg-black/70 backdrop-blur-md px-2 py-1 rounded text-[10px] text-zinc-400 font-mono flex items-center gap-1 border border-zinc-800">
+                      <Sparkles className="w-3 h-3 text-orange-400" /> xAI Imagine
+                    </div>
+                  </div>
+                )}
+
+                {result.audioBase64 && (
+                  <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-3 flex flex-col gap-2">
+                    <div className="flex items-center gap-2 text-xs font-bold text-zinc-400 uppercase tracking-wider">
+                      <Mic className="w-4 h-4 text-orange-400" /> xAI Audio Podcast
+                    </div>
+                    <audio controls className="w-full h-10 custom-audio-player">
+                      <source src={result.audioBase64} type="audio/mp3" />
+                      Your browser does not support the audio element.
+                    </audio>
+                  </div>
+                )}
+
+                <pre className="text-sm text-zinc-300 whitespace-pre-wrap font-sans">
+                  {result.email}
+                </pre>
+              </>
             ) : (
-              <div className="h-full flex items-center justify-center text-zinc-600 italic text-sm">
+              <div className="h-full flex items-center justify-center text-zinc-600 italic text-sm min-h-[200px]">
                 Output will appear here...
               </div>
             )}

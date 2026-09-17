@@ -97,17 +97,24 @@ export default function APlusGeneratorPage() {
                     <p className="text-zinc-500 text-xs uppercase tracking-wider mb-4 font-mono">Suggested Layout</p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {mod.imagePrompt && (
+                      {mod.generatedImageUrl ? (
+                        <div className="bg-black/50 border border-zinc-800/50 rounded-xl overflow-hidden relative">
+                          <img src={mod.generatedImageUrl} alt="A+ Generated Graphic" className="w-full h-auto object-cover opacity-90 hover:opacity-100 transition-opacity" />
+                          <div className="absolute top-2 left-2 bg-black/70 backdrop-blur-md px-2 py-1 rounded text-[10px] text-zinc-400 font-mono flex items-center gap-1 border border-zinc-800">
+                            <Sparkles className="w-3 h-3 text-emerald-400" /> xAI Generated
+                          </div>
+                        </div>
+                      ) : mod.imagePrompt ? (
                         <div className="bg-black/50 border border-zinc-800/50 rounded-xl p-4">
                           <div className="flex justify-between items-center mb-2">
-                            <span className="text-xs text-zinc-500 uppercase tracking-wider font-bold">Midjourney Prompt</span>
+                            <span className="text-xs text-zinc-500 uppercase tracking-wider font-bold">Image Prompt</span>
                             <button onClick={() => copyToClipboard(mod.imagePrompt, index * 2)} className="text-zinc-400 hover:text-emerald-400 transition">
                               {copiedIndex === index * 2 ? <CheckCircle className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                             </button>
                           </div>
                           <p className="text-sm text-zinc-300 font-mono leading-relaxed">{mod.imagePrompt}</p>
                         </div>
-                      )}
+                      ) : null}
                       
                       {mod.copyText && (
                         <div className="bg-emerald-500/5 border border-emerald-500/20 rounded-xl p-4">
