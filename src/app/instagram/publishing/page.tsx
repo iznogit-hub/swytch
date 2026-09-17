@@ -17,18 +17,12 @@ import { PublisherScreen } from '@/components/swytch/publisher-screen';
 import { StoriesComposer } from '@/components/publishing/StoriesComposer';
 import { CollabManager } from '@/components/publishing/CollabManager';
 import { BrandedContentManager } from '@/components/publishing/BrandedContentManager';
-import { PageMentionComposer } from '@/components/publishing/PageMentionComposer';
-import { GroupPostComposer } from '@/components/publishing/GroupPostComposer';
-import { FacebookReelsStoriesComposer } from '@/components/publishing/FacebookReelsStoriesComposer';
 
 type PublishingTab =
   | 'COMPOSER'
   | 'STORIES'
   | 'COLLAB'
-  | 'BRANDED'
-  | 'PAGE_MENTIONS'
-  | 'GROUP_POSTS'
-  | 'FB_REELS_STORIES';
+  | 'BRANDED';
 
 export default function PublishingPage() {
   const [activeTab, setActiveTab] = useState<PublishingTab>('COMPOSER');
@@ -66,41 +60,7 @@ export default function PublishingPage() {
               Feature 19: IG Stories
             </button>
 
-            <button
-              onClick={() => setActiveTab('PAGE_MENTIONS')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
-                activeTab === 'PAGE_MENTIONS'
-                  ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <AtSign className="w-3.5 h-3.5" />
-              Feature 30: Page Mentions
-            </button>
 
-            <button
-              onClick={() => setActiveTab('GROUP_POSTS')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
-                activeTab === 'GROUP_POSTS'
-                  ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <Users className="w-3.5 h-3.5" />
-              Feature 35: Groups Posting
-            </button>
-
-            <button
-              onClick={() => setActiveTab('FB_REELS_STORIES')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
-                activeTab === 'FB_REELS_STORIES'
-                  ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <Film className="w-3.5 h-3.5" />
-              Feature 38: FB Reels &amp; Stories
-            </button>
 
             <button
               onClick={() => setActiveTab('COLLAB')}
@@ -130,9 +90,6 @@ export default function PublishingPage() {
           {/* Active Tab View */}
           {activeTab === 'COMPOSER' && <PublisherScreen />}
           {activeTab === 'STORIES' && <StoriesComposer />}
-          {activeTab === 'PAGE_MENTIONS' && <PageMentionComposer />}
-          {activeTab === 'GROUP_POSTS' && <GroupPostComposer />}
-          {activeTab === 'FB_REELS_STORIES' && <FacebookReelsStoriesComposer />}
           {activeTab === 'COLLAB' && <CollabManager />}
           {activeTab === 'BRANDED' && <BrandedContentManager />}
         </div>

@@ -25,6 +25,8 @@ import {
   Layers,
   Key,
   Rocket,
+  MessageCircle,
+  Mail,
 } from 'lucide-react';
 import { INITIAL_ACCOUNTS, SWYTCHAccount } from '@/lib/swytch-store';
 import { firebaseAuth } from '@/lib/firebase-auth';
@@ -114,25 +116,20 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
           {/* Core Social Pillars Separator */}
           <div className="h-4 w-px bg-zinc-800 mx-1" />
 
-          {/* 1. INSTAGRAM PILLAR */}
+          {/* 1. INSTAGRAM */}
           <Link
-            href="/publishing"
+            href="/instagram"
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition ${
-              pathname === '/publishing'
+              pathname.startsWith('/instagram')
                 ? 'bg-pink-500/15 text-pink-300 border border-pink-500/30 shadow-[0_0_12px_rgba(236,72,153,0.2)]'
                 : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/60'
             }`}
           >
             <Instagram className="h-3.5 w-3.5 text-pink-400" />
             <span>Instagram</span>
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                connections?.instagram?.status === 'CONNECTED' ? 'bg-emerald-400 animate-pulse' : 'bg-zinc-600'
-              }`}
-            />
           </Link>
 
-          {/* 2. FACEBOOK PILLAR */}
+          {/* 2. FACEBOOK */}
           <Link
             href="/facebook"
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition ${
@@ -143,55 +140,45 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
           >
             <Facebook className="h-3.5 w-3.5 text-blue-400" />
             <span>Facebook</span>
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                connections?.facebook?.status === 'CONNECTED' ? 'bg-emerald-400 animate-pulse' : 'bg-zinc-600'
-              }`}
-            />
           </Link>
 
-
-
-          {/* Core Social Pillars Separator */}
-          <div className="h-4 w-px bg-zinc-800 mx-1" />
-
-          {/* Analytics & Algo-Matrix */}
+          {/* 3. WHATSAPP */}
           <Link
-            href="/analytics"
+            href="/whatsapp"
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition ${
-              pathname.startsWith('/analytics')
+              pathname.startsWith('/whatsapp')
                 ? 'bg-pink-500/15 text-pink-300 border border-pink-500/30 shadow-[0_0_12px_rgba(236,72,153,0.2)]'
                 : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/60'
             }`}
           >
-            <BarChart3 className="h-3.5 w-3.5" />
-            <span>Analytics</span>
+            <Phone className="h-3.5 w-3.5 text-emerald-400" />
+            <span>WhatsApp</span>
           </Link>
-
-          {/* Engagement Inbox */}
+          
+          {/* 4. TELEGRAM */}
           <Link
-            href="/engagement"
+            href="/telegram"
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition ${
-              pathname === '/engagement'
+              pathname.startsWith('/telegram')
                 ? 'bg-pink-500/15 text-pink-300 border border-pink-500/30 shadow-[0_0_12px_rgba(236,72,153,0.2)]'
                 : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/60'
             }`}
           >
-            <MessageSquare className="h-3.5 w-3.5" />
-            <span>Inbox</span>
+            <MessageCircle className="h-3.5 w-3.5 text-sky-400" />
+            <span>Telegram</span>
           </Link>
 
-          {/* Launch Readiness & App Review */}
+          {/* 5. MAILERLITE */}
           <Link
-            href="/launch-readiness"
+            href="/mailerlite"
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition ${
-              pathname === '/launch-readiness'
+              pathname.startsWith('/mailerlite')
                 ? 'bg-pink-500/15 text-pink-300 border border-pink-500/30 shadow-[0_0_12px_rgba(236,72,153,0.2)]'
                 : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/60'
             }`}
           >
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-            <span>Launch Review</span>
+            <Mail className="h-3.5 w-3.5 text-orange-400" />
+            <span>MailerLite</span>
           </Link>
 
 
