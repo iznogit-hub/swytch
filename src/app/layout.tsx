@@ -88,9 +88,9 @@ export default function RootLayout({
               <RealtimeProvider>
 
                 {/* ⚡ MAIN CONTENT WRAPPER */}
-                <div className="relative flex min-h-screen bg-[#0a0a0a] text-slate-100 w-full overflow-hidden">
+                <div className="relative flex flex-col md:flex-row h-[100dvh] bg-[#0a0a0a] text-slate-100 w-full overflow-hidden">
                   <SWYTCHSidebar />
-                  <div className="flex-1 flex flex-col h-screen overflow-y-auto overflow-x-hidden relative">
+                  <div className="flex-1 flex flex-col overflow-y-auto overflow-x-hidden relative">
                     {children}
                   </div>
                 </div>

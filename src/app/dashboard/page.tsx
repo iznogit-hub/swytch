@@ -37,15 +37,7 @@ export default function DashboardPage() {
       statusColor: 'text-zinc-500 bg-zinc-800/50',
       gradient: 'from-pink-500/10 to-pink-500/5 hover:border-pink-500/30'
     },
-    {
-      title: 'Global Performance Radar',
-      description: 'Aggregated view of ad spend, conversion rates, and engagement across all 6 connected platforms.',
-      icon: <Activity className="h-6 w-6 text-pink-400" />,
-      href: '#',
-      status: 'In Development',
-      statusColor: 'text-pink-400 bg-pink-500/10 border border-pink-500/20',
-      gradient: 'from-pink-500/10 to-pink-500/5 hover:border-pink-500/40 shadow-[0_0_15px_rgba(236,72,153,0.05)]'
-    },
+
     {
       title: 'Tier Provisioning & Quotas',
       description: 'Monitor LITE / CLASSIC / PRO package allocations (Social Reach, Keywords, Live Investors).',
@@ -77,7 +69,7 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-slate-100 w-full">
-      <main className="px-8 py-12">
+      <main className="px-4 md:px-8 py-8 md:py-12">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-12">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-400 text-xs font-semibold mb-4">

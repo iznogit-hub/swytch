@@ -50,7 +50,7 @@ export default function GrowthHackingPage() {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-slate-100 w-full">
-      <main className="px-8 py-12">
+      <main className="px-4 md:px-8 py-8 md:py-12">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-12">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-semibold mb-4">
