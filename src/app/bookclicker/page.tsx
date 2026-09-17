@@ -19,43 +19,25 @@ export default function BookClickerHubPage() {
   const modules = [
     {
       title: 'A+ Content Generator',
-      description: 'Llama 3 auto-generates text and prompts imagery for high-converting Amazon A+ rich media sections.',
-      icon: <ImagePlus className="h-6 w-6 text-yellow-400" />,
-      href: '#',
-      status: 'In Development',
-      statusColor: 'text-yellow-400 bg-yellow-500/10 border border-yellow-500/20',
-      gradient: 'from-yellow-500/10 to-yellow-500/5 hover:border-yellow-500/40 shadow-[0_0_15px_rgba(250,204,21,0.05)]'
-    },
-    {
-      title: 'Piracy & Trademark Scanner',
-      description: 'Automated scraping detects if someone uploaded a plagiarized or pirated version of your book to Kindle.',
-      icon: <ShieldAlert className="h-6 w-6 text-yellow-400" />,
-      href: '#',
-      status: 'Planned',
-      statusColor: 'text-zinc-500 bg-zinc-800/50',
-      gradient: 'from-yellow-500/10 to-yellow-500/5 hover:border-yellow-500/30'
+      description: 'Harness AI to instantly generate high-converting Amazon A+ rich media layouts, image prompts, and copy.',
+      icon: <ImagePlus className="h-6 w-6 text-emerald-400" />,
+      href: '/bookclicker/aplus-generator',
+      status: 'Live',
+      statusColor: 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20',
+      gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/40 shadow-[0_0_15px_rgba(52,211,153,0.05)]'
     },
     {
       title: 'Review Sentiment Matrix',
-      description: 'Llama 3 reads incoming Amazon reviews and categorizes reader sentiment instantly.',
-      icon: <MessageSquareHeart className="h-6 w-6 text-yellow-400" />,
-      href: '#',
-      status: 'In Development',
-      statusColor: 'text-yellow-400 bg-yellow-500/10 border border-yellow-500/20',
-      gradient: 'from-yellow-500/10 to-yellow-500/5 hover:border-yellow-500/40 shadow-[0_0_15px_rgba(250,204,21,0.05)]'
+      description: 'Automatically analyze reader feedback to discover popular tropes and streamline your next book.',
+      icon: <MessageSquareHeart className="h-6 w-6 text-emerald-400" />,
+      href: '/bookclicker/sentiment-matrix',
+      status: 'Live',
+      statusColor: 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20',
+      gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/40 shadow-[0_0_15px_rgba(52,211,153,0.05)]'
     },
     {
-      title: 'ARC Team Tracker',
-      description: 'Manage Advance Review Copy readers and ensure they drop reviews on launch day.',
-      icon: <Users className="h-6 w-6 text-yellow-400" />,
-      href: '#',
-      status: 'Planned',
-      statusColor: 'text-zinc-500 bg-zinc-800/50',
-      gradient: 'from-yellow-500/10 to-yellow-500/5 hover:border-yellow-500/30'
-    },
-    {
-      title: 'Llama 3 Blurb Optimizer',
-      description: 'AI engine tuned to write high-converting Amazon HTML book descriptions.',
+      title: 'AI Blurb Optimizer',
+      description: 'An AI engine fine-tuned to craft engaging, high-converting HTML book descriptions.',
       icon: <Sparkles className="h-6 w-6 text-emerald-400" />,
       href: '/bookclicker/blurb-optimizer',
       status: 'Live',
@@ -63,31 +45,13 @@ export default function BookClickerHubPage() {
       gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/40 shadow-[0_0_15px_rgba(52,211,153,0.05)]'
     },
     {
-      title: 'KDP Royalties & KENP',
-      description: 'Real-time tracking of Kindle Unlimited page reads and daily sales across marketplaces.',
-      icon: <TrendingUp className="h-6 w-6 text-yellow-400" />,
-      href: '#',
-      status: 'Planned',
-      statusColor: 'text-zinc-500 bg-zinc-800/50',
-      gradient: 'from-yellow-500/10 to-yellow-500/5 hover:border-yellow-500/30'
-    },
-    {
-      title: 'AMS Auto-Bidder',
-      description: 'Monitors Amazon Ads ACOS. Alerts or auto-pauses campaigns bleeding money.',
-      icon: <ShoppingCart className="h-6 w-6 text-yellow-400" />,
-      href: '#',
-      status: 'Planned',
-      statusColor: 'text-zinc-500 bg-zinc-800/50',
-      gradient: 'from-yellow-500/10 to-yellow-500/5 hover:border-yellow-500/30'
-    },
-    {
       title: 'MailerLite Funnel Bridge',
-      description: 'Auto-subscribe readers and trigger sequences for new releases.',
-      icon: <Mail className="h-6 w-6 text-yellow-400" />,
-      href: '#',
-      status: 'Planned',
-      statusColor: 'text-zinc-500 bg-zinc-800/50',
-      gradient: 'from-yellow-500/10 to-yellow-500/5 hover:border-yellow-500/30'
+      description: 'Seamlessly bridge your VIP readers into automated MailerLite sequences for new release campaigns.',
+      icon: <Mail className="h-6 w-6 text-emerald-400" />,
+      href: '/bookclicker/funnel-bridge',
+      status: 'Live',
+      statusColor: 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20',
+      gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/40 shadow-[0_0_15px_rgba(52,211,153,0.05)]'
     }
   ];
 
@@ -100,10 +64,10 @@ export default function BookClickerHubPage() {
               <div className="p-2.5 rounded-xl bg-yellow-600/20 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.2)]">
                 <BookOpen className="h-6 w-6" />
               </div>
-              <h1 className="text-3xl font-extrabold tracking-tight text-white">BookClicker Command Center</h1>
+              <h1 className="text-3xl font-extrabold tracking-tight text-white">Author Automation Suite</h1>
             </div>
             <p className="text-sm text-zinc-400 max-w-2xl">
-              The centralized hub for Amazon Author metrics and seamless MailerLite newsletter integration.
+              Empower your author brand with AI-driven marketing tools and seamless cross-platform funnel integrations.
             </p>
           </div>
         </div>

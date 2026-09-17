@@ -1,0 +1,105 @@
+/**
+ * SWYTCH OS - MailerLite Event Router
+ * Handles downstream routing of verified MailerLite webhooks.
+ */
+
+import { firestoreLogs } from './firestore-logs';
+
+export class MailerLiteEventRouter {
+  
+  /**
+   * Main entry point for routing a verified MailerLite webhook event
+   */
+  static async routeEvent(payload: any) {
+    // MailerLite webhooks usually have a single root object or an array of events
+    const events = Array.isArray(payload.events) ? payload.events : [payload];
+    
+    for (const event of events) {
+      if (!event || !event.type) continue;
+      
+      const eventType = event.type; // e.g. subscriber.created, campaign.click
+      
+      try {
+        await this.handleSingleEvent(eventType, event);
+      } catch (error) {
+        console.error(`[MailerLiteRouter] Failed to process event ${eventType}:`, error);
+      }
+    }
+  }
+
+  private static async handleSingleEvent(type: string, data: any) {
+    // Determine high-level category of the event
+    if (type.startsWith('campaign.')) {
+      await this.handleCampaignEvent(type, data);
+    } else if (type.startsWith('subscriber.')) {
+      await this.handleSubscriberEvent(type, data);
+    } else {
+      console.warn(`[MailerLiteRouter] Unhandled event category: ${type}`);
+    }
+  }
+
+  private static async handleCampaignEvent(type: string, data: any) {
+    switch(type) {
+      case 'campaign.click':
+      case 'campaign.open':
+      case 'campaign.sent':
+        // Log to Firestore Analytics / Lead Scoring
+        console.log(`[Campaign Event] ${type} for campaign ${data.campaign_id || 'unknown'}`);
+        await firestoreLogs.logQuickAction({
+          type: 'MAILERLITE_CAMPAIGN' as any,
+          content: `Campaign Event: ${type}`,
+          recipient_phone: 'SYSTEM',
+          status: 'PROCESSED' as any,
+          meta_id: data.id || `ml_camp_${Date.now()}`,
+          owner_id: 'mailerlite_router'
+        });
+        break;
+      default:
+        console.warn(`[Campaign Event] Unhandled type: ${type}`);
+    }
+  }
+
+  private static async handleSubscriberEvent(type: string, data: any) {
+    switch(type) {
+      // CRM Sync & Lifecycle
+      case 'subscriber.created':
+      case 'subscriber.active':
+      case 'subscriber.updated':
+      case 'subscriber.unsubscribed':
+      case 'subscriber.deleted':
+        console.log(`[Subscriber Lifecycle] ${type} for ${data.subscriber?.email || 'unknown'}`);
+        await firestoreLogs.logQuickAction({
+          type: 'MAILERLITE_SUBSCRIBER' as any,
+          content: `Subscriber Lifecycle: ${type}`,
+          recipient_phone: 'SYSTEM',
+          status: 'PROCESSED' as any,
+          meta_id: data.id || `ml_sub_${Date.now()}`,
+          owner_id: 'mailerlite_router'
+        });
+        break;
+
+      // Negative Signals (Cleanup)
+      case 'subscriber.bounced':
+      case 'subscriber.spam_reported':
+        console.warn(`[Subscriber Negative Signal] ${type} for ${data.subscriber?.email || 'unknown'}`);
+        // Here we'd typically scrub the user from other channels or lower their lead score
+        break;
+
+      // Automations & Funnels
+      case 'subscriber.form_submitted':
+      case 'subscriber.automation_triggered':
+      case 'subscriber.automation_completed':
+        console.log(`[Funnel Event] ${type}`);
+        break;
+
+      // Group & Tags Management
+      case 'subscriber.added_to_group':
+      case 'subscriber.removed_from_group':
+        console.log(`[Group Event] ${type}`);
+        break;
+
+      default:
+        console.warn(`[Subscriber Event] Unhandled type: ${type}`);
+    }
+  }
+}

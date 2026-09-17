@@ -11,7 +11,7 @@ import { IdempotencyEngine } from './outreach/idempotency';
 
 export interface WebhookQueueItem {
   id: string;
-  platform: 'instagram' | 'facebook' | 'whatsapp';
+  platform: 'instagram' | 'facebook' | 'whatsapp' | 'mailerlite';
   messageId: string;
   payload: any;
   receivedAt: string;
@@ -38,6 +38,7 @@ export const WEBHOOK_QUEUE: WebhookQueueItem[] = [
 
 export class WebhookFortress {
   private appSecret: string;
+  private mailerLiteSecret: string;
 
   constructor() {
     const isBrowser = typeof window !== 'undefined';
@@ -47,6 +48,7 @@ export class WebhookFortress {
       throw new Error('CRITICAL: META_APP_SECRET environment variable is missing in production.');
     }
     this.appSecret = secret || '0a2ecc05f90d7a16802d9e6a202dde90';
+    this.mailerLiteSecret = process.env.MAILERLITE_WEBHOOK_SECRET || 'JA2CYMmIIz';
   }
 
   /**
@@ -64,6 +66,33 @@ export class WebhookFortress {
 
       const expectedHmac = crypto
         .createHmac('sha256', this.appSecret)
+        .update(rawBody)
+        .digest('hex');
+
+      const sigBuffer = Buffer.from(signature, 'hex');
+      const expectedBuffer = Buffer.from(expectedHmac, 'hex');
+
+      if (sigBuffer.length !== expectedBuffer.length) {
+        return false;
+      }
+
+      return crypto.timingSafeEqual(sigBuffer, expectedBuffer);
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * Verify HMAC-SHA256 signature for MailerLite webhooks using timingSafeEqual.
+   */
+  verifyMailerLiteSignature(rawBody: string, signatureHeader: string | null): boolean {
+    if (!signatureHeader || !rawBody) return false;
+
+    try {
+      const signature = signatureHeader.replace(/^sha256=/, '').trim();
+      
+      const expectedHmac = crypto
+        .createHmac('sha256', this.mailerLiteSecret)
         .update(rawBody)
         .digest('hex');
 
@@ -99,7 +128,7 @@ export class WebhookFortress {
   /**
    * Enqueue raw webhook event and return in <200ms.
    */
-  enqueue(platform: 'instagram' | 'facebook' | 'whatsapp', messageId: string, payload: any): WebhookQueueItem {
+  enqueue(platform: 'instagram' | 'facebook' | 'whatsapp' | 'mailerlite', messageId: string, payload: any): WebhookQueueItem {
     const item: WebhookQueueItem = {
       id: `wq_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
       platform,
