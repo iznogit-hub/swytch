@@ -6,6 +6,8 @@ import {
   Network,
   Megaphone,
   Globe,
+  Award,
+  ListTree,
   ArrowRight
 } from 'lucide-react';
 
@@ -24,6 +26,24 @@ export default function PRDistributionPage() {
       title: 'Domain Backlink Network',
       description: 'Push PR articles across your network of free built websites to generate high-quality SEO backlinks.',
       icon: <Network className="h-6 w-6 text-amber-400" />,
+      href: '#',
+      status: 'In Development',
+      statusColor: 'text-amber-400 bg-amber-500/10 border border-amber-500/20',
+      gradient: 'from-amber-500/10 to-amber-500/5 hover:border-amber-500/40 shadow-[0_0_15px_rgba(251,191,36,0.05)]'
+    },
+    {
+      title: 'Premium Syndication Network',
+      description: 'Distribute Llama 3 AP-Style articles directly to Nasdaq, Yahoo Finance, Forbes, and Morningstar.',
+      icon: <Award className="h-6 w-6 text-amber-400" />,
+      href: '#',
+      status: 'In Development',
+      statusColor: 'text-amber-400 bg-amber-500/10 border border-amber-500/20',
+      gradient: 'from-amber-500/10 to-amber-500/5 hover:border-amber-500/40 shadow-[0_0_15px_rgba(251,191,36,0.05)]'
+    },
+    {
+      title: 'SEO Content Planner',
+      description: 'Llama 3 generates an entire month of SEO-optimized blogs and schedules them to WordPress/Webflow automatically.',
+      icon: <ListTree className="h-6 w-6 text-amber-400" />,
       href: '#',
       status: 'In Development',
       statusColor: 'text-amber-400 bg-amber-500/10 border border-amber-500/20',
@@ -62,7 +82,7 @@ export default function PRDistributionPage() {
               PR <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">Distribution</span>
             </h1>
             <p className="text-lg text-zinc-400 max-w-2xl">
-              Leverage your free domain network to generate backlinks, write AP-style press releases, and automate journalist outreach.
+              Leverage your free domain network to generate backlinks, hit Tier-1 publications (Nasdaq/Yahoo), and automate SEO.
             </p>
           </div>
         </div>

@@ -6,6 +6,7 @@ import {
   Activity,
   Users,
   Zap,
+  Gem,
   ArrowRight
 } from 'lucide-react';
 
@@ -37,13 +38,31 @@ export default function DashboardPage() {
       gradient: 'from-pink-500/10 to-pink-500/5 hover:border-pink-500/30'
     },
     {
-      title: 'AI Health Diagnostics',
-      description: 'Review Llama 3 decision logs, sentiment overrides, and automated DM success rates.',
-      icon: <Zap className="h-6 w-6 text-pink-400" />,
+      title: 'Global Performance Radar',
+      description: 'Aggregated view of ad spend, conversion rates, and engagement across all 6 connected platforms.',
+      icon: <Activity className="h-6 w-6 text-pink-400" />,
       href: '#',
       status: 'In Development',
       statusColor: 'text-pink-400 bg-pink-500/10 border border-pink-500/20',
       gradient: 'from-pink-500/10 to-pink-500/5 hover:border-pink-500/40 shadow-[0_0_15px_rgba(236,72,153,0.05)]'
+    },
+    {
+      title: 'Tier Provisioning & Quotas',
+      description: 'Monitor LITE / CLASSIC / PRO package allocations (Social Reach, Keywords, Live Investors).',
+      icon: <Gem className="h-6 w-6 text-pink-400" />,
+      href: '#',
+      status: 'In Development',
+      statusColor: 'text-pink-400 bg-pink-500/10 border border-pink-500/20',
+      gradient: 'from-pink-500/10 to-pink-500/5 hover:border-pink-500/40 shadow-[0_0_15px_rgba(236,72,153,0.05)]'
+    },
+    {
+      title: 'AI Health Diagnostics',
+      description: 'Review Llama 3 decision logs, sentiment overrides, and automated DM success rates.',
+      icon: <Zap className="h-6 w-6 text-pink-400" />,
+      href: '#',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-pink-500/10 to-pink-500/5 hover:border-pink-500/30'
     },
     {
       title: 'Revenue Projections',

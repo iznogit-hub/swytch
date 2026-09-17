@@ -6,6 +6,8 @@ import {
   FileText,
   BadgeDollarSign,
   ShieldAlert,
+  Presentation,
+  Database,
   ArrowRight
 } from 'lucide-react';
 
@@ -24,6 +26,24 @@ export default function ClientsPage() {
       title: 'Automated PDF Reporting',
       description: 'Llama 3 generates weekly ROAS and engagement reports and emails them directly to clients.',
       icon: <FileText className="h-6 w-6 text-violet-400" />,
+      href: '#',
+      status: 'In Development',
+      statusColor: 'text-violet-400 bg-violet-500/10 border border-violet-500/20',
+      gradient: 'from-violet-500/10 to-violet-500/5 hover:border-violet-500/40 shadow-[0_0_15px_rgba(139,92,246,0.05)]'
+    },
+    {
+      title: 'Llama 3 Pitch Deck Generator',
+      description: 'Llama 3 builds 40-slide market research and investor pitch decks tailored to the client’s specific niche and financial projections.',
+      icon: <Presentation className="h-6 w-6 text-violet-400" />,
+      href: '#',
+      status: 'In Development',
+      statusColor: 'text-violet-400 bg-violet-500/10 border border-violet-500/20',
+      gradient: 'from-violet-500/10 to-violet-500/5 hover:border-violet-500/40 shadow-[0_0_15px_rgba(139,92,246,0.05)]'
+    },
+    {
+      title: 'VC & Angel Database Scraper',
+      description: 'Scrape, verify, and automate cold-outreach to Crypto VC and Angel investors for clients seeking funding.',
+      icon: <Database className="h-6 w-6 text-violet-400" />,
       href: '#',
       status: 'In Development',
       statusColor: 'text-violet-400 bg-violet-500/10 border border-violet-500/20',
@@ -62,7 +82,7 @@ export default function ClientsPage() {
               Client <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-purple-500">Manager</span>
             </h1>
             <p className="text-lg text-zinc-400 max-w-2xl">
-              White-label your agency. Onboard authors, manage keys securely, and automate their weekly performance reporting.
+              White-label your agency. Offer PRO packages ($60k/mo) by automating pitch decks, VC lead gen, and reporting.
             </p>
           </div>
         </div>
