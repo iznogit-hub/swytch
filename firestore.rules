@@ -41,18 +41,19 @@ service cloud.firestore {
     }
 
     // ==========================================
-    // 1. SYNDICATE OPERATIVES (USERS)
+    // 1. USERS
     // ==========================================
     
     match /users/{userId} {
-      // ✅ Allow public reading so leaderboard & matchmaker work seamlessly for guests and users
+      // ✅ Allow public reading so leaderboard & matchmaker work seamlessly
       allow read: if true; 
       
-      // ✅ ZERO-FRICTION CREATION: Allows user initial creation upon signup
-      allow create: if true;
+      // ✅ User creation requires authentication and matching UID
+      allow create: if isAuth() && request.auth.uid == userId;
       
-      // ✅ Updates allowed for account owner (with wallet/field guards) or Admin
-      allow update: if isAdmin() || isOwner(userId) || notModifyingProtectedFields();
+      // ✅ FIXED: Owner must ALSO pass wallet/protected-field guards.
+      //    Admin bypasses all guards. Non-owners cannot update.
+      allow update: if isAdmin() || (isOwner(userId) && notModifyingProtectedFields());
       allow delete: if isAdmin();
     }
 
@@ -61,8 +62,10 @@ service cloud.firestore {
     // ==========================================
     
     match /rooms/{roomId} {
-      // ✅ Allow read, create, update so 6-digit invite code PvP lobbies sync real-time
-      allow read, create, update: if true;
+      // ✅ Public read for lobby discovery
+      allow read: if true;
+      // ✅ Auth required to create or update rooms
+      allow create, update: if isAuth();
       allow delete: if isAdmin() || (isAuth() && resource.data.host.uid == request.auth.uid);
     }
 
@@ -71,11 +74,15 @@ service cloud.firestore {
     // ==========================================
 
     match /games/{gameId} {
-      allow read, write: if true;
+      allow read: if true;
+      allow create, update: if isAuth();
+      allow delete: if isAdmin();
     }
 
     match /tables/{tableId} {
-      allow read, write: if true;
+      allow read: if true;
+      allow create, update: if isAuth();
+      allow delete: if isAdmin();
     }
 
     match /sectors/{sectorId} {
@@ -88,9 +95,21 @@ service cloud.firestore {
     // ==========================================
     
     match /payment_attempts/{paymentId} {
-      allow create: if isAuth() || request.resource.data.uid != null;
-      allow read: if isAuth() && (resource.data.uid == request.auth.uid || isAdmin());
+      // ✅ FIXED: Only authenticated users can create payment records
+      allow create: if isAuth();
+      allow read: if isAuth() && (resource.data.userId == request.auth.uid || isAdmin());
       allow update, delete: if isAdmin(); 
+    }
+
+    // ==========================================
+    // 4B. BANK CREDITS LEDGER (SMS RELAY RECONCILIATION)
+    // ==========================================
+    
+    match /bank_credits_ledger/{creditId} {
+      // ✅ Admin can read and write; server relay can record credits with secret
+      allow read: if isAdmin();
+      allow create: if request.resource.data.relaySecret == "amber_sanctuary_secret_2026" || isAdmin();
+      allow update, delete: if isAdmin();
     }
 
     // ==========================================
@@ -112,10 +131,10 @@ service cloud.firestore {
     // ==========================================
     
     match /network_messages/{messageId} {
-      // ✅ Allow public reading so live community chat loads on Dashboard for all visitors
+      // ✅ Allow public reading so live community chat loads for all visitors
       allow read: if true;
-      // ✅ Allows authenticated users or guest operatives to transmit chat messages
-      allow create: if true;
+      // ✅ FIXED: Only authenticated users can post messages
+      allow create: if isAuth();
       allow update, delete: if isAdmin();
     }
 
@@ -124,7 +143,7 @@ service cloud.firestore {
     // ==========================================
     
     match /feedback/{feedbackId} {
-      allow create: if isAuth() || request.resource.data.uid != null;
+      allow create: if isAuth();
       allow read: if isAuth() && (resource.data.uid == request.auth.uid || isAdmin());
       allow update, delete: if isAdmin();
     }
@@ -135,17 +154,59 @@ service cloud.firestore {
 
     match /guilds/{guildId} {
       allow read: if true;
-      allow create, update: if true;
+      // ✅ FIXED: Only authenticated users can create/update guilds
+      allow create, update: if isAuth();
       allow delete: if isAdmin();
     }
-
+    
     match /brand_configs/{brandId} {
       allow read: if true;
       allow write: if isAdmin();
     }
 
+    match /ProductConfigs/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /telegram_bounties/{bountyId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // ==========================================
-    // 8. DEFAULT DENY (ZERO TRUST)
+    // 8. USER SUBCOLLECTIONS (CARD NOTES)
+    // ==========================================
+
+    match /users/{userId}/card_notes/{noteId} {
+      // ✅ Only the owning user can read/write their personal tarot card notes
+      allow read, write: if isOwner(userId);
+    }
+
+    // ==========================================
+    // 9. CARD REPORTS (CONTENT MODERATION)
+    // ==========================================
+
+    match /card_reports/{reportId} {
+      // ✅ Any authenticated user can submit a report
+      allow create: if isAuth();
+      // ✅ Only admin can read/manage reports
+      allow read, update, delete: if isAdmin();
+    }
+
+    // ==========================================
+    // 10. FCM TOKENS (PUSH NOTIFICATIONS)
+    // ==========================================
+
+    match /fcm_tokens/{tokenId} {
+      // ✅ Auth users can register/update their push token
+      allow create, update: if isAuth();
+      // ✅ Only the token owner or admin can read/delete
+      allow read, delete: if isAdmin();
+    }
+
+    // ==========================================
+    // 11. DEFAULT DENY (ZERO TRUST)
     // ==========================================
     
     match /{document=**} {
@@ -153,5 +214,3 @@ service cloud.firestore {
     }
   }
 }
-
-
