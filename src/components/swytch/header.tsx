@@ -181,6 +181,19 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
             <span>MailerLite</span>
           </Link>
 
+          {/* 6. BOOKCLICKER */}
+          <Link
+            href="/bookclicker"
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition ${
+              pathname.startsWith('/bookclicker')
+                ? 'bg-pink-500/15 text-pink-300 border border-pink-500/30 shadow-[0_0_12px_rgba(236,72,153,0.2)]'
+                : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/60'
+            }`}
+          >
+            <BookOpen className="h-3.5 w-3.5 text-yellow-400" />
+            <span>BookClicker</span>
+          </Link>
+
 
 
           {/* Pipeline Mega-Menu Toggle */}

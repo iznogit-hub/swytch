@@ -8,9 +8,10 @@ import {
   Video,
   MessageSquare,
   BarChart3,
-  Webhook,
   Megaphone,
   Activity,
+  Bot,
+  Zap,
   ShieldCheck,
   ArrowRight
 } from 'lucide-react';
@@ -22,14 +23,23 @@ export default function FacebookHubPage() {
       title: 'Publishing Engine',
       description: 'Headless automation for Facebook Reels, Stories, and Group Posts.',
       icon: <Video className="h-6 w-6 text-pink-400" />,
-      href: '#',
-      status: 'In Development',
-      statusColor: 'text-zinc-500 bg-zinc-800/50',
-      gradient: 'from-pink-500/10 to-pink-500/5 hover:border-pink-500/30'
+      href: '/facebook/publishing',
+      status: 'Live & Active',
+      statusColor: 'text-pink-400 bg-pink-500/10 border border-pink-500/20',
+      gradient: 'from-pink-500/10 to-pink-500/5 hover:border-pink-500/40 shadow-[0_0_15px_rgba(236,72,153,0.05)]'
+    },
+    {
+      title: 'Engagement & DMs',
+      description: 'Private Replies, Ice Breakers, and 7-Day Human Agent Tag follow-ups.',
+      icon: <MessageSquare className="h-6 w-6 text-blue-400" />,
+      href: '/facebook/engagement',
+      status: 'Live & Active',
+      statusColor: 'text-blue-400 bg-blue-500/10 border border-blue-500/20',
+      gradient: 'from-blue-500/10 to-blue-500/5 hover:border-blue-500/40 shadow-[0_0_15px_rgba(59,130,246,0.05)]'
     },
     {
       title: 'Live Broadcast Studio',
-      description: 'Simulcast via RTMP to Pages and VIP Groups simultaneously.',
+      description: 'Simulcast via RTMP to Pages and VIP Groups simultaneously with overlays.',
       icon: <Radio className="h-6 w-6 text-red-400" />,
       href: '/facebook/live',
       status: 'Live & Active',
@@ -37,40 +47,31 @@ export default function FacebookHubPage() {
       gradient: 'from-red-500/10 to-red-500/5 hover:border-red-500/40 shadow-[0_0_15px_rgba(239,68,68,0.05)]'
     },
     {
-      title: 'Engagement & DMs',
-      description: 'Private Replies, Ice Breakers, and 7-Day Human Agent Tag follow-ups.',
-      icon: <MessageSquare className="h-6 w-6 text-blue-400" />,
+      title: 'Meta Ads ROAS Optimizer',
+      description: 'Llama 3 syncs with Ads Manager to auto-kill underperforming ad sets and scale winners.',
+      icon: <Megaphone className="h-6 w-6 text-orange-400" />,
       href: '#',
       status: 'In Development',
       statusColor: 'text-zinc-500 bg-zinc-800/50',
-      gradient: 'from-blue-500/10 to-blue-500/5 hover:border-blue-500/30'
+      gradient: 'from-orange-500/10 to-orange-500/5 hover:border-orange-500/30'
     },
     {
-      title: 'Audience Intelligence',
-      description: 'Competitor Algo-Matrix radar and rich CRM profile extraction.',
-      icon: <BarChart3 className="h-6 w-6 text-purple-400" />,
+      title: 'Lead Gen Webhooks',
+      description: 'Instantly captures leads from FB Lead Ads and routes them into MailerLite/WhatsApp.',
+      icon: <Zap className="h-6 w-6 text-emerald-400" />,
       href: '#',
       status: 'In Development',
       statusColor: 'text-zinc-500 bg-zinc-800/50',
-      gradient: 'from-purple-500/10 to-purple-500/5 hover:border-purple-500/30'
-    },
-    {
-      title: 'Real-Time Webhooks',
-      description: 'Sub-200ms listener for feed, ratings, and mentions.',
-      icon: <Webhook className="h-6 w-6 text-emerald-400" />,
-      href: '#',
-      status: 'Next Up',
-      statusColor: 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20',
       gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/30'
     },
     {
-      title: 'Marketing & Ads API',
-      description: 'Auto-boost viral organic Reels via Facebook Ads Manager.',
-      icon: <Megaphone className="h-6 w-6 text-orange-400" />,
+      title: 'Group Domination Auto-Poster',
+      description: 'Llama 3 spins organic content to avoid spam filters and auto-posts across multiple FB Groups.',
+      icon: <Bot className="h-6 w-6 text-purple-400" />,
       href: '#',
       status: 'Planned',
       statusColor: 'text-zinc-500 bg-zinc-800/50',
-      gradient: 'from-orange-500/10 to-orange-500/5 hover:border-orange-500/30'
+      gradient: 'from-purple-500/10 to-purple-500/5 hover:border-purple-500/30'
     }
   ];
 

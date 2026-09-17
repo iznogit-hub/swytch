@@ -8,9 +8,9 @@ import {
   Users,
   MessageSquare,
   BarChart3,
-  Lock,
-  Activity,
-  ShieldCheck,
+  Bot,
+  Zap,
+  Sparkles,
   ArrowRight,
   Send
 } from 'lucide-react';
@@ -19,40 +19,58 @@ import { SWYTCHHeader } from '@/components/swytch/header';
 export default function InstagramHubPage() {
   const modules = [
     {
-      title: 'Reels & Stories Composer',
-      description: 'Schedule, auto-publish, and manage Collabs & Branded Content.',
-      icon: <Video className="h-6 w-6 text-pink-400" />,
-      href: '/instagram/publishing',
+      title: 'Comment-to-DM Funnels',
+      description: 'Auto-DM leads when they comment a specific keyword on your posts.',
+      icon: <Zap className="h-6 w-6 text-pink-400" />,
+      href: '/instagram/engagement',
       status: 'Live & Active',
       statusColor: 'text-pink-400 bg-pink-500/10 border border-pink-500/20',
       gradient: 'from-pink-500/10 to-pink-500/5 hover:border-pink-500/40 shadow-[0_0_15px_rgba(236,72,153,0.05)]'
     },
     {
-      title: 'Engagement & DMs',
-      description: 'Private Replies and Ice Breakers for automated lead generation.',
-      icon: <MessageSquare className="h-6 w-6 text-purple-400" />,
-      href: '/instagram/engagement',
+      title: 'Llama 3 Caption Alchemist',
+      description: 'AI analyzes media intent to generate viral captions and trending hashtag clusters.',
+      icon: <Sparkles className="h-6 w-6 text-purple-400" />,
+      href: '/instagram/publishing',
       status: 'Live & Active',
       statusColor: 'text-purple-400 bg-purple-500/10 border border-purple-500/20',
       gradient: 'from-purple-500/10 to-purple-500/5 hover:border-purple-500/40 shadow-[0_0_15px_rgba(168,85,247,0.05)]'
     },
     {
-      title: 'Unified Inbox',
-      description: 'Centralized CRM for Instagram DMs and Comments.',
-      icon: <Send className="h-6 w-6 text-blue-400" />,
-      href: '/instagram/engagement',
+      title: 'Reels Trend Radar',
+      description: 'Scrapes trending audio and visual formats the algorithm is currently pushing.',
+      icon: <Video className="h-6 w-6 text-blue-400" />,
+      href: '/instagram/publishing',
       status: 'In Development',
       statusColor: 'text-zinc-500 bg-zinc-800/50',
       gradient: 'from-blue-500/10 to-blue-500/5 hover:border-blue-500/30'
     },
     {
-      title: 'Audience Analytics',
-      description: 'Track reach, saves, profile visits, and 24h heatmaps.',
-      icon: <BarChart3 className="h-6 w-6 text-emerald-400" />,
-      href: '#',
+      title: 'Influencer & Collab CRM',
+      description: 'Track ROI on shoutouts and automate outreach to micro-influencers.',
+      icon: <Users className="h-6 w-6 text-emerald-400" />,
+      href: '/instagram/publishing',
       status: 'In Development',
       statusColor: 'text-zinc-500 bg-zinc-800/50',
       gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/30'
+    },
+    {
+      title: 'Unified Inbox (AI Support)',
+      description: 'Centralized CRM for Instagram DMs with Llama 3 suggested replies.',
+      icon: <MessageSquare className="h-6 w-6 text-rose-400" />,
+      href: '/instagram/engagement',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-rose-500/10 to-rose-500/5 hover:border-rose-500/30'
+    },
+    {
+      title: 'Audience Analytics',
+      description: 'Track reach, saves, profile visits, and 24h heatmaps.',
+      icon: <BarChart3 className="h-6 w-6 text-sky-400" />,
+      href: '#',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-sky-500/10 to-sky-500/5 hover:border-sky-500/30'
     }
   ];
 

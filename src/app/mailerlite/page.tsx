@@ -6,7 +6,9 @@ import {
   Mail,
   Send,
   Users,
-  Activity,
+  Sparkles,
+  Zap,
+  Bot,
   ArrowRight
 } from 'lucide-react';
 import { SWYTCHHeader } from '@/components/swytch/header';
@@ -14,8 +16,35 @@ import { SWYTCHHeader } from '@/components/swytch/header';
 export default function MailerLiteHubPage() {
   const modules = [
     {
-      title: 'Newsletter Campaigns',
-      description: 'Auto-sync with the Blog engine to send daily Tarot insights.',
+      title: 'Llama 3 Auto-Pilot Newsletters',
+      description: 'Draft witty, engaging newsletters in your unique author voice from just a few bullet points.',
+      icon: <Sparkles className="h-6 w-6 text-orange-400" />,
+      href: '#',
+      status: 'In Development',
+      statusColor: 'text-orange-400 bg-orange-500/10 border border-orange-500/20',
+      gradient: 'from-orange-500/10 to-orange-500/5 hover:border-orange-500/40 shadow-[0_0_15px_rgba(249,115,22,0.05)]'
+    },
+    {
+      title: 'Reader Magnet Funnels',
+      description: 'Onboarding sequences that automatically tag new subscribers based on genre/book clicked.',
+      icon: <Zap className="h-6 w-6 text-orange-400" />,
+      href: '#',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-orange-500/10 to-orange-500/5 hover:border-orange-500/30'
+    },
+    {
+      title: 'Llama 3 Auto-Responder',
+      description: 'AI reads replies from mega-fans and drafts personalized responses for your approval.',
+      icon: <Bot className="h-6 w-6 text-orange-400" />,
+      href: '#',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-orange-500/10 to-orange-500/5 hover:border-orange-500/30'
+    },
+    {
+      title: 'High-Velocity Promo Blasts',
+      description: '1-Click deployment of 99-cent sale alerts exclusively to non-buyers.',
       icon: <Send className="h-6 w-6 text-orange-400" />,
       href: '#',
       status: 'Planned',
@@ -23,8 +52,8 @@ export default function MailerLiteHubPage() {
       gradient: 'from-orange-500/10 to-orange-500/5 hover:border-orange-500/30'
     },
     {
-      title: 'Subscriber CRM',
-      description: 'Manage segments and sync with Firebase Auth users.',
+      title: 'Subscriber CRM Sync',
+      description: 'Manage advanced audience segments and sync cross-platform.',
       icon: <Users className="h-6 w-6 text-orange-400" />,
       href: '#',
       status: 'Planned',

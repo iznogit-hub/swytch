@@ -8,24 +8,26 @@ import {
   Users,
   Activity,
   ArrowRight,
-  Webhook
+  Webhook,
+  Bot,
+  ShoppingCart
 } from 'lucide-react';
 import { SWYTCHHeader } from '@/components/swytch/header';
 
 export default function WhatsAppHubPage() {
   const modules = [
     {
-      title: 'WhatsApp Flows',
-      description: 'Native in-chat forms for lead capture without leaving the app.',
+      title: 'Native Flow Lead Capture',
+      description: 'Build interactive, in-chat forms (WhatsApp Flows) so users can book readings or buy products directly.',
       icon: <Users className="h-6 w-6 text-emerald-400" />,
       href: '#',
-      status: 'Planned',
-      statusColor: 'text-zinc-500 bg-zinc-800/50',
-      gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/30'
+      status: 'In Development',
+      statusColor: 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20',
+      gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/40 shadow-[0_0_15px_rgba(16,185,129,0.05)]'
     },
     {
-      title: 'Broadcast Campaigns',
-      description: 'Send daily Panchang or Tarot updates to subscribed users.',
+      title: 'Bulk Broadcast Campaigns',
+      description: 'Send mass, personalized promotional messages to thousands of opted-in users (e.g., Daily Drops).',
       icon: <MessageCircle className="h-6 w-6 text-emerald-400" />,
       href: '#',
       status: 'Planned',
@@ -33,9 +35,18 @@ export default function WhatsAppHubPage() {
       gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/30'
     },
     {
-      title: 'Webhooks & Auto-Replies',
-      description: 'Instant Llama 3 generated replies for customer support.',
-      icon: <Webhook className="h-6 w-6 text-emerald-400" />,
+      title: 'Llama 3 Support Agent',
+      description: 'Autonomous AI bot loaded with your knowledge base (RAG) to handle 90% of inquiries 24/7.',
+      icon: <Bot className="h-6 w-6 text-emerald-400" />,
+      href: '#',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/30'
+    },
+    {
+      title: 'Abandoned Cart Recovery',
+      description: 'Automated WA messages triggered when a user drops off at a checkout page.',
+      icon: <ShoppingCart className="h-6 w-6 text-emerald-400" />,
       href: '#',
       status: 'Planned',
       statusColor: 'text-zinc-500 bg-zinc-800/50',
@@ -57,7 +68,7 @@ export default function WhatsAppHubPage() {
               <h1 className="text-3xl font-extrabold tracking-tight text-white">WhatsApp Command Center</h1>
             </div>
             <p className="text-sm text-zinc-400 max-w-2xl">
-              The centralized hub for WhatsApp Business API interactions.
+              The centralized hub for WhatsApp Business API interactions. The ultimate high-ticket conversion engine.
             </p>
           </div>
         </div>

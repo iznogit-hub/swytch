@@ -6,6 +6,10 @@ import {
   MessageCircle,
   Users,
   Bot,
+  Send,
+  ShieldCheck,
+  LayoutGrid,
+  Lock,
   ArrowRight
 } from 'lucide-react';
 import { SWYTCHHeader } from '@/components/swytch/header';
@@ -13,18 +17,36 @@ import { SWYTCHHeader } from '@/components/swytch/header';
 export default function TelegramHubPage() {
   const modules = [
     {
-      title: 'Bot Father Automation',
-      description: 'Llama 3 powered bot to handle Tarot inquiries directly in Telegram.',
-      icon: <Bot className="h-6 w-6 text-sky-400" />,
+      title: 'Bot Father Broadcaster',
+      description: 'Push notifications, daily content, and links instantly to thousands of channel subscribers.',
+      icon: <Send className="h-6 w-6 text-sky-400" />,
+      href: '#',
+      status: 'In Development',
+      statusColor: 'text-sky-400 bg-sky-500/10 border border-sky-500/20',
+      gradient: 'from-sky-500/10 to-sky-500/5 hover:border-sky-500/40 shadow-[0_0_15px_rgba(56,189,248,0.05)]'
+    },
+    {
+      title: 'Llama 3 Anti-Spam Mod',
+      description: 'AI automatically detects and deletes scam messages, crypto bots, and offensive content.',
+      icon: <ShieldCheck className="h-6 w-6 text-sky-400" />,
       href: '#',
       status: 'Planned',
       statusColor: 'text-zinc-500 bg-zinc-800/50',
       gradient: 'from-sky-500/10 to-sky-500/5 hover:border-sky-500/30'
     },
     {
-      title: 'Channel Broadcaster',
-      description: 'Automatically push daily blog posts to the Telegram Channel.',
-      icon: <Users className="h-6 w-6 text-sky-400" />,
+      title: 'Inline Keyboard Menus',
+      description: 'Build rich, app-like navigation menus directly inside Telegram chats to drive conversions.',
+      icon: <LayoutGrid className="h-6 w-6 text-sky-400" />,
+      href: '#',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-sky-500/10 to-sky-500/5 hover:border-sky-500/30'
+    },
+    {
+      title: 'Paywall Gatekeeper',
+      description: 'Automatically kick users who haven\'t paid their monthly subscription fee for VIP groups.',
+      icon: <Lock className="h-6 w-6 text-sky-400" />,
       href: '#',
       status: 'Planned',
       statusColor: 'text-zinc-500 bg-zinc-800/50',
@@ -46,7 +68,7 @@ export default function TelegramHubPage() {
               <h1 className="text-3xl font-extrabold tracking-tight text-white">Telegram Command Center</h1>
             </div>
             <p className="text-sm text-zinc-400 max-w-2xl">
-              The centralized hub for Telegram Bot API operations and Channel broadcasts.
+              The centralized hub for Telegram Bot API operations. The ultimate community management engine.
             </p>
           </div>
         </div>
