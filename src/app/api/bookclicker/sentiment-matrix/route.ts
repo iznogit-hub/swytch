@@ -1,17 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { GroqEngine } from '@/lib/groq-engine';
 
 export const dynamic = 'force-dynamic';
 
-const GROQ_API_KEY = process.env.GROQ_API_KEY;
-
 export async function POST(request: NextRequest) {
-  if (!GROQ_API_KEY) {
-    return NextResponse.json(
-      { error: 'GROQ_API_KEY not configured. Please add it to your environment variables to use Llama 3.' },
-      { status: 401 }
-    );
-  }
-
   try {
     const { reviews } = await request.json();
 
@@ -31,39 +23,11 @@ Output your response as a valid JSON object matching this schema exactly:
 }
 Do not include any other text outside the JSON block.`;
 
-    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${GROQ_API_KEY}`,
-      },
-      body: JSON.stringify({
-        model: 'llama3-70b-8192',
-        response_format: { type: "json_object" },
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: `Analyze these reviews:\n\n${reviews}` }
-        ],
-        temperature: 0.3,
-        max_tokens: 1000,
-      }),
-    });
-
-    if (!res.ok) {
-      const errorData = await res.json().catch(() => null);
-      throw new Error(`Groq API error: ${errorData?.error?.message || res.statusText}`);
-    }
-
-    const data = await res.json();
-    let content = data.choices?.[0]?.message?.content || null;
-
-    if (!content) {
-      throw new Error('No response from Groq API.');
-    }
+    const generatedText = await GroqEngine.generateText(systemPrompt, `Analyze these reviews:\n\n${reviews}`);
 
     let parsedResponse;
     try {
-      parsedResponse = JSON.parse(content);
+      parsedResponse = JSON.parse(generatedText);
     } catch (e) {
       throw new Error('Failed to parse Groq API response as JSON.');
     }
@@ -72,7 +36,7 @@ Do not include any other text outside the JSON block.`;
   } catch (error: any) {
     console.error('[BookClicker Sentiment Matrix Error]', error);
     return NextResponse.json(
-      { error: error.message || 'Failed to analyze sentiment via Llama 3.' },
+      { error: error.message || 'Failed to analyze sentiment via Groq API.' },
       { status: 500 }
     );
   }

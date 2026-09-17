@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { db } from '@/lib/firebase';
+import { collection, getDocs } from 'firebase/firestore';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,14 +24,29 @@ export async function GET(request: NextRequest) {
 
     const data = await res.json();
     
+    // Fetch live bounties from Firestore instead of mocking
+    const bountiesRef = collection(db, 'telegram_bounties');
+    const snapshot = await getDocs(bountiesRef);
+    const campaigns: any[] = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+    // Fallback if the database is completely empty (initial setup)
+    if (campaigns.length === 0) {
+      campaigns.push({
+         id: "default-setup",
+         name: "Awaiting Configuration",
+         active: false,
+         reward: "0 SWYTCH",
+         requirement: "Configure in Swytch OS"
+      });
+    }
+    
     return NextResponse.json({
       success: true,
       webhookInfo: data.result,
-      campaigns: [
-        { id: 1, name: 'Main Airdrop Campaign', active: true, reward: '50 SWYTCH', requirement: '1 Invite' }
-      ] // We mock the database record slightly here as we don't have a Prisma setup for bounties yet, but the webhook check is real.
+      campaigns
     });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Failed to connect to Telegram.' }, { status: 500 });
+    console.error('[Telegram Bounties Error]', error);
+    return NextResponse.json({ error: error.message || 'Failed to connect to Telegram or Firestore.' }, { status: 500 });
   }
 }
