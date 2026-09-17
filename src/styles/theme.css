@@ -1,0 +1,39 @@
+/* Theme variables for Swytch UI */
+:root {
+  /* Light mode defaults */
+  --color-bg-primary: #f5f5f5;
+  --color-bg-secondary: #e0e0e0;
+  --color-bg-card: #ffffff;
+  --color-text-primary: #111111;
+  --color-text-secondary: #333333;
+  --color-primary: #8b5cf6; /* Indigo / violet */
+  --color-primary-dark: #7a4ed5;
+  --color-accent: #ff2d78; /* Pink accent */
+  --color-accent-dark: #e02766;
+  --color-success: #00ff88;
+  --color-warning: #ffb400;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-primary: #0a0a0a;
+    --color-bg-secondary: #111115;
+    --color-bg-card: #111115;
+    --color-text-primary: #e0e0e0;
+    --color-text-secondary: #c0c0c0;
+    --color-primary: #8b5cf6;
+    --color-primary-dark: #7a4ed5;
+    --color-accent: #ff2d78;
+    --color-accent-dark: #e02766;
+    --color-success: #00ff88;
+    --color-warning: #ffb400;
+  }
+}
+
+/* Utility classes using the variables */
+.bg-primary { background-color: var(--color-primary); }
+.bg-accent { background-color: var(--color-accent); }
+.bg-success { background-color: var(--color-success); }
+.text-primary { color: var(--color-primary); }
+.text-accent { color: var(--color-accent); }
+.text-success { color: var(--color-success); }

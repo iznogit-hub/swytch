@@ -134,9 +134,9 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
 
           {/* 2. FACEBOOK PILLAR */}
           <Link
-            href="/live"
+            href="/facebook"
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition ${
-              pathname === '/live'
+              pathname.startsWith('/facebook')
                 ? 'bg-pink-500/15 text-pink-300 border border-pink-500/30 shadow-[0_0_12px_rgba(236,72,153,0.2)]'
                 : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/60'
             }`}
@@ -291,7 +291,7 @@ export function SWYTCHHeader({ accounts = INITIAL_ACCOUNTS, onAccountSelect }: H
                     </div>
                   </Link>
                   <Link
-                    href="/live"
+                    href="/facebook/live"
                     onClick={() => setPipelineOpen(false)}
                     className="flex items-center gap-2 p-2 rounded-xl text-zinc-300 hover:bg-zinc-800/60 hover:text-white transition text-xs"
                   >
