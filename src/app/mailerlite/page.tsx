@@ -9,12 +9,42 @@ import {
   Sparkles,
   Zap,
   Bot,
+  TrendingUp,
+  Layers,
+  Split,
   ArrowRight
 } from 'lucide-react';
 import { SWYTCHHeader } from '@/components/swytch/header';
 
 export default function MailerLiteHubPage() {
   const modules = [
+    {
+      title: 'Lead Scoring & Heatmaps',
+      description: 'Score users based on open/click rates. Trigger high-ticket upsells for top engaged users.',
+      icon: <TrendingUp className="h-6 w-6 text-orange-400" />,
+      href: '#',
+      status: 'In Development',
+      statusColor: 'text-orange-400 bg-orange-500/10 border border-orange-500/20',
+      gradient: 'from-orange-500/10 to-orange-500/5 hover:border-orange-500/40 shadow-[0_0_15px_rgba(249,115,22,0.05)]'
+    },
+    {
+      title: 'Dynamic Content Blocks',
+      description: 'Show customized email text depending on the user\'s CRM tags (e.g., specific genres).',
+      icon: <Layers className="h-6 w-6 text-orange-400" />,
+      href: '#',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-orange-500/10 to-orange-500/5 hover:border-orange-500/30'
+    },
+    {
+      title: 'A/B Testing Engine',
+      description: 'Auto-test subject lines on 10% of the list, then deploy the winner to the remaining 80%.',
+      icon: <Split className="h-6 w-6 text-orange-400" />,
+      href: '#',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-orange-500/10 to-orange-500/5 hover:border-orange-500/30'
+    },
     {
       title: 'Llama 3 Auto-Pilot Newsletters',
       description: 'Draft witty, engaging newsletters in your unique author voice from just a few bullet points.',

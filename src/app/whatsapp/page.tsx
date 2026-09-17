@@ -7,18 +7,47 @@ import {
   MessageCircle,
   Users,
   Activity,
-  ArrowRight,
   Webhook,
   Bot,
-  ShoppingCart
+  ShoppingCart,
+  CreditCard,
+  Headset,
+  RefreshCw
 } from 'lucide-react';
 import { SWYTCHHeader } from '@/components/swytch/header';
 
 export default function WhatsAppHubPage() {
   const modules = [
     {
+      title: 'WhatsApp Commerce Catalogs',
+      description: 'Sync Shopify directly into WA. Users browse products, add to cart, and checkout natively.',
+      icon: <ShoppingCart className="h-6 w-6 text-emerald-400" />,
+      href: '#',
+      status: 'In Development',
+      statusColor: 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20',
+      gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/40 shadow-[0_0_15px_rgba(16,185,129,0.05)]'
+    },
+    {
+      title: 'In-Chat Payment Gateways',
+      description: 'Direct integration with Stripe/UPI so users pay inside the WhatsApp chat UI instantly.',
+      icon: <CreditCard className="h-6 w-6 text-emerald-400" />,
+      href: '#',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/30'
+    },
+    {
+      title: 'Drip Campaigns & Nurture',
+      description: 'Multi-day automated sequences (e.g., a "7-Day Tarot Journey" delivered daily via WA).',
+      icon: <RefreshCw className="h-6 w-6 text-emerald-400" />,
+      href: '#',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/30'
+    },
+    {
       title: 'Native Flow Lead Capture',
-      description: 'Build interactive, in-chat forms (WhatsApp Flows) so users can book readings or buy products directly.',
+      description: 'Build interactive, in-chat forms (WhatsApp Flows) so users can book readings or buy products.',
       icon: <Users className="h-6 w-6 text-emerald-400" />,
       href: '#',
       status: 'In Development',
@@ -26,9 +55,9 @@ export default function WhatsAppHubPage() {
       gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/40 shadow-[0_0_15px_rgba(16,185,129,0.05)]'
     },
     {
-      title: 'Bulk Broadcast Campaigns',
-      description: 'Send mass, personalized promotional messages to thousands of opted-in users (e.g., Daily Drops).',
-      icon: <MessageCircle className="h-6 w-6 text-emerald-400" />,
+      title: 'Multi-Agent Inbox Routing',
+      description: 'When Llama 3 gets stumped, it automatically routes the chat to a specific human agent\'s dashboard.',
+      icon: <Headset className="h-6 w-6 text-emerald-400" />,
       href: '#',
       status: 'Planned',
       statusColor: 'text-zinc-500 bg-zinc-800/50',
@@ -44,9 +73,18 @@ export default function WhatsAppHubPage() {
       gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/30'
     },
     {
+      title: 'Bulk Broadcast Campaigns',
+      description: 'Send mass, personalized promotional messages to thousands of opted-in users (e.g., Daily Drops).',
+      icon: <MessageCircle className="h-6 w-6 text-emerald-400" />,
+      href: '#',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/30'
+    },
+    {
       title: 'Abandoned Cart Recovery',
       description: 'Automated WA messages triggered when a user drops off at a checkout page.',
-      icon: <ShoppingCart className="h-6 w-6 text-emerald-400" />,
+      icon: <Activity className="h-6 w-6 text-emerald-400" />,
       href: '#',
       status: 'Planned',
       statusColor: 'text-zinc-500 bg-zinc-800/50',
@@ -73,7 +111,7 @@ export default function WhatsAppHubPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {modules.map((mod, i) => (
             <Link href={mod.href} key={i}>
               <div className={`relative group h-full rounded-2xl border border-zinc-800 bg-[#111115] overflow-hidden transition-all duration-300 ${mod.gradient}`}>

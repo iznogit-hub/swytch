@@ -10,12 +10,33 @@ import {
   ShieldCheck,
   LayoutGrid,
   Lock,
+  AppWindow,
+  Wallet,
+  UserX,
   ArrowRight
 } from 'lucide-react';
 import { SWYTCHHeader } from '@/components/swytch/header';
 
 export default function TelegramHubPage() {
   const modules = [
+    {
+      title: 'Telegram Mini Apps',
+      description: 'Launch complete React apps inside Telegram UI. Perfect for interactive Tarot draws or games.',
+      icon: <AppWindow className="h-6 w-6 text-sky-400" />,
+      href: '#',
+      status: 'In Development',
+      statusColor: 'text-sky-400 bg-sky-500/10 border border-sky-500/20',
+      gradient: 'from-sky-500/10 to-sky-500/5 hover:border-sky-500/40 shadow-[0_0_15px_rgba(56,189,248,0.05)]'
+    },
+    {
+      title: 'Web3 Token Gating',
+      description: 'Verify TON/Solana wallet balances to grant exclusive access to VIP premium groups.',
+      icon: <Wallet className="h-6 w-6 text-sky-400" />,
+      href: '#',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-sky-500/10 to-sky-500/5 hover:border-sky-500/30'
+    },
     {
       title: 'Bot Father Broadcaster',
       description: 'Push notifications, daily content, and links instantly to thousands of channel subscribers.',
@@ -29,6 +50,15 @@ export default function TelegramHubPage() {
       title: 'Llama 3 Anti-Spam Mod',
       description: 'AI automatically detects and deletes scam messages, crypto bots, and offensive content.',
       icon: <ShieldCheck className="h-6 w-6 text-sky-400" />,
+      href: '#',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-sky-500/10 to-sky-500/5 hover:border-sky-500/30'
+    },
+    {
+      title: 'Group Lurker Purge',
+      description: 'Deep analytics on message volume. Auto-purge inactive members to inflate engagement rates.',
+      icon: <UserX className="h-6 w-6 text-sky-400" />,
       href: '#',
       status: 'Planned',
       statusColor: 'text-zinc-500 bg-zinc-800/50',

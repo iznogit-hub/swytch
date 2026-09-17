@@ -12,6 +12,8 @@ import {
   Activity,
   Bot,
   Zap,
+  Globe,
+  Bell,
   ShieldCheck,
   ArrowRight
 } from 'lucide-react';
@@ -19,6 +21,24 @@ import { SWYTCHHeader } from '@/components/swytch/header';
 
 export default function FacebookHubPage() {
   const modules = [
+    {
+      title: 'Cross-Platform Custom Audiences',
+      description: 'Auto-sync high-value MailerLite/WhatsApp leads directly into FB Custom Audiences for Lookalikes.',
+      icon: <Globe className="h-6 w-6 text-pink-400" />,
+      href: '#',
+      status: 'In Development',
+      statusColor: 'text-pink-400 bg-pink-500/10 border border-pink-500/20',
+      gradient: 'from-pink-500/10 to-pink-500/5 hover:border-pink-500/40 shadow-[0_0_15px_rgba(236,72,153,0.05)]'
+    },
+    {
+      title: 'Messenger Recurring Notifications',
+      description: 'Bypass the 24h rule. Users opt-in to receive daily/weekly promotional broadcasts via Messenger.',
+      icon: <Bell className="h-6 w-6 text-pink-400" />,
+      href: '#',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-pink-500/10 to-pink-500/5 hover:border-pink-500/30'
+    },
     {
       title: 'Publishing Engine',
       description: 'Headless automation for Facebook Reels, Stories, and Group Posts.',
@@ -109,7 +129,7 @@ export default function FacebookHubPage() {
         </div>
 
         {/* Modules Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {modules.map((mod, i) => (
             <Link href={mod.href} key={i}>
               <div className={`relative group h-full rounded-2xl border border-zinc-800 bg-[#111115] overflow-hidden transition-all duration-300 ${mod.gradient}`}>

@@ -10,12 +10,32 @@ import {
   MessageSquareHeart,
   Users,
   Sparkles,
+  ImagePlus,
+  ShieldAlert,
   ArrowRight
 } from 'lucide-react';
 import { SWYTCHHeader } from '@/components/swytch/header';
 
 export default function BookClickerHubPage() {
   const modules = [
+    {
+      title: 'A+ Content Generator',
+      description: 'Llama 3 auto-generates text and prompts imagery for high-converting Amazon A+ rich media sections.',
+      icon: <ImagePlus className="h-6 w-6 text-yellow-400" />,
+      href: '#',
+      status: 'In Development',
+      statusColor: 'text-yellow-400 bg-yellow-500/10 border border-yellow-500/20',
+      gradient: 'from-yellow-500/10 to-yellow-500/5 hover:border-yellow-500/40 shadow-[0_0_15px_rgba(250,204,21,0.05)]'
+    },
+    {
+      title: 'Piracy & Trademark Scanner',
+      description: 'Automated scraping detects if someone uploaded a plagiarized or pirated version of your book to Kindle.',
+      icon: <ShieldAlert className="h-6 w-6 text-yellow-400" />,
+      href: '#',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-yellow-500/10 to-yellow-500/5 hover:border-yellow-500/30'
+    },
     {
       title: 'Review Sentiment Matrix',
       description: 'Llama 3 reads incoming Amazon reviews and categorizes reader sentiment instantly.',
@@ -91,7 +111,7 @@ export default function BookClickerHubPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {modules.map((mod, i) => (
             <Link href={mod.href} key={i}>
               <div className={`relative group h-full rounded-2xl border border-zinc-800 bg-[#111115] overflow-hidden transition-all duration-300 ${mod.gradient}`}>

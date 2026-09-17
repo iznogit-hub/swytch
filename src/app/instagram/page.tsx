@@ -11,6 +11,8 @@ import {
   Bot,
   Zap,
   Sparkles,
+  AtSign,
+  Gift,
   ArrowRight,
   Send
 } from 'lucide-react';
@@ -18,6 +20,24 @@ import { SWYTCHHeader } from '@/components/swytch/header';
 
 export default function InstagramHubPage() {
   const modules = [
+    {
+      title: 'Story Mention Triggers',
+      description: 'If a fan tags your account in their Story, instantly auto-DM them a "Thank You" & discount code.',
+      icon: <AtSign className="h-6 w-6 text-pink-400" />,
+      href: '#',
+      status: 'In Development',
+      statusColor: 'text-pink-400 bg-pink-500/10 border border-pink-500/20',
+      gradient: 'from-pink-500/10 to-pink-500/5 hover:border-pink-500/40 shadow-[0_0_15px_rgba(236,72,153,0.05)]'
+    },
+    {
+      title: 'Giveaway & Contest Automator',
+      description: 'AI verifies if users followed, liked, and tagged 3 friends before entering them into giveaways.',
+      icon: <Gift className="h-6 w-6 text-pink-400" />,
+      href: '#',
+      status: 'Planned',
+      statusColor: 'text-zinc-500 bg-zinc-800/50',
+      gradient: 'from-pink-500/10 to-pink-500/5 hover:border-pink-500/30'
+    },
     {
       title: 'Comment-to-DM Funnels',
       description: 'Auto-DM leads when they comment a specific keyword on your posts.',
@@ -108,7 +128,7 @@ export default function InstagramHubPage() {
         </div>
 
         {/* Modules Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {modules.map((mod, i) => (
             <Link href={mod.href} key={i}>
               <div className={`relative group h-full rounded-2xl border border-zinc-800 bg-[#111115] overflow-hidden transition-all duration-300 ${mod.gradient}`}>
