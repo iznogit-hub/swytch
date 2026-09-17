@@ -41,6 +41,28 @@ export class MailerLiteEventRouter {
   private static async handleCampaignEvent(type: string, data: any) {
     switch(type) {
       case 'campaign.click':
+        console.log(`[Campaign Event] ${type} for campaign ${data.campaign_id || 'unknown'}`);
+        // Check if the click was an Amazon Review intent
+        if (data.url && (data.url.includes('amazon.com/dp/') || data.url.includes('amazon.com/review'))) {
+          await firestoreLogs.logQuickAction({
+            type: 'REVIEW_INTENT_CLICK' as any,
+            content: `User clicked Amazon Review link: ${data.url}`,
+            recipient_phone: data.subscriber?.email || 'SYSTEM',
+            status: 'PROCESSED' as any,
+            meta_id: data.id || `ml_camp_${Date.now()}`,
+            owner_id: 'amazon_review_engine'
+          });
+        } else {
+          await firestoreLogs.logQuickAction({
+            type: 'MAILERLITE_CAMPAIGN' as any,
+            content: `Campaign Event: ${type}`,
+            recipient_phone: 'SYSTEM',
+            status: 'PROCESSED' as any,
+            meta_id: data.id || `ml_camp_${Date.now()}`,
+            owner_id: 'mailerlite_router'
+          });
+        }
+        break;
       case 'campaign.open':
       case 'campaign.sent':
         // Log to Firestore Analytics / Lead Scoring

@@ -52,6 +52,15 @@ export default function BookClickerHubPage() {
       status: 'Live',
       statusColor: 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20',
       gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/40 shadow-[0_0_15px_rgba(52,211,153,0.05)]'
+    },
+    {
+      title: 'Review Funnel Tracker',
+      description: 'Monitor Amazon review conversions. Auto-dispatches Facebook DMs to ARC readers who forget to review.',
+      icon: <TrendingUp className="h-6 w-6 text-emerald-400" />,
+      href: '#',
+      status: 'Live',
+      statusColor: 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20',
+      gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/40 shadow-[0_0_15px_rgba(52,211,153,0.05)]'
     }
   ];
 
