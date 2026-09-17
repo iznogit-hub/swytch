@@ -37,8 +37,6 @@ export function SWYTCHSidebar() {
 
   const navItems = [
     { name: 'Dashboard', icon: LayoutGrid, href: '/dashboard', activeColor: 'text-pink-400', activeBg: 'bg-pink-500/10 border-pink-500/20' },
-    { name: 'Clients & Agency', icon: Users, href: '/clients', activeColor: 'text-violet-400', activeBg: 'bg-violet-500/10 border-violet-500/20' },
-    { name: 'Pricing & Provisioning', icon: CreditCard, href: '/pricing', activeColor: 'text-emerald-400', activeBg: 'bg-emerald-500/10 border-emerald-500/20' },
     { name: 'PR Distribution', icon: Newspaper, href: '/pr-distribution', activeColor: 'text-amber-400', activeBg: 'bg-amber-500/10 border-amber-500/20' },
     { name: 'Growth Hacking', icon: Rocket, href: '/growth', activeColor: 'text-rose-400', activeBg: 'bg-rose-500/10 border-rose-500/20' },
     { divider: true },

@@ -56,11 +56,11 @@ export default function BookClickerHubPage() {
     {
       title: 'Llama 3 Blurb Optimizer',
       description: 'AI engine tuned to write high-converting Amazon HTML book descriptions.',
-      icon: <Sparkles className="h-6 w-6 text-yellow-400" />,
-      href: '#',
-      status: 'Planned',
-      statusColor: 'text-zinc-500 bg-zinc-800/50',
-      gradient: 'from-yellow-500/10 to-yellow-500/5 hover:border-yellow-500/30'
+      icon: <Sparkles className="h-6 w-6 text-emerald-400" />,
+      href: '/bookclicker/blurb-optimizer',
+      status: 'Live',
+      statusColor: 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20',
+      gradient: 'from-emerald-500/10 to-emerald-500/5 hover:border-emerald-500/40 shadow-[0_0_15px_rgba(52,211,153,0.05)]'
     },
     {
       title: 'KDP Royalties & KENP',
