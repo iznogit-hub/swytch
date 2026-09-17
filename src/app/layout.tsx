@@ -7,6 +7,7 @@ import { AuthProvider } from "@/lib/context/auth-context";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SoundProvider } from "@/components/sound-provider";
 import { RealtimeProvider } from "@/providers/realtime-provider"; 
+import { SWYTCHSidebar } from "@/components/swytch/sidebar";
 
 // --- METADATA ---
 export const metadata: Metadata = {
@@ -87,8 +88,11 @@ export default function RootLayout({
               <RealtimeProvider>
 
                 {/* ⚡ MAIN CONTENT WRAPPER */}
-                <div className="relative flex flex-col min-h-screen bg-[#0a0a0a] text-slate-100">
-                  {children}
+                <div className="relative flex min-h-screen bg-[#0a0a0a] text-slate-100 w-full overflow-hidden">
+                  <SWYTCHSidebar />
+                  <div className="flex-1 flex flex-col h-screen overflow-y-auto overflow-x-hidden relative">
+                    {children}
+                  </div>
                 </div>
 
                 {/* 🔔 NOTIFICATION SYSTEM (SWYTCH Purple Glass) */}
