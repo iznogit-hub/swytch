@@ -1,73 +1,53 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { metaGraph } from '@/lib/meta-graph';
-import { firestoreLogs } from '@/lib/firestore-logs';
-import { verifyCronSecret } from '@/lib/cron-auth';
+import { NextResponse } from 'next/server';
+import { PrismaClient } from '@prisma/client';
+import { generateText } from 'ai';
+import { createOpenAI } from '@ai-sdk/openai';
 
-export const dynamic = 'force-dynamic';
+const prisma = new PrismaClient();
+const xai = createOpenAI({
+  apiKey: process.env.XAI_API_KEY,
+  baseURL: 'https://api.x.ai/v1',
+});
 
-/**
- * Scheduled Posts Cron Runner
- * 1. Verifies Bearer CRON_SECRET authorization
- * 2. Queries posts scheduled for <= now
- * 3. Dispatches publishing via metaGraph
- * 4. Logs to Firestore collection logs_publishing
- */
-export async function GET(request: NextRequest) {
-  if (!verifyCronSecret(request)) {
-    return NextResponse.json({ error: 'Unauthorized: Invalid or missing CRON_SECRET' }, { status: 401 });
-  }
-
+export async function GET(req: Request) {
   try {
-    console.log('[Scheduler Cron] Processing queue for scheduled publications...');
+    const authHeader = req.headers.get('authorization');
+    if (authHeader !== `Bearer ${process.env.CRON_SECRET || 'swytch_cron_secret_dev'}`) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
 
-    // Query pending posts scheduled for <= now
-    const now = new Date();
-    const scheduledItem = {
-      id: `post_sched_${Date.now()}`,
-      igUserId: '17841400000000001',
-      videoUrl: 'https://cdn.loyalties.space/reels/demo-reel-01.mp4',
-      caption: 'Unlocking 10x organic distribution with SWYTCH OS #creator #growth',
-      collaborators: [],
-      mediaType: 'REELS' as const,
-      scheduledPublishTime: now,
-    };
-
-    const publishResult = await metaGraph.publishReel({
-      igUserId: scheduledItem.igUserId,
-      videoUrl: scheduledItem.videoUrl,
-      caption: scheduledItem.caption,
-      collaborators: scheduledItem.collaborators,
-      mediaType: scheduledItem.mediaType,
+    const recentPages = await prisma.pseoPage.findMany({
+      take: 5,
+      orderBy: { createdAt: 'desc' }
     });
 
-    // Record successful publication to Firestore logs_publishing
-    await firestoreLogs.logPublishing({
-      mediaId: publishResult.mediaId || `media_${Date.now()}`,
-      destinations: ['@st33ngy_n33ga'],
-      caption: scheduledItem.caption,
-      productTag: '78-Card Tarot Deck',
-      status: 'PUBLISHED',
+    if (recentPages.length === 0) {
+      return NextResponse.json({ message: 'No new articles to summarize.' });
+    }
+
+    const summaries = recentPages.map(p => `- ${p.seoTitle} (URL: https://loyalties.space/explore/${p.slug})`).join('\n');
+
+    const prompt = `Act as an expert PR writer. Write a 300-word Press Release summarizing these newly published tarot and esoteric insights. 
+Inject direct HTML href backlinks to these URLs. 
+
+Articles:
+${summaries}
+
+Output raw HTML suitable for a PR distribution network.`;
+
+    const { text } = await generateText({
+      model: xai('grok-beta'),
+      prompt,
+      temperature: 0.7,
     });
 
-    return NextResponse.json({
-      success: true,
-      processedAt: now.toISOString(),
-      queueStatus: 'OK',
-      publishedCount: 1,
-      items: [
-        {
-          target: '@st33ngy_n33ga',
-          mediaId: publishResult.mediaId,
-          status: 'PUBLISHED',
-        },
-      ],
-    });
+    // In a real scenario, this would be pushed to a PR distribution API
+    // For now, we return it in the cron response
+    console.log("[PR Generated]:", text);
+
+    return NextResponse.json({ success: true, prContent: text });
   } catch (error: any) {
-    console.error('[Scheduler Cron] Error processing scheduled items:', error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    console.error('[PR Generator Error]:', error);
+    return NextResponse.json({ error: 'Failed to generate PR', details: error.message }, { status: 500 });
   }
-}
-
-export async function POST(request: NextRequest) {
-  return GET(request);
 }

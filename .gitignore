@@ -70,3 +70,7 @@ Thumbs.db
 .vscode/
 *.swp
 *.swo
+
+# Playwright & DLQ
+data/playwright_profile
+data/dlq_queue.json
