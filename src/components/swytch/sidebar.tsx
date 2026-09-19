@@ -45,6 +45,7 @@ export function SWYTCHSidebar() {
     { name: 'WhatsApp', icon: Phone, href: '/whatsapp', activeColor: 'text-emerald-500', activeBg: 'bg-emerald-500/10 border-emerald-500/20' },
     { name: 'Telegram', icon: MessageCircle, href: '/telegram', activeColor: 'text-sky-500', activeBg: 'bg-sky-500/10 border-sky-500/20' },
     { name: 'Captured Leads', icon: Users, href: '/leads', activeColor: 'text-violet-400', activeBg: 'bg-violet-500/10 border-violet-500/20' },
+    { name: 'CRM Explorer', icon: Database, href: '/explorer', activeColor: 'text-indigo-400', activeBg: 'bg-indigo-500/10 border-indigo-500/20' },
     { name: 'MailerLite', icon: Mail, href: '/mailerlite', activeColor: 'text-orange-500', activeBg: 'bg-orange-500/10 border-orange-500/20' },
     { name: 'BookClicker', icon: BookOpen, href: '/bookclicker', activeColor: 'text-yellow-500', activeBg: 'bg-yellow-500/10 border-yellow-500/20' }
   ];

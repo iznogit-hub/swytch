@@ -30,30 +30,51 @@ export const SmartAdSlot = forwardRef<SmartAdSlotRef, SmartAdSlotProps>(
 
     useEffect(() => {
       let isMounted = true;
+      let timer: any = null;
 
       // Initialize GPT if it doesn't exist
       window.googletag = window.googletag || { cmd: [] };
 
-      window.googletag.cmd.push(() => {
-        if (!isMounted) return;
-        
-        // Define the slot and attach it to the div ID
-        slotRef.current = window.googletag.defineSlot(adUnitPath, size, slotId)
-          ?.addService(window.googletag.pubads());
-        
-        window.googletag.display(slotId);
-      });
-
-      // Ad-blocker detection check after 2 seconds
-      const timer = setTimeout(() => {
-        if (isMounted && containerRef.current) {
-          const height = containerRef.current.offsetHeight;
-          if (height === 0) {
-            setIsBlocked(true);
-            if (onAdBlocked) onAdBlocked();
+      const initAd = () => {
+        window.googletag.cmd.push(() => {
+          if (!isMounted) return;
+          
+          // Define the slot and attach it to the div ID
+          const slot = window.googletag.defineSlot(adUnitPath, size, slotId);
+          if (slot) {
+            slot.addService(window.googletag.pubads());
+            if (targeting) {
+              slot.setTargeting(targeting.key, targeting.value);
+            }
+            slotRef.current = slot;
           }
-        }
-      }, 2000);
+          
+          window.googletag.display(slotId);
+        });
+
+        // Ad-blocker detection check after 2 seconds
+        timer = setTimeout(() => {
+          if (isMounted && containerRef.current) {
+            const height = containerRef.current.offsetHeight;
+            if (height === 0) {
+              setIsBlocked(true);
+              if (onAdBlocked) onAdBlocked();
+            }
+          }
+        }, 2000);
+      };
+
+      // IAB TCF v2.2 Consent Guard
+      if (typeof window.__tcfapi !== 'undefined') {
+        window.__tcfapi('addEventListener', 2, (tcData: any, success: boolean) => {
+          if (success && (tcData.eventStatus === 'tcloaded' || tcData.eventStatus === 'useractioncomplete')) {
+            initAd();
+          }
+        });
+      } else {
+        // Non-EEA/UK traffic or TCF not present, proceed normally
+        initAd();
+      }
 
       return () => {
         isMounted = false;
