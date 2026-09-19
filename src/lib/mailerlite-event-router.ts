@@ -125,3 +125,44 @@ export class MailerLiteEventRouter {
     }
   }
 }
+
+export async function syncLeadToMailerLite(lead: any) {
+  const apiKey = process.env.MAILERLITE_API_KEY;
+  if (!apiKey) return;
+
+  const tags = [];
+  if (lead.source?.toLowerCase().includes('telegram')) tags.push('SOURCE_TELEGRAM');
+  if (lead.source?.toLowerCase().includes('reddit')) tags.push('SOURCE_REDDIT');
+  if (lead.topic?.toLowerCase().includes('career')) tags.push('INTENT_CAREER');
+  tags.push(`STATUS_${lead.status}`);
+
+  try {
+    const payload = {
+      email: `${lead.id}@placeholder.swytch.local`, // Fallback for pure phone leads
+      fields: {
+        phone: lead.phoneNumber ? `+${lead.phoneNumber.replace(/\D/g, '')}` : null,
+        telegram_id: lead.telegramId,
+        intent_score: lead.intentScore,
+        topic: lead.topic
+      },
+      groups: tags,
+      status: 'active'
+    };
+
+    const res = await fetch('https://connect.mailerlite.com/api/subscribers', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) {
+      console.error('[MailerLite Sync Error]:', await res.text());
+    }
+  } catch (error) {
+    console.error('[MailerLite Sync Exception]:', error);
+  }
+}

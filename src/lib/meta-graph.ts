@@ -1085,5 +1085,56 @@ export class MetaGraphClient {
     return allResponses;
   }
 }
-
 export const metaGraph = new MetaGraphClient();
+
+import crypto from 'crypto';
+
+export async function fireMetaConversionEvent(lead: any) {
+  const pixelId = process.env.META_PIXEL_ID;
+  const token = process.env.META_CAPI_TOKEN;
+
+  if (!pixelId || !token) {
+    console.warn('[Meta CAPI] Missing META_PIXEL_ID or META_CAPI_TOKEN');
+    return;
+  }
+
+  const hashData = (data: string | null | undefined) => {
+    if (!data) return undefined;
+    const normalized = data.trim().toLowerCase();
+    return crypto.createHash('sha256').update(normalized).digest('hex');
+  };
+
+  const payload = {
+    data: [
+      {
+        event_name: 'Lead',
+        event_time: Math.floor(Date.now() / 1000),
+        action_source: 'system_generated',
+        event_id: lead.id,
+        user_data: {
+          ph: hashData(lead.phoneNumber),
+          external_id: hashData(lead.telegramId || lead.id),
+        },
+        custom_data: {
+          intent_score: lead.intentScore,
+          topic: lead.topic,
+          source: lead.source
+        }
+      }
+    ]
+  };
+
+  try {
+    const res = await fetch(`https://graph.facebook.com/v23.0/${pixelId}/events?access_token=${token}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    
+    if (!res.ok) {
+      console.error('[Meta CAPI Error]:', await res.text());
+    }
+  } catch (error) {
+    console.error('[Meta CAPI Exception]:', error);
+  }
+}

@@ -8,7 +8,7 @@ import {
   Rocket, MessageCircle, Crosshair,
   Facebook, Instagram, Phone,
   BookOpen, Newspaper, BarChart3,
-  Mail, PlayCircle, Menu, X, Zap
+  Mail, PlayCircle, Menu, X, Zap, HardDrive
 } from 'lucide-react';
 
 const navGroups = [
@@ -25,7 +25,8 @@ const navGroups = [
     items: [
       { name: 'Growth & Reddit', icon: Rocket, href: '/growth' },
       { name: 'Telegram Trap', icon: MessageCircle, href: '/telegram' },
-      { name: 'Outreach Cockpit', icon: Crosshair, href: '/outreach' }
+      { name: 'Outreach Cockpit', icon: Crosshair, href: '/outreach' },
+      { name: 'Data OS', icon: HardDrive, href: '/data-collection' }
     ]
   },
   {

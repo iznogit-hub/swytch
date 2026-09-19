@@ -477,7 +477,6 @@ model LiveIntentLead {
   updatedAt        DateTime @updatedAt
 
   @@index([status, intentScore])
-  @@index([status, intentScore])
   @@index([attributionToken])
 }
 
@@ -490,4 +489,14 @@ model AudienceSegment {
   lastUpdated    DateTime @updatedAt
 
   @@unique([country, city, dominantIntent])
+}
+
+model ProcessedData {
+  id                String   @id @default(cuid())
+  sourceUrl         String
+  extractedEntities Json
+  sentiment         String
+  createdAt         DateTime @default(now())
+
+  @@index([createdAt])
 }

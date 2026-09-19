@@ -75,13 +75,43 @@ export async function POST(request: NextRequest) {
   const targetUser = cookieUser || 'fb_usr_amber_owner';
 
   const body = await request.json();
-  const { commentId, recipientUsername, message } = body;
-
-  if (!commentId || !message) {
+  // We'll support both internal direct dispatch and webhook-like payloads
+  const commentId = body.commentId || body.value?.id;
+  const messageText = body.message || body.value?.text || '';
+  const recipientUsername = body.recipientUsername || body.value?.from?.username || 'follower';
+  
+  if (!commentId || !messageText) {
     return NextResponse.json(
       { error: 'commentId and message are required' },
       { status: 400 }
     );
+  }
+
+  const { PrismaClient } = await import('@prisma/client');
+  const prisma = new PrismaClient();
+  const crypto = await import('crypto');
+
+  let textMsg = messageText;
+  
+  // Keyword interception logic
+  if (messageText.toUpperCase().includes('READING')) {
+    const attributionToken = `IG_${crypto.randomUUID()}`;
+    const botUsername = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || 'ShiningTarotBot';
+    textMsg = `Hey there! Get your exclusive reading by connecting here: https://t.me/${botUsername}?start=${attributionToken}`;
+
+    // Bridge organic reach to V5 CRM
+    await prisma.liveIntentLead.create({
+      data: {
+        source: 'instagram',
+        authorId: recipientUsername,
+        content: messageText,
+        postUrl: `comment_${commentId}`,
+        intentScore: 85,
+        topic: 'Requested Reading',
+        status: 'UNPROCESSED',
+        attributionToken
+      }
+    });
   }
 
   const tokens = await userTokenBridge.getUserTokens(targetUser);
@@ -96,7 +126,7 @@ export async function POST(request: NextRequest) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           access_token: token,
-          message,
+          message: textMsg,
         }),
       });
       const data = await res.json();
@@ -108,8 +138,8 @@ export async function POST(request: NextRequest) {
 
   const log = await firestoreLogs.logPrivateReply({
     comment_id: commentId,
-    recipient_username: recipientUsername || 'follower',
-    message,
+    recipient_username: recipientUsername,
+    message: textMsg,
     wamid,
     status: 'DELIVERED',
   });
@@ -122,6 +152,6 @@ export async function POST(request: NextRequest) {
     latencyMs,
     wamid,
     log,
-    message: `Private reply dispatched directly to ${recipientUsername || 'user'} in Instagram direct thread`,
+    message: `Private reply dispatched directly to ${recipientUsername} in Instagram direct thread`,
   });
 }
