@@ -1,40 +1,45 @@
 module.exports = {
   apps: [
     {
-      name: 'swytch-web',
-      script: 'node_modules/next/dist/bin/next',
-      args: 'start -p 3000',
-      instances: 'max',
-      exec_mode: 'cluster',
-      max_memory_restart: '1G',
-      autorestart: true,
+      name: "swytch-web",
+      script: "npm",
+      args: "start",
+      exec_mode: "cluster",
+      instances: "max",
       env: {
-        NODE_ENV: 'production',
-        PORT: 3000,
-      },
-      log_date_format: 'YYYY-MM-DD HH:mm:ss Z',
-      error_file: './logs/pm2-error.log',
-      out_file: './logs/pm2-out.log',
-      merge_logs: true,
+        NODE_ENV: "production",
+      }
     },
     {
-      name: 'swytch-worker',
-      script: 'scripts/worker-cluster.ts',
-      interpreter: 'node',
-      interpreter_args: '--loader tsx',
-      instances: 1,
-      exec_mode: 'fork',
-      autorestart: true,
+      name: "firehose-agent",
+      script: "./scripts/python/firehose_streamer.py",
+      interpreter: "python3",
+      max_restarts: 10,
+      restart_delay: 4000,
+      env: {
+        PYTHONUNBUFFERED: "1",
+      }
+    },
+    {
+      name: "stealth-actuator",
+      script: "./scripts/python/stealth_actuator.py",
+      interpreter: "python3",
       max_restarts: 10,
       restart_delay: 5000,
-      max_memory_restart: '512M',
       env: {
-        NODE_ENV: 'production',
-      },
-      log_date_format: 'YYYY-MM-DD HH:mm:ss Z',
-      error_file: './logs/pm2-error.log',
-      out_file: './logs/pm2-out.log',
-      merge_logs: true,
+        PYTHONUNBUFFERED: "1",
+        PLAYWRIGHT_HEADLESS: "true",
+      }
     },
-  ],
+    {
+      name: "telegram-trap",
+      script: "./scripts/python/telegram_bot.py",
+      interpreter: "python3",
+      max_restarts: 10,
+      restart_delay: 4000,
+      env: {
+        PYTHONUNBUFFERED: "1",
+      }
+    }
+  ]
 };
