@@ -477,5 +477,17 @@ model LiveIntentLead {
   updatedAt        DateTime @updatedAt
 
   @@index([status, intentScore])
+  @@index([status, intentScore])
   @@index([attributionToken])
+}
+
+model AudienceSegment {
+  id             String   @id @default(uuid())
+  country        String
+  city           String
+  dominantIntent String
+  hitCount       Int      @default(0)
+  lastUpdated    DateTime @updatedAt
+
+  @@unique([country, city, dominantIntent])
 }
