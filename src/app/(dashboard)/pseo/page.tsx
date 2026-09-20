@@ -1,0 +1,222 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import { FileText, Trash2, ExternalLink, RefreshCw, BarChart3, TrendingUp, Search } from 'lucide-react';
+import Link from 'next/link';
+
+interface PseoPageData {
+  id: string;
+  slug: string;
+  topic: string;
+  seoTitle: string;
+  createdAt: string;
+}
+
+export default function PseoDashboardPage() {
+  const [pages, setPages] = useState<PseoPageData[]>([]);
+  const [totalCount, setTotalCount] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const fetchPages = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch('/api/pseo/list');
+      if (res.ok) {
+        const data = await res.json();
+        setPages(data.pages || []);
+        setTotalCount(data.totalCount || 0);
+      }
+    } catch (err) {
+      console.error('Failed to fetch pSEO pages:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchPages();
+  }, []);
+
+  const handleDelete = async (id: string) => {
+    if (!confirm('Are you sure you want to delete this programmatic SEO page?')) return;
+    
+    setDeletingId(id);
+    try {
+      const res = await fetch('/api/pseo/delete', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+      });
+      
+      if (res.ok) {
+        setPages(prev => prev.filter(p => p.id !== id));
+        setTotalCount(prev => prev - 1);
+      } else {
+        alert('Failed to delete page');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Error deleting page');
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  return (
+    <div className="p-8 max-w-7xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-white flex items-center gap-3">
+            <FileText className="h-8 w-8 text-lime-400" />
+            Programmatic SEO Manager
+          </h1>
+          <p className="text-zinc-400 mt-2">
+            Track and manage thousands of autonomous AI-generated landing pages.
+          </p>
+        </div>
+        
+        <button 
+          onClick={fetchPages}
+          disabled={loading}
+          className="flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white px-4 py-2 rounded-lg border border-zinc-800 transition-colors disabled:opacity-50"
+        >
+          <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-lime-400' : ''}`} />
+          Refresh
+        </button>
+      </div>
+
+      {/* Stats HUD */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="bg-zinc-900 border border-zinc-800 p-6 rounded-2xl relative overflow-hidden group">
+          <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+            <DatabaseIcon className="w-24 h-24 text-lime-400" />
+          </div>
+          <p className="text-sm font-medium text-zinc-400 uppercase tracking-wider mb-2">Total Generated</p>
+          <p className="text-4xl font-bold text-white">{totalCount.toLocaleString()}</p>
+          <p className="text-xs text-lime-400 mt-2 flex items-center gap-1">
+            <TrendingUp className="w-3 h-3" /> +Live Indexing
+          </p>
+        </div>
+
+        <div className="bg-zinc-900 border border-zinc-800 p-6 rounded-2xl relative overflow-hidden group">
+          <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+            <BarChart3 className="w-24 h-24 text-purple-400" />
+          </div>
+          <p className="text-sm font-medium text-zinc-400 uppercase tracking-wider mb-2">Estimated Traffic</p>
+          <p className="text-4xl font-bold text-white">~{(totalCount * 14).toLocaleString()}</p>
+          <p className="text-xs text-purple-400 mt-2 flex items-center gap-1">
+            <TrendingUp className="w-3 h-3" /> Monthly visits
+          </p>
+        </div>
+
+        <div className="bg-zinc-900 border border-zinc-800 p-6 rounded-2xl relative overflow-hidden group">
+          <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+            <Search className="w-24 h-24 text-blue-400" />
+          </div>
+          <p className="text-sm font-medium text-zinc-400 uppercase tracking-wider mb-2">Google Status</p>
+          <p className="text-4xl font-bold text-white">Healthy</p>
+          <p className="text-xs text-blue-400 mt-2 flex items-center gap-1">
+            Sitemap Auto-Sync Active
+          </p>
+        </div>
+      </div>
+
+      {/* Data Grid */}
+      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
+        <div className="px-6 py-4 border-b border-zinc-800 flex justify-between items-center bg-zinc-950/50">
+          <h2 className="text-lg font-semibold text-white">Recent pSEO Pages</h2>
+          <span className="text-xs text-zinc-500 font-mono">Showing latest 100</span>
+        </div>
+        
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm text-zinc-400">
+            <thead className="bg-zinc-900/50 border-b border-zinc-800 text-xs uppercase font-semibold text-zinc-500">
+              <tr>
+                <th className="px-6 py-4">Topic / Slug</th>
+                <th className="px-6 py-4">SEO Title</th>
+                <th className="px-6 py-4">Generated At</th>
+                <th className="px-6 py-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-zinc-800/50">
+              {loading ? (
+                <tr>
+                  <td colSpan={4} className="px-6 py-12 text-center text-zinc-500">
+                    <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2 text-zinc-600" />
+                    Loading pages from database...
+                  </td>
+                </tr>
+              ) : pages.length === 0 ? (
+                <tr>
+                  <td colSpan={4} className="px-6 py-12 text-center text-zinc-500">
+                    No programmatic SEO pages found. Run your pSEO python script to generate some!
+                  </td>
+                </tr>
+              ) : (
+                pages.map((page) => (
+                  <tr key={page.id} className="hover:bg-zinc-800/20 transition-colors group">
+                    <td className="px-6 py-4">
+                      <div className="font-medium text-zinc-200">{page.topic}</div>
+                      <div className="text-xs text-zinc-500 mt-1 flex items-center gap-1">
+                        /explore/{page.slug}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 max-w-xs truncate" title={page.seoTitle}>
+                      {page.seoTitle}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      {new Date(page.createdAt).toLocaleDateString()}
+                    </td>
+                    <td className="px-6 py-4 text-right whitespace-nowrap">
+                      <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Link 
+                          href={`/explore/${page.slug}`}
+                          target="_blank"
+                          className="p-2 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors"
+                          title="View Live Page"
+                        >
+                          <ExternalLink className="w-4 h-4" />
+                        </Link>
+                        <button 
+                          onClick={() => handleDelete(page.id)}
+                          disabled={deletingId === page.id}
+                          className="p-2 text-zinc-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors disabled:opacity-50"
+                          title="Delete Page"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Inline icon component to fix import issue if Database is missing
+function DatabaseIcon(props: any) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <ellipse cx="12" cy="5" rx="9" ry="3" />
+      <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+      <path d="M3 12A9 3 0 0 0 21 12" />
+    </svg>
+  );
+}

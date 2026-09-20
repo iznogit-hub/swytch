@@ -8,7 +8,7 @@ import {
   Rocket, MessageCircle, Crosshair,
   Facebook, Instagram, Phone,
   BookOpen, Newspaper, BarChart3,
-  Mail, PlayCircle, Menu, X, Zap, HardDrive
+  Mail, PlayCircle, Menu, X, Zap, HardDrive, FileText
 } from 'lucide-react';
 
 const navGroups = [
@@ -42,7 +42,8 @@ const navGroups = [
     items: [
       { name: 'BookClicker', icon: BookOpen, href: '/bookclicker' },
       { name: 'PR Distribution', icon: Newspaper, href: '/pr-distribution' },
-      { name: 'Analytics', icon: BarChart3, href: '/analytics' }
+      { name: 'Analytics', icon: BarChart3, href: '/analytics' },
+      { name: 'pSEO Manager', icon: FileText, href: '/pseo' }
     ]
   },
   {
