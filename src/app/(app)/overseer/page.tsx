@@ -10,7 +10,7 @@ import {
   Terminal, Megaphone, ShieldCheck, LayoutTemplate, Briefcase,
   Activity, Zap, Loader2, MessageSquare, Send, ShieldAlert, Cpu,
   Server, HardDrive, Sparkles, Phone, Copy, CheckCheck, Package,
-  ArrowUpRight, Share2, Layers, ArrowRight
+  ArrowUpRight, Share2, Layers, ArrowRight, RefreshCw
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -23,7 +23,7 @@ import Link from "next/link";
 // Import Data for reference mapping
 import { NICHE_DATA, MARKETING_PACKAGES } from "@/lib/niche-data";
 
-type TabState = "DEPLOYMENTS" | "CREATOR_ACCOUNTS" | "TOKEN_VAULT" | "SYSTEM_LOGS" | "ORDERS";
+type TabState = "DEPLOYMENTS" | "CREATOR_ACCOUNTS" | "TOKEN_VAULT" | "SYSTEM_LOGS" | "ORDERS" | "OUTREACH_APPROVALS";
 
 export default function AdminDashboardPage() {
   const { userData } = useAuth(); 
@@ -38,6 +38,10 @@ export default function AdminDashboardPage() {
   
   const [loading, setLoading] = useState(true);
   const [processing, setProcessing] = useState<string | null>(null);
+
+  // Outreach State
+  const [drafts, setDrafts] = useState<any[]>([]);
+  const [fetchingDrafts, setFetchingDrafts] = useState(false);
 
   useEffect(() => {
     const unsubClients = onSnapshot(query(collection(db, "users")), (snap) => {
@@ -58,6 +62,25 @@ export default function AdminDashboardPage() {
      return ownedTpls.length > 0 || ownedMktg.length > 0 || !!c.deployment?.selectedTemplate;
   });
   const liveWebsites = clients.filter(c => c.websiteStatus === "live" && !!c.deployment?.vercelUrl);
+
+  const fetchDrafts = async () => {
+    setFetchingDrafts(true);
+    try {
+      const res = await fetch('/api/outreach/drafts');
+      const data = await res.json();
+      if (res.ok) setDrafts(data.drafts || []);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setFetchingDrafts(false);
+    }
+  };
+
+  useEffect(() => {
+    if (activeTab === "OUTREACH_APPROVALS") {
+      fetchDrafts();
+    }
+  }, [activeTab]);
 
   // --- ACTIONS ---
 
@@ -150,6 +173,28 @@ export default function AdminDashboardPage() {
     setTimeout(() => setCopiedPacketId(null), 2500);
   };
 
+  const handleApproveOutreach = async (leadId: string, draftReply: string) => {
+    play("success");
+    setProcessing(`approve_${leadId}`);
+    try {
+      const res = await fetch('/api/outreach/approve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ leadId, draftReply })
+      });
+      if (res.ok) {
+        toast.success('Pushed to Execution Queue for stealth_actuator!');
+        setDrafts(prev => prev.filter(d => d.id !== leadId));
+      } else {
+        toast.error('Failed to approve lead.');
+      }
+    } catch (e) {
+      toast.error('Error approving lead.');
+    } finally {
+      setProcessing(null);
+    }
+  };
+
   return (
     <main className="h-screen w-full bg-[#08090e] text-slate-100 font-sans overflow-hidden flex flex-col selection:bg-indigo-600 selection:text-white">
       
@@ -174,6 +219,13 @@ export default function AdminDashboardPage() {
 
           {/* Navigation Tabs */}
           <div className="flex flex-wrap items-center glass-card p-1 rounded-2xl border border-white/10 gap-1">
+            <button 
+              onClick={() => setActiveTab("OUTREACH_APPROVALS")} 
+              className={cn("px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer flex items-center gap-1.5", activeTab === "OUTREACH_APPROVALS" ? "bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md" : "text-slate-400 hover:text-white")}
+            >
+              <Send size={13} />
+              AI Outreach Queue
+            </button>
             <button 
               onClick={() => setActiveTab("DEPLOYMENTS")} 
               className={cn("px-4 py-2 rounded-xl text-xs font-bold font-display transition-all cursor-pointer", activeTab === "DEPLOYMENTS" ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md" : "text-slate-400 hover:text-white")}
@@ -255,6 +307,76 @@ export default function AdminDashboardPage() {
                           className="w-full h-11 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg cursor-pointer"
                         >
                           {processing === client.id ? <Loader2 className="animate-spin" size={16} /> : <><CheckCircle2 size={16} className="mr-2" /> Verify & Unlock Node</>}
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* === TAB 1.5: OUTREACH APPROVALS === */}
+            {activeTab === "OUTREACH_APPROVALS" && (
+              <div className="space-y-6">
+                <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+                  <div>
+                    <h2 className="text-xl font-bold text-white font-display">AI Outreach Approval Queue</h2>
+                    <p className="text-xs text-slate-400 mt-0.5">Approve AI-drafted responses to push them to the stealth_actuator Python engine</p>
+                  </div>
+                  <button onClick={fetchDrafts} className="text-xs font-mono text-slate-400 hover:text-white border border-white/10 px-3 py-1.5 rounded-lg flex items-center gap-2">
+                    {fetchingDrafts ? <Loader2 className="h-3 w-3 animate-spin" /> : <RefreshCw className="h-3 w-3" />}
+                    Refresh Queue
+                  </button>
+                </div>
+
+                {drafts.length === 0 ? (
+                  <div className="glass-card p-12 rounded-3xl text-center border border-white/[0.08]">
+                    <Sparkles size={40} className="text-sky-400 mx-auto mb-3" />
+                    <h3 className="text-lg font-bold text-white font-display mb-1">Queue Empty</h3>
+                    <p className="text-xs text-slate-400 font-mono">No pending AI outreach drafts. The python stealth_collector is hunting.</p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 gap-6">
+                    {drafts.map((draft) => (
+                      <div key={draft.id} className="glass-card p-6 rounded-3xl border border-white/10 space-y-4 shadow-xl">
+                        <div className="flex justify-between items-start">
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <span className="bg-sky-500/10 text-sky-400 border border-sky-500/20 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase">
+                                {draft.source}
+                              </span>
+                              <h3 className="font-bold text-lg text-white font-display">Intent Score: {draft.intentScore}/10</h3>
+                            </div>
+                            <p className="text-xs text-slate-400 font-mono mt-1">Topic: {draft.topic}</p>
+                          </div>
+                          <a href={draft.postUrl} target="_blank" rel="noreferrer" className="text-sky-400 hover:text-sky-300">
+                            <ExternalLink size={16} />
+                          </a>
+                        </div>
+
+                        <div className="p-4 bg-black/40 rounded-2xl border border-white/[0.06] text-xs font-mono text-slate-300 space-y-2">
+                          <p className="text-slate-500 font-bold mb-1">Original Post ({draft.authorId}):</p>
+                          <p className="line-clamp-3">{draft.content}</p>
+                        </div>
+                        
+                        <div className="p-4 bg-[#080d14] rounded-2xl border border-sky-500/20 text-xs font-mono text-sky-100 space-y-2">
+                          <p className="text-sky-400 font-bold mb-1 flex items-center gap-1.5"><Sparkles size={12}/> AI Drafted Reply:</p>
+                          <textarea 
+                            className="w-full bg-black/30 border border-white/10 rounded-lg p-3 min-h-[80px] focus:outline-none focus:border-sky-500 text-sky-50"
+                            defaultValue={draft.draftReply}
+                            id={`draft-${draft.id}`}
+                          />
+                        </div>
+
+                        <Button 
+                          onClick={() => {
+                            const val = (document.getElementById(`draft-${draft.id}`) as HTMLTextAreaElement).value;
+                            handleApproveOutreach(draft.id, val);
+                          }}
+                          disabled={processing === `approve_${draft.id}`}
+                          className="w-full h-11 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg cursor-pointer"
+                        >
+                          {processing === `approve_${draft.id}` ? <Loader2 className="animate-spin" size={16} /> : <><Send size={16} className="mr-2" /> Approve & Dispatch to Actuator</>}
                         </Button>
                       </div>
                     ))}

@@ -453,6 +453,8 @@ model PseoPage {
   seoTitle        String
   metaDescription String
   contentMarkdown String
+  status          String   @default("SUCCESS") // "SUCCESS", "FAILED"
+  failureReason   String?
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 }

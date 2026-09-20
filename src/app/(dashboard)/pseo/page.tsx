@@ -9,6 +9,8 @@ interface PseoPageData {
   slug: string;
   topic: string;
   seoTitle: string;
+  status?: string;
+  failureReason?: string;
   createdAt: string;
 }
 
@@ -169,6 +171,7 @@ export default function PseoDashboardPage() {
               <tr>
                 <th className="px-6 py-4">Topic / Slug</th>
                 <th className="px-6 py-4">SEO Title</th>
+                <th className="px-6 py-4">Status</th>
                 <th className="px-6 py-4">Generated At</th>
                 <th className="px-6 py-4 text-right">Actions</th>
               </tr>
@@ -197,7 +200,20 @@ export default function PseoDashboardPage() {
                       </div>
                     </td>
                     <td className="px-6 py-4 max-w-xs truncate" title={page.seoTitle}>
-                      {page.seoTitle}
+                      {page.seoTitle || <span className="text-zinc-600 italic">None</span>}
+                    </td>
+                    <td className="px-6 py-4">
+                      {page.status === 'FAILED' ? (
+                        <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20" title={page.failureReason || 'Failed'}>
+                          <span className="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                          Failed
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium bg-lime-500/10 text-lime-400 border border-lime-500/20">
+                          <span className="w-1.5 h-1.5 rounded-full bg-lime-500"></span>
+                          Success
+                        </span>
+                      )}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       {new Date(page.createdAt).toLocaleDateString()}

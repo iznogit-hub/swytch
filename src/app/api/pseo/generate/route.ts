@@ -92,6 +92,24 @@ export async function POST(req: Request) {
     for (const keyword of topKeywords) {
       const content = await generateSeoArticle(keyword);
       if (!content) {
+        const slug = keyword.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "");
+        await prisma.pseoPage.upsert({
+          where: { slug },
+          update: {
+            topic: keyword,
+            status: 'FAILED',
+            failureReason: 'Failed to generate content via xAI'
+          },
+          create: {
+            slug,
+            topic: keyword,
+            seoTitle: '',
+            metaDescription: '',
+            contentMarkdown: '',
+            status: 'FAILED',
+            failureReason: 'Failed to generate content via xAI'
+          },
+        });
         results.push({ keyword, status: 'failed', reason: 'Failed to generate content via xAI' });
         continue;
       }
@@ -107,6 +125,8 @@ export async function POST(req: Request) {
           seoTitle,
           metaDescription,
           contentMarkdown: content,
+          status: 'SUCCESS',
+          failureReason: null
         },
         create: {
           slug,
@@ -114,6 +134,8 @@ export async function POST(req: Request) {
           seoTitle,
           metaDescription,
           contentMarkdown: content,
+          status: 'SUCCESS',
+          failureReason: null
         },
       });
       

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Bot, Sparkles, AlertCircle, Copy, CheckCircle2, ArrowLeft, Send } from 'lucide-react';
+import { Bot, Sparkles, AlertCircle, Copy, CheckCircle2, ArrowLeft, Send, Users } from 'lucide-react';
 import Link from 'next/link';
 
 export default function HypeBotPage() {
@@ -12,6 +12,26 @@ export default function HypeBotPage() {
   const [messages, setMessages] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+
+  const [leads, setLeads] = useState<any[]>([]);
+  const [fetchingLeads, setFetchingLeads] = useState(false);
+
+  const fetchLeads = async () => {
+    setFetchingLeads(true);
+    try {
+      const res = await fetch('/api/telegram/leads');
+      const data = await res.json();
+      if (res.ok) setLeads(data.leads || []);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setFetchingLeads(false);
+    }
+  };
+
+  React.useEffect(() => {
+    fetchLeads();
+  }, []);
 
   const handleGenerate = async () => {
     if (!context) {
@@ -138,6 +158,44 @@ export default function HypeBotPage() {
             )}
           </div>
         </div>
+      </div>
+
+      {/* Telegram Leads Section */}
+      <div className="mt-8 bg-[#111115] p-6 rounded-2xl border border-zinc-800">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-xl font-bold text-white flex items-center gap-2">
+            <Users className="h-5 w-5 text-sky-400" />
+            Direct Telegram Leads
+          </h2>
+          <button onClick={fetchLeads} className="text-xs text-sky-400 hover:text-sky-300 font-mono">
+            {fetchingLeads ? 'Refreshing...' : 'Refresh'}
+          </button>
+        </div>
+        
+        {leads.length === 0 ? (
+          <div className="text-center text-zinc-500 py-12 border border-dashed border-zinc-800 rounded-xl">
+            No direct Telegram leads yet. Users who message your bot directly will appear here.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {leads.map(lead => (
+              <div key={lead.id} className="bg-black/40 border border-zinc-800 p-4 rounded-xl">
+                <div className="flex justify-between items-start mb-2">
+                  <span className="text-xs font-bold font-mono text-zinc-400 uppercase">Telegram ID: {lead.telegramId}</span>
+                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${lead.status === 'CONVERTED' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-zinc-800 text-zinc-400'}`}>
+                    {lead.status}
+                  </span>
+                </div>
+                <div className="text-sm text-zinc-300 font-mono mt-2 truncate">
+                  Phone: {lead.phoneNumber || 'N/A'}
+                </div>
+                <div className="text-xs text-zinc-500 mt-3">
+                  Joined: {new Date(lead.createdAt).toLocaleString()}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

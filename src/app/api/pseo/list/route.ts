@@ -15,6 +15,8 @@ export async function GET() {
         slug: true,
         topic: true,
         seoTitle: true,
+        status: true,
+        failureReason: true,
         createdAt: true,
       }
     });

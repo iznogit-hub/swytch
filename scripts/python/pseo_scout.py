@@ -73,20 +73,22 @@ def generate_seo_article(topic):
         print(f"[xAI Generation Error] {e}")
         return None
 
-def ingest_to_nextjs(topic, content):
+def ingest_to_nextjs(topic, content, status="SUCCESS", failure_reason=None):
     """Pushes the generated content to the Next.js backend."""
     url = f"{NEXT_APP_URL}/api/pseo/ingest"
     
     slug = topic.lower().replace(" ", "-").replace("?", "").replace("'", "")
     seo_title = (topic[:57] + "...") if len(topic) > 60 else topic.title()
-    meta_desc = content[:157] + "..." # Naive extraction
+    meta_desc = content[:157] + "..." if content else "" # Naive extraction
     
     payload = {
         "slug": slug,
         "topic": topic,
         "seoTitle": seo_title,
-        "metaDescription": meta_desc.replace("\n", " "),
-        "contentMarkdown": content
+        "metaDescription": meta_desc.replace("\n", " ") if meta_desc else "",
+        "contentMarkdown": content if content else "",
+        "status": status,
+        "failureReason": failure_reason
     }
 
     headers = {
@@ -130,6 +132,8 @@ def main():
                 content = generate_seo_article(keyword)
                 if content:
                     ingest_to_nextjs(keyword, content)
+                else:
+                    ingest_to_nextjs(keyword, None, status="FAILED", failure_reason="Failed to generate content via xAI")
                 time.sleep(5) # Rate limit protection
 
             print("Worker finished cycle. Sleeping for 4 hours...")

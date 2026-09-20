@@ -7,9 +7,11 @@ const prisma = new PrismaClient();
 const ingestionSchema = z.object({
   slug: z.string().min(3),
   topic: z.string().min(3),
-  seoTitle: z.string().max(60),
-  metaDescription: z.string().max(160),
-  contentMarkdown: z.string().min(50),
+  seoTitle: z.string().max(60).optional().or(z.literal('')),
+  metaDescription: z.string().max(160).optional().or(z.literal('')),
+  contentMarkdown: z.string().optional().or(z.literal('')),
+  status: z.string().default('SUCCESS'),
+  failureReason: z.string().nullable().optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -26,16 +28,20 @@ export async function POST(req: NextRequest) {
       where: { slug: parsedData.slug },
       update: {
         topic: parsedData.topic,
-        seoTitle: parsedData.seoTitle,
-        metaDescription: parsedData.metaDescription,
-        contentMarkdown: parsedData.contentMarkdown,
+        seoTitle: parsedData.seoTitle || '',
+        metaDescription: parsedData.metaDescription || '',
+        contentMarkdown: parsedData.contentMarkdown || '',
+        status: parsedData.status,
+        failureReason: parsedData.failureReason,
       },
       create: {
         slug: parsedData.slug,
         topic: parsedData.topic,
-        seoTitle: parsedData.seoTitle,
-        metaDescription: parsedData.metaDescription,
-        contentMarkdown: parsedData.contentMarkdown,
+        seoTitle: parsedData.seoTitle || '',
+        metaDescription: parsedData.metaDescription || '',
+        contentMarkdown: parsedData.contentMarkdown || '',
+        status: parsedData.status,
+        failureReason: parsedData.failureReason,
       },
     });
 
