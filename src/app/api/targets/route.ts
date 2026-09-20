@@ -8,9 +8,9 @@ export async function GET() {
   try {
     const targets = await redis.smembers(TARGETS_KEY);
     return NextResponse.json({ targets: targets || [] }, { status: 200 });
-  } catch (error) {
+  } catch (error: any) {
     console.error('[API Targets Error]', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
   }
 }
 
@@ -31,9 +31,9 @@ export async function POST(req: NextRequest) {
 
     await redis.sadd(TARGETS_KEY, target);
     return NextResponse.json({ success: true, target }, { status: 201 });
-  } catch (error) {
+  } catch (error: any) {
     console.error('[API Targets Error]', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
   }
 }
 
@@ -47,8 +47,8 @@ export async function DELETE(req: NextRequest) {
 
     await redis.srem(TARGETS_KEY, target);
     return NextResponse.json({ success: true }, { status: 200 });
-  } catch (error) {
+  } catch (error: any) {
     console.error('[API Targets Error]', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
   }
 }
