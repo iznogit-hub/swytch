@@ -16,6 +16,7 @@ export default function PseoDashboardPage() {
   const [pages, setPages] = useState<PseoPageData[]>([]);
   const [totalCount, setTotalCount] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [generating, setGenerating] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const fetchPages = async () => {
@@ -37,6 +38,25 @@ export default function PseoDashboardPage() {
   useEffect(() => {
     fetchPages();
   }, []);
+
+  const handleGenerate = async () => {
+    setGenerating(true);
+    try {
+      const res = await fetch('/api/pseo/generate', { method: 'POST' });
+      const data = await res.json();
+      if (res.ok) {
+        alert(`Successfully processed ${data.processed?.length || 0} keywords!`);
+        fetchPages();
+      } else {
+        alert('Failed to generate pages: ' + data.error);
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Error triggering generation');
+    } finally {
+      setGenerating(false);
+    }
+  };
 
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this programmatic SEO page?')) return;
@@ -76,14 +96,28 @@ export default function PseoDashboardPage() {
           </p>
         </div>
         
-        <button 
-          onClick={fetchPages}
-          disabled={loading}
-          className="flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white px-4 py-2 rounded-lg border border-zinc-800 transition-colors disabled:opacity-50"
-        >
-          <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-lime-400' : ''}`} />
-          Refresh
-        </button>
+        <div className="flex items-center gap-3">
+          <button 
+            onClick={fetchPages}
+            disabled={loading || generating}
+            className="flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white px-4 py-2 rounded-lg border border-zinc-800 transition-colors disabled:opacity-50"
+          >
+            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-lime-400' : ''}`} />
+            Refresh
+          </button>
+          <button 
+            onClick={handleGenerate}
+            disabled={loading || generating}
+            className="flex items-center gap-2 bg-lime-500 hover:bg-lime-400 text-zinc-950 px-4 py-2 rounded-lg font-semibold transition-colors disabled:opacity-50"
+          >
+            {generating ? (
+              <RefreshCw className="h-4 w-4 animate-spin" />
+            ) : (
+              <Sparkles className="h-4 w-4" />
+            )}
+            {generating ? 'Mining...' : 'Run Auto-Miner'}
+          </button>
+        </div>
       </div>
 
       {/* Stats HUD */}
@@ -150,7 +184,7 @@ export default function PseoDashboardPage() {
               ) : pages.length === 0 ? (
                 <tr>
                   <td colSpan={4} className="px-6 py-12 text-center text-zinc-500">
-                    No programmatic SEO pages found. Run your pSEO python script to generate some!
+                    No programmatic SEO pages found. Click "Run Auto-Miner" above to generate your first batch natively!
                   </td>
                 </tr>
               ) : (
