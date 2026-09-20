@@ -254,6 +254,25 @@ async function SingleSlugPage({ slug }: { slug: string }) {
     }
   };
 
+  const jsonLdBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Explore",
+        "item": "https://www.shiningtarot.com/explore"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": page.topic,
+        "item": `https://www.shiningtarot.com/explore/${page.slug}`
+      }
+    ]
+  };
+
   const jsonLdFAQ = faqs.length > 0 ? {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -286,10 +305,20 @@ async function SingleSlugPage({ slug }: { slug: string }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFAQ) }}
         />
       )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
+      />
       
       <MonetagAds />
 
       <div className="max-w-3xl mx-auto px-4 md:px-8">
+        <nav className="text-sm text-zinc-500 mb-8 flex items-center gap-2">
+          <Link href="/explore" className="hover:text-white transition-colors">Explore</Link>
+          <span>/</span>
+          <span className="text-zinc-300 line-clamp-1">{page.topic}</span>
+        </nav>
+        
         <article className="prose prose-invert prose-lg max-w-none mb-16">
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-8 text-white drop-shadow">
             {page.seoTitle}
