@@ -299,7 +299,19 @@ async function SingleSlugPage({ slug }: { slug: string }) {
               {firstParagraph}
             </ReactMarkdown>
             
-            <div className="my-8 w-full border-t border-zinc-800/50"></div>
+            <div className="my-10 w-full">
+              <a 
+                href="https://omg10.com/4/11844449" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block w-full bg-gradient-to-r from-violet-900/40 to-fuchsia-900/40 border border-violet-500/30 rounded-2xl p-6 text-center hover:scale-[1.02] transition-transform shadow-[0_0_20px_rgba(139,92,246,0.15)] relative overflow-hidden group"
+              >
+                <div className="absolute inset-0 bg-violet-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <span className="text-xs uppercase tracking-widest text-violet-300/70 font-semibold mb-2 block">Sponsored</span>
+                <h3 className="text-2xl font-bold text-white mb-2">Reveal Your Hidden Destiny 🌟</h3>
+                <p className="text-violet-200/80 font-medium m-0">Tap here to unlock a premium personalized fortune reading instantly.</p>
+              </a>
+            </div>
             
             <ReactMarkdown remarkPlugins={[remarkGfm]}>
               {topHalf}
