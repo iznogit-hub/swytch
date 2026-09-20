@@ -1,13 +1,11 @@
 import { NextResponse } from 'next/server';
 import { Redis } from '@upstash/redis';
-import { PrismaClient } from '@prisma/client/edge';
-import { withAccelerate } from '@prisma/extension-accelerate';
+import { PrismaClient } from '@prisma/client';
+
 import { z } from 'zod';
 
-export const runtime = 'edge';
-
-// Initialize Edge-optimized Prisma Client with Accelerate
-const prisma = new PrismaClient().$extends(withAccelerate());
+// Removed edge runtime to support standard PostgreSQL connection
+const prisma = new PrismaClient();
 
 // Initialize Upstash Redis REST Client (Native Edge Support)
 const redis = new Redis({
