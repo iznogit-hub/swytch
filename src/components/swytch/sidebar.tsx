@@ -63,6 +63,8 @@ export function SWYTCHSidebar() {
     setIsMobileMenuOpen(false);
   }, [pathname]);
 
+  if (pathname.startsWith('/explore')) return null;
+
   return (
     <>
       <div className="md:hidden flex items-center justify-between h-16 px-4 border-b border-zinc-800 bg-[#0a0a0a] sticky top-0 z-[60]">

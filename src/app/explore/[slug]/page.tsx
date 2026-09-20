@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const description = node.metaDescription.substring(0, 160);
 
     return {
-      title,
+      title: { absolute: title },
       description,
       alternates: {
         canonical: `/explore/${slug}`,
@@ -82,7 +82,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
 
     return {
-      title: page.seoTitle,
+      title: { absolute: page.seoTitle },
       description: page.metaDescription,
       alternates: {
         canonical: `/explore/${page.slug}`,
@@ -139,7 +139,7 @@ async function DualSlugPage({ slug }: { slug: string }) {
         "description": node.metaDescription,
         "author": {
           "@type": "Organization",
-          "name": "Swytch OS"
+          "name": "Shining Tarot"
         }
       },
       {
@@ -250,7 +250,7 @@ async function SingleSlugPage({ slug }: { slug: string }) {
     "description": page.metaDescription,
     "author": {
       "@type": "Organization",
-      "name": "Swytch OS"
+      "name": "Shining Tarot"
     }
   };
 
