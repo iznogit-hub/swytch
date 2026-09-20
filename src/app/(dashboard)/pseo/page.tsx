@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { FileText, Trash2, ExternalLink, RefreshCw, BarChart3, TrendingUp, Search } from 'lucide-react';
+import { FileText, Trash2, ExternalLink, RefreshCw, BarChart3, TrendingUp, Search, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 
 interface PseoPageData {
@@ -60,7 +60,7 @@ export default function PseoDashboardPage() {
 
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this programmatic SEO page?')) return;
-    
+
     setDeletingId(id);
     try {
       const res = await fetch('/api/pseo/delete', {
@@ -68,7 +68,7 @@ export default function PseoDashboardPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id })
       });
-      
+
       if (res.ok) {
         setPages(prev => prev.filter(p => p.id !== id));
         setTotalCount(prev => prev - 1);
@@ -95,9 +95,9 @@ export default function PseoDashboardPage() {
             Track and manage thousands of autonomous AI-generated landing pages.
           </p>
         </div>
-        
+
         <div className="flex items-center gap-3">
-          <button 
+          <button
             onClick={fetchPages}
             disabled={loading || generating}
             className="flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white px-4 py-2 rounded-lg border border-zinc-800 transition-colors disabled:opacity-50"
@@ -105,7 +105,7 @@ export default function PseoDashboardPage() {
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-lime-400' : ''}`} />
             Refresh
           </button>
-          <button 
+          <button
             onClick={handleGenerate}
             disabled={loading || generating}
             className="flex items-center gap-2 bg-lime-500 hover:bg-lime-400 text-zinc-950 px-4 py-2 rounded-lg font-semibold transition-colors disabled:opacity-50"
@@ -162,7 +162,7 @@ export default function PseoDashboardPage() {
           <h2 className="text-lg font-semibold text-white">Recent pSEO Pages</h2>
           <span className="text-xs text-zinc-500 font-mono">Showing latest 100</span>
         </div>
-        
+
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm text-zinc-400">
             <thead className="bg-zinc-900/50 border-b border-zinc-800 text-xs uppercase font-semibold text-zinc-500">
@@ -204,7 +204,7 @@ export default function PseoDashboardPage() {
                     </td>
                     <td className="px-6 py-4 text-right whitespace-nowrap">
                       <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Link 
+                        <Link
                           href={`/explore/${page.slug}`}
                           target="_blank"
                           className="p-2 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors"
@@ -212,7 +212,7 @@ export default function PseoDashboardPage() {
                         >
                           <ExternalLink className="w-4 h-4" />
                         </Link>
-                        <button 
+                        <button
                           onClick={() => handleDelete(page.id)}
                           disabled={deletingId === page.id}
                           className="p-2 text-zinc-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors disabled:opacity-50"
