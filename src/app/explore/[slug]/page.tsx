@@ -280,14 +280,12 @@ async function SingleSlugPage({ slug }: { slug: string }) {
         </article>
         <section className="mt-16 p-8 border border-lime-500/30 bg-lime-500/10 rounded-2xl text-center shadow-[0_0_30px_rgba(163,230,53,0.1)]">
           <h3 className="text-2xl font-bold text-white mb-4">Want a personalized reading on {page.topic}?</h3>
-          <p className="text-lime-200/80 mb-6 font-medium">Message our AI now for an instant, deep-dive tarot reading.</p>
+          <p className="text-lime-200/80 mb-6 font-medium">Experience an interactive, deep-dive tarot reading in our 3D sanctuary.</p>
           <a 
-            href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_PHONE || ''}?text=I%20want%20a%20reading%20on%20${encodeURIComponent(page.topic)}`}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="https://www.shiningtarot.com/tarot"
             className="inline-block bg-lime-400 hover:bg-lime-300 text-black font-bold px-8 py-4 rounded-xl transition-all hover:scale-105"
           >
-            Message on WhatsApp
+            Get a Free Reading at ShiningTarot
           </a>
         </section>
       </div>
