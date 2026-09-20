@@ -102,24 +102,43 @@ def ingest_to_nextjs(topic, content):
         print(f"[Ingestion Error for {slug}] {e}")
 
 def main():
-    print("Starting Autonomous PSEO Miner...")
+    print("Starting Autonomous PSEO Miner Worker...")
     
-    # 1. Mine Keywords
-    keywords = []
-    keywords.extend(mine_google_autocomplete("tarot career meaning for"))
-    keywords.extend(mine_open_library("Stephen King"))
-    
-    # Filter to top 5 for daily run to conserve tokens
-    keywords = keywords[:5]
-    print(f"Mined {len(keywords)} keywords to process today: {keywords}")
+    # Run once immediately, then schedule
+    while True:
+        try:
+            # 1. Mine Keywords
+            keywords = []
+            
+            print("Mining keywords from Google Autocomplete...")
+            google_keywords = mine_google_autocomplete("tarot career meaning for")
+            if google_keywords:
+                keywords.extend(google_keywords)
+                
+            print("Mining keywords from Open Library...")
+            open_lib_keywords = mine_open_library("Stephen King")
+            if open_lib_keywords:
+                keywords.extend(open_lib_keywords)
+            
+            # Filter to top 5 for daily run to conserve tokens
+            keywords = keywords[:5]
+            print(f"Mined {len(keywords)} keywords to process: {keywords}")
 
-    # 2. Generate and Ingest
-    for keyword in keywords:
-        print(f"Generating content for: {keyword}")
-        content = generate_seo_article(keyword)
-        if content:
-            ingest_to_nextjs(keyword, content)
-        time.sleep(2) # Rate limit protection
+            # 2. Generate and Ingest
+            for keyword in keywords:
+                print(f"Generating content for: {keyword}")
+                content = generate_seo_article(keyword)
+                if content:
+                    ingest_to_nextjs(keyword, content)
+                time.sleep(5) # Rate limit protection
+
+            print("Worker finished cycle. Sleeping for 4 hours...")
+            time.sleep(4 * 60 * 60) # Sleep for 4 hours before next run
+
+        except Exception as e:
+            print(f"[Worker Error] {e}")
+            print("Restarting cycle in 5 minutes...")
+            time.sleep(5 * 60)
 
 if __name__ == "__main__":
     main()
