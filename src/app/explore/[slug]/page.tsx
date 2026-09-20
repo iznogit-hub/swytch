@@ -15,9 +15,9 @@ const prisma = new PrismaClient();
 export const dynamicParams = true;
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export async function generateStaticParams() {
@@ -40,7 +40,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = params;
+  const { slug } = await params;
 
   if (slug.includes('-and-')) {
     const parts = slug.split('-and-');
@@ -96,7 +96,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function ExplorePage({ params }: PageProps) {
-  const { slug } = params;
+  const { slug } = await params;
 
   if (slug.includes('-and-')) {
     return <DualSlugPage slug={slug} />;
