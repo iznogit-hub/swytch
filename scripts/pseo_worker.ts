@@ -2,10 +2,11 @@ import { Redis } from '@upstash/redis';
 import 'dotenv/config';
 
 const XAI_API_KEY = process.env.XAI_API_KEY;
+const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const NEXT_APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 const CRON_SECRET = process.env.CRON_SECRET || "swytch_cron_secret_dev";
 const QUEUE_KEY = "os:pseo_keyword_queue";
-const MAX_WORKERS = 5; // Simulating 5 concurrent threads using Promise.all
+const MAX_WORKERS = 1; // Dropped to 1 for Groq Free Tier limits
 
 // Initialize Redis
 const redis = new Redis({
@@ -13,14 +14,18 @@ const redis = new Redis({
   token: process.env.UPSTASH_REDIS_REST_TOKEN || '',
 });
 
-async function generateSeoArticle(topic: string): Promise<string | null | "RATE_LIMIT"> {
-  if (!XAI_API_KEY) {
-    console.error("XAI_API_KEY is missing!");
+async function generateSeoArticle(topic: string, modelChoice: "xai" | "groq"): Promise<string | null | "RATE_LIMIT"> {
+  if (modelChoice === "xai" && !XAI_API_KEY) {
+    console.error("XAI_API_KEY is missing! Falling back to Groq.");
+    modelChoice = "groq";
+  }
+  if (modelChoice === "groq" && !GROQ_API_KEY) {
+    console.error("GROQ_API_KEY is missing!");
     return null;
   }
 
   const payload = {
-    model: "grok-3",
+    model: modelChoice === "xai" ? "grok-3" : "llama-3.3-70b-versatile",
     messages: [
       {
         role: "system",
@@ -34,18 +39,21 @@ async function generateSeoArticle(topic: string): Promise<string | null | "RATE_
     temperature: 0.7
   };
 
+  const endpoint = modelChoice === "xai" ? "https://api.x.ai/v1/chat/completions" : "https://api.groq.com/openai/v1/chat/completions";
+  const apiKey = modelChoice === "xai" ? XAI_API_KEY : GROQ_API_KEY;
+
   try {
-    const response = await fetch("https://api.x.ai/v1/chat/completions", {
+    const response = await fetch(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${XAI_API_KEY}`
+        "Authorization": `Bearer ${apiKey}`
       },
       body: JSON.stringify(payload)
     });
 
     if (response.status === 429) {
-      console.log(`[Rate Limit Hit] Need to back off...`);
+      console.log(`[Rate Limit Hit] Need to back off on ${modelChoice}...`);
       return "RATE_LIMIT";
     }
 
@@ -56,7 +64,7 @@ async function generateSeoArticle(topic: string): Promise<string | null | "RATE_
     const data = await response.json();
     return data.choices[0].message.content.trim();
   } catch (error) {
-    console.error(`[xAI Generation Request Error]`, error);
+    console.error(`[Generation Request Error]`, error);
     return null;
   }
 }
@@ -116,7 +124,12 @@ async function workerLoop(workerId: number) {
       }
       
       console.log(`\n[Worker-${workerId}] Processing keyword: '${keyword}'`);
-      const content = await generateSeoArticle(keyword);
+      
+      // Fetch user model preference dynamically
+      let currentModel = await redis.get<string>("os:pseo_model");
+      if (currentModel !== "groq") currentModel = "xai";
+      
+      const content = await generateSeoArticle(keyword, currentModel as "xai" | "groq");
       
       if (content === "RATE_LIMIT") {
         // Push back
@@ -133,11 +146,11 @@ async function workerLoop(workerId: number) {
       if (content) {
         await ingestToNextjs(keyword, content);
       } else {
-        await ingestToNextjs(keyword, null, "FAILED", "Failed to generate content via xAI");
+        await ingestToNextjs(keyword, null, "FAILED", `Failed to generate content via ${currentModel}`);
       }
       
-      // Small delay between items
-      await sleep(500);
+      // Small delay between items to respect Groq rate limits
+      await sleep(3000);
       
     } catch (error) {
       console.error(`[Worker-${workerId}] [Processing Error]`, error);

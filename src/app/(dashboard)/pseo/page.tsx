@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { FileText, Trash2, ExternalLink, RefreshCw, BarChart3, TrendingUp, Search, Sparkles } from 'lucide-react';
+import { FileText, Trash2, ExternalLink, RefreshCw, BarChart3, TrendingUp, Search, Sparkles, Cpu } from 'lucide-react';
 import Link from 'next/link';
 
 interface PseoPageData {
@@ -20,6 +20,7 @@ export default function PseoDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [selectedModel, setSelectedModel] = useState<'xai' | 'groq'>('xai');
 
   const fetchPages = async () => {
     setLoading(true);
@@ -37,8 +38,21 @@ export default function PseoDashboardPage() {
     }
   };
 
+  const fetchSettings = async () => {
+    try {
+      const res = await fetch('/api/pseo/settings');
+      if (res.ok) {
+        const data = await res.json();
+        if (data.model) setSelectedModel(data.model);
+      }
+    } catch (err) {
+      console.error('Failed to fetch settings:', err);
+    }
+  };
+
   useEffect(() => {
     fetchPages();
+    fetchSettings();
   }, []);
 
   const handleGenerate = async () => {
@@ -57,6 +71,20 @@ export default function PseoDashboardPage() {
       alert('Error triggering generation');
     } finally {
       setGenerating(false);
+    }
+  };
+
+  const handleModelChange = async (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const newModel = e.target.value as 'xai' | 'groq';
+    setSelectedModel(newModel);
+    try {
+      await fetch('/api/pseo/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: newModel })
+      });
+    } catch (err) {
+      console.error('Failed to save model setting:', err);
     }
   };
 
@@ -99,6 +127,18 @@ export default function PseoDashboardPage() {
         </div>
 
         <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2">
+            <Cpu className="h-4 w-4 text-zinc-400" />
+            <select 
+              value={selectedModel}
+              onChange={handleModelChange}
+              className="bg-transparent text-sm text-zinc-300 font-medium outline-none cursor-pointer"
+            >
+              <option value="xai">xAI (Grok-3)</option>
+              <option value="groq">Groq (Llama-3)</option>
+            </select>
+          </div>
+          
           <button
             onClick={fetchPages}
             disabled={loading || generating}
