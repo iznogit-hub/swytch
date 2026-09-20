@@ -17,6 +17,13 @@ export async function POST(req: NextRequest) {
   try {
     const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
     
+    const authHeader = req.headers.get('authorization');
+    const token = authHeader?.split(' ')[1];
+    
+    if (!token || token !== process.env.INGESTION_TOKEN) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     const { success } = await ratelimit.limit(`ingest_ratelimit_${ip}`);
     
     if (!success) {

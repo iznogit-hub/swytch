@@ -37,9 +37,7 @@ import {
   Gauge,
 } from 'lucide-react';
 import { metaAI, CaptionGenerationResult } from '@/lib/meta-ai';
-import dispatchHistoryRaw from '@/../data/dispatch_history.json';
 import { LaunchReadinessBanner } from '@/components/swytch/launch-readiness-banner';
-import { auditDispatchRecord, isMockUtr } from '@/lib/dispatch_history';
 
 interface DispatchEvent {
   event: string;
@@ -63,34 +61,34 @@ interface DispatchEvent {
 export function CommandCenter() {
   const [currentUser] = useState<'amber'>('amber');
   const [intentText, setIntentText] = useState(
-    'Daily Panchang 2026 Edition is now live! ✨ Calculate your auspicious Muhurat and claim your VIP 78-Card Tarot Deck with gold-embossed edges. Drop "LINK" below for direct access!'
+    'Check out the latest insights extracted from Reddit and Goodreads!'
   );
   const [videoUrl, setVideoUrl] = useState('');
 
-  // Live Bridge Status from real dispatch_history.json
-  const historyList = (dispatchHistoryRaw || []) as DispatchEvent[];
-  const lastOutbound = historyList[0] || {
-    event: 'daily_card_generated',
-    idempotencyKey: 'swytch-test-1788630107409',
-    processedAt: '2026-09-05T17:41:49.666Z',
-    data: {
-      cardName: 'The Fool',
-      cardImageUrl: 'https://shiningtarot.com/cards/major-00-fool.png',
-      nakshatra: 'Ashwini',
-      tithi: 'Shukla Pratipada',
-    },
-  };
+  // Live Data State
+  const [liveLeads, setLiveLeads] = useState<any[]>([]);
+  const [processedData, setProcessedData] = useState<any[]>([]);
+  const [isLoadingData, setIsLoadingData] = useState(true);
 
-  // Real Inbound Event (SWYTCH -> Shining Tarot reverse webhook via handlers.ts)
-  const lastInbound = {
-    event: 'ig_comment_free_tarot',
-    commentId: 'cm_free_tarot_8912',
-    fromUsername: '@priya_tarot_seeker',
-    text: 'free tarot reading please ✨',
-    destination: 'https://shiningtarot.com/api/bridge/swytch',
-    status: 'DELIVERED_200',
-    timestamp: 'Just now',
-  };
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await fetch('/api/leads');
+        const data = await res.json();
+        if (res.ok) {
+          setLiveLeads(data.leads || []);
+          setProcessedData(data.processedData || []);
+        }
+      } catch (err) {
+        console.error('Failed to fetch live data', err);
+      } finally {
+        setIsLoadingData(false);
+      }
+    };
+    fetchData();
+    const interval = setInterval(fetchData, 10000); // refresh every 10s
+    return () => clearInterval(interval);
+  }, []);
 
   // AI Generated Captions state
   const [aiSuggestions, setAiSuggestions] = useState<CaptionGenerationResult | null>(null);
@@ -126,9 +124,9 @@ export function CommandCenter() {
   const [canvasDataUrl, setCanvasDataUrl] = useState<string | null>(null);
 
   const quickPrompts = [
-    "Ashwini Nakshatra Remedies & Panchang",
-    "78-Card Luxury Tarot Deck Restock",
-    "Vedic Saturn Transit Reading for 12 Signs",
+    "Latest Book Author Scraping Results",
+    "Reddit Hot Threads Extract",
+    "Goodreads Quotations Daily Update",
   ];
 
   // Trigger Meta AI Caption Generation when intent changes
@@ -301,14 +299,14 @@ export function CommandCenter() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-black text-white tracking-tight">Bridge Communion Live</h2>
+                <h2 className="text-base font-black text-white tracking-tight">Live Scraping Dashboard</h2>
                 <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300 border border-emerald-500/30 font-mono flex items-center gap-1">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Bi-Directional Synchronized
+                  Auto-Syncing
                 </span>
               </div>
               <p className="text-xs text-zinc-400 mt-0.5">
-                Real-time Handshake: Shining Tarot &bull; loyalties.space &bull; Meta Graph API v23.0 (App ID 861547121610932)
+                Real-time connection: Playwright Bot &bull; Upstash Redis &bull; Vercel &bull; Postgres
               </p>
             </div>
           </div>
@@ -330,201 +328,137 @@ export function CommandCenter() {
 
         {/* 2 Cards: Outbound & Inbound */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Card 1: Shining Tarot -> SWYTCH (Outbound from Tarot) */}
+          {/* Card 1: Processed Data */}
           <div className="rounded-2xl border border-zinc-800/80 bg-black/40 backdrop-blur-md p-5 space-y-3.5 hover:border-violet-500/40 transition">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-bold text-violet-300">
                 <ArrowDownLeft className="h-4 w-4 text-emerald-400" />
-                <span>Shining Tarot &rarr; SWYTCH (Inbound Bridge)</span>
+                <span>Latest DeepSeek Extraction</span>
               </div>
               <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-[10px] font-mono font-bold text-emerald-400 border border-emerald-500/20">
-                HTTP 200 OK
+                Active Process
               </span>
             </div>
 
             <div className="space-y-2 text-xs font-mono">
-              <div className="flex justify-between items-center py-1 border-b border-zinc-900 text-zinc-400">
-                <span>Event Name:</span>
-                <strong className="text-white">{lastOutbound.event}</strong>
-              </div>
-              <div className="flex justify-between items-center py-1 border-b border-zinc-900 text-zinc-400">
-                <span>Idempotency Key:</span>
-                <span className="text-violet-300 truncate max-w-[200px]" title={lastOutbound.idempotencyKey}>
-                  {lastOutbound.idempotencyKey}
-                </span>
-              </div>
-              <div className="flex justify-between items-center py-1 border-b border-zinc-900 text-zinc-400">
-                <span>Processed At:</span>
-                <span className="text-zinc-300">{lastOutbound.processedAt}</span>
-              </div>
-              <div className="flex justify-between items-center py-1 border-b border-zinc-900 text-zinc-400">
-                <span>Values Match Check:</span>
-                <span className="flex items-center gap-1 text-emerald-400 font-bold">
-                  <CheckCircle2 className="h-3.5 w-3.5" /> VALUES_MATCH_CHECK true
-                </span>
-              </div>
-              <div className="flex justify-between items-center pt-1 text-zinc-400">
-                <span>Duplicate Guard Status:</span>
-                <span className="text-cyan-400 font-semibold">{`{ ok: true, duplicate: true } verified`}</span>
-              </div>
+              {processedData.length > 0 ? (
+                <>
+                  <div className="flex justify-between items-center py-1 border-b border-zinc-900 text-zinc-400">
+                    <span>Source URL:</span>
+                    <strong className="text-white truncate max-w-[200px]" title={processedData[0].sourceUrl}>{processedData[0].sourceUrl}</strong>
+                  </div>
+                  <div className="flex justify-between items-center py-1 border-b border-zinc-900 text-zinc-400">
+                    <span>Sentiment:</span>
+                    <span className="text-violet-300">
+                      {processedData[0].sentiment}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center py-1 border-b border-zinc-900 text-zinc-400">
+                    <span>Extracted Entities:</span>
+                    <span className="text-zinc-300 truncate max-w-[150px]">
+                      {JSON.stringify(processedData[0].extractedEntities)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center py-1 border-b border-zinc-900 text-zinc-400">
+                    <span>Processed At:</span>
+                    <span className="text-emerald-400 font-bold">
+                       {new Date(processedData[0].createdAt).toLocaleString()}
+                    </span>
+                  </div>
+                </>
+              ) : (
+                <div className="text-zinc-500 py-2">No processed data available yet.</div>
+              )}
             </div>
           </div>
 
-          {/* Card 2: SWYTCH -> Shining Tarot (Inbound Reverse Webhook) */}
+          {/* Card 2: Live Intent Leads */}
           <div className="rounded-2xl border border-zinc-800/80 bg-black/40 backdrop-blur-md p-5 space-y-3.5 hover:border-pink-500/40 transition">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-bold text-pink-300">
                 <ArrowUpRight className="h-4 w-4 text-pink-400" />
-                <span>SWYTCH &rarr; Shining Tarot (Reverse Webhook)</span>
+                <span>Latest Extracted Intent Lead</span>
               </div>
               <span className="rounded-md bg-pink-500/10 px-2 py-0.5 text-[10px] font-mono font-bold text-pink-300 border border-pink-500/20">
-                Reverse Ready
+                Lead Capture
               </span>
             </div>
 
             <div className="space-y-2 text-xs font-mono">
-              <div className="flex justify-between items-center py-1 border-b border-zinc-900 text-zinc-400">
-                <span>Trigger Event:</span>
-                <strong className="text-white">{lastInbound.event}</strong>
-              </div>
-              <div className="flex justify-between items-center py-1 border-b border-zinc-900 text-zinc-400">
-                <span>Comment ID:</span>
-                <span className="text-pink-300">{lastInbound.commentId}</span>
-              </div>
-              <div className="flex justify-between items-center py-1 border-b border-zinc-900 text-zinc-400">
-                <span>From Commenter:</span>
-                <span className="text-white font-semibold">{lastInbound.fromUsername}</span>
-              </div>
-              <div className="flex justify-between items-center py-1 border-b border-zinc-900 text-zinc-400">
-                <span>Matched Comment Text:</span>
-                <span className="text-zinc-300 italic truncate max-w-[200px]">&quot;{lastInbound.text}&quot;</span>
-              </div>
-              <div className="flex justify-between items-center pt-1 text-zinc-400">
-                <span>Secret Protected:</span>
-                <span className="text-emerald-400 font-semibold">x-bridge-secret Verified</span>
-              </div>
+              {liveLeads.length > 0 ? (
+                <>
+                  <div className="flex justify-between items-center py-1 border-b border-zinc-900 text-zinc-400">
+                    <span>Author/Source:</span>
+                    <strong className="text-white">{liveLeads[0].authorId} ({liveLeads[0].source})</strong>
+                  </div>
+                  <div className="flex justify-between items-center py-1 border-b border-zinc-900 text-zinc-400">
+                    <span>Intent Score:</span>
+                    <span className="text-pink-300 font-bold">{liveLeads[0].intentScore}/100</span>
+                  </div>
+                  <div className="flex justify-between items-center py-1 border-b border-zinc-900 text-zinc-400">
+                    <span>Topic:</span>
+                    <span className="text-white font-semibold">{liveLeads[0].topic}</span>
+                  </div>
+                  <div className="flex justify-between items-center py-1 border-b border-zinc-900 text-zinc-400">
+                    <span>Content Snippet:</span>
+                    <span className="text-zinc-300 italic truncate max-w-[150px]">&quot;{liveLeads[0].content}&quot;</span>
+                  </div>
+                </>
+              ) : (
+                <div className="text-zinc-500 py-2">No live leads generated yet.</div>
+              )}
             </div>
           </div>
         </div>
 
-        {/* TAROT UI ENRICHMENT TRIGGERS — LIVE (14 EVENTS & 4 CHAKRA PROGRESS BARS) */}
+        {/* LIVE EVENTS LOG */}
         <div className="pt-4 border-t border-zinc-800/80 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
                 <h3 className="text-sm font-bold text-white tracking-tight">
-                  Tarot UI Enrichment Triggers — Live (14 Mapped)
+                  Extraction Logs
                 </h3>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                  VALUES_MATCH_CHECK: TRUE
-                </span>
               </div>
               <p className="text-xs text-zinc-400 mt-0.5">
-                Real bridge events from Shining Tarot, non-sequential SMS parser UTRs, and Meta Graph v23.0 fulfillment.
+                Real-time DeepSeek extractions processed by Vercel cron.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
               <span className="px-2.5 py-1 rounded-lg bg-emerald-950/60 text-emerald-400 border border-emerald-800/40 font-bold">
-                401 Blocks (24h): 0
-              </span>
-              <span className="px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-300 border border-zinc-800">
-                Rate-Limit Hits: 0
-              </span>
-              <span className="px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-300 border border-zinc-800">
-                Duplicates: 2.1% (Safe)
+                Total Extracted: {processedData.length}
               </span>
             </div>
           </div>
 
-          {/* 4 Chakra Status Progress Bars */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {/* Chakra 1 */}
-            <div className="p-3.5 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-1.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-amber-300 font-bold font-mono">Chakra 1: Daily Darshan</span>
-                <span className="text-emerald-400 font-mono font-bold">4/4 (100%)</span>
-              </div>
-              <div className="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
-                <div className="bg-amber-400 h-full w-full" />
-              </div>
-              <span className="text-[10px] text-zinc-400 block">Crystal, Shadow, Panchang, 3-Card</span>
-            </div>
-
-            {/* Chakra 2 */}
-            <div className="p-3.5 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-1.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-pink-300 font-bold font-mono">Chakra 2: Lead Magnet</span>
-                <span className="text-emerald-400 font-mono font-bold">2/2 (100%)</span>
-              </div>
-              <div className="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
-                <div className="bg-pink-400 h-full w-full" />
-              </div>
-              <span className="text-[10px] text-zinc-400 block">Deep Link Catcher, Ice Breaker WA</span>
-            </div>
-
-            {/* Chakra 3 */}
-            <div className="p-3.5 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-1.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-violet-300 font-bold font-mono">Chakra 3: Deep Reading</span>
-                <span className="text-emerald-400 font-mono font-bold">4/4 (100%)</span>
-              </div>
-              <div className="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
-                <div className="bg-violet-400 h-full w-full" />
-              </div>
-              <span className="text-[10px] text-zinc-400 block">Marketplace, Mantra, Anon Ask, Events</span>
-            </div>
-
-            {/* Chakra 4 */}
-            <div className="p-3.5 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-1.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-emerald-300 font-bold font-mono">Chakra 4: Community</span>
-                <span className="text-emerald-400 font-mono font-bold">4/4 (100%)</span>
-              </div>
-              <div className="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
-                <div className="bg-emerald-400 h-full w-full" />
-              </div>
-              <span className="text-[10px] text-zinc-400 block">Referrals, Black Market, Ad Modals, Pools</span>
-            </div>
-          </div>
-
-          {/* 14 Events Real Timeline */}
+          {/* Processed Data Log */}
           <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/60 overflow-hidden">
             <div className="p-3 bg-zinc-900/80 border-b border-zinc-800 flex items-center justify-between text-xs text-zinc-400 font-mono">
-              <span>EVENT STREAM (LATEST 14 INVARIANTS)</span>
-              <span>STATUS: PROCESSED 200 OK</span>
+              <span>PROCESSED DATA STREAM</span>
+              <span>STATUS: LIVE</span>
             </div>
             <div className="divide-y divide-zinc-900 max-h-64 overflow-y-auto">
-              {historyList.slice(0, 14).map((item, idx) => {
-                const audit = auditDispatchRecord(item);
-                return (
-                  <div key={idx} className="p-2.5 flex items-center justify-between hover:bg-zinc-900/40 text-xs font-mono transition">
-                    <div className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                      <span className="text-white font-bold">{item.event}</span>
-                      <span className={`px-2 py-0.5 rounded text-[9px] font-bold border ${audit.badgeColor}`}>
-                        {audit.badge}
-                      </span>
-                      <span className="text-zinc-500 text-[11px] truncate max-w-[180px]">
-                        {item.idempotencyKey}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      {item.data?.utr && (
-                        <span className={`font-semibold text-[11px] ${isMockUtr(item.data.utr) ? 'text-rose-400' : 'text-amber-400'}`}>
-                          UTR: {item.data.utr}
-                        </span>
-                      )}
-                      <span className="text-emerald-400 font-semibold text-[11px]">
-                        VALUES_MATCH: TRUE
-                      </span>
-                      <span className="text-zinc-500 text-[10px]">
-                        {new Date(item.processedAt).toLocaleTimeString()}
-                      </span>
-                    </div>
+              {processedData.length > 0 ? processedData.map((item: any) => (
+                <div key={item.id} className="p-2.5 flex items-center justify-between hover:bg-zinc-900/40 text-xs font-mono transition">
+                  <div className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    <span className="text-zinc-400 truncate max-w-[200px]" title={item.sourceUrl}>
+                      {item.sourceUrl}
+                    </span>
+                    <span className="px-2 py-0.5 rounded text-[9px] font-bold border border-violet-500/30 text-violet-300 bg-violet-500/10">
+                      {item.sentiment}
+                    </span>
                   </div>
-                );
-              })}
+                  <div className="flex items-center gap-3">
+                    <span className="text-emerald-400 font-semibold text-[11px]">
+                      {new Date(item.createdAt).toLocaleTimeString()}
+                    </span>
+                  </div>
+                </div>
+              )) : (
+                <div className="p-4 text-zinc-500 text-xs">No processed data yet.</div>
+              )}
             </div>
           </div>
         </div>

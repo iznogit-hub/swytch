@@ -60,64 +60,25 @@ export function EngagementScreen() {
   // Chakra 2: Human Agent 7-day Extension Toggle State
   const [humanAgentWindowExtended, setHumanAgentWindowExtended] = useState(true);
 
-  // Chakra 2: Free Tarot Funnel Comments (Last 5 from webhook/handlers.ts)
-  const freeTarotComments = [
-    {
-      id: 'cm_ft_01',
-      username: 'priya_tarot_seeker',
-      name: 'Priya Sharma',
-      text: 'free tarot reading please ✨',
-      time: '1m ago',
-      privateReplySent: true,
-      dmLink: 'https://ig.me/m/st33ngy_n33ga?ref=free_tarot_priya',
-      avatar: 'PS',
-      tier: 'VIP Seeker',
-    },
-    {
-      id: 'cm_ft_02',
-      username: 'rohit_delhi_vedic',
-      name: 'Rohit Verma',
-      text: 'Free tarot consultation today?',
-      time: '4m ago',
-      privateReplySent: true,
-      dmLink: 'https://ig.me/m/st33ngy_n33ga?ref=free_tarot_rohit',
-      avatar: 'RV',
-      tier: 'Returning Seeker',
-    },
-    {
-      id: 'cm_ft_03',
-      username: 'ananya_crystal',
-      name: 'Ananya Roy',
-      text: 'Send me free tarot link for my reading!',
-      time: '12m ago',
-      privateReplySent: true,
-      dmLink: 'https://ig.me/m/st33ngy_n33ga?ref=free_tarot_ananya',
-      avatar: 'AR',
-      tier: 'Crystal Cohort',
-    },
-    {
-      id: 'cm_ft_04',
-      username: 'vikram_singh',
-      name: 'Vikram Singh',
-      text: 'free tarot please bhai urgent',
-      time: '28m ago',
-      privateReplySent: true,
-      dmLink: 'https://ig.me/m/st33ngy_n33ga?ref=free_tarot_vikram',
-      avatar: 'VS',
-      tier: 'Inbound Lead',
-    },
-    {
-      id: 'cm_ft_05',
-      username: 'divya_astro',
-      name: 'Divya Kapoor',
-      text: 'Free reading for Rohini nakshatra today',
-      time: '45m ago',
-      privateReplySent: true,
-      dmLink: 'https://ig.me/m/st33ngy_n33ga?ref=free_tarot_divya',
-      avatar: 'DK',
-      tier: 'Sadhana Member',
-    },
-  ];
+  // Live Data State
+  const [liveLeads, setLiveLeads] = useState<any[]>([]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await fetch('/api/leads');
+        const data = await res.json();
+        if (res.ok) {
+          setLiveLeads(data.leads || []);
+        }
+      } catch (err) {
+        console.error('Failed to fetch live data', err);
+      }
+    };
+    fetchData();
+    const interval = setInterval(fetchData, 10000); // refresh every 10s
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     // Connect to live firestore webhook event stream
@@ -237,15 +198,15 @@ export function EngagementScreen() {
             <div>
               <div className="flex items-center gap-2">
                 <span className="rounded-md bg-pink-500/20 px-2 py-0.5 text-[10px] font-mono font-bold text-pink-300 border border-pink-500/30">
-                  CHAKRA 2
+                  LIVE LEADS
                 </span>
-                <h2 className="text-lg font-black text-white tracking-tight">Comment FREE TAROT Funnel — Live</h2>
+                <h2 className="text-lg font-black text-white tracking-tight">Intent Lead Funnel</h2>
                 <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-400 border border-emerald-500/30 font-mono">
-                  5 Meta Graph Lead Magnet APIs
+                  Sourced from Scrapers
                 </span>
               </div>
               <p className="text-xs text-zinc-300 mt-1">
-                Sub-50ms Private Replies v2 &bull; Ice Breakers &bull; Hashtag Cache 30/7 &bull; Branded Content &bull; Enriched Profiles &bull; Human Agent Tag.
+                Real-time extracted leads from Reddit, Goodreads, and Wikipedia.
               </p>
             </div>
           </div>
@@ -280,54 +241,52 @@ export function EngagementScreen() {
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-pink-300 flex items-center gap-1.5 uppercase tracking-wider font-mono">
               <MessageSquare className="h-3.5 w-3.5 text-[#ff2d78]" />
-              Private Replies v2 (Last 5 &quot;Free Tarot&quot; Comments from Webhook)
+              Captured Intent Leads ({liveLeads.length})
             </span>
-            <span className="text-[10px] font-mono text-emerald-400">Webhook sub-50ms ACK Active</span>
+            <span className="text-[10px] font-mono text-emerald-400">Database Sync Active</span>
           </div>
 
           <div className="overflow-x-auto rounded-2xl border border-zinc-800/80 bg-black/50">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-zinc-800 bg-zinc-900/40 text-[10px] text-zinc-400 uppercase tracking-wider font-mono">
                 <tr>
-                  <th className="py-2.5 px-4">Commenter</th>
-                  <th className="py-2.5 px-4">Comment Text</th>
-                  <th className="py-2.5 px-4">Private Reply v2</th>
-                  <th className="py-2.5 px-4">DM Deep Link</th>
+                  <th className="py-2.5 px-4">Author / Source</th>
+                  <th className="py-2.5 px-4">Topic</th>
+                  <th className="py-2.5 px-4">Content Snippet</th>
+                  <th className="py-2.5 px-4 text-center">Score</th>
                   <th className="py-2.5 px-4 text-right">Time</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-900 text-zinc-300 font-mono text-[11px]">
-                {freeTarotComments.map((item) => (
+                {liveLeads.length > 0 ? liveLeads.map((item) => (
                   <tr key={item.id} className="hover:bg-zinc-900/30 transition">
                     <td className="py-2.5 px-4 flex items-center gap-2">
-                      <div className="h-6 w-6 rounded-full bg-pink-600/30 border border-pink-500/40 flex items-center justify-center font-bold text-[9px] text-pink-200">
-                        {item.avatar}
+                      <div className="h-6 w-6 rounded-full bg-pink-600/30 border border-pink-500/40 flex items-center justify-center font-bold text-[9px] text-pink-200 uppercase">
+                        {item.source.substring(0, 2)}
                       </div>
                       <div>
-                        <p className="font-semibold text-white">@{item.username}</p>
-                        <p className="text-[9px] text-zinc-500">{item.name}</p>
+                        <p className="font-semibold text-white">@{item.authorId}</p>
+                        <p className="text-[9px] text-zinc-500">{item.source}</p>
                       </div>
                     </td>
-                    <td className="py-2.5 px-4 text-zinc-200 italic">&quot;{item.text}&quot;</td>
-                    <td className="py-2.5 px-4">
+                    <td className="py-2.5 px-4 text-zinc-200">{item.topic}</td>
+                    <td className="py-2.5 px-4 text-zinc-400 italic truncate max-w-[200px]">&quot;{item.content}&quot;</td>
+                    <td className="py-2.5 px-4 text-center">
                       <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400 border border-emerald-500/30">
-                        <Check className="h-3 w-3" /> Sent (Sub-50ms)
+                        {item.intentScore}/100
                       </span>
                     </td>
-                    <td className="py-2.5 px-4">
-                      <a
-                        href={item.dmLink}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center gap-1 text-pink-400 hover:text-pink-300 underline text-[10px]"
-                      >
-                        <span>ig.me/m/st33ngy...</span>
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
+                    <td className="py-2.5 px-4 text-right text-zinc-500">
+                      {new Date(item.createdAt).toLocaleTimeString()}
                     </td>
-                    <td className="py-2.5 px-4 text-right text-zinc-500">{item.time}</td>
                   </tr>
-                ))}
+                )) : (
+                  <tr>
+                    <td colSpan={5} className="py-4 text-center text-zinc-500">
+                      No intent leads captured yet.
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>

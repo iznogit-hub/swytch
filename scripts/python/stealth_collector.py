@@ -6,11 +6,10 @@ from urllib.parse import urlparse
 import httpx
 from playwright.async_api import async_playwright, Page, BrowserContext
 
-INGESTION_URL = os.environ.get('INGESTION_URL', 'http://localhost:3000/api/ingest')
-TARGET_URLS = [
-    "https://example.com/article-1",
-    "https://example.com/forum-thread-1",
-]
+API_BASE_URL = os.environ.get('API_BASE_URL', 'https://loyalties.space')
+INGESTION_URL = f"{API_BASE_URL}/api/ingest"
+TARGETS_URL = f"{API_BASE_URL}/api/targets"
+INGESTION_TOKEN = os.environ.get('INGESTION_TOKEN', '')
 
 async def extract_content(page: Page) -> str:
     """Extract raw text from <article> or fallback to <body>."""
@@ -34,7 +33,8 @@ async def post_to_ingest(client: httpx.AsyncClient, payload: dict, max_retries: 
     """Post data to the ingestion API with exponential backoff."""
     for attempt in range(max_retries):
         try:
-            response = await client.post(INGESTION_URL, json=payload, timeout=10.0)
+            headers = {"Authorization": f"Bearer {INGESTION_TOKEN}"} if INGESTION_TOKEN else {}
+            response = await client.post(INGESTION_URL, json=payload, headers=headers, timeout=10.0)
             if response.status_code == 202:
                 print(f"Successfully ingested: {payload['sourceUrl']}")
                 return True
@@ -54,9 +54,20 @@ async def post_to_ingest(client: httpx.AsyncClient, payload: dict, max_retries: 
     print(f"Failed to ingest {payload['sourceUrl']} after {max_retries} attempts.")
     return False
 
+async def fetch_targets(client: httpx.AsyncClient) -> list:
+    """Fetch active target URLs from the API."""
+    try:
+        response = await client.get(TARGETS_URL, timeout=10.0)
+        if response.status_code == 200:
+            data = response.json()
+            return data.get('targets', [])
+        print(f"Failed to fetch targets: {response.status_code}")
+    except Exception as e:
+        print(f"Error fetching targets: {e}")
+    return []
+
 async def main():
-    print(f"Starting Stealth Collector targeting {len(TARGET_URLS)} URLs.")
-    
+    print("Starting Stealth Collector...")
     async with async_playwright() as p:
         # Launch Chromium with stealth-like arguments
         browser = await p.chromium.launch(
@@ -86,8 +97,18 @@ async def main():
         page = await context.new_page()
         
         async with httpx.AsyncClient() as client:
-            for url in TARGET_URLS:
-                print(f"Scraping {url}...")
+            while True:
+                targets = await fetch_targets(client)
+                
+                if not targets:
+                    print("No targets found in the API. Sleeping for 60 seconds...")
+                    await asyncio.sleep(60)
+                    continue
+                    
+                print(f"Loaded {len(targets)} targets from API. Beginning scrape cycle...")
+                
+                for url in targets:
+                    print(f"Scraping {url}...")
                 try:
                     await page.goto(url, wait_until='domcontentloaded', timeout=30000)
                     
@@ -117,6 +138,9 @@ async def main():
                     
                 # Delay between URLs
                 await asyncio.sleep(random.uniform(2.0, 5.0))
+                
+            print("Cycle complete. Waiting before next cycle...")
+            await asyncio.sleep(15)
                 
         await browser.close()
         

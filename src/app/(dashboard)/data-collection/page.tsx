@@ -3,6 +3,7 @@ import { PrismaClient } from '@prisma/client';
 import { Redis } from '@upstash/redis';
 import { HardDrive } from 'lucide-react';
 import { DataStreamHUD, DataStreamPayload } from '@/components/dashboard/DataStreamHUD';
+import { ScrapeTargetsManager } from '@/components/dashboard/ScrapeTargetsManager';
 
 const prisma = new PrismaClient();
 const redis = Redis.fromEnv();
@@ -11,15 +12,23 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function DataCollectionPage() {
-  // Fetch Redis stream length
-  const rawDataQueueSize = await redis.llen('os:raw_data_stream');
+  let rawDataQueueSize = 0;
+  let totalProcessed = 0;
+  let recentData: any[] = [];
 
-  // Fetch Prisma data
-  const totalProcessed = await prisma.processedData.count();
-  const recentData = await prisma.processedData.findMany({
-    orderBy: { createdAt: 'desc' },
-    take: 50,
-  });
+  try {
+    // Fetch Redis stream length
+    rawDataQueueSize = await redis.llen('os:raw_data_stream');
+
+    // Fetch Prisma data
+    totalProcessed = await prisma.processedData.count();
+    recentData = await prisma.processedData.findMany({
+      orderBy: { createdAt: 'desc' },
+      take: 50,
+    });
+  } catch (err) {
+    console.error('Failed to fetch data for data-collection page:', err);
+  }
 
   const payload: DataStreamPayload = {
     queueLength: rawDataQueueSize,
@@ -40,6 +49,7 @@ export default async function DataCollectionPage() {
       </div>
 
       <DataStreamHUD initialData={payload} />
+      <ScrapeTargetsManager />
     </div>
   );
 }
