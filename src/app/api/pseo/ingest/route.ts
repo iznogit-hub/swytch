@@ -12,6 +12,7 @@ const ingestionSchema = z.object({
   contentMarkdown: z.string().optional().or(z.literal('')),
   status: z.string().default('SUCCESS'),
   failureReason: z.string().nullable().optional(),
+  cluster: z.string().optional().default('explore'),
 });
 
 export async function POST(req: NextRequest) {
@@ -33,6 +34,7 @@ export async function POST(req: NextRequest) {
         contentMarkdown: parsedData.contentMarkdown || '',
         status: parsedData.status,
         failureReason: parsedData.failureReason,
+        cluster: parsedData.cluster,
       },
       create: {
         slug: parsedData.slug,
@@ -42,6 +44,7 @@ export async function POST(req: NextRequest) {
         contentMarkdown: parsedData.contentMarkdown || '',
         status: parsedData.status,
         failureReason: parsedData.failureReason,
+        cluster: parsedData.cluster,
       },
     });
 

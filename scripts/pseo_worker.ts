@@ -5,7 +5,11 @@ const XAI_API_KEY = process.env.XAI_API_KEY;
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const NEXT_APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 const CRON_SECRET = process.env.CRON_SECRET || "swytch_cron_secret_dev";
-const QUEUE_KEY = "os:pseo_keyword_queue";
+const args = process.argv.slice(2);
+const clusterArg = args.find(a => a.startsWith('--cluster='));
+const cluster = clusterArg ? clusterArg.split('=')[1] : 'explore';
+
+const QUEUE_KEY = `os:pseo_keyword_queue_${cluster}`;
 const MAX_WORKERS = 1; // Dropped to 1 for Groq Free Tier limits
 
 // Initialize Redis
@@ -29,7 +33,9 @@ async function generateSeoArticle(topic: string, modelChoice: "xai" | "groq"): P
     messages: [
       {
         role: "system",
-        content: "Act as an expert, world-class SEO copywriter. Write a comprehensive 600-word highly engaging article on the topic provided. Strategically naturally include LSI keywords and match search intent. Format with an exact H1, multiple H2s, H3s, and bullet points in Markdown. CRITICAL: At the end of the article, you MUST include a '## Frequently Asked Questions' section. Under this section, provide 3 to 5 common questions formatted exactly as H2s ending in a question mark (e.g. '## What does this mean?'), immediately followed by a short paragraph answering it. Do not include introductory fluff. Output raw Markdown only."
+        content: cluster === 'blog' 
+          ? "Act as an expert, world-class SEO copywriter and spiritual blogger. Write a comprehensive, highly engaging blog post on the topic provided. Strategically include LSI keywords and match search intent. Format with an exact H1, multiple H2s, H3s, and bullet points in Markdown. Use an engaging, relatable tone. CRITICAL: At the end of the article, you MUST include a '## Frequently Asked Questions' section with 3 to 5 common questions formatted exactly as H2s ending in a question mark, immediately followed by a short paragraph answering it. Do not include introductory fluff. Output raw Markdown only."
+          : "Act as an expert, world-class SEO copywriter. Write a comprehensive 600-word highly engaging article on the topic provided. Strategically naturally include LSI keywords and match search intent. Format with an exact H1, multiple H2s, H3s, and bullet points in Markdown. CRITICAL: At the end of the article, you MUST include a '## Frequently Asked Questions' section. Under this section, provide 3 to 5 common questions formatted exactly as H2s ending in a question mark (e.g. '## What does this mean?'), immediately followed by a short paragraph answering it. Do not include introductory fluff. Output raw Markdown only."
       },
       {
         role: "user",
@@ -83,7 +89,8 @@ async function ingestToNextjs(topic: string, content: string | null, status = "S
     metaDescription: metaDesc,
     contentMarkdown: content || "",
     status,
-    failureReason
+    failureReason,
+    cluster
   };
 
   try {
@@ -160,7 +167,7 @@ async function workerLoop(workerId: number) {
 }
 
 async function main() {
-  console.log(`🤖 Starting Autonomous PSEO Generator Worker with ${MAX_WORKERS} concurrent threads...`);
+  console.log(`🤖 Starting Autonomous PSEO Generator Worker [Cluster: ${cluster.toUpperCase()}] with ${MAX_WORKERS} concurrent threads...`);
   
   if (!process.env.UPSTASH_REDIS_REST_URL) {
     console.error("Missing UPSTASH_REDIS_REST_URL in environment.");

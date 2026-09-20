@@ -17,7 +17,9 @@
     "outreach:live": "npx tsx scripts/outreach-live.ts",
     "outreach:ingest": "npx tsx scripts/ingest-leads.ts",
     "pseo:seed": "npx tsx scripts/pseo_seed.ts",
-    "pseo:worker": "npx tsx scripts/pseo_worker.ts"
+    "pseo:worker": "npx tsx scripts/pseo_worker.ts",
+    "pseo:seed:blog": "npx tsx scripts/pseo_seed.ts --cluster=blog",
+    "pseo:worker:blog": "npx tsx scripts/pseo_worker.ts --cluster=blog"
   },
   "dependencies": {
     "@ai-sdk/groq": "^3.0.1",

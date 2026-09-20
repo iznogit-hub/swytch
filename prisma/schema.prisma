@@ -449,6 +449,7 @@ model TeamMember {
 model PseoPage {
   id              String   @id @default(cuid())
   slug            String   @unique
+  cluster         String   @default("explore")
   topic           String
   seoTitle        String
   metaDescription String

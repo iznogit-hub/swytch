@@ -7,7 +7,11 @@ const redis = new Redis({
   token: process.env.UPSTASH_REDIS_REST_TOKEN || '',
 });
 
-const QUEUE_KEY = "os:pseo_keyword_queue";
+const args = process.argv.slice(2);
+const clusterArg = args.find(a => a.startsWith('--cluster='));
+const cluster = clusterArg ? clusterArg.split('=')[1] : 'explore';
+
+const QUEUE_KEY = `os:pseo_keyword_queue_${cluster}`;
 
 async function mineGoogleAutocomplete(seedKeyword: string): Promise<string[]> {
   const url = `http://suggestqueries.google.com/complete/search?client=chrome&q=${encodeURIComponent(seedKeyword)}`;
@@ -92,18 +96,35 @@ function generateCombinatorialKeywords(): string[] {
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 async function main() {
-  console.log("🚀 Starting pSEO Mass Seeder for 15k+ Pages...");
+  console.log(`🚀 Starting pSEO Mass Seeder for ${cluster.toUpperCase()} Cluster...`);
   
   if (!process.env.UPSTASH_REDIS_REST_URL) {
     console.error("Missing UPSTASH_REDIS_REST_URL in environment.");
     process.exit(1);
   }
 
-  console.log("Generating combinatorial keywords...");
-  const combinatorialKws = generateCombinatorialKeywords();
+  let combinatorialKws: string[] = [];
+  let seeds: string[] = [];
+
+  if (cluster === 'blog') {
+    seeds = ["tarot reading explained", "astrology and tarot", "how to read tarot cards"];
+    combinatorialKws = [
+      "how to read tarot cards for beginners",
+      "tarot card spreads for love and relationships",
+      "what is the difference between tarot and oracle cards",
+      "the history of tarot reading",
+      "how to connect with your tarot deck",
+      "best tarot decks for beginners",
+      "how to cleanse tarot cards",
+      "tarot card reading myths debunked"
+    ];
+  } else {
+    seeds = ["tarot", "tarot reading spread", "love tarot"];
+    console.log("Generating combinatorial keywords...");
+    combinatorialKws = generateCombinatorialKeywords();
+  }
+
   console.log(`Generated ${combinatorialKws.length} unique combinatorial keywords.`);
-  
-  const seeds = ["tarot", "tarot reading spread", "love tarot"];
   const visited = new Set<string>();
   const collectedKeywords = new Set<string>(combinatorialKws);
   

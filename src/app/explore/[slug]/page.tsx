@@ -21,25 +21,7 @@ interface PageProps {
   }>;
 }
 
-export async function generateStaticParams() {
-  const data = await getPseoDataset();
-  const topPaths = data.slice(0, 500).map((node) => ({
-    slug: `${node.slugPrimary}-and-${node.slugSecondary}`,
-  }));
-
-  const topPages = await prisma.pseoPage.findMany({
-    take: 500,
-    orderBy: { createdAt: 'desc' },
-    select: { slug: true }
-  });
-
-  const singlePaths = topPages.map((page) => ({
-    slug: page.slug,
-  }));
-
-  return [...topPaths, ...singlePaths];
-}
-
+// Removed generateStaticParams to allow pure on-demand ISR rendering and prevent Railway build crashes.
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
 
