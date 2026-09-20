@@ -49,7 +49,7 @@ async function generateSeoArticle(topic: string): Promise<string | null> {
         "Authorization": `Bearer ${XAI_API_KEY}`
       },
       body: JSON.stringify({
-        model: "grok-beta",
+        model: "grok-3",
         messages: [
           {
             role: "system",

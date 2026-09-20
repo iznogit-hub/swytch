@@ -50,7 +50,7 @@ def generate_seo_article(topic):
     }
 
     payload = {
-        "model": "grok-beta",
+        "model": "grok-3",
         "messages": [
             {
                 "role": "system",
