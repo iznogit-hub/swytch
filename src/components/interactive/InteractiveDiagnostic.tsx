@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SmartAdSlot, SmartAdSlotRef } from '@/components/ads/SmartAdSlot';
 
-export function InteractiveDiagnostic() {
+export function InteractiveDiagnostic({ topic }: { topic?: string }) {
   const [step, setStep] = useState(1);
   const [selections, setSelections] = useState({ energy: '', duration: '' });
   const [isAdBlocked, setIsAdBlocked] = useState(false);

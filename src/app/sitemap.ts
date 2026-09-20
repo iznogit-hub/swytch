@@ -5,15 +5,20 @@ const prisma = new PrismaClient();
 const URLS_PER_SITEMAP = 1000;
 
 export async function generateSitemaps() {
-  const totalCount = await prisma.pseoPage.count();
-  const totalChunks = Math.ceil(totalCount / URLS_PER_SITEMAP);
+  try {
+    const totalCount = await prisma.pseoPage.count();
+    const totalChunks = Math.ceil(totalCount / URLS_PER_SITEMAP);
 
-  const chunks = [];
-  for (let i = 0; i < totalChunks; i++) {
-    chunks.push({ id: i });
+    const chunks = [];
+    for (let i = 0; i < totalChunks; i++) {
+      chunks.push({ id: i });
+    }
+    
+    return chunks;
+  } catch (error) {
+    console.warn('[Sitemap] Failed to connect or query database. Skipping sitemap generation.');
+    return [{ id: 0 }];
   }
-  
-  return chunks;
 }
 
 export default async function sitemap({
@@ -24,14 +29,19 @@ export default async function sitemap({
   // Await the ID if necessary (Next.js 15/16 dynamic param changes)
   const resolvedId = await Promise.resolve(id);
 
-  const pages = await prisma.pseoPage.findMany({
-    skip: resolvedId * URLS_PER_SITEMAP,
-    take: URLS_PER_SITEMAP,
-    select: {
-      slug: true,
-      updatedAt: true,
-    },
-  });
+  let pages: any[] = [];
+  try {
+    pages = await prisma.pseoPage.findMany({
+      skip: resolvedId * URLS_PER_SITEMAP,
+      take: URLS_PER_SITEMAP,
+      select: {
+        slug: true,
+        updatedAt: true,
+      },
+    });
+  } catch (error) {
+    console.warn('[Sitemap] Failed to query pages. Returning empty sitemap.');
+  }
 
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://shiningtarot.com';
 

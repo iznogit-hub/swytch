@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && prisma db push && next build",
     "start": "next start",
     "lint": "eslint .",
     "type-check": "tsc --noEmit",
@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@ai-sdk/groq": "^3.0.1",
+    "@ai-sdk/openai": "^4.0.71",
     "@ai-sdk/react": "^3.0.3",
     "@gsap/react": "^2.1.2",
     "@hookform/resolvers": "^5.2.2",

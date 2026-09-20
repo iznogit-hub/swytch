@@ -36,7 +36,7 @@ ${summaries}
 Output raw HTML suitable for a PR distribution network.`;
 
     const { text } = await generateText({
-      model: xai('grok-beta'),
+      model: xai('grok-beta') as any,
       prompt,
       temperature: 0.7,
     });

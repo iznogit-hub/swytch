@@ -14,10 +14,10 @@ export interface SmartAdSlotRef {
   refreshAd: (targeting?: Record<string, string>) => void;
 }
 
-// Ensure the global googletag is available on window for TS
 declare global {
   interface Window {
     googletag: any;
+    __tcfapi: any;
   }
 }
 

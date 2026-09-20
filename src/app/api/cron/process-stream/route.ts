@@ -6,10 +6,7 @@ const redis = Redis.fromEnv();
 
 export async function GET(req: NextRequest) {
   try {
-    const authHeader = req.headers.get('authorization');
-    if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    if (req.headers.get('Authorization') !== `Bearer ${process.env.CRON_SECRET}`) return new Response('Unauthorized', { status: 401 });
 
     // Atomically pop up to 50 items from the right of the list (FIFO ordering combined with lpush)
     const rawPayloads = await redis.rpop('os:raw_data_stream', 50);

@@ -1,7 +1,64 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { Ratelimit } from '@upstash/ratelimit';
+import { Redis } from '@upstash/redis';
 
-export function proxy(request: NextRequest) {
+// Create a new ratelimiter, that allows 10 requests per 10 seconds
+const ratelimit = new Ratelimit({
+  redis: new Redis({
+    url: process.env.UPSTASH_REDIS_REST_URL!,
+    token: process.env.UPSTASH_REDIS_REST_TOKEN!,
+  }),
+  limiter: Ratelimit.slidingWindow(10, '10 s'),
+  analytics: true,
+});
+
+export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  // Rate Limiting for specific webhook and ingest paths
+  let rateLimitHeaders: Record<string, string> | null = null;
+  if (pathname === '/api/leads/ingest' || pathname.startsWith('/api/webhook')) {
+    try {
+      const ip = request.headers.get('x-forwarded-for') || '127.0.0.1';
+      const { success, limit, reset, remaining } = await ratelimit.limit(ip);
+
+      if (!success) {
+        return new NextResponse('Too Many Requests. Rate limit exceeded.', {
+          status: 429,
+          headers: {
+            'X-RateLimit-Limit': limit.toString(),
+            'X-RateLimit-Remaining': remaining.toString(),
+            'X-RateLimit-Reset': reset.toString(),
+            'Retry-After': Math.ceil((reset - Date.now()) / 1000).toString(),
+          },
+        });
+      }
+
+      rateLimitHeaders = {
+        'X-RateLimit-Limit': limit.toString(),
+        'X-RateLimit-Remaining': remaining.toString(),
+        'X-RateLimit-Reset': reset.toString(),
+      };
+    } catch (error) {
+      // Fail open if Redis is down so we don't break production
+      console.error('[Proxy RateLimit Error]:', error);
+    }
+  }
+
+  const response = handleProxyLogic(request);
+
+  // Apply rate limit headers if present
+  if (rateLimitHeaders && response) {
+    for (const [key, value] of Object.entries(rateLimitHeaders)) {
+      response.headers.set(key, value);
+    }
+  }
+
+  return response;
+}
+
+function handleProxyLogic(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // 1. Public Compliance Whitelist (Zero Authentication Required)
@@ -22,14 +79,11 @@ export function proxy(request: NextRequest) {
   }
 
   // 2. Read role from custom cookie, header, or user identity
-  const userHeader = request.headers.get('x-swytch-user') || '';
   let role = request.cookies.get('swytch_role')?.value || request.headers.get('x-swytch-role');
 
   if (!role) {
     role = 'owner';
   }
-
-
 
   // 4. Viewer Role Restriction (Only /analytics allowed)
   if (role === 'viewer') {

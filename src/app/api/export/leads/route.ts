@@ -19,7 +19,7 @@ export async function GET() {
         const BATCH_SIZE = 500;
 
         while (hasMore) {
-          const leads = await prisma.liveIntentLead.findMany({
+          const leads: any[] = await prisma.liveIntentLead.findMany({
             take: BATCH_SIZE,
             skip: cursor ? 1 : 0, // Skip the cursor itself
             cursor: cursor ? { id: cursor } : undefined,
