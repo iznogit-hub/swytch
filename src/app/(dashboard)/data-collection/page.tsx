@@ -39,9 +39,13 @@ export default async function DataCollectionPage() {
   return (
     <div className="p-8 max-w-7xl mx-auto space-y-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-white flex items-center gap-2">
+        <h1 className="text-3xl font-bold tracking-tight text-white flex items-center gap-3">
           <HardDrive className="h-8 w-8 text-lime-400" />
           Data OS Command Center
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime-500/10 border border-lime-500/20 text-xs font-semibold text-lime-400 ml-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-lime-500 animate-pulse"></span>
+            Python Worker: Active
+          </span>
         </h1>
         <p className="text-zinc-400 mt-2">
           Live monitoring of the Upstash Edge buffer and the DeepSeek processed intelligence Sink.

@@ -5,9 +5,18 @@ export const dynamic = 'force-dynamic';
 
 const prisma = new PrismaClient();
 
-export default async function CapturedLeadsPage() {
+export default async function CapturedLeadsPage({
+  searchParams,
+}: {
+  searchParams: { [key: string]: string | string[] | undefined }
+}) {
+  const sourceFilter = typeof searchParams.source === 'string' ? searchParams.source : undefined;
+
   const convertedLeads = await prisma.liveIntentLead.findMany({
-    where: { status: 'CONVERTED' },
+    where: { 
+      status: 'CONVERTED',
+      ...(sourceFilter ? { source: sourceFilter } : {})
+    },
     orderBy: { updatedAt: 'desc' },
   });
 
@@ -23,6 +32,22 @@ export default async function CapturedLeadsPage() {
             Verified contacts ingested from Telegram Contact Traps
           </p>
         </header>
+
+        <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-2">
+          <span className="text-sm text-zinc-500 font-medium mr-2">Filter by Source:</span>
+          <a href="/leads" className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${!sourceFilter ? 'bg-violet-500 text-white' : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'}`}>
+            All Leads
+          </a>
+          <a href="/leads?source=reddit" className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${sourceFilter === 'reddit' ? 'bg-violet-500 text-white' : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'}`}>
+            Reddit
+          </a>
+          <a href="/leads?source=bluesky" className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${sourceFilter === 'bluesky' ? 'bg-violet-500 text-white' : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'}`}>
+            Bluesky
+          </a>
+          <a href="/leads?source=telegram_direct" className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${sourceFilter === 'telegram_direct' ? 'bg-violet-500 text-white' : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'}`}>
+            Telegram
+          </a>
+        </div>
 
         {convertedLeads.length === 0 ? (
           <div className="flex flex-col items-center justify-center p-16 border border-zinc-800 rounded-2xl bg-[#111115]">

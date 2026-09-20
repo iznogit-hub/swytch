@@ -54,7 +54,7 @@ def generate_seo_article(topic):
         "messages": [
             {
                 "role": "system",
-                "content": "Act as an expert SEO copywriter. Write a 400-word highly engaging article on the topic provided. Format with H2s, H3s, and bullet points in Markdown. Do not include introductory fluff. Output raw Markdown only."
+                "content": "Act as an expert, world-class SEO copywriter. Write a comprehensive 600-word highly engaging article on the topic provided. Strategically naturally include LSI keywords and match search intent. Format with an exact H1, multiple H2s, H3s, and bullet points in Markdown. Do not include introductory fluff or 'Here is your article'. Output raw Markdown only."
             },
             {
                 "role": "user",
@@ -111,12 +111,12 @@ def main():
             keywords = []
             
             print("Mining keywords from Google Autocomplete...")
-            google_keywords = mine_google_autocomplete("tarot career meaning for")
+            google_keywords = mine_google_autocomplete("tarot")
             if google_keywords:
                 keywords.extend(google_keywords)
                 
             print("Mining keywords from Open Library...")
-            open_lib_keywords = mine_open_library("Stephen King")
+            open_lib_keywords = mine_open_library("book author")
             if open_lib_keywords:
                 keywords.extend(open_lib_keywords)
             

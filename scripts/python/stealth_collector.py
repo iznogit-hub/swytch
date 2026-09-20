@@ -109,35 +109,35 @@ async def main():
                 
                 for url in targets:
                     print(f"Scraping {url}...")
-                try:
-                    await page.goto(url, wait_until='domcontentloaded', timeout=30000)
-                    
-                    # Human-like delay
-                    await asyncio.sleep(random.uniform(1.5, 4.0))
-                    
-                    # Scroll down to trigger lazy loading if needed
-                    await page.evaluate("window.scrollTo(0, document.body.scrollHeight/2)")
-                    await asyncio.sleep(random.uniform(0.5, 1.5))
-                    
-                    raw_text = await extract_content(page)
-                    
-                    if not raw_text.strip():
-                        print(f"Skipping {url}: No text extracted.")
-                        continue
+                    try:
+                        await page.goto(url, wait_until='domcontentloaded', timeout=30000)
                         
-                    payload = {
-                        "sourceUrl": url,
-                        "rawText": raw_text.strip(),
-                        "timestamp": asyncio.get_event_loop().time()
-                    }
-                    
-                    await post_to_ingest(client, payload)
-                    
-                except Exception as e:
-                    print(f"Error processing {url}: {e}")
-                    
-                # Delay between URLs
-                await asyncio.sleep(random.uniform(2.0, 5.0))
+                        # Human-like delay
+                        await asyncio.sleep(random.uniform(1.5, 4.0))
+                        
+                        # Scroll down to trigger lazy loading if needed
+                        await page.evaluate("window.scrollTo(0, document.body.scrollHeight/2)")
+                        await asyncio.sleep(random.uniform(0.5, 1.5))
+                        
+                        raw_text = await extract_content(page)
+                        
+                        if not raw_text.strip():
+                            print(f"Skipping {url}: No text extracted.")
+                            continue
+                            
+                        payload = {
+                            "sourceUrl": url,
+                            "rawText": raw_text.strip(),
+                            "timestamp": asyncio.get_event_loop().time()
+                        }
+                        
+                        await post_to_ingest(client, payload)
+                        
+                    except Exception as e:
+                        print(f"Error processing {url}: {e}")
+                        
+                    # Delay between URLs
+                    await asyncio.sleep(random.uniform(2.0, 5.0))
                 
             print("Cycle complete. Waiting before next cycle...")
             await asyncio.sleep(15)
