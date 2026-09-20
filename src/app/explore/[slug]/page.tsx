@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { PrismaClient } from '@prisma/client';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { SmartAdSlot } from '@/components/ads/SmartAdSlot';
+import { MonetagAds } from '@/components/ads/MonetagAds';
 import { InteractiveDiagnostic } from '@/components/interactive/InteractiveDiagnostic';
 import { getPseoDataset } from '@/lib/pseo-data';
 import { LeadCaptureWidget } from '@/components/lead-capture-widget';
@@ -13,6 +13,7 @@ import { LeadCaptureWidget } from '@/components/lead-capture-widget';
 const prisma = new PrismaClient();
 
 export const dynamicParams = true;
+export const revalidate = 604800; // 1 week caching (ISR)
 
 interface PageProps {
   params: Promise<{
@@ -167,6 +168,7 @@ async function DualSlugPage({ slug }: { slug: string }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <MonetagAds />
       <div className="max-w-4xl mx-auto px-4 md:px-8">
         <nav className="text-sm text-zinc-500 mb-8 flex items-center gap-2">
           <Link href="/explore" className="hover:text-white transition-colors">Explore</Link>
@@ -226,7 +228,22 @@ async function SingleSlugPage({ slug }: { slug: string }) {
     notFound();
   }
 
-  const jsonLd = {
+  // 1. Fetch Related Pages for Internal Linking Mesh
+  const relatedPages = await prisma.pseoPage.findMany({
+    where: { NOT: { slug: page.slug } },
+    take: 6,
+    orderBy: { createdAt: 'desc' },
+    select: { slug: true, seoTitle: true, topic: true }
+  });
+
+  // 2. Parse FAQ Schema from Markdown (Looks for ## Question? followed by answer)
+  const faqMatches = Array.from(page.contentMarkdown.matchAll(/## ([^\n]+\?)\n+([^#]+)/g));
+  const faqs = faqMatches.map(m => ({
+    question: m[1].trim(),
+    answer: m[2].trim()
+  })).slice(0, 5); // Take up to 5 FAQs
+
+  const jsonLdArticle = {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": page.seoTitle,
@@ -236,6 +253,19 @@ async function SingleSlugPage({ slug }: { slug: string }) {
       "name": "Swytch OS"
     }
   };
+
+  const jsonLdFAQ = faqs.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer
+      }
+    }))
+  } : null;
 
   const paragraphs = page.contentMarkdown.split('\n\n');
   const firstParagraph = paragraphs[0] || '';
@@ -248,8 +278,17 @@ async function SingleSlugPage({ slug }: { slug: string }) {
     <div className="min-h-screen bg-[#050505] text-slate-100 py-12 md:py-24 font-sans selection:bg-lime-500/30">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdArticle) }}
       />
+      {jsonLdFAQ && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFAQ) }}
+        />
+      )}
+      
+      <MonetagAds />
+
       <div className="max-w-3xl mx-auto px-4 md:px-8">
         <article className="prose prose-invert prose-lg max-w-none mb-16">
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-8 text-white drop-shadow">
@@ -259,14 +298,9 @@ async function SingleSlugPage({ slug }: { slug: string }) {
             <ReactMarkdown remarkPlugins={[remarkGfm]}>
               {firstParagraph}
             </ReactMarkdown>
-            <div className="my-8 flex justify-center w-full min-h-[250px] bg-zinc-900/40 rounded-xl border border-zinc-800/50 flex items-center justify-center relative overflow-hidden">
-              <span className="absolute text-[10px] uppercase font-bold text-zinc-600 top-2 left-2">Advertisement</span>
-              <SmartAdSlot 
-                adUnitPath="/1234567/swytch_pSEO_top" 
-                size={[300, 250]} 
-                slotId="div-gpt-ad-pseo-top" 
-              />
-            </div>
+            
+            <div className="my-8 w-full border-t border-zinc-800/50"></div>
+            
             <ReactMarkdown remarkPlugins={[remarkGfm]}>
               {topHalf}
             </ReactMarkdown>
@@ -278,6 +312,28 @@ async function SingleSlugPage({ slug }: { slug: string }) {
             </ReactMarkdown>
           </div>
         </article>
+
+        {/* Dynamic Internal Linking Mesh */}
+        <section className="border-t border-zinc-800 pt-16">
+          <h2 className="text-2xl font-bold mb-8">Explore Related Topics</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {relatedPages.map((relatedPage, idx) => (
+              <Link 
+                key={idx} 
+                href={`/explore/${relatedPage.slug}`}
+                className="block p-5 rounded-xl border border-zinc-800 bg-[#111115] hover:border-lime-500/50 hover:bg-zinc-900 transition-colors group"
+              >
+                <h3 className="font-bold text-white group-hover:text-lime-400 transition-colors line-clamp-2">
+                  {relatedPage.seoTitle}
+                </h3>
+                <p className="text-sm text-zinc-500 mt-2 line-clamp-1">
+                  Topic: {relatedPage.topic}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         <section className="mt-16 p-8 border border-lime-500/30 bg-lime-500/10 rounded-2xl text-center shadow-[0_0_30px_rgba(163,230,53,0.1)]">
           <h3 className="text-2xl font-bold text-white mb-4">Want a personalized reading on {page.topic}?</h3>
           <p className="text-lime-200/80 mb-6 font-medium">Experience an interactive, deep-dive tarot reading in our 3D sanctuary.</p>

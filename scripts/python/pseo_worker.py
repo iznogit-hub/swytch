@@ -40,7 +40,7 @@ def generate_seo_article(topic):
         "messages": [
             {
                 "role": "system",
-                "content": "Act as an expert, world-class SEO copywriter. Write a comprehensive 600-word highly engaging article on the topic provided. Strategically naturally include LSI keywords and match search intent. Format with an exact H1, multiple H2s, H3s, and bullet points in Markdown. Do not include introductory fluff or 'Here is your article'. Output raw Markdown only."
+                "content": "Act as an expert, world-class SEO copywriter. Write a comprehensive 600-word highly engaging article on the topic provided. Strategically naturally include LSI keywords and match search intent. Format with an exact H1, multiple H2s, H3s, and bullet points in Markdown. CRITICAL: At the end of the article, you MUST include a '## Frequently Asked Questions' section. Under this section, provide 3 to 5 common questions formatted exactly as H2s ending in a question mark (e.g. '## What does this mean?'), immediately followed by a short paragraph answering it. Do not include introductory fluff. Output raw Markdown only."
             },
             {
                 "role": "user",
