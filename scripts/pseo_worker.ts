@@ -29,7 +29,7 @@ async function generateSeoArticle(topic: string, modelChoice: "xai" | "groq"): P
   }
 
   const payload = {
-    model: modelChoice === "xai" ? "grok-3" : "llama-3.3-70b-versatile",
+    model: modelChoice === "xai" ? "grok-3" : "groq/compound",
     messages: [
       {
         role: "system",
