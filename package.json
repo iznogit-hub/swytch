@@ -19,7 +19,9 @@
     "pseo:seed": "npx tsx scripts/pseo_seed.ts",
     "pseo:worker": "npx tsx scripts/pseo_worker.ts",
     "pseo:seed:blog": "npx tsx scripts/pseo_seed.ts --cluster=blog",
-    "pseo:worker:blog": "npx tsx scripts/pseo_worker.ts --cluster=blog"
+    "pseo:worker:blog": "npx tsx scripts/pseo_worker.ts --cluster=blog",
+    "data-os:collector": "python scripts/python/stealth_collector.py",
+    "data-os:processor": "python scripts/python/deepseek_processor.py"
   },
   "dependencies": {
     "@ai-sdk/groq": "^3.0.1",
