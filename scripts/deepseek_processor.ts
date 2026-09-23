@@ -32,11 +32,13 @@ Your job is to read raw text scraped from the web and return a highly structured
 Extract the following information:
 1. \`extractedEntities\`: An array of strings representing key concepts, names, products, or locations mentioned. Keep it concise (max 5 entities).
 2. \`sentiment\`: The overall sentiment of the text. Must be exactly one of: "Positive", "Negative", or "Neutral".
+3. \`suggestedTopics\`: An array of 1 to 3 search-friendly questions or long-tail topics for articles inspired by this content (e.g. "how to read two of cups in love").
 
 Format your response exactly as valid JSON:
 {
   "extractedEntities": ["Entity 1", "Entity 2"],
-  "sentiment": "Positive"
+  "sentiment": "Positive",
+  "suggestedTopics": ["Topic 1", "Topic 2"]
 }`;
 
   const payload = {
@@ -74,11 +76,12 @@ Format your response exactly as valid JSON:
   }
 }
 
-async function saveToPostgres(sourceUrl: string, extractedEntities: string[], sentiment: string) {
+async function saveToPostgres(sourceUrl: string, extractedEntities: string[], sentiment: string, suggestedTopics: string[] = []) {
   const payload = {
     sourceUrl,
     extractedEntities,
-    sentiment
+    sentiment,
+    suggestedTopics,
   };
 
   try {
@@ -144,8 +147,9 @@ async function main() {
         if (intelligence) {
           const entities = intelligence.extractedEntities || [];
           const sentiment = intelligence.sentiment || "Neutral";
+          const topics = intelligence.suggestedTopics || [];
 
-          await saveToPostgres(sourceUrl, entities, sentiment);
+          await saveToPostgres(sourceUrl, entities, sentiment, topics);
         } else {
           console.log(`❌ Failed to extract intelligence for ${sourceUrl}.`);
           // Could re-queue here if desired

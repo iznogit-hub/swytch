@@ -8,8 +8,13 @@ const CRON_SECRET = process.env.CRON_SECRET || "swytch_cron_secret_dev";
 const args = process.argv.slice(2);
 const clusterArg = args.find(a => a.startsWith('--cluster='));
 const cluster = clusterArg ? clusterArg.split('=')[1] : 'explore';
+const batchLimitArg = args.find(a => a.startsWith('--batch-limit='));
+const batchLimit = batchLimitArg ? parseInt(batchLimitArg.split('=')[1], 10) : null;
+const delayArg = args.find(a => a.startsWith('--delay='));
+const pacingDelay = delayArg ? parseInt(delayArg.split('=')[1], 10) : 3000;
 
-const QUEUE_KEY = `os:pseo_keyword_queue_${cluster}`;
+const CLUSTER_QUEUE_KEY = `os:pseo_keyword_queue_${cluster}`;
+const LEGACY_QUEUE_KEY = 'os:pseo_keyword_queue';
 const MAX_WORKERS = 1; // Dropped to 1 for Groq Free Tier limits
 
 // Initialize Redis
@@ -118,29 +123,41 @@ const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 async function workerLoop(workerId: number) {
   let delay = 2000; // 2 seconds starting backoff
+  let processedCount = 0;
   
   while (true) {
+    if (batchLimit !== null && processedCount >= batchLimit) {
+      console.log(`[Worker-${workerId}] 🏁 Batch limit of ${batchLimit} reached. Exiting cleanly.`);
+      return;
+    }
+
     try {
-      // Pop from right of the list
-      const keyword = await redis.rpop<string>(QUEUE_KEY);
+      // Pop from cluster queue first, then fallback to legacy queue
+      let keyword = await redis.rpop<string>(CLUSTER_QUEUE_KEY);
+      let activeQueue = CLUSTER_QUEUE_KEY;
+
+      if (!keyword) {
+        keyword = await redis.rpop<string>(LEGACY_QUEUE_KEY);
+        activeQueue = LEGACY_QUEUE_KEY;
+      }
       
       if (!keyword) {
-        // Queue is empty, sleep and check again later
+        console.log(`[Worker-${workerId}] No keywords in ${CLUSTER_QUEUE_KEY} or ${LEGACY_QUEUE_KEY}. Sleeping 10s...`);
         await sleep(10000);
         continue;
       }
       
-      console.log(`\n[Worker-${workerId}] Processing keyword: '${keyword}'`);
+      console.log(`\n[Worker-${workerId}] Processing keyword: '${keyword}' (${processedCount + 1}/${batchLimit || '∞'})`);
       
       // Fetch user model preference dynamically
       let currentModel = await redis.get<string>("os:pseo_model");
-      if (currentModel !== "groq") currentModel = "xai";
+      if (currentModel !== "xai") currentModel = "groq";
       
       const content = await generateSeoArticle(keyword, currentModel as "xai" | "groq");
       
       if (content === "RATE_LIMIT") {
         // Push back
-        await redis.rpush(QUEUE_KEY, keyword);
+        await redis.rpush(activeQueue, keyword);
         console.log(`[Worker-${workerId}] Backing off for ${delay/1000} seconds...`);
         await sleep(delay);
         delay = Math.min(delay * 2, 60000); // max 60s
@@ -155,9 +172,11 @@ async function workerLoop(workerId: number) {
       } else {
         await ingestToNextjs(keyword, null, "FAILED", `Failed to generate content via ${currentModel}`);
       }
+
+      processedCount++;
       
-      // Small delay between items to respect Groq rate limits
-      await sleep(3000);
+      // Pacing delay between items
+      await sleep(pacingDelay);
       
     } catch (error) {
       console.error(`[Worker-${workerId}] [Processing Error]`, error);

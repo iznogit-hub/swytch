@@ -1,17 +1,15 @@
 import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
 import { Redis } from '@upstash/redis';
+import { LLMRouter } from '@/lib/llm-router';
 
 const prisma = new PrismaClient();
-const XAI_API_KEY = process.env.XAI_API_KEY;
-const GROQ_API_KEY = process.env.GROQ_API_KEY;
-
 const redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL || '',
   token: process.env.UPSTASH_REDIS_REST_TOKEN || '',
 });
 
-export const maxDuration = 60; // Allow Vercel to run this for 60s
+export const maxDuration = 60; // Allow Vercel to run this for up to 60s
 export const dynamic = 'force-dynamic';
 
 async function mineGoogleAutocomplete(seed: string): Promise<string[]> {
@@ -27,66 +25,6 @@ async function mineGoogleAutocomplete(seed: string): Promise<string[]> {
   return [];
 }
 
-async function generateSeoArticle(
-  topic: string, 
-  modelChoice: 'xai' | 'groq', 
-  cluster: string
-): Promise<string | null> {
-  const isGroq = modelChoice === 'groq';
-  const apiKey = isGroq ? GROQ_API_KEY : XAI_API_KEY;
-
-  if (!apiKey) {
-    // If preferred key is missing, attempt fallback
-    if (isGroq && XAI_API_KEY) {
-      return generateSeoArticle(topic, 'xai', cluster);
-    }
-    if (!isGroq && GROQ_API_KEY) {
-      return generateSeoArticle(topic, 'groq', cluster);
-    }
-    console.error(`Neither GROQ_API_KEY nor XAI_API_KEY is configured.`);
-    return null;
-  }
-
-  const endpoint = isGroq 
-    ? 'https://api.groq.com/openai/v1/chat/completions'
-    : 'https://api.x.ai/v1/chat/completions';
-  
-  const modelName = isGroq ? 'llama-3.3-70b-versatile' : 'grok-3';
-
-  const systemPrompt = cluster === 'blog'
-    ? "Act as an expert, world-class SEO copywriter and spiritual blogger. Write a comprehensive, highly engaging blog post on the topic provided. Strategically include LSI keywords and match search intent. Format with an exact H1, multiple H2s, H3s, and bullet points in Markdown. Use an engaging, relatable tone. CRITICAL: At the end of the article, you MUST include a '## Frequently Asked Questions' section with 3 to 5 common questions formatted exactly as H2s ending in a question mark, immediately followed by a short paragraph answering it. Do not include introductory fluff. Output raw Markdown only."
-    : "Act as an expert, world-class SEO copywriter. Write a comprehensive 600-word highly engaging article on the topic provided. Strategically naturally include LSI keywords and match search intent. Format with an exact H1, multiple H2s, H3s, and bullet points in Markdown. CRITICAL: At the end of the article, you MUST include a '## Frequently Asked Questions' section with 3 to 5 common questions formatted exactly as H2s ending in a question mark, immediately followed by a short paragraph answering it. Do not include introductory fluff. Output raw Markdown only.";
-
-  try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
-      },
-      body: JSON.stringify({
-        model: modelName,
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: `Topic: ${topic}` }
-        ],
-        temperature: 0.7
-      })
-    });
-
-    if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(`LLM API error (${res.status}): ${errText}`);
-    }
-
-    const data = await res.json();
-    return data.choices?.[0]?.message?.content?.trim() || null;
-  } catch (e) {
-    console.error(`[${modelChoice.toUpperCase()} Generation Error]`, e);
-    return null;
-  }
-}
-
 export async function POST(req: Request) {
   try {
     let reqBody: any = {};
@@ -97,18 +35,18 @@ export async function POST(req: Request) {
     }
 
     // 1. Determine Model & Cluster
-    let modelChoice: 'xai' | 'groq' = reqBody.model;
-    if (!modelChoice || (modelChoice !== 'xai' && modelChoice !== 'groq')) {
+    let preferredModel: 'xai' | 'groq' = reqBody.model;
+    if (!preferredModel || (preferredModel !== 'xai' && preferredModel !== 'groq')) {
       try {
         const storedModel = await redis.get<string>('os:pseo_model');
-        modelChoice = storedModel === 'groq' ? 'groq' : 'xai';
+        preferredModel = storedModel === 'xai' ? 'xai' : 'groq';
       } catch {
-        modelChoice = GROQ_API_KEY ? 'groq' : 'xai';
+        preferredModel = 'groq';
       }
     }
 
-    const cluster: string = reqBody.cluster || 'blog'; // Default to blog since most active pages are blog
-    const batchSize = Math.min(Math.max(Number(reqBody.batchSize) || 2, 1), 5); // 2-3 items per trigger to stay well within timeout
+    const cluster: string = reqBody.cluster || 'blog';
+    const batchSize = Math.min(Math.max(Number(reqBody.batchSize) || 2, 1), 5);
 
     // 2. Fetch keywords from Redis queues if available
     const keywords: string[] = [];
@@ -116,7 +54,6 @@ export async function POST(req: Request) {
     const legacyQueueKey = 'os:pseo_keyword_queue';
 
     try {
-      // Attempt popping from cluster queue
       for (let i = 0; i < batchSize; i++) {
         const item = await redis.rpop<string>(clusterQueueKey);
         if (item) {
@@ -126,7 +63,6 @@ export async function POST(req: Request) {
         }
       }
 
-      // If cluster queue had fewer items, fallback to legacy queue
       if (keywords.length < batchSize) {
         const needed = batchSize - keywords.length;
         for (let i = 0; i < needed; i++) {
@@ -159,22 +95,27 @@ export async function POST(req: Request) {
 
     const results = [];
 
-    // 4. Generate and Save
+    // 4. Generate and Save using LLMRouter with failover
     for (const keyword of keywords) {
-      const content = await generateSeoArticle(keyword, modelChoice, cluster);
+      const generation = await LLMRouter.generateArticle({
+        topic: keyword,
+        cluster,
+        preferredModel
+      });
+
       const slug = keyword
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/(^-|-$)+/g, '');
 
-      if (!content) {
+      if (!generation || !generation.content) {
         await prisma.pseoPage.upsert({
           where: { slug },
           update: {
             topic: keyword,
             cluster,
             status: 'FAILED',
-            failureReason: `Failed to generate content via ${modelChoice}`
+            failureReason: `Failed to generate content via LLMRouter (${preferredModel})`
           },
           create: {
             slug,
@@ -184,17 +125,17 @@ export async function POST(req: Request) {
             metaDescription: '',
             contentMarkdown: '',
             status: 'FAILED',
-            failureReason: `Failed to generate content via ${modelChoice}`
+            failureReason: `Failed to generate content via LLMRouter (${preferredModel})`
           },
         });
-        results.push({ keyword, status: 'failed', reason: `Failed via ${modelChoice}` });
+        results.push({ keyword, status: 'failed', reason: `Failed via LLMRouter` });
         continue;
       }
 
       const seoTitle = keyword.length > 60 
         ? keyword.substring(0, 57) + '...' 
         : keyword.replace(/\b\w/g, c => c.toUpperCase());
-      const metaDescription = content.substring(0, 157).replace(/\n/g, ' ') + '...';
+      const metaDescription = generation.content.substring(0, 157).replace(/\n/g, ' ') + '...';
 
       const newPage = await prisma.pseoPage.upsert({
         where: { slug },
@@ -203,7 +144,7 @@ export async function POST(req: Request) {
           cluster,
           seoTitle,
           metaDescription,
-          contentMarkdown: content,
+          contentMarkdown: generation.content,
           status: 'SUCCESS',
           failureReason: null
         },
@@ -213,7 +154,7 @@ export async function POST(req: Request) {
           cluster,
           seoTitle,
           metaDescription,
-          contentMarkdown: content,
+          contentMarkdown: generation.content,
           status: 'SUCCESS',
           failureReason: null
         },
@@ -225,13 +166,13 @@ export async function POST(req: Request) {
         id: newPage.id, 
         slug, 
         cluster, 
-        model: modelChoice 
+        modelUsed: generation.modelUsed,
+        fallbackTriggered: generation.fallbackTriggered
       });
     }
 
     return NextResponse.json({ 
       success: true, 
-      model: modelChoice, 
       cluster, 
       processed: results 
     });

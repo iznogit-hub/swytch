@@ -40,11 +40,13 @@ Your job is to read raw text scraped from the web and return a highly structured
 Extract the following information:
 1. `extractedEntities`: An array of strings representing key concepts, names, products, or locations mentioned. Keep it concise (max 5 entities).
 2. `sentiment`: The overall sentiment of the text. Must be exactly one of: "Positive", "Negative", or "Neutral".
+3. `suggestedTopics`: An array of 1 to 3 search-friendly questions or long-tail topics for articles inspired by this content (e.g. "what does the fool mean in love").
 
 Format your response exactly as valid JSON:
 {
   "extractedEntities": ["Entity 1", "Entity 2"],
-  "sentiment": "Positive"
+  "sentiment": "Positive",
+  "suggestedTopics": ["Topic 1", "Topic 2"]
 }
 """
 
@@ -77,12 +79,13 @@ Format your response exactly as valid JSON:
         print(f"[DeepSeek Exception] {e}")
         return None
 
-async def save_to_postgres(client: AsyncClient, source_url: str, extracted_entities: list, sentiment: str):
-    """Post the extracted intelligence to the Next.js API for Prisma insertion."""
+async def save_to_postgres(client: AsyncClient, source_url: str, extracted_entities: list, sentiment: str, suggested_topics: list = None):
+    """Post the extracted intelligence to the Next.js API for Prisma insertion and pSEO auto-seeding."""
     payload = {
         "sourceUrl": source_url,
         "extractedEntities": extracted_entities,
-        "sentiment": sentiment
+        "sentiment": sentiment,
+        "suggestedTopics": suggested_topics or []
     }
     
     headers = {
@@ -93,7 +96,9 @@ async def save_to_postgres(client: AsyncClient, source_url: str, extracted_entit
     try:
         response = await client.post(INTERNAL_PROCESS_URL, json=payload, headers=headers, timeout=10.0)
         if response.status_code == 201:
-            print(f"✅ Successfully saved {source_url} to Postgres.")
+            data = response.json()
+            seeded = data.get("autoSeededCount", 0)
+            print(f"✅ Successfully saved {source_url} to Postgres (Auto-seeded to pSEO: {seeded}).")
             return True
         else:
             print(f"[Database Save Error] Status {response.status_code}: {response.text}")
@@ -135,8 +140,9 @@ async def main():
                     if intelligence:
                         entities = intelligence.get("extractedEntities", [])
                         sentiment = intelligence.get("sentiment", "Neutral")
+                        topics = intelligence.get("suggestedTopics", [])
                         
-                        await save_to_postgres(http_client, source_url, entities, sentiment)
+                        await save_to_postgres(http_client, source_url, entities, sentiment, topics)
                     else:
                         print(f"❌ Failed to extract intelligence for {source_url}. Re-queueing...")
                         # Optional: Push back to queue if it fails transiently
