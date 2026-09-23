@@ -26,7 +26,7 @@ const navGroups = [
       { name: 'Growth & Reddit', icon: Rocket, href: '/growth' },
       { name: 'Telegram Trap', icon: MessageCircle, href: '/telegram' },
       { name: 'Outreach Cockpit', icon: Crosshair, href: '/outreach' },
-      { name: 'Data OS', icon: HardDrive, href: '/data-collection' }
+      { name: 'Data OS', icon: HardDrive, href: '/data-os' }
     ]
   },
   {
@@ -109,6 +109,7 @@ export function SWYTCHSidebar() {
                 {group.items.map((item) => {
                   const isActive = pathname === item.href || 
                     (item.href !== '/' && pathname.startsWith(item.href)) ||
+                    (item.href === '/data-os' && pathname.startsWith('/data-collection')) ||
                     (item.href === '/data-collection' && pathname.startsWith('/data-os'));
                   const Icon = item.icon;
 
