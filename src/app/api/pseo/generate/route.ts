@@ -1,8 +1,15 @@
 import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
+import { Redis } from '@upstash/redis';
 
 const prisma = new PrismaClient();
 const XAI_API_KEY = process.env.XAI_API_KEY;
+const GROQ_API_KEY = process.env.GROQ_API_KEY;
+
+const redis = new Redis({
+  url: process.env.UPSTASH_REDIS_REST_URL || '',
+  token: process.env.UPSTASH_REDIS_REST_TOKEN || '',
+});
 
 export const maxDuration = 60; // Allow Vercel to run this for 60s
 export const dynamic = 'force-dynamic';
@@ -20,108 +27,180 @@ async function mineGoogleAutocomplete(seed: string): Promise<string[]> {
   return [];
 }
 
-async function mineOpenLibrary(seed: string): Promise<string[]> {
-  try {
-    const res = await fetch(`https://openlibrary.org/search.json?author=${encodeURIComponent(seed)}&limit=5`);
-    const data = await res.json();
-    const subjects = new Set<string>();
-    for (const doc of data.docs || []) {
-      if (Array.isArray(doc.subject)) {
-        for (const sub of doc.subject.slice(0, 3)) {
-          subjects.add(sub);
-        }
-      }
-    }
-    return Array.from(subjects);
-  } catch (e) {
-    console.error('[Open Library Error]', e);
-  }
-  return [];
-}
+async function generateSeoArticle(
+  topic: string, 
+  modelChoice: 'xai' | 'groq', 
+  cluster: string
+): Promise<string | null> {
+  const isGroq = modelChoice === 'groq';
+  const apiKey = isGroq ? GROQ_API_KEY : XAI_API_KEY;
 
-async function generateSeoArticle(topic: string): Promise<string | null> {
-  if (!XAI_API_KEY) return null;
+  if (!apiKey) {
+    // If preferred key is missing, attempt fallback
+    if (isGroq && XAI_API_KEY) {
+      return generateSeoArticle(topic, 'xai', cluster);
+    }
+    if (!isGroq && GROQ_API_KEY) {
+      return generateSeoArticle(topic, 'groq', cluster);
+    }
+    console.error(`Neither GROQ_API_KEY nor XAI_API_KEY is configured.`);
+    return null;
+  }
+
+  const endpoint = isGroq 
+    ? 'https://api.groq.com/openai/v1/chat/completions'
+    : 'https://api.x.ai/v1/chat/completions';
+  
+  const modelName = isGroq ? 'llama-3.3-70b-versatile' : 'grok-3';
+
+  const systemPrompt = cluster === 'blog'
+    ? "Act as an expert, world-class SEO copywriter and spiritual blogger. Write a comprehensive, highly engaging blog post on the topic provided. Strategically include LSI keywords and match search intent. Format with an exact H1, multiple H2s, H3s, and bullet points in Markdown. Use an engaging, relatable tone. CRITICAL: At the end of the article, you MUST include a '## Frequently Asked Questions' section with 3 to 5 common questions formatted exactly as H2s ending in a question mark, immediately followed by a short paragraph answering it. Do not include introductory fluff. Output raw Markdown only."
+    : "Act as an expert, world-class SEO copywriter. Write a comprehensive 600-word highly engaging article on the topic provided. Strategically naturally include LSI keywords and match search intent. Format with an exact H1, multiple H2s, H3s, and bullet points in Markdown. CRITICAL: At the end of the article, you MUST include a '## Frequently Asked Questions' section with 3 to 5 common questions formatted exactly as H2s ending in a question mark, immediately followed by a short paragraph answering it. Do not include introductory fluff. Output raw Markdown only.";
+
   try {
-    const res = await fetch("https://api.x.ai/v1/chat/completions", {
-      method: "POST",
+    const res = await fetch(endpoint, {
+      method: 'POST',
       headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${XAI_API_KEY}`
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
       },
       body: JSON.stringify({
-        model: "grok-3",
+        model: modelName,
         messages: [
-          {
-            role: "system",
-            content: "Act as an expert, world-class SEO copywriter. Write a comprehensive 600-word highly engaging article on the topic provided. Strategically naturally include LSI keywords and match search intent. Format with an exact H1, multiple H2s, H3s, and bullet points in Markdown. Do not include introductory fluff or 'Here is your article'. Output raw Markdown only."
-          },
-          {
-            role: "user",
-            content: `Topic: ${topic}`
-          }
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: `Topic: ${topic}` }
         ],
         temperature: 0.7
       })
     });
-    
-    if (!res.ok) throw new Error(`xAI error: ${await res.text()}`);
+
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`LLM API error (${res.status}): ${errText}`);
+    }
+
     const data = await res.json();
-    return data.choices[0].message.content.trim();
+    return data.choices?.[0]?.message?.content?.trim() || null;
   } catch (e) {
-    console.error('[xAI Generation Error]', e);
+    console.error(`[${modelChoice.toUpperCase()} Generation Error]`, e);
     return null;
   }
 }
 
 export async function POST(req: Request) {
   try {
-    // 1. Mine keywords natively in Next.js!
+    let reqBody: any = {};
+    try {
+      reqBody = await req.json();
+    } catch {
+      // Body is optional
+    }
+
+    // 1. Determine Model & Cluster
+    let modelChoice: 'xai' | 'groq' = reqBody.model;
+    if (!modelChoice || (modelChoice !== 'xai' && modelChoice !== 'groq')) {
+      try {
+        const storedModel = await redis.get<string>('os:pseo_model');
+        modelChoice = storedModel === 'groq' ? 'groq' : 'xai';
+      } catch {
+        modelChoice = GROQ_API_KEY ? 'groq' : 'xai';
+      }
+    }
+
+    const cluster: string = reqBody.cluster || 'blog'; // Default to blog since most active pages are blog
+    const batchSize = Math.min(Math.max(Number(reqBody.batchSize) || 2, 1), 5); // 2-3 items per trigger to stay well within timeout
+
+    // 2. Fetch keywords from Redis queues if available
     const keywords: string[] = [];
-    
-    const googleKeywords = await mineGoogleAutocomplete("tarot");
-    if (googleKeywords.length > 0) keywords.push(...googleKeywords);
-    
-    const openLibKeywords = await mineOpenLibrary("book author");
-    if (openLibKeywords.length > 0) keywords.push(...openLibKeywords);
-    
-    const topKeywords = keywords.slice(0, 3); // Do top 3 to prevent timeouts on Vercel
-    
+    const clusterQueueKey = `os:pseo_keyword_queue_${cluster}`;
+    const legacyQueueKey = 'os:pseo_keyword_queue';
+
+    try {
+      // Attempt popping from cluster queue
+      for (let i = 0; i < batchSize; i++) {
+        const item = await redis.rpop<string>(clusterQueueKey);
+        if (item) {
+          keywords.push(item);
+        } else {
+          break;
+        }
+      }
+
+      // If cluster queue had fewer items, fallback to legacy queue
+      if (keywords.length < batchSize) {
+        const needed = batchSize - keywords.length;
+        for (let i = 0; i < needed; i++) {
+          const item = await redis.rpop<string>(legacyQueueKey);
+          if (item) {
+            keywords.push(item);
+          } else {
+            break;
+          }
+        }
+      }
+    } catch (redisErr) {
+      console.warn('[Redis Queue Pop Warning]', redisErr);
+    }
+
+    // 3. Fallback to native Autocomplete mining if queues were empty
+    if (keywords.length === 0) {
+      const mined = await mineGoogleAutocomplete(cluster === 'blog' ? 'tarot reading meaning' : 'tarot card');
+      if (mined.length > 0) {
+        keywords.push(...mined.slice(0, batchSize));
+      }
+    }
+
+    if (keywords.length === 0) {
+      return NextResponse.json({
+        success: false,
+        error: 'No keywords available in Redis queues and autocomplete returned empty.'
+      }, { status: 400 });
+    }
+
     const results = [];
 
-    // 2. Generate and Save
-    for (const keyword of topKeywords) {
-      const content = await generateSeoArticle(keyword);
+    // 4. Generate and Save
+    for (const keyword of keywords) {
+      const content = await generateSeoArticle(keyword, modelChoice, cluster);
+      const slug = keyword
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)+/g, '');
+
       if (!content) {
-        const slug = keyword.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "");
         await prisma.pseoPage.upsert({
           where: { slug },
           update: {
             topic: keyword,
+            cluster,
             status: 'FAILED',
-            failureReason: 'Failed to generate content via xAI'
+            failureReason: `Failed to generate content via ${modelChoice}`
           },
           create: {
             slug,
             topic: keyword,
+            cluster,
             seoTitle: '',
             metaDescription: '',
             contentMarkdown: '',
             status: 'FAILED',
-            failureReason: 'Failed to generate content via xAI'
+            failureReason: `Failed to generate content via ${modelChoice}`
           },
         });
-        results.push({ keyword, status: 'failed', reason: 'Failed to generate content via xAI' });
+        results.push({ keyword, status: 'failed', reason: `Failed via ${modelChoice}` });
         continue;
       }
 
-      const slug = keyword.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "");
-      let seoTitle = keyword.length > 60 ? keyword.substring(0, 57) + "..." : keyword.replace(/\b\w/g, c => c.toUpperCase());
-      let metaDescription = content.substring(0, 157).replace(/\n/g, " ") + "...";
+      const seoTitle = keyword.length > 60 
+        ? keyword.substring(0, 57) + '...' 
+        : keyword.replace(/\b\w/g, c => c.toUpperCase());
+      const metaDescription = content.substring(0, 157).replace(/\n/g, ' ') + '...';
 
       const newPage = await prisma.pseoPage.upsert({
         where: { slug },
         update: {
           topic: keyword,
+          cluster,
           seoTitle,
           metaDescription,
           contentMarkdown: content,
@@ -131,6 +210,7 @@ export async function POST(req: Request) {
         create: {
           slug,
           topic: keyword,
+          cluster,
           seoTitle,
           metaDescription,
           contentMarkdown: content,
@@ -138,13 +218,28 @@ export async function POST(req: Request) {
           failureReason: null
         },
       });
-      
-      results.push({ keyword, status: 'success', id: newPage.id });
+
+      results.push({ 
+        keyword, 
+        status: 'success', 
+        id: newPage.id, 
+        slug, 
+        cluster, 
+        model: modelChoice 
+      });
     }
 
-    return NextResponse.json({ success: true, processed: results });
+    return NextResponse.json({ 
+      success: true, 
+      model: modelChoice, 
+      cluster, 
+      processed: results 
+    });
   } catch (error: any) {
     console.error('[Native PSEO Generation Error]:', error);
-    return NextResponse.json({ error: 'Failed to run native pSEO miner', details: error.message }, { status: 500 });
+    return NextResponse.json({ 
+      error: 'Failed to run native pSEO miner', 
+      details: error.message 
+    }, { status: 500 });
   }
 }

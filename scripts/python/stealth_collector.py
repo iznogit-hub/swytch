@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 import httpx
 from playwright.async_api import async_playwright, Page, BrowserContext
 
-API_BASE_URL = os.environ.get('API_BASE_URL', 'https://loyalties.space')
+API_BASE_URL = os.environ.get('API_BASE_URL') or os.environ.get('NEXT_PUBLIC_APP_URL') or 'http://localhost:3000'
 INGESTION_URL = f"{API_BASE_URL}/api/ingest"
 TARGETS_URL = f"{API_BASE_URL}/api/targets"
 INGESTION_TOKEN = os.environ.get('INGESTION_TOKEN', '')

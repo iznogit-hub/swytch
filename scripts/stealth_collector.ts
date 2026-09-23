@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { JSDOM } from 'jsdom';
 
-const API_BASE_URL = process.env.API_BASE_URL || 'https://loyalties.space';
+const API_BASE_URL = process.env.API_BASE_URL || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 const INGESTION_URL = `${API_BASE_URL}/api/ingest`;
 const TARGETS_URL = `${API_BASE_URL}/api/targets`;
 const INGESTION_TOKEN = process.env.INGESTION_TOKEN || '';

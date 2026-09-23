@@ -13,7 +13,7 @@ load_dotenv()
 UPSTASH_URL = os.getenv("UPSTASH_REDIS_URL", os.getenv("UPSTASH_REDIS_REST_URL", "").replace("https://", "rediss://"))
 UPSTASH_PASS = os.getenv("UPSTASH_REDIS_REST_TOKEN", "")
 DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY")
-API_BASE_URL = os.environ.get('API_BASE_URL', 'https://loyalties.space')
+API_BASE_URL = os.environ.get('API_BASE_URL') or os.environ.get('NEXT_PUBLIC_APP_URL') or 'http://localhost:3000'
 INGESTION_TOKEN = os.environ.get('INGESTION_TOKEN', '')
 INTERNAL_PROCESS_URL = f"{API_BASE_URL}/api/data-os/process"
 

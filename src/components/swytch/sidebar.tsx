@@ -107,7 +107,9 @@ export function SWYTCHSidebar() {
               <h4 className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest px-2">{group.title}</h4>
               <div className="space-y-1">
                 {group.items.map((item) => {
-                  const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+                  const isActive = pathname === item.href || 
+                    (item.href !== '/' && pathname.startsWith(item.href)) ||
+                    (item.href === '/data-collection' && pathname.startsWith('/data-os'));
                   const Icon = item.icon;
 
                   return (

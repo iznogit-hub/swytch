@@ -5,7 +5,7 @@ import { Redis } from '@upstash/redis';
 const UPSTASH_URL = process.env.UPSTASH_REDIS_REST_URL || "";
 const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || "";
 const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
-const API_BASE_URL = process.env.API_BASE_URL || 'https://loyalties.space';
+const API_BASE_URL = process.env.API_BASE_URL || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 const INGESTION_TOKEN = process.env.INGESTION_TOKEN || '';
 const INTERNAL_PROCESS_URL = `${API_BASE_URL}/api/data-os/process`;
 

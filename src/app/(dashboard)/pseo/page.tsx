@@ -9,6 +9,7 @@ interface PseoPageData {
   slug: string;
   topic: string;
   seoTitle: string;
+  cluster?: string;
   status?: string;
   failureReason?: string;
   createdAt: string;
@@ -21,6 +22,7 @@ export default function PseoDashboardPage() {
   const [generating, setGenerating] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [selectedModel, setSelectedModel] = useState<'xai' | 'groq'>('xai');
+  const [clusterFilter, setClusterFilter] = useState<'all' | 'explore' | 'blog'>('all');
 
   const fetchPages = async () => {
     setLoading(true);
@@ -58,13 +60,21 @@ export default function PseoDashboardPage() {
   const handleGenerate = async () => {
     setGenerating(true);
     try {
-      const res = await fetch('/api/pseo/generate', { method: 'POST' });
+      const targetCluster = clusterFilter === 'explore' ? 'explore' : 'blog';
+      const res = await fetch('/api/pseo/generate', { 
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          model: selectedModel,
+          cluster: targetCluster
+        })
+      });
       const data = await res.json();
       if (res.ok) {
-        alert(`Successfully processed ${data.processed?.length || 0} keywords!`);
+        alert(`Successfully processed ${data.processed?.length || 0} keywords with ${data.model?.toUpperCase()} (${data.cluster})!`);
         fetchPages();
       } else {
-        alert('Failed to generate pages: ' + data.error);
+        alert('Failed to generate pages: ' + (data.error || 'Unknown error'));
       }
     } catch (err) {
       console.error(err);
@@ -200,16 +210,52 @@ export default function PseoDashboardPage() {
 
       {/* Data Grid */}
       <div className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-zinc-800 flex justify-between items-center bg-zinc-950/50">
-          <h2 className="text-lg font-semibold text-white">Recent pSEO Pages</h2>
-          <span className="text-xs text-zinc-500 font-mono">Showing latest 100</span>
+        <div className="px-6 py-4 border-b border-zinc-800 flex flex-col sm:flex-row justify-between sm:items-center gap-3 bg-zinc-950/50">
+          <div className="flex items-center gap-3">
+            <h2 className="text-lg font-semibold text-white">Recent pSEO Pages</h2>
+            <span className="text-xs text-zinc-500 font-mono">Showing latest 100</span>
+          </div>
+
+          <div className="flex items-center bg-zinc-900 border border-zinc-800 p-1 rounded-lg gap-1">
+            <button
+              onClick={() => setClusterFilter('all')}
+              className={`px-3 py-1 text-xs rounded-md font-medium transition-colors ${
+                clusterFilter === 'all'
+                  ? 'bg-zinc-800 text-white shadow-sm'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              All
+            </button>
+            <button
+              onClick={() => setClusterFilter('blog')}
+              className={`px-3 py-1 text-xs rounded-md font-medium transition-colors ${
+                clusterFilter === 'blog'
+                  ? 'bg-purple-950/80 text-purple-300 border border-purple-800/50 shadow-sm'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              Blog
+            </button>
+            <button
+              onClick={() => setClusterFilter('explore')}
+              className={`px-3 py-1 text-xs rounded-md font-medium transition-colors ${
+                clusterFilter === 'explore'
+                  ? 'bg-lime-950/80 text-lime-300 border border-lime-800/50 shadow-sm'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              Explore
+            </button>
+          </div>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm text-zinc-400">
             <thead className="bg-zinc-900/50 border-b border-zinc-800 text-xs uppercase font-semibold text-zinc-500">
               <tr>
-                <th className="px-6 py-4">Topic / Slug</th>
+                <th className="px-6 py-4">Topic / Path</th>
+                <th className="px-6 py-4">Cluster</th>
                 <th className="px-6 py-4">SEO Title</th>
                 <th className="px-6 py-4">Status</th>
                 <th className="px-6 py-4">Generated At</th>
@@ -219,67 +265,85 @@ export default function PseoDashboardPage() {
             <tbody className="divide-y divide-zinc-800/50">
               {loading ? (
                 <tr>
-                  <td colSpan={4} className="px-6 py-12 text-center text-zinc-500">
+                  <td colSpan={6} className="px-6 py-12 text-center text-zinc-500">
                     <RefreshCw className="h-6 w-6 animate-spin mx-auto mb-2 text-zinc-600" />
                     Loading pages from database...
                   </td>
                 </tr>
-              ) : pages.length === 0 ? (
+              ) : pages.filter(p => clusterFilter === 'all' || (p.cluster || 'explore') === clusterFilter).length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="px-6 py-12 text-center text-zinc-500">
-                    No programmatic SEO pages found. Click "Run Auto-Miner" above to generate your first batch natively!
+                  <td colSpan={6} className="px-6 py-12 text-center text-zinc-500">
+                    No programmatic SEO pages found for the selected filter.
                   </td>
                 </tr>
               ) : (
-                pages.map((page) => (
-                  <tr key={page.id} className="hover:bg-zinc-800/20 transition-colors group">
-                    <td className="px-6 py-4">
-                      <div className="font-medium text-zinc-200">{page.topic}</div>
-                      <div className="text-xs text-zinc-500 mt-1 flex items-center gap-1">
-                        /explore/{page.slug}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 max-w-xs truncate" title={page.seoTitle}>
-                      {page.seoTitle || <span className="text-zinc-600 italic">None</span>}
-                    </td>
-                    <td className="px-6 py-4">
-                      {page.status === 'FAILED' ? (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20" title={page.failureReason || 'Failed'}>
-                          <span className="w-1.5 h-1.5 rounded-full bg-red-500"></span>
-                          Failed
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium bg-lime-500/10 text-lime-400 border border-lime-500/20">
-                          <span className="w-1.5 h-1.5 rounded-full bg-lime-500"></span>
-                          Success
-                        </span>
-                      )}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      {new Date(page.createdAt).toLocaleDateString()}
-                    </td>
-                    <td className="px-6 py-4 text-right whitespace-nowrap">
-                      <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Link
-                          href={`/explore/${page.slug}`}
-                          target="_blank"
-                          className="p-2 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors"
-                          title="View Live Page"
-                        >
-                          <ExternalLink className="w-4 h-4" />
-                        </Link>
-                        <button
-                          onClick={() => handleDelete(page.id)}
-                          disabled={deletingId === page.id}
-                          className="p-2 text-zinc-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors disabled:opacity-50"
-                          title="Delete Page"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))
+                pages
+                  .filter(p => clusterFilter === 'all' || (p.cluster || 'explore') === clusterFilter)
+                  .map((page) => {
+                    const clusterName = page.cluster || 'explore';
+                    const livePath = `/${clusterName}/${page.slug}`;
+
+                    return (
+                      <tr key={page.id} className="hover:bg-zinc-800/20 transition-colors group">
+                        <td className="px-6 py-4">
+                          <div className="font-medium text-zinc-200">{page.topic}</div>
+                          <div className="text-xs text-zinc-500 mt-1 flex items-center gap-1 font-mono">
+                            {livePath}
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          {clusterName === 'blog' ? (
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                              blog
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-lime-500/10 text-lime-400 border border-lime-500/20">
+                              explore
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-6 py-4 max-w-xs truncate" title={page.seoTitle}>
+                          {page.seoTitle || <span className="text-zinc-600 italic">None</span>}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          {page.status === 'FAILED' ? (
+                            <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20" title={page.failureReason || 'Failed'}>
+                              <span className="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                              Failed
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium bg-lime-500/10 text-lime-400 border border-lime-500/20">
+                              <span className="w-1.5 h-1.5 rounded-full bg-lime-500"></span>
+                              Success
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          {new Date(page.createdAt).toLocaleDateString()}
+                        </td>
+                        <td className="px-6 py-4 text-right whitespace-nowrap">
+                          <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <Link
+                              href={livePath}
+                              target="_blank"
+                              className="p-2 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors"
+                              title="View Live Page"
+                            >
+                              <ExternalLink className="w-4 h-4" />
+                            </Link>
+                            <button
+                              onClick={() => handleDelete(page.id)}
+                              disabled={deletingId === page.id}
+                              className="p-2 text-zinc-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors disabled:opacity-50"
+                              title="Delete Page"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })
               )}
             </tbody>
           </table>
