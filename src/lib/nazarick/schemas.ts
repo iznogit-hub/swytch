@@ -44,6 +44,7 @@ export const onboardingSchema = z
     }),
     formStartedAt: z.number().int(),
     companyWebsite: z.string().max(0).optional().or(z.literal("")),
+    utm: z.record(z.string(), z.string().max(80)).optional(),
   })
   .superRefine((value, ctx) => {
     const known = new Set(MODULES.map((mod) => mod.id));

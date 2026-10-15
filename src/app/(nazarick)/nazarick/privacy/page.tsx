@@ -2,33 +2,22 @@ import type { Metadata } from "next";
 import { absoluteUrl, LEGAL_PLACEHOLDERS } from "@/lib/nazarick/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Privacy · Nazarick" },
+  title: { absolute: "Privacy draft · Swytch presents Nazarick" },
   alternates: { canonical: absoluteUrl("/nazarick/privacy") },
-  robots: { index: true, follow: true },
 };
 
 export default function NazarickPrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-16 text-[#d9cbb8]">
-      <h1 className="font-serif text-5xl text-[#f4efe6]">Privacy</h1>
-      <p className="mt-6 leading-relaxed">
-        Nazarick stores the pen name, contact email, book metadata, consent text, a hash of the IP address, and the
-        files you upload. Sample chapters stay in private storage. Watermarks show a masked email and a short id.
+    <div className="nz-wrap">
+      <p className="nz-draft">[DRAFT] Counsel has not signed this page.</p>
+      <h1 className="nz-display">Privacy</h1>
+      <p className="nz-lede">
+        The storefront collects the pen name, email, book notes, and the modules you select, then hands that order to the guardian webhook when it is configured. UTM tags from the link you followed are stored with the page view. The author portal reads a Firebase sign-in and only the progress the bots have written for that account.
       </p>
-      <p className="mt-4 leading-relaxed">
-        The lawful basis for reader mail is consent. The checkbox is not pre-ticked. Double opt-in is required before
-        a file is delivered. Processors, when configured, are the host (Vercel or this app), MailerLite, and private
-        file storage.
+      <p className="nz-lede">
+        Coming soon rooms (the author website, chapter downloads, Telegram, ARC, inbox watch, cross-promo, and sentiment insights) are not opened by submitting the form.
       </p>
-      <p className="mt-4 leading-relaxed">
-        Marketing email needs a postal address and an unsubscribe link before it is sent. ARC operational mail is
-        separate from the marketing opt-in.
-      </p>
-      <p className="mt-4 leading-relaxed">{LEGAL_PLACEHOLDERS.jurisdiction}</p>
-      <p className="mt-4 leading-relaxed">
-        To ask for access or erasure, use the contact form. This page does not replace the existing Swytch privacy
-        page.
-      </p>
+      <p className="nz-lede">{LEGAL_PLACEHOLDERS.jurisdiction}</p>
     </div>
   );
 }

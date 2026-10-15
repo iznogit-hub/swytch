@@ -14,6 +14,9 @@ import { arcCopyIsClean, arcEmail, scoreArcApplication } from "./arc";
 import { maskEmail, verifyHs256, signHs256 } from "./crypto";
 import { injectEpubMarkup } from "./watermark";
 import { withUtm } from "./utm";
+import { COMING_SOON_LINES, shelfState } from "./availability";
+import { nazarickRole } from "./firebase-session";
+import { signHandoffBody } from "./handoff";
 
 describe("price book", () => {
   it("uses the approved Free, Plus, and Pro prices", () => {
@@ -62,6 +65,33 @@ describe("price book", () => {
     expect(quote.recurringUsd).toBe(29);
     expect(quote.oneOffUsd).toBe(99);
     expect(quote.website).toBe("unlocked");
+  });
+});
+
+describe("launch shelf", () => {
+  it("keeps blurb and the SEO page available and labels the newsletter list as coming soon", () => {
+    expect(shelfState("B1")).toBe("available");
+    expect(shelfState("A3")).toBe("available");
+    for (const id of ["A2", "D1", "D2", "E1", "E1+", "G2", "B4"]) {
+      expect(shelfState(id)).toBe("coming-soon");
+    }
+    expect(COMING_SOON_LINES.join(" ")).toMatch(/website/i);
+    expect(COMING_SOON_LINES.join(" ")).toMatch(/portal/i);
+    expect(COMING_SOON_LINES.join(" ")).toMatch(/Telegram/);
+    expect(COMING_SOON_LINES.join(" ")).toMatch(/ARC/);
+    expect(COMING_SOON_LINES.join(" ")).toMatch(/Inbox/);
+    expect(COMING_SOON_LINES.join(" ")).toMatch(/Cross-promo/);
+    expect(COMING_SOON_LINES.join(" ")).toMatch(/sentiment/i);
+  });
+
+  it("reads the Nazarick role from Firebase claims and ignores a cookie-shaped field", () => {
+    expect(nazarickRole({ role: "author" })).toBe("author");
+    expect(nazarickRole({ nazarickRole: "owner" })).toBe("owner");
+    expect(nazarickRole({ swytch_role: "owner" })).toBe("author");
+  });
+
+  it("signs the bot handoff body", () => {
+    expect(signHandoffBody("{}", "secret")).toHaveLength(64);
   });
 });
 

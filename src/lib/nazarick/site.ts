@@ -1,7 +1,7 @@
 export const NAZARICK_ORIGIN = "https://loyalties.space";
 export const PRODUCT_NAME = "Nazarick";
 export const PARENT_NAME = "Swytch";
-export const BRAND_LINE = "Nazarick, presented by Swytch";
+export const BRAND_LINE = "Swytch presents Nazarick";
 
 export function absoluteUrl(path: string): string {
   if (path.startsWith("http")) return path;
