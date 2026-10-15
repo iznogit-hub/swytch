@@ -17,7 +17,7 @@ const MENU = [
   { href: "/nazarick/refund", label: "Refund draft" },
 ];
 
-export function NazarickShell({ children }: { children: ReactNode }) {
+export function NazarickShell({ children, telegramHref }: { children: ReactNode; telegramHref?: string | null }) {
   const pathname = usePathname();
   const hideCta = pathname.startsWith("/nazarick/authors") || pathname.startsWith("/nazarick/portal");
   return (
@@ -36,6 +36,7 @@ export function NazarickShell({ children }: { children: ReactNode }) {
                 {link.label}
               </Link>
             ))}
+            {telegramHref ? <a href={telegramHref}>Kazua</a> : null}
           </nav>
         </details>
       </header>

@@ -17,6 +17,9 @@ export default function NazarickPrivacyPage() {
       <p className="nz-lede">
         Coming soon rooms (the author website, chapter downloads, Telegram, ARC, inbox watch, cross-promo, and sentiment insights) are not opened by submitting the form.
       </p>
+      <p className="nz-lede">
+        The founding-author form stores your name, email, book title, genre, the offer you chose, and the campaign tags on the link you followed. That signup is sent to MailerLite as unconfirmed until you confirm the email. Kazua on Telegram only messages people who start the bot. /stop, or blocking the bot, ends those messages.
+      </p>
       <p className="nz-lede">{LEGAL_PLACEHOLDERS.jurisdiction}</p>
     </div>
   );

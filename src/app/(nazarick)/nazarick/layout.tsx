@@ -4,8 +4,11 @@ import { Cinzel, Literata } from "next/font/google";
 import { NazarickShell } from "@/components/nazarick/shell";
 import { featureEnabled } from "@/lib/nazarick/flags";
 import { absoluteUrl, BRAND_LINE } from "@/lib/nazarick/site";
+import { trackedTelegramGoUrl } from "@/lib/nazarick/telegram";
 import { notFound } from "next/navigation";
 import "./throne.css";
+
+export const dynamic = "force-dynamic";
 
 const display = Cinzel({ subsets: ["latin"], weight: ["500", "700"], variable: "--nz-display", display: "swap" });
 const text = Literata({ subsets: ["latin"], weight: ["400", "600"], variable: "--nz-text", display: "swap" });
@@ -28,9 +31,10 @@ export const metadata: Metadata = {
 
 export default function NazarickLayout({ children }: { children: ReactNode }) {
   if (!featureEnabled("NAZARICK_AGENCY_ENABLED")) notFound();
+  const telegramHref = featureEnabled("NAZARICK_TELEGRAM_ENABLED") ? trackedTelegramGoUrl("visit") : null;
   return (
     <div className={`${display.variable} ${text.variable}`}>
-      <NazarickShell>{children}</NazarickShell>
+      <NazarickShell telegramHref={telegramHref}>{children}</NazarickShell>
     </div>
   );
 }
