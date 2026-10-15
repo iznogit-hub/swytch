@@ -4,9 +4,12 @@ import { ShelfBadge } from "@/components/nazarick/badge";
 import { COMING_SOON_LINES } from "@/lib/nazarick/availability";
 import { TIERS } from "@/lib/nazarick/catalog";
 import { GUARDIANS } from "@/lib/nazarick/guardians";
+import { featureEnabled } from "@/lib/nazarick/flags";
 import { LEGAL_PLACEHOLDERS } from "@/lib/nazarick/site";
+import { trackedTelegramGoUrl } from "@/lib/nazarick/telegram";
 
 export default function NazarickHomePage() {
+  const telegramHref = featureEnabled("NAZARICK_TELEGRAM_ENABLED") ? trackedTelegramGoUrl("visit") : null;
   return (
     <div className="nz-wrap nz-book">
       <nav className="nz-contents" aria-label="Chapters">
@@ -27,6 +30,10 @@ export default function NazarickHomePage() {
         </p>
         <div className="nz-row" style={{ marginTop: 16 }}>
           <Link href="/nazarick/authors/apply" className="nz-btn">Begin the book</Link>
+          <Link href="/nazarick/authors/apply?utm_campaign=founding_authors" className="nz-btn ghost">Free blurb or SEO page</Link>
+          {telegramHref ? (
+            <a href={telegramHref} className="nz-btn ghost">Kazua on Telegram</a>
+          ) : null}
           <Link href="#launch" className="nz-btn ghost">Turn to the prices</Link>
         </div>
       </section>

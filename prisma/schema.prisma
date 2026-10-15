@@ -752,6 +752,24 @@ model NzTelegramLink {
   @@index([telegramUserId])
 }
 
+// Kazua opt-in list. One row per chat. /start upserts. Broadcasts skip stopped and blocked chats.
+model NzTelegramSubscriber {
+  id         String    @id @default(cuid())
+  chatId     String    @unique
+  username   String?
+  role       String    @default("reader")
+  startParam String?
+  leadRef    String?
+  payload    Json?
+  optedInAt  DateTime?
+  stoppedAt  DateTime?
+  blockedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([optedInAt, stoppedAt, blockedAt])
+}
+
 model NzOutbound {
   id           String    @id @default(cuid())
   kind         String

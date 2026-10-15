@@ -111,6 +111,34 @@ export const reviewSchema = z.object({
   disclosurePresent: z.boolean(),
 });
 
+export const FOUNDING_CONSENT_TEXT =
+  "I agree to receive email from Nazarick about the free offer I selected. I must confirm that email before I am added to the list. I can unsubscribe at any time.";
+
+export const foundingAuthorSchema = z.object({
+  name: z.string().trim().min(1).max(120),
+  email: z.string().trim().email().max(200),
+  bookTitle: z.string().trim().min(1).max(200),
+  genre: z.string().trim().min(1).max(120),
+  offer: z.enum(["blurb", "seo"]),
+  consent: z.literal(true),
+  consentText: z.literal(FOUNDING_CONSENT_TEXT),
+  src: z.string().trim().max(40).optional().or(z.literal("")),
+  ref: z.string().trim().max(120).optional().or(z.literal("")),
+  utm: z
+    .object({
+      utm_source: z.string().max(80).optional(),
+      utm_medium: z.string().max(80).optional(),
+      utm_campaign: z.string().max(80).optional(),
+      utm_content: z.string().max(80).optional(),
+      utm_term: z.string().max(80).optional(),
+    })
+    .optional(),
+  formStartedAt: z.number().int(),
+  companyWebsite: z.string().max(200).optional().or(z.literal("")),
+});
+
+export type FoundingAuthorInput = z.infer<typeof foundingAuthorSchema>;
+
 export const contactSchema = z.object({
   name: z.string().trim().min(1).max(120),
   email: z.string().trim().email(),
