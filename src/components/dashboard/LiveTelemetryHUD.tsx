@@ -4,7 +4,7 @@ import React, { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Activity, Crosshair, Smartphone, Globe, AlertTriangle, CheckCircle2 } from 'lucide-react';
-import type { TelemetryPayload } from '@/app/(dashboard)/page';
+import type { TelemetryPayload } from '@/app/(dashboard)/telemetry/page';
 
 interface LiveTelemetryHUDProps {
   initialData: TelemetryPayload;
