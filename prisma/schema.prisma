@@ -787,3 +787,66 @@ model NzContact {
   message   String   @db.Text
   createdAt DateTime @default(now())
 }
+
+// Portal state written by the bot backend. Additive. Existing Nz* models are unchanged.
+model NzPortalProfile {
+  id          String          @id @default(cuid())
+  firebaseUid String          @unique
+  email       String?
+  penName     String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  books       NzPortalBook[]
+  orders      NzPortalOrder[]
+  events      NzPortalEvent[]
+}
+
+model NzPortalBook {
+  id         String          @id @default(cuid())
+  profileId  String
+  profile    NzPortalProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  externalId String
+  title      String
+  genre      String?
+  status     String          @default("draft")
+
+  @@unique([profileId, externalId])
+}
+
+model NzPortalOrder {
+  id             String          @id @default(cuid())
+  profileId      String
+  profile        NzPortalProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  bookExternalId String?
+  moduleId       String
+  moduleName     String
+  status         String          @default("queued")
+}
+
+model NzPortalEvent {
+  id             String          @id @default(cuid())
+  profileId      String
+  profile        NzPortalProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  bookExternalId String?
+  kind           String
+  guardian       String?
+  title          String
+  detail         String?
+  metric         Int?
+  occurredAt     DateTime        @default(now())
+
+  @@index([profileId, occurredAt])
+}
+
+model NzAnalyticsHit {
+  id          String   @id @default(cuid())
+  path        String
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  utmContent  String?
+  utmTerm     String?
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+}

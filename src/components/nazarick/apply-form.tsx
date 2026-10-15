@@ -1,8 +1,11 @@
 "use client";
 
 import { useMemo, useState, type FormEvent } from "react";
-import { MODULES, TIERS, quoteSelection, websiteUnlocked, type TierId } from "@/lib/nazarick/catalog";
+import { MODULES, TIERS, quoteSelection, type TierId } from "@/lib/nazarick/catalog";
+import { shelfState } from "@/lib/nazarick/availability";
 import { LEGAL_PLACEHOLDERS } from "@/lib/nazarick/site";
+import { ShelfBadge } from "@/components/nazarick/badge";
+import { readUtmCookie } from "@/components/nazarick/utm";
 
 interface BookDraft {
   title: string;
@@ -18,14 +21,13 @@ const emptyBook = (): BookDraft => ({ title: "", genre: "", logline: "", summary
 export function ApplyForm() {
   const [tier, setTier] = useState<TierId>("plus");
   const [interval, setInterval] = useState<"monthly" | "annual">("monthly");
-  const [moduleIds, setModuleIds] = useState<string[]>(["D1"]);
+  const [moduleIds, setModuleIds] = useState<string[]>(["B1", "A3"]);
   const [books, setBooks] = useState<BookDraft[]>([emptyBook()]);
   const [startedAt] = useState(() => Date.now());
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   const quote = useMemo(() => quoteSelection({ tier, interval, moduleIds }), [tier, interval, moduleIds]);
-  const unlocked = websiteUnlocked({ tier, moduleIds });
   const limit = TIERS.find((item) => item.id === tier)?.books ?? 1;
 
   function toggleModule(id: string) {
@@ -78,8 +80,9 @@ export function ApplyForm() {
       },
       formStartedAt: startedAt,
       companyWebsite: String(form.get("companyWebsite") || ""),
+      utm: readUtmCookie(),
     };
-    const response = await fetch("/api/nazarick/authors/submit", {
+    const response = await fetch("/api/nazarick/handoff", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -90,7 +93,7 @@ export function ApplyForm() {
       setStatus(json.error || "Could not save.");
       return;
     }
-    window.location.href = `/nazarick/authors/thanks?token=${json.statusToken}`;
+    window.location.href = `/nazarick/authors/thanks?ref=${json.reference}&status=${json.status}`;
   }
 
   return (
@@ -127,14 +130,15 @@ export function ApplyForm() {
               <input type="checkbox" checked={moduleIds.includes(mod.id)} onChange={() => toggleModule(mod.id)} />
               <span>
                 {mod.id} {mod.name} · ${mod.priceUsd}{mod.cadence === "monthly" ? "/mo" : ""}
-                {mod.includedIn.includes(tier) ? " (included in this tier)" : ""}
+                {mod.includedIn.includes(tier) ? " (included in this tier)" : ""}{" "}
+                <ShelfBadge state={shelfState(mod.id)} />
               </span>
             </label>
           ))}
         </div>
         <p className="mt-3 text-sm text-[#d9cbb8]">
-          Website: {unlocked ? "unlocked" : "preview only"}. Quote ${quote.recurringUsd}/mo plus ${quote.oneOffUsd} one-off
-          and ${quote.extraMonthlyUsd}/mo extras. {LEGAL_PLACEHOLDERS.payments}
+          Author website: coming soon. The unlock rule is published (Plus, Pro, or a module of $29 or more) and is not live.
+          Quote ${quote.recurringUsd}/mo plus ${quote.oneOffUsd} one-off and ${quote.extraMonthlyUsd}/mo extras. {LEGAL_PLACEHOLDERS.payments}
         </p>
       </fieldset>
 

@@ -14,6 +14,9 @@ const PATHS = [
   "/nazarick/privacy",
   "/nazarick/publishing-101",
   "/nazarick/authors/apply",
+  "/nazarick/studio",
+  "/nazarick/terms",
+  "/nazarick/refund",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
