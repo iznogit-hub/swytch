@@ -503,3 +503,287 @@ model ProcessedData {
 
   @@index([createdAt])
 }
+
+// ---------------------------------------------------------------------------
+// Nazarick (additive). New tables only. No existing model is altered.
+// `npm run build` runs `prisma db push`, which creates these tables on deploy.
+// ---------------------------------------------------------------------------
+
+model NzAuthor {
+  id              String   @id @default(cuid())
+  penName         String
+  legalName       String?
+  contactEmail    String
+  postalAddress   String?
+  country         String?
+  timezone        String?
+  website         String?
+  socials         Json?
+  listProvider    String?
+  listSize        Int?
+  senderDomain    String?
+  mailerliteOptIn Boolean  @default(false)
+  telegramOptIn   Boolean  @default(false)
+  telegramChannel String?
+  status          String   @default("provisioned")
+  statusToken     String   @unique
+  tier            String   @default("free")
+  billingInterval String   @default("monthly")
+  siteMode        String   @default("preview")
+  selectedModules Json?
+  paymentStatus   String   @default("payment_pending")
+  authorSlug      String   @unique
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  books           NzBook[]
+  submissions     NzSubmission[]
+  orders          NzOrder[]
+}
+
+model NzBook {
+  id              String   @id @default(cuid())
+  authorId        String
+  author          NzAuthor @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  title           String
+  slug            String   @unique
+  genre           String?
+  logline         String?
+  summary         String?  @db.Text
+  contentWarnings String[] @default([])
+  status          String   @default("draft")
+  retailerLinks   Json?
+  existingLinks   Json?
+  sampleKey       String?
+  sampleFormat    String?
+  config          Json?
+  welcomeSequence Json?
+  telegramStart   String?
+  magnetEnabled   Boolean  @default(false)
+  seoIndexed      Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  subscribers     NzSubscriber[]
+  campaigns       NzArcCampaign[]
+  events          NzEvent[]
+  outbounds       NzOutbound[]
+}
+
+model NzSubmission {
+  id              String   @id @default(cuid())
+  authorId        String
+  author          NzAuthor @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  payload         Json
+  consentVersion  String
+  consentText     String?  @db.Text
+  rightsConfirmed Boolean  @default(false)
+  honestReviewAck Boolean  @default(false)
+  marketingOptIn  Boolean  @default(false)
+  ipHash          String?
+  userAgent       String?
+  createdAt       DateTime @default(now())
+}
+
+model NzSubscriber {
+  id               String    @id @default(cuid())
+  bookId           String
+  book             NzBook    @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  emailLower       String
+  emailHash        String
+  source           String    @default("landing")
+  status           String    @default("pending")
+  confirmTokenHash String?
+  confirmExpiresAt DateTime?
+  confirmedAt      DateTime?
+  createdAt        DateTime  @default(now())
+  consents         NzConsent[]
+  grants           NzGrant[]
+
+  @@unique([bookId, emailLower])
+}
+
+model NzConsent {
+  id           String       @id @default(cuid())
+  subscriberId String
+  subscriber   NzSubscriber @relation(fields: [subscriberId], references: [id], onDelete: Cascade)
+  textVersion  String
+  consentText  String       @db.Text
+  ipHash       String?
+  userAgent    String?
+  createdAt    DateTime     @default(now())
+}
+
+model NzGrant {
+  id            String       @id @default(cuid())
+  shortId       String       @unique
+  subscriberId  String
+  subscriber    NzSubscriber @relation(fields: [subscriberId], references: [id], onDelete: Cascade)
+  bookId        String
+  formats       String[]     @default(["pdf"])
+  expiresAt     DateTime
+  maxDownloads  Int          @default(3)
+  downloads     Int          @default(0)
+  revokedAt     DateTime?
+  watermarkText String?
+  purpose       String       @default("magnet")
+  createdAt     DateTime     @default(now())
+  files         NzFile[]
+}
+
+model NzFile {
+  id          String    @id @default(cuid())
+  grantId     String
+  grant       NzGrant   @relation(fields: [grantId], references: [id], onDelete: Cascade)
+  fmt         String
+  blobKey     String
+  sha256      String?
+  generatedAt DateTime  @default(now())
+  deletedAt   DateTime?
+}
+
+model NzArcCampaign {
+  id               String             @id @default(cuid())
+  bookId           String
+  book             NzBook             @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  capacity         Int                @default(50)
+  opensAt          DateTime?
+  closesAt         DateTime?
+  launchDate       DateTime?
+  reviewTargetDate DateTime?
+  createdAt        DateTime           @default(now())
+  applications     NzArcApplication[]
+}
+
+model NzArcApplication {
+  id             String            @id @default(cuid())
+  campaignId     String
+  campaign       NzArcCampaign     @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  subscriberId   String?
+  emailLower     String
+  name           String
+  country        String
+  format         String
+  platforms      String[]          @default([])
+  profileUrls    String[]          @default([])
+  reviewLinks    String[]          @default([])
+  genres         String[]          @default([])
+  warningsAck    Boolean           @default(false)
+  canReviewIn21  Boolean           @default(false)
+  age18          Boolean           @default(false)
+  policyAck      Boolean           @default(false)
+  marketingOptIn Boolean           @default(false)
+  score          Int               @default(0)
+  flags          String[]          @default([])
+  state          String            @default("applied")
+  notes          String?
+  createdAt      DateTime          @default(now())
+  reviews        NzArcReview[]
+  reminders      NzArcReminder[]
+}
+
+model NzArcReview {
+  id                String           @id @default(cuid())
+  applicationId     String
+  application       NzArcApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  platform          String
+  url               String
+  postedAt          DateTime?
+  verifiedAt        DateTime?
+  disclosurePresent Boolean?
+  createdAt         DateTime         @default(now())
+}
+
+model NzArcReminder {
+  id            String           @id @default(cuid())
+  applicationId String
+  application   NzArcApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  day           Int
+  scheduledAt   DateTime
+  sentAt        DateTime?
+  skippedReason String?
+  approvalId    String?
+  payloadHash   String?
+}
+
+model NzApproval {
+  id          String   @id @default(cuid())
+  kind        String
+  targetId    String?
+  payloadHash String
+  payload     Json?
+  requestedBy String?
+  approvedBy  String?
+  verdict     String
+  reason      String?
+  createdAt   DateTime @default(now())
+
+  @@index([payloadHash, kind, verdict])
+}
+
+model NzEvent {
+  id           String   @id @default(cuid())
+  bookId       String?
+  book         NzBook?  @relation(fields: [bookId], references: [id], onDelete: SetNull)
+  type         String
+  subscriberId String?
+  grantId      String?
+  utm          Json?
+  meta         Json?
+  ts           DateTime @default(now())
+}
+
+model NzSyncFailure {
+  id           String    @id @default(cuid())
+  subscriberId String?
+  payload      Json
+  error        String
+  attempts     Int       @default(0)
+  nextRetryAt  DateTime?
+  createdAt    DateTime  @default(now())
+}
+
+model NzTelegramLink {
+  id             String   @id @default(cuid())
+  telegramUserId String
+  subscriberId   String?
+  bookId         String?
+  startParam     String?
+  createdAt      DateTime @default(now())
+
+  @@index([telegramUserId])
+}
+
+model NzOutbound {
+  id           String    @id @default(cuid())
+  kind         String
+  bookId       String?
+  book         NzBook?   @relation(fields: [bookId], references: [id], onDelete: SetNull)
+  payload      Json
+  payloadHash  String
+  status       String    @default("held")
+  approvalId   String?
+  scheduledFor DateTime?
+  createdAt    DateTime  @default(now())
+}
+
+model NzOrder {
+  id              String   @id @default(cuid())
+  authorId        String
+  author          NzAuthor @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  tier            String?
+  billingInterval String?
+  moduleIds       Json?
+  amountUsdCents  Int?
+  creditsNoted    Int?
+  status          String   @default("payment_pending")
+  paymentRef      String?
+  quote           Json?
+  createdAt       DateTime @default(now())
+}
+
+model NzContact {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String   @db.Text
+  createdAt DateTime @default(now())
+}

@@ -13,7 +13,13 @@ export async function generateSitemaps() {
     for (let i = 0; i < totalChunks; i++) {
       chunks.push({ id: i });
     }
-    
+
+    // Zero PseoPage rows used to return [], so /sitemap.xml 404'd while the
+    // database-down path still emitted id 0. Always publish at least one chunk.
+    if (chunks.length === 0) {
+      return [{ id: 0 }];
+    }
+
     return chunks;
   } catch (error) {
     console.warn('[Sitemap] Failed to connect or query database. Skipping sitemap generation.');

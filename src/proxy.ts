@@ -72,6 +72,7 @@ function handleProxyLogic(request: NextRequest) {
     pathname.startsWith('/api/webhook') ||
     pathname.startsWith('/api') ||
     pathname.startsWith('/onboarding') ||
+    pathname.startsWith('/nazarick') ||
     pathname.startsWith('/_next') ||
     pathname.startsWith('/favicon.ico')
   ) {

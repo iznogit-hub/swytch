@@ -7,6 +7,9 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/admin/", "/api/"], // Protect admin and API routes
     },
-    sitemap: "https://loyalties.space/sitemap.xml",
+    sitemap: [
+      "https://loyalties.space/sitemap.xml",
+      "https://loyalties.space/nazarick/sitemap.xml",
+    ],
   };
 }
