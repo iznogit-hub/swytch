@@ -38,7 +38,7 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
         <p className="nz-kicker">Founding authors</p>
         <h1 className="nz-display" style={{ fontSize: "2.2rem" }}>A free pass at the page.</h1>
         <p className="nz-lede">
-          Pick a blurb polish or an SEO page. Kazua and the cold email both land here. You confirm by email before anything is sent, and you can unsubscribe from that email.
+          Pick a blurb polish or an SEO page. You confirm by email before anything is sent, and you can unsubscribe from that email.
         </p>
         <FoundingAuthorForm
           offer={offer}

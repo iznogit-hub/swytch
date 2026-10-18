@@ -19,6 +19,14 @@ const MENU = [
 
 export function NazarickShell({ children, telegramHref }: { children: ReactNode; telegramHref?: string | null }) {
   const pathname = usePathname();
+  if (pathname === "/nazarick") {
+    return (
+      <div className="nz-root nz-root--book">
+        <UtmCapture />
+        {children}
+      </div>
+    );
+  }
   const hideCta = pathname.startsWith("/nazarick/authors") || pathname.startsWith("/nazarick/portal");
   return (
     <div className="nz-root">

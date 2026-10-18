@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GUARDIANS } from "@/config/storefront";
 import { absoluteUrl } from "@/lib/nazarick/site";
 
 export const metadata: Metadata = {
@@ -7,10 +8,10 @@ export const metadata: Metadata = {
 };
 
 const CHAPTERS = [
-  ["The Gates", "You arrive, name the book, and pick Free, Plus, or Pro. The prices are live. The charge is not."],
-  ["The Guardians", "Marrow, Index, Regent, Grog, Oath, Lumen, Kite, and Moth each do one job. Some of them are still coming."],
-  ["The Work", "Blurb polish and the SEO page can run today. The author website, chapter pages, portal, Telegram, ARC, inbox watch, cross-promo, and sentiment insights are marked coming soon."],
-  ["The Launch", "A new Nazarick order is handed to the guardian webhook. Existing Swytch studios stay on their own routes."],
+  ["The house", "loyalties.space, presented by Swytch, keeps an author's launch: letters, delivery, the retail desk, and the week of publication."],
+  ["The guardians", `${GUARDIANS.map((guardian) => guardian.name).join(", ")}. Each one keeps a single office.`],
+  ["The work", "Rooms marked coming soon are not yet taking orders. The prices on the tier page are placeholders, and billing is not connected."],
+  ["The book", "Nazarick by Izno is the free book. The opt-in on that page does not yet write a name into the list."],
 ];
 
 export default function HowPage() {

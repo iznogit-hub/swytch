@@ -20,8 +20,8 @@ export default async function ThanksPage({
       <p className="nz-lede">
         Reference {params.ref || params.token || "pending"}.{" "}
         {stubbed
-          ? "The guardian webhook is not connected, so this stayed a stub. Nothing was charged and the coming-soon rooms were not opened."
-          : "The guardians accepted it. Progress shows in the portal when they write it back. The portal itself is still coming soon."}
+          ? "The desk is not connected, so this stayed a note. Nothing was charged and the coming-soon rooms were not opened."
+          : "The house accepted it. Progress shows in the portal when it is written back. The portal itself is still coming soon."}
       </p>
       <Link href="/nazarick/pricing" className="nz-btn ghost">Back to the prices</Link>
     </div>

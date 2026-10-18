@@ -7,7 +7,7 @@ import { AuthProvider } from "@/lib/context/auth-context";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SoundProvider } from "@/components/sound-provider";
 import { RealtimeProvider } from "@/providers/realtime-provider"; 
-import { SWYTCHSidebar } from "@/components/swytch/sidebar";
+import { AppFrame } from "@/components/storefront/app-frame";
 
 // --- METADATA ---
 export const metadata: Metadata = {
@@ -51,9 +51,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-  themeColor: "#0a0a0a",
+  themeColor: "#07060a",
 };
 
 export default function RootLayout({
@@ -65,7 +63,7 @@ export default function RootLayout({
     <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
       <head>
         <meta name="facebook-domain-verification" content="m0bgpv09bkycx4pudk1bhcmtdmjgfi" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
@@ -88,12 +86,7 @@ export default function RootLayout({
               <RealtimeProvider>
 
                 {/* ⚡ MAIN CONTENT WRAPPER */}
-                <div className="relative flex flex-col md:flex-row h-[100dvh] bg-[#0a0a0a] text-slate-100 w-full overflow-hidden">
-                  <SWYTCHSidebar />
-                  <div className="flex-1 flex flex-col overflow-y-auto overflow-x-hidden relative">
-                    {children}
-                  </div>
-                </div>
+                <AppFrame>{children}</AppFrame>
 
                 {/* 🔔 NOTIFICATION SYSTEM (SWYTCH Purple Glass) */}
                 <Toaster 

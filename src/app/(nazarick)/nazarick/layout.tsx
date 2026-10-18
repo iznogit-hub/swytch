@@ -7,6 +7,7 @@ import { absoluteUrl, BRAND_LINE } from "@/lib/nazarick/site";
 import { trackedTelegramGoUrl } from "@/lib/nazarick/telegram";
 import { notFound } from "next/navigation";
 import "./throne.css";
+import "@/styles/gothic.css";
 
 export const dynamic = "force-dynamic";
 
@@ -16,12 +17,15 @@ const text = Literata({ subsets: ["latin"], weight: ["400", "600"], variable: "-
 export const metadata: Metadata = {
   title: { absolute: BRAND_LINE },
   description:
-    "Swytch presents Nazarick, a mobile hall for book authors. Live studios, three tiers, and a portal the guardian bots update.",
+    "Nazarick by Izno, and the author house presented by Swytch. A free book, tiers, and the launch pipeline.",
+  keywords: ["Nazarick", "Izno", "free book", "fantasy", "loyalties.space"],
+  authors: [{ name: "Izno" }],
+  creator: "Swytch",
   metadataBase: new URL("https://loyalties.space"),
   alternates: { canonical: absoluteUrl("/nazarick") },
   openGraph: {
     title: BRAND_LINE,
-    description: "Author marketing on loyalties.space. Swytch presents Nazarick.",
+    description: "A free book and an author house on loyalties.space. Swytch presents Nazarick.",
     url: absoluteUrl("/nazarick"),
     siteName: "Nazarick",
     type: "website",
