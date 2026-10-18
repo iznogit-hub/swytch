@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Frame } from "@/components/storefront/shell";
-import { GUARDIANS, PIPELINE_LINE, SERVICES } from "@/config/storefront";
+import { BRAND_NAME, GUARDIANS, PIPELINE_LINE, SERVICES } from "@/config/storefront";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -15,8 +15,8 @@ export default function ServicesPage() {
         <p className="ls-kicker">For US authors</p>
         <h1>The marketing runs while you write.</h1>
         <p className="ls-lede">
-          {PIPELINE_LINE} The Tomb&apos;s guardians do the work of a launch desk: the research, the words, the letters, the
-          delivery, the retail week, and the report that comes back to you.
+          {PIPELINE_LINE} The guardians of the Great Tomb of {BRAND_NAME} do the work of a launch desk: the research,
+          the words, the letters, the delivery, the retail week, and the report that comes back to you.
         </p>
       </header>
       <div className="ls-grid">
@@ -41,7 +41,7 @@ export default function ServicesPage() {
         ))}
       </div>
       <div className="ls-actions">
-        <Link className="ls-btn" href="/nazzarick/authors/apply">
+        <Link className="ls-btn" href="/netherfiend/authors/apply">
           Book a strategy call
         </Link>
         <Link className="ls-btn ls-btn-ghost" href="/tiers">

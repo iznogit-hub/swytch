@@ -4,7 +4,7 @@ import { CoverPlate } from "@/components/storefront/art";
 import { Frame, Rule } from "@/components/storefront/shell";
 import { SHELF, priceLabel } from "@/config/bookstore";
 import { OfferButton } from "@/components/storefront/offer-button";
-import { COMING_SOON, FLAGSHIP, GUARDIANS, HOUSE_NAME, PIPELINE_LINE, PRESENTED_BY, SERVICES, TIERS } from "@/config/storefront";
+import { BOOK_HREF, BRAND_NAME, COMING_SOON, FLAGSHIP, GUARDIANS, HOUSE_NAME, PIPELINE_LINE, PRESENTED_BY, SERVICES, TIERS } from "@/config/storefront";
 import { checkoutOpen } from "@/lib/shop/ready";
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export default function HousePage() {
             <Link className="ls-btn" href="/tiers">
               View the tiers
             </Link>
-            <Link className="ls-btn ls-btn-ghost" href="/nazzarick">
+            <Link className="ls-btn ls-btn-ghost" href={BOOK_HREF}>
               Read the free book
             </Link>
           </div>
@@ -122,7 +122,7 @@ export default function HousePage() {
         <header>
           <p className="ls-kicker">Catalog</p>
           <h2 id="catalog-title">Books across the genres the house keeps.</h2>
-          <p>Nazarick is free. The other titles carry a seed price until the author files a final one.</p>
+          <p>{BRAND_NAME} is free. The other titles carry a seed price until the author files a final one.</p>
         </header>
         <div className="ls-grid ls-grid-3">
           {SHELF.slice(0, 6).map((book) => (
@@ -170,8 +170,8 @@ export default function HousePage() {
           <h2>{FLAGSHIP.title}</h2>
           <p className="ls-lede">{FLAGSHIP.summary}</p>
           <div className="ls-actions">
-            <Link className="ls-btn" href="/nazzarick">
-              Enter Nazzarick
+            <Link className="ls-btn" href={BOOK_HREF}>
+              Enter {BRAND_NAME}
             </Link>
             <Link className="ls-btn ls-btn-ghost" href="/modules">
               À la carte modules

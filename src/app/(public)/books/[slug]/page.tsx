@@ -40,7 +40,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
         <div>
           <h1>{book.title}</h1>
           <p className="ls-lede">{book.author}</p>
-          <p>{book.slug === "nazarick" ? FLAGSHIP.summary : book.note}</p>
+          <p>{book.forSale ? book.note : FLAGSHIP.summary}</p>
           <p>{book.forSale ? <span className="ls-mark">Seed price</span> : null} {priceLabel(book)}</p>
           {book.forSale ? <p className="ls-note">{BOOK_PRICE_NOTICE}</p> : <p>This book is not sold. The letter on the gate is how a reader asks for it.</p>}
           <BookPurchase slug={book.slug} forSale={book.forSale} />

@@ -112,7 +112,7 @@ export const reviewSchema = z.object({
 });
 
 export const FOUNDING_CONSENT_TEXT =
-  "I agree to receive email from Nazarick about the free offer I selected. I must confirm that email before I am added to the list. I can unsubscribe at any time.";
+  "I agree to receive email from Netherfiend about the free offer I selected. I must confirm that email before I am added to the list. I can unsubscribe at any time.";
 
 export const foundingAuthorSchema = z.object({
   name: z.string().trim().min(1).max(120),

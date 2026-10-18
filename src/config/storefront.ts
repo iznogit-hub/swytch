@@ -7,28 +7,65 @@
 export const HOUSE_NAME = "loyalties.space";
 export const PRESENTED_BY = "Swytch";
 
-/** Placeholder. Replace with the sovereign's public name. */
-export const MASCOT_SOVEREIGN_NAME = "Vesryn";
+/** Free book and the tomb. Change the spelling here only. */
+export const BRAND_NAME = "Netherfiend";
+export const BOOK_HREF = "/netherfiend";
 
-/** Placeholder. Replace with the servant's public name. */
-export const MASCOT_SERVANT_NAME = "Ilyra";
+export const MASCOT_SOVEREIGN_NAME = "Ossiran";
+export const MASCOT_SERVANT_NAME = "Velisande";
+
+export const SOVEREIGN = {
+  name: MASCOT_SOVEREIGN_NAME,
+  title: `Skull Sovereign of ${BRAND_NAME}`,
+  office: "Bearer of the Thirteenth Arcanum",
+  caption:
+    "Eyeless for 311 years. Violet-cored fire in the sockets, a dark iron circlet, bone hands, and an unnerving stillness.",
+  quote: "I am never pleased when the cards do exactly what they promise.",
+} as const;
+
+export const SERVANT = {
+  name: MASCOT_SERVANT_NAME,
+  title: `Witch-Seneschal of ${BRAND_NAME}`,
+  office: "Keeper of the Bone Deck",
+  caption:
+    "A black and violet dress, silver key-shaped hair pins, and the Bone Deck at her waist. She never raises her voice. The smile is lovely and frightening.",
+} as const;
 
 /** Placeholder. Confirm the public address before a campaign uses it. */
 export const SHINING_TAROT_NAME = "Shining Tarot";
 export const SHINING_TAROT_URL = "https://shiningtarot.com";
 
 export const FLAGSHIP = {
-  title: "Nazarick",
+  title: BRAND_NAME,
+  subtitle: "A Novella of the Arcana",
   author: "Izno",
-  genres: ["Fantasy", "RPG", "Thriller / suspense"],
+  world: "Resurgence: The Veil of Darkness",
+  genres: ["Grimdark dark fantasy", "Tarot magic", "Political intrigue"],
+  status: "Coming soon. Chapters 1 to 4 are drafted. Ask for the free reader edition.",
+  logline:
+    "Three broken survivors carry the same cursed purple glass into a city where the ruling Houses have gone blind, and an ancient tomb that reads the Arcana as law decides whether to save them or use them.",
+  tagline: "Every card is a door. Most people only ever knock.",
+  taglineAlt: "The dark remembers.",
   summary:
-    "A tarot-world of courts and campaigns. Suits are strategy, alliances are political, and the suspense is who plays the next card.",
-  pitch: [
-    "Nazarick is a war told through a deck. Thrones bargain in suits. Armies move when a card is played, and the quieter fight is who is allowed to draw.",
-    "It is fantasy with the manners of a court, the tactics of a long campaign, and the pressure of a thriller: one seat, many claimants, and a city that keeps its own counsel.",
-    "The book is free. The house asks only for a name and a post where a letter may go, and it does not write until you confirm.",
+    "Three broken survivors carry the same cursed purple glass into a city where the ruling Houses have gone blind, and an ancient tomb that reads the Arcana as law decides whether to save them or use them.",
+  blurb: [
+    "On the same night, in three corners of the world, three people kill someone they love. In a flooded alley, Riegel watches his brother die on his own knife. On a crumbling southern estate, Anna's blade finds her father's heart. In the western badlands, Creez fires a holy bullet into the demon wearing his little cousin's face.",
+    "Each tragedy carried the same mark: a shard of glowing purple glass. The ruling Houses saw nothing. The Cups govern, the Magicians watch from crystal towers, the Swords keep their clans, and all of them looked away.",
+    `${BRAND_NAME} did not. Deep in its bone halls, the Skull Sovereign Ossiran reads the Major Arcana, the old laws of the world, and the cards are moving exactly as written. That should frighten everyone, because it means someone else read them first.`,
   ],
-  blurbNote: "Izno's blurb has not been set. The summary above stands in until that text arrives.",
+  closing: "The dark remembers. Every card is a door.",
+  setting: `Four Houses under a 300-year Concord: the Senate of Cups, in the canal city of Calice; the Pentacles' Magicians, in the Crystal Spires; the Sword clans; and the Wands of the Ember Marches. The Great Tomb of ${BRAND_NAME} stands apart. The 22 Major Arcana are literal laws of nature.`,
+  characters: [
+    { name: "Riegel", note: "A lower-city swordsman, chained and sent to Calice." },
+    { name: "Anna", note: "Fugitive blade-daughter of a southern estate." },
+    { name: "Creez", note: "A badlands gunner carrying his father's holy gun." },
+  ],
+  antagonists: [
+    { name: "Speaker Lucan Merrow", note: "Cups." },
+    { name: "Archmagister Halvard Coyne", note: "Pentacles." },
+    { name: "Imre Vantress", note: "Swords." },
+    { name: "Calda Rook", note: "Wands." },
+  ],
   coverNote: "Cover art has not been supplied.",
 } as const;
 
@@ -41,39 +78,39 @@ export interface GuardianOffice {
 
 export const GUARDIANS: GuardianOffice[] = [
   {
-    key: "scout",
-    name: "Scout",
-    office: "Research and outreach",
-    duty: "Finds the readers and the authors who should hear about the book, then writes to them in your voice.",
-  },
-  {
     key: "scribe",
-    name: "Scribe",
-    office: "Copy",
+    name: "Thessaly",
+    office: "the Scribe",
     duty: "Blurbs, letters, and personal notes. Every line is written for one reader, then approved by you.",
   },
   {
+    key: "strategist",
+    name: "Corvinus",
+    office: "the Strategist",
+    duty: "Finds the readers and the authors who should hear about the book, then opens the campaign in your voice.",
+  },
+  {
     key: "inbox",
-    name: "Inbox Warden",
-    office: "Mail and replies",
-    duty: "MailerLite funnels, the newsletter, deliverability, and the replies that should reach you.",
+    name: "Nyxa",
+    office: "of the Letter-Hall",
+    duty: "The inbox and the replies. MailerLite funnels, the newsletter, and the letters that should reach you.",
   },
   {
     key: "courier",
-    name: "Courier",
-    office: "Delivery",
+    name: "Fennick",
+    office: "the Courier",
     duty: "Reader magnets and BookFunnel. The file goes to the person who asked, and to no one else.",
   },
   {
     key: "analyst",
-    name: "Analyst",
-    office: "ARC and the report",
+    name: "Ottoline",
+    office: "the Analyst",
     duty: "Advance teams, honest reviews, and the weekly numbers from the launch.",
   },
   {
     key: "herald",
-    name: "Herald",
-    office: "The hall and the retail page",
+    name: "Bramwell",
+    office: "the Herald",
     duty: "The Telegram reader community, and the Amazon and KDP campaign around publication day.",
   },
 ];
@@ -95,7 +132,7 @@ export const SERVICES: HouseService[] = [
     status: "open",
     summary: "A list of the right readers and authors, and letters that sound like you.",
     detail:
-      "Scout finds who should hear about the book and opens the conversation. You approve the voice. The house sends the letters and keeps the replies in order.",
+      "Corvinus finds who should hear about the book and opens the conversation. You approve the voice. The house sends the letters and keeps the replies in order.",
   },
   {
     key: "copy",
@@ -103,7 +140,7 @@ export const SERVICES: HouseService[] = [
     status: "open",
     summary: "Blurbs, pages, and notes written for one person at a time.",
     detail:
-      "Scribe drafts the words beside the cover, the welcome, and the personal line. Nothing goes out until you say it sounds like the book.",
+      "Thessaly drafts the words beside the cover, the welcome, and the personal line. Nothing goes out until you say it sounds like the book.",
   },
   {
     key: "mailerlite",
@@ -119,7 +156,7 @@ export const SERVICES: HouseService[] = [
     status: "open",
     summary: "The free chapter or novella, handed to the reader who asked.",
     detail:
-      "Courier sets the magnet and the BookFunnel delivery. The file reaches that reader, and the address is confirmed before the list grows.",
+      "Fennick sets the magnet and the BookFunnel delivery. The file reaches that reader, and the address is confirmed before the list grows.",
   },
   {
     key: "arc",
@@ -127,7 +164,7 @@ export const SERVICES: HouseService[] = [
     status: "open",
     summary: "Advance readers, a calm reminder schedule, and reviews that are not bought.",
     detail:
-      "Analyst gathers the team, screens applications, and sends reminders. An honest review is welcome. A promised star is not.",
+      "Ottoline gathers the team, screens applications, and sends reminders. An honest review is welcome. A promised star is not.",
   },
   {
     key: "kdp",
@@ -135,7 +172,7 @@ export const SERVICES: HouseService[] = [
     status: "open",
     summary: "The retail page and the days around publication.",
     detail:
-      "Herald prepares categories, keywords, and the launch calendar on Amazon and KDP. The retailer account stays yours. The house runs the week.",
+      "Bramwell prepares categories, keywords, and the launch calendar on Amazon and KDP. The retailer account stays yours. The house runs the week.",
   },
   {
     key: "telegram",
@@ -143,7 +180,7 @@ export const SERVICES: HouseService[] = [
     status: "open",
     summary: "A hall for readers who choose to walk in.",
     detail:
-      "The Telegram room has a door and a host. People enter on purpose. Nothing in the room is traded for a review.",
+      "Bramwell keeps the Telegram room. It has a door and a host. People enter on purpose. Nothing in the room is traded for a review.",
   },
   {
     key: "inbox",
@@ -151,7 +188,7 @@ export const SERVICES: HouseService[] = [
     status: "open",
     summary: "The letters that need you, and the ones the house can answer.",
     detail:
-      "Inbox Warden sorts the mail, drafts replies in your voice, and brings you only what needs a decision.",
+      "Nyxa sorts the mail, drafts replies in your voice, and brings you only what needs a decision.",
   },
   {
     key: "deliverability",
@@ -167,7 +204,7 @@ export const SERVICES: HouseService[] = [
     status: "open",
     summary: "A short report of what moved, and what should move next.",
     detail:
-      "Analyst writes the numbers in plain language: letters, delivery, the retail page, and the hall. Sovereign seats receive that report every week.",
+      "Ottoline writes the numbers in plain language: letters, delivery, the retail page, and the hall. Sovereign seats receive that report every week.",
   },
 ];
 
@@ -298,7 +335,7 @@ export interface CatalogBook {
 }
 
 export const CATALOG: CatalogBook[] = [
-  { slug: "nazarick", title: "Nazarick", author: "Izno", genre: "Fantasy", note: "Free book. A tarot-world war of courts and campaigns.", href: "/nazzarick", wash: "crimson" },
+  { slug: "netherfiend", title: BRAND_NAME, author: "Izno", genre: "Grimdark dark fantasy", note: "Free book. Coming soon. Chapters 1 to 4 are drafted.", href: BOOK_HREF, wash: "crimson" },
   { slug: "salt-vow", title: "The Salt Vow", author: "Author to be named", genre: "Romance", note: "Blurb and cover to come.", href: "/books/salt-vow", wash: "crimson" },
   { slug: "glass-alibi", title: "Glass Alibi", author: "Author to be named", genre: "Thriller", note: "Blurb and cover to come.", href: "/books/glass-alibi", wash: "violet" },
   { slug: "quiet-houses", title: "A Map of Quiet Houses", author: "Author to be named", genre: "Mystery", note: "Blurb and cover to come.", href: "/books/quiet-houses", wash: "pine" },
@@ -318,18 +355,18 @@ export const NAV = [
   { href: "/tiers", label: "Tiers" },
   { href: "/modules", label: "Modules" },
   { href: "/catalog", label: "Catalog" },
-  { href: "/nazzarick/how-it-works", label: "How it works" },
-  { href: "/nazzarick", label: "Nazzarick" },
+  { href: `${BOOK_HREF}/how-it-works`, label: "How it works" },
+  { href: BOOK_HREF, label: BRAND_NAME },
 ] as const;
 
 export const PIPELINE_LINE = "Your marketing runs itself while you write.";
 
 export const TIMELINE = [
   { name: "The call", detail: "You tell the house about the book. A strategist names the seat, or the modules, that fit." },
-  { name: "The list", detail: "Scout researches readers and authors. Scribe drafts the letters. You approve the voice." },
-  { name: "The magnet", detail: "Courier sets the reader magnet and BookFunnel. Inbox Warden opens the welcome on your MailerLite account." },
-  { name: "The team", detail: "Analyst seats the ARC team. Reviews stay honest. No one is paid for a star." },
-  { name: "Publication week", detail: "Herald runs the Amazon and KDP campaign and opens the Telegram hall for readers who want in." },
+  { name: "The list", detail: "Corvinus researches readers and authors. Thessaly drafts the letters. You approve the voice." },
+  { name: "The magnet", detail: "Fennick sets the reader magnet and BookFunnel. Nyxa opens the welcome on your MailerLite account." },
+  { name: "The team", detail: "Ottoline seats the ARC team. Reviews stay honest. No one is paid for a star." },
+  { name: "Publication week", detail: "Bramwell runs the Amazon and KDP campaign and opens the Telegram hall for readers who want in." },
   { name: "The report", detail: "The inbox is tended, deliverability is watched, and the numbers come back to you on a schedule." },
 ] as const;
 

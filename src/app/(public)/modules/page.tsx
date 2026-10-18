@@ -38,7 +38,7 @@ export default function ModulesPage() {
         <Link className="ls-btn" href="/tiers">
           Compare the seats
         </Link>
-        <Link className="ls-btn ls-btn-ghost" href="/nazzarick/authors/apply">
+        <Link className="ls-btn ls-btn-ghost" href="/netherfiend/authors/apply">
           Book a strategy call
         </Link>
       </div>

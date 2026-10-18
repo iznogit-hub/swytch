@@ -8,18 +8,18 @@ import { Crest } from "./crest";
 import { UtmCapture } from "./utm";
 
 const MENU = [
-  { href: "/nazarick/how-it-works", label: "How it works" },
-  { href: "/nazarick/faq", label: "FAQ" },
-  { href: "/nazarick/studio", label: "Live studios" },
-  { href: "/nazarick/contact", label: "Contact" },
-  { href: "/nazarick/privacy", label: "Privacy draft" },
-  { href: "/nazarick/terms", label: "Terms draft" },
-  { href: "/nazarick/refund", label: "Refund draft" },
+  { href: "/netherfiend/how-it-works", label: "How it works" },
+  { href: "/netherfiend/faq", label: "FAQ" },
+  { href: "/netherfiend/studio", label: "Live studios" },
+  { href: "/netherfiend/contact", label: "Contact" },
+  { href: "/netherfiend/privacy", label: "Privacy draft" },
+  { href: "/netherfiend/terms", label: "Terms draft" },
+  { href: "/netherfiend/refund", label: "Refund draft" },
 ];
 
 export function NazarickShell({ children, telegramHref }: { children: ReactNode; telegramHref?: string | null }) {
   const pathname = usePathname();
-  if (pathname === "/nazarick") {
+  if (pathname === "/netherfiend") {
     return (
       <div className="nz-root nz-root--book">
         <UtmCapture />
@@ -27,12 +27,12 @@ export function NazarickShell({ children, telegramHref }: { children: ReactNode;
       </div>
     );
   }
-  const hideCta = pathname.startsWith("/nazarick/authors") || pathname.startsWith("/nazarick/portal");
+  const hideCta = pathname.startsWith("/netherfiend/authors") || pathname.startsWith("/netherfiend/portal");
   return (
     <div className="nz-root">
       <UtmCapture />
       <header className="nz-top">
-        <Link href="/nazarick" className="nz-brand">
+        <Link href="/netherfiend" className="nz-brand">
           <strong>{PRODUCT_NAME}</strong>
           <span>{PARENT_NAME} presents</span>
         </Link>
@@ -54,15 +54,15 @@ export function NazarickShell({ children, telegramHref }: { children: ReactNode;
         <p className="nz-lede">{BRAND_LINE}. Reviews are never bought. Scraping is not for sale.</p>
       </footer>
       {hideCta ? null : (
-        <Link href="/nazarick/authors/apply" className="nz-cta">
+        <Link href="/netherfiend/authors/apply" className="nz-cta">
           Claim a place
         </Link>
       )}
       <nav className="nz-dock" aria-label="Hall">
-        <Link href="/nazarick">Hall</Link>
-        <Link href="/nazarick/services">Floors</Link>
-        <Link href="/nazarick/pricing">Tiers</Link>
-        <Link href="/nazarick/portal">Portal</Link>
+        <Link href="/netherfiend">Hall</Link>
+        <Link href="/netherfiend/services">Floors</Link>
+        <Link href="/netherfiend/pricing">Tiers</Link>
+        <Link href="/netherfiend/portal">Portal</Link>
       </nav>
     </div>
   );

@@ -140,6 +140,8 @@ function handleProxyLogic(request: NextRequest) {
     pathname.startsWith('/api') ||
     pathname.startsWith('/onboarding') ||
     pathname.startsWith('/nazarick') ||
+    pathname.startsWith('/nazzarick') ||
+    pathname.startsWith('/netherfiend') ||
     pathname.startsWith('/_next') ||
     pathname.startsWith('/favicon.ico')
   ) {

@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false }, { status: 429 });
   }
   const parsed = hitSchema.safeParse(await request.json().catch(() => null));
-  if (!parsed.success || !parsed.data.path.startsWith("/nazarick")) {
+  if (!parsed.success || !parsed.data.path.startsWith("/netherfiend")) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
   const blank = (value?: string) => (value ? value : null);

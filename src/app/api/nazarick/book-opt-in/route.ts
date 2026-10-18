@@ -3,7 +3,7 @@ import { parseBookOptIn } from "@/lib/storefront/book-opt-in";
 
 export const dynamic = "force-dynamic";
 
-const GROUP_NAME = "Nazarick Founding Authors";
+const GROUP_NAME = "Netherfiend Founding Authors";
 
 /**
  * TODO(MailerLite): subscribe the reader with double opt-in ON.
@@ -16,9 +16,9 @@ const GROUP_NAME = "Nazarick Founding Authors";
  *     groups: [process.env.MAILERLITE_FOUNDING_AUTHORS_GROUP_ID],
  *     status: "unconfirmed"
  *   }
- * The MailerLite group must be named "Nazarick Founding Authors" and
- * double opt-in must be enabled on that group. Never hardcode the key or
- * the group id.
+ * The public list name is Netherfiend Founding Authors. Double opt-in must
+ * be enabled on that group. The group id stays in
+ * MAILERLITE_FOUNDING_AUTHORS_GROUP_ID. Never hardcode the key or the id.
  */
 async function readFields(request: Request): Promise<Record<string, string>> {
   const contentType = request.headers.get("content-type") || "";
@@ -43,13 +43,13 @@ export async function POST(request: Request) {
   const fields = await readFields(request);
 
   if (fields.company) {
-    if (asForm) return NextResponse.redirect(new URL("/nazzarick?received=1#opt-in", request.url), 303);
+    if (asForm) return NextResponse.redirect(new URL("/netherfiend?received=1#opt-in", request.url), 303);
     return NextResponse.json({ ok: true, status: "stub" });
   }
 
   const parsed = parseBookOptIn(fields);
   if (!parsed.ok) {
-    if (asForm) return NextResponse.redirect(new URL("/nazzarick?error=1#opt-in", request.url), 303);
+    if (asForm) return NextResponse.redirect(new URL("/netherfiend?error=1#opt-in", request.url), 303);
     return NextResponse.json({ error: "Check the name and email." }, { status: 400 });
   }
 
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
   void parsed.value;
   const ready = Boolean(apiKey && groupId);
 
-  if (asForm) return NextResponse.redirect(new URL("/nazzarick?received=1#opt-in", request.url), 303);
+  if (asForm) return NextResponse.redirect(new URL("/netherfiend?received=1#opt-in", request.url), 303);
   return NextResponse.json({
     ok: true,
     status: "stub",

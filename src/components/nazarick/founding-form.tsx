@@ -116,14 +116,14 @@ export function FoundingAuthorForm({
         <span>{FOUNDING_CONSENT_TEXT}</span>
       </label>
       <p className="nz-lede" style={{ fontSize: "0.95rem" }}>
-        Nazarick stores your name, email, book title, genre, the offer you chose, and the link you followed (utm tags and src). The signup is sent to MailerLite as unconfirmed until you confirm. Read the <Link href="/nazarick/privacy">privacy note</Link>.
+        Netherfiend stores your name, email, book title, genre, the offer you chose, and the link you followed (utm tags and src). The signup is sent to MailerLite as unconfirmed until you confirm. Read the <Link href="/netherfiend/privacy">privacy note</Link>.
       </p>
       <button disabled={busy} className="nz-btn" type="submit">
         {busy ? "Sending" : "Email me the confirmation"}
       </button>
       {status ? <p role="alert">{status}</p> : null}
       <p className="nz-lede" style={{ fontSize: "0.95rem" }}>
-        <Link href="/nazarick/authors/apply">Looking for a full plan? Begin the book.</Link>
+        <Link href="/netherfiend/authors/apply">Looking for a full plan? Begin the book.</Link>
       </p>
     </form>
   );

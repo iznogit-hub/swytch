@@ -45,7 +45,7 @@ export async function startSubscribe(input: {
     },
   });
 
-  const confirmUrl = absoluteUrl(`/nazarick/read/confirm?token=${encodeURIComponent(token)}`);
+  const confirmUrl = absoluteUrl(`/netherfiend/read/confirm?token=${encodeURIComponent(token)}`);
   const payload = { kind: "doi_email", subscriberId: subscriber.id, email, confirmUrl, bookId: book.id };
   const gate = await gateOutbound({
     kind: "doi_email",

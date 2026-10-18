@@ -108,7 +108,7 @@ describe("Kazua", () => {
     });
     expect(reply.text).toContain("The chapter of Example is not sent as a file in chat");
     expect(reply.text).toContain("Iz");
-    expect(reply.buttons?.[0][0].url).toContain("/nazarick/read/example");
+    expect(reply.buttons?.[0][0].url).toContain("/netherfiend/read/example");
   });
 
   it("does not call an unknown start this book", () => {

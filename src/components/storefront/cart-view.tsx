@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { bookBySlug, priceLabel } from "@/config/bookstore";
-import { offerBySlug } from "@/config/storefront";
+import { BRAND_NAME, offerBySlug } from "@/config/storefront";
 import { formatMinor } from "@/lib/shop/money";
 import { useCart } from "@/components/storefront/cart";
 import { Frame } from "@/components/storefront/shell";
@@ -22,7 +22,7 @@ export function CartView() {
       {!cart.ready ? <p>Opening the cart.</p> : null}
       {cart.ready && cart.items.length === 0 ? (
         <Frame>
-          <p>The cart is empty. Nazarick is free and is not sold here.</p>
+          <p>The cart is empty. {BRAND_NAME} is free and is not sold here.</p>
           <div className="ls-actions">
             <Link className="ls-btn" href="/catalog">
               Browse the shelf

@@ -15,7 +15,7 @@ describe("bookstore quote", () => {
   });
 
   it("refuses the free book, an unknown slug, and a wild quantity", () => {
-    expect(quoteCart([{ slug: "nazarick", quantity: 1 }], "USD").ok).toBe(false);
+    expect(quoteCart([{ slug: "netherfiend", quantity: 1 }], "USD").ok).toBe(false);
     expect(quoteCart([{ slug: "not-a-book", quantity: 1 }], "USD").ok).toBe(false);
     expect(quoteCart([{ slug: "salt-vow", quantity: 10 }], "USD").ok).toBe(false);
     expect(quoteCart([], "INR").ok).toBe(false);

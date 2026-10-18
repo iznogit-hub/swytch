@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { HOUSE_NAME, NAV, PRESENTED_BY } from "@/config/storefront";
+import { BOOK_HREF, HOUSE_NAME, NAV, PRESENTED_BY } from "@/config/storefront";
 import { HouseMark } from "./art";
 import { CartLink, CartProvider } from "./cart";
 import { StoreNav } from "./nav";
@@ -61,7 +61,7 @@ export function StorefrontShell({ children }: { children: ReactNode }) {
                 {link.label}
               </Link>
             ))}
-            <Link href="/nazzarick/authors/apply">Book a strategy call</Link>
+            <Link href={`${BOOK_HREF}/authors/apply`}>Book a strategy call</Link>
           </nav>
           <p>
             {HOUSE_NAME} is a book-author marketing house, presented by {PRESENTED_BY}. Reviews are never bought.

@@ -1,7 +1,7 @@
 /**
  * Typed shelf for the loyalties.space bookstore.
  * Titles follow the public catalog. Prices are seed figures: change them here.
- * Nothing is scraped. Nazarick stays free and is never added to a cart.
+ * Nothing is scraped. The free book stays off the cart.
  */
 
 import { CATALOG, type CatalogBook } from "@/config/storefront";

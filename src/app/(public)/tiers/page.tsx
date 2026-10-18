@@ -43,7 +43,7 @@ export default function TiersPage() {
         <Link className="ls-btn" href="/modules">
           À la carte modules
         </Link>
-        <Link className="ls-btn ls-btn-ghost" href="/nazzarick/authors/apply">
+        <Link className="ls-btn ls-btn-ghost" href="/netherfiend/authors/apply">
           Book a strategy call
         </Link>
       </div>

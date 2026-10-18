@@ -23,7 +23,7 @@ export default async function CheckoutPage() {
         </header>
         <Frame>
           <div className="ls-actions">
-            <Link className="ls-btn" href="/nazzarick/authors/apply">
+            <Link className="ls-btn" href="/netherfiend/authors/apply">
               Book a strategy call
             </Link>
             <Link className="ls-btn ls-btn-ghost" href="/cart">

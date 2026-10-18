@@ -22,13 +22,10 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
-      { source: "/nazarick", destination: "/nazzarick", permanent: false },
-      { source: "/nazarick/authors/apply", destination: "/nazzarick/authors/apply", permanent: false },
-      { source: "/nazarick/how-it-works", destination: "/nazzarick/how-it-works", permanent: false },
-      { source: "/nazarick/faq", destination: "/nazzarick/faq", permanent: false },
-      { source: "/nazarick/services", destination: "/services", permanent: false },
-      { source: "/nazarick/pricing", destination: "/tiers", permanent: false },
-      { source: "/nazarick/contact", destination: "/nazzarick/authors/apply", permanent: false },
+      { source: "/nazarick", destination: "/netherfiend", permanent: true },
+      { source: "/nazarick/:path*", destination: "/netherfiend/:path*", permanent: true },
+      { source: "/nazzarick", destination: "/netherfiend", permanent: true },
+      { source: "/nazzarick/:path*", destination: "/netherfiend/:path*", permanent: true },
       { source: "/pricing", destination: "/tiers", permanent: false },
     ];
   },

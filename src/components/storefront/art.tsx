@@ -1,4 +1,4 @@
-import { MASCOT_SERVANT_NAME, MASCOT_SOVEREIGN_NAME } from "@/config/storefront";
+import { SERVANT, SOVEREIGN } from "@/config/storefront";
 
 function PaintDefs({ id }: { id: string }) {
   return (
@@ -57,7 +57,7 @@ export function CoverPlate() {
 export function SovereignFigure() {
   return (
     <figure className="ls-mascot">
-      <svg className="ls-float" viewBox="0 0 240 320" role="img" aria-label={`${MASCOT_SOVEREIGN_NAME}, a crowned skull`}>
+      <svg className="ls-float" viewBox="0 0 240 320" role="img" aria-label={`${SOVEREIGN.name}, ${SOVEREIGN.title}`}>
         <PaintDefs id="sov" />
         <path d="M18 250 C40 150 70 170 120 150 C180 168 200 150 228 240 L214 308 H28 Z" fill="#14090f" />
         <path d="M36 230 C70 188 170 188 206 232 L198 268 H44 Z" fill="#8e1b2c" />
@@ -67,8 +67,13 @@ export function SovereignFigure() {
         <path d="M78 118 C78 70 162 70 164 130 C166 190 146 214 120 216 C90 214 76 186 78 118 Z" fill="url(#sov-void)" />
         <path d="M84 124 C88 86 112 78 120 92" fill="none" stroke="#fff6df" strokeWidth="4" strokeLinecap="round" />
         <path d="M156 150 C168 120 176 150 164 176" fill="none" stroke="#8e1b2c" strokeWidth="6" strokeLinecap="round" opacity="0.9" />
-        <ellipse cx="104" cy="140" rx="14" ry="18" fill="#07060a" transform="rotate(-8 104 140)" />
-        <ellipse cx="146" cy="138" rx="13" ry="17" fill="#07060a" transform="rotate(8 146 138)" />
+        <ellipse cx="104" cy="140" rx="14" ry="18" fill="#3a1458" transform="rotate(-8 104 140)" />
+        <ellipse cx="146" cy="138" rx="13" ry="17" fill="#3a1458" transform="rotate(8 146 138)" />
+        <ellipse cx="104" cy="140" rx="5" ry="7" fill="#b06cff" transform="rotate(-8 104 140)" />
+        <ellipse cx="146" cy="138" rx="5" ry="7" fill="#b06cff" transform="rotate(8 146 138)" />
+        <path d="M86 108 C100 98 140 98 156 108" fill="none" stroke="#2a241c" strokeWidth="5" strokeLinecap="round" />
+        <path d="M58 214 C48 230 42 248 50 262" fill="none" stroke="#e7d3a1" strokeWidth="4" strokeLinecap="round" />
+        <path d="M188 214 C198 230 204 248 196 262" fill="none" stroke="#e7d3a1" strokeWidth="4" strokeLinecap="round" />
         <path d="M108 134 C112 128 116 132 114 138" fill="none" stroke="#e7d3a1" strokeWidth="1.5" strokeLinecap="round" />
         <path d="M120 152 L110 172 H130 Z" fill="#07060a" />
         <path d="M98 184 C104 176 136 176 144 186 C140 200 102 200 98 184 Z" fill="#1a1214" stroke="#e7d3a1" strokeWidth="2" />
@@ -76,9 +81,11 @@ export function SovereignFigure() {
         <path d="M40 210 C20 180 30 140 18 120" fill="none" stroke="#e7d3a1" strokeWidth="6" strokeLinecap="round" opacity="0.35" />
       </svg>
       <figcaption>
-        <p className="ls-kicker">Skull sovereign</p>
-        <h3>{MASCOT_SOVEREIGN_NAME}</h3>
-        <p>He keeps the standard of the tomb. A crown, a collar, and no living face.</p>
+        <p className="ls-kicker">{SOVEREIGN.office}</p>
+        <h3>{SOVEREIGN.name}</h3>
+        <p>{SOVEREIGN.title}</p>
+        <p>{SOVEREIGN.caption}</p>
+        <p>&ldquo;{SOVEREIGN.quote}&rdquo;</p>
       </figcaption>
     </figure>
   );
@@ -87,12 +94,14 @@ export function SovereignFigure() {
 export function ServantFigure() {
   return (
     <figure className="ls-mascot">
-      <svg className="ls-float ls-delay" viewBox="0 0 240 320" role="img" aria-label={`${MASCOT_SERVANT_NAME}, who serves the sovereign`}>
+      <svg className="ls-float ls-delay" viewBox="0 0 240 320" role="img" aria-label={`${SERVANT.name}, ${SERVANT.title}`}>
         <PaintDefs id="srv" />
         <path d="M120 36 C70 70 48 130 58 190 C70 250 92 292 120 312 C150 290 176 246 184 188 C196 120 168 64 120 36 Z" fill="#120910" />
         <path d="M92 48 C92 20 156 18 160 56 C164 96 150 140 120 150 C90 140 88 90 92 48 Z" fill="#1a1016" />
         <path d="M98 46 C104 24 150 22 156 52" fill="none" stroke="#fff6df" strokeWidth="3.5" strokeLinecap="round" />
         <path d="M126 34 C146 30 158 48 150 64" fill="none" stroke="#e7d3a1" strokeWidth="3" strokeLinecap="round" />
+        <path d="M112 58 L116 70 L112 74 L108 70 Z" fill="#c6a15a" />
+        <path d="M148 62 L152 74 L148 78 L144 74 Z" fill="#c6a15a" />
         <path d="M108 92 C116 86 132 88 136 98" fill="none" stroke="#f6efe4" strokeWidth="2" strokeLinecap="round" />
         <path d="M86 168 C70 210 78 260 120 286" fill="none" stroke="#8e1b2c" strokeWidth="16" strokeLinecap="round" />
         <path d="M148 176 H188 C196 176 198 214 176 220 H150 Z" fill="#10090e" stroke="#e7d3a1" strokeWidth="2" />
@@ -103,9 +112,10 @@ export function ServantFigure() {
         <path d="M78 214 C110 200 150 214 176 202" fill="none" stroke="#f0d7a2" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
       </svg>
       <figcaption>
-        <p className="ls-kicker">In his service</p>
-        <h3>{MASCOT_SERVANT_NAME}</h3>
-        <p>She keeps the card, the candle, and the counsel he does not speak aloud.</p>
+        <p className="ls-kicker">{SERVANT.office}</p>
+        <h3>{SERVANT.name}</h3>
+        <p>{SERVANT.title}</p>
+        <p>{SERVANT.caption}</p>
       </figcaption>
     </figure>
   );

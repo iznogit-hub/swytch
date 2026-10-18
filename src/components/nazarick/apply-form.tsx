@@ -93,7 +93,7 @@ export function ApplyForm() {
       setStatus(json.error || "Could not save.");
       return;
     }
-    window.location.href = `/nazarick/authors/thanks?ref=${json.reference}&status=${json.status}`;
+    window.location.href = `/netherfiend/authors/thanks?ref=${json.reference}&status=${json.status}`;
   }
 
   return (
@@ -171,10 +171,10 @@ export function ApplyForm() {
         <label className="flex gap-2"><input type="checkbox" name="mailerlite" /> Provision MailerLite hooks for a welcome sequence</label>
         <label className="flex gap-2"><input type="checkbox" name="telegram" /> Provision Telegram deep links</label>
         <label className="flex gap-2"><input type="checkbox" name="terms" required /> I agree to the agency terms as published on this site</label>
-        <label className="flex gap-2"><input type="checkbox" name="privacy" required /> I have read the Nazarick privacy note</label>
+        <label className="flex gap-2"><input type="checkbox" name="privacy" required /> I have read the Netherfiend privacy note</label>
         <label className="flex gap-2"><input type="checkbox" name="rights" required /> I control the rights to the files I upload</label>
         <label className="flex gap-2"><input type="checkbox" name="honestReview" required /> ARC reviews stay voluntary, honest, and unpaid</label>
-        <label className="flex gap-2"><input type="checkbox" name="marketingOptIn" /> You may email me about Nazarick. This box starts unticked.</label>
+        <label className="flex gap-2"><input type="checkbox" name="marketingOptIn" /> You may email me about Netherfiend. This box starts unticked.</label>
       </fieldset>
 
       <button disabled={busy} className="rounded-full bg-[#d4652f] px-5 py-3 text-[#1a100c]" type="submit">

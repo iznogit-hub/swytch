@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useCart } from "@/components/storefront/cart";
+import { BOOK_HREF } from "@/config/storefront";
 
 export function BookPurchase({ slug, forSale }: { slug: string; forSale: boolean }) {
   const cart = useCart();
   if (!forSale) {
     return (
       <div className="ls-actions">
-        <Link className="ls-btn" href="/nazzarick">
+        <Link className="ls-btn" href={BOOK_HREF}>
           Request the free book
         </Link>
       </div>

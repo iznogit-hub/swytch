@@ -14,5 +14,5 @@ export async function GET(request: Request) {
     userAgent: request.headers.get("user-agent") ?? undefined,
   });
   if (!result.ok) return NextResponse.json(result, { status: 400 });
-  return NextResponse.redirect(new URL(`/nazarick/read/download/${result.grantId}`, request.url));
+  return NextResponse.redirect(new URL(`/netherfiend/read/download/${result.grantId}`, request.url));
 }

@@ -12,6 +12,7 @@ const PUBLIC = [
   /^\/catalog(?:\/|$)/,
   /^\/nazarick(?:\/|$)/,
   /^\/nazzarick(?:\/|$)/,
+  /^\/netherfiend(?:\/|$)/,
   /^\/privacy(?:\/|$)/,
   /^\/terms(?:\/|$)/,
   /^\/data-deletion(?:\/|$)/,

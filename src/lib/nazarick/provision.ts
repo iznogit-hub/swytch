@@ -36,7 +36,7 @@ export function authorConfig(input: {
     site_mode: input.siteMode,
     books: input.books,
     legal: {
-      privacy_url: "/nazarick/privacy",
+      privacy_url: "/netherfiend/privacy",
       consent_text: `Send me the sample and occasional emails from ${input.penName}. Unsubscribe anytime.`,
     },
   };
@@ -86,7 +86,7 @@ export async function provisionAuthor(input: OnboardingInput, meta: { ip?: strin
     if (clash) slug = `${slug}-${statusToken.slice(0, 4)}`;
     const magnetEnabled = index < magnets;
     const seoIndexed = seo === "all" ? true : index < seo;
-    const chapterUrl = absoluteUrl(`/nazarick/read/${slug}`);
+    const chapterUrl = absoluteUrl(`/netherfiend/read/${slug}`);
     const telegramUrl = input.telegram.wanted ? telegramDeepLink(`${slug}_join`) : null;
     const welcome =
       input.mailerlite.wanted && (moduleIncluded(tier, "C2") || moduleIds.includes("C2"))
@@ -136,7 +136,7 @@ export async function provisionAuthor(input: OnboardingInput, meta: { ip?: strin
         url: telegramUrl,
       },
       legal: {
-        privacy_url: "/nazarick/privacy",
+        privacy_url: "/netherfiend/privacy",
         consent_text: `Send me the sample and occasional emails from ${input.penName} about ${book.title}. Unsubscribe anytime.`,
       },
       entitlements: {
@@ -212,9 +212,9 @@ export async function provisionAuthor(input: OnboardingInput, meta: { ip?: strin
       id: created.id,
       slug,
       title: book.title,
-      readPath: magnetEnabled ? `/nazarick/read/${slug}` : null,
-      bookPath: seoIndexed ? `/nazarick/books/${slug}` : null,
-      arcPath: moduleIds.includes("D2") ? `/nazarick/arc/${slug}` : null,
+      readPath: magnetEnabled ? `/netherfiend/read/${slug}` : null,
+      bookPath: seoIndexed ? `/netherfiend/books/${slug}` : null,
+      arcPath: moduleIds.includes("D2") ? `/netherfiend/arc/${slug}` : null,
       telegramStart: `${slug}_join`,
       welcomeHeld: Boolean(welcome),
     });
@@ -266,7 +266,7 @@ export async function provisionAuthor(input: OnboardingInput, meta: { ip?: strin
     statusToken,
     authorSlug: author.authorSlug,
     siteMode,
-    sitePath: `/nazarick/a/${author.authorSlug}`,
+    sitePath: `/netherfiend/a/${author.authorSlug}`,
     paymentStatus: "payment_pending" as const,
     quote,
     books,
