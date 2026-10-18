@@ -868,3 +868,72 @@ model NzAnalyticsHit {
 
   @@index([createdAt])
 }
+
+// Bookstore readers. Separate from the operator User and Account models above.
+model ShopReader {
+  id            String            @id @default(cuid())
+  name          String?
+  email         String            @unique
+  emailVerified DateTime?
+  image         String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  accounts      ShopAuthAccount[]
+  orders        ShopOrder[]
+}
+
+model ShopAuthAccount {
+  id                String     @id @default(cuid())
+  userId            String
+  reader            ShopReader @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?    @db.Text
+  access_token      String?    @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?    @db.Text
+  session_state     String?
+
+  @@unique([provider, providerAccountId])
+}
+
+model ShopVerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+model ShopOrder {
+  id                String          @id @default(cuid())
+  readerId          String?
+  reader            ShopReader?     @relation(fields: [readerId], references: [id])
+  email             String
+  status            String          @default("pending")
+  provider          String
+  currency          String
+  amountMinor       Int
+  providerOrderId   String?         @unique
+  providerPaymentId String?
+  phone             String?
+  paidAt            DateTime?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  items             ShopOrderItem[]
+
+  @@index([email, createdAt])
+}
+
+model ShopOrderItem {
+  id        String    @id @default(cuid())
+  orderId   String
+  order     ShopOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  bookSlug  String
+  title     String
+  quantity  Int
+  unitMinor Int
+}

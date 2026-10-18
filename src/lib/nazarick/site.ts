@@ -1,7 +1,9 @@
+import { BRAND_LINE, BRAND_NAME, HOUSE_NAME } from "@/config/storefront";
+
 export const NAZARICK_ORIGIN = "https://loyalties.space";
-export const PRODUCT_NAME = "Nazarick";
-export const PARENT_NAME = "Swytch";
-export const BRAND_LINE = "Swytch presents Nazarick";
+export const PRODUCT_NAME = BRAND_NAME;
+export const PARENT_NAME = HOUSE_NAME;
+export { BRAND_LINE };
 
 export function absoluteUrl(path: string): string {
   if (path.startsWith("http")) return path;

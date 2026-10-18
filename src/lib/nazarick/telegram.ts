@@ -132,7 +132,7 @@ export function readerBookSlug(start: string): string | null {
 export function authorApplyUrl(input: { offer: "blurb" | "seo"; ref?: string | null }): string {
   const params = new URLSearchParams({ src: "tg", offer: input.offer });
   if (input.ref) params.set("ref", input.ref);
-  return absoluteUrl(`/nazarick/authors/apply?${params.toString()}`);
+  return absoluteUrl(`/netherfiend/authors/apply?${params.toString()}`);
 }
 
 export function channelJoinUrl(channelId = process.env.NZ_TELEGRAM_CHANNEL_ID): string | null {
@@ -165,7 +165,7 @@ export function foundingAuthorLandingUrl(leadRef?: string): string {
     const safe = sanitizeLeadRef(leadRef);
     if (safe) params.set("ref", safe);
   }
-  return absoluteUrl(`/nazarick/authors/apply?${params.toString()}`);
+  return absoluteUrl(`/netherfiend/authors/apply?${params.toString()}`);
 }
 
 /** Tracked t.me link for the daily cold emails. Clicks hit /api/nazarick/go/telegram first. */
@@ -264,8 +264,8 @@ function introReply(chatId: number | string): TelegramReply {
       "/help lists commands. /stop ends messages.",
     ].join("\n"),
     buttons: [
-      [{ text: "Free author offer", url: absoluteUrl("/nazarick/authors/apply?utm_campaign=founding_authors&src=tg") }],
-      [{ text: "Nazarick", url: absoluteUrl("/nazarick") }],
+      [{ text: "Free author offer", url: absoluteUrl("/netherfiend/authors/apply?utm_campaign=founding_authors&src=tg") }],
+      [{ text: "Netherfiend", url: absoluteUrl("/netherfiend") }],
     ],
   };
 }
@@ -318,8 +318,8 @@ export function handleTelegramText(input: {
   const knownBook = input.bookFound ?? Boolean(input.bookTitle || input.bookSlug);
   const title = input.bookTitle || "this book";
   const pen = input.penName || "the author";
-  const landing = slug && knownBook ? absoluteUrl(`/nazarick/read/${slug}`) : absoluteUrl("/nazarick");
-  const arc = slug && knownBook ? absoluteUrl(`/nazarick/arc/${slug}`) : absoluteUrl("/nazarick");
+  const landing = slug && knownBook ? absoluteUrl(`/netherfiend/read/${slug}`) : absoluteUrl("/netherfiend");
+  const arc = slug && knownBook ? absoluteUrl(`/netherfiend/arc/${slug}`) : absoluteUrl("/netherfiend");
 
   if (command === "start" && !knownBook) {
     if (!arg || isSiteStart(arg)) return introReply(input.chatId);
@@ -327,7 +327,7 @@ export function handleTelegramText(input: {
       method: "sendMessage",
       chatId: input.chatId,
       text: "Kazua doesn't have a chapter for that code. Readers should use the link on their book page. Authors can ask for a free blurb polish or SEO page on the web.",
-      buttons: [[{ text: "Free author offer", url: absoluteUrl("/nazarick/authors/apply?utm_campaign=founding_authors&src=tg") }]],
+      buttons: [[{ text: "Free author offer", url: absoluteUrl("/netherfiend/authors/apply?utm_campaign=founding_authors&src=tg") }]],
     };
   }
 

@@ -20,6 +20,16 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  async redirects() {
+    return [
+      { source: "/nazarick", destination: "/netherfiend", permanent: true },
+      { source: "/nazarick/:path*", destination: "/netherfiend/:path*", permanent: true },
+      { source: "/nazzarick", destination: "/netherfiend", permanent: true },
+      { source: "/nazzarick/:path*", destination: "/netherfiend/:path*", permanent: true },
+      { source: "/pricing", destination: "/tiers", permanent: false },
+    ];
+  },
+
   // 3. NUCLEAR SECURITY HEADERS
   async headers() {
     return [

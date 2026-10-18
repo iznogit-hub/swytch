@@ -28,7 +28,7 @@ export async function POST(request: Request) {
     if (subscriber?.status === "confirmed") {
       const exp = Math.floor(Date.now() / 1000) + 60 * 60 * 24;
       const token = signDoiToken({ bookId: book.id, email, exp });
-      const confirmUrl = absoluteUrl(`/nazarick/read/confirm?token=${encodeURIComponent(token)}`);
+      const confirmUrl = absoluteUrl(`/netherfiend/read/confirm?token=${encodeURIComponent(token)}`);
       await gateOutbound({
         kind: "download_resend",
         targetId: subscriber.id,

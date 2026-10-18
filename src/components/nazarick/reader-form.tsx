@@ -45,7 +45,7 @@ export function ReaderForm({ slug, consentText }: { slug: string; consentText: s
         <span>{consentText}</span>
       </label>
       <p className="text-xs text-[#b7aa98]">
-        <a href="/nazarick/privacy">Privacy</a>. The box starts unticked.
+        <a href="/netherfiend/privacy">Privacy</a>. The box starts unticked.
       </p>
       <button className="rounded-full bg-[#d4652f] px-5 py-2 text-[#1a100c]" type="submit">
         Send the confirmation

@@ -1,7 +1,7 @@
 /**
  * Audit of existing Swytch routes as of this branch.
  * Status is about the route that already ships, not a new stub.
- * withheld = code stays, Nazarick does not sell it to authors.
+ * withheld = code stays, Netherfiend does not sell it to authors.
  */
 export type ModuleAuditStatus = "working" | "needs-keys" | "broken" | "withheld";
 
@@ -125,7 +125,7 @@ export const MODULE_AUDIT: ModuleAudit[] = [
     status: "needs-keys",
     keys: "META_APP_ID, META_APP_SECRET, PAGE_ACCESS_TOKEN",
     shelf: "offered",
-    note: "Existing Graph routes stay mounted. Publishing needs a real page token. Nazarick does not replace them.",
+    note: "Existing Graph routes stay mounted. Publishing needs a real page token. Netherfiend does not replace them.",
   },
   {
     name: "MailerLite auto-responder",
@@ -141,7 +141,7 @@ export const MODULE_AUDIT: ModuleAudit[] = [
     status: "broken",
     keys: "none",
     shelf: "hidden",
-    note: "Unauthenticated process memory. Left in place. Nazarick does not use it.",
+    note: "Unauthenticated process memory. Left in place. Netherfiend does not use it.",
   },
   {
     name: "Telegram hype copy",
@@ -181,7 +181,7 @@ export const MODULE_AUDIT: ModuleAudit[] = [
     status: "withheld",
     keys: "varies",
     shelf: "hidden",
-    note: "Cold contact tools stay mounted for the existing OS. Nazarick does not offer them.",
+    note: "Cold contact tools stay mounted for the existing OS. Netherfiend does not offer them.",
   },
 ];
 

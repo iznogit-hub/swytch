@@ -7,32 +7,32 @@ import { AuthProvider } from "@/lib/context/auth-context";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SoundProvider } from "@/components/sound-provider";
 import { RealtimeProvider } from "@/providers/realtime-provider"; 
-import { SWYTCHSidebar } from "@/components/swytch/sidebar";
+import { AppFrame } from "@/components/storefront/app-frame";
 
 // --- METADATA ---
 export const metadata: Metadata = {
   title: {
-    default: "SWYTCH OS | Enterprise Distribution Engine",
-    template: "%s | SWYTCH OS"
+    default: "loyalties.space",
+    template: "%s · loyalties.space"
   },
-  description: "Distribution OS for content: One intent typed in loyalties.space -> Published everywhere (Instagram Collab, Facebook Pages, WhatsApp Business API).",
-  keywords: ["SWYTCH OS", "Instagram Graph API v23.0", "Distribution OS", "Comment to DM", "Token Vault", "Content Publishing Limit", "loyalties.space"],
-  authors: [{ name: "SWYTCH Team" }],
-  creator: "SWYTCH OS",
+  description: "loyalties.space is the marketing agency for book authors.",
+  keywords: ["loyalties.space", "book marketing", "author launch", "MailerLite", "BookFunnel"],
+  authors: [{ name: "loyalties.space" }],
+  creator: "loyalties.space",
   metadataBase: new URL("https://loyalties.space"),
   openGraph: {
-    title: "SWYTCH OS | Enterprise Distribution Engine",
-    description: "Publish everywhere with Instagram Collab, Comment-to-DM automation, and multi-account switching.",
+    title: "loyalties.space",
+    description: "The marketing agency for book authors.",
     url: "/",
-    siteName: "SWYTCH OS",
+    siteName: "loyalties.space",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SWYTCH OS | Distribution Engine",
-    description: "One intent typed -> Published everywhere.",
-    creator: "@swytch_os",
+    title: "loyalties.space",
+    description: "The marketing agency for book authors.",
+    creator: "@loyaltiesspace",
   },
   icons: {
     icon: "/favicon.ico",
@@ -51,9 +51,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-  themeColor: "#0a0a0a",
+  themeColor: "#07060a",
 };
 
 export default function RootLayout({
@@ -65,7 +63,7 @@ export default function RootLayout({
     <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
       <head>
         <meta name="facebook-domain-verification" content="m0bgpv09bkycx4pudk1bhcmtdmjgfi" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
@@ -88,12 +86,7 @@ export default function RootLayout({
               <RealtimeProvider>
 
                 {/* ⚡ MAIN CONTENT WRAPPER */}
-                <div className="relative flex flex-col md:flex-row h-[100dvh] bg-[#0a0a0a] text-slate-100 w-full overflow-hidden">
-                  <SWYTCHSidebar />
-                  <div className="flex-1 flex flex-col overflow-y-auto overflow-x-hidden relative">
-                    {children}
-                  </div>
-                </div>
+                <AppFrame>{children}</AppFrame>
 
                 {/* 🔔 NOTIFICATION SYSTEM (SWYTCH Purple Glass) */}
                 <Toaster 

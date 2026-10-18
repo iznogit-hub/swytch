@@ -45,7 +45,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         from,
         to: payload.email,
-        subject: payload.subject ?? "A note from Nazarick",
+        subject: payload.subject ?? "A note from Netherfiend",
         text: payload.body ?? "",
       }),
     });

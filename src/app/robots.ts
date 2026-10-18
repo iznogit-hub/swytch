@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
     },
     sitemap: [
       "https://loyalties.space/sitemap.xml",
-      "https://loyalties.space/nazarick/sitemap.xml",
+      "https://loyalties.space/netherfiend/sitemap.xml",
     ],
   };
 }
