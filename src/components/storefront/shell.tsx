@@ -7,6 +7,7 @@ import { StoreNav } from "./nav";
 export function Frame({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div className={`ls-frame ${className}`}>
+      <span className="ls-paint" aria-hidden="true" />
       <span className="ls-corner nw" aria-hidden="true" />
       <span className="ls-corner ne" aria-hidden="true" />
       <span className="ls-corner sw" aria-hidden="true" />
