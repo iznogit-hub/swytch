@@ -1,39 +1,51 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Frame } from "@/components/storefront/shell";
-import { SERVICES } from "@/config/storefront";
+import { GUARDIANS, PIPELINE_LINE, SERVICES } from "@/config/storefront";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "MailerLite funnels, BookFunnel, Kindle and KDP, Telegram, ARC teams, and launch campaigns.",
+  description: "Done-for-you author marketing. Research, letters, BookFunnel, ARC teams, Amazon, Telegram, and weekly reports.",
 };
 
 export default function ServicesPage() {
   return (
     <section className="ls-wrap ls-section">
       <header>
-        <p className="ls-kicker">The pipeline</p>
-        <h1>Six rooms of a launch.</h1>
+        <p className="ls-kicker">For US authors</p>
+        <h1>The marketing runs while you write.</h1>
         <p className="ls-lede">
-          The house automates the path from a finished book to the readers who asked for it. A room marked coming soon
-          is described so you can see the shape of the work. It is not yet taking orders.
+          {PIPELINE_LINE} The Tomb&apos;s guardians do the work of a launch desk: the research, the words, the letters, the
+          delivery, the retail week, and the report that comes back to you.
         </p>
       </header>
       <div className="ls-grid">
         {SERVICES.map((service) => (
           <Frame key={service.key}>
-            <p className="ls-mark">Coming soon</p>
             <h2 className="ls-card-title">{service.name}</h2>
             <p className="ls-lede">{service.detail}</p>
           </Frame>
         ))}
       </div>
+      <header style={{ marginTop: 36 }}>
+        <p className="ls-kicker">The guardians</p>
+        <h2>Named offices, one pipeline.</h2>
+      </header>
+      <div className="ls-grid ls-grid-2">
+        {GUARDIANS.map((guardian) => (
+          <Frame key={guardian.key}>
+            <p className="ls-office">{guardian.office}</p>
+            <h3>{guardian.name}</h3>
+            <p>{guardian.duty}</p>
+          </Frame>
+        ))}
+      </div>
       <div className="ls-actions">
-        <Link className="ls-btn" href="/tiers">
-          See the seats
+        <Link className="ls-btn" href="/nazzarick/authors/apply">
+          Book a strategy call
         </Link>
-        <Link className="ls-btn ls-btn-ghost" href="/nazarick/contact">
-          Write to the house
+        <Link className="ls-btn ls-btn-ghost" href="/tiers">
+          See the seats
         </Link>
       </div>
     </section>

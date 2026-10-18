@@ -20,6 +20,19 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  async redirects() {
+    return [
+      { source: "/nazarick", destination: "/nazzarick", permanent: false },
+      { source: "/nazarick/authors/apply", destination: "/nazzarick/authors/apply", permanent: false },
+      { source: "/nazarick/how-it-works", destination: "/nazzarick/how-it-works", permanent: false },
+      { source: "/nazarick/faq", destination: "/nazzarick/faq", permanent: false },
+      { source: "/nazarick/services", destination: "/services", permanent: false },
+      { source: "/nazarick/pricing", destination: "/tiers", permanent: false },
+      { source: "/nazarick/contact", destination: "/nazzarick/authors/apply", permanent: false },
+      { source: "/pricing", destination: "/tiers", permanent: false },
+    ];
+  },
+
   // 3. NUCLEAR SECURITY HEADERS
   async headers() {
     return [

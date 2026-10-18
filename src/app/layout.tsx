@@ -12,27 +12,27 @@ import { AppFrame } from "@/components/storefront/app-frame";
 // --- METADATA ---
 export const metadata: Metadata = {
   title: {
-    default: "SWYTCH OS | Enterprise Distribution Engine",
-    template: "%s | SWYTCH OS"
+    default: "loyalties.space",
+    template: "%s · loyalties.space"
   },
-  description: "Distribution OS for content: One intent typed in loyalties.space -> Published everywhere (Instagram Collab, Facebook Pages, WhatsApp Business API).",
-  keywords: ["SWYTCH OS", "Instagram Graph API v23.0", "Distribution OS", "Comment to DM", "Token Vault", "Content Publishing Limit", "loyalties.space"],
-  authors: [{ name: "SWYTCH Team" }],
-  creator: "SWYTCH OS",
+  description: "loyalties.space is a book-author marketing house, presented by Swytch.",
+  keywords: ["loyalties.space", "book marketing", "author launch", "MailerLite", "BookFunnel"],
+  authors: [{ name: "Swytch" }],
+  creator: "Swytch",
   metadataBase: new URL("https://loyalties.space"),
   openGraph: {
-    title: "SWYTCH OS | Enterprise Distribution Engine",
-    description: "Publish everywhere with Instagram Collab, Comment-to-DM automation, and multi-account switching.",
+    title: "loyalties.space",
+    description: "A book-author marketing house, presented by Swytch.",
     url: "/",
-    siteName: "SWYTCH OS",
+    siteName: "loyalties.space",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SWYTCH OS | Distribution Engine",
-    description: "One intent typed -> Published everywhere.",
-    creator: "@swytch_os",
+    title: "loyalties.space",
+    description: "A book-author marketing house, presented by Swytch.",
+    creator: "@loyaltiesspace",
   },
   icons: {
     icon: "/favicon.ico",

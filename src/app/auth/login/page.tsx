@@ -34,6 +34,12 @@ export default function LoginPage() {
     }
   }, [user, authLoading, router]);
 
+  const nextPath = () => {
+    if (typeof window === 'undefined') return '/';
+    const next = new URLSearchParams(window.location.search).get('next') || '/';
+    return next.startsWith('/') && !next.startsWith('//') ? next : '/';
+  };
+
   const handleGoogleLogin = async () => {
     play('click');
     setGoogleLoading(true);
@@ -41,12 +47,13 @@ export default function LoginPage() {
 
     try {
       await signInWithPopup(auth, googleProvider);
+      document.cookie = 'swytch_role=owner; Path=/; SameSite=Lax; Max-Age=1209600';
       play('success');
       toast.success('Signed In Successfully', {
         id: 'google-auth',
         description: 'Welcome to Swytch OS! Opening Command Center...',
       });
-      router.push('/');
+      router.push(nextPath());
     } catch (error: any) {
       play('error');
       console.warn('AUTH_POPUP_NOTICE:', error?.code || error?.message);
@@ -63,12 +70,14 @@ export default function LoginPage() {
     toast.loading(`Signing in as ${roleName}...`, { id: 'quick-auth' });
     try {
       await firebaseAuth.signInWithEmail(email);
+      const role = email === 'iznoatwork@gmail.com' ? 'owner' : 'creator';
+      document.cookie = `swytch_role=${role}; Path=/; SameSite=Lax; Max-Age=1209600`;
       play('success');
       toast.success(`Authenticated as ${roleName}`, {
         id: 'quick-auth',
         description: 'Redirecting to your workspace...',
       });
-      router.push('/');
+      router.push(nextPath());
     } catch (err: any) {
       toast.error('Auth failed', { id: 'quick-auth', description: err.message });
     }

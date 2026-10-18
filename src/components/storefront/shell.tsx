@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { HOUSE_NAME, NAV, PRESENTED_BY } from "@/config/storefront";
 import { HouseMark } from "./art";
+import { CartLink, CartProvider } from "./cart";
 import { StoreNav } from "./nav";
 
 export function Frame({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -23,6 +24,7 @@ export function Rule() {
 
 export function StorefrontShell({ children }: { children: ReactNode }) {
   return (
+    <CartProvider>
     <div className="ls">
       <a className="ls-skip" href="#content">
         Skip to content
@@ -35,15 +37,18 @@ export function StorefrontShell({ children }: { children: ReactNode }) {
             <span className="ls-brand-by">Presented by {PRESENTED_BY}</span>
           </span>
         </Link>
-        <nav className="ls-nav" aria-label="House">
-          <StoreNav links={NAV} />
-        </nav>
-        <details className="ls-menu">
-          <summary>Menu</summary>
-          <nav aria-label="House">
+        <div className="ls-tools">
+          <CartLink />
+          <nav className="ls-nav" aria-label="House">
             <StoreNav links={NAV} />
           </nav>
-        </details>
+          <details className="ls-menu">
+            <summary>Menu</summary>
+            <nav aria-label="House">
+              <StoreNav links={NAV} />
+            </nav>
+          </details>
+        </div>
       </header>
       <main id="content" className="ls-main">
         {children}
@@ -56,7 +61,7 @@ export function StorefrontShell({ children }: { children: ReactNode }) {
                 {link.label}
               </Link>
             ))}
-            <Link href="/nazarick/contact">Write to the house</Link>
+            <Link href="/nazzarick/authors/apply">Book a strategy call</Link>
           </nav>
           <p>
             {HOUSE_NAME} is a book-author marketing house, presented by {PRESENTED_BY}. Reviews are never bought.
@@ -65,5 +70,6 @@ export function StorefrontShell({ children }: { children: ReactNode }) {
         </div>
       </footer>
     </div>
+    </CartProvider>
   );
 }

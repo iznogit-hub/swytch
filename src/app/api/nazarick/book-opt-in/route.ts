@@ -43,13 +43,13 @@ export async function POST(request: Request) {
   const fields = await readFields(request);
 
   if (fields.company) {
-    if (asForm) return NextResponse.redirect(new URL("/nazarick?received=1#opt-in", request.url), 303);
+    if (asForm) return NextResponse.redirect(new URL("/nazzarick?received=1#opt-in", request.url), 303);
     return NextResponse.json({ ok: true, status: "stub" });
   }
 
   const parsed = parseBookOptIn(fields);
   if (!parsed.ok) {
-    if (asForm) return NextResponse.redirect(new URL("/nazarick?error=1#opt-in", request.url), 303);
+    if (asForm) return NextResponse.redirect(new URL("/nazzarick?error=1#opt-in", request.url), 303);
     return NextResponse.json({ error: "Check the name and email." }, { status: 400 });
   }
 
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
   void parsed.value;
   const ready = Boolean(apiKey && groupId);
 
-  if (asForm) return NextResponse.redirect(new URL("/nazarick?received=1#opt-in", request.url), 303);
+  if (asForm) return NextResponse.redirect(new URL("/nazzarick?received=1#opt-in", request.url), 303);
   return NextResponse.json({
     ok: true,
     status: "stub",

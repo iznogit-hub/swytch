@@ -4,7 +4,24 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { SWYTCHSidebar } from "@/components/swytch/sidebar";
 
-const PUBLIC = [/^\/$/, /^\/services(?:\/|$)/, /^\/tiers(?:\/|$)/, /^\/modules(?:\/|$)/, /^\/catalog(?:\/|$)/, /^\/nazarick(?:\/|$)/];
+const PUBLIC = [
+  /^\/$/,
+  /^\/services(?:\/|$)/,
+  /^\/tiers(?:\/|$)/,
+  /^\/modules(?:\/|$)/,
+  /^\/catalog(?:\/|$)/,
+  /^\/nazarick(?:\/|$)/,
+  /^\/nazzarick(?:\/|$)/,
+  /^\/privacy(?:\/|$)/,
+  /^\/terms(?:\/|$)/,
+  /^\/data-deletion(?:\/|$)/,
+  /^\/auth(?:\/|$)/,
+  /^\/books(?:\/|$)/,
+  /^\/cart(?:\/|$)/,
+  /^\/checkout(?:\/|$)/,
+  /^\/account(?:\/|$)/,
+  /^\/sign-in(?:\/|$)/,
+];
 
 export function AppFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname() || "/";

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { getToken } from 'next-auth/jwt';
 import { Ratelimit } from '@upstash/ratelimit';
 import { Redis } from '@upstash/redis';
 
@@ -46,6 +47,26 @@ export async function proxy(request: NextRequest) {
     }
   }
 
+  if (isPrivateDesk(pathname) && !operatorPresent(request)) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/auth/login';
+    url.search = '';
+    url.searchParams.set('next', pathname);
+    return NextResponse.redirect(url);
+  }
+
+  if (isShopGuarded(pathname) && shopDeskOpen()) {
+    const present = await shopSessionPresent(request);
+    if (!present) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/sign-in';
+      url.search = '';
+      url.searchParams.set('callbackUrl', `${pathname}${request.nextUrl.search}`);
+      return NextResponse.redirect(url);
+    }
+    return NextResponse.next();
+  }
+
   const response = handleProxyLogic(request);
 
   // Apply rate limit headers if present
@@ -56,6 +77,52 @@ export async function proxy(request: NextRequest) {
   }
 
   return response;
+}
+
+function isShopGuarded(pathname: string) {
+  return pathname === '/account' || pathname.startsWith('/account/') || pathname === '/checkout' || pathname.startsWith('/checkout/');
+}
+
+function shopDeskOpen() {
+  if (!process.env.AUTH_SECRET) return false;
+  const paypal = Boolean(process.env.PAYPAL_CLIENT_ID && process.env.PAYPAL_CLIENT_SECRET);
+  const cashfree = Boolean(process.env.CASHFREE_APP_ID && process.env.CASHFREE_SECRET_KEY);
+  return paypal || cashfree;
+}
+
+const PRIVATE_DESK = [
+  /^\/dashboard(?:\/|$)/,
+  /^\/analytics(?:\/|$)/,
+  /^\/explorer(?:\/|$)/,
+  /^\/master-check(?:\/|$)/,
+  /^\/data-os(?:\/|$)/,
+  /^\/data-collection(?:\/|$)/,
+  /^\/leads(?:\/|$)/,
+  /^\/telemetry(?:\/|$)/,
+  /^\/telegram(?:\/|$)/,
+];
+
+function isPrivateDesk(pathname: string) {
+  return PRIVATE_DESK.some((pattern) => pattern.test(pathname));
+}
+
+function operatorPresent(request: NextRequest) {
+  return Boolean(request.cookies.get('swytch_role')?.value || request.headers.get('x-swytch-role'));
+}
+
+async function shopSessionPresent(request: NextRequest) {
+  const secret = process.env.AUTH_SECRET;
+  if (!secret) return false;
+  try {
+    const token = await getToken({
+      req: request,
+      secret,
+      secureCookie: request.nextUrl.protocol === 'https:',
+    });
+    return Boolean(token?.email);
+  } catch {
+    return false;
+  }
 }
 
 function handleProxyLogic(request: NextRequest) {

@@ -2,17 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CoverPlate } from "@/components/storefront/art";
 import { Frame, Rule } from "@/components/storefront/shell";
-import {
-  CATALOG,
-  COMING_SOON,
-  FLAGSHIP,
-  GUARDIANS,
-  HOUSE_NAME,
-  MODULES,
-  PRESENTED_BY,
-  SERVICES,
-  TIERS,
-} from "@/config/storefront";
+import { SHELF, priceLabel } from "@/config/bookstore";
+import { OfferButton } from "@/components/storefront/offer-button";
+import { COMING_SOON, FLAGSHIP, GUARDIANS, HOUSE_NAME, PIPELINE_LINE, PRESENTED_BY, SERVICES, TIERS } from "@/config/storefront";
+import { checkoutOpen } from "@/lib/shop/ready";
 
 export const metadata: Metadata = {
   title: { absolute: "loyalties.space — a house for a book's launch" },
@@ -21,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function HousePage() {
+  const pay = checkoutOpen();
   return (
     <>
       <section className="ls-wrap ls-hero">
@@ -35,7 +29,7 @@ export default function HousePage() {
             <Link className="ls-btn" href="/tiers">
               View the tiers
             </Link>
-            <Link className="ls-btn ls-btn-ghost" href="/nazarick">
+            <Link className="ls-btn ls-btn-ghost" href="/nazzarick">
               Read the free book
             </Link>
           </div>
@@ -58,12 +52,11 @@ export default function HousePage() {
         <header>
           <p className="ls-kicker">The pipeline</p>
           <h2 id="services-title">What the house is built to keep.</h2>
-          <p>Six rooms. Each one is a part of an author&apos;s launch. Rooms marked coming soon are not yet taking work.</p>
+          <p>{PIPELINE_LINE} The guardians keep the pipeline. You approve the voice.</p>
         </header>
         <div className="ls-grid ls-grid-2">
-          {SERVICES.map((service) => (
+          {SERVICES.slice(0, 6).map((service) => (
             <Frame key={service.key} className="ls-card">
-              <p className="ls-mark">Coming soon</p>
               <h3>{service.name}</h3>
               <p>{service.summary}</p>
             </Frame>
@@ -99,18 +92,19 @@ export default function HousePage() {
       <section className="ls-wrap ls-section" aria-labelledby="tiers-title">
         <header>
           <p className="ls-kicker">Tiers</p>
-          <h2 id="tiers-title">Three seats. Prices not yet published.</h2>
-          <p>The names of the seats are set. The amounts are placeholders until the house confirms them.</p>
+          <h2 id="tiers-title">Three seats. Each one includes a free author website.</h2>
+          <p>United States pays in dollars. India pays the listed rupee price.</p>
         </header>
         <div className="ls-grid ls-grid-3">
           {TIERS.map((tier) => (
             <Frame key={tier.id}>
-              <p className="ls-mark ls-mark-placeholder">Placeholder</p>
+              {tier.popular ? <p className="ls-mark">Most popular</p> : null}
               <h3>{tier.name}</h3>
               <p className="ls-price">
-                ${tier.price} <span>{tier.cadence}</span>
+                ${tier.priceUsd.toLocaleString("en-US")} <span>{tier.cadence}</span>
               </p>
               <p>{tier.summary}</p>
+              <OfferButton slug={tier.slug} label="Add this seat" checkoutOpen={pay} />
             </Frame>
           ))}
         </div>
@@ -128,18 +122,21 @@ export default function HousePage() {
         <header>
           <p className="ls-kicker">Catalog</p>
           <h2 id="catalog-title">Books across the genres the house keeps.</h2>
-          <p>Covers and blurbs below, aside from the free book, are waiting on their authors.</p>
+          <p>Nazarick is free. The other titles carry a seed price until the author files a final one.</p>
         </header>
         <div className="ls-grid ls-grid-3">
-          {CATALOG.slice(0, 6).map((book) => (
+          {SHELF.slice(0, 6).map((book) => (
             <Frame key={book.slug} className="ls-book">
               <div className="ls-mini" data-wash={book.wash}>
                 <CoverPlate />
-                <span>{book.href ? "Free to open" : "Cover to come"}</span>
+                <span>{book.forSale ? "Cover to come" : "Free to open"}</span>
               </div>
               <p className="ls-office">{book.genre}</p>
-              <h3>{book.href ? <Link href={book.href}>{book.title}</Link> : book.title}</h3>
+              <h3>
+                <Link href={`/books/${book.slug}`}>{book.title}</Link>
+              </h3>
               <p>{book.author}</p>
+              <p>{priceLabel(book)}</p>
             </Frame>
           ))}
         </div>
@@ -173,11 +170,11 @@ export default function HousePage() {
           <h2>{FLAGSHIP.title}</h2>
           <p className="ls-lede">{FLAGSHIP.summary}</p>
           <div className="ls-actions">
-            <Link className="ls-btn" href="/nazarick">
-              Enter Nazarick
+            <Link className="ls-btn" href="/nazzarick">
+              Enter Nazzarick
             </Link>
             <Link className="ls-btn ls-btn-ghost" href="/modules">
-              {MODULES.length} modules, by request
+              À la carte modules
             </Link>
           </div>
         </Frame>
