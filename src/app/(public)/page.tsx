@@ -4,13 +4,13 @@ import { CoverPlate } from "@/components/storefront/art";
 import { Frame, Rule } from "@/components/storefront/shell";
 import { SHELF, priceLabel } from "@/config/bookstore";
 import { OfferButton } from "@/components/storefront/offer-button";
-import { BOOK_HREF, BRAND_NAME, COMING_SOON, FLAGSHIP, GUARDIANS, HOUSE_NAME, PIPELINE_LINE, PRESENTED_BY, SERVICES, TIERS } from "@/config/storefront";
+import { BOOK_HREF, BRAND_NAME, COMING_SOON, FLAGSHIP, GUARDIANS, HOUSE_LINE, HOUSE_NAME, PIPELINE_LINE, SERVICES, TIERS } from "@/config/storefront";
 import { checkoutOpen } from "@/lib/shop/ready";
 
 export const metadata: Metadata = {
   title: { absolute: "loyalties.space — a house for a book's launch" },
   description:
-    "Presented by Swytch. MailerLite funnels, BookFunnel, Kindle, Telegram, ARC teams, and launch campaigns for authors.",
+    "loyalties.space is the marketing agency for book authors. MailerLite funnels, BookFunnel, Kindle, Telegram, ARC teams, and launch campaigns.",
 };
 
 export default function HousePage() {
@@ -19,7 +19,7 @@ export default function HousePage() {
     <>
       <section className="ls-wrap ls-hero">
         <div>
-          <p className="ls-kicker">Presented by {PRESENTED_BY}</p>
+          <p className="ls-kicker">{HOUSE_LINE}</p>
           <h1>A house for the whole of a book&apos;s launch.</h1>
           <p className="ls-lede">
             {HOUSE_NAME} keeps the long work between a finished manuscript and a reader who stays: the letters, the

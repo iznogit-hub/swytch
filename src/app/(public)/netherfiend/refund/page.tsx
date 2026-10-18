@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { absoluteUrl, LEGAL_PLACEHOLDERS } from "@/lib/nazarick/site";
+import { absoluteUrl, BRAND_LINE, LEGAL_PLACEHOLDERS } from "@/lib/nazarick/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Refund draft · Swytch presents Netherfiend" },
+  title: { absolute: `Refund draft · ${BRAND_LINE}` },
   alternates: { canonical: absoluteUrl("/netherfiend/refund") },
 };
 

@@ -34,7 +34,7 @@ export function NazarickShell({ children, telegramHref }: { children: ReactNode;
       <header className="nz-top">
         <Link href="/netherfiend" className="nz-brand">
           <strong>{PRODUCT_NAME}</strong>
-          <span>{PARENT_NAME} presents</span>
+          <span>presented by {PARENT_NAME}</span>
         </Link>
         <details className="nz-menu">
           <summary aria-label="Open menu">Menu</summary>

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BRAND_LINE } from "@/lib/nazarick/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Sent · Swytch presents Netherfiend" },
+  title: { absolute: `Sent · ${BRAND_LINE}` },
   robots: { index: false, follow: false },
 };
 

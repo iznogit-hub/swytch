@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { PortalView } from "@/components/nazarick/portal";
+import { BRAND_LINE } from "@/lib/nazarick/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Portal · Swytch presents Netherfiend" },
+  title: { absolute: `Portal · ${BRAND_LINE}` },
   robots: { index: false, follow: false },
 };
 

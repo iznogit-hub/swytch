@@ -6,8 +6,8 @@ import {
   BOOK_HREF,
   BRAND_NAME,
   FLAGSHIP,
+  HOUSE_LINE,
   HOUSE_NAME,
-  PRESENTED_BY,
   SHINING_TAROT_NAME,
   SHINING_TAROT_URL,
 } from "@/config/storefront";
@@ -206,7 +206,7 @@ export default async function NetherfiendBookPage({ searchParams }: { searchPara
           <p className="ls-kicker">For authors</p>
           <h2 id="house-title">If you keep a book of your own.</h2>
           <p className="ls-lede">
-            {HOUSE_NAME}, presented by {PRESENTED_BY}, tends the pipeline around a launch: MailerLite letters, BookFunnel
+            {HOUSE_NAME}, {HOUSE_LINE}, tends the pipeline around a launch: MailerLite letters, BookFunnel
             delivery, Kindle, a Telegram hall, ARC teams, and the campaign itself.
           </p>
         </header>

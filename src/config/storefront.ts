@@ -5,11 +5,12 @@
  */
 
 export const HOUSE_NAME = "loyalties.space";
-export const PRESENTED_BY = "Swytch";
+export const HOUSE_LINE = "the marketing agency for book authors";
 
 /** Free book and the tomb. Change the spelling here only. */
 export const BRAND_NAME = "Netherfiend";
 export const BOOK_HREF = "/netherfiend";
+export const BRAND_LINE = `${HOUSE_NAME} presents ${BRAND_NAME}`;
 
 export const MASCOT_SOVEREIGN_NAME = "Ossiran";
 export const MASCOT_SERVANT_NAME = "Velisande";

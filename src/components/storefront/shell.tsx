@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { BOOK_HREF, HOUSE_NAME, NAV, PRESENTED_BY } from "@/config/storefront";
+import { BOOK_HREF, BRAND_NAME, HOUSE_LINE, HOUSE_NAME, NAV } from "@/config/storefront";
 import { HouseMark } from "./art";
 import { CartLink, CartProvider } from "./cart";
 import { StoreNav } from "./nav";
@@ -34,7 +34,7 @@ export function StorefrontShell({ children }: { children: ReactNode }) {
           <HouseMark />
           <span className="ls-brand-lockup">
             <strong>{HOUSE_NAME}</strong>
-            <span className="ls-brand-by">Presented by {PRESENTED_BY}</span>
+            <span className="ls-brand-by">presents {BRAND_NAME}</span>
           </span>
         </Link>
         <div className="ls-tools">
@@ -64,7 +64,7 @@ export function StorefrontShell({ children }: { children: ReactNode }) {
             <Link href={`${BOOK_HREF}/authors/apply`}>Book a strategy call</Link>
           </nav>
           <p>
-            {HOUSE_NAME} is a book-author marketing house, presented by {PRESENTED_BY}. Reviews are never bought.
+            {HOUSE_NAME} is {HOUSE_LINE}. Reviews are never bought.
             Lists are never rented.
           </p>
         </div>

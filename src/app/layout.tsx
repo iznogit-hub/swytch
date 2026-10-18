@@ -15,14 +15,14 @@ export const metadata: Metadata = {
     default: "loyalties.space",
     template: "%s · loyalties.space"
   },
-  description: "loyalties.space is a book-author marketing house, presented by Swytch.",
+  description: "loyalties.space is the marketing agency for book authors.",
   keywords: ["loyalties.space", "book marketing", "author launch", "MailerLite", "BookFunnel"],
-  authors: [{ name: "Swytch" }],
-  creator: "Swytch",
+  authors: [{ name: "loyalties.space" }],
+  creator: "loyalties.space",
   metadataBase: new URL("https://loyalties.space"),
   openGraph: {
     title: "loyalties.space",
-    description: "A book-author marketing house, presented by Swytch.",
+    description: "The marketing agency for book authors.",
     url: "/",
     siteName: "loyalties.space",
     locale: "en_US",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "loyalties.space",
-    description: "A book-author marketing house, presented by Swytch.",
+    description: "The marketing agency for book authors.",
     creator: "@loyaltiesspace",
   },
   icons: {

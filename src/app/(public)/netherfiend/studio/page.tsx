@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { StudioBench } from "@/components/nazarick/studio";
-import { absoluteUrl } from "@/lib/nazarick/site";
+import { absoluteUrl, BRAND_LINE } from "@/lib/nazarick/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Studios · Swytch presents Netherfiend" },
+  title: { absolute: `Studios · ${BRAND_LINE}` },
   description: "Book presets for the studios that are already running.",
   alternates: { canonical: absoluteUrl("/netherfiend/studio") },
   robots: { index: true, follow: true },
