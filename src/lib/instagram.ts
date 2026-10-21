@@ -10,8 +10,8 @@ if (process.env.NODE_ENV === 'production' && !isBuildPhase && !isBrowser) {
   if (!resolvedClientSecret) throw new Error('CRITICAL: META_APP_SECRET / META_CLIENT_SECRET is missing in production.');
 }
 
-const CLIENT_ID = resolvedClientId || "861417216100392";
-const CLIENT_SECRET = resolvedClientSecret || "0a2ecc05f90d7a16802d9e6a202dde90";
+const CLIENT_ID = resolvedClientId || "";
+const CLIENT_SECRET = resolvedClientSecret || "";
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://loyalties.space";
 const REDIRECT_URI = `${APP_URL}/api/auth/instagram/callback`;
 

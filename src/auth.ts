@@ -1,20 +1,11 @@
 import NextAuth from "next-auth";
-import Google from "next-auth/providers/google";
 import Resend from "next-auth/providers/resend";
 import type { Provider } from "next-auth/providers";
 import { shopAdapter } from "@/lib/shop/auth-adapter";
 
 const providers: Provider[] = [];
 
-if (process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET) {
-  providers.push(
-    Google({
-      clientId: process.env.AUTH_GOOGLE_ID,
-      clientSecret: process.env.AUTH_GOOGLE_SECRET,
-    }),
-  );
-}
-
+// Magic links via Resend (free tier). Authors do not need a GitHub account, and Google is not used.
 if (process.env.TRANSACTIONAL_EMAIL_API_KEY && process.env.TRANSACTIONAL_FROM) {
   providers.push(
     Resend({

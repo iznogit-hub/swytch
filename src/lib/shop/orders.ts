@@ -3,7 +3,7 @@ import type { ShopCurrency } from "@/lib/shop/money";
 
 export async function markOrderPaid(input: {
   orderId: string;
-  provider: "cashfree" | "paypal";
+  provider: "cashfree" | "paypal" | "razorpay";
   currency: ShopCurrency;
   amountMinor: number;
   providerPaymentId?: string | null;

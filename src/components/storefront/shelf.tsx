@@ -44,6 +44,7 @@ export function Shelf({ kicker, title, lede }: { kicker: string; title: string; 
           </div>
         </div>
       ))}
+      <p className="ls-notice">These covers and blurbs are placeholders. A title marked “Cover to come” or “Author to be named” is not a finished listing.</p>
       <p className="ls-note">{BOOK_PRICE_NOTICE}</p>
     </section>
   );

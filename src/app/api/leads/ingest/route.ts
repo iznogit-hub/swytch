@@ -17,8 +17,8 @@ const ingestSchema = z.object({
 export async function POST(req: Request) {
   try {
     const authHeader = req.headers.get('authorization');
-    const secret = process.env.SWYTCH_INGEST_SECRET || process.env.CRON_SECRET || 'swytch_cron_secret_dev';
-    if (authHeader !== `Bearer ${secret}`) {
+    const secret = (process.env.SWYTCH_INGEST_SECRET || process.env.CRON_SECRET || "").trim();
+    if (!secret || authHeader !== `Bearer ${secret}`) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 

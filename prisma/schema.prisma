@@ -538,6 +538,7 @@ model NzAuthor {
   books           NzBook[]
   submissions     NzSubmission[]
   orders          NzOrder[]
+  subscriptions   AuthorSubscription[]
 }
 
 model NzBook {
@@ -880,6 +881,8 @@ model ShopReader {
   updatedAt     DateTime          @updatedAt
   accounts      ShopAuthAccount[]
   orders        ShopOrder[]
+  progress      ReadingProgress[]
+  subscriptions AuthorSubscription[]
 }
 
 model ShopAuthAccount {
@@ -936,4 +939,90 @@ model ShopOrderItem {
   title     String
   quantity  Int
   unitMinor Int
+}
+
+// Founding launch. Additive. `prisma db push` creates these when DATABASE_URL is set.
+// The same DDL is in prisma/sql/20261021_founding_library.sql.
+
+model LibraryBook {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  title        String
+  authorName   String
+  source       String
+  gutenbergId  Int?     @unique
+  language     String   @default("en")
+  summary      String?  @db.Text
+  body         String?  @db.Text
+  licenseNote  String?
+  status       String   @default("available")
+  tagline      String?
+  publicDomain Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ReadingProgress {
+  id        String     @id @default(cuid())
+  readerId  String
+  reader    ShopReader @relation(fields: [readerId], references: [id], onDelete: Cascade)
+  bookSlug  String
+  position  Float      @default(0)
+  updatedAt DateTime   @updatedAt
+
+  @@unique([readerId, bookSlug])
+}
+
+model AuthorSubscription {
+  id              String      @id @default(cuid())
+  email           String
+  tier            String
+  status          String      @default("pending")
+  provider        String      @default("razorpay")
+  currency        String
+  amountMinor     Int
+  providerRef     String?
+  websiteIncluded Boolean     @default(true)
+  domainIncluded  Boolean     @default(true)
+  authorId        String?
+  author          NzAuthor?   @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  readerId        String?
+  reader          ShopReader? @relation(fields: [readerId], references: [id], onDelete: SetNull)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([email, status])
+}
+
+model FoundingSeat {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  tier      String
+  status    String   @default("paid")
+  source    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HalloweenOptIn {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  tierInterest String?
+  status       String   @default("held")
+  createdAt    DateTime @default(now())
+}
+
+model ReaderClaim {
+  id               String   @id @default(cuid())
+  email            String
+  name             String
+  bookSlug         String
+  newsletterOptIn  Boolean  @default(false)
+  bookStatus       String   @default("held")
+  newsletterStatus String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@unique([email, bookSlug])
 }

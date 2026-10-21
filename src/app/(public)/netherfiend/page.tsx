@@ -8,18 +8,17 @@ import {
   FLAGSHIP,
   HOUSE_LINE,
   HOUSE_NAME,
-  SHINING_TAROT_NAME,
-  SHINING_TAROT_URL,
 } from "@/config/storefront";
+import { absoluteUrl } from "@/lib/nazarick/site";
 
 export const metadata: Metadata = {
   title: { absolute: `${BRAND_NAME}, a free book by Izno · loyalties.space` },
   description: `${BRAND_NAME} by Izno. ${FLAGSHIP.subtitle}. ${FLAGSHIP.logline}`,
-  alternates: { canonical: `https://loyalties.space${BOOK_HREF}` },
+  alternates: { canonical: absoluteUrl(BOOK_HREF) },
   openGraph: {
     title: `${BRAND_NAME} by Izno`,
     description: FLAGSHIP.logline,
-    url: `https://loyalties.space${BOOK_HREF}`,
+    url: absoluteUrl(BOOK_HREF),
     siteName: "loyalties.space",
     type: "website",
   },
@@ -69,8 +68,8 @@ export default async function NetherfiendBookPage({ searchParams }: { searchPara
             <a className="ls-btn" href="#opt-in">
               Request the free reader edition
             </a>
-            <Link className="ls-btn ls-btn-ghost" href="/services">
-              The house&apos;s services
+            <Link className="ls-btn ls-btn-ghost" href="/read/netherfiend">
+              Open the library read
             </Link>
           </div>
         </div>
@@ -182,22 +181,6 @@ export default async function NetherfiendBookPage({ searchParams }: { searchPara
               <p>Submitting does not yet save your address. The mailing desk is still being sealed.</p>
             </form>
           )}
-        </Frame>
-      </section>
-
-      <section className="ls-wrap ls-section" aria-labelledby="tarot-title">
-        <Frame>
-          <p className="ls-kicker">A courtesy</p>
-          <h2 id="tarot-title">The cards have another hall.</h2>
-          <p className="ls-lede">
-            {BRAND_NAME} is a tarot-world. {SHINING_TAROT_NAME} is a separate house for readings, not a chapter of this
-            book. The passage is held here until the house confirms the public address.
-          </p>
-          <div className="ls-actions">
-            <a className="ls-btn ls-btn-ghost" href={SHINING_TAROT_URL}>
-              Visit {SHINING_TAROT_NAME}
-            </a>
-          </div>
         </Frame>
       </section>
 

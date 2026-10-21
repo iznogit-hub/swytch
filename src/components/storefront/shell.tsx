@@ -1,28 +1,17 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { BOOK_HREF, BRAND_NAME, HOUSE_LINE, HOUSE_NAME, NAV } from "@/config/storefront";
+import { navLabel, t, type Locale } from "@/lib/i18n";
 import { HouseMark } from "./art";
 import { CartLink, CartProvider } from "./cart";
+import { Frame, Rule } from "./frame";
+import { LanguageSwitcher } from "./language-switcher";
 import { StoreNav } from "./nav";
 
-export function Frame({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={`ls-frame ${className}`}>
-      <span className="ls-paint" aria-hidden="true" />
-      <span className="ls-corner nw" aria-hidden="true" />
-      <span className="ls-corner ne" aria-hidden="true" />
-      <span className="ls-corner sw" aria-hidden="true" />
-      <span className="ls-corner se" aria-hidden="true" />
-      {children}
-    </div>
-  );
-}
+export { Frame, Rule };
 
-export function Rule() {
-  return <div className="ls-rule" aria-hidden="true" />;
-}
-
-export function StorefrontShell({ children }: { children: ReactNode }) {
+export function StorefrontShell({ children, locale = "en" }: { children: ReactNode; locale?: Locale }) {
+  const links = NAV.map((link) => ({ href: link.href, label: navLabel(locale, link.href, link.label) }));
   return (
     <CartProvider>
     <div className="ls">
@@ -38,14 +27,15 @@ export function StorefrontShell({ children }: { children: ReactNode }) {
           </span>
         </Link>
         <div className="ls-tools">
+          <LanguageSwitcher locale={locale} />
           <CartLink />
           <nav className="ls-nav" aria-label="House">
-            <StoreNav links={NAV} />
+            <StoreNav links={links} />
           </nav>
           <details className="ls-menu">
-            <summary>Menu</summary>
+            <summary>{t(locale, "nav.menu")}</summary>
             <nav aria-label="House">
-              <StoreNav links={NAV} />
+              <StoreNav links={links} />
             </nav>
           </details>
         </div>
@@ -56,12 +46,15 @@ export function StorefrontShell({ children }: { children: ReactNode }) {
       <footer className="ls-foot">
         <div className="ls-wrap">
           <nav aria-label="House footer">
-            {NAV.map((link) => (
+            {links.map((link) => (
               <Link key={link.href} href={link.href}>
                 {link.label}
               </Link>
             ))}
             <Link href={`${BOOK_HREF}/authors/apply`}>Book a strategy call</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/data-deletion">Data deletion</Link>
           </nav>
           <p>
             {HOUSE_NAME} is {HOUSE_LINE}. Reviews are never bought.

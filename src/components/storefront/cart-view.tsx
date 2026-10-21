@@ -5,7 +5,7 @@ import { bookBySlug, priceLabel } from "@/config/bookstore";
 import { BRAND_NAME, offerBySlug } from "@/config/storefront";
 import { formatMinor } from "@/lib/shop/money";
 import { useCart } from "@/components/storefront/cart";
-import { Frame } from "@/components/storefront/shell";
+import { Frame } from "@/components/storefront/frame";
 import { quoteCart } from "@/lib/shop/quote";
 
 export function CartView() {

@@ -1,14 +1,13 @@
 /**
- * SWYTCH OS - Meta Graph API v23.0 Master Client (55 Features)
- * App ID: 861417216100392
- * Complete coverage across Instagram, Facebook, Messenger, Threads, and WhatsApp.
+ * Meta Graph API client. The app id and secret come from the environment.
+ * A missing value is empty. This file does not keep a fallback credential.
  */
 
 import { checkRateLimit, canSendAutoDM, recordDMSent, isSpamComment } from './legal-guard';
 
 const isBrowser = typeof window !== 'undefined';
 const isBuildPhase = process.env.NEXT_PHASE === 'phase-production-build' || process.env.npm_lifecycle_event === 'build';
-const envAppId = process.env.NEXT_PUBLIC_META_CLIENT_ID || process.env.META_APP_ID || '861417216100392';
+const envAppId = process.env.NEXT_PUBLIC_META_CLIENT_ID || process.env.META_APP_ID || '';
 if (process.env.NODE_ENV === 'production' && !envAppId && !isBuildPhase && !isBrowser) {
   throw new Error('CRITICAL: META_APP_ID environment variable is missing in production.');
 }
@@ -97,7 +96,7 @@ export class MetaGraphClient {
     if (process.env.NODE_ENV === 'production' && !secret && !isBuildPhase && !isBrowser) {
       throw new Error('CRITICAL: META_APP_SECRET environment variable is missing in production.');
     }
-    this.appSecret = secret || '0a2ecc05f90d7a16802d9e6a202dde90';
+    this.appSecret = secret || '';
   }
 
   public getAppId(): string {

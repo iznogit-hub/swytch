@@ -3,6 +3,21 @@ import { fetchCashfreeOrder } from "@/lib/shop/cashfree";
 import { markOrderPaid } from "@/lib/shop/orders";
 import { capturePaypalOrder, readPaypalAmount } from "@/lib/shop/paypal";
 
+/** Shows a return for any provider. Does not call Cashfree or PayPal, and does not mark an order paid. */
+export async function readOrderReturn(orderId: string, email: string) {
+  if (!/^[A-Za-z0-9_-]{8,64}$/.test(orderId)) return { state: "missing" as const };
+  try {
+    const db = nazarickDb();
+    const order = await db.shopOrder.findUnique({ where: { id: orderId }, include: { items: true } });
+    if (!order || order.email !== email) return { state: "missing" as const };
+    if (order.status === "paid") return { state: "paid" as const, order };
+    if (order.status === "failed" || order.status === "cancelled") return { state: "failed" as const, order };
+    return { state: "pending" as const, order };
+  } catch {
+    return { state: "unavailable" as const };
+  }
+}
+
 export async function confirmCashfreeReturn(orderId: string, email: string) {
   if (!/^[A-Za-z0-9_-]{8,64}$/.test(orderId)) return { state: "missing" as const };
   const db = nazarickDb();

@@ -839,8 +839,239 @@
   .ls-hero::before,
   .ls-hero::after,
   .ls-float,
-  .ls-flame {
+  .ls-flame,
+  .ls-rise,
+  .ls-tier-popular::before,
+  .ls-vigil-flame {
     animation: none;
+  }
+}
+
+.ls-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ls-lang {
+  display: flex;
+  gap: 4px;
+}
+
+.ls-lang button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  letter-spacing: 0.08em;
+}
+
+.ls-lang button[aria-pressed="true"] {
+  background: var(--gold);
+  color: #1a100c;
+}
+
+.ls-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 48px;
+  color: var(--bone);
+}
+
+.ls-check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.2rem;
+  min-height: 0;
+}
+
+.ls-rise {
+  animation: ls-rise 0.7s ease both;
+}
+
+.ls-tier-stair {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.ls-tier {
+  position: relative;
+  overflow: hidden;
+}
+
+.ls-tier-seal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.ls-tier-crest {
+  width: 52px;
+  height: 52px;
+}
+
+.ls-tier-seal span {
+  font-family: var(--nz-display), Palatino, serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+}
+
+.ls-tier-popular {
+  background:
+    radial-gradient(420px 180px at 100% 0%, rgba(231, 211, 161, 0.16), transparent 60%),
+    rgba(20, 14, 20, 0.2);
+}
+
+.ls-tier-popular::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, rgba(255, 241, 204, 0.28), transparent);
+  transform: skewX(-16deg);
+  pointer-events: none;
+  animation: ls-sweep 6.5s ease-in-out infinite;
+}
+
+.ls-vigil-stage,
+.ls-vigil-clock ol {
+  display: grid;
+  gap: 16px;
+}
+
+.ls-vigil-clock ol {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.ls-vigil-clock li {
+  min-height: 84px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background: #100910;
+  box-shadow: inset 0 -8px 0 -5px #8e1b2c, inset 4px 0 0 #e7d3a1;
+}
+
+.ls-vigil-clock strong {
+  font-family: var(--nz-display), Palatino, serif;
+  font-size: clamp(1.8rem, 8vw, 2.8rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.ls-vigil-clock span {
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+}
+
+.ls-vigil-flame {
+  display: block;
+  width: 18px;
+  height: 28px;
+  margin-top: 12px;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle at 50% 70%, #fff1cc, #e0b85a 40%, #8e1b2c 78%);
+  transform-origin: center bottom;
+  animation: ls-flicker 2.4s ease-in-out infinite;
+}
+
+.ls-reader-meta,
+.ls-reader-bar,
+.ls-reader-page {
+  display: grid;
+  gap: 12px;
+}
+
+.ls-reader-progress {
+  height: 8px;
+  background: rgba(231, 211, 161, 0.2);
+  border-radius: 0;
+}
+
+.ls-reader-progress-bar {
+  background: linear-gradient(90deg, #8e1b2c, #e7d3a1);
+}
+
+.ls-reader-scroll {
+  height: min(68dvh, 760px);
+  margin-top: 12px;
+  background:
+    linear-gradient(180deg, rgba(246, 239, 228, 0.04), transparent 24px),
+    #100910;
+  box-shadow: inset 8px 0 0 rgba(255, 241, 204, 0.45);
+}
+
+.ls-reader-page {
+  padding: 22px 18px 32px;
+  font-size: 1.12rem;
+  line-height: 1.75;
+}
+
+.ls-dropcap::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--nz-display), Palatino, serif;
+  font-size: 3.2rem;
+  line-height: 0.8;
+  color: var(--gold);
+}
+
+.ls-reader-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  margin-top: 12px;
+  padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+  background: rgba(7, 6, 10, 0.94);
+  box-shadow: 0 -8px 0 -6px #8e1b2c;
+}
+
+.ls-reader-bar select,
+.ls-reader-bar label {
+  display: grid;
+  gap: 6px;
+  color: var(--mute);
+}
+
+@keyframes ls-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 720px) {
+  .ls-vigil-clock ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ls-vigil-stage {
+    grid-template-columns: 1fr 0.8fr;
+    align-items: start;
+  }
+
+  .ls-tier-stair {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .ls-tier-popular {
+    transform: translateY(-12px);
   }
 }
 

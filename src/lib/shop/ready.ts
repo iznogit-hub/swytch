@@ -1,13 +1,9 @@
-export function paypalOpen(): boolean {
-  return Boolean(process.env.PAYPAL_CLIENT_ID && process.env.PAYPAL_CLIENT_SECRET);
-}
-
-export function cashfreeOpen(): boolean {
-  return Boolean(process.env.CASHFREE_APP_ID && process.env.CASHFREE_SECRET_KEY);
+export function razorpayOpen(): boolean {
+  return Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET);
 }
 
 export function checkoutOpen(): boolean {
-  return paypalOpen() || cashfreeOpen();
+  return razorpayOpen();
 }
 
 export function authOpen(): boolean {

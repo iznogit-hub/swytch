@@ -116,6 +116,37 @@ export async function addFoundingAuthorSubscriber(
   return { ok: first.ok, status: first.status };
 }
 
+/** Double opt-in. Status stays unconfirmed so MailerLite sends the confirmation letter. The group must have double opt-in on. */
+export async function addUnconfirmedSubscriber(input: {
+  email: string;
+  name: string;
+  groupId: string | null | undefined;
+  fields?: Record<string, string>;
+}): Promise<{ ok: boolean; skipped?: string; status?: number }> {
+  const apiKey = process.env.MAILERLITE_API_KEY;
+  if (!apiKey) return { ok: false, skipped: "MAILERLITE_API_KEY is not set" };
+  if (!input.groupId) return { ok: false, skipped: "MailerLite group id is not set" };
+  const fields: Record<string, string> = { name: input.name.slice(0, 200) };
+  for (const [key, value] of Object.entries(input.fields ?? {})) {
+    if (value) fields[key] = value.slice(0, 200);
+  }
+  const response = await fetch("https://connect.mailerlite.com/api/subscribers", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      email: input.email.trim().toLowerCase(),
+      fields,
+      groups: [input.groupId],
+      status: "unconfirmed",
+    }),
+  });
+  return { ok: response.ok, status: response.status };
+}
+
 export async function createEmptyAutomationDraft(name: string): Promise<{ ok: boolean; skipped?: string }> {
   const apiKey = process.env.MAILERLITE_API_KEY;
   if (!apiKey) return { ok: false, skipped: "MAILERLITE_API_KEY is not set" };

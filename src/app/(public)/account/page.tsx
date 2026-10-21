@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { readerSession } from "@/auth";
 import { Frame } from "@/components/storefront/shell";
-import { nazarickDb } from "@/lib/nazarick/db";
+import { withDb } from "@/lib/db-ready";
 import { formatMinor, type ShopCurrency } from "@/lib/shop/money";
 import { signOutReader } from "@/lib/shop/sign-in-actions";
 
@@ -13,13 +13,16 @@ export const metadata: Metadata = { title: "Account", description: "Your loyalti
 
 export default async function AccountPage() {
   const session = await readerSession();
-  if (!session?.user?.email) redirect("/sign-in?callbackUrl=/account");
-  const orders = await nazarickDb().shopOrder.findMany({
-    where: { email: session.user.email },
-    include: { items: true },
-    orderBy: { createdAt: "desc" },
-    take: 50,
-  });
+  const email = session?.user?.email;
+  if (!email) redirect("/sign-in?callbackUrl=/account");
+  const ledger = await withDb((db) =>
+    db.shopOrder.findMany({
+      where: { email },
+      include: { items: true },
+      orderBy: { createdAt: "desc" },
+      take: 50,
+    }),
+  );
 
   return (
     <section className="ls-wrap ls-section">
@@ -28,7 +31,11 @@ export default async function AccountPage() {
         <h1>Your orders.</h1>
         <p className="ls-lede">{session.user.email}</p>
       </header>
-      {orders.length === 0 ? (
+      {!ledger.ok ? (
+        <Frame>
+          <p>The order book is not connected. This page will not invent a history.</p>
+        </Frame>
+      ) : ledger.value.length === 0 ? (
         <Frame>
           <p>No orders yet.</p>
           <Link className="ls-btn" href="/catalog">
@@ -38,7 +45,7 @@ export default async function AccountPage() {
       ) : (
         <Frame>
           <ul className="ls-cart-list">
-            {orders.map((order) => {
+            {ledger.value.map((order) => {
               const currency: ShopCurrency = order.currency === "USD" ? "USD" : "INR";
               return (
                 <li key={order.id} className="ls-cart-line">

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { verifyCronSecret } from '@/lib/cron-auth';
 import { Redis } from '@upstash/redis';
 import { PrismaClient } from '@prisma/client';
 
@@ -28,8 +29,7 @@ const intentLeadSchema = z.object({
 export async function GET(req: Request) {
   try {
     // 1. Security Check
-    const authHeader = req.headers.get('authorization');
-    if (authHeader !== `Bearer ${process.env.CRON_SECRET || 'swytch_cron_secret_dev'}`) {
+    if (!verifyCronSecret(req)) {
       return new NextResponse(JSON.stringify({ error: 'Unauthorized' }), {
         status: 401,
         headers: { 'Content-Type': 'application/json' },

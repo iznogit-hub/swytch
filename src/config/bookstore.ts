@@ -61,4 +61,4 @@ export function priceLabel(book: ShelfBook): string {
 }
 
 export const BOOK_PRICE_NOTICE =
-  "Seed prices, filed in the house config. India pays in rupees. Everywhere else pays in dollars. The server sets the amount.";
+  "Placeholder seed prices, filed in the house config until each author names a final price. Netherfiend is free. The other titles are not live offers. India pays in rupees. Everywhere else pays in dollars. The server sets the amount.";

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { ArcForm } from "@/components/nazarick/arc-form";
-import { nazarickDb } from "@/lib/nazarick/db";
+import { EmptyHall } from "@/components/storefront/empty-hall";
+import { withDb } from "@/lib/db-ready";
 import { absoluteUrl } from "@/lib/nazarick/site";
-import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }: { params: Promise<{ bookSlug: string }> }): Promise<Metadata> {
   const { bookSlug } = await params;
@@ -12,13 +12,23 @@ export async function generateMetadata({ params }: { params: Promise<{ bookSlug:
   };
 }
 
+export const dynamic = "force-dynamic";
+
 export default async function ArcPage({ params }: { params: Promise<{ bookSlug: string }> }) {
   const { bookSlug } = await params;
-  const book = await nazarickDb().nzBook.findUnique({
-    where: { slug: bookSlug },
-    include: { author: true, campaigns: true },
-  });
-  if (!book || book.campaigns.length === 0) notFound();
+  const found = await withDb((db) =>
+    db.nzBook.findUnique({
+      where: { slug: bookSlug },
+      include: { author: true, campaigns: true },
+    }),
+  );
+  if (!found.ok) {
+    return <EmptyHall kicker="ARC" title="The team book is closed." body="The ledger is not connected. No team is invented here." />;
+  }
+  const book = found.value;
+  if (!book || book.campaigns.length === 0) {
+    return <EmptyHall kicker="ARC" title="No advance team is open for this book." body="A review is not required, and none is invented on an empty page." />;
+  }
   return (
     <div className="mx-auto max-w-xl px-5 py-16">
       <h1 className="font-serif text-5xl">ARC · {book.title}</h1>

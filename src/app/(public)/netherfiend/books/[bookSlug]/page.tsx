@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import { nazarickDb } from "@/lib/nazarick/db";
+import { EmptyHall } from "@/components/storefront/empty-hall";
+import { withDb } from "@/lib/db-ready";
 import { absoluteUrl } from "@/lib/nazarick/site";
 import { withUtm } from "@/lib/nazarick/utm";
-import { notFound } from "next/navigation";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ bookSlug: string }> }): Promise<Metadata> {
   const { bookSlug } = await params;
-  const book = await nazarickDb().nzBook.findUnique({ where: { slug: bookSlug }, include: { author: true } });
+  const found = await withDb((db) => db.nzBook.findUnique({ where: { slug: bookSlug }, include: { author: true } }));
+  const book = found.ok ? found.value : null;
   return {
     title: { absolute: book ? `${book.title} · ${book.author.penName}` : "Book · Netherfiend" },
     description: book?.logline ?? undefined,
@@ -17,8 +20,14 @@ export async function generateMetadata({ params }: { params: Promise<{ bookSlug:
 
 export default async function BookPage({ params }: { params: Promise<{ bookSlug: string }> }) {
   const { bookSlug } = await params;
-  const book = await nazarickDb().nzBook.findUnique({ where: { slug: bookSlug }, include: { author: true } });
-  if (!book) notFound();
+  const found = await withDb((db) => db.nzBook.findUnique({ where: { slug: bookSlug }, include: { author: true } }));
+  if (!found.ok) {
+    return <EmptyHall kicker="Book" title="This page cannot be read." body="The ledger is not connected, so the book is not invented here." />;
+  }
+  const book = found.value;
+  if (!book) {
+    return <EmptyHall kicker="Book" title="This book is not filed." body="No record uses this slug. The library still holds the house titles and the public-domain shelf." />;
+  }
   const links = Array.isArray(book.existingLinks) ? (book.existingLinks as string[]) : [];
   const jsonLd = {
     "@context": "https://schema.org",
