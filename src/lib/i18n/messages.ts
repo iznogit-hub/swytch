@@ -1,0 +1,115 @@
+export const LOCALES = ["en", "es", "hi"] as const;
+export type Locale = (typeof LOCALES)[number];
+
+export function isLocale(value: string | undefined | null): value is Locale {
+  return LOCALES.includes(value as Locale);
+}
+
+const en = {
+  "nav.house": "House",
+  "nav.services": "Services",
+  "nav.tiers": "Tiers",
+  "nav.modules": "Modules",
+  "nav.catalog": "Catalog",
+  "nav.library": "Library",
+  "nav.halloween": "Halloween",
+  "nav.how": "How it works",
+  "nav.menu": "Menu",
+  "nav.lang": "Language",
+  "library.title": "The reading room",
+  "library.lede": "Free reader editions, books from this house, and public-domain works brought in from Gutendex.",
+  "library.magnets": "Reader magnets",
+  "library.originals": "From this house",
+  "library.public": "Public domain",
+  "library.search": "Search public-domain titles",
+  "library.searchButton": "Search the shelf",
+  "library.empty": "Nothing on this shelf matched. Only works Gutendex marks as public domain are shown.",
+  "library.offline": "The public-domain shelf could not be reached just now.",
+  "reader.progress": "Reading progress",
+  "reader.play": "Speak",
+  "reader.pause": "Pause",
+  "reader.stop": "Stop",
+  "reader.voice": "Voice",
+  "reader.language": "Narration language",
+  "reader.hallVoice": "Hall voice",
+  "reader.browser": "This desk speaks with the voice in your browser.",
+  "reader.save": "Progress is kept on this device until you are signed in and the ledger is open.",
+  "reader.saved": "Progress kept for your account.",
+  "reader.coming": "The manuscript is not on the shelf yet.",
+  "reader.source": "Source",
+} as const;
+
+const es: Record<keyof typeof en, string> = {
+  "nav.house": "Casa",
+  "nav.services": "Oficios",
+  "nav.tiers": "Asientos",
+  "nav.modules": "Módulos",
+  "nav.catalog": "Catálogo",
+  "nav.library": "Biblioteca",
+  "nav.halloween": "Halloween",
+  "nav.how": "Cómo funciona",
+  "nav.menu": "Menú",
+  "nav.lang": "Idioma",
+  "library.title": "La sala de lectura",
+  "library.lede": "Ediciones gratuitas, libros de esta casa y obras de dominio público traídas desde Gutendex.",
+  "library.magnets": "Imanes de lectura",
+  "library.originals": "De esta casa",
+  "library.public": "Dominio público",
+  "library.search": "Buscar títulos de dominio público",
+  "library.searchButton": "Buscar en el estante",
+  "library.empty": "Nada coincidió. Solo se muestran obras que Gutendex marca como dominio público.",
+  "library.offline": "El estante de dominio público no respondió ahora.",
+  "reader.progress": "Progreso de lectura",
+  "reader.play": "Leer en voz",
+  "reader.pause": "Pausa",
+  "reader.stop": "Detener",
+  "reader.voice": "Voz",
+  "reader.language": "Idioma de la narración",
+  "reader.hallVoice": "Voz de la sala",
+  "reader.browser": "Este escritorio habla con la voz de tu navegador.",
+  "reader.save": "El progreso queda en este aparato hasta que entres y el libro mayor esté abierto.",
+  "reader.saved": "Progreso guardado en tu cuenta.",
+  "reader.coming": "El manuscrito aún no está en el estante.",
+  "reader.source": "Fuente",
+};
+
+const hi: Record<keyof typeof en, string> = {
+  "nav.house": "घर",
+  "nav.services": "सेवाएँ",
+  "nav.tiers": "आसन",
+  "nav.modules": "मॉड्यूल",
+  "nav.catalog": "सूची",
+  "nav.library": "पुस्तकालय",
+  "nav.halloween": "हैलोवीन",
+  "nav.how": "क्रम",
+  "nav.menu": "मेनू",
+  "nav.lang": "भाषा",
+  "library.title": "पढ़ने का कक्ष",
+  "library.lede": "मुफ़्त पाठक संस्करण, इस घर की पुस्तकें, और Gutendex से सार्वजनिक डोमेन की रचनाएँ।",
+  "library.magnets": "पाठक चुंबक",
+  "library.originals": "इस घर से",
+  "library.public": "सार्वजनिक डोमेन",
+  "library.search": "सार्वजनिक डोमेन शीर्षक खोजें",
+  "library.searchButton": "शेल्फ खोजें",
+  "library.empty": "कोई मेल नहीं। केवल वे कृतियाँ दिखती हैं जिन्हें Gutendex सार्वजनिक डोमेन बताता है।",
+  "library.offline": "सार्वजनिक डोमेन की शेल्फ इस समय नहीं खुली।",
+  "reader.progress": "पढ़ने की प्रगति",
+  "reader.play": "सुनें",
+  "reader.pause": "रोकें",
+  "reader.stop": "बंद",
+  "reader.voice": "स्वर",
+  "reader.language": "वाचन की भाषा",
+  "reader.hallVoice": "कक्ष की आवाज़",
+  "reader.browser": "यह डेस्क आपके ब्राउज़र की आवाज़ से बोलता है।",
+  "reader.save": "जब तक आप प्रवेश नहीं करते और बही खुली नहीं होती, प्रगति इसी उपकरण पर रहती है।",
+  "reader.saved": "प्रगति आपके खाते में रखी गई।",
+  "reader.coming": "पांडुलिपि अभी शेल्फ पर नहीं है।",
+  "reader.source": "स्रोत",
+};
+
+export const MESSAGES: Record<Locale, Record<keyof typeof en, string>> = { en, es, hi };
+export type MessageKey = keyof typeof en;
+
+export function translate(locale: Locale, key: MessageKey): string {
+  return MESSAGES[locale][key] ?? MESSAGES.en[key];
+}

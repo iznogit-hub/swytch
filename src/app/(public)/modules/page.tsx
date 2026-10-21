@@ -8,7 +8,7 @@ import { checkoutOpen } from "@/lib/shop/ready";
 
 export const metadata: Metadata = {
   title: "Modules",
-  description: "À la carte author-marketing modules from $250 to $900.",
+  description: "À la carte author-marketing modules from $49 to $299.",
 };
 
 export default function ModulesPage() {
@@ -19,7 +19,7 @@ export default function ModulesPage() {
         <p className="ls-kicker">À la carte</p>
         <h1>One piece of the pipeline.</h1>
         <p className="ls-notice">{PRICE_NOTICE}</p>
-        <p className="ls-lede">Each module starts at the figure below. A strategy call can widen the scope before you pay.</p>
+        <p className="ls-lede">Each module starts between $49 and $299. A strategy call can widen the scope before you pay. The author website and purchased domain are already inside every founding seat.</p>
       </header>
       <div className="ls-grid ls-grid-2">
         {MODULES.map((module) => (

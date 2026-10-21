@@ -15,7 +15,7 @@ export default function ApplyPage() {
         <h1>Book a strategy call.</h1>
         <p className="ls-lede">
           Say who you are and which book is ready. The house writes back. This form does not charge a card. Seats are paid
-          later, in dollars through PayPal or in rupees through Cashfree.
+          later through Razorpay, in US dollars or Indian rupees, once that desk is connected.
         </p>
       </header>
       <Frame>

@@ -8,7 +8,7 @@ import { formatMinor } from "@/lib/shop/money";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "Payment", description: "The result of a PayPal return." };
+export const metadata: Metadata = { title: "Payment", description: "A return from an earlier checkout desk. New orders use Razorpay." };
 
 export default async function PaypalReturnPage({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
   const session = await readerSession();
@@ -19,7 +19,7 @@ export default async function PaypalReturnPage({ searchParams }: { searchParams:
   return (
     <section className="ls-wrap ls-section">
       <header>
-        <p className="ls-kicker">PayPal</p>
+        <p className="ls-kicker">Earlier checkout</p>
         <h1>{result.state === "paid" ? "The order is paid." : result.state === "pending" ? "The order is still open." : "The order was not confirmed."}</h1>
       </header>
       <Frame>

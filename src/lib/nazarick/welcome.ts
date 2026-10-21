@@ -53,7 +53,7 @@ export function buildWelcomeSequence(input: {
       delayFromPrevious: "3 days",
       subject: `Be first to know about ${input.title}`,
       preheader: "No review asked. Unsubscribe anytime.",
-      body: `You're already on the list for ${input.title}, so you'll hear when there is something new to read.\n\nIf it's not for you, unsubscribe anytime.\n\n${input.penName}`,
+      body: `You're already on the list for ${input.title}, so you'll hear when there is something new to read.\n\nAuthors: any of the three packages, Initiate, Ascendant, and Sovereign, includes an author website hosted on loyalties.space and a custom domain purchased for that site. It is not a free host subdomain.\n\nIf it's not for you, unsubscribe anytime.\n\n${input.penName}`,
       cta: { text: "Be first to know", url: input.telegramUrl },
     },
   ];

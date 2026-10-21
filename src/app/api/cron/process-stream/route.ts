@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { redis } from '@/lib/redis';
+import { verifyCronSecret } from '@/lib/cron-auth';
+import { getRedis } from '@/lib/redis';
 import { sinkProcessedData, ProcessedDataInput } from '@/lib/db-sink';
 
 export const dynamic = 'force-dynamic';
@@ -7,16 +8,12 @@ export const revalidate = 0;
 
 export async function GET(req: NextRequest) {
   try {
-    const authHeader = req.headers.get('Authorization');
-    const cronSecret = process.env.CRON_SECRET || 'swytch_cron_secret_dev';
-    const ingestionToken = process.env.INGESTION_TOKEN;
-
-    // Support both Bearer CRON_SECRET and internal calls
-    if (authHeader) {
-      const token = authHeader.replace(/^Bearer\s+/i, '').trim();
-      if (token !== cronSecret && token !== ingestionToken && token !== 'swytch_cron_secret_dev') {
-        return new Response('Unauthorized', { status: 401 });
-      }
+    if (!verifyCronSecret(req)) {
+      return new Response('Unauthorized', { status: 401 });
+    }
+    const redis = getRedis();
+    if (!redis) {
+      return NextResponse.json({ status: 'Redis is not configured', processedCount: 0, redis: false }, { status: 503 });
     }
 
     // Atomically pop up to 50 items from the right of the list (FIFO ordering combined with lpush)

@@ -4,7 +4,8 @@ import { CoverPlate } from "@/components/storefront/art";
 import { Frame, Rule } from "@/components/storefront/shell";
 import { SHELF, priceLabel } from "@/config/bookstore";
 import { OfferButton } from "@/components/storefront/offer-button";
-import { BOOK_HREF, BRAND_NAME, COMING_SOON, FLAGSHIP, GUARDIANS, HOUSE_LINE, HOUSE_NAME, PIPELINE_LINE, SERVICES, TIERS } from "@/config/storefront";
+import { Crest } from "@/components/nazarick/crest";
+import { BOOK_HREF, BRAND_NAME, COMING_SOON, EXTRAS, FLAGSHIP, FOUNDING_NOTE, GUARDIANS, HOUSE_LINE, HOUSE_NAME, PIPELINE_LINE, SERVICES, TIERS, WEBSITE_INCLUDED } from "@/config/storefront";
 import { checkoutOpen } from "@/lib/shop/ready";
 
 export const metadata: Metadata = {
@@ -29,8 +30,11 @@ export default function HousePage() {
             <Link className="ls-btn" href="/tiers">
               View the tiers
             </Link>
-            <Link className="ls-btn ls-btn-ghost" href={BOOK_HREF}>
-              Read the free book
+            <Link className="ls-btn ls-btn-ghost" href="/library">
+              Enter the library
+            </Link>
+            <Link className="ls-btn ls-btn-ghost" href="/netherfiend/halloween">
+              Halloween vigil
             </Link>
           </div>
         </div>
@@ -92,19 +96,33 @@ export default function HousePage() {
       <section className="ls-wrap ls-section" aria-labelledby="tiers-title">
         <header>
           <p className="ls-kicker">Tiers</p>
-          <h2 id="tiers-title">Three seats. Each one includes a free author website.</h2>
-          <p>United States pays in dollars. India pays the listed rupee price.</p>
+          <h2 id="tiers-title">Three seats. Each one includes a hosted site and a purchased domain.</h2>
+          <p>{WEBSITE_INCLUDED}</p>
+          <p className="ls-note">{FOUNDING_NOTE}</p>
         </header>
-        <div className="ls-grid ls-grid-3">
+        <div className="ls-tier-stair">
           {TIERS.map((tier) => (
-            <Frame key={tier.id}>
-              {tier.popular ? <p className="ls-mark">Most popular</p> : null}
+            <Frame key={tier.id} className={tier.popular ? "ls-tier ls-tier-popular" : "ls-tier"}>
+              <div className="ls-tier-seal" aria-hidden="true">
+                <Crest className="ls-tier-crest" />
+                <span>{tier.name.slice(0, 1)}</span>
+              </div>
+              {tier.popular ? <p className="ls-mark">Most called for</p> : <p className="ls-office">Founding seat</p>}
               <h3>{tier.name}</h3>
               <p className="ls-price">
                 ${tier.priceUsd.toLocaleString("en-US")} <span>{tier.cadence}</span>
               </p>
               <p>{tier.summary}</p>
               <OfferButton slug={tier.slug} label="Add this seat" checkoutOpen={pay} />
+            </Frame>
+          ))}
+        </div>
+        <div className="ls-grid ls-grid-3" style={{ marginTop: 22 }}>
+          {EXTRAS.map((extra) => (
+            <Frame key={extra.name}>
+              <p className="ls-mark">{extra.status}</p>
+              <h3>{extra.name}</h3>
+              <p>{extra.detail}</p>
             </Frame>
           ))}
         </div>

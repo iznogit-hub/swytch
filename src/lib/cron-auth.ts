@@ -1,35 +1,16 @@
-import { NextRequest } from 'next/server';
-
 export const CRON_SECRET_DEFAULT = 'swytch_cron_secret_v1_861417216100392';
 
 /**
  * Shared Authorization Validator for Scheduled Cron Pipelines
  * Verifies Authorization: Bearer ${CRON_SECRET} or x-cron-secret header.
+ * A configured secret replaces the default. Production with no secret denies the job.
  */
-export function verifyCronSecret(request: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET;
-  if (process.env.NODE_ENV === 'production' && !secret) {
-    throw new Error('CRITICAL: CRON_SECRET environment variable is missing in production.');
-  }
-  const resolvedSecret = secret || CRON_SECRET_DEFAULT;
-  const authHeader = request.headers.get('authorization');
-
-  if (authHeader) {
-    const trimmed = authHeader.trim();
-    if (
-      trimmed === `Bearer ${resolvedSecret}` ||
-      trimmed === `Bearer ${CRON_SECRET_DEFAULT}` ||
-      (secret && trimmed === `Bearer ${secret}`)
-    ) {
-      return true;
-    }
-  }
-
-  // Also support custom x-cron-secret header for internal service callers
-  const customHeader = request.headers.get('x-cron-secret');
-  if (customHeader && (customHeader.trim() === secret || customHeader.trim() === CRON_SECRET_DEFAULT)) {
-    return true;
-  }
-
-  return false;
+export function verifyCronSecret(request: { headers: { get(name: string): string | null } }): boolean {
+  const secret = process.env.CRON_SECRET?.trim();
+  const header = request.headers.get("authorization")?.trim() ?? "";
+  const custom = request.headers.get("x-cron-secret")?.trim() ?? "";
+  const presented = /^bearer\s+/i.test(header) ? header.replace(/^bearer\s+/i, "").trim() : custom;
+  if (secret) return presented.length > 0 && presented === secret;
+  if (process.env.NODE_ENV === "production") return false;
+  return presented === CRON_SECRET_DEFAULT;
 }

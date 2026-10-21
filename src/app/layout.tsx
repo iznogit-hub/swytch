@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   keywords: ["loyalties.space", "book marketing", "author launch", "MailerLite", "BookFunnel"],
   authors: [{ name: "loyalties.space" }],
   creator: "loyalties.space",
-  metadataBase: new URL("https://loyalties.space"),
+  metadataBase: new URL("https://www.loyalties.space"),
   openGraph: {
     title: "loyalties.space",
     description: "The marketing agency for book authors.",
@@ -47,6 +47,9 @@ export const metadata: Metadata = {
     'facebook-domain-verification': 'm0bgpv09bkycx4pudk1bhcmtdmjgfi',
   },
 };
+
+/** The build must succeed with no database. Pages render on request instead of at build time. */
+export const dynamic = "force-dynamic";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -88,7 +91,7 @@ export default function RootLayout({
                 {/* ⚡ MAIN CONTENT WRAPPER */}
                 <AppFrame>{children}</AppFrame>
 
-                {/* 🔔 NOTIFICATION SYSTEM (SWYTCH Purple Glass) */}
+                {/* Toast notifications */}
                 <Toaster 
                   position="bottom-right" 
                   theme="dark"

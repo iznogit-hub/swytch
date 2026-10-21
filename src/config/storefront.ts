@@ -45,7 +45,7 @@ export const FLAGSHIP = {
   status: "Coming soon. Chapters 1 to 4 are drafted. Ask for the free reader edition.",
   logline:
     "Three broken survivors carry the same cursed purple glass into a city where the ruling Houses have gone blind, and an ancient tomb that reads the Arcana as law decides whether to save them or use them.",
-  tagline: "Every card is a door. Most people only ever knock.",
+  tagline: "Every card is a door.",
   taglineAlt: "The dark remembers.",
   summary:
     "Three broken survivors carry the same cursed purple glass into a city where the ruling Houses have gone blind, and an ancient tomb that reads the Arcana as law decides whether to save them or use them.",
@@ -214,7 +214,7 @@ export interface TierOffer {
   slug: string;
   name: string;
   priceUsd: number;
-  /** Listed rupee price for Cashfree. Not a live exchange rate. */
+  /** Listed rupee price for Razorpay. Not a live exchange rate. About ₹83 to the dollar. */
   priceInr: number;
   cadence: string;
   summary: string;
@@ -227,34 +227,36 @@ export const TIERS: TierOffer[] = [
     id: "initiate",
     slug: "seat-initiate",
     name: "Initiate",
-    priceUsd: 1500,
-    priceInr: 124500,
-    cadence: "one book",
-    summary: "A single-book launch, with the magnet, the welcome, and a site of your own.",
+    priceUsd: 199,
+    priceInr: 16517,
+    cadence: "founding seat",
+    summary: "A single-book launch, with the magnet, the welcome, a site hosted here, and a domain we purchase.",
     includes: [
       "One-book launch",
       "Reader-magnet funnel",
       "Welcome email sequence",
-      "BookFunnel setup",
+      "BookFunnel-style delivery",
       "ARC team setup",
-      "A free author website",
+      "Author website hosted on loyalties.space",
+      "A custom domain purchased for that site",
     ],
   },
   {
     id: "ascendant",
     slug: "seat-ascendant",
     name: "Ascendant",
-    priceUsd: 3500,
-    priceInr: 290500,
-    cadence: "ninety days",
-    summary: "The full launch season: letters, the hall, the retail week, and a monthly report.",
+    priceUsd: 999,
+    priceInr: 82917,
+    cadence: "founding seat",
+    summary: "The full launch season: letters, the hall, the retail week, a monthly report, and the site with its domain.",
     includes: [
       "Everything in Initiate",
       "A 90-day launch and newsletter campaign",
       "Telegram reader community",
       "Amazon and KDP launch campaign",
       "Monthly analytics",
-      "A free author website",
+      "Author website hosted on loyalties.space",
+      "A custom domain purchased for that site",
     ],
     popular: true,
   },
@@ -262,10 +264,10 @@ export const TIERS: TierOffer[] = [
     id: "sovereign",
     slug: "seat-sovereign",
     name: "Sovereign",
-    priceUsd: 7500,
-    priceInr: 622500,
-    cadence: "a series",
-    summary: "The series desk: a strategist of your own, weekly reports, and assets made for the work.",
+    priceUsd: 1999,
+    priceInr: 165917,
+    cadence: "founding seat",
+    summary: "The series desk: a strategist of your own, weekly reports, assets made for the work, and the site with its domain.",
     includes: [
       "Everything in Ascendant",
       "Series or multi-book strategy",
@@ -273,7 +275,8 @@ export const TIERS: TierOffer[] = [
       "Priority support",
       "Weekly reports",
       "Custom promo assets",
-      "A free author website",
+      "Author website hosted on loyalties.space",
+      "A custom domain purchased for that site",
     ],
   },
 ];
@@ -288,19 +291,19 @@ export interface ModuleOffer {
 }
 
 export const MODULES: ModuleOffer[] = [
-  { id: "research", slug: "module-research", name: "Lead research and outreach", fromUsd: 700, fromInr: 58100, summary: "The list and the first letters, written for the book you name." },
-  { id: "copy", slug: "module-copy", name: "Copy and personalization", fromUsd: 450, fromInr: 37350, summary: "Blurbs and personal lines. You approve the voice." },
-  { id: "welcome", slug: "module-welcome", name: "Welcome sequence", fromUsd: 400, fromInr: 33200, summary: "The letters that follow a reader magnet." },
-  { id: "newsletter", slug: "module-newsletter", name: "Newsletter campaign", fromUsd: 300, fromInr: 24900, summary: "A month of letters on your MailerLite account." },
-  { id: "magnet", slug: "module-magnet", name: "Reader magnet and BookFunnel", fromUsd: 500, fromInr: 41500, summary: "The free file and the handoff to the reader who asked." },
-  { id: "arc", slug: "module-arc", name: "ARC team", fromUsd: 600, fromInr: 49800, summary: "Applications, reminders, and no payment for a review." },
-  { id: "kdp", slug: "module-kdp", name: "Amazon and KDP launch", fromUsd: 800, fromInr: 66400, summary: "The retail page and the publication week." },
-  { id: "hall", slug: "module-hall", name: "Telegram community", fromUsd: 500, fromInr: 41500, summary: "A reader hall with a door." },
-  { id: "inbox", slug: "module-inbox", name: "Inbox and replies", fromUsd: 450, fromInr: 37350, summary: "Sorting, drafts, and the notes that need you." },
-  { id: "deliverability", slug: "module-deliverability", name: "Deliverability", fromUsd: 350, fromInr: 29050, summary: "Authentication, hygiene, and a pace readers can bear." },
-  { id: "report", slug: "module-report", name: "Weekly analytics", fromUsd: 250, fromInr: 20750, summary: "A plain report of what moved." },
-  { id: "site", slug: "module-site", name: "Author website", fromUsd: 900, fromInr: 74700, summary: "A site for one author. Included free with every seat." },
-  { id: "assets", slug: "module-assets", name: "Promo assets", fromUsd: 600, fromInr: 49800, summary: "Graphics and a short trailer cut from files you supply." },
+  { id: "report", slug: "module-report", name: "Weekly analytics", fromUsd: 49, fromInr: 4067, summary: "A plain report of what moved." },
+  { id: "newsletter", slug: "module-newsletter", name: "Newsletter campaign", fromUsd: 79, fromInr: 6557, summary: "A month of letters on your MailerLite account." },
+  { id: "deliverability", slug: "module-deliverability", name: "Deliverability", fromUsd: 99, fromInr: 8217, summary: "Authentication, hygiene, and a pace readers can bear." },
+  { id: "welcome", slug: "module-welcome", name: "Welcome sequence", fromUsd: 129, fromInr: 10707, summary: "The letters that follow a reader magnet." },
+  { id: "copy", slug: "module-copy", name: "Copy and personalization", fromUsd: 149, fromInr: 12367, summary: "Blurbs and personal lines. You approve the voice." },
+  { id: "inbox", slug: "module-inbox", name: "Inbox and replies", fromUsd: 169, fromInr: 14027, summary: "Sorting, drafts, and the notes that need you." },
+  { id: "magnet", slug: "module-magnet", name: "Reader magnet and BookFunnel", fromUsd: 189, fromInr: 15687, summary: "The free file and the handoff to the reader who asked." },
+  { id: "hall", slug: "module-hall", name: "Telegram community", fromUsd: 199, fromInr: 16517, summary: "A reader hall with a door." },
+  { id: "research", slug: "module-research", name: "Lead research and outreach", fromUsd: 219, fromInr: 18177, summary: "The list and the first letters, written for the book you name." },
+  { id: "arc", slug: "module-arc", name: "ARC team", fromUsd: 239, fromInr: 19837, summary: "Applications, reminders, and no payment for a review." },
+  { id: "assets", slug: "module-assets", name: "Promo assets", fromUsd: 259, fromInr: 21497, summary: "Graphics and a short trailer cut from files you supply." },
+  { id: "kdp", slug: "module-kdp", name: "Amazon and KDP launch", fromUsd: 279, fromInr: 23157, summary: "The retail page and the publication week." },
+  { id: "site", slug: "module-site", name: "Author website and domain", fromUsd: 299, fromInr: 24817, summary: "A site hosted on loyalties.space and a custom domain purchased for it. Included with every founding package." },
 ];
 
 export function offerBySlug(slug: string): { slug: string; title: string; priceInr: number; priceUsdCents: number } | undefined {
@@ -353,9 +356,11 @@ export const CATALOG: CatalogBook[] = [
 export const NAV = [
   { href: "/", label: "House" },
   { href: "/services", label: "Services" },
+  { href: "/library", label: "Library" },
   { href: "/tiers", label: "Tiers" },
   { href: "/modules", label: "Modules" },
   { href: "/catalog", label: "Catalog" },
+  { href: "/netherfiend/halloween", label: "Halloween" },
   { href: `${BOOK_HREF}/how-it-works`, label: "How it works" },
   { href: BOOK_HREF, label: BRAND_NAME },
 ] as const;
@@ -363,13 +368,25 @@ export const NAV = [
 export const PIPELINE_LINE = "Your marketing runs itself while you write.";
 
 export const TIMELINE = [
-  { name: "The call", detail: "You tell the house about the book. A strategist names the seat, or the modules, that fit." },
-  { name: "The list", detail: "Corvinus researches readers and authors. Thessaly drafts the letters. You approve the voice." },
-  { name: "The magnet", detail: "Fennick sets the reader magnet and BookFunnel. Nyxa opens the welcome on your MailerLite account." },
-  { name: "The team", detail: "Ottoline seats the ARC team. Reviews stay honest. No one is paid for a star." },
-  { name: "Publication week", detail: "Bramwell runs the Amazon and KDP campaign and opens the Telegram hall for readers who want in." },
-  { name: "The report", detail: "The inbox is tended, deliverability is watched, and the numbers come back to you on a schedule." },
+  { name: "Apply", detail: "You tell the house about the book. A strategist names the seat, or the modules, that fit." },
+  { name: "Build the list", detail: "Corvinus researches readers and authors. Thessaly drafts the letters. You approve the voice." },
+  { name: "Reader magnet", detail: "Fennick sets the reader magnet in the BookFunnel style. Nyxa opens the welcome on your MailerLite account." },
+  { name: "ARC team", detail: "Ottoline seats the advance team and the street team. Reviews stay honest. No one is paid for a star." },
+  { name: "Launch week", detail: "Bramwell runs the Amazon and KDP campaign and opens the Telegram hall for readers who want in." },
+  { name: "Report", detail: "The inbox is tended, deliverability is watched, and the numbers come back to you on a schedule." },
 ] as const;
+
+export const EXTRAS = [
+  { name: "Reader magnets", detail: "BookFunnel-style delivery of the free file to the reader who asked. Included in the pipeline.", status: "Included" },
+  { name: "ARC and street teams", detail: "Advance readers and a street team. A review is never bought.", status: "Included" },
+  { name: "Merchandise", detail: "Physical goods for a later season. Not for sale on this desk.", status: "Future add-on" },
+] as const;
+
+export const WEBSITE_INCLUDED =
+  "Every package includes an author website hosted on loyalties.space, and a custom domain purchased for that site. The domain is registered as part of the package. It is not a free host subdomain.";
+
+export const FOUNDING_NOTE =
+  "The founding cohort is limited to 10 authors. This page does not guess how many seats remain. The live count is on the Halloween vigil, and only when the ledger can be read.";
 
 export const FAQS = [
   {
@@ -382,7 +399,7 @@ export const FAQS = [
   },
   {
     q: "Is a website included?",
-    a: "Every seat includes a free author website. You can also order a site on its own, from $900.",
+    a: "Every package includes an author website hosted on loyalties.space, and a custom domain purchased for that site. It is not a free host subdomain. A site on its own starts at $299.",
   },
   {
     q: "Will you buy reviews?",
@@ -390,13 +407,13 @@ export const FAQS = [
   },
   {
     q: "How do I pay?",
-    a: "Authors in the United States pay in dollars through PayPal. Authors paying from India pay the listed rupee price through Cashfree. Checkout stays dark until those desks are switched on.",
+    a: "Razorpay takes US dollars or Indian rupees. Checkout stays dark until that desk is switched on. Nothing is charged before then.",
   },
   {
     q: "What if I only need one piece?",
-    a: "Take a module. Each one is priced from a starting figure between $250 and $900. A strategy call can widen the scope before you pay.",
+    a: "Take a module. Each one starts between $49 and $299. A strategy call can widen the scope before you pay.",
   },
 ] as const;
 
 export const PRICE_NOTICE =
-  "Seats are priced in US dollars. India pays the listed rupee amount. Checkout opens when PayPal and Cashfree are connected. A strategy call can change the scope before you pay.";
+  "Founding seats are Initiate $199, Ascendant $999, and Sovereign $1,999. India pays the listed rupee amount. Razorpay opens checkout when it is connected. The founding cohort is limited to 10 authors.";

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { verifyCronSecret } from '@/lib/cron-auth';
 import { PrismaClient } from '@prisma/client';
 import { generateText } from 'ai';
 import { createOpenAI } from '@ai-sdk/openai';
@@ -11,8 +12,7 @@ const xai = createOpenAI({
 
 export async function GET(req: Request) {
   try {
-    const authHeader = req.headers.get('authorization');
-    if (authHeader !== `Bearer ${process.env.CRON_SECRET || 'swytch_cron_secret_dev'}`) {
+    if (!verifyCronSecret(req)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 

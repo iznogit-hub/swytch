@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { Cinzel, Literata } from "next/font/google";
 import { StorefrontShell } from "@/components/storefront/shell";
+import { getLocale } from "@/lib/i18n";
 import "@/styles/gothic.css";
 
 const display = Cinzel({ subsets: ["latin"], weight: ["500", "700"], variable: "--nz-display", display: "swap" });
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "loyalties.space",
     description: "The marketing agency for book authors.",
-    url: "https://loyalties.space",
+    url: "https://www.loyalties.space",
     siteName: "loyalties.space",
     type: "website",
   },
@@ -31,6 +32,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PublicLayout({ children }: { children: ReactNode }) {
-  return <div className={`${display.variable} ${text.variable}`}>{children && <StorefrontShell>{children}</StorefrontShell>}</div>;
+export default async function PublicLayout({ children }: { children: ReactNode }) {
+  const locale = await getLocale();
+  return (
+    <div className={`${display.variable} ${text.variable}`}>
+      {children && <StorefrontShell locale={locale}>{children}</StorefrontShell>}
+    </div>
+  );
 }

@@ -1,6 +1,6 @@
 import { BRAND_LINE, BRAND_NAME, HOUSE_NAME } from "@/config/storefront";
 
-export const NAZARICK_ORIGIN = "https://loyalties.space";
+export const NAZARICK_ORIGIN = "https://www.loyalties.space";
 export const PRODUCT_NAME = BRAND_NAME;
 export const PARENT_NAME = HOUSE_NAME;
 export { BRAND_LINE };
