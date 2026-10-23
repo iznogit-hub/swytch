@@ -16,3 +16,12 @@ loyalties.space presents Netherfiend. The house keeps the letters, the delivery,
 This note is not a receipt, and it is not a seat.
 
 — loyalties.space
+
+Izno writes Netherfiend.
+
+Amber Kumar
+Defence Road, Tilpata Karanwas
+Greater Noida, Uttar Pradesh 201306
+India
+
+Unsubscribe: {$unsubscribe}

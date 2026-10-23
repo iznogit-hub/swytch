@@ -756,6 +756,12 @@
   align-items: center;
 }
 
+.ls-foot address {
+  font-style: normal;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
 .ls-mini[data-wash="crimson"] { background: radial-gradient(circle at 50% 20%, rgba(142, 27, 44, 0.55), #100910 70%); }
 .ls-mini[data-wash="gold"] { background: radial-gradient(circle at 50% 20%, rgba(198, 161, 90, 0.4), #100910 70%); }
 .ls-mini[data-wash="violet"] { background: radial-gradient(circle at 50% 20%, rgba(90, 62, 130, 0.55), #100910 70%); }

@@ -16,3 +16,12 @@ Reader magnets and ARC teams are already inside the pipeline. Merchandise is a f
 The modules: https://www.loyalties.space/modules
 
 — loyalties.space
+
+Izno writes Netherfiend.
+
+Amber Kumar
+Defence Road, Tilpata Karanwas
+Greater Noida, Uttar Pradesh 201306
+India
+
+Unsubscribe: {$unsubscribe}

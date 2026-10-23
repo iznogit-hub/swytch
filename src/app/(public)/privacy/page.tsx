@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Frame } from "@/components/storefront/shell";
+import { HOUSE_EMAIL } from "@/config/storefront";
 import { absoluteUrl } from "@/lib/nazarick/site";
 
 export const metadata: Metadata = {
@@ -21,9 +23,16 @@ export default function PrivacyPage() {
         <p>
           A name, an email, and the notes you type. A campaign tag on the link you followed may be stored with that request. A honeypot field is ignored. Addresses are not written into the server log.
         </p>
-        <h2>Lists</h2>
+        <h2>Email subscribers</h2>
         <p>
-          When the list desk is connected, a signup is sent as unconfirmed. A confirmation letter has to be accepted before the address is treated as opted in. The Halloween letter, a free-book claim, and the AJ Ghost newsletter are separate lists. An unticked box is not an opt-in.
+          A Netherfiend letter signup collects an email and, if you type one, a first name. MailerLite is the processor for that list. The address is sent as unconfirmed. A confirmation letter has to be accepted before it is treated as opted in. The free EPUB and PDF are not part of that signup. Downloading them does not add you to the list.
+        </p>
+        <p>
+          Every letter carries a one-click unsubscribe link. You can also read <Link href="/unsubscribe">how to unsubscribe</Link>. To ask for deletion of a subscriber record, write to <a href={`mailto:${HOUSE_EMAIL}`}>{HOUSE_EMAIL}</a> from that address, or use the <Link href="/data-deletion">data deletion</Link> page.
+        </p>
+        <h2>Other lists</h2>
+        <p>
+          When a list desk is connected, a signup is sent as unconfirmed. The Halloween letter, a free-book claim, and the AJ Ghost newsletter are separate lists. An unticked box is not an opt-in.
         </p>
         <h2>Accounts and orders</h2>
         <p>

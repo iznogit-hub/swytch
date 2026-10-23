@@ -16,3 +16,12 @@ Every one of those packages includes an author website hosted on loyalties.space
 The seats are here: https://www.loyalties.space/tiers
 
 — loyalties.space
+
+Izno writes Netherfiend.
+
+Amber Kumar
+Defence Road, Tilpata Karanwas
+Greater Noida, Uttar Pradesh 201306
+India
+
+Unsubscribe: {$unsubscribe}

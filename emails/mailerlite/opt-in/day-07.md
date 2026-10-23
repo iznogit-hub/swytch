@@ -18,3 +18,12 @@ This automation belongs to the reader or Halloween list. Do not attach it to the
 Unsubscribe any time. This series does not ask for a review.
 
 — loyalties.space
+
+Izno writes Netherfiend.
+
+Amber Kumar
+Defence Road, Tilpata Karanwas
+Greater Noida, Uttar Pradesh 201306
+India
+
+Unsubscribe: {$unsubscribe}

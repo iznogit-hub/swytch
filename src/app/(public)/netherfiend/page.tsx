@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CoverPlate, ServantFigure, SovereignFigure } from "@/components/storefront/art";
+import { BookDownloads } from "@/components/storefront/book-downloads";
+import { NetherfiendSubscribe } from "@/components/storefront/netherfiend-subscribe";
 import { Frame, Rule } from "@/components/storefront/shell";
+import { netherfiendListOpen } from "@/lib/nazarick/mailerlite";
 import {
   BOOK_HREF,
   BRAND_NAME,
@@ -39,14 +42,7 @@ function one(params: Search, key: string): string {
 
 export default async function NetherfiendBookPage({ searchParams }: { searchParams: Promise<Search> }) {
   const params = await searchParams;
-  const received = one(params, "received") === "1";
-  const error = one(params, "error") === "1";
-  const hidden = {
-    src: one(params, "src"),
-    utm_source: one(params, "utm_source"),
-    utm_medium: one(params, "utm_medium"),
-    utm_campaign: one(params, "utm_campaign"),
-  };
+  const result = one(params, "result");
 
   return (
     <>
@@ -64,9 +60,11 @@ export default async function NetherfiendBookPage({ searchParams }: { searchPara
           </ul>
           <p className="ls-notice">{FLAGSHIP.status}</p>
           <p>{FLAGSHIP.tagline}</p>
+          <p>The EPUB and the PDF are free. No email is required.</p>
+          <BookDownloads />
           <div className="ls-actions">
-            <a className="ls-btn" href="#opt-in">
-              Request the free reader edition
+            <a className="ls-btn ls-btn-ghost" href="#letters">
+              Ask for the letter
             </a>
             <Link className="ls-btn ls-btn-ghost" href="/read/netherfiend">
               Open the library read
@@ -139,48 +137,9 @@ export default async function NetherfiendBookPage({ searchParams }: { searchPara
         </div>
       </section>
 
-      <section className="ls-wrap ls-section" id="opt-in" aria-labelledby="opt-in-title">
+      <section className="ls-wrap ls-section" aria-labelledby="letters">
         <Frame>
-          <p className="ls-kicker">The gate</p>
-          <h2 id="opt-in-title">Ask for the free reader edition.</h2>
-          <p className="ls-lede">
-            Leave a name and the post where a letter may go. The list is for readers of {BRAND_NAME}. A confirmation
-            comes before any letter, once the desk is sealed. The book is coming soon. Chapters 1 to 4 are drafted.
-          </p>
-          {received ? (
-            <p className="ls-alert" role="status">
-              The gate has your courtesy. This desk does not yet write to the list, so nothing was kept and no letter
-              will arrive. When the seal is set, the same form will ask MailerLite to confirm you first.
-            </p>
-          ) : (
-            <form className="ls-form" action="/api/nazarick/book-opt-in" method="post">
-              {error ? (
-                <p className="ls-alert" role="alert">
-                  The name or the email could not be read. Please set both, and use an email with a domain.
-                </p>
-              ) : null}
-              <label>
-                Name
-                <input name="name" type="text" autoComplete="name" required maxLength={120} />
-              </label>
-              <label>
-                Email
-                <input name="email" type="email" autoComplete="email" inputMode="email" required maxLength={200} />
-              </label>
-              <label className="ls-hp">
-                Company
-                <input name="company" type="text" tabIndex={-1} autoComplete="off" />
-              </label>
-              <input type="hidden" name="src" value={hidden.src} />
-              <input type="hidden" name="utm_source" value={hidden.utm_source} />
-              <input type="hidden" name="utm_medium" value={hidden.utm_medium} />
-              <input type="hidden" name="utm_campaign" value={hidden.utm_campaign} />
-              <button className="ls-btn" type="submit">
-                Request the book
-              </button>
-              <p>Submitting does not yet save your address. The mailing desk is still being sealed.</p>
-            </form>
-          )}
+          <NetherfiendSubscribe open={netherfiendListOpen()} result={result} returnTo="book" />
         </Frame>
       </section>
 

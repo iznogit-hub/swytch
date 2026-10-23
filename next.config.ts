@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
       { source: "/nazzarick", destination: "/netherfiend", permanent: true },
       { source: "/nazzarick/:path*", destination: "/netherfiend/:path*", permanent: true },
       { source: "/pricing", destination: "/tiers", permanent: false },
+      { source: "/netherfiend.epub", destination: "/books/netherfiend.epub", permanent: true },
+      { source: "/netherfiend.pdf", destination: "/books/netherfiend.pdf", permanent: true },
     ];
   },
 

@@ -33,6 +33,7 @@ const PUBLIC_PAGES = [
   /^\/nazzarick(?:\/|$)/,
   /^\/privacy(?:\/|$)/,
   /^\/terms(?:\/|$)/,
+  /^\/unsubscribe(?:\/|$)/,
   /^\/data-deletion(?:\/|$)/,
   /^\/monitoring(?:\/|$)/,
 ];
@@ -68,6 +69,8 @@ const PUBLIC_API = [
 export async function proxy(request: NextRequest) {
   const canonical = canonicalHostRedirect(request);
   if (canonical) return canonical;
+  const book = bookFileRedirect(request);
+  if (book) return book;
 
   const { pathname } = request.nextUrl;
   const limited = await limitOrNull(request, pathname);
@@ -113,8 +116,16 @@ function canonicalHostRedirect(request: NextRequest) {
   return NextResponse.redirect(url, 308);
 }
 
+function bookFileRedirect(request: NextRequest) {
+  const path = request.nextUrl.pathname;
+  if (path !== "/netherfiend.epub" && path !== "/netherfiend.pdf") return null;
+  const url = request.nextUrl.clone();
+  url.pathname = path === "/netherfiend.epub" ? "/books/netherfiend.epub" : "/books/netherfiend.pdf";
+  return NextResponse.redirect(url, 308);
+}
+
 function isPublicAsset(pathname: string) {
-  return /\.(?:ico|png|jpe?g|svg|webp|gif|txt|xml|webmanifest|js|css|map|woff2?)$/.test(pathname);
+  return /\.(?:ico|png|jpe?g|svg|webp|gif|avif|txt|xml|webmanifest|js|css|map|woff2?|ttf|otf|epub|pdf|mp3|m4a|mp4|webm)$/.test(pathname);
 }
 
 function isPublicPage(pathname: string) {

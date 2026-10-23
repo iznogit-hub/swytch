@@ -15,6 +15,7 @@ const PUBLIC = [
   /^\/netherfiend(?:\/|$)/,
   /^\/privacy(?:\/|$)/,
   /^\/terms(?:\/|$)/,
+  /^\/unsubscribe(?:\/|$)/,
   /^\/data-deletion(?:\/|$)/,
   /^\/auth(?:\/|$)/,
   /^\/books(?:\/|$)/,
