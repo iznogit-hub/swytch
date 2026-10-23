@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { readerSession } from "@/auth";
 import { CoverPlate } from "@/components/storefront/art";
+import { BookDownloads } from "@/components/storefront/book-downloads";
 import { EmptyHall } from "@/components/storefront/empty-hall";
 import { TombReader } from "@/components/storefront/reader";
 import { Frame } from "@/components/storefront/shell";
 import { FLAGSHIP } from "@/config/storefront";
-import { getLocale, t } from "@/lib/i18n";
+import { getLocale } from "@/lib/i18n";
 import { databaseConfigured } from "@/lib/db-ready";
 import { nazarickDb } from "@/lib/nazarick/db";
 import { loadPublicDomain, loadPublicDomainText } from "@/lib/library/gutendex";
@@ -33,9 +34,13 @@ export default async function ReadSlugPage({ params }: { params: Promise<{ slug:
     return (
       <section className="ls-wrap ls-section">
         <header>
-          <p className="ls-kicker">{house ? "Coming soon" : "Placeholder"}</p>
+          <p className="ls-kicker">{house ? "Free book" : "Placeholder"}</p>
           <h1>{house ? FLAGSHIP.title : "AJ Ghost"}</h1>
-          <p className="ls-lede">{house ? `${FLAGSHIP.tagline} ${t(locale, "reader.coming")}` : "A blurb has not been filed. This room will not invent the book."}</p>
+          <p className="ls-lede">
+            {house
+              ? `${FLAGSHIP.tagline} The EPUB and the PDF are free. This room does not yet turn the pages on screen.`
+              : "A blurb has not been filed. This room will not invent the book."}
+          </p>
         </header>
         <Frame>
           <div className="ls-cover">
@@ -51,9 +56,10 @@ export default async function ReadSlugPage({ params }: { params: Promise<{ slug:
               ))}
             </ul>
           ) : null}
+          {house ? <BookDownloads /> : null}
           <div className="ls-actions">
-            <Link className="ls-btn" href={house ? "/netherfiend/claim" : "/netherfiend/claim/aj-ghost"}>
-              Claim the free book
+            <Link className="ls-btn ls-btn-ghost" href={house ? "/netherfiend" : "/netherfiend/claim/aj-ghost"}>
+              {house ? "The book page" : "Claim the free book"}
             </Link>
           </div>
         </Frame>

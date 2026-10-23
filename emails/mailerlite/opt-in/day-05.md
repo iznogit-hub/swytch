@@ -16,3 +16,12 @@ The page shows how many seats remain only when the ledger can be read. This lett
 The vigil: https://www.loyalties.space/netherfiend/halloween
 
 — loyalties.space
+
+Izno writes Netherfiend.
+
+Amber Kumar
+Defence Road, Tilpata Karanwas
+Greater Noida, Uttar Pradesh 201306
+India
+
+Unsubscribe: {$unsubscribe}

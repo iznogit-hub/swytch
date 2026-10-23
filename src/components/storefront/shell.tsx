@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { BOOK_HREF, BRAND_NAME, HOUSE_LINE, HOUSE_NAME, NAV } from "@/config/storefront";
+import { BOOK_HREF, BRAND_NAME, HOUSE_EMAIL, HOUSE_LINE, HOUSE_NAME, NAV, POSTAL_ADDRESS } from "@/config/storefront";
 import { navLabel, t, type Locale } from "@/lib/i18n";
 import { HouseMark } from "./art";
 import { CartLink, CartProvider } from "./cart";
@@ -54,12 +54,18 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
             <Link href={`${BOOK_HREF}/authors/apply`}>Book a strategy call</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
+            <Link href="/unsubscribe">Unsubscribe</Link>
             <Link href="/data-deletion">Data deletion</Link>
           </nav>
           <p>
-            {HOUSE_NAME} is {HOUSE_LINE}. Reviews are never bought.
+            {HOUSE_NAME} is {HOUSE_LINE}. Izno writes {BRAND_NAME}. Reviews are never bought.
             Lists are never rented.
           </p>
+          <address>
+            {POSTAL_ADDRESS}
+            {" · "}
+            <a href={`mailto:${HOUSE_EMAIL}`}>{HOUSE_EMAIL}</a>
+          </address>
         </div>
       </footer>
     </div>

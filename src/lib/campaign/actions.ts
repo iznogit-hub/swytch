@@ -2,7 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { addUnconfirmedSubscriber } from "@/lib/nazarick/mailerlite";
+import { addUnconfirmedSubscriber, netherfiendGroupId, netherfiendListOpen } from "@/lib/nazarick/mailerlite";
 import { rateLimit } from "@/lib/nazarick/rate";
 import { ajGhostNewsletterChosen } from "@/lib/campaign/opt-in";
 import { databaseConfigured } from "@/lib/db-ready";
@@ -56,6 +56,25 @@ export async function joinHalloween(formData: FormData) {
   if (mailed) redirect("/netherfiend/halloween?result=unconfirmed#opt-in");
   if (stored) redirect("/netherfiend/halloween?result=held#opt-in");
   redirect("/netherfiend/halloween?result=unstored#opt-in");
+}
+
+export async function subscribeNetherfiend(formData: FormData) {
+  const back = formData.get("return") === "book" ? "/netherfiend" : "/netherfiend/subscribe";
+  const ip = await clientIp();
+  if (!rateLimit(`nf-list:${ip}`, 5, 10 * 60 * 1000)) redirect(`${back}?result=slow#letters`);
+  if (clean(formData.get("company"), 80)) redirect(`${back}?result=unconfirmed#letters`);
+  const firstName = clean(formData.get("firstName"), 80);
+  const email = clean(formData.get("email"), 200).toLowerCase();
+  if (!EMAIL.test(email) || formData.get("consent") !== "on") redirect(`${back}?result=error#letters`);
+  if (!netherfiendListOpen()) redirect(`${back}?result=soon#letters`);
+  const mail = await addUnconfirmedSubscriber({
+    email,
+    name: firstName,
+    groupId: netherfiendGroupId(),
+    fields: { src: "netherfiend" },
+  });
+  if (mail.ok) redirect(`${back}?result=unconfirmed#letters`);
+  redirect(`${back}?result=failed#letters`);
 }
 
 export async function claimNetherfiend(formData: FormData) {

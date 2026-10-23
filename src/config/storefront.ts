@@ -5,6 +5,11 @@
  */
 
 export const HOUSE_NAME = "loyalties.space";
+export const HOUSE_EMAIL = "hello@loyalties.space";
+export const POSTAL_ADDRESS =
+  "Amber Kumar, Defence Road, Tilpata Karanwas, Greater Noida, Uttar Pradesh 201306, India";
+export const NETHERFIEND_EPUB = "/books/netherfiend.epub";
+export const NETHERFIEND_PDF = "/books/netherfiend.pdf";
 export const HOUSE_LINE = "the marketing agency for book authors";
 
 /** Free book and the tomb. Change the spelling here only. */
@@ -42,7 +47,7 @@ export const FLAGSHIP = {
   author: "Izno",
   world: "Resurgence: The Veil of Darkness",
   genres: ["Grimdark dark fantasy", "Tarot magic", "Political intrigue"],
-  status: "Coming soon. Chapters 1 to 4 are drafted. Ask for the free reader edition.",
+  status: "The free EPUB and PDF are on this page. No address is required.",
   logline:
     "Three broken survivors carry the same cursed purple glass into a city where the ruling Houses have gone blind, and an ancient tomb that reads the Arcana as law decides whether to save them or use them.",
   tagline: "Every card is a door.",
@@ -339,7 +344,7 @@ export interface CatalogBook {
 }
 
 export const CATALOG: CatalogBook[] = [
-  { slug: "netherfiend", title: BRAND_NAME, author: "Izno", genre: "Grimdark dark fantasy", note: "Free book. Coming soon. Chapters 1 to 4 are drafted.", href: BOOK_HREF, wash: "crimson" },
+  { slug: "netherfiend", title: BRAND_NAME, author: "Izno", genre: "Grimdark dark fantasy", note: "Free EPUB and PDF. No address required.", href: BOOK_HREF, wash: "crimson" },
   { slug: "salt-vow", title: "The Salt Vow", author: "Author to be named", genre: "Romance", note: "Blurb and cover to come.", href: "/books/salt-vow", wash: "crimson" },
   { slug: "glass-alibi", title: "Glass Alibi", author: "Author to be named", genre: "Thriller", note: "Blurb and cover to come.", href: "/books/glass-alibi", wash: "violet" },
   { slug: "quiet-houses", title: "A Map of Quiet Houses", author: "Author to be named", genre: "Mystery", note: "Blurb and cover to come.", href: "/books/quiet-houses", wash: "pine" },

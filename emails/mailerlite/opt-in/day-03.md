@@ -21,3 +21,12 @@ For an author, the house runs one pipeline:
 You can read the same steps here: https://www.loyalties.space/netherfiend/how-it-works
 
 — loyalties.space
+
+Izno writes Netherfiend.
+
+Amber Kumar
+Defence Road, Tilpata Karanwas
+Greater Noida, Uttar Pradesh 201306
+India
+
+Unsubscribe: {$unsubscribe}

@@ -116,6 +116,15 @@ export async function addFoundingAuthorSubscriber(
   return { ok: first.ok, status: first.status };
 }
 
+/** Dedicated Netherfiend group when set, otherwise the reader group. */
+export function netherfiendGroupId(): string | null {
+  return process.env.MAILERLITE_NETHERFIEND_GROUP_ID?.trim() || process.env.MAILERLITE_READER_GROUP_ID?.trim() || null;
+}
+
+export function netherfiendListOpen(): boolean {
+  return Boolean(process.env.MAILERLITE_API_KEY?.trim() && netherfiendGroupId());
+}
+
 /** Double opt-in. Status stays unconfirmed so MailerLite sends the confirmation letter. The group must have double opt-in on. */
 export async function addUnconfirmedSubscriber(input: {
   email: string;
