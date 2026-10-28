@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Ink } from "@/components/comic/ink";
+import { Stamp } from "@/components/comic/pieces";
 import { CoverPlate } from "@/components/storefront/art";
-import { Frame } from "@/components/storefront/shell";
 import { BRAND_NAME, FLAGSHIP } from "@/config/storefront";
 import { getLocale, t } from "@/lib/i18n";
 import { searchPublicDomain, STARTER_PUBLIC_DOMAIN } from "@/lib/library/gutendex";
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Library",
-  description: "Reader magnets, Netherfiend, and public-domain books.",
+  description: "A cover wall for Netherfiend and public-domain books.",
   alternates: { canonical: absoluteUrl("/library") },
 };
 
@@ -27,63 +28,47 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       offline = true;
     }
   }
+  const shelf = results.length ? results : STARTER_PUBLIC_DOMAIN.map((book) => ({ id: book.id, title: book.title, authors: [book.author] }));
 
   return (
-    <section className="ls-wrap ls-section">
-      <header className="ls-rise">
-        <p className="ls-kicker">Library</p>
+    <section className="cb-issue">
+      <header className="cb-mast">
+        <p className="cb-kicker">Library · Cover wall</p>
         <h1>{t(locale, "library.title")}</h1>
-        <p className="ls-lede">{t(locale, "library.lede")}</p>
+        <p className="cb-lede">{t(locale, "library.lede")}</p>
       </header>
 
       <h2>{t(locale, "library.magnets")}</h2>
-      <div className="ls-grid ls-grid-2">
-        <Frame className="ls-book">
+      <div className="cb-wall">
+        <article className="cb-book-card">
           <div className="ls-mini" data-wash="crimson">
             <CoverPlate />
-            <span>Coming soon</span>
           </div>
-          <p className="ls-office">House title</p>
+          <Stamp tone="free">Free</Stamp>
+          <p className="cb-kicker">House title</p>
           <h3>{BRAND_NAME}</h3>
-          <p>{FLAGSHIP.tagline} Izno. A blurb is on the house page. The full manuscript is not on this shelf yet.</p>
-          <div className="ls-actions">
-            <Link className="ls-btn" href="/netherfiend/claim">
-              Claim the free book
+          <p>
+            {FLAGSHIP.author}. {FLAGSHIP.tagline}
+          </p>
+          <div className="cb-actions">
+            <Link className="ls-btn" href="/netherfiend">
+              Open the issue
             </Link>
           </div>
-        </Frame>
-        <Frame className="ls-book">
-          <div className="ls-mini" data-wash="gold">
-            <CoverPlate />
-            <span>Placeholder</span>
+        </article>
+        <article className="cb-book-card">
+          <div className="cb-panel-art">
+            <Ink scene="book" label="A drawn cover for a title whose blurb has not been filed." />
           </div>
-          <p className="ls-office">Free book</p>
+          <Stamp tone="soon">Coming soon</Stamp>
+          <p className="cb-kicker">House title</p>
           <h3>AJ Ghost</h3>
-          <p>A blurb has not been filed for this title. This card does not invent one. The claim is separate from the AJ Ghost newsletter.</p>
-          <div className="ls-actions">
-            <Link className="ls-btn" href="/netherfiend/claim/aj-ghost">
-              Claim the AJ Ghost book
-            </Link>
-          </div>
-        </Frame>
+          <p>A blurb has not been filed. This cover stays on the wall until the book is real.</p>
+        </article>
       </div>
 
-      <h2>{t(locale, "library.originals")}</h2>
-      <Frame>
-        <p className="ls-mark">Coming soon</p>
-        <h3>{FLAGSHIP.title}</h3>
-        <p>
-          {FLAGSHIP.author}. {FLAGSHIP.characters.map((person) => person.name).join(", ")}. {FLAGSHIP.tagline}
-        </p>
-        <div className="ls-actions">
-          <Link className="ls-btn ls-btn-ghost" href="/read/netherfiend">
-            Open the reading room
-          </Link>
-        </div>
-      </Frame>
-
       <h2>{t(locale, "library.public")}</h2>
-      <p className="ls-note">Imported from Gutendex. A work is shown only when that record says it is public domain.</p>
+      <p className="cb-note">Imported from Gutendex. A work is shown only when that record says it is public domain.</p>
       <form className="ls-form" action="/library" method="get">
         <label>
           {t(locale, "library.search")}
@@ -94,16 +79,17 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
         </button>
       </form>
       {offline ? <p className="ls-alert">{t(locale, "library.offline")}</p> : null}
-      {query && !offline && results.length === 0 ? <p className="ls-note">{t(locale, "library.empty")}</p> : null}
-      <div className="ls-grid ls-grid-2">
-        {(results.length ? results : STARTER_PUBLIC_DOMAIN.map((book) => ({ id: book.id, title: book.title, authors: [book.author] }))).map((book) => (
-          <Frame key={book.id}>
-            <p className="ls-office">Public domain</p>
-            <h3>
-              <Link href={`/read/pd-${book.id}`}>{book.title}</Link>
-            </h3>
+      {query && !offline && results.length === 0 ? <p className="cb-note">{t(locale, "library.empty")}</p> : null}
+      <div className="cb-wall">
+        {shelf.map((book) => (
+          <Link key={book.id} className="cb-book-card" href={`/read/pd-${book.id}`}>
+            <div className="cb-panel-art">
+              <Ink scene="shelf" label={`Cover stand-in for ${book.title}`} />
+            </div>
+            <p className="cb-kicker">Public domain</p>
+            <h3>{book.title}</h3>
             <p>{book.authors.join(", ") || "Author unnamed at the source"}</p>
-          </Frame>
+          </Link>
         ))}
       </div>
     </section>

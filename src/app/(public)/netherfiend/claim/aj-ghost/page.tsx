@@ -34,7 +34,7 @@ export default async function AjGhostClaimPage({ searchParams }: { searchParams:
         </p>
       </header>
       <Frame>
-        <p className="ls-mark">Placeholder</p>
+        <p className="ls-mark">Coming soon</p>
         {note ? (
           <p className="ls-alert" role="status">
             {note}
