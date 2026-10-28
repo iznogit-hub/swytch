@@ -23,7 +23,7 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
           <HouseMark />
           <span className="ls-brand-lockup">
             <strong>{HOUSE_NAME}</strong>
-            <span className="ls-brand-by">presents {BRAND_NAME}</span>
+            <span className="ls-brand-by">Author Ecoverse & Swarm</span>
           </span>
         </Link>
         <div className="ls-tools">

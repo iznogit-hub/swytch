@@ -1,201 +1,313 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CoverPlate } from "@/components/storefront/art";
+import Image from "next/image";
 import { Frame, Rule } from "@/components/storefront/shell";
+import { SagasViewer } from "@/components/storefront/sagas-viewer";
+import { TechGuide } from "@/components/storefront/tech-guide";
 import { SHELF, priceLabel } from "@/config/bookstore";
-import { OfferButton } from "@/components/storefront/offer-button";
-import { Crest } from "@/components/nazarick/crest";
-import { BOOK_HREF, BRAND_NAME, COMING_SOON, EXTRAS, FLAGSHIP, FOUNDING_NOTE, GUARDIANS, HOUSE_LINE, HOUSE_NAME, PIPELINE_LINE, SERVICES, TIERS, WEBSITE_INCLUDED } from "@/config/storefront";
-import { checkoutOpen } from "@/lib/shop/ready";
+import {
+  BOOK_HREF,
+  BRAND_NAME,
+  FLAGSHIP,
+  GUARDIANS,
+  HOUSE_LINE,
+  HOUSE_NAME,
+  NETHERFIEND_EPUB,
+  NETHERFIEND_PDF,
+} from "@/config/storefront";
 
 export const metadata: Metadata = {
-  title: { absolute: "loyalties.space — a house for a book's launch" },
+  title: "loyalties.space — The Autonomous Author Ecoverse & Tech Field Guide",
   description:
-    "loyalties.space is the marketing agency for book authors. MailerLite funnels, BookFunnel, Kindle, Telegram, ARC teams, and launch campaigns.",
+    "The 100% automated multi-agent pipeline for book authors: Kindle Amazon, BookFunnel, MailerLite, and direct reader sovereignty. Solved hand-in-hand.",
 };
 
 export default function HousePage() {
-  const pay = checkoutOpen();
   return (
     <>
+      {/* =========================================================================
+          HERO SECTION: Graphic Novel Editorial Spread
+         ========================================================================= */}
       <section className="ls-wrap ls-hero">
         <div>
-          <p className="ls-kicker">{HOUSE_LINE}</p>
-          <h1>A house for the whole of a book&apos;s launch.</h1>
+          <div className="ls-hero-banner">
+            <span>⚡ 100% Automated Multi-Agent Pipeline</span>
+          </div>
+          <h1 style={{ marginBottom: 16 }}>
+            The Author&apos;s Guide to Tech, Autonomy & Infinite Reach.
+          </h1>
           <p className="ls-lede">
-            {HOUSE_NAME} keeps the long work between a finished manuscript and a reader who stays: the letters, the
-            delivery, the retail desk, the circle, and the week the book is published.
+            You write the books. Our autonomous multi-agent swarm handles the rest: BookFunnel delivery,
+            MailerLite double opt-in funnels, Kindle KDP metadata, and direct-to-reader sales. No 70% tollbooths.
+            No technical burnout.
           </p>
+
           <div className="ls-actions">
-            <Link className="ls-btn" href="/tiers">
-              View the tiers
-            </Link>
-            <Link className="ls-btn ls-btn-ghost" href="/library">
-              Enter the library
-            </Link>
-            <Link className="ls-btn ls-btn-ghost" href="/netherfiend/halloween">
-              Halloween vigil
+            <a className="ls-btn" href="#sagas">
+              Explore the 7 Sagas
+            </a>
+            <a className="ls-btn ls-btn-blue" href="#tech-guide">
+              Tech for Dummies Guide
+            </a>
+            <Link className="ls-btn ls-btn-ghost" href="/catalog">
+              Browse Bookstore
             </Link>
           </div>
+
+          {/* Quick Stats Banner */}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 24,
+              marginTop: 32,
+              paddingTop: 24,
+              borderTop: "2px solid #0f172a",
+            }}
+          >
+            <div>
+              <strong style={{ fontSize: "1.4rem", color: "#f43f5e", display: "block" }}>100%</strong>
+              <span style={{ fontSize: "0.85rem", color: "#64748b", fontWeight: 600 }}>Automated Pipelines</span>
+            </div>
+            <div>
+              <strong style={{ fontSize: "1.4rem", color: "#2563eb", display: "block" }}>95%+</strong>
+              <span style={{ fontSize: "0.85rem", color: "#64748b", fontWeight: 600 }}>Direct Royalties Kept</span>
+            </div>
+            <div>
+              <strong style={{ fontSize: "1.4rem", color: "#10b981", display: "block" }}>Sub-20ms</strong>
+              <span style={{ fontSize: "0.85rem", color: "#64748b", fontWeight: 600 }}>In-Browser Streaming</span>
+            </div>
+          </div>
         </div>
-        <Frame>
-          <div className="ls-cover">
-            <CoverPlate />
-            <p className="ls-cover-note">{FLAGSHIP.coverNote}</p>
-            <p className="ls-display" style={{ fontSize: "1.8rem" }}>
-              {FLAGSHIP.title}
+
+        {/* Hero Card: Izno — President, Lead Author & Tech Sage */}
+        <Frame className="ls-frame" style={{ padding: 24 }}>
+          <div style={{ position: "relative", width: "100%", aspectRatio: "1/1", borderRadius: 12, overflow: "hidden", border: "2px solid #0f172a", boxShadow: "4px 4px 0px #0f172a" }}>
+            <Image
+              src="/story/izno.jpg"
+              alt="Izno — President & Lead Author of Netherfiend"
+              fill
+              sizes="(max-width: 768px) 100vw, 400px"
+              style={{ objectFit: "cover" }}
+              priority
+            />
+          </div>
+          <div style={{ marginTop: 16 }}>
+            <span className="ls-office">President & Lead Author</span>
+            <h3 style={{ fontSize: "1.4rem", marginTop: 4, marginBottom: 4 }}>Izno</h3>
+            <p style={{ fontSize: "0.92rem", color: "#475569", lineHeight: 1.5 }}>
+              Author of <em>Netherfiend</em> and architect of Loyalties. Engineering unhackable distribution pipes so writers never have to beg algorithms again.
             </p>
-            <p>{FLAGSHIP.author}</p>
+            <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
+              <Link href="/netherfiend" className="ls-btn ls-btn-ghost" style={{ padding: "8px 14px", fontSize: "0.85rem" }}>
+                Read Netherfiend
+              </Link>
+              <a href="#swarm" className="ls-btn ls-btn-blue" style={{ padding: "8px 14px", fontSize: "0.85rem" }}>
+                Meet the Swarm
+              </a>
+            </div>
           </div>
         </Frame>
       </section>
 
       <Rule />
 
-      <section className="ls-wrap ls-section" id="services" aria-labelledby="services-title">
+      {/* =========================================================================
+          SECTION 2: The 7 Sagas (56 Graphic Novel Panels)
+         ========================================================================= */}
+      <section id="sagas" className="ls-wrap ls-section">
         <header>
-          <p className="ls-kicker">The pipeline</p>
-          <h2 id="services-title">What the house is built to keep.</h2>
-          <p>{PIPELINE_LINE} The guardians keep the pipeline. You approve the voice.</p>
+          <span className="ls-kicker">Illustrated Anthology</span>
+          <h2>The 7 Sagas of Author Sovereignty.</h2>
+          <p className="ls-lede">
+            Every author faces the same algorithmic meatgrinder. Flip through the 7 graphic novel sagas below to see how
+            authors join hand-in-hand with our autonomous multi-agent swarm to conquer every obstacle.
+          </p>
         </header>
-        <div className="ls-grid ls-grid-2">
-          {SERVICES.slice(0, 6).map((service) => (
-            <Frame key={service.key} className="ls-card">
-              <h3>{service.name}</h3>
-              <p>{service.summary}</p>
-            </Frame>
-          ))}
-        </div>
-        <div className="ls-actions">
-          <Link className="ls-btn ls-btn-ghost" href="/services">
-            Read the rooms
-          </Link>
-        </div>
+
+        <SagasViewer />
       </section>
 
-      <section className="ls-wrap ls-section" id="guardians" aria-labelledby="guardians-title">
+      <Rule />
+
+      {/* =========================================================================
+          SECTION 3: The Autonomous Swarm (The 6 Guardians)
+         ========================================================================= */}
+      <section id="swarm" className="ls-wrap ls-section">
         <header>
-          <p className="ls-kicker">The guardians</p>
-          <h2 id="guardians-title">Named offices, one charge each.</h2>
-          <p>The house is staffed by offices. A guardian keeps a single duty, and the duty can be renamed without changing the work.</p>
+          <span className="ls-kicker ls-kicker-amber">The Autonomous Guild</span>
+          <h2>Six Specialized Agents. One Sovereign Mission.</h2>
+          <p className="ls-lede">
+            Built by Izno (the Tech Sage) and trained in high-conversion resonance by Hush (the Reformed Marketing Witch).
+            Each agent automates a specific wing of your book launch.
+          </p>
         </header>
+
         <div className="ls-grid ls-grid-3">
           {GUARDIANS.map((guardian) => (
-            <Frame key={guardian.key} className="ls-guardian">
-              <div className="ls-sigil" aria-hidden="true">
-                {guardian.name.trim().charAt(0)}
+            <div key={guardian.key} className="ls-guardian">
+              <div className="ls-guardian-header">
+                <div className="ls-sigil">{guardian.name.charAt(0)}</div>
+                <div>
+                  <span className="ls-office">{guardian.office}</span>
+                  <h3 style={{ fontSize: "1.2rem", margin: 0 }}>{guardian.name}</h3>
+                </div>
               </div>
-              <p className="ls-office">{guardian.office}</p>
-              <h3>{guardian.name}</h3>
-              <p>{guardian.duty}</p>
-            </Frame>
-          ))}
-        </div>
-      </section>
-
-      <section className="ls-wrap ls-section" aria-labelledby="tiers-title">
-        <header>
-          <p className="ls-kicker">Tiers</p>
-          <h2 id="tiers-title">Three seats. Each one includes a hosted site and a purchased domain.</h2>
-          <p>{WEBSITE_INCLUDED}</p>
-          <p className="ls-note">{FOUNDING_NOTE}</p>
-        </header>
-        <div className="ls-tier-stair">
-          {TIERS.map((tier) => (
-            <Frame key={tier.id} className={tier.popular ? "ls-tier ls-tier-popular" : "ls-tier"}>
-              <div className="ls-tier-seal" aria-hidden="true">
-                <Crest className="ls-tier-crest" />
-                <span>{tier.name.slice(0, 1)}</span>
-              </div>
-              {tier.popular ? <p className="ls-mark">Most called for</p> : <p className="ls-office">Founding seat</p>}
-              <h3>{tier.name}</h3>
-              <p className="ls-price">
-                ${tier.priceUsd.toLocaleString("en-US")} <span>{tier.cadence}</span>
+              <p style={{ fontSize: "0.95rem", color: "#334155", lineHeight: 1.55 }}>
+                {guardian.duty}
               </p>
-              <p>{tier.summary}</p>
-              <OfferButton slug={tier.slug} label="Add this seat" checkoutOpen={pay} />
-            </Frame>
+              <div
+                style={{
+                  marginTop: 14,
+                  paddingTop: 10,
+                  borderTop: "1.5px dashed #cbd5e1",
+                  fontSize: "0.82rem",
+                  fontWeight: 700,
+                  color: "#2563eb",
+                }}
+              >
+                ⚡ 100% Autonomous Pipeline
+              </div>
+            </div>
           ))}
-        </div>
-        <div className="ls-grid ls-grid-3" style={{ marginTop: 22 }}>
-          {EXTRAS.map((extra) => (
-            <Frame key={extra.name}>
-              <p className="ls-mark">{extra.status}</p>
-              <h3>{extra.name}</h3>
-              <p>{extra.detail}</p>
-            </Frame>
-          ))}
-        </div>
-        <div className="ls-actions">
-          <Link className="ls-btn" href="/tiers">
-            The full seats
-          </Link>
-          <Link className="ls-btn ls-btn-ghost" href="/modules">
-            À la carte modules
-          </Link>
         </div>
       </section>
 
-      <section className="ls-wrap ls-section" aria-labelledby="catalog-title">
+      <Rule />
+
+      {/* =========================================================================
+          SECTION 4: Tech for Dummies: Author Edition
+         ========================================================================= */}
+      <TechGuide />
+
+      <Rule />
+
+      {/* =========================================================================
+          SECTION 5: Flagship Reading Room: Netherfiend by Izno
+         ========================================================================= */}
+      <section className="ls-wrap ls-section" id="netherfiend">
+        <div
+          className="ls-frame"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1.2fr",
+            gap: 40,
+            alignItems: "center",
+            padding: 36,
+            background: "linear-gradient(135deg, #ffffff 0%, #fff1f2 100%)",
+          }}
+        >
+          <div>
+            <span className="ls-kicker">Flagship Novella</span>
+            <h2 style={{ fontSize: "2.4rem", marginBottom: 12 }}>{FLAGSHIP.title}</h2>
+            <p style={{ fontSize: "1.1rem", fontWeight: 700, color: "#f43f5e", marginBottom: 12 }}>
+              {FLAGSHIP.subtitle} · By {FLAGSHIP.author}
+            </p>
+            <p style={{ fontSize: "1rem", color: "#334155", lineHeight: 1.6, marginBottom: 20 }}>
+              {FLAGSHIP.summary}
+            </p>
+
+            <div className="ls-actions">
+              <Link href="/read/netherfiend" className="ls-btn">
+                Read in Web Reader
+              </Link>
+              <a href={NETHERFIEND_EPUB} download className="ls-btn ls-btn-ghost">
+                Download EPUB
+              </a>
+              <a href={NETHERFIEND_PDF} download className="ls-btn ls-btn-ghost">
+                Download PDF
+              </a>
+            </div>
+            <p className="ls-note" style={{ marginTop: 14 }}>
+              100% Free & Ungated. No sign-in or email address required.
+            </p>
+          </div>
+
+          <div style={{ position: "relative", width: "100%", aspectRatio: "3/4", maxHeight: 420, borderRadius: 16, overflow: "hidden", border: "3px solid #0f172a", boxShadow: "6px 6px 0px #0f172a" }}>
+            <Image
+              src="/story/gallery/panel_28.jpg"
+              alt="Netherfiend Artifact"
+              fill
+              sizes="(max-width: 768px) 100vw, 420px"
+              style={{ objectFit: "cover" }}
+            />
+          </div>
+        </div>
+      </section>
+
+      <Rule />
+
+      {/* =========================================================================
+          SECTION 6: The Bookstore Shelf Preview
+         ========================================================================= */}
+      <section className="ls-wrap ls-section">
         <header>
-          <p className="ls-kicker">Catalog</p>
-          <h2 id="catalog-title">Books across the genres the house keeps.</h2>
-          <p>{BRAND_NAME} is free. The other titles carry a seed price until the author files a final one.</p>
+          <span className="ls-kicker ls-kicker-emerald">Direct-to-Reader Shelf</span>
+          <h2>The Loyalties Bookstore.</h2>
+          <p className="ls-lede">
+            Discover independent releases hosted on sovereign author domains with multi-currency checkout.
+          </p>
         </header>
+
         <div className="ls-grid ls-grid-3">
           {SHELF.slice(0, 6).map((book) => (
-            <Frame key={book.slug} className="ls-book">
+            <Frame key={book.slug} className="ls-card">
               <div className="ls-mini" data-wash={book.wash}>
-                <CoverPlate />
-                <span>{book.forSale ? "Cover to come" : "Free to open"}</span>
+                <span style={{ fontSize: "1.5rem" }}>📖</span>
+                <span>{book.forSale ? "Available on Shelf" : "Free Novella"}</span>
               </div>
-              <p className="ls-office">{book.genre}</p>
-              <h3>
+              <span className="ls-office">{book.genre}</span>
+              <h3 style={{ marginTop: 4, marginBottom: 4 }}>
                 <Link href={`/books/${book.slug}`}>{book.title}</Link>
               </h3>
-              <p>{book.author}</p>
-              <p>{priceLabel(book)}</p>
+              <p style={{ fontSize: "0.9rem", color: "#64748b" }}>{book.author}</p>
+              <p style={{ marginTop: 10, fontWeight: 700, color: "#0f172a" }}>
+                {priceLabel(book)}
+              </p>
             </Frame>
           ))}
         </div>
-        <div className="ls-actions">
-          <Link className="ls-btn ls-btn-ghost" href="/catalog">
-            The full shelf
+
+        <div className="ls-actions" style={{ justifyContent: "center", marginTop: 36 }}>
+          <Link className="ls-btn ls-btn-blue" href="/catalog">
+            View All Shelf Titles →
           </Link>
         </div>
       </section>
 
-      <section className="ls-wrap ls-section" aria-labelledby="soon-title">
-        <header>
-          <p className="ls-kicker">Opening soon</p>
-          <h2 id="soon-title">Product slots still dark.</h2>
-          <p>These desks are named so they can be opened in order. None of them takes an order today.</p>
-        </header>
-        <div className="ls-grid ls-grid-2">
-          {COMING_SOON.map((slot) => (
-            <Frame key={slot.name}>
-              <p className="ls-mark">Coming soon</p>
-              <h3>{slot.name}</h3>
-              <p>{slot.detail}</p>
-            </Frame>
-          ))}
-        </div>
-      </section>
+      <Rule />
 
+      {/* =========================================================================
+          SECTION 7: Author Onboarding Call-to-Action
+         ========================================================================= */}
       <section className="ls-wrap ls-section">
-        <Frame>
-          <p className="ls-kicker">A free book</p>
-          <h2>{FLAGSHIP.title}</h2>
-          <p className="ls-lede">{FLAGSHIP.summary}</p>
-          <div className="ls-actions">
-            <Link className="ls-btn" href={BOOK_HREF}>
-              Enter {BRAND_NAME}
+        <div
+          className="ls-frame"
+          style={{
+            textAlign: "center",
+            padding: "48px 32px",
+            background: "linear-gradient(135deg, #eff6ff 0%, #fefce8 100%)",
+            border: "3px solid #0f172a",
+            boxShadow: "6px 6px 0px #0f172a",
+          }}
+        >
+          <span className="ls-kicker">Join the Ecoverse</span>
+          <h2 style={{ fontSize: "clamp(2rem, 5vw, 3rem)", marginTop: 8, marginBottom: 16 }}>
+            Ready to Hand Over the Machine & Just Write?
+          </h2>
+          <p className="ls-lede" style={{ marginInline: "auto", maxWidth: "60ch" }}>
+            Connect your manuscript with Izno and Hush. Let our autonomous multi-agent swarm build your BookFunnel delivery,
+            Kindle KDP launch, and MailerLite audience while you create your next masterpiece.
+          </p>
+          <div className="ls-actions" style={{ justifyContent: "center", marginTop: 28 }}>
+            <Link className="ls-btn" href={`${BOOK_HREF}/authors/apply`}>
+              Schedule Strategy Call with Hush
             </Link>
-            <Link className="ls-btn ls-btn-ghost" href="/modules">
-              À la carte modules
+            <Link className="ls-btn ls-btn-ghost" href="/library">
+              Enter the Reader Library
             </Link>
           </div>
-        </Frame>
+        </div>
       </section>
     </>
   );

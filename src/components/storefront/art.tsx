@@ -26,10 +26,9 @@ function PaintDefs({ id }: { id: string }) {
 
 export function HouseMark() {
   return (
-    <svg className="ls-mark-svg" viewBox="0 0 36 36" aria-hidden="true">
-      <path d="M4 30 C8 28 8 16 18 6 C28 16 28 28 32 30" fill="none" stroke="#e7d3a1" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M13 31 C13 22 23 22 23 31" fill="#8e1b2c" opacity="0.85" />
-      <path d="M8 18 C14 12 22 14 27 18" fill="none" stroke="#f6efe4" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
+    <svg className="ls-mark-svg" viewBox="0 0 36 36" aria-hidden="true" width="36" height="36" style={{ minWidth: 36 }}>
+      <rect x="2" y="2" width="32" height="32" rx="8" fill="#eff6ff" stroke="#0f172a" strokeWidth="2" />
+      <path d="M10 26 L10 10 L26 26 L26 10" fill="none" stroke="#f43f5e" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
