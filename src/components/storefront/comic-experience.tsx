@@ -349,6 +349,7 @@ export function ComicExperience() {
                   src="/stories/izno.jpg"
                   alt="President Izno"
                   fill
+                  unoptimized
                   sizes="38px"
                   style={{ objectFit: "cover" }}
                 />
@@ -638,6 +639,8 @@ export function ComicExperience() {
                   alt={current.title}
                   fill
                   priority
+                  unoptimized
+                  sizes="(max-width: 900px) 100vw, 540px"
                   style={{ objectFit: "cover" }}
                 />
 
@@ -707,6 +710,7 @@ export function ComicExperience() {
                             src="/stories/izno.jpg"
                             alt="President Izno"
                             fill
+                            unoptimized
                             sizes="38px"
                             style={{ objectFit: "cover" }}
                           />
@@ -1061,6 +1065,8 @@ export function ComicExperience() {
                         src={`/stories/gallery/${panels[0].filename}`}
                         alt={panels[0].title}
                         fill
+                        unoptimized
+                        sizes="(max-width: 900px) 100vw, 600px"
                         style={{ objectFit: "cover" }}
                       />
                       <span className="dc-panel-badge">SPLASH PANEL 1</span>
@@ -1091,6 +1097,8 @@ export function ComicExperience() {
                           src={`/stories/gallery/${p.filename}`}
                           alt={p.title}
                           fill
+                          unoptimized
+                          sizes="(max-width: 900px) 100vw, 500px"
                           style={{ objectFit: "cover" }}
                         />
                         <span className="dc-panel-badge">PANEL {pSubIdx + 2}</span>
@@ -1113,6 +1121,8 @@ export function ComicExperience() {
                       src={`/stories/gallery/${panels[3].filename}`}
                       alt={panels[3].title}
                       fill
+                      unoptimized
+                      sizes="100vw"
                       style={{ objectFit: "cover" }}
                     />
                     <span className="dc-panel-badge">CRISIS LETTERBOX · PANEL 4</span>
@@ -1166,6 +1176,8 @@ export function ComicExperience() {
                             src={`/stories/gallery/${p.filename}`}
                             alt={p.title}
                             fill
+                            unoptimized
+                            sizes="(max-width: 900px) 50vw, 300px"
                             style={{ objectFit: "cover" }}
                           />
                           <span className="dc-panel-badge" style={{ backgroundColor: "#10b981", color: "#ffffff" }}>
@@ -1370,6 +1382,7 @@ export function ComicExperience() {
                               src={`/stories/gallery/${p.filename}`}
                               alt={p.title}
                               fill
+                              unoptimized
                               sizes="(max-width: 768px) 100vw, 260px"
                               style={{ objectFit: "cover" }}
                             />
@@ -1861,6 +1874,7 @@ export function ComicExperience() {
                         src="/stories/izno.jpg"
                         alt="Izno holding the celestial chronometer"
                         fill
+                        unoptimized
                         sizes="68px"
                         style={{ objectFit: "cover" }}
                       />

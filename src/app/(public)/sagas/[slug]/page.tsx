@@ -78,6 +78,7 @@ export default async function SagaDetailPage({
                   src="/stories/izno.jpg"
                   alt="President Izno"
                   fill
+                  unoptimized
                   sizes="38px"
                   style={{ objectFit: "cover" }}
                 />
@@ -252,6 +253,7 @@ export default async function SagaDetailPage({
                     src={`/stories/gallery/${p.filename}`}
                     alt={p.title}
                     fill
+                    unoptimized
                     sizes="380px"
                     style={{ objectFit: "cover" }}
                   />

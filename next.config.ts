@@ -13,8 +13,9 @@ const nextConfig: NextConfig = {
   // 2. Prevent 308 redirects on trailing slashes for webhooks
   skipTrailingSlashRedirect: true,
 
-  // 2. Allow ALL image domains (Fixes image loading errors)
+  // 2. Allow ALL image domains & serve static images directly without optimizer failures
   images: {
+    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "**" },
     ],
