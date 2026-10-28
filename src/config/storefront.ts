@@ -360,14 +360,11 @@ export const CATALOG: CatalogBook[] = [
 
 export const NAV = [
   { href: "/", label: "House" },
-  { href: "/services", label: "Services" },
-  { href: "/library", label: "Library" },
-  { href: "/tiers", label: "Tiers" },
-  { href: "/modules", label: "Modules" },
-  { href: "/catalog", label: "Catalog" },
-  { href: "/netherfiend/halloween", label: "Halloween" },
-  { href: `${BOOK_HREF}/how-it-works`, label: "How it works" },
+  { href: "/sagas", label: "Sagas" },
   { href: BOOK_HREF, label: BRAND_NAME },
+  { href: "/seats", label: "Seats" },
+  { href: "/library", label: "Library" },
+  { href: "/letters", label: "Letters" },
 ] as const;
 
 export const PIPELINE_LINE = "Your marketing runs itself while you write.";

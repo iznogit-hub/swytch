@@ -34,7 +34,7 @@ export default async function ReadSlugPage({ params }: { params: Promise<{ slug:
     return (
       <section className="ls-wrap ls-section">
         <header>
-          <p className="ls-kicker">{house ? "Free book" : "Placeholder"}</p>
+          <p className="ls-kicker">{house ? "Free book" : "Coming soon"}</p>
           <h1>{house ? FLAGSHIP.title : "AJ Ghost"}</h1>
           <p className="ls-lede">
             {house

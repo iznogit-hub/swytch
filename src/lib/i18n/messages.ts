@@ -7,6 +7,10 @@ export function isLocale(value: string | undefined | null): value is Locale {
 
 const en = {
   "nav.house": "House",
+  "nav.sagas": "Sagas",
+  "nav.netherfiend": "Netherfiend",
+  "nav.seats": "Seats",
+  "nav.letters": "Letters",
   "nav.services": "Services",
   "nav.tiers": "Tiers",
   "nav.modules": "Modules",
@@ -41,6 +45,10 @@ const en = {
 
 const es: Record<keyof typeof en, string> = {
   "nav.house": "Casa",
+  "nav.sagas": "Sagas",
+  "nav.netherfiend": "Netherfiend",
+  "nav.seats": "Asientos",
+  "nav.letters": "Cartas",
   "nav.services": "Oficios",
   "nav.tiers": "Asientos",
   "nav.modules": "Módulos",
@@ -75,6 +83,10 @@ const es: Record<keyof typeof en, string> = {
 
 const hi: Record<keyof typeof en, string> = {
   "nav.house": "घर",
+  "nav.sagas": "गाथाएँ",
+  "nav.netherfiend": "Netherfiend",
+  "nav.seats": "आसन",
+  "nav.letters": "पत्र",
   "nav.services": "सेवाएँ",
   "nav.tiers": "आसन",
   "nav.modules": "मॉड्यूल",

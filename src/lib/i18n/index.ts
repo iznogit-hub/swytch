@@ -16,13 +16,11 @@ export function t(locale: Locale, key: MessageKey): string {
 
 const NAV_KEYS: Record<string, MessageKey> = {
   "/": "nav.house",
-  "/services": "nav.services",
-  "/tiers": "nav.tiers",
-  "/modules": "nav.modules",
-  "/catalog": "nav.catalog",
+  "/sagas": "nav.sagas",
+  "/netherfiend": "nav.netherfiend",
+  "/seats": "nav.seats",
   "/library": "nav.library",
-  "/netherfiend/halloween": "nav.halloween",
-  "/netherfiend/how-it-works": "nav.how",
+  "/letters": "nav.letters",
 };
 
 export function navLabel(locale: Locale, href: string, fallback: string): string {

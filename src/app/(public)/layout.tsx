@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import { Cinzel, Literata } from "next/font/google";
+import { Bangers, Cinzel, Literata } from "next/font/google";
 import { StorefrontShell } from "@/components/storefront/shell";
 import { getLocale } from "@/lib/i18n";
 import "@/styles/gothic.css";
+import "@/styles/comic.css";
 
 const display = Cinzel({ subsets: ["latin"], weight: ["500", "700"], variable: "--nz-display", display: "swap" });
 const text = Literata({ subsets: ["latin"], weight: ["400", "600"], variable: "--nz-text", display: "swap" });
+const fx = Bangers({ subsets: ["latin"], weight: "400", variable: "--cb-fx", display: "swap" });
 
 export const metadata: Metadata = {
   title: {
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
 export default async function PublicLayout({ children }: { children: ReactNode }) {
   const locale = await getLocale();
   return (
-    <div className={`${display.variable} ${text.variable}`}>
+    <div className={`${display.variable} ${text.variable} ${fx.variable}`}>
       {children && <StorefrontShell locale={locale}>{children}</StorefrontShell>}
     </div>
   );
