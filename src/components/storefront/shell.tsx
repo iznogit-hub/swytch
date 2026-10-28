@@ -7,6 +7,7 @@ import { CartLink, CartProvider } from "./cart";
 import { Frame, Rule } from "./frame";
 import { LanguageSwitcher } from "./language-switcher";
 import { StoreNav } from "./nav";
+import { ComicThemeToggle } from "@/components/comic/theme-toggle";
 
 export { Frame, Rule };
 
@@ -27,6 +28,7 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
           </span>
         </Link>
         <div className="ls-tools">
+          <ComicThemeToggle />
           <LanguageSwitcher locale={locale} />
           <CartLink />
           <nav className="ls-nav" aria-label="House">

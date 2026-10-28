@@ -73,6 +73,133 @@
   font-family: var(--font-text);
   font-size: 1.05rem;
   line-height: 1.6;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ==========================================================================
+   MIDNIGHT GOTHAM NOIR (DARK THEME) OVERRIDES
+   ========================================================================== */
+
+[data-comic-theme="dark"] .ls,
+html[data-comic-theme="dark"] body {
+  --bg-page: #080c16;
+  --bg-subtle: #0f172a;
+  --bg-card: #0f172a;
+  --ink-primary: #f8fafc;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --border-ink: #38bdf8;
+
+  --dc-navy: #030712;
+  --dc-ink: #000000;
+  --dc-yellow: #facc15;
+  --dc-blue: #3b82f6;
+  --dc-red: #ef4444;
+  --dc-green: #22c55e;
+  --dc-purple: #a855f7;
+
+  --wash-coral: #450a0a;
+  --wash-blue: #172554;
+  --wash-amber: #422006;
+  --wash-emerald: #022c22;
+  --wash-violet: #2e1065;
+  --wash-neutral: #1e293b;
+
+  --shadow-comic-sm: 2.5px 2.5px 0px #0284c7;
+  --shadow-comic: 4px 4px 0px #0284c7;
+  --shadow-comic-lg: 6px 6px 0px #0284c7;
+  --shadow-comic-xl: 8px 8px 0px #0284c7;
+  --shadow-comic-hover: 6px 6px 0px #38bdf8;
+
+  background-color: var(--bg-page);
+  background-image: 
+    radial-gradient(circle, rgba(56, 189, 248, 0.14) 1.5px, transparent 1.5px),
+    radial-gradient(ellipse 90% 40% at 50% 0%, rgba(29, 78, 216, 0.2), transparent);
+}
+
+[data-comic-theme="dark"] .ls h1 {
+  text-shadow: 3px 3px 0px #1d4ed8, 5px 5px 0px #000000;
+}
+
+[data-comic-theme="dark"] .ls-top {
+  background-color: rgba(8, 12, 22, 0.95);
+  border-bottom-color: var(--border-ink);
+}
+
+[data-comic-theme="dark"] .dc-corner-box {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: var(--border-ink);
+}
+
+[data-comic-theme="dark"] .dc-corner-box .dc-price {
+  color: #94a3b8;
+}
+
+[data-comic-theme="dark"] .dc-code-seal {
+  background-color: #0f172a;
+  border-color: var(--border-ink);
+}
+
+[data-comic-theme="dark"] .dc-code-seal .seal-top,
+[data-comic-theme="dark"] .dc-code-seal .seal-bot {
+  color: #f8fafc;
+}
+
+[data-comic-theme="dark"] .dc-caption-box {
+  background-color: #1e293b;
+  color: #f8fafc;
+  border-color: var(--dc-yellow);
+}
+
+[data-comic-theme="dark"] .dc-caption-box p {
+  color: #f8fafc;
+}
+
+[data-comic-theme="dark"] .dc-speech-bubble {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: var(--border-ink);
+}
+
+[data-comic-theme="dark"] .dc-speech-bubble p {
+  color: #f8fafc;
+}
+
+[data-comic-theme="dark"] .dc-speech-tail {
+  border-top-color: var(--border-ink);
+}
+
+[data-comic-theme="dark"] .dc-speech-tail-inner {
+  border-top-color: #0f172a;
+}
+
+[data-comic-theme="dark"] .dc-comic-page {
+  background-color: #0b1120;
+  border-color: var(--border-ink);
+  background-image: radial-gradient(circle, rgba(56, 189, 248, 0.16) 1.5px, transparent 1.5px);
+}
+
+[data-comic-theme="dark"] .ls-frame {
+  background-color: #0f172a;
+  border-color: var(--border-ink);
+}
+
+[data-comic-theme="dark"] .ls-btn-ghost {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: var(--border-ink);
+}
+
+[data-comic-theme="dark"] .ls-foot {
+  background-color: #080c16;
+  border-top-color: var(--border-ink);
+}
+
+[data-comic-theme="dark"] .ls-cart-pill {
+  background-color: #0f172a;
+  border-color: var(--border-ink);
+  color: var(--dc-yellow);
 }
 
 /* Headings with DC Comic Lettering */

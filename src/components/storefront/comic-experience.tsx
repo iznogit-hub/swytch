@@ -8,6 +8,7 @@ import { useCart } from "./cart";
 import { formatMinor } from "@/lib/shop/money";
 import { TIERS } from "@/config/storefront";
 import { useSfx } from "@/hooks/use-sfx";
+import { ComicThemeToggle } from "@/components/comic/theme-toggle";
 
 // Flatten all 56 panels into a single continuous stream
 interface FlatPanel {
@@ -97,7 +98,7 @@ export function ComicExperience() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState<number>(5000); // 5s per panel
-  const [viewMode, setViewMode] = useState<"cinema" | "spread" | "terminal">("cinema");
+  const [viewMode, setViewMode] = useState<"cinema" | "spread" | "gallery" | "terminal">("cinema");
   const [activeSagaSpread, setActiveSagaSpread] = useState(0); // 0 to 6 for spread mode
   const [commandOpen, setCommandOpen] = useState(false);
   const [burstActive, setBurstActive] = useState<string | null>(null);
@@ -285,8 +286,28 @@ export function ComicExperience() {
         >
           {/* Left: DC Corner Issue Box & Issue Title */}
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div className="dc-corner-box">
+            <div className="dc-corner-box" style={{ minWidth: 68 }}>
               <span className="dc-logo">DC / LOYAL</span>
+              <div
+                style={{
+                  position: "relative",
+                  width: 38,
+                  height: 38,
+                  borderRadius: "50%",
+                  overflow: "hidden",
+                  margin: "3px auto",
+                  border: "2px solid #090d16",
+                  boxShadow: "1px 1px 0px #090d16",
+                }}
+              >
+                <Image
+                  src="/stories/izno.jpg"
+                  alt="President Izno"
+                  fill
+                  sizes="38px"
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
               <span className="dc-issue">#{current.sagaIndex + 1}</span>
               <span className="dc-price">FREE · 100%</span>
             </div>
@@ -377,6 +398,25 @@ export function ComicExperience() {
               </button>
               <button
                 onClick={() => {
+                  setViewMode("gallery");
+                  play("click");
+                }}
+                style={{
+                  fontFamily: "var(--font-comic-title)",
+                  fontSize: "1rem",
+                  padding: "6px 12px",
+                  borderRadius: 6,
+                  border: viewMode === "gallery" ? "2px solid #090d16" : "none",
+                  backgroundColor: viewMode === "gallery" ? "#fde047" : "transparent",
+                  color: "#090d16",
+                  cursor: "pointer",
+                  boxShadow: viewMode === "gallery" ? "2px 2px 0px #090d16" : "none",
+                }}
+              >
+                🖼️ 56-Panel Gallery
+              </button>
+              <button
+                onClick={() => {
                   setViewMode("terminal");
                   play("click");
                 }}
@@ -395,6 +435,9 @@ export function ComicExperience() {
                 ⚡ Swarm Deck
               </button>
             </div>
+
+            {/* Comic Theme Toggle */}
+            <ComicThemeToggle />
 
             {/* Sound FX Toggle */}
             <button
@@ -601,22 +644,77 @@ export function ComicExperience() {
                 {/* Character Dialogue Speech Balloon */}
                 {current.speakerQuote && (
                   <div className="dc-speech-bubble">
-                    <span
-                      className="speaker-tag"
-                      style={{
-                        backgroundColor:
-                          current.speaker === "izno"
-                            ? "#1d4ed8"
-                            : current.speaker === "hush"
-                            ? "#7c3aed"
-                            : current.speaker === "author"
-                            ? "#dc2626"
-                            : "#090d16",
-                      }}
-                    >
-                      {current.speaker.toUpperCase()} SPEAKS:
-                    </span>
-                    <p style={{ fontSize: "1.12rem", fontStyle: "italic", margin: 0, color: "#090d16" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
+                      {current.speaker === "izno" ? (
+                        <div
+                          style={{
+                            position: "relative",
+                            width: 38,
+                            height: 38,
+                            borderRadius: "50%",
+                            overflow: "hidden",
+                            border: "2px solid #090d16",
+                            flexShrink: 0,
+                            boxShadow: "1.5px 1.5px 0px #090d16",
+                          }}
+                        >
+                          <Image
+                            src="/stories/izno.jpg"
+                            alt="President Izno"
+                            fill
+                            sizes="38px"
+                            style={{ objectFit: "cover" }}
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          style={{
+                            width: 34,
+                            height: 34,
+                            borderRadius: "50%",
+                            backgroundColor:
+                              current.speaker === "hush"
+                                ? "#7c3aed"
+                                : current.speaker === "author"
+                                ? "#dc2626"
+                                : current.speaker === "bramwell"
+                                ? "#2563eb"
+                                : current.speaker === "fennick"
+                                ? "#10b981"
+                                : "#090d16",
+                            color: "#ffffff",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            fontFamily: "var(--font-comic-title)",
+                            fontSize: "1.1rem",
+                            border: "2px solid #090d16",
+                            flexShrink: 0,
+                          }}
+                        >
+                          {current.speaker[0].toUpperCase()}
+                        </div>
+                      )}
+
+                      <span
+                        className="speaker-tag"
+                        style={{
+                          margin: 0,
+                          backgroundColor:
+                            current.speaker === "izno"
+                              ? "#1d4ed8"
+                              : current.speaker === "hush"
+                              ? "#7c3aed"
+                              : current.speaker === "author"
+                              ? "#dc2626"
+                              : "#090d16",
+                        }}
+                      >
+                        {current.speaker.toUpperCase()} SPEAKS:
+                      </span>
+                    </div>
+
+                    <p style={{ fontSize: "1.12rem", fontStyle: "italic", margin: 0, color: "var(--ink-primary)" }}>
                       &ldquo;{current.speakerQuote}&rdquo;
                     </p>
                     <div className="dc-speech-tail" />
@@ -1075,8 +1173,174 @@ export function ComicExperience() {
       )}
 
       {/* =========================================================================
-          4. VIEW MODE 3: BATCOMPUTER / SWARM TACTICAL DECK
+          VIEW MODE 3: ALL 56 BOOK AUTHOR SAGA PANELS (COMPLETE COMIC GALLERY)
          ========================================================================= */}
+      {viewMode === "gallery" && (
+        <section className="ls-wrap">
+          <div
+            style={{
+              backgroundColor: "var(--bg-card)",
+              border: "4px solid var(--border-ink)",
+              borderRadius: 20,
+              padding: "28px 32px",
+              boxShadow: "var(--shadow-comic-xl)",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: 16,
+                marginBottom: 28,
+                borderBottom: "3px solid var(--border-ink)",
+                paddingBottom: 16,
+              }}
+            >
+              <div>
+                <span className="ls-kicker">ALL 56 SAGA PANELS</span>
+                <h2 style={{ fontSize: "2.4rem", margin: "4px 0 0 0" }}>
+                  The 56-Panel Author Sovereignty Anthology
+                </h2>
+                <p style={{ fontWeight: 700, color: "var(--ink-secondary)", margin: "4px 0 0 0" }}>
+                  Every chapter and turning point illustrated across the 7 Sagas. Click any panel to jump into Cinema Auto-Play.
+                </p>
+              </div>
+
+              <div className="dc-onomatopoeia dc-burst-yellow" style={{ fontSize: "1.1rem" }}>
+                *56 UNIQUE PANELS*
+              </div>
+            </div>
+
+            {/* Render all 7 Sagas */}
+            <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
+              {SAGAS.map((saga, sIdx) => {
+                const sagaSlug = saga.id || `saga-${sIdx + 1}`;
+                return (
+                  <div
+                    key={sagaSlug}
+                    style={{
+                      border: "3.5px solid var(--border-ink)",
+                      borderRadius: 16,
+                      padding: 24,
+                      backgroundColor: "var(--wash-neutral)",
+                      boxShadow: "var(--shadow-comic)",
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        flexWrap: "wrap",
+                        gap: 12,
+                        marginBottom: 18,
+                        borderBottom: "2px solid var(--border-ink)",
+                        paddingBottom: 12,
+                      }}
+                    >
+                      <div>
+                        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                          <span
+                            style={{
+                              backgroundColor: "#1d4ed8",
+                              color: "#ffffff",
+                              fontFamily: "var(--font-comic-title)",
+                              fontSize: "0.95rem",
+                              padding: "2px 8px",
+                              borderRadius: 4,
+                            }}
+                          >
+                            ISSUE #{sIdx + 1}
+                          </span>
+                          <span className="ls-mark" style={{ backgroundColor: "var(--border-ink)" }}>
+                            {saga.tag}
+                          </span>
+                        </div>
+                        <h3 style={{ fontSize: "1.7rem", margin: "6px 0 2px 0" }}>
+                          {saga.number}: {saga.title}
+                        </h3>
+                        <span style={{ fontSize: "0.95rem", color: "var(--ink-muted)", fontWeight: 700, fontStyle: "italic" }}>
+                          {saga.subtitle}
+                        </span>
+                      </div>
+
+                      <Link
+                        href={`/sagas/${sagaSlug}`}
+                        className="ls-btn ls-btn-ghost"
+                        style={{ padding: "6px 16px", fontSize: "0.95rem" }}
+                      >
+                        Inspect Issue Forensic Breakdown →
+                      </Link>
+                    </div>
+
+                    {/* 8 Panels Grid for this Saga */}
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
+                        gap: 16,
+                      }}
+                    >
+                      {saga.panels.map((p, pIdx) => {
+                        const globalIdx = sIdx * 8 + pIdx;
+                        return (
+                          <div
+                            key={p.filename}
+                            onClick={() => {
+                              jumpToPanel(globalIdx);
+                              setViewMode("cinema");
+                            }}
+                            className="dc-panel"
+                            style={{
+                              cursor: "pointer",
+                              height: 290,
+                              backgroundColor: "#000000",
+                            }}
+                            title={`Click to play Panel ${globalIdx + 1}: ${p.title} in Cinema Mode`}
+                          >
+                            <Image
+                              src={`/stories/gallery/${p.filename}`}
+                              alt={p.title}
+                              fill
+                              sizes="(max-width: 768px) 100vw, 260px"
+                              style={{ objectFit: "cover" }}
+                            />
+                            <span
+                              className="dc-panel-badge"
+                              style={{
+                                backgroundColor: "var(--dc-yellow)",
+                                color: "#090d16",
+                                fontSize: "0.85rem",
+                              }}
+                            >
+                              #{globalIdx + 1}
+                            </span>
+
+                            <div
+                              className="dc-panel-caption"
+                              style={{
+                                fontSize: "0.82rem",
+                                padding: "8px 10px",
+                              }}
+                            >
+                              <strong style={{ color: "#090d16" }}>{p.title}</strong>
+                              <p style={{ margin: "2px 0 0 0", color: "#1e293b", fontSize: "0.78rem" }}>
+                                {p.prose.slice(0, 68)}...
+                              </p>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
       {viewMode === "terminal" && (
         <section className="ls-wrap">
           <div
@@ -1514,17 +1778,42 @@ export function ComicExperience() {
                 }}
               >
                 <div>
-                  <span className="ls-mark" style={{ backgroundColor: "#090d16" }}>
-                    FREE NOVELLA · BY PRESIDENT IZNO
-                  </span>
-                  <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4 }}>
-                    Netherfiend
-                  </h3>
-                  <p style={{ fontSize: "0.88rem", fontWeight: 800, color: "#64748b" }}>
-                    Grimdark Fantasy · Arcana Novella
-                  </p>
-                  <p style={{ fontSize: "0.98rem", fontWeight: 700, marginBlock: 14, color: "#334155" }}>
-                    Experience the writing of Loyalties President Izno. Instant free access in the web reading room. No login or payment required.
+                  <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 12 }}>
+                    <div
+                      style={{
+                        position: "relative",
+                        width: 68,
+                        height: 68,
+                        borderRadius: 12,
+                        overflow: "hidden",
+                        border: "3px solid #090d16",
+                        boxShadow: "3px 3px 0px #090d16",
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Image
+                        src="/stories/izno.jpg"
+                        alt="Izno holding the celestial chronometer"
+                        fill
+                        sizes="68px"
+                        style={{ objectFit: "cover" }}
+                      />
+                    </div>
+                    <div>
+                      <span className="ls-mark" style={{ backgroundColor: "#090d16" }}>
+                        FREE NOVELLA
+                      </span>
+                      <h3 style={{ fontSize: "1.5rem", margin: "4px 0 0 0" }}>
+                        Netherfiend
+                      </h3>
+                      <p style={{ fontSize: "0.85rem", fontWeight: 800, color: "#64748b", margin: 0 }}>
+                        By President Izno · Arcana Novella
+                      </p>
+                    </div>
+                  </div>
+
+                  <p style={{ fontSize: "0.98rem", fontWeight: 700, marginBlock: 12, color: "#334155" }}>
+                    Experience the dark fantasy writing of Loyalties President Izno. Instant free access in the web reading room. No login or payment required.
                   </p>
                 </div>
 

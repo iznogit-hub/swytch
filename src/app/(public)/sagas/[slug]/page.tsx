@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { DETAILED_SAGAS, getDetailedSagaBySlug } from "@/config/sagas-detail";
 import { Frame } from "@/components/storefront/frame";
+import { ComicThemeToggle } from "@/components/comic/theme-toggle";
 
 export function generateStaticParams() {
   const params: { slug: string }[] = [];
@@ -55,11 +56,32 @@ export default async function SagaDetailPage({
             ← Return to Main Comic Video (56 Panels)
           </Link>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <ComicThemeToggle />
             <span className="dc-onomatopoeia dc-burst-yellow" style={{ fontSize: "0.85rem", padding: "3px 10px" }}>
               *FORENSIC_DOSSIER*
             </span>
-            <div className="dc-corner-box">
+            <div className="dc-corner-box" style={{ minWidth: 68 }}>
               <span className="dc-logo">DC / LOYAL</span>
+              <div
+                style={{
+                  position: "relative",
+                  width: 38,
+                  height: 38,
+                  borderRadius: "50%",
+                  overflow: "hidden",
+                  margin: "3px auto",
+                  border: "2px solid #090d16",
+                  boxShadow: "1px 1px 0px #090d16",
+                }}
+              >
+                <Image
+                  src="/stories/izno.jpg"
+                  alt="President Izno"
+                  fill
+                  sizes="38px"
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
               <span className="dc-issue">#{saga.issueNumber}</span>
               <span className="dc-price">100% ROYALTY</span>
             </div>
