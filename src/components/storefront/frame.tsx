@@ -1,8 +1,18 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
-export function Frame({ children, className = "", id }: { children: ReactNode; className?: string; id?: string }) {
+export function Frame({
+  children,
+  className = "",
+  id,
+  style,
+}: {
+  children: ReactNode;
+  className?: string;
+  id?: string;
+  style?: CSSProperties;
+}) {
   return (
-    <div id={id} className={`ls-frame ${className}`}>
+    <div id={id} style={style} className={`ls-frame ${className}`}>
       <span className="ls-paint" aria-hidden="true" />
       <span className="ls-corner nw" aria-hidden="true" />
       <span className="ls-corner ne" aria-hidden="true" />

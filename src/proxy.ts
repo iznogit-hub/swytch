@@ -26,6 +26,7 @@ const PUBLIC_PAGES = [
   /^\/sign-in(?:\/|$)/,
   /^\/library(?:\/|$)/,
   /^\/sagas(?:\/|$)/,
+  /^\/story(?:\/|$)/,
   /^\/seats(?:\/|$)/,
   /^\/letters(?:\/|$)/,
   /^\/read(?:\/|$)/,
