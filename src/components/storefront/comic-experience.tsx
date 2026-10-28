@@ -6,7 +6,8 @@ import Link from "next/link";
 import { SAGAS } from "./sagas-viewer";
 import { useCart } from "./cart";
 import { formatMinor } from "@/lib/shop/money";
-import { offerBySlug, TIERS } from "@/config/storefront";
+import { TIERS } from "@/config/storefront";
+import { useSfx } from "@/hooks/use-sfx";
 
 // Flatten all 56 panels into a single continuous stream
 interface FlatPanel {
@@ -17,45 +18,59 @@ interface FlatPanel {
   sagaTitle: string;
   sagaSubtitle: string;
   sagaTag: string;
+  sagaSlug: string;
   filename: string;
   title: string;
   prose: string;
   swarmSolution?: string;
-  speaker?: "author" | "izno" | "hush" | "narrator";
-  speakerQuote?: string;
+  speaker: "author" | "izno" | "hush" | "bramwell" | "fennick" | "nyxa" | "narrator";
+  speakerQuote: string;
+  soundFx: string;
 }
+
+const SOUND_FX_LIST = [
+  "*BAM!*", "*KRAK!*", "*SWARM_SYNCED!*", "*ZAP!*", "*DISPATCHED!*", "*CRACKLE!*",
+  "*100%_ROYALTIES!*", "*KDP_OVERRIDE!*", "*MAILER_IGNITED!*", "*SHADOW_PURGE!*"
+];
 
 const FLAT_PANELS: FlatPanel[] = SAGAS.flatMap((saga, sIdx) =>
   saga.panels.map((p, pIdx) => {
     const globalIdx = sIdx * 8 + pIdx;
-    let speaker: "author" | "izno" | "hush" | "narrator" = "narrator";
+    let speaker: FlatPanel["speaker"] = "narrator";
     let speakerQuote = "";
+    const soundFx = SOUND_FX_LIST[globalIdx % SOUND_FX_LIST.length];
 
-    // Assign character speech / dialogue on key panels
+    // Character dialogue script on key narrative beats
     if (globalIdx === 0) {
       speaker = "author";
-      speakerQuote = "I poured three years of my life into this. Someone has to hear it.";
-    } else if (globalIdx === 4) {
+      speakerQuote = "I poured three years of my soul into this manuscript... yet it remains invisible in the Amazon abyss.";
+    } else if (globalIdx === 3) {
       speaker = "hush";
-      speakerQuote = "Never ask strangers to buy before they taste your voice. Let's make them bleed for chapter one.";
-    } else if (globalIdx === 5) {
+      speakerQuote = "Never beg cold readers to buy. We entice them with Chapter One until they crave the whole vault.";
+    } else if (globalIdx === 4) {
       speaker = "izno";
-      speakerQuote = "Don't fight the algorithm. Build your own door.";
+      speakerQuote = "Don't fight the algorithm's rigged dice. We forge an automated door straight to your personal kingdom.";
     } else if (globalIdx === 11) {
       speaker = "izno";
-      speakerQuote = "You built their house, and now they charge you rent to sleep on the porch. That ends today.";
-    } else if (globalIdx === 18) {
+      speakerQuote = "You built their audience, and now they charge you rent to email your own fans. That tyranny ends today.";
+    } else if (globalIdx === 15) {
+      speaker = "nyxa";
+      speakerQuote = "The Letter-Hall is primed. Zero ghost subscribers; only a loyal coven that opens every dispatch.";
+    } else if (globalIdx === 21) {
+      speaker = "fennick";
+      speakerQuote = "EPUB, MOBI, and PDF formatted with surgical precision. Deliveries bypassing spam traps in under 4 seconds.";
+    } else if (globalIdx === 28) {
+      speaker = "bramwell";
+      speakerQuote = "Kindle KDP categories recalibrated. We bypass the congested noise and seize page-one rank.";
+    } else if (globalIdx === 35) {
       speaker = "hush";
-      speakerQuote = "Purge the ghosts. You don't need a crowd of zombies—you need a coven of fanatics.";
-    } else if (globalIdx === 26) {
-      speaker = "izno";
-      speakerQuote = "Publishers only know yesterday's trends. The readers for your book are out here right now.";
+      speakerQuote = "Review farms are fool's gold. Real readers with verified accounts are flocking to your advance copy legion.";
     } else if (globalIdx === 42) {
-      speaker = "hush";
-      speakerQuote = "Bots cannot buy paperbacks. Real devotion is an impenetrable fortress.";
+      speaker = "izno";
+      speakerQuote = "Every dollar spent on retail desks goes straight to you. 100% royalties, zero middlemen dipping their beak.";
     } else if (globalIdx === 55) {
       speaker = "izno";
-      speakerQuote = "Your words are protected. The castle is yours. Welcome to Loyalties.";
+      speakerQuote = "The castle gates are open. The automated swarm is yours. Welcome to Author Sovereignty.";
     }
 
     return {
@@ -66,12 +81,14 @@ const FLAT_PANELS: FlatPanel[] = SAGAS.flatMap((saga, sIdx) =>
       sagaTitle: saga.title,
       sagaSubtitle: saga.subtitle,
       sagaTag: saga.tag,
+      sagaSlug: saga.id || `saga-${sIdx + 1}`,
       filename: p.filename,
       title: p.title,
       prose: p.prose,
       swarmSolution: p.swarmSolution,
       speaker,
       speakerQuote,
+      soundFx,
     };
   })
 );
@@ -79,852 +96,1723 @@ const FLAT_PANELS: FlatPanel[] = SAGAS.flatMap((saga, sIdx) =>
 export function ComicExperience() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [speed, setSpeed] = useState<number>(5000); // 5s per panel default
-  const [soundEnabled, setSoundEnabled] = useState(true);
-  const [viewMode, setViewMode] = useState<"cinema" | "spread">("cinema");
-  const [authEmail, setAuthEmail] = useState("");
-  const [authSaved, setAuthSaved] = useState(false);
+  const [speed, setSpeed] = useState<number>(5000); // 5s per panel
+  const [viewMode, setViewMode] = useState<"cinema" | "spread" | "terminal">("cinema");
+  const [activeSagaSpread, setActiveSagaSpread] = useState(0); // 0 to 6 for spread mode
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [burstActive, setBurstActive] = useState<string | null>(null);
+
+  // Author Dossier State (Panel 16)
+  const [authorName, setAuthorName] = useState("");
+  const [penName, setPenName] = useState("");
+  const [authorEmail, setAuthorEmail] = useState("");
+  const [dossierClaimed, setDossierClaimed] = useState(false);
+
+  // Swarm Simulator State (Panel 32)
   const [selectedGenre, setSelectedGenre] = useState<string>("Dark Fantasy");
-  const [, startTransition] = useTransition();
+  const [diagnosticLog, setDiagnosticLog] = useState<string[]>([]);
+  const [diagnosticRunning, setDiagnosticRunning] = useState(false);
+
+  // Touch Swipe coordinates
+  const touchStartX = useRef<number | null>(null);
+  const touchEndX = useRef<number | null>(null);
 
   const cart = useCart();
+  const { play, muted, toggleMute } = useSfx();
   const current = FLAT_PANELS[currentIndex];
-  const audioClickRef = useRef<HTMLAudioElement | null>(null);
-  const audioSuccessRef = useRef<HTMLAudioElement | null>(null);
+  const [, startTransition] = useTransition();
 
-  // Initialize sounds
+  // Auto-play timer
   useEffect(() => {
-    audioClickRef.current = new Audio("/sounds/click.mp3");
-    audioSuccessRef.current = new Audio("/sounds/success.mp3");
-  }, []);
+    if (!isPlaying) return;
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => {
+        if (prev >= FLAT_PANELS.length - 1) {
+          setIsPlaying(false);
+          return prev;
+        }
+        play("hover");
+        return prev + 1;
+      });
+    }, speed);
+    return () => clearInterval(timer);
+  }, [isPlaying, speed, play]);
 
-  function playSfx(type: "click" | "success") {
-    if (!soundEnabled) return;
-    try {
-      if (type === "click" && audioClickRef.current) {
-        audioClickRef.current.currentTime = 0;
-        audioClickRef.current.play().catch(() => {});
-      } else if (type === "success" && audioSuccessRef.current) {
-        audioSuccessRef.current.currentTime = 0;
-        audioSuccessRef.current.play().catch(() => {});
-      }
-    } catch {
-      // Audio autoplay policy
-    }
-  }
+  // Sync Spread mode with current index
+  useEffect(() => {
+    setActiveSagaSpread(current.sagaIndex);
+  }, [current.sagaIndex]);
 
   // Keyboard Navigation
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+
       if (e.key === "ArrowRight" || e.key === " ") {
         e.preventDefault();
         nextPanel();
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
         prevPanel();
+      } else if (e.key === "m" || e.key === "M") {
+        e.preventDefault();
+        toggleMute();
+      } else if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+      } else if (e.key === "Escape") {
+        setCommandOpen(false);
       }
     }
+
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  });
-
-  // Video-like Auto Play Loop
-  useEffect(() => {
-    if (!isPlaying) return;
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => {
-        if (prev < FLAT_PANELS.length - 1) {
-          playSfx("click");
-          return prev + 1;
-        } else {
-          setIsPlaying(false);
-          playSfx("success");
-          return prev;
-        }
-      });
-    }, speed);
-    return () => clearInterval(interval);
-  }, [isPlaying, speed, soundEnabled]);
-
-  function goToPanel(index: number) {
-    const clamped = Math.max(0, Math.min(FLAT_PANELS.length - 1, index));
-    startTransition(() => {
-      setCurrentIndex(clamped);
-      playSfx("click");
-    });
-  }
+  }, [currentIndex, toggleMute]);
 
   function nextPanel() {
     if (currentIndex < FLAT_PANELS.length - 1) {
-      goToPanel(currentIndex + 1);
-    } else {
-      setIsPlaying(false);
-      playSfx("success");
+      play("click");
+      triggerBurst(FLAT_PANELS[currentIndex + 1].soundFx);
+      setCurrentIndex((i) => i + 1);
     }
   }
 
   function prevPanel() {
     if (currentIndex > 0) {
-      goToPanel(currentIndex - 1);
+      play("click");
+      triggerBurst(FLAT_PANELS[currentIndex - 1].soundFx);
+      setCurrentIndex((i) => i - 1);
     }
   }
 
-  function handleRegisterAuth(e: React.FormEvent) {
-    e.preventDefault();
-    if (!authEmail.includes("@")) return;
-    setAuthSaved(true);
-    playSfx("success");
+  function jumpToPanel(idx: number) {
+    play("click");
+    triggerBurst(FLAT_PANELS[idx].soundFx);
+    setCurrentIndex(idx);
+    setCommandOpen(false);
+  }
+
+  function triggerBurst(text: string) {
+    setBurstActive(text);
+    setTimeout(() => setBurstActive(null), 900);
+  }
+
+  // Touch Swipe handlers
+  function handleTouchStart(e: React.TouchEvent) {
+    touchStartX.current = e.targetTouches[0].clientX;
+  }
+
+  function handleTouchMove(e: React.TouchEvent) {
+    touchEndX.current = e.targetTouches[0].clientX;
+  }
+
+  function handleTouchEnd() {
+    if (!touchStartX.current || !touchEndX.current) return;
+    const distance = touchStartX.current - touchEndX.current;
+    const isLeftSwipe = distance > 50;
+    const isRightSwipe = distance < -50;
+
+    if (isLeftSwipe) {
+      nextPanel();
+    } else if (isRightSwipe) {
+      prevPanel();
+    }
+    touchStartX.current = null;
+    touchEndX.current = null;
+  }
+
+  // Run Swarm Diagnostics simulation
+  function runDiagnostics(genre: string) {
+    setSelectedGenre(genre);
+    setDiagnosticRunning(true);
+    play("click");
+    setDiagnosticLog([`[AGENT_INIT] Calibrating autonomous pipeline for genre: ${genre.toUpperCase()}...`]);
+
+    setTimeout(() => {
+      setDiagnosticLog((prev) => [
+        ...prev,
+        `[FENNICK] Reader delivery magnet deployed. EPUB/MOBI formatting verified.`,
+      ]);
+      play("hover");
+    }, 400);
+
+    setTimeout(() => {
+      setDiagnosticLog((prev) => [
+        ...prev,
+        `[NYXA] 7-Step reader loyalty drip sequence calibrated. Open-rate target: 54%.`,
+      ]);
+      play("hover");
+    }, 800);
+
+    setTimeout(() => {
+      setDiagnosticLog((prev) => [
+        ...prev,
+        `[BRAMWELL] Kindle KDP keyword matrices locked. Top 3 competitor category vulnerabilities identified.`,
+        `[PIPELINE_COMPLETE] Swarm ready for launch! 100% automated autonomy verified.`,
+      ]);
+      play("success");
+      setDiagnosticRunning(false);
+    }, 1300);
   }
 
   return (
-    <div className="ls-comic-experience" style={{ minHeight: "100dvh", backgroundColor: "#ffffff" }}>
+    <div
+      className="ls-comic-os"
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      style={{ paddingBottom: 60 }}
+    >
       {/* =========================================================================
-          TOP COMIC COMMAND BAR (Video Scrubber, AutoPlay, Chapters)
+          1. TOP DC COMIC ISSUE MASTHEAD & OS BAR
          ========================================================================= */}
-      <div
-        style={{
-          position: "sticky",
-          top: 60,
-          zIndex: 40,
-          backgroundColor: "#ffffff",
-          borderBottom: "3px solid #0f172a",
-          padding: "12px 24px",
-          boxShadow: "0 4px 12px rgba(15, 23, 42, 0.08)",
-        }}
-      >
-        <div className="ls-wrap" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          {/* Controls Header */}
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <button
-                onClick={() => {
-                  setIsPlaying(!isPlaying);
-                  playSfx("click");
-                }}
-                className={`ls-btn ${isPlaying ? "ls-btn-blue" : ""}`}
-                style={{
-                  padding: "8px 18px",
-                  fontSize: "0.9rem",
-                  boxShadow: "3px 3px 0px #0f172a",
-                }}
-              >
-                {isPlaying ? "⏸ Pause Comic" : "▶ Play Auto (Movie Mode)"}
-              </button>
-
-              <select
-                value={speed}
-                onChange={(e) => setSpeed(Number(e.target.value))}
-                style={{
-                  padding: "8px 12px",
-                  borderRadius: 8,
-                  border: "2px solid #0f172a",
-                  fontWeight: 700,
-                  fontSize: "0.85rem",
-                  backgroundColor: "#ffffff",
-                  cursor: "pointer",
-                }}
-                aria-label="Auto-play speed"
-              >
-                <option value={6000}>Pace: Relaxed (6s)</option>
-                <option value={4500}>Pace: Normal (4.5s)</option>
-                <option value={3000}>Pace: Fast (3s)</option>
-              </select>
-
-              <button
-                onClick={() => setSoundEnabled(!soundEnabled)}
-                style={{
-                  padding: "8px 12px",
-                  borderRadius: 8,
-                  border: "2px solid #0f172a",
-                  background: soundEnabled ? "#fff1f2" : "#ffffff",
-                  fontWeight: 800,
-                  fontSize: "0.85rem",
-                  cursor: "pointer",
-                }}
-                title={soundEnabled ? "Mute sound effects" : "Enable sound effects"}
-              >
-                {soundEnabled ? "🔊 SFX ON" : "🔇 SFX OFF"}
-              </button>
+      <section className="ls-wrap" style={{ marginTop: 16, marginBottom: 20 }}>
+        <div
+          style={{
+            backgroundColor: "#ffffff",
+            border: "3.5px solid #090d16",
+            borderRadius: 16,
+            padding: "16px 20px",
+            boxShadow: "6px 6px 0px #090d16",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 16,
+            backgroundImage: "radial-gradient(circle, rgba(203, 213, 225, 0.4) 1.5px, transparent 1.5px)",
+            backgroundSize: "14px 14px",
+          }}
+        >
+          {/* Left: DC Corner Issue Box & Issue Title */}
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <div className="dc-corner-box">
+              <span className="dc-logo">DC / LOYAL</span>
+              <span className="dc-issue">#{current.sagaIndex + 1}</span>
+              <span className="dc-price">FREE · 100%</span>
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 6, fontWeight: 800, fontSize: "0.95rem" }}>
-                <span>PANEL</span>
+            <div>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <span
                   style={{
-                    backgroundColor: "#f43f5e",
+                    backgroundColor: "#dc2626",
                     color: "#ffffff",
+                    fontFamily: "var(--font-comic-title)",
+                    fontSize: "0.95rem",
                     padding: "2px 8px",
-                    borderRadius: 6,
-                    border: "1.5px solid #0f172a",
+                    borderRadius: 4,
+                    border: "1.5px solid #090d16",
+                    letterSpacing: "0.05em",
                   }}
                 >
-                  {currentIndex + 1}
+                  ALL-STAR AUTHOR LEGION
                 </span>
-                <span style={{ color: "#64748b" }}>/ 56</span>
+                <span style={{ fontSize: "0.85rem", fontWeight: 800, color: "#64748b" }}>
+                  PANEL {currentIndex + 1} OF 56
+                </span>
               </div>
-
-              <div style={{ display: "flex", gap: 6 }}>
-                <button
-                  onClick={() => setViewMode("cinema")}
-                  style={{
-                    padding: "6px 12px",
-                    borderRadius: 6,
-                    border: "2px solid #0f172a",
-                    fontWeight: 700,
-                    fontSize: "0.82rem",
-                    backgroundColor: viewMode === "cinema" ? "#0f172a" : "#ffffff",
-                    color: viewMode === "cinema" ? "#ffffff" : "#0f172a",
-                    cursor: "pointer",
-                  }}
-                >
-                  Cinema
-                </button>
-                <button
-                  onClick={() => setViewMode("spread")}
-                  style={{
-                    padding: "6px 12px",
-                    borderRadius: 6,
-                    border: "2px solid #0f172a",
-                    fontWeight: 700,
-                    fontSize: "0.82rem",
-                    backgroundColor: viewMode === "spread" ? "#0f172a" : "#ffffff",
-                    color: viewMode === "spread" ? "#ffffff" : "#0f172a",
-                    cursor: "pointer",
-                  }}
-                >
-                  Spread
-                </button>
-              </div>
+              <h1
+                style={{
+                  fontSize: "1.85rem",
+                  marginTop: 4,
+                  marginBottom: 0,
+                  textShadow: "2px 2px 0px #fde047",
+                }}
+              >
+                {current.sagaNumber}: {current.sagaTitle}
+              </h1>
             </div>
           </div>
 
-          {/* Interactive Continuous 56-Panel Scrubber Bar */}
-          <div style={{ position: "relative", width: "100%", height: 16, display: "flex", alignItems: "center" }}>
+          {/* Right: Comic Code Authority Seal & Tactile Mode Controls */}
+          <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+            {/* View Mode Selector */}
             <div
               style={{
-                width: "100%",
-                height: 8,
-                backgroundColor: "#e2e8f0",
-                borderRadius: 999,
-                overflow: "hidden",
-                border: "1.5px solid #0f172a",
-                position: "relative",
+                display: "inline-flex",
+                backgroundColor: "#f1f5f9",
+                padding: 4,
+                borderRadius: 10,
+                border: "2.5px solid #090d16",
+                gap: 4,
               }}
             >
-              <div
-                style={{
-                  width: `${((currentIndex + 1) / 56) * 100}%`,
-                  height: "100%",
-                  backgroundColor: "#f43f5e",
-                  transition: isPlaying ? "width 0.3s linear" : "width 0.15s ease-out",
+              <button
+                onClick={() => {
+                  setViewMode("cinema");
+                  play("click");
                 }}
-              />
+                style={{
+                  fontFamily: "var(--font-comic-title)",
+                  fontSize: "1rem",
+                  padding: "6px 12px",
+                  borderRadius: 6,
+                  border: viewMode === "cinema" ? "2px solid #090d16" : "none",
+                  backgroundColor: viewMode === "cinema" ? "#fde047" : "transparent",
+                  color: "#090d16",
+                  cursor: "pointer",
+                  boxShadow: viewMode === "cinema" ? "2px 2px 0px #090d16" : "none",
+                }}
+              >
+                🎬 Cinema Video
+              </button>
+              <button
+                onClick={() => {
+                  setViewMode("spread");
+                  play("click");
+                }}
+                style={{
+                  fontFamily: "var(--font-comic-title)",
+                  fontSize: "1rem",
+                  padding: "6px 12px",
+                  borderRadius: 6,
+                  border: viewMode === "spread" ? "2px solid #090d16" : "none",
+                  backgroundColor: viewMode === "spread" ? "#fde047" : "transparent",
+                  color: "#090d16",
+                  cursor: "pointer",
+                  boxShadow: viewMode === "spread" ? "2px 2px 0px #090d16" : "none",
+                }}
+              >
+                📖 Comic Spread
+              </button>
+              <button
+                onClick={() => {
+                  setViewMode("terminal");
+                  play("click");
+                }}
+                style={{
+                  fontFamily: "var(--font-comic-title)",
+                  fontSize: "1rem",
+                  padding: "6px 12px",
+                  borderRadius: 6,
+                  border: viewMode === "terminal" ? "2px solid #090d16" : "none",
+                  backgroundColor: viewMode === "terminal" ? "#fde047" : "transparent",
+                  color: "#090d16",
+                  cursor: "pointer",
+                  boxShadow: viewMode === "terminal" ? "2px 2px 0px #090d16" : "none",
+                }}
+              >
+                ⚡ Swarm Deck
+              </button>
             </div>
 
-            {/* Saga Marker Dividers */}
-            {[0, 8, 16, 24, 32, 40, 48].map((markerIndex, sNum) => (
-              <button
-                key={markerIndex}
-                onClick={() => goToPanel(markerIndex)}
-                style={{
-                  position: "absolute",
-                  left: `${(markerIndex / 56) * 100}%`,
-                  width: 14,
-                  height: 14,
-                  borderRadius: "50%",
-                  backgroundColor: currentIndex >= markerIndex ? "#2563eb" : "#ffffff",
-                  border: "2px solid #0f172a",
-                  cursor: "pointer",
-                  transform: "translateX(-50%)",
-                  zIndex: 2,
-                }}
-                title={`Jump to Saga ${sNum + 1}`}
-              />
-            ))}
-          </div>
+            {/* Sound FX Toggle */}
+            <button
+              onClick={toggleMute}
+              title={muted ? "Unmute comic sounds" : "Mute comic sounds"}
+              style={{
+                fontFamily: "var(--font-comic-title)",
+                fontSize: "1.05rem",
+                padding: "8px 14px",
+                borderRadius: 10,
+                border: "2.5px solid #090d16",
+                backgroundColor: muted ? "#e2e8f0" : "#22c55e",
+                color: muted ? "#64748b" : "#ffffff",
+                cursor: "pointer",
+                boxShadow: "2.5px 2.5px 0px #090d16",
+              }}
+            >
+              {muted ? "🔇 SFX OFF" : "🔊 SFX ON"}
+            </button>
 
-          {/* Saga Chapter Jump Pills */}
-          <div style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 4 }}>
-            {SAGAS.map((saga, sIdx) => {
-              const startIdx = sIdx * 8;
-              const isCurrentSaga = current.sagaIndex === sIdx;
-              return (
-                <button
-                  key={saga.id}
-                  onClick={() => goToPanel(startIdx)}
-                  style={{
-                    padding: "4px 10px",
-                    borderRadius: 999,
-                    border: "1.5px solid #0f172a",
-                    fontSize: "0.78rem",
-                    fontWeight: 800,
-                    whiteSpace: "nowrap",
-                    cursor: "pointer",
-                    backgroundColor: isCurrentSaga ? "#f43f5e" : "#f8fafc",
-                    color: isCurrentSaga ? "#ffffff" : "#0f172a",
-                    boxShadow: isCurrentSaga ? "2px 2px 0px #0f172a" : "none",
-                    transition: "all 0.15s ease",
-                  }}
-                >
-                  {saga.number}: {saga.title}
-                </button>
-              );
-            })}
+            {/* Tactical Command Palette Button */}
+            <button
+              onClick={() => {
+                setCommandOpen(true);
+                play("click");
+              }}
+              style={{
+                fontFamily: "var(--font-comic-title)",
+                fontSize: "1.05rem",
+                padding: "8px 14px",
+                borderRadius: 10,
+                border: "2.5px solid #090d16",
+                backgroundColor: "#1d4ed8",
+                color: "#ffffff",
+                cursor: "pointer",
+                boxShadow: "2.5px 2.5px 0px #090d16",
+              }}
+            >
+              ⚡ COMIC OS (⌘K)
+            </button>
+
+            {/* Comics Code Authority Seal */}
+            <div className="dc-code-seal">
+              <span className="seal-top">APPROVED BY THE</span>
+              <span className="seal-star">★ ★ ★</span>
+              <span className="seal-bot">LOYALTIES COMICS CODE</span>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Floating Onomatopoeia Pop effect */}
+      {burstActive && (
+        <div
+          style={{
+            position: "fixed",
+            top: "22%",
+            right: "8%",
+            zIndex: 9999,
+            pointerEvents: "none",
+            animation: "burstPop 0.85s ease-out forwards",
+          }}
+        >
+          <div className="dc-onomatopoeia" style={{ fontSize: "2.2rem", padding: "10px 24px" }}>
+            {burstActive}
+          </div>
+        </div>
+      )}
 
       {/* =========================================================================
-          MAIN COMIC CANVAS: CINEMA MODE
+          2. VIEW MODE 1: DC CINEMA VIDEO PLAYER
          ========================================================================= */}
-      {viewMode === "cinema" ? (
-        <div className="ls-wrap" style={{ paddingBlock: 32 }}>
+      {viewMode === "cinema" && (
+        <section className="ls-wrap">
+          {/* Main Giant Comic Panel Frame */}
           <div
             style={{
-              display: "grid",
-              gridTemplateColumns: "minmax(340px, 1.15fr) 1fr",
-              gap: 36,
-              alignItems: "center",
               backgroundColor: "#ffffff",
-              border: "3px solid #0f172a",
+              border: "4px solid #090d16",
               borderRadius: 20,
-              padding: 32,
-              boxShadow: "8px 8px 0px #0f172a",
+              padding: "24px 28px",
+              boxShadow: "8px 8px 0px #090d16",
               position: "relative",
+              backgroundImage: "radial-gradient(circle, rgba(203, 213, 225, 0.45) 1.5px, transparent 1.5px)",
+              backgroundSize: "16px 16px",
             }}
           >
-            {/* Comic Header Stamp */}
+            {/* Top Bar with Saga Kicker & Direct Page Link */}
             <div
               style={{
-                position: "absolute",
-                top: -16,
-                left: 32,
-                backgroundColor: "#fef08a",
-                border: "2px solid #0f172a",
-                padding: "4px 14px",
-                borderRadius: 8,
-                fontWeight: 800,
-                fontSize: "0.82rem",
-                textTransform: "uppercase",
-                letterSpacing: "0.06em",
-                boxShadow: "2px 2px 0px #0f172a",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: 12,
+                marginBottom: 16,
               }}
             >
-              {current.sagaNumber} · {current.sagaTitle} (Panel {current.panelIndex + 1}/8)
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <span className="ls-kicker" style={{ margin: 0 }}>
+                  {current.sagaTag}
+                </span>
+                <span
+                  style={{
+                    fontFamily: "var(--font-comic-body)",
+                    fontWeight: 800,
+                    fontSize: "0.95rem",
+                    color: "#1e293b",
+                  }}
+                >
+                  Panel {current.panelIndex + 1}/8 · {current.title}
+                </span>
+              </div>
+
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <Link
+                  href={`/sagas/${current.sagaSlug}`}
+                  className="ls-btn ls-btn-ghost"
+                  style={{ padding: "6px 16px", fontSize: "0.95rem" }}
+                >
+                  Inspect Issue Forensic Breakdown →
+                </Link>
+              </div>
             </div>
 
-            {/* Left: Graphic Comic Panel */}
-            <div style={{ position: "relative" }}>
+            {/* Giant Comic Panel Layout (Grid: Artwork Left, Comic Speech/Narrative Right) */}
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1.1fr 0.9fr",
+                gap: 28,
+                alignItems: "center",
+              }}
+              className="dc-cinema-grid"
+            >
+              {/* Artwork Box with Comic Panel Border */}
               <div
                 style={{
                   position: "relative",
-                  width: "100%",
-                  aspectRatio: "1 / 1",
-                  borderRadius: 16,
+                  borderRadius: 14,
+                  border: "4px solid #090d16",
+                  boxShadow: "6px 6px 0px #090d16",
                   overflow: "hidden",
-                  border: "3px solid #0f172a",
-                  boxShadow: "6px 6px 0px #0f172a",
-                  backgroundColor: "#f8fafc",
+                  backgroundColor: "#000000",
+                  aspectRatio: "1 / 1",
+                  maxHeight: 520,
+                  margin: "0 auto",
+                  width: "100%",
                 }}
               >
                 <Image
                   src={`/stories/gallery/${current.filename}`}
                   alt={current.title}
                   fill
-                  sizes="(max-width: 768px) 100vw, 550px"
-                  style={{ objectFit: "cover" }}
                   priority
+                  style={{ objectFit: "cover" }}
                 />
+
+                {/* Top-Right Sound Effect Starburst */}
+                <button
+                  onClick={() => {
+                    play("click");
+                    triggerBurst(current.soundFx);
+                  }}
+                  className="dc-onomatopoeia"
+                  style={{
+                    position: "absolute",
+                    top: 14,
+                    right: 14,
+                    zIndex: 25,
+                  }}
+                >
+                  {current.soundFx}
+                </button>
+
+                {/* Bottom Panel Title Ribbon */}
+                <div
+                  style={{
+                    position: "absolute",
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    backgroundColor: "rgba(9, 13, 22, 0.92)",
+                    borderTop: "3px solid #fde047",
+                    color: "#ffffff",
+                    padding: "10px 16px",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    backdropFilter: "blur(6px)",
+                  }}
+                >
+                  <span style={{ fontFamily: "var(--font-comic-title)", fontSize: "1.15rem", letterSpacing: "0.04em" }}>
+                    {current.title}
+                  </span>
+                  <span style={{ fontFamily: "var(--font-comic-title)", color: "#fde047", fontSize: "0.95rem" }}>
+                    PANEL {current.panelIndex + 1}
+                  </span>
+                </div>
               </div>
 
-              {/* Comic Action Tag */}
-              <div
-                style={{
-                  position: "absolute",
-                  bottom: -12,
-                  right: 16,
-                  backgroundColor: "#f43f5e",
-                  color: "#ffffff",
-                  border: "2px solid #0f172a",
-                  borderRadius: 8,
-                  padding: "4px 12px",
-                  fontWeight: 900,
-                  fontSize: "0.8rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.08em",
-                  boxShadow: "3px 3px 0px #0f172a",
-                }}
-              >
-                {current.sagaTag}
+              {/* Right Column: Comic Speech Balloon & Narrative Yellow Card */}
+              <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+                {/* Character Dialogue Speech Balloon */}
+                {current.speakerQuote && (
+                  <div className="dc-speech-bubble">
+                    <span
+                      className="speaker-tag"
+                      style={{
+                        backgroundColor:
+                          current.speaker === "izno"
+                            ? "#1d4ed8"
+                            : current.speaker === "hush"
+                            ? "#7c3aed"
+                            : current.speaker === "author"
+                            ? "#dc2626"
+                            : "#090d16",
+                      }}
+                    >
+                      {current.speaker.toUpperCase()} SPEAKS:
+                    </span>
+                    <p style={{ fontSize: "1.12rem", fontStyle: "italic", margin: 0, color: "#090d16" }}>
+                      &ldquo;{current.speakerQuote}&rdquo;
+                    </p>
+                    <div className="dc-speech-tail" />
+                    <div className="dc-speech-tail-inner" />
+                  </div>
+                )}
+
+                {/* Classic DC Yellow Narrative Caption Box */}
+                <div className="dc-caption-box">
+                  <div className="dc-caption-header">
+                    <span>★ NARRATOR:</span>
+                    <span>{current.sagaNumber}</span>
+                  </div>
+                  <p style={{ fontSize: "1.05rem", margin: 0, color: "#090d16" }}>
+                    {current.prose}
+                  </p>
+                </div>
+
+                {/* Swarm Solution Callout (The Countermeasure) */}
+                {current.swarmSolution && (
+                  <div
+                    style={{
+                      backgroundColor: "#ecfdf5",
+                      border: "3px solid #10b981",
+                      borderRadius: 12,
+                      padding: "12px 16px",
+                      boxShadow: "3px 3px 0px #10b981",
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 8,
+                        fontFamily: "var(--font-comic-title)",
+                        color: "#047857",
+                        fontSize: "1.05rem",
+                        marginBottom: 4,
+                      }}
+                    >
+                      <span>⚡ AUTONOMOUS SWARM COUNTERMEASURE</span>
+                    </div>
+                    <p style={{ fontSize: "0.95rem", color: "#065f46", margin: 0, fontWeight: 700 }}>
+                      {current.swarmSolution}
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
 
-            {/* Right: Graphic Narration & Speech Bubbles */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-              {/* Caption Box */}
-              <div
-                style={{
-                  backgroundColor: "#fef9c3",
-                  border: "2px solid #0f172a",
-                  borderRadius: 10,
-                  padding: "16px 20px",
-                  boxShadow: "4px 4px 0px #0f172a",
-                  position: "relative",
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: "0.75rem",
-                    fontWeight: 900,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.08em",
-                    color: "#854d0e",
-                    display: "block",
-                    marginBottom: 4,
-                  }}
-                >
-                  Narration · {current.title}
-                </span>
-                <p style={{ fontSize: "1.2rem", fontWeight: 600, lineHeight: 1.55, color: "#1c1917" }}>
-                  &ldquo;{current.prose}&rdquo;
-                </p>
+            {/* =========================================================================
+                SCRUBBER TIMELINE & CINEMA PLAYBACK CONTROLS
+               ========================================================================= */}
+            <div
+              style={{
+                marginTop: 28,
+                paddingTop: 20,
+                borderTop: "3px solid #090d16",
+              }}
+            >
+              {/* Scrubber Bar (56 Panels) */}
+              <div style={{ display: "flex", gap: 3, marginBottom: 16 }}>
+                {FLAT_PANELS.map((p, idx) => {
+                  const isCurrent = idx === currentIndex;
+                  const isPast = idx < currentIndex;
+                  return (
+                    <button
+                      key={idx}
+                      onClick={() => jumpToPanel(idx)}
+                      title={`Jump to Panel ${idx + 1}: ${p.title} (${p.sagaTitle})`}
+                      style={{
+                        flex: 1,
+                        height: isCurrent ? 24 : 14,
+                        backgroundColor: isCurrent
+                          ? "#dc2626"
+                          : isPast
+                          ? "#1d4ed8"
+                          : "#cbd5e1",
+                        border: "1.5px solid #090d16",
+                        borderRadius: 3,
+                        cursor: "pointer",
+                        transition: "all 0.1s ease",
+                        transform: isCurrent ? "scaleY(1.3)" : "none",
+                      }}
+                    />
+                  );
+                })}
               </div>
 
-              {/* Speech Bubble (Character Dialogue) */}
-              {current.speakerQuote && (
-                <div
-                  style={{
-                    backgroundColor: current.speaker === "izno" ? "#eff6ff" : current.speaker === "hush" ? "#fdf4ff" : "#ffffff",
-                    border: "2px solid #0f172a",
-                    borderRadius: 16,
-                    padding: "16px 20px",
-                    boxShadow: "4px 4px 0px #0f172a",
-                    position: "relative",
-                  }}
-                >
-                  <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                    <span
-                      style={{
-                        fontSize: "0.78rem",
-                        fontWeight: 900,
-                        textTransform: "uppercase",
-                        padding: "2px 8px",
-                        borderRadius: 999,
-                        backgroundColor: current.speaker === "izno" ? "#2563eb" : current.speaker === "hush" ? "#a855f7" : "#f43f5e",
-                        color: "#ffffff",
-                      }}
-                    >
-                      {current.speaker === "izno" ? "Izno (President & Sage)" : current.speaker === "hush" ? "Hush (Marketing Witch)" : "The Author"}
-                    </span>
-                  </div>
-                  <p style={{ fontSize: "1.05rem", fontStyle: "italic", color: "#0f172a", fontWeight: 700 }}>
-                    &ldquo;{current.speakerQuote}&rdquo;
-                  </p>
-                </div>
-              )}
-
-              {/* Swarm Solution Badge */}
-              {current.swarmSolution && (
-                <div
-                  style={{
-                    backgroundColor: "#ecfdf5",
-                    border: "2px solid #059669",
-                    borderRadius: 12,
-                    padding: "14px 18px",
-                    boxShadow: "3px 3px 0px #059669",
-                  }}
-                >
-                  <strong style={{ fontSize: "0.82rem", textTransform: "uppercase", color: "#047857", letterSpacing: "0.06em", display: "flex", alignItems: "center", gap: 6 }}>
-                    <span>⚡</span> 100% Autonomous Pipeline Execution
-                  </strong>
-                  <p style={{ fontSize: "0.95rem", color: "#064e3b", fontWeight: 700, marginTop: 4 }}>
-                    {current.swarmSolution}
-                  </p>
-                </div>
-              )}
-
-              {/* Dedicated Pipeline Deep-Dive Link for this Saga */}
-              <Link
-                href={`/sagas/saga-${current.sagaIndex + 1}`}
-                className="ls-btn ls-btn-blue"
+              {/* Playback Button Controls */}
+              <div
                 style={{
                   display: "flex",
+                  justifyContent: "space-between",
                   alignItems: "center",
-                  justifyContent: "center",
-                  gap: 8,
-                  padding: "10px 18px",
-                  fontSize: "0.92rem",
-                  boxShadow: "3px 3px 0px #0f172a",
+                  flexWrap: "wrap",
+                  gap: 12,
                 }}
               >
-                <span>📖 Open Issue #{current.sagaIndex + 1} Pipeline Deep-Dive ({current.sagaTitle}) →</span>
-              </Link>
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                  <button
+                    onClick={prevPanel}
+                    disabled={currentIndex === 0}
+                    className="ls-btn ls-btn-ghost"
+                    style={{ padding: "8px 16px", opacity: currentIndex === 0 ? 0.4 : 1 }}
+                  >
+                    ← Previous
+                  </button>
 
-              {/* Navigation Actions */}
-              <div style={{ display: "flex", gap: 12, marginTop: 8 }}>
-                <button
-                  onClick={prevPanel}
-                  disabled={currentIndex === 0}
-                  className="ls-btn ls-btn-ghost"
-                  style={{
-                    flex: 1,
-                    opacity: currentIndex === 0 ? 0.35 : 1,
-                  }}
-                >
-                  ← Previous Panel
-                </button>
-                <button
-                  onClick={nextPanel}
-                  disabled={currentIndex === FLAT_PANELS.length - 1}
-                  className="ls-btn"
-                  style={{
-                    flex: 1,
-                    opacity: currentIndex === FLAT_PANELS.length - 1 ? 0.35 : 1,
-                  }}
-                >
-                  Next Panel →
-                </button>
+                  <button
+                    onClick={() => {
+                      setIsPlaying((p) => !p);
+                      play("click");
+                    }}
+                    className="ls-btn"
+                    style={{
+                      padding: "8px 20px",
+                      backgroundColor: isPlaying ? "#eab308" : "#dc2626",
+                    }}
+                  >
+                    {isPlaying ? "⏸ Pause Cinema" : "▶ Auto-Play Comic"}
+                  </button>
+
+                  <button
+                    onClick={nextPanel}
+                    disabled={currentIndex === FLAT_PANELS.length - 1}
+                    className="ls-btn ls-btn-blue"
+                    style={{
+                      padding: "8px 16px",
+                      opacity: currentIndex === FLAT_PANELS.length - 1 ? 0.4 : 1,
+                    }}
+                  >
+                    Next Panel →
+                  </button>
+                </div>
+
+                {/* Speed Toggle */}
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <span
+                    style={{
+                      fontFamily: "var(--font-comic-title)",
+                      fontSize: "0.95rem",
+                      color: "#64748b",
+                    }}
+                  >
+                    CINEMA SPEED:
+                  </span>
+                  {[
+                    { label: "3s", ms: 3000 },
+                    { label: "5s", ms: 5000 },
+                    { label: "8s", ms: 8000 },
+                  ].map((s) => (
+                    <button
+                      key={s.ms}
+                      onClick={() => {
+                        setSpeed(s.ms);
+                        play("click");
+                      }}
+                      style={{
+                        fontFamily: "var(--font-comic-title)",
+                        fontSize: "0.95rem",
+                        padding: "4px 10px",
+                        borderRadius: 6,
+                        border: "2px solid #090d16",
+                        backgroundColor: speed === s.ms ? "#fde047" : "#ffffff",
+                        color: "#090d16",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      ) : (
-        /* =========================================================================
-           SPREAD MODE: 8-Panel Comic Spread for Current Saga
-           ========================================================================= */
-        <div className="ls-wrap" style={{ paddingBlock: 32 }}>
-          <header style={{ marginBottom: 24, textAlign: "center" }}>
-            <span className="ls-kicker">{current.sagaNumber} Complete Spread</span>
-            <h2>{current.sagaTitle}</h2>
-            <p className="ls-lede" style={{ marginInline: "auto" }}>{current.sagaSubtitle}</p>
-            <div style={{ marginTop: 14 }}>
-              <Link
-                href={`/sagas/saga-${current.sagaIndex + 1}`}
-                className="ls-btn ls-btn-blue"
-                style={{ padding: "8px 18px", fontSize: "0.88rem" }}
-              >
-                📖 Open Full Issue #{current.sagaIndex + 1} Pipeline Deep-Dive ({current.sagaTitle}) →
-              </Link>
-            </div>
-          </header>
+        </section>
+      )}
 
-          <div className="ls-grid ls-grid-4">
-            {SAGAS[current.sagaIndex].panels.map((p, pIdx) => {
-              const gIdx = current.sagaIndex * 8 + pIdx;
-              const isSelected = gIdx === currentIndex;
+      {/* =========================================================================
+          3. VIEW MODE 2: DC MULTI-PANEL COMIC SPREAD (Authentic Graphic Novel Pages)
+         ========================================================================= */}
+      {viewMode === "spread" && (
+        <section className="ls-wrap">
+          {/* Saga Switcher Tabs */}
+          <div
+            style={{
+              display: "flex",
+              gap: 8,
+              overflowX: "auto",
+              paddingBottom: 12,
+              marginBottom: 16,
+            }}
+          >
+            {SAGAS.map((saga, sIdx) => {
+              const isActive = sIdx === activeSagaSpread;
+              const sagaSlug = saga.id || `saga-${sIdx + 1}`;
               return (
-                <div
-                  key={p.panelNumber}
-                  onClick={() => goToPanel(gIdx)}
+                <button
+                  key={sagaSlug}
+                  onClick={() => {
+                    setActiveSagaSpread(sIdx);
+                    setCurrentIndex(sIdx * 8);
+                    play("click");
+                  }}
                   style={{
-                    backgroundColor: "#ffffff",
-                    border: isSelected ? "3px solid #f43f5e" : "2px solid #0f172a",
-                    borderRadius: 14,
-                    overflow: "hidden",
+                    fontFamily: "var(--font-comic-title)",
+                    fontSize: "1.1rem",
+                    padding: "8px 16px",
+                    borderRadius: 10,
+                    border: "3px solid #090d16",
+                    backgroundColor: isActive ? "#dc2626" : "#ffffff",
+                    color: isActive ? "#ffffff" : "#090d16",
+                    boxShadow: isActive ? "4px 4px 0px #090d16" : "2px 2px 0px #090d16",
                     cursor: "pointer",
-                    boxShadow: isSelected ? "5px 5px 0px #f43f5e" : "3px 3px 0px #0f172a",
-                    transform: isSelected ? "translateY(-4px)" : "none",
-                    transition: "all 0.15s ease",
+                    whiteSpace: "nowrap",
                   }}
                 >
-                  <div style={{ position: "relative", width: "100%", aspectRatio: "1/1" }}>
-                    <Image
-                      src={`/stories/gallery/${p.filename}`}
-                      alt={p.title}
-                      fill
-                      sizes="250px"
-                      style={{ objectFit: "cover" }}
-                    />
-                  </div>
-                  <div style={{ padding: 12 }}>
-                    <span style={{ fontSize: "0.72rem", fontWeight: 800, color: "#64748b" }}>
-                      Panel {pIdx + 1}
-                    </span>
-                    <h4 style={{ fontSize: "0.95rem", margin: "2px 0 6px 0", color: "#0f172a" }}>
-                      {p.title}
-                    </h4>
-                    <p style={{ fontSize: "0.82rem", color: "#334155", lineClamp: 2, display: "-webkit-box", WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-                      {p.prose}
-                    </p>
-                  </div>
-                </div>
+                  Issue #{sIdx + 1}: {saga.title}
+                </button>
               );
             })}
           </div>
-        </div>
-      )}
 
-      {/* =========================================================================
-          INTERACTIVE STORY WAYPOINT 1 (At Panel 16):
-          The Sovereign Author Register (Instant Auth)
-         ========================================================================= */}
-      {currentIndex >= 15 && currentIndex <= 23 && (
-        <section className="ls-wrap" style={{ marginBlock: 24 }}>
-          <div
-            style={{
-              backgroundColor: "#eff6ff",
-              border: "3px solid #2563eb",
-              borderRadius: 18,
-              padding: "28px 32px",
-              boxShadow: "6px 6px 0px #2563eb",
-              display: "grid",
-              gridTemplateColumns: "1.2fr 1fr",
-              gap: 24,
-              alignItems: "center",
-            }}
-          >
-            <div>
-              <span className="ls-kicker ls-kicker-blue">Checkpoint: Author Sovereignty Gate</span>
-              <h3 style={{ fontSize: "1.6rem", color: "#1e3a8a", marginTop: 4 }}>
-                Ready to break free from the 70% tollbooth?
-              </h3>
-              <p style={{ fontSize: "0.98rem", color: "#1e40af", lineHeight: 1.5 }}>
-                Enter your email to link your manuscript with Izno and Hush. The multi-agent swarm will map your custom storefront in 60 seconds.
-              </p>
-            </div>
+          {/* Active Saga Graphic Novel 8-Panel Spread */}
+          {(() => {
+            const currentSaga = SAGAS[activeSagaSpread];
+            const panels = currentSaga.panels;
 
-            <div>
-              {!authSaved ? (
-                <form onSubmit={handleRegisterAuth} style={{ display: "flex", gap: 8 }}>
-                  <input
-                    type="email"
-                    required
-                    placeholder="Enter author pen-name or email..."
-                    value={authEmail}
-                    onChange={(e) => setAuthEmail(e.target.value)}
-                    style={{
-                      flex: 1,
-                      padding: "12px 16px",
-                      borderRadius: 10,
-                      border: "2px solid #0f172a",
-                      fontSize: "0.95rem",
-                      fontWeight: 600,
-                    }}
-                  />
-                  <button type="submit" className="ls-btn ls-btn-blue">
-                    Register
-                  </button>
-                </form>
-              ) : (
+            return (
+              <div className="dc-comic-page">
+                {/* Comic Issue Masthead Top Header */}
                 <div
                   style={{
-                    backgroundColor: "#dcfce7",
-                    border: "2px solid #16a34a",
-                    borderRadius: 10,
-                    padding: "12px 16px",
-                    fontWeight: 700,
-                    color: "#15803d",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    borderBottom: "3px solid #090d16",
+                    paddingBottom: 12,
+                    marginBottom: 20,
                   }}
                 >
-                  ✓ Sovereign credentials recorded for {authEmail}! Proceed to next chapter.
+                  <div>
+                    <span className="ls-kicker" style={{ margin: 0 }}>
+                      ISSUE #{activeSagaSpread + 1} · {currentSaga.tag}
+                    </span>
+                    <h2 style={{ fontSize: "2.4rem", marginTop: 4, marginBottom: 0 }}>
+                      {currentSaga.number}: {currentSaga.title}
+                    </h2>
+                    <p style={{ fontStyle: "italic", fontWeight: 700, color: "#64748b", margin: 0 }}>
+                      {currentSaga.subtitle}
+                    </p>
+                  </div>
+
+                  <Link
+                    href={`/sagas/${currentSaga.id || `saga-${activeSagaSpread + 1}`}`}
+                    className="ls-btn ls-btn-yellow"
+                    style={{ padding: "8px 18px", fontSize: "1rem" }}
+                  >
+                    Forensic Breakdown →
+                  </Link>
                 </div>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
 
-      {/* =========================================================================
-          INTERACTIVE STORY WAYPOINT 2 (At Panel 32):
-          The Swarm Diagnostic Simulator
-         ========================================================================= */}
-      {currentIndex >= 31 && currentIndex <= 39 && (
-        <section className="ls-wrap" style={{ marginBlock: 24 }}>
-          <div
-            style={{
-              backgroundColor: "#fefce8",
-              border: "3px solid #ca8a04",
-              borderRadius: 18,
-              padding: "28px 32px",
-              boxShadow: "6px 6px 0px #ca8a04",
-            }}
-          >
-            <span className="ls-kicker ls-kicker-amber">Interactive Swarm Diagnostic</span>
-            <h3 style={{ fontSize: "1.5rem", color: "#854d0e", marginTop: 4 }}>
-              Select Your Genre to See The Swarm in Real-Time:
-            </h3>
+                {/* DC Graphic Novel Asymmetric 4-Tier Grid */}
+                <div className="dc-page-gutter">
+                  {/* TIER 1: Massive Hero Splash Panel (Panel 1) */}
+                  <div
+                    className="dc-panel"
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "1.2fr 0.8fr",
+                      minHeight: 360,
+                      backgroundColor: "#ffffff",
+                    }}
+                  >
+                    <div style={{ position: "relative", minHeight: 320 }}>
+                      <Image
+                        src={`/stories/gallery/${panels[0].filename}`}
+                        alt={panels[0].title}
+                        fill
+                        style={{ objectFit: "cover" }}
+                      />
+                      <span className="dc-panel-badge">SPLASH PANEL 1</span>
+                    </div>
 
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBlock: 12 }}>
-              {["Dark Fantasy", "Romance", "Psychological Thriller", "Sci-Fi", "Historical"].map((g) => (
-                <button
-                  key={g}
-                  onClick={() => setSelectedGenre(g)}
+                    <div
+                      style={{
+                        padding: 24,
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "center",
+                        backgroundColor: "#fef9c3",
+                        borderLeft: "3.5px solid #090d16",
+                      }}
+                    >
+                      <h3 style={{ fontSize: "1.6rem", color: "#b91c1c" }}>{panels[0].title}</h3>
+                      <p style={{ fontSize: "1.05rem", fontWeight: 700, color: "#090d16", marginTop: 8 }}>
+                        {panels[0].prose}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* TIER 2: Dual Action Battle Panels (Panels 2 & 3) */}
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                    {[panels[1], panels[2]].map((p, pSubIdx) => (
+                      <div key={p.filename} className="dc-panel" style={{ height: 320 }}>
+                        <Image
+                          src={`/stories/gallery/${p.filename}`}
+                          alt={p.title}
+                          fill
+                          style={{ objectFit: "cover" }}
+                        />
+                        <span className="dc-panel-badge">PANEL {pSubIdx + 2}</span>
+                        <div className="dc-panel-caption">
+                          <strong>{p.title}:</strong> {p.prose}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* TIER 3: Panoramic Letterbox Panel (Panel 4) */}
+                  <div
+                    className="dc-panel"
+                    style={{
+                      height: 240,
+                      position: "relative",
+                    }}
+                  >
+                    <Image
+                      src={`/stories/gallery/${panels[3].filename}`}
+                      alt={panels[3].title}
+                      fill
+                      style={{ objectFit: "cover" }}
+                    />
+                    <span className="dc-panel-badge">CRISIS LETTERBOX · PANEL 4</span>
+                    <div
+                      className="dc-panel-caption"
+                      style={{
+                        background: "rgba(220, 38, 38, 0.95)",
+                        color: "#ffffff",
+                        borderTop: "3px solid #090d16",
+                      }}
+                    >
+                      <strong>{panels[3].title}:</strong> {panels[3].prose}
+                    </div>
+                  </div>
+
+                  {/* TIER 4: The Swarm Strikes! (Panels 5, 6, 7, 8 in 4-Column Grid) */}
+                  <div style={{ marginTop: 12 }}>
+                    <div
+                      style={{
+                        backgroundColor: "#10b981",
+                        color: "#ffffff",
+                        fontFamily: "var(--font-comic-title)",
+                        fontSize: "1.2rem",
+                        padding: "6px 16px",
+                        border: "3px solid #090d16",
+                        borderRadius: "8px 8px 0 0",
+                        display: "inline-block",
+                      }}
+                    >
+                      ⚡ THE AUTONOMOUS SWARM COUNTERMEASURE · PANELS 5 TO 8
+                    </div>
+
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                        gap: 14,
+                        backgroundColor: "#ecfdf5",
+                        border: "3.5px solid #090d16",
+                        padding: 16,
+                        borderRadius: "0 12px 12px 12px",
+                      }}
+                    >
+                      {panels.slice(4).map((p, pSubIdx) => (
+                        <div
+                          key={p.filename}
+                          className="dc-panel"
+                          style={{ height: 260, backgroundColor: "#ffffff" }}
+                        >
+                          <Image
+                            src={`/stories/gallery/${p.filename}`}
+                            alt={p.title}
+                            fill
+                            style={{ objectFit: "cover" }}
+                          />
+                          <span className="dc-panel-badge" style={{ backgroundColor: "#10b981", color: "#ffffff" }}>
+                            PANEL {pSubIdx + 5}
+                          </span>
+                          <div
+                            className="dc-panel-caption"
+                            style={{
+                              background: "rgba(255, 255, 255, 0.96)",
+                              fontSize: "0.85rem",
+                            }}
+                          >
+                            <strong style={{ color: "#047857" }}>{p.title}</strong>
+                            <p style={{ margin: "4px 0 0 0", color: "#1e293b" }}>{p.prose.slice(0, 85)}...</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Page Turn Controls */}
+                <div
                   style={{
-                    padding: "6px 14px",
-                    borderRadius: 999,
-                    border: "2px solid #0f172a",
-                    fontWeight: 800,
-                    fontSize: "0.85rem",
-                    cursor: "pointer",
-                    backgroundColor: selectedGenre === g ? "#ca8a04" : "#ffffff",
-                    color: selectedGenre === g ? "#ffffff" : "#0f172a",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    marginTop: 24,
+                    paddingTop: 16,
+                    borderTop: "3px solid #090d16",
                   }}
                 >
-                  {g}
-                </button>
-              ))}
-            </div>
+                  <button
+                    onClick={() => {
+                      if (activeSagaSpread > 0) {
+                        setActiveSagaSpread((s) => s - 1);
+                        setCurrentIndex((activeSagaSpread - 1) * 8);
+                        play("click");
+                      }
+                    }}
+                    disabled={activeSagaSpread === 0}
+                    className="ls-btn ls-btn-ghost"
+                    style={{ opacity: activeSagaSpread === 0 ? 0.4 : 1 }}
+                  >
+                    ← Issue #{activeSagaSpread}: {activeSagaSpread > 0 ? SAGAS[activeSagaSpread - 1].title : ""}
+                  </button>
 
-            <p style={{ fontSize: "0.95rem", color: "#713f12", fontWeight: 600 }}>
-              ⚡ <strong>Swarm Diagnostic for {selectedGenre}:</strong> Agent Fennick generates custom EPUB formatting,
-              Agent Nyxa activates the 7-day genre-specific drip letters, and Agent Bramwell configures top-ranking KDP keywords.
-            </p>
-          </div>
+                  <span style={{ fontFamily: "var(--font-comic-title)", fontSize: "1.2rem" }}>
+                    ISSUE {activeSagaSpread + 1} OF 7 · GRAPHIC NOVEL SPREAD
+                  </span>
+
+                  <button
+                    onClick={() => {
+                      if (activeSagaSpread < SAGAS.length - 1) {
+                        setActiveSagaSpread((s) => s + 1);
+                        setCurrentIndex((activeSagaSpread + 1) * 8);
+                        play("click");
+                      }
+                    }}
+                    disabled={activeSagaSpread === SAGAS.length - 1}
+                    className="ls-btn ls-btn-blue"
+                    style={{ opacity: activeSagaSpread === SAGAS.length - 1 ? 0.4 : 1 }}
+                  >
+                    Issue #{activeSagaSpread + 2}: {activeSagaSpread < SAGAS.length - 1 ? SAGAS[activeSagaSpread + 1].title : ""} →
+                  </button>
+                </div>
+              </div>
+            );
+          })()}
         </section>
       )}
 
       {/* =========================================================================
-          INTERACTIVE STORY WAYPOINT 3 & CLIMAX (Panels 48 to 56):
-          The Grand Finale & Integrated Cart Checkout
+          4. VIEW MODE 3: BATCOMPUTER / SWARM TACTICAL DECK
          ========================================================================= */}
-      {currentIndex >= 48 && (
-        <section className="ls-wrap" style={{ marginBlock: 36 }}>
+      {viewMode === "terminal" && (
+        <section className="ls-wrap">
           <div
             style={{
               backgroundColor: "#ffffff",
-              border: "4px solid #0f172a",
-              borderRadius: 24,
-              padding: "40px 36px",
-              boxShadow: "8px 8px 0px #0f172a",
-              textAlign: "center",
-              background: "linear-gradient(145deg, #ffffff 0%, #fff1f2 100%)",
+              border: "4px solid #090d16",
+              borderRadius: 20,
+              padding: "28px",
+              boxShadow: "8px 8px 0px #090d16",
             }}
           >
-            <span className="ls-kicker">Sovereignty Unlocked</span>
-            <h2 style={{ fontSize: "2.4rem", marginTop: 8, marginBottom: 12 }}>
-              The Story Doesn&apos;t End Here. It Begins Now.
-            </h2>
-            <p className="ls-lede" style={{ marginInline: "auto", maxWidth: "60ch" }}>
-              You have journeyed through all 7 Sagas. The multi-agent swarm is primed.
-              Claim your seat, add your launch package to cart, or read Izno&apos;s <em>Netherfiend</em> free.
-            </p>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
+              <div>
+                <span className="ls-kicker" style={{ backgroundColor: "#dbeafe", borderColor: "#1d4ed8", color: "#1d4ed8" }}>
+                  BATCOMPUTER // THE 6 GUARDIANS
+                </span>
+                <h2 style={{ fontSize: "2.2rem", marginTop: 4, marginBottom: 0 }}>
+                  Autonomous Swarm Command Console
+                </h2>
+                <p style={{ fontWeight: 700, color: "#64748b" }}>
+                  Real-time telemetry and countermeasure protocols for book authors.
+                </p>
+              </div>
 
-            {/* Quick Cart Actions */}
+              <div className="dc-onomatopoeia dc-burst-green">
+                *100% OPERATIONAL*
+              </div>
+            </div>
+
+            {/* The 6 Agents Grid */}
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-                gap: 20,
-                marginTop: 32,
-                textAlign: "left",
+                gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+                gap: 18,
+                marginBottom: 28,
               }}
             >
-              {/* Card 1: Netherfiend (Free) */}
+              {[
+                {
+                  name: "Fennick",
+                  title: "The Courier",
+                  jurisdiction: "BookFunnel & Magnet Delivery",
+                  power: "99.8%",
+                  latency: "18ms",
+                  color: "#1d4ed8",
+                  action: "Deliver EPUB/PDF to Kindle with 0 friction",
+                },
+                {
+                  name: "Nyxa",
+                  title: "The Letter-Hall",
+                  jurisdiction: "MailerLite Drip Campaigns",
+                  power: "100%",
+                  latency: "42ms",
+                  color: "#7c3aed",
+                  action: "Purge ghost lists and automate 54% open-rate sequences",
+                },
+                {
+                  name: "Bramwell",
+                  title: "The Herald",
+                  jurisdiction: "Kindle KDP & Telegram Feeds",
+                  power: "98.4%",
+                  latency: "250ms",
+                  color: "#dc2626",
+                  action: "Bypass congested categories to capture Amazon page 1",
+                },
+                {
+                  name: "Ottoline",
+                  title: "The Analyst",
+                  jurisdiction: "ARC Screening & Review Legion",
+                  power: "96.5%",
+                  latency: "80ms",
+                  color: "#eab308",
+                  action: "Screen verified human reviewers; weed out bots",
+                },
+                {
+                  name: "Thessaly",
+                  title: "The Scribe",
+                  jurisdiction: "Blurb & Email Copy Engine",
+                  power: "99.1%",
+                  latency: "95ms",
+                  color: "#059669",
+                  action: "Synthesize high-conversion back-cover blurb copy",
+                },
+                {
+                  name: "Corvinus",
+                  title: "The Strategist",
+                  jurisdiction: "Niche Discovery & Royalties",
+                  power: "97.9%",
+                  latency: "120ms",
+                  color: "#0f172a",
+                  action: "Protect 100% direct payments via Razorpay & PayPal",
+                },
+              ].map((agent) => (
+                <div
+                  key={agent.name}
+                  style={{
+                    backgroundColor: "#f8fafc",
+                    border: "3px solid #090d16",
+                    borderRadius: 14,
+                    padding: 18,
+                    boxShadow: "4px 4px 0px #090d16",
+                  }}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                      <div
+                        style={{
+                          width: 36,
+                          height: 36,
+                          borderRadius: 8,
+                          backgroundColor: agent.color,
+                          color: "#ffffff",
+                          fontFamily: "var(--font-comic-title)",
+                          fontSize: "1.2rem",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          border: "2px solid #090d16",
+                        }}
+                      >
+                        {agent.name[0]}
+                      </div>
+                      <div>
+                        <h4 style={{ margin: 0, fontSize: "1.2rem" }}>{agent.name}</h4>
+                        <span style={{ fontSize: "0.8rem", fontWeight: 800, color: agent.color }}>
+                          {agent.title}
+                        </span>
+                      </div>
+                    </div>
+
+                    <span
+                      style={{
+                        backgroundColor: "#ecfdf5",
+                        color: "#047857",
+                        border: "1.5px solid #10b981",
+                        padding: "2px 8px",
+                        borderRadius: 999,
+                        fontSize: "0.78rem",
+                        fontWeight: 800,
+                      }}
+                    >
+                      ● {agent.power} POWER
+                    </span>
+                  </div>
+
+                  <p style={{ fontSize: "0.92rem", fontWeight: 700, marginBlock: 12, color: "#334155" }}>
+                    {agent.action}
+                  </p>
+
+                  <div
+                    style={{
+                      borderTop: "1.5px solid #e2e8f0",
+                      paddingTop: 8,
+                      fontSize: "0.8rem",
+                      color: "#64748b",
+                      fontWeight: 700,
+                      display: "flex",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <span>Domain: {agent.jurisdiction}</span>
+                    <span>Sync: {agent.latency}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Interactive Swarm Live Diagnostic Simulator */}
+            <div
+              style={{
+                backgroundColor: "#090d16",
+                border: "3.5px solid #090d16",
+                borderRadius: 14,
+                padding: 20,
+                color: "#22c55e",
+                fontFamily: "monospace",
+                boxShadow: "6px 6px 0px #090d16",
+              }}
+            >
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+                <span style={{ color: "#fde047", fontWeight: 800, fontFamily: "var(--font-comic-title)", fontSize: "1.1rem" }}>
+                  TEST LIVE AGENT PIPELINE FOR YOUR NOVEL:
+                </span>
+                <span style={{ color: "#94a3b8", fontSize: "0.85rem" }}>STATUS: LISTENING</span>
+              </div>
+
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
+                {["Dark Fantasy", "Cyberpunk", "Romance", "LitRPG", "Sci-Fi", "Psychological Thriller"].map((genre) => (
+                  <button
+                    key={genre}
+                    onClick={() => runDiagnostics(genre)}
+                    disabled={diagnosticRunning}
+                    style={{
+                      fontFamily: "var(--font-comic-title)",
+                      fontSize: "0.95rem",
+                      padding: "6px 14px",
+                      borderRadius: 6,
+                      border: "2px solid #22c55e",
+                      backgroundColor: selectedGenre === genre ? "#22c55e" : "#090d16",
+                      color: selectedGenre === genre ? "#090d16" : "#22c55e",
+                      cursor: "pointer",
+                    }}
+                  >
+                    Run {genre} Ping
+                  </button>
+                ))}
+              </div>
+
+              <div
+                style={{
+                  backgroundColor: "#000000",
+                  padding: 14,
+                  borderRadius: 8,
+                  border: "1px solid #334155",
+                  minHeight: 110,
+                  fontSize: "0.9rem",
+                  lineHeight: 1.5,
+                }}
+              >
+                {diagnosticLog.length === 0 ? (
+                  <span style={{ color: "#64748b" }}>
+                    Select a genre above to watch the autonomous swarm calibrate KDP, BookFunnel, and MailerLite...
+                  </span>
+                ) : (
+                  diagnosticLog.map((line, idx) => (
+                    <div key={idx} style={{ color: line.includes("COMPLETE") ? "#fde047" : "#22c55e" }}>
+                      {line}
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* =========================================================================
+          5. INTERACTIVE STORY WAYPOINTS (THE HERO TOYS)
+         ========================================================================= */}
+
+      {/* WAYPOINT 1 (Panels 12 to 24): The Hall of Justice / Secret Identity Dossier */}
+      {currentIndex >= 12 && currentIndex <= 24 && (
+        <section className="ls-wrap" style={{ marginTop: 32 }}>
+          <div
+            style={{
+              backgroundColor: "#ffffff",
+              border: "3.5px solid #090d16",
+              borderRadius: 18,
+              padding: "28px 32px",
+              boxShadow: "6px 6px 0px #090d16",
+              backgroundImage: "linear-gradient(135deg, #ffffff 0%, #eff6ff 100%)",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
+              <div>
+                <span className="ls-kicker ls-kicker-blue">SECRET IDENTITY REGISTRATION</span>
+                <h3 style={{ fontSize: "1.8rem", marginTop: 4, marginBottom: 6 }}>
+                  Join the Author Legion Dossier
+                </h3>
+                <p style={{ fontWeight: 700, color: "#334155", maxWidth: "65ch" }}>
+                  Lock in your direct channel to the Loyalties Swarm. Receive instant Chapter 1 formatting,
+                  free ARC templates, and private launch strategies straight to your secure dispatch.
+                </p>
+              </div>
+
+              <div className="dc-corner-box">
+                <span className="dc-logo">DOSSIER</span>
+                <span className="dc-issue">#AUTH</span>
+                <span className="dc-price">SECURE</span>
+              </div>
+            </div>
+
+            {dossierClaimed ? (
+              <div
+                style={{
+                  marginTop: 20,
+                  padding: 16,
+                  backgroundColor: "#ecfdf5",
+                  border: "2.5px solid #10b981",
+                  borderRadius: 12,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
+              >
+                <div>
+                  <h4 style={{ margin: 0, color: "#047857", fontSize: "1.2rem" }}>
+                    ★ AUTHOR IDENTITY REGISTERED: {penName || authorName || authorEmail}
+                  </h4>
+                  <p style={{ margin: 0, color: "#065f46", fontSize: "0.9rem", fontWeight: 700 }}>
+                    Holographic Access Token: #LOYAL-2026-X. Welcome to the coven of author sovereignty!
+                  </p>
+                </div>
+                <div className="dc-onomatopoeia dc-burst-green">*REGISTERED!*</div>
+              </div>
+            ) : (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!authorEmail) return;
+                  setDossierClaimed(true);
+                  play("success");
+                  triggerBurst("*REGISTERED!*");
+                }}
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr)) auto",
+                  gap: 12,
+                  marginTop: 20,
+                  alignItems: "center",
+                }}
+              >
+                <input
+                  type="text"
+                  placeholder="Your Name"
+                  value={authorName}
+                  onChange={(e) => setAuthorName(e.target.value)}
+                  style={{
+                    padding: "12px 16px",
+                    borderRadius: 10,
+                    border: "2.5px solid #090d16",
+                    fontFamily: "var(--font-comic-body)",
+                    fontWeight: 700,
+                    fontSize: "0.95rem",
+                  }}
+                />
+                <input
+                  type="text"
+                  placeholder="Pen Name / Alias"
+                  value={penName}
+                  onChange={(e) => setPenName(e.target.value)}
+                  style={{
+                    padding: "12px 16px",
+                    borderRadius: 10,
+                    border: "2.5px solid #090d16",
+                    fontFamily: "var(--font-comic-body)",
+                    fontWeight: 700,
+                    fontSize: "0.95rem",
+                  }}
+                />
+                <input
+                  type="email"
+                  required
+                  placeholder="Author Dispatch Email *"
+                  value={authorEmail}
+                  onChange={(e) => setAuthorEmail(e.target.value)}
+                  style={{
+                    padding: "12px 16px",
+                    borderRadius: 10,
+                    border: "2.5px solid #090d16",
+                    fontFamily: "var(--font-comic-body)",
+                    fontWeight: 700,
+                    fontSize: "0.95rem",
+                  }}
+                />
+                <button type="submit" className="ls-btn ls-btn-blue" style={{ height: "100%" }}>
+                  Claim Access Token →
+                </button>
+              </form>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* WAYPOINT 2 (Panels 44 to 56): The Climax, Royalties Vault & Vintage Comic Back-Page Store */}
+      {currentIndex >= 44 && (
+        <section className="ls-wrap" style={{ marginTop: 36 }}>
+          <div
+            style={{
+              backgroundColor: "#ffffff",
+              border: "4px solid #090d16",
+              borderRadius: 22,
+              padding: "36px 32px",
+              boxShadow: "8px 8px 0px #090d16",
+              backgroundImage: "radial-gradient(circle, rgba(254, 240, 138, 0.4) 2px, transparent 2px), linear-gradient(135deg, #ffffff 0%, #fff1f2 100%)",
+              backgroundSize: "20px 20px, 100% 100%",
+            }}
+          >
+            {/* Vintage DC Comic Back-Page Advertisement Header */}
+            <div style={{ textAlign: "center", marginBottom: 32 }}>
+              <div
+                style={{
+                  display: "inline-block",
+                  backgroundColor: "#dc2626",
+                  color: "#ffffff",
+                  fontFamily: "var(--font-comic-title)",
+                  fontSize: "1.4rem",
+                  padding: "4px 20px",
+                  border: "3px solid #090d16",
+                  transform: "rotate(-1.5deg)",
+                  boxShadow: "3px 3px 0px #090d16",
+                  marginBottom: 12,
+                }}
+              >
+                ★ SPECIAL BACK-PAGE DISPATCH FOR BOOK AUTHORS ★
+              </div>
+
+              <h2 style={{ fontSize: "2.8rem", margin: 0, textShadow: "3px 3px 0px #fde047" }}>
+                STOP PAYING 85% TAXES TO TRADITIONAL GATEKEEPERS!
+              </h2>
+              <p
+                style={{
+                  maxWidth: "68ch",
+                  margin: "12px auto 0",
+                  fontSize: "1.15rem",
+                  fontWeight: 700,
+                  color: "#334155",
+                }}
+              >
+                You witnessed the 7 Sagas. The multi-agent swarm is ready to automate your delivery,
+                your ARC screening, and your retail desk with 100% direct royalties.
+              </p>
+            </div>
+
+            {/* 3 Offer Columns (Netherfiend Free Read, Founding Launch, Ascendant Season) */}
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
+                gap: 20,
+              }}
+            >
+              {/* Card 1: Netherfiend (Free Novella) */}
               <div
                 style={{
                   backgroundColor: "#ffffff",
-                  border: "2px solid #0f172a",
+                  border: "3.5px solid #090d16",
                   borderRadius: 14,
-                  padding: 20,
-                  boxShadow: "4px 4px 0px #0f172a",
+                  padding: 24,
+                  boxShadow: "4px 4px 0px #090d16",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
                 }}
               >
-                <span className="ls-mark">Free Novella</span>
-                <h3 style={{ marginTop: 8, fontSize: "1.25rem" }}>Netherfiend</h3>
-                <p style={{ fontSize: "0.88rem", color: "#64748b" }}>By Izno · Grimdark dark fantasy</p>
-                <p style={{ fontSize: "0.95rem", marginBlock: 12, color: "#334155" }}>
-                  Instant free access in the web reading room. No sign-in or payment needed.
-                </p>
-                <Link href="/read/netherfiend" className="ls-btn ls-btn-ghost" style={{ width: "100%" }}>
-                  Read in Web Reader
+                <div>
+                  <span className="ls-mark" style={{ backgroundColor: "#090d16" }}>
+                    FREE NOVELLA · BY PRESIDENT IZNO
+                  </span>
+                  <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4 }}>
+                    Netherfiend
+                  </h3>
+                  <p style={{ fontSize: "0.88rem", fontWeight: 800, color: "#64748b" }}>
+                    Grimdark Fantasy · Arcana Novella
+                  </p>
+                  <p style={{ fontSize: "0.98rem", fontWeight: 700, marginBlock: 14, color: "#334155" }}>
+                    Experience the writing of Loyalties President Izno. Instant free access in the web reading room. No login or payment required.
+                  </p>
+                </div>
+
+                <Link
+                  href="/read/netherfiend"
+                  className="ls-btn ls-btn-ghost"
+                  style={{ width: "100%", textAlign: "center" }}
+                >
+                  Read Free in Web Reader →
                 </Link>
               </div>
 
-              {/* Card 2: Initiate Seat */}
+              {/* Card 2: Initiate / Founding Seat */}
               {TIERS[0] && (
                 <div
                   style={{
-                    backgroundColor: "#ffffff",
-                    border: "2px solid #0f172a",
+                    backgroundColor: "#eff6ff",
+                    border: "3.5px solid #090d16",
                     borderRadius: 14,
-                    padding: 20,
-                    boxShadow: "4px 4px 0px #0f172a",
+                    padding: 24,
+                    boxShadow: "4px 4px 0px #090d16",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
                   }}
                 >
-                  <span className="ls-mark" style={{ backgroundColor: "#2563eb" }}>Founding Seat</span>
-                  <h3 style={{ marginTop: 8, fontSize: "1.25rem" }}>{TIERS[0].name} Launch</h3>
-                  <p style={{ fontSize: "0.88rem", color: "#64748b" }}>
-                    {formatMinor(TIERS[0].priceUsd * 100, "USD")} · {formatMinor(TIERS[0].priceInr * 100, "INR")}
-                  </p>
-                  <p style={{ fontSize: "0.95rem", marginBlock: 12, color: "#334155" }}>
-                    Full BookFunnel magnet, MailerLite funnel, author website, and custom domain.
-                  </p>
+                  <div>
+                    <span className="ls-mark" style={{ backgroundColor: "#1d4ed8" }}>
+                      FOUNDING AUTHOR LAUNCH
+                    </span>
+                    <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4 }}>
+                      {TIERS[0].name} Launch
+                    </h3>
+                    <p style={{ fontSize: "1rem", fontWeight: 800, color: "#1d4ed8" }}>
+                      {formatMinor(TIERS[0].priceUsd * 100, "USD")} · {formatMinor(TIERS[0].priceInr * 100, "INR")}
+                    </p>
+                    <p style={{ fontSize: "0.98rem", fontWeight: 700, marginBlock: 14, color: "#334155" }}>
+                      Full BookFunnel delivery magnet, MailerLite funnel automation, custom author website, and custom domain setup.
+                    </p>
+                  </div>
+
                   <button
                     onClick={() => {
                       cart.add(TIERS[0].slug);
-                      playSfx("success");
+                      play("success");
+                      triggerBurst("*FOUNDING_ADDED!*");
                     }}
                     className="ls-btn ls-btn-blue"
                     style={{ width: "100%" }}
                   >
-                    Add to Cart · {cart.items.find((i) => i.slug === TIERS[0].slug) ? "Added (1)" : "Unlock Seat"}
+                    Add to Cart · {cart.items.find((i) => i.slug === TIERS[0].slug) ? "Added (1)" : "Unlock Founding Seat"}
                   </button>
                 </div>
               )}
 
-              {/* Card 3: Ascendant Seat */}
+              {/* Card 3: Ascendant Swarm Season */}
               {TIERS[1] && (
                 <div
                   style={{
-                    backgroundColor: "#ffffff",
-                    border: "2px solid #0f172a",
+                    backgroundColor: "#fff1f2",
+                    border: "3.5px solid #090d16",
                     borderRadius: 14,
-                    padding: 20,
-                    boxShadow: "4px 4px 0px #0f172a",
+                    padding: 24,
+                    boxShadow: "6px 6px 0px #090d16",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    position: "relative",
                   }}
                 >
-                  <span className="ls-mark" style={{ backgroundColor: "#f43f5e" }}>Complete Swarm</span>
-                  <h3 style={{ marginTop: 8, fontSize: "1.25rem" }}>{TIERS[1].name} Season</h3>
-                  <p style={{ fontSize: "0.88rem", color: "#64748b" }}>
-                    {formatMinor(TIERS[1].priceUsd * 100, "USD")} · {formatMinor(TIERS[1].priceInr * 100, "INR")}
-                  </p>
-                  <p style={{ fontSize: "0.95rem", marginBlock: 12, color: "#334155" }}>
-                    Full 90-day launch season, ARC legion, Telegram community, and monthly analytics.
-                  </p>
+                  <div>
+                    <span className="ls-mark" style={{ backgroundColor: "#dc2626" }}>
+                      COMPLETE MULTI-AGENT SWARM
+                    </span>
+                    <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4 }}>
+                      {TIERS[1].name} Season
+                    </h3>
+                    <p style={{ fontSize: "1rem", fontWeight: 800, color: "#dc2626" }}>
+                      {formatMinor(TIERS[1].priceUsd * 100, "USD")} · {formatMinor(TIERS[1].priceInr * 100, "INR")}
+                    </p>
+                    <p style={{ fontSize: "0.98rem", fontWeight: 700, marginBlock: 14, color: "#334155" }}>
+                      Complete 90-day launch season. All 6 autonomous agents active. Full ARC screening legion, Kindle keyword supremacy, and 100% direct royalties.
+                    </p>
+                  </div>
+
                   <button
                     onClick={() => {
                       cart.add(TIERS[1].slug);
-                      playSfx("success");
+                      play("success");
+                      triggerBurst("*SWARM_CLAIMED!*");
                     }}
                     className="ls-btn"
                     style={{ width: "100%" }}
                   >
-                    Add to Cart · {cart.items.find((i) => i.slug === TIERS[1].slug) ? "Added (1)" : "Unlock Seat"}
+                    Add to Cart · {cart.items.find((i) => i.slug === TIERS[1].slug) ? "Added (1)" : "Unlock Ascendant Swarm"}
                   </button>
                 </div>
               )}
             </div>
 
-            {/* Cart Drawer Link */}
+            {/* Instant Checkout Drawer Alert */}
             {cart.items.length > 0 && (
               <div
                 style={{
                   marginTop: 28,
-                  padding: 16,
+                  padding: 18,
                   backgroundColor: "#ecfdf5",
-                  border: "2px solid #10b981",
-                  borderRadius: 12,
+                  border: "3px solid #10b981",
+                  borderRadius: 14,
+                  boxShadow: "4px 4px 0px #10b981",
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 16,
                 }}
               >
-                <div style={{ textAlign: "left" }}>
-                  <strong style={{ color: "#065f46" }}>Your Cart carries {cart.count} item(s)</strong>
-                  <p style={{ fontSize: "0.88rem", color: "#047857" }}>
-                    Ready to complete checkout with Razorpay, UPI, or PayPal.
+                <div>
+                  <h4 style={{ margin: 0, color: "#047857", fontSize: "1.3rem" }}>
+                    ★ YOUR CART HOLDS {cart.count} ITEM(S)
+                  </h4>
+                  <p style={{ margin: 0, color: "#065f46", fontWeight: 700, fontSize: "0.95rem" }}>
+                    Direct checkout powered by Razorpay (UPI, Netbanking) and PayPal (USD, EUR).
                   </p>
                 </div>
-                <Link href="/checkout" className="ls-btn ls-btn-emerald" style={{ backgroundColor: "#10b981" }}>
-                  Proceed to Checkout →
+
+                <Link
+                  href="/checkout"
+                  className="ls-btn ls-btn-emerald"
+                  style={{ padding: "10px 24px" }}
+                >
+                  Proceed to Checkout Desk →
                 </Link>
               </div>
             )}
           </div>
         </section>
       )}
+
+      {/* =========================================================================
+          6. FLOATING COMMAND DECK MODAL (⌘K)
+         ========================================================================= */}
+      {commandOpen && (
+        <div
+          onClick={() => setCommandOpen(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 9999,
+            backgroundColor: "rgba(9, 13, 22, 0.75)",
+            backdropFilter: "blur(6px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: 16,
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              backgroundColor: "#ffffff",
+              border: "4px solid #090d16",
+              borderRadius: 18,
+              boxShadow: "10px 10px 0px #090d16",
+              width: "min(680px, 100%)",
+              maxHeight: "85vh",
+              overflowY: "auto",
+              padding: 24,
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+              <div>
+                <span className="ls-kicker" style={{ margin: 0 }}>
+                  COMIC OS // COMMAND DECK
+                </span>
+                <h3 style={{ fontSize: "1.6rem", margin: "4px 0 0 0" }}>Quick Navigation Index</h3>
+              </div>
+              <button
+                onClick={() => setCommandOpen(false)}
+                style={{
+                  fontFamily: "var(--font-comic-title)",
+                  fontSize: "1.2rem",
+                  padding: "4px 12px",
+                  borderRadius: 6,
+                  border: "2px solid #090d16",
+                  backgroundColor: "#fee2e2",
+                  color: "#dc2626",
+                  cursor: "pointer",
+                }}
+              >
+                ✕ Close
+              </button>
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <div style={{ fontSize: "0.85rem", fontWeight: 800, color: "#64748b", textTransform: "uppercase" }}>
+                Jump to Saga Issue:
+              </div>
+
+              {SAGAS.map((saga, sIdx) => (
+                <button
+                  key={saga.id || `saga-${sIdx + 1}`}
+                  onClick={() => jumpToPanel(sIdx * 8)}
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    padding: "10px 14px",
+                    borderRadius: 8,
+                    border: "2px solid #090d16",
+                    backgroundColor: "#f8fafc",
+                    cursor: "pointer",
+                    textAlign: "left",
+                    transition: "all 0.1s ease",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = "#fde047";
+                    e.currentTarget.style.transform = "translateX(4px)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = "#f8fafc";
+                    e.currentTarget.style.transform = "none";
+                  }}
+                >
+                  <div>
+                    <strong style={{ fontFamily: "var(--font-comic-title)", fontSize: "1.1rem" }}>
+                      Issue #{sIdx + 1}: {saga.title}
+                    </strong>
+                    <div style={{ fontSize: "0.85rem", color: "#64748b", fontWeight: 700 }}>
+                      {saga.subtitle}
+                    </div>
+                  </div>
+                  <span className="dc-onomatopoeia dc-burst-blue" style={{ fontSize: "0.85rem", padding: "2px 8px" }}>
+                    Panel {sIdx * 8 + 1}
+                  </span>
+                </button>
+              ))}
+
+              <div style={{ height: 1, backgroundColor: "#e2e8f0", marginBlock: 8 }} />
+
+              <div style={{ fontSize: "0.85rem", fontWeight: 800, color: "#64748b", textTransform: "uppercase" }}>
+                Special Destinations:
+              </div>
+
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                <Link
+                  href="/read/netherfiend"
+                  className="ls-btn ls-btn-ghost"
+                  style={{ padding: "8px 12px", fontSize: "0.95rem" }}
+                >
+                  📖 Read Netherfiend Free
+                </Link>
+                <Link
+                  href="/checkout"
+                  className="ls-btn ls-btn-emerald"
+                  style={{ padding: "8px 12px", fontSize: "0.95rem" }}
+                >
+                  🛒 Go to Checkout Desk
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Global CSS for Comic Bursts & Grid */}
+      <style jsx global>{`
+        @keyframes burstPop {
+          0% {
+            transform: scale(0.3) rotate(-15deg);
+            opacity: 0;
+          }
+          50% {
+            transform: scale(1.15) rotate(5deg);
+            opacity: 1;
+          }
+          100% {
+            transform: scale(1) rotate(0deg);
+            opacity: 1;
+          }
+        }
+
+        @media (max-width: 900px) {
+          .dc-cinema-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }

@@ -1,13 +1,61 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-// 🔇 SILENT MODE: Prevents 404 errors until you add real files
+// Real Web Audio / HTMLAudio Sound Effects Engine
 export function useSfx() {
-  const play = useCallback((type: string) => {
-    // console.log(`[SFX] Playing sound: ${type}`); // Uncomment to debug triggers
-    return; 
+  const [muted, setMuted] = useState(false);
+  const audioCache = useRef<Record<string, HTMLAudioElement>>({});
+
+  useEffect(() => {
+    // Check saved audio preference
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("ls_sfx_muted");
+      if (saved === "true") setMuted(true);
+    }
   }, []);
 
-  return { play };
+  const toggleMute = useCallback(() => {
+    setMuted((prev) => {
+      const next = !prev;
+      if (typeof window !== "undefined") {
+        localStorage.setItem("ls_sfx_muted", String(next));
+      }
+      return next;
+    });
+  }, []);
+
+  const play = useCallback(
+    (type: "click" | "hover" | "success" | "error" | "off" | string) => {
+      if (muted || typeof window === "undefined") return;
+
+      try {
+        const soundMap: Record<string, string> = {
+          click: "/sounds/click.mp3",
+          hover: "/sounds/hover.mp3",
+          success: "/sounds/success.mp3",
+          error: "/sounds/error.mp3",
+          off: "/sounds/off.mp3",
+        };
+
+        const file = soundMap[type] || "/sounds/click.mp3";
+        let audio = audioCache.current[file];
+        if (!audio) {
+          audio = new Audio(file);
+          audio.volume = type === "hover" ? 0.2 : 0.45;
+          audioCache.current[file] = audio;
+        }
+
+        audio.currentTime = 0;
+        audio.play().catch(() => {
+          // Autoplay policy or interaction required
+        });
+      } catch {
+        // Safe failover
+      }
+    },
+    [muted]
+  );
+
+  return { play, muted, toggleMute };
 }

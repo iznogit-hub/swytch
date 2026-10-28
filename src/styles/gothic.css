@@ -1,8 +1,10 @@
 /* ==========================================================================
    LOYALTIES: The Author's Tech Playbook & Ecoverse
-   Vibrant Editorial Graphic-Novel Design System
-   Clean White Background · Rich Ink Typography · Bold Comic-Book Accent Washes
+   DC Comic Book Operating System & Graphic Novel Aesthetic
+   Clean Paper Halftone · Dynamic Ink Lettering · Bold DC Primary Palette
    ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Chango&display=swap');
 
 .ls,
 .ls * {
@@ -10,24 +12,36 @@
 }
 
 .ls {
-  /* Light & Radiant Core Palette */
+  /* DC Comics Core Colorway */
   --bg-page: #ffffff;
   --bg-subtle: #f8fafc;
   --bg-card: #ffffff;
-  --ink-primary: #0f172a;
-  --ink-secondary: #334155;
+  --ink-primary: #090d16;
+  --ink-secondary: #1e293b;
   --ink-muted: #64748b;
-  --border-ink: #0f172a;
+  --border-ink: #090d16;
   --border-light: #e2e8f0;
 
-  /* Vibrant Pop & Comic Accents */
-  --accent-coral: #f43f5e;
-  --accent-blue: #2563eb;
-  --accent-amber: #f59e0b;
-  --accent-emerald: #10b981;
-  --accent-violet: #8b5cf6;
+  /* Classic DC Heroic Primary & Accent Palette */
+  --dc-navy: #090d16;
+  --dc-ink: #000000;
+  --dc-blue: #1d4ed8;       /* Metropolis / Dark Knight Cobalt */
+  --dc-blue-light: #3b82f6;
+  --dc-red: #dc2626;        /* Action Comics Crimson / Scarlet */
+  --dc-red-light: #ef4444;
+  --dc-yellow: #fde047;     /* Bat-Signal / Classic Caption Gold */
+  --dc-gold: #eab308;
+  --dc-green: #10b981;      /* Kryptonite / Autonomous Swarm Operational */
+  --dc-purple: #7c3aed;     /* Shadow Magic / Reformed Hush Arts */
 
-  /* Soft Pastel Washes */
+  /* Standard Aliases */
+  --accent-coral: var(--dc-red);
+  --accent-blue: var(--dc-blue);
+  --accent-amber: var(--dc-gold);
+  --accent-emerald: var(--dc-green);
+  --accent-violet: var(--dc-purple);
+
+  /* Soft Halftone & Tint Washes */
   --wash-coral: #fff1f2;
   --wash-blue: #eff6ff;
   --wash-amber: #fefce8;
@@ -35,55 +49,62 @@
   --wash-violet: #f5f3ff;
   --wash-neutral: #f1f5f9;
 
-  /* Comic Pop Shadows */
-  --shadow-comic-sm: 2px 2px 0px #0f172a;
-  --shadow-comic: 4px 4px 0px #0f172a;
-  --shadow-comic-lg: 6px 6px 0px #0f172a;
-  --shadow-comic-hover: 6px 6px 0px #0f172a;
+  /* Iconic DC Comic Pop & 3D Offset Shadows */
+  --shadow-comic-sm: 2.5px 2.5px 0px #090d16;
+  --shadow-comic: 4px 4px 0px #090d16;
+  --shadow-comic-lg: 6px 6px 0px #090d16;
+  --shadow-comic-xl: 8px 8px 0px #090d16;
+  --shadow-comic-hover: 6px 6px 0px #090d16;
 
-  /* Typography Fallbacks */
-  --font-display: var(--nz-display), "Cinzel", Georgia, serif;
-  --font-text: var(--nz-text), "Literata", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* DC Comic Lettering Typography */
+  --font-comic-title: "Bangers", "Bebas Neue", Impact, "Arial Black", sans-serif;
+  --font-comic-body: "Comic Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-comic-title);
+  --font-text: var(--font-comic-body);
 
   min-height: 100dvh;
   color: var(--ink-primary);
   background-color: var(--bg-page);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37, 99, 235, 0.06), transparent),
-    radial-gradient(circle at 90% 40%, rgba(244, 63, 94, 0.05), transparent 400px),
-    radial-gradient(circle at 10% 70%, rgba(245, 158, 11, 0.05), transparent 400px);
+  /* Genuine newsprint & comic book subtle Ben-Day dot pattern */
+  background-image: 
+    radial-gradient(circle, rgba(148, 163, 184, 0.22) 1.5px, transparent 1.5px),
+    radial-gradient(ellipse 90% 40% at 50% 0%, rgba(29, 78, 216, 0.05), transparent);
+  background-size: 20px 20px, 100% 100%;
   font-family: var(--font-text);
   font-size: 1.05rem;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
-/* Headings */
+/* Headings with DC Comic Lettering */
 .ls h1,
 .ls h2,
 .ls h3,
 .ls h4,
 .ls-display {
-  font-family: var(--font-display);
+  font-family: var(--font-comic-title);
   color: var(--ink-primary);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.05;
 }
 
 .ls h1 {
   margin: 0;
-  font-size: clamp(2.4rem, 6vw, 4.2rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(2.6rem, 7vw, 4.8rem);
+  text-shadow: 3px 3px 0px var(--dc-yellow), 5px 5px 0px #090d16;
+  -webkit-text-stroke: 1px #090d16;
 }
 
 .ls h2 {
   margin: 0;
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  text-shadow: 2px 2px 0px var(--dc-yellow);
 }
 
 .ls h3 {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: 1.45rem;
+  letter-spacing: 0.03em;
 }
 
 .ls p {
@@ -100,7 +121,7 @@
 .ls button:focus-visible,
 .ls input:focus-visible,
 .ls summary:focus-visible {
-  outline: 3px solid var(--accent-blue);
+  outline: 3px solid var(--dc-blue);
   outline-offset: 3px;
 }
 
@@ -110,13 +131,14 @@
   left: 16px;
   top: -48px;
   z-index: 100;
-  background: var(--accent-coral);
+  background: var(--dc-red);
   color: #ffffff;
-  font-weight: 700;
+  font-family: var(--font-comic-title);
+  font-size: 1.1rem;
   padding: 8px 16px;
   border-radius: 6px;
-  border: 2px solid var(--border-ink);
-  box-shadow: var(--shadow-comic-sm);
+  border: 3px solid var(--border-ink);
+  box-shadow: var(--shadow-comic);
   transition: top 0.2s ease;
 }
 
@@ -126,29 +148,32 @@
 
 /* Container Wrap */
 .ls-wrap {
-  width: min(1160px, calc(100% - 32px));
+  width: min(1200px, calc(100% - 32px));
   margin-inline: auto;
 }
 
-/* Sticky Top Navigation Bar */
+/* ==========================================================================
+   DC COMIC TOP MASTHEAD & HUD BAR
+   ========================================================================== */
+
 .ls-top {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 60;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 24px;
-  background-color: rgba(255, 255, 255, 0.95);
+  padding: 12px 24px;
+  background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
-  border-bottom: 2px solid var(--border-ink);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  border-bottom: 3.5px solid var(--border-ink);
+  box-shadow: 0 4px 12px rgba(9, 13, 22, 0.08);
 }
 
 .ls-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   text-decoration: none;
 }
 
@@ -158,26 +183,26 @@
 }
 
 .ls-brand-lockup strong {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 800;
+  font-family: var(--font-comic-title);
+  font-size: 1.4rem;
   color: var(--ink-primary);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: 1;
+  letter-spacing: 0.04em;
 }
 
 .ls-brand-by {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--accent-coral);
+  font-family: var(--font-comic-body);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--dc-red);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
 }
 
 .ls-tools {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .ls-nav {
@@ -187,25 +212,30 @@
 }
 
 .ls-nav a {
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-family: var(--font-comic-title);
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
   color: var(--ink-secondary);
   padding: 6px 14px;
   border-radius: 999px;
+  border: 2px solid transparent;
   transition: all 0.15s ease;
 }
 
 .ls-nav a:hover,
 .ls-nav a[aria-current="page"] {
-  background-color: var(--wash-coral);
-  color: var(--accent-coral);
+  background-color: var(--dc-yellow);
+  color: var(--ink-primary);
+  border-color: var(--border-ink);
+  box-shadow: var(--shadow-comic-sm);
+  transform: translate(-1px, -1px);
 }
 
 .ls-menu {
   display: none;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .ls-nav {
     display: none;
   }
@@ -216,11 +246,12 @@
   .ls-menu summary {
     list-style: none;
     cursor: pointer;
-    font-weight: 700;
-    padding: 6px 12px;
-    border: 2px solid var(--border-ink);
-    border-radius: 8px;
-    background: #ffffff;
+    font-family: var(--font-comic-title);
+    font-size: 1.1rem;
+    padding: 6px 14px;
+    border: 3px solid var(--border-ink);
+    border-radius: 10px;
+    background: var(--dc-yellow);
     box-shadow: var(--shadow-comic-sm);
   }
   .ls-menu summary::-webkit-details-marker {
@@ -230,99 +261,225 @@
     position: absolute;
     right: 0;
     top: calc(100% + 8px);
-    width: 240px;
+    width: 250px;
     background: #ffffff;
-    border: 2px solid var(--border-ink);
-    border-radius: 12px;
-    box-shadow: var(--shadow-comic);
-    padding: 12px;
+    border: 3.5px solid var(--border-ink);
+    border-radius: 14px;
+    box-shadow: var(--shadow-comic-lg);
+    padding: 14px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
   }
   .ls-menu[open] nav a {
+    font-family: var(--font-comic-title);
+    font-size: 1.15rem;
     padding: 8px 12px;
-    border-radius: 6px;
-    font-weight: 600;
+    border-radius: 8px;
   }
 }
 
-/* Sections & Rules */
-.ls-section {
-  padding-block: 64px;
-}
+/* ==========================================================================
+   AUTHENTIC DC COMIC BADGES & ARTIFACTS
+   ========================================================================== */
 
-.ls-rule {
-  height: 2px;
-  background-color: var(--border-ink);
-  margin-block: 48px;
-  border: none;
-}
-
-/* Kickers & Badges */
-.ls-kicker {
+/* The DC Corner Issue Box */
+.dc-corner-box {
   display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 3px solid var(--border-ink);
+  padding: 4px 8px;
+  box-shadow: var(--shadow-comic-sm);
+  font-family: var(--font-comic-title);
+  line-height: 1;
+  text-align: center;
+}
+
+.dc-corner-box .dc-logo {
+  background: var(--dc-blue);
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.dc-corner-box .dc-issue {
+  font-size: 1.25rem;
+  color: var(--dc-red);
+}
+
+.dc-corner-box .dc-price {
+  font-size: 0.72rem;
+  font-family: var(--font-comic-body);
+  font-weight: 800;
+  color: var(--ink-secondary);
+}
+
+/* Comics Code Authority Seal */
+.dc-code-seal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 2.5px solid var(--border-ink);
+  padding: 4px 8px;
+  box-shadow: 2px 2px 0px var(--border-ink);
+  text-align: center;
+  width: 76px;
+  user-select: none;
+}
+
+.dc-code-seal .seal-top {
+  font-family: var(--font-comic-title);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  color: var(--border-ink);
+  line-height: 1;
+}
+
+.dc-code-seal .seal-star {
+  font-size: 0.9rem;
+  color: var(--dc-red);
+  line-height: 1;
+  margin-block: 2px;
+}
+
+.dc-code-seal .seal-bot {
+  font-family: var(--font-comic-body);
+  font-size: 0.58rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--border-ink);
+  line-height: 1.05;
+}
+
+/* Classic Yellow Narrative Caption Cards */
+.dc-caption-box {
+  background: var(--dc-yellow);
+  border: 3.5px solid var(--border-ink);
+  box-shadow: var(--shadow-comic);
+  padding: 14px 18px;
+  border-radius: 4px;
+  position: relative;
+  font-family: var(--font-comic-body);
+  color: #090d16;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.dc-caption-header {
+  font-family: var(--font-comic-title);
+  font-size: 1.15rem;
+  color: var(--dc-red);
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+  display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.85rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-coral);
-  background-color: var(--wash-coral);
-  padding: 4px 12px;
-  border-radius: 999px;
-  border: 1.5px solid var(--accent-coral);
-  margin-bottom: 14px;
 }
 
-.ls-kicker-blue {
-  color: var(--accent-blue);
-  background-color: var(--wash-blue);
-  border-color: var(--accent-blue);
+/* Authentic Oval Speech Bubble */
+.dc-speech-bubble {
+  position: relative;
+  background: #ffffff;
+  border: 3.5px solid var(--border-ink);
+  border-radius: 22px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-comic);
+  font-family: var(--font-comic-body);
+  font-weight: 700;
+  color: var(--ink-primary);
+  font-size: 1.02rem;
+  line-height: 1.45;
 }
 
-.ls-kicker-amber {
-  color: #b45309;
-  background-color: var(--wash-amber);
-  border-color: var(--accent-amber);
-}
-
-.ls-kicker-emerald {
-  color: #047857;
-  background-color: var(--wash-emerald);
-  border-color: var(--accent-emerald);
-}
-
-.ls-mark {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 3px 8px;
+.dc-speech-bubble .speaker-tag {
+  font-family: var(--font-comic-title);
+  font-size: 0.95rem;
+  color: #ffffff;
+  background: var(--border-ink);
+  padding: 2px 10px;
   border-radius: 6px;
-  background-color: var(--border-ink);
+  display: inline-block;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+
+.dc-speech-tail {
+  position: absolute;
+  bottom: -18px;
+  left: 36px;
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 18px solid var(--border-ink);
+}
+
+.dc-speech-tail-inner {
+  position: absolute;
+  bottom: -13px;
+  left: 38px;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 15px solid #ffffff;
+}
+
+/* Starburst Action Onomatopoeia */
+.dc-onomatopoeia {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  background: var(--dc-red);
+  color: var(--dc-yellow);
+  font-family: var(--font-comic-title);
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  border: 3px solid var(--border-ink);
+  box-shadow: var(--shadow-comic);
+  transform: rotate(-3deg);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+}
+
+.dc-onomatopoeia:hover {
+  transform: rotate(2deg) scale(1.08);
+  box-shadow: var(--shadow-comic-lg);
+}
+
+.dc-onomatopoeia:active {
+  transform: scale(0.95);
+  box-shadow: var(--shadow-comic-sm);
+}
+
+.dc-burst-blue {
+  background: var(--dc-blue);
   color: #ffffff;
 }
 
-/* Lead Paragraphs */
-.ls-lede {
-  font-size: 1.22rem;
-  line-height: 1.6;
-  color: var(--ink-secondary);
-  max-width: 68ch;
-  margin-top: 14px;
+.dc-burst-yellow {
+  background: var(--dc-yellow);
+  color: var(--border-ink);
 }
 
-/* Buttons */
-.ls-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-top: 24px;
+.dc-burst-green {
+  background: var(--dc-green);
+  color: #ffffff;
 }
+
+/* ==========================================================================
+   BUTTONS & TACTILE COMIC CONTROLS
+   ========================================================================== */
 
 .ls-btn {
   display: inline-flex;
@@ -330,12 +487,12 @@
   justify-content: center;
   gap: 8px;
   padding: 12px 24px;
-  font-family: var(--font-text);
-  font-size: 1rem;
-  font-weight: 700;
+  font-family: var(--font-comic-title);
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
   color: #ffffff;
-  background-color: var(--accent-coral);
-  border: 2px solid var(--border-ink);
+  background-color: var(--dc-red);
+  border: 3px solid var(--border-ink);
   border-radius: 12px;
   box-shadow: var(--shadow-comic);
   cursor: pointer;
@@ -344,9 +501,9 @@
 }
 
 .ls-btn:hover {
-  transform: translate(-2px, -2px);
+  transform: translate(-3px, -3px);
   box-shadow: var(--shadow-comic-hover);
-  background-color: #e11d48;
+  background-color: #b91c1c;
 }
 
 .ls-btn:active {
@@ -355,24 +512,34 @@
 }
 
 .ls-btn-blue {
-  background-color: var(--accent-blue);
+  background-color: var(--dc-blue);
 }
 .ls-btn-blue:hover {
-  background-color: #1d4ed8;
+  background-color: #1e40af;
 }
 
-.ls-btn-amber {
-  background-color: var(--accent-amber);
-  color: #0f172a;
+.ls-btn-amber,
+.ls-btn-yellow {
+  background-color: var(--dc-yellow);
+  color: var(--border-ink);
 }
-.ls-btn-amber:hover {
-  background-color: #d97706;
+.ls-btn-amber:hover,
+.ls-btn-yellow:hover {
+  background-color: #facc15;
+}
+
+.ls-btn-emerald {
+  background-color: var(--dc-green);
+  color: #ffffff;
+}
+.ls-btn-emerald:hover {
+  background-color: #059669;
 }
 
 .ls-btn-ghost {
   background-color: #ffffff;
   color: var(--ink-primary);
-  border: 2px solid var(--border-ink);
+  border: 3px solid var(--border-ink);
 }
 
 .ls-btn-ghost:hover {
@@ -380,10 +547,135 @@
   color: var(--ink-primary);
 }
 
+/* ==========================================================================
+   DC COMIC PANELS & SPREAD LAYOUTS
+   ========================================================================== */
+
+.dc-comic-page {
+  background: #ffffff;
+  border: 4px solid var(--border-ink);
+  border-radius: 16px;
+  box-shadow: var(--shadow-comic-xl);
+  padding: 24px;
+  margin-bottom: 36px;
+  position: relative;
+  background-image: radial-gradient(circle, rgba(203, 213, 225, 0.35) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+.dc-page-gutter {
+  display: grid;
+  gap: 16px;
+}
+
+.dc-panel {
+  position: relative;
+  border: 3.5px solid var(--border-ink);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000000;
+  box-shadow: var(--shadow-comic);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.dc-panel:hover {
+  transform: scale(1.015);
+  box-shadow: var(--shadow-comic-lg);
+  z-index: 10;
+}
+
+.dc-panel-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 20;
+  background: var(--dc-yellow);
+  border: 2.5px solid var(--border-ink);
+  padding: 3px 10px;
+  font-family: var(--font-comic-title);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--border-ink);
+  box-shadow: 2px 2px 0px var(--border-ink);
+}
+
+.dc-panel-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: rgba(253, 224, 71, 0.96);
+  border-top: 3px solid var(--border-ink);
+  padding: 10px 14px;
+  font-family: var(--font-comic-body);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--border-ink);
+  line-height: 1.35;
+}
+
+/* Kickers & Badges */
+.ls-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-comic-title);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dc-red);
+  background-color: var(--wash-coral);
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--dc-red);
+  margin-bottom: 14px;
+}
+
+.ls-kicker-blue {
+  color: var(--dc-blue);
+  background-color: var(--wash-blue);
+  border-color: var(--dc-blue);
+}
+
+.ls-kicker-amber {
+  color: #b45309;
+  background-color: var(--wash-amber);
+  border-color: var(--dc-gold);
+}
+
+.ls-kicker-emerald {
+  color: #047857;
+  background-color: var(--wash-emerald);
+  border-color: var(--dc-green);
+}
+
+.ls-mark {
+  display: inline-block;
+  font-family: var(--font-comic-title);
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background-color: var(--border-ink);
+  color: #ffffff;
+  border: 1.5px solid var(--border-ink);
+}
+
+.ls-lede {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: 68ch;
+  margin-top: 14px;
+  font-family: var(--font-comic-body);
+  font-weight: 600;
+}
+
 /* Comic-Book Frames & Cards */
 .ls-frame {
   background-color: var(--bg-card);
-  border: 2px solid var(--border-ink);
+  border: 3.5px solid var(--border-ink);
   border-radius: 16px;
   box-shadow: var(--shadow-comic);
   padding: 24px;
@@ -392,294 +684,16 @@
 }
 
 .ls-frame:hover {
-  transform: translate(-2px, -2px);
+  transform: translate(-3px, -3px);
   box-shadow: var(--shadow-comic-hover);
-}
-
-.ls-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-/* Grids */
-.ls-grid {
-  display: grid;
-  gap: 24px;
-  margin-top: 32px;
-}
-
-.ls-grid-2 {
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-}
-
-.ls-grid-3 {
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-}
-
-.ls-grid-4 {
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-}
-
-/* Hero Section */
-.ls-hero {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  align-items: center;
-  gap: 48px;
-  padding-block: 64px 48px;
-}
-
-@media (max-width: 920px) {
-  .ls-hero {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-}
-
-.ls-hero-banner {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background-color: var(--wash-blue);
-  color: var(--accent-blue);
-  border: 1.5px solid var(--accent-blue);
-  font-size: 0.85rem;
-  font-weight: 800;
-  padding: 6px 14px;
-  border-radius: 999px;
-  margin-bottom: 16px;
-}
-
-/* Graphic Novel Book Cover Plate */
-.ls-cover {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 24px;
-  background: linear-gradient(145deg, #ffffff 0%, var(--wash-coral) 100%);
-  border-radius: 12px;
-}
-
-.ls-cover-img {
-  width: 100%;
-  max-width: 320px;
-  aspect-ratio: 1 / 1;
-  border-radius: 12px;
-  border: 2px solid var(--border-ink);
-  box-shadow: var(--shadow-comic);
-  object-fit: cover;
-  margin-bottom: 16px;
-}
-
-.ls-cover-note {
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--accent-coral);
-  letter-spacing: 0.05em;
-  margin-bottom: 4px;
-}
-
-/* Guardian / Agent Cards */
-.ls-guardian {
-  background-color: #ffffff;
-  border: 2px solid var(--border-ink);
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: var(--shadow-comic);
-  position: relative;
-  overflow: hidden;
-}
-
-.ls-guardian::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 6px;
-  background-color: var(--accent-blue);
-}
-
-.ls-guardian-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.ls-sigil {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--border-ink);
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 800;
-  border-radius: 10px;
-  box-shadow: var(--shadow-comic-sm);
-}
-
-.ls-office {
-  font-size: 0.78rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-blue);
-}
-
-/* Tech for Dummies Contrast Table */
-.ls-compare {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-top: 32px;
-}
-
-@media (max-width: 768px) {
-  .ls-compare {
-    grid-template-columns: 1fr;
-  }
-}
-
-.ls-compare-bad {
-  background-color: #fff5f5;
-  border: 2px solid #ef4444;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 4px 4px 0px #ef4444;
-}
-
-.ls-compare-bad h3 {
-  color: #b91c1c;
-}
-
-.ls-compare-good {
-  background-color: #f0fdf4;
-  border: 2px solid var(--accent-emerald);
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 4px 4px 0px var(--accent-emerald);
-}
-
-.ls-compare-good h3 {
-  color: #047857;
-}
-
-.ls-compare-list {
-  list-style: none;
-  padding: 0;
-  margin: 16px 0 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.ls-compare-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-/* Bookstore Shelf Mini Covers */
-.ls-mini {
-  position: relative;
-  aspect-ratio: 3 / 4;
-  border-radius: 8px;
-  border: 2px solid var(--border-ink);
-  box-shadow: var(--shadow-comic-sm);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  margin-bottom: 14px;
-  overflow: hidden;
-}
-
-.ls-mini[data-wash="crimson"] {
-  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
-  border-color: #be123c;
-}
-.ls-mini[data-wash="gold"] {
-  background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
-  border-color: #b45309;
-}
-.ls-mini[data-wash="violet"] {
-  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
-  border-color: #6d28d9;
-}
-.ls-mini[data-wash="pine"] {
-  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-  border-color: #047857;
-}
-
-.ls-mini span {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--ink-primary);
-  text-align: center;
-  margin-top: 8px;
-}
-
-/* Genre Jump Bar */
-.ls-genre-jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-block: 20px 32px;
-}
-
-.ls-genre-jump a {
-  font-size: 0.88rem;
-  font-weight: 700;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1.5px solid var(--border-ink);
-  background: #ffffff;
-  box-shadow: var(--shadow-comic-sm);
-  transition: all 0.15s ease;
-}
-
-.ls-genre-jump a:hover {
-  background-color: var(--accent-blue);
-  color: #ffffff;
-  border-color: var(--accent-blue);
-  transform: translateY(-2px);
-}
-
-/* Notice Banners */
-.ls-notice {
-  background-color: var(--wash-amber);
-  border: 2px solid var(--accent-amber);
-  border-radius: 12px;
-  padding: 16px 20px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #78350f;
-  margin-block: 24px;
-}
-
-.ls-note {
-  font-size: 0.88rem;
-  color: var(--ink-muted);
-  line-height: 1.5;
-  margin-top: 14px;
 }
 
 /* Footer */
 .ls-foot {
   margin-top: 80px;
   padding-block: 48px;
-  background-color: var(--bg-subtle);
-  border-top: 2px solid var(--border-ink);
+  background-color: #ffffff;
+  border-top: 3.5px solid var(--border-ink);
 }
 
 .ls-foot nav {
@@ -690,18 +704,18 @@
 }
 
 .ls-foot nav a {
-  font-size: 0.92rem;
-  font-weight: 600;
+  font-family: var(--font-comic-title);
+  font-size: 1.1rem;
   color: var(--ink-secondary);
 }
 
 .ls-foot nav a:hover {
-  color: var(--accent-coral);
+  color: var(--dc-red);
 }
 
 .ls-foot address {
   font-style: normal;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: var(--ink-muted);
   margin-top: 14px;
 }
@@ -710,26 +724,29 @@
 .ls-cart-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  padding: 6px 14px;
+  gap: 8px;
+  font-family: var(--font-comic-title);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  padding: 6px 16px;
   border-radius: 999px;
-  border: 2px solid var(--border-ink);
-  background: #ffffff;
+  border: 2.5px solid var(--border-ink);
+  background: var(--dc-yellow);
   box-shadow: var(--shadow-comic-sm);
+  color: var(--border-ink);
 }
 
 .ls-cart-count {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 20px;
-  height: 20px;
+  min-width: 22px;
+  height: 22px;
   padding-inline: 6px;
-  background-color: var(--accent-coral);
+  background-color: var(--dc-red);
   color: #ffffff;
-  font-size: 0.75rem;
-  font-weight: 800;
+  font-family: var(--font-comic-title);
+  font-size: 0.85rem;
   border-radius: 999px;
+  border: 1.5px solid var(--border-ink);
 }

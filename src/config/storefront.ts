@@ -359,13 +359,10 @@ export const CATALOG: CatalogBook[] = [
 ];
 
 export const NAV = [
-  { href: "/", label: "Home" },
-  { href: "/#sagas", label: "The Sagas" },
-  { href: "/#swarm", label: "Autonomous Swarm" },
-  { href: "/#tech-guide", label: "Tech for Dummies" },
+  { href: "/", label: "7 Sagas Comic" },
   { href: "/catalog", label: "Bookstore" },
   { href: "/library", label: "Library" },
-  { href: BOOK_HREF, label: BRAND_NAME },
+  { href: "/read/netherfiend", label: "Read Netherfiend Free" },
 ] as const;
 
 export const PIPELINE_LINE = "Your marketing runs itself while you write.";

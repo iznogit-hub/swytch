@@ -45,7 +45,28 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
       </main>
       <footer className="ls-foot">
         <div className="ls-wrap">
-          <nav aria-label="House footer">
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 20, marginBottom: 24 }}>
+            <div style={{ maxWidth: "60ch" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
+                <HouseMark />
+                <strong style={{ fontFamily: "var(--font-comic-title)", fontSize: "1.4rem" }}>
+                  LOYALTIES COMICS GROUP · AUTHOR SOVEREIGNTY
+                </strong>
+              </div>
+              <p style={{ fontWeight: 700, color: "#334155" }}>
+                {HOUSE_NAME} is {HOUSE_LINE}. President Izno writes {BRAND_NAME}. Reviews are never bought.
+                Lists are never rented. All 6 autonomous guardians operate directly on your behalf.
+              </p>
+            </div>
+
+            <div className="dc-code-seal">
+              <span className="seal-top">APPROVED BY THE</span>
+              <span className="seal-star">★ ★ ★</span>
+              <span className="seal-bot">LOYALTIES COMICS CODE</span>
+            </div>
+          </div>
+
+          <nav aria-label="House footer" style={{ borderTop: "2px solid #090d16", paddingTop: 18 }}>
             {links.map((link) => (
               <Link key={link.href} href={link.href}>
                 {link.label}
@@ -57,10 +78,6 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
             <Link href="/unsubscribe">Unsubscribe</Link>
             <Link href="/data-deletion">Data deletion</Link>
           </nav>
-          <p>
-            {HOUSE_NAME} is {HOUSE_LINE}. Izno writes {BRAND_NAME}. Reviews are never bought.
-            Lists are never rented.
-          </p>
           <address>
             {POSTAL_ADDRESS}
             {" · "}

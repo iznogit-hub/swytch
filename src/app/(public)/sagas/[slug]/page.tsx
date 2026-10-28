@@ -23,7 +23,7 @@ export async function generateMetadata({
   const saga = getDetailedSagaBySlug(slug);
   if (!saga) return { title: "Saga Not Found" };
   return {
-    title: `${saga.romanNumeral}: ${saga.title} · Comic OS Issue #${saga.issueNumber}`,
+    title: `${saga.romanNumeral}: ${saga.title} · DC Comic OS Issue #${saga.issueNumber}`,
     description: `${saga.subtitle}. How our autonomous multi-agent swarm solves this author crisis in forensic detail.`,
   };
 }
@@ -41,72 +41,80 @@ export default async function SagaDetailPage({
   const nextIssue = saga.issueNumber < DETAILED_SAGAS.length ? DETAILED_SAGAS[saga.issueNumber] : null;
 
   return (
-    <div className="ls-saga-detail-page" style={{ paddingBlock: 32 }}>
+    <div className="ls-saga-detail-page" style={{ paddingBlock: 24 }}>
       <div className="ls-wrap">
         {/* =========================================================================
-            COMIC OS BREADCRUMB & ISSUE HEADER
+            DC COMIC OS BREADCRUMB & ISSUE HEADER
            ========================================================================= */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
           <Link
             href="/"
             className="ls-btn ls-btn-ghost"
-            style={{ padding: "6px 14px", fontSize: "0.85rem", display: "inline-flex", alignItems: "center", gap: 6 }}
+            style={{ padding: "6px 16px", fontSize: "1rem", display: "inline-flex", alignItems: "center", gap: 6 }}
           >
-            ← Return to Main Comic Video
+            ← Return to Main Comic Video (56 Panels)
           </Link>
-          <span
-            style={{
-              fontSize: "0.82rem",
-              fontWeight: 800,
-              textTransform: "uppercase",
-              letterSpacing: "0.08em",
-              color: "#2563eb",
-              backgroundColor: "#eff6ff",
-              padding: "4px 12px",
-              borderRadius: 999,
-              border: "1.5px solid #2563eb",
-            }}
-          >
-            LOYALTIES COMIC OS · ISSUE #{saga.issueNumber}
-          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <span className="dc-onomatopoeia dc-burst-yellow" style={{ fontSize: "0.85rem", padding: "3px 10px" }}>
+              *FORENSIC_DOSSIER*
+            </span>
+            <div className="dc-corner-box">
+              <span className="dc-logo">DC / LOYAL</span>
+              <span className="dc-issue">#{saga.issueNumber}</span>
+              <span className="dc-price">100% ROYALTY</span>
+            </div>
+          </div>
         </div>
 
-        {/* Issue Banner */}
+        {/* DC Issue Cover Banner */}
         <div
           style={{
             backgroundColor: "#ffffff",
-            border: "3px solid #0f172a",
+            border: "4px solid #090d16",
             borderRadius: 20,
             padding: "32px 36px",
-            boxShadow: "6px 6px 0px #0f172a",
+            boxShadow: "8px 8px 0px #090d16",
             marginBottom: 36,
-            background: "linear-gradient(135deg, #ffffff 0%, #fff1f2 100%)",
+            backgroundImage: "radial-gradient(circle, rgba(203, 213, 225, 0.4) 1.5px, transparent 1.5px), linear-gradient(135deg, #ffffff 0%, #fff1f2 100%)",
+            backgroundSize: "16px 16px, 100% 100%",
           }}
         >
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
-            <span className="ls-kicker">{saga.heroKicker}</span>
-            <span
-              style={{
-                fontSize: "0.78rem",
-                fontWeight: 800,
-                textTransform: "uppercase",
-                padding: "4px 10px",
-                borderRadius: 999,
-                backgroundColor: "#ecfdf5",
-                color: "#059669",
-                border: "1px solid #059669",
-              }}
-            >
-              Primary: {saga.primaryAgent}
-            </span>
-          </div>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 16 }}>
+            <div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
+                <span className="ls-kicker">{saga.heroKicker}</span>
+                <span
+                  style={{
+                    fontSize: "0.85rem",
+                    fontWeight: 800,
+                    textTransform: "uppercase",
+                    padding: "4px 12px",
+                    borderRadius: 999,
+                    backgroundColor: "#ecfdf5",
+                    color: "#059669",
+                    border: "2px solid #059669",
+                    fontFamily: "var(--font-comic-title)",
+                    letterSpacing: "0.04em",
+                  }}
+                >
+                  Primary Agent: {saga.primaryAgent}
+                </span>
+              </div>
 
-          <h1 style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", marginBottom: 8, color: "#0f172a" }}>
-            {saga.romanNumeral}: {saga.title}
-          </h1>
-          <p style={{ fontSize: "1.25rem", fontWeight: 700, color: "#f43f5e", marginBottom: 16 }}>
-            {saga.subtitle}
-          </p>
+              <h1 style={{ fontSize: "clamp(2.4rem, 6vw, 3.8rem)", marginBottom: 8, color: "#090d16" }}>
+                {saga.romanNumeral}: {saga.title}
+              </h1>
+              <p style={{ fontSize: "1.35rem", fontWeight: 700, color: "#dc2626", marginBottom: 16, fontStyle: "italic" }}>
+                {saga.subtitle}
+              </p>
+            </div>
+
+            <div className="dc-code-seal">
+              <span className="seal-top">APPROVED BY</span>
+              <span className="seal-star">★ ★ ★</span>
+              <span className="seal-bot">IZNO & HUSH</span>
+            </div>
+          </div>
 
           <div
             style={{
@@ -115,23 +123,23 @@ export default async function SagaDetailPage({
               gap: 20,
               marginTop: 20,
               paddingTop: 20,
-              borderTop: "2px solid #0f172a",
+              borderTop: "3px solid #090d16",
             }}
           >
-            <div style={{ backgroundColor: "#fff5f5", border: "1.5px solid #ef4444", borderRadius: 12, padding: 16 }}>
-              <strong style={{ color: "#b91c1c", fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                ⚠️ The Author Crisis
+            <div style={{ backgroundColor: "#fff5f5", border: "2.5px solid #dc2626", borderRadius: 12, padding: 18, boxShadow: "3px 3px 0px #dc2626" }}>
+              <strong style={{ color: "#b91c1c", fontSize: "0.95rem", textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "var(--font-comic-title)" }}>
+                ⚠️ The Author Crisis:
               </strong>
-              <p style={{ fontSize: "0.95rem", color: "#7f1d1d", marginTop: 4, lineHeight: 1.5 }}>
+              <p style={{ fontSize: "1rem", color: "#7f1d1d", marginTop: 6, lineHeight: 1.5, fontWeight: 700 }}>
                 {saga.crisisSummary}
               </p>
             </div>
 
-            <div style={{ backgroundColor: "#f0fdf4", border: "1.5px solid #10b981", borderRadius: 12, padding: 16 }}>
-              <strong style={{ color: "#047857", fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                ⚡ The Autonomous Swarm Solution
+            <div style={{ backgroundColor: "#f0fdf4", border: "2.5px solid #10b981", borderRadius: 12, padding: 18, boxShadow: "3px 3px 0px #10b981" }}>
+              <strong style={{ color: "#047857", fontSize: "0.95rem", textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "var(--font-comic-title)" }}>
+                ⚡ The Autonomous Swarm Solution:
               </strong>
-              <p style={{ fontSize: "0.95rem", color: "#064e3b", marginTop: 4, lineHeight: 1.5 }}>
+              <p style={{ fontSize: "1rem", color: "#064e3b", marginTop: 6, lineHeight: 1.5, fontWeight: 700 }}>
                 {saga.swarmSolutionSummary}
               </p>
             </div>
@@ -143,33 +151,33 @@ export default async function SagaDetailPage({
            ========================================================================= */}
         <div
           style={{
-            backgroundColor: "#0f172a",
-            color: "#f8fafc",
+            backgroundColor: "#090d16",
+            color: "#22c55e",
             borderRadius: 16,
-            border: "3px solid #0f172a",
-            boxShadow: "6px 6px 0px #0f172a",
+            border: "3.5px solid #090d16",
+            boxShadow: "6px 6px 0px #090d16",
             padding: 24,
             marginBottom: 48,
             fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
           }}
         >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #334155", paddingBottom: 12, marginBottom: 16 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1.5px solid #334155", paddingBottom: 12, marginBottom: 16 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <span style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#ef4444", display: "inline-block" }} />
               <span style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#f59e0b", display: "inline-block" }} />
               <span style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#10b981", display: "inline-block" }} />
-              <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "#94a3b8", marginLeft: 8 }}>
-                SWARM PIPELINE MONITOR · {saga.slug.toUpperCase()}
+              <span style={{ fontSize: "0.92rem", fontWeight: 800, color: "#fde047", marginLeft: 8, fontFamily: "var(--font-comic-title)" }}>
+                BATCOMPUTER SWARM PIPELINE MONITOR · {saga.slug.toUpperCase()}
               </span>
             </div>
-            <span style={{ fontSize: "0.75rem", color: "#10b981", fontWeight: 800 }}>● ALL ENGINES LIVE</span>
+            <span style={{ fontSize: "0.8rem", color: "#10b981", fontWeight: 800 }}>● ALL ENGINES LIVE</span>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {saga.simulatedLogs.map((log, idx) => (
-              <div key={idx} style={{ fontSize: "0.88rem", display: "flex", gap: 12 }}>
+              <div key={idx} style={{ fontSize: "0.92rem", display: "flex", gap: 12 }}>
                 <span style={{ color: "#64748b" }}>[{String(idx + 1).padStart(2, "0")}]</span>
-                <span style={{ color: log.includes("SECURED") || log.includes("OK") || log.includes("VERIFIED") ? "#38bdf8" : log.includes("READY") || log.includes("COMPLETE") ? "#4ade80" : "#f1f5f9" }}>
+                <span style={{ color: log.includes("SECURED") || log.includes("OK") || log.includes("VERIFIED") ? "#38bdf8" : log.includes("READY") || log.includes("COMPLETE") ? "#fde047" : "#22c55e" }}>
                   {log}
                 </span>
               </div>
@@ -180,11 +188,16 @@ export default async function SagaDetailPage({
         {/* =========================================================================
             THE 8 PANELS: Detailed Comic & Pipeline Breakdown
            ========================================================================= */}
-        <h2 style={{ fontSize: "1.8rem", marginBottom: 24, color: "#0f172a" }}>
-          Full 8-Panel Pipeline Breakdown:
-        </h2>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 24 }}>
+          <h2 style={{ fontSize: "2.2rem", margin: 0, color: "#090d16" }}>
+            Full 8-Panel Forensic Pipeline Breakdown:
+          </h2>
+          <span className="dc-onomatopoeia dc-burst-blue" style={{ fontSize: "0.95rem" }}>
+            *8_PANEL_DEEP_DIVE*
+          </span>
+        </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 40 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
           {saga.panels.map((p, idx) => (
             <Frame
               key={p.panelNumber}
@@ -196,6 +209,8 @@ export default async function SagaDetailPage({
                 alignItems: "start",
                 padding: 28,
                 backgroundColor: "#ffffff",
+                border: "3.5px solid #090d16",
+                boxShadow: "6px 6px 0px #090d16",
               }}
             >
               {/* Left Column: Comic Artwork */}
@@ -207,8 +222,8 @@ export default async function SagaDetailPage({
                     aspectRatio: "1/1",
                     borderRadius: 14,
                     overflow: "hidden",
-                    border: "3px solid #0f172a",
-                    boxShadow: "5px 5px 0px #0f172a",
+                    border: "3.5px solid #090d16",
+                    boxShadow: "5px 5px 0px #090d16",
                   }}
                 >
                   <Image
@@ -218,23 +233,28 @@ export default async function SagaDetailPage({
                     sizes="380px"
                     style={{ objectFit: "cover" }}
                   />
+                  <span className="dc-panel-badge">
+                    PANEL {idx + 1}/8
+                  </span>
                 </div>
 
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 12 }}>
-                  <span style={{ fontSize: "0.82rem", fontWeight: 800, color: "#64748b" }}>
-                    Panel {idx + 1} of 8 (Image #{p.panelNumber})
+                  <span style={{ fontSize: "0.85rem", fontWeight: 800, color: "#64748b" }}>
+                    Illustration #{p.panelNumber} of 56
                   </span>
                   <span
                     style={{
-                      fontSize: "0.75rem",
+                      fontSize: "0.85rem",
                       fontWeight: 800,
                       backgroundColor: p.agentInCharge.color,
                       color: "#ffffff",
-                      padding: "2px 8px",
+                      padding: "2px 10px",
                       borderRadius: 6,
+                      fontFamily: "var(--font-comic-title)",
+                      border: "1.5px solid #090d16",
                     }}
                   >
-                    {p.agentInCharge.name}
+                    Agent: {p.agentInCharge.name}
                   </span>
                 </div>
               </div>
@@ -242,44 +262,36 @@ export default async function SagaDetailPage({
               {/* Right Column: Narrative & Detailed Technical Breakdown */}
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 {/* Comic Caption Box */}
-                <div
-                  style={{
-                    backgroundColor: "#fef9c3",
-                    border: "2px solid #0f172a",
-                    borderRadius: 10,
-                    padding: "14px 18px",
-                    boxShadow: "3px 3px 0px #0f172a",
-                  }}
-                >
-                  <span style={{ fontSize: "0.72rem", fontWeight: 900, textTransform: "uppercase", color: "#854d0e" }}>
-                    Story Narrative
+                <div className="dc-caption-box">
+                  <span style={{ fontSize: "0.8rem", fontWeight: 900, textTransform: "uppercase", color: "#dc2626", fontFamily: "var(--font-comic-title)" }}>
+                    ★ STORY NARRATIVE & DIALOGUE
                   </span>
-                  <h3 style={{ fontSize: "1.3rem", margin: "2px 0 6px 0", color: "#1c1917" }}>
+                  <h3 style={{ fontSize: "1.5rem", margin: "4px 0 8px 0", color: "#090d16" }}>
                     {p.title}
                   </h3>
-                  <p style={{ fontSize: "1.05rem", fontWeight: 600, color: "#292524", lineHeight: 1.5 }}>
+                  <p style={{ fontSize: "1.1rem", fontWeight: 700, color: "#090d16", lineHeight: 1.5 }}>
                     &ldquo;{p.storyProse}&rdquo;
                   </p>
                 </div>
 
                 {/* The Technical Problem */}
-                <div style={{ backgroundColor: "#f8fafc", border: "1.5px solid #cbd5e1", borderRadius: 10, padding: 14 }}>
-                  <strong style={{ fontSize: "0.82rem", textTransform: "uppercase", color: "#b91c1c", letterSpacing: "0.06em" }}>
-                    The Technical Friction:
+                <div style={{ backgroundColor: "#f8fafc", border: "2px solid #cbd5e1", borderRadius: 10, padding: 14 }}>
+                  <strong style={{ fontSize: "0.88rem", textTransform: "uppercase", color: "#b91c1c", letterSpacing: "0.06em", fontFamily: "var(--font-comic-title)" }}>
+                    The Technical Friction / Gatekeeper Tax:
                   </strong>
-                  <p style={{ fontSize: "0.92rem", color: "#334155", marginTop: 4 }}>
+                  <p style={{ fontSize: "0.95rem", color: "#334155", marginTop: 4, fontWeight: 600 }}>
                     {p.problem}
                   </p>
                 </div>
 
                 {/* How We Tackle It (Step-by-Step) */}
-                <div style={{ backgroundColor: "#f0fdf4", border: "1.5px solid #10b981", borderRadius: 10, padding: 14 }}>
-                  <strong style={{ fontSize: "0.82rem", textTransform: "uppercase", color: "#047857", letterSpacing: "0.06em" }}>
-                    ⚡ How the Autonomous Swarm Tackles It:
+                <div style={{ backgroundColor: "#f0fdf4", border: "2px solid #10b981", borderRadius: 10, padding: 14 }}>
+                  <strong style={{ fontSize: "0.88rem", textTransform: "uppercase", color: "#047857", letterSpacing: "0.06em", fontFamily: "var(--font-comic-title)" }}>
+                    ⚡ How the Autonomous Swarm Solves It:
                   </strong>
                   <ul style={{ margin: "6px 0 0 0", paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4 }}>
                     {p.howWeTackleIt.map((step, sIdx) => (
-                      <li key={sIdx} style={{ fontSize: "0.92rem", color: "#064e3b", fontWeight: 600 }}>
+                      <li key={sIdx} style={{ fontSize: "0.95rem", color: "#064e3b", fontWeight: 700 }}>
                         {step}
                       </li>
                     ))}
@@ -287,18 +299,18 @@ export default async function SagaDetailPage({
                 </div>
 
                 {/* Meta details footer */}
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 4, paddingTop: 10, borderTop: "1.5px dashed #cbd5e1", fontSize: "0.82rem" }}>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 4, paddingTop: 10, borderTop: "2px dashed #cbd5e1", fontSize: "0.88rem" }}>
                   <div>
                     <span style={{ color: "#64748b" }}>Mechanism: </span>
-                    <strong style={{ color: "#0f172a" }}>{p.technicalMechanism}</strong>
+                    <strong style={{ color: "#090d16" }}>{p.technicalMechanism}</strong>
                   </div>
                   <div>
                     <span style={{ color: "#64748b" }}>Time Saved: </span>
                     <strong style={{ color: "#16a34a" }}>{p.timeSaved}</strong>
                   </div>
                   <div>
-                    <span style={{ color: "#64748b" }}>Author Input Required: </span>
-                    <strong style={{ color: "#2563eb" }}>0 Minutes (1-Click Approval)</strong>
+                    <span style={{ color: "#64748b" }}>Author Input: </span>
+                    <strong style={{ color: "#1d4ed8" }}>0 Minutes (1-Click Autopilot)</strong>
                   </div>
                 </div>
               </div>
@@ -318,13 +330,13 @@ export default async function SagaDetailPage({
             gap: 16,
             marginTop: 48,
             paddingTop: 32,
-            borderTop: "3px solid #0f172a",
+            borderTop: "3.5px solid #090d16",
           }}
         >
           <div>
             {prevIssue ? (
               <Link href={`/sagas/${prevIssue.slug}`} className="ls-btn ls-btn-ghost">
-                ← Previous: {prevIssue.romanNumeral}
+                ← Previous: Issue #{prevIssue.issueNumber} ({prevIssue.romanNumeral})
               </Link>
             ) : (
               <Link href="/" className="ls-btn ls-btn-ghost">
@@ -339,11 +351,11 @@ export default async function SagaDetailPage({
             </Link>
             {nextIssue ? (
               <Link href={`/sagas/${nextIssue.slug}`} className="ls-btn">
-                Next Issue: {nextIssue.romanNumeral} →
+                Next: Issue #{nextIssue.issueNumber} ({nextIssue.romanNumeral}) →
               </Link>
             ) : (
-              <Link href="/catalog" className="ls-btn">
-                Browse Bookstore →
+              <Link href="/checkout" className="ls-btn ls-btn-emerald">
+                Claim Author Seat →
               </Link>
             )}
           </div>

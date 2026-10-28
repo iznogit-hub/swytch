@@ -26,10 +26,27 @@ function PaintDefs({ id }: { id: string }) {
 
 export function HouseMark() {
   return (
-    <svg className="ls-mark-svg" viewBox="0 0 36 36" aria-hidden="true" width="36" height="36" style={{ minWidth: 36 }}>
-      <rect x="2" y="2" width="32" height="32" rx="8" fill="#eff6ff" stroke="#0f172a" strokeWidth="2" />
-      <path d="M10 26 L10 10 L26 26 L26 10" fill="none" stroke="#f43f5e" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <div
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: 38,
+        height: 38,
+        borderRadius: "50%",
+        backgroundColor: "#1d4ed8",
+        border: "2.5px solid #090d16",
+        boxShadow: "2px 2px 0px #090d16",
+        color: "#ffffff",
+        fontFamily: "var(--font-comic-title)",
+        fontSize: "1.25rem",
+        letterSpacing: "0.04em",
+        userSelect: "none",
+      }}
+      title="Loyalties Comics Group"
+    >
+      ★L
+    </div>
   );
 }
 
