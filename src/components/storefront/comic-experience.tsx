@@ -24,7 +24,7 @@ interface FlatPanel {
   title: string;
   prose: string;
   swarmSolution?: string;
-  speaker: "author" | "izno" | "hush" | "bramwell" | "fennick" | "nyxa" | "narrator";
+  speaker: "author" | "izno" | "hush" | "bramwell" | "fennick" | "nyxa" | "ottoline" | "thessaly" | "corvinus" | "narrator";
   speakerQuote: string;
   soundFx: string;
 }
@@ -34,45 +34,90 @@ const SOUND_FX_LIST = [
   "*100%_ROYALTIES!*", "*KDP_OVERRIDE!*", "*MAILER_IGNITED!*", "*SHADOW_PURGE!*"
 ];
 
+// Complete 56-panel author dialogue and narrative script
+const PANEL_DIALOGUE_SCRIPT: Array<{
+  speaker: FlatPanel["speaker"];
+  quote: string;
+}> = [
+  // SAGA I: The Vanishing Manuscript (Panels 0 to 7)
+  { speaker: "author", quote: "I poured three years of my soul into this manuscript... yet it remains invisible in the Amazon abyss." },
+  { speaker: "author", quote: "I pressed publish. Silence. Within 72 hours, my book sank to rank #842,000 on Amazon." },
+  { speaker: "author", quote: "Every author at the convention wears the same brave smile, masking the same quiet heartbreak." },
+  { speaker: "hush", quote: "Stop buying ads. You're throwing kindling into an ocean. You need an automated reader funnel." },
+  { speaker: "hush", quote: "Never ask strangers to buy a $15 book before they taste your voice. Let's carve out a lethal reader magnet." },
+  { speaker: "izno", quote: "Don't fight the algorithm's rigged dice. We forge an automated door straight to your personal kingdom." },
+  { speaker: "nyxa", quote: "1,400 readers claimed the sample in two weeks. The automated welcome sequence is converting at 54%." },
+  { speaker: "izno", quote: "320 copies sold on Day 1. 48 verified 5-star reviews in week one. The author is no longer invisible!" },
+
+  // SAGA II: The 70% Tollbooth (Panels 8 to 15)
+  { speaker: "author", quote: "I'm making $5,000 a month on Amazon, but beneath the surface, I am drowning in ad spend." },
+  { speaker: "author", quote: "Amazon takes 30%, charges digital delivery fees, and extorts $2,200/mo in ads just to keep my book visible." },
+  { speaker: "author", quote: "I asked Amazon for the emails of the 10,000 people who bought my books. Silence. I own nothing." },
+  { speaker: "izno", quote: "You built their house, and now they charge you rent to sleep on the porch. That tyranny ends today." },
+  { speaker: "corvinus", quote: "Direct storefront deployed. Multi-currency checkout via Razorpay & PayPal with 100% royalties directly to your bank." },
+  { speaker: "hush", quote: "We added author-annotated chapters and deleted scenes available exclusively on your direct store." },
+  { speaker: "hush", quote: "Readers happily migrated. They didn't care about Amazon—they cared about YOU." },
+  { speaker: "izno", quote: "Revenue tripled in 90 days. Zero ad spend. 4,200 verified reader emails. You are sovereign." },
+
+  // SAGA III: The Ghost Town Newsletter (Panels 16 to 23)
+  { speaker: "author", quote: "I have 4,000 email subscribers from giveaways, but my open rate is an embarrassing 7%." },
+  { speaker: "author", quote: "I stare at the send button for three hours with stomach-churning dread. I feel like a spammer." },
+  { speaker: "hush", quote: "Purge the ghosts! You collected freebie hunters. You don't need a crowd of zombies—you need a coven of fanatics." },
+  { speaker: "hush", quote: "2,800 unengaged dead contacts deleted. The vanity metric drops, but the air is cleared." },
+  { speaker: "thessaly", quote: "No more slick marketing newsletters with BUY NOW buttons. We write intimate, late-night dispatches from your study." },
+  { speaker: "nyxa", quote: "The open rate hit 61%. Readers aren't just opening—they are replying with tears and theories." },
+  { speaker: "hush", quote: "380 pre-orders in 24 hours on trust alone. No discounts. Pure devotion." },
+  { speaker: "izno", quote: "You are no longer pitching products. You are hosting a private salon for lifelong patrons." },
+
+  // SAGA IV: The Slush Pile Fugitive (Panels 24 to 31)
+  { speaker: "author", quote: "42 traditional agent rejections. 'Your writing is brilliant, but we don't know what shelf this fits on.'" },
+  { speaker: "author", quote: "I sat contemplating abandoning the manuscript. If gatekeepers can't sell it, am I delusional?" },
+  { speaker: "izno", quote: "Publishers only know yesterday's trends. They fear originality because spreadsheets can't predict it." },
+  { speaker: "izno", quote: "We designed a dark, cinematic artifact with interactive tarot lore and ambient reading rooms." },
+  { speaker: "hush", quote: "We targeted the exact subcultures traditional publishers ignore: occult Discord servers and dark academia BookTok." },
+  { speaker: "hush", quote: "Word of mouth caught fire. Readers are posting aesthetic photos and analyzing your lore in comments." },
+  { speaker: "izno", quote: "$38,000 in direct digital sales in 6 months—triple the advance any New York house would have offered." },
+  { speaker: "izno", quote: "Frame those 42 rejections above your desk. Gatekeepers protect corporate institutions, not your art." },
+
+  // SAGA V: The Burnout Treadmill (Panels 32 to 39)
+  { speaker: "author", quote: "The gurus said release every 60 days or the algorithm forgets you. 4,000 words a day for two years." },
+  { speaker: "author", quote: "Tendonitis in my wrists, chronic insomnia, and panic attacks. I began to hate the characters I loved." },
+  { speaker: "izno", quote: "You are treating your art like fast fashion. A masterpiece shouldn't expire after 30 days." },
+  { speaker: "fennick", quote: "We repackaged your 12 existing books into interconnected boxsets and entry-point novellas." },
+  { speaker: "nyxa", quote: "Persistent onboarding stream activated. New readers are nurtured through all 12 books over 6 months on autopilot." },
+  { speaker: "author", quote: "My income stabilized at $6,500/month on autopilot. I took three months off to walk in nature and heal." },
+  { speaker: "author", quote: "I took nine months to craft a single, breathtaking epic fantasy. No rush. Pure craftsmanship." },
+  { speaker: "hush", quote: "The biggest launch of your career. Real readers wait because they know the difference between assembly-line content and literature." },
+
+  // SAGA VI: The Counterfeit Crown (Panels 40 to 47)
+  { speaker: "author", quote: "A competitor unleashed a bot farm leaving 1-star reviews accusing me of plagiarism while their book has 2,000 fake reviews." },
+  { speaker: "author", quote: "Amazon AI rejected my appeal in 4 minutes. The platform only cares about transaction velocity, not truth." },
+  { speaker: "hush", quote: "I built those bot algorithms a decade ago. But bots cannot buy paperbacks, and bots cannot defend a book in a storm." },
+  { speaker: "ottoline", quote: "Verified ARC Fortress deployed. Individual reader authentication, watermarked files, zero paid reviews." },
+  { speaker: "ottoline", quote: "150 hand-screened, passionate thriller readers receive advance copies. We ask only for their honest truth." },
+  { speaker: "hush", quote: "Amazon banwave strikes! The competitor lost 1,800 fake reviews overnight and was penalized down the search ranks." },
+  { speaker: "author", quote: "150 ARC readers posted analytical, passionate reviews across Goodreads and Reddit. Readers see the truth." },
+  { speaker: "izno", quote: "Organic momentum is an unassailable fortress. Algorithms change, bots get banned, but human devotion endures." },
+
+  // SAGA VII: The Sovereign Covenant (Panels 48 to 55)
+  { speaker: "author", quote: "I didn't want to just sell $4.99 ebooks. I created an expansive universe with deep lore. I want a permanent house." },
+  { speaker: "izno", quote: "We are building an interactive reader sanctuary with ambient text-to-speech audio, downloadable EPUBs, and private vaults." },
+  { speaker: "izno", quote: "TombReader speech synthesis engine wired directly into your web reader for commute reading." },
+  { speaker: "hush", quote: "Private reader hall on Telegram deployed. Exclusive, moderated salon where superfans discuss lore directly with you." },
+  { speaker: "corvinus", quote: "Patron tiers configured. 600 die-hard fans subscribed at $15/month for exclusive serialized lore." },
+  { speaker: "author", quote: "$9,000 every single month in recurring patron revenue, completely independent of retailers or ad networks." },
+  { speaker: "izno", quote: "You return to the Loyalties council not as a client, but as a Sovereign Author mentoring new writers." },
+  { speaker: "izno", quote: "Your words are protected. Your readers are yours. The castle is yours. Welcome to Loyalties." },
+];
+
 const FLAT_PANELS: FlatPanel[] = SAGAS.flatMap((saga, sIdx) =>
   saga.panels.map((p, pIdx) => {
     const globalIdx = sIdx * 8 + pIdx;
-    let speaker: FlatPanel["speaker"] = "narrator";
-    let speakerQuote = "";
+    const script = PANEL_DIALOGUE_SCRIPT[globalIdx] || {
+      speaker: "narrator",
+      quote: p.prose,
+    };
     const soundFx = SOUND_FX_LIST[globalIdx % SOUND_FX_LIST.length];
-
-    // Character dialogue script on key narrative beats
-    if (globalIdx === 0) {
-      speaker = "author";
-      speakerQuote = "I poured three years of my soul into this manuscript... yet it remains invisible in the Amazon abyss.";
-    } else if (globalIdx === 3) {
-      speaker = "hush";
-      speakerQuote = "Never beg cold readers to buy. We entice them with Chapter One until they crave the whole vault.";
-    } else if (globalIdx === 4) {
-      speaker = "izno";
-      speakerQuote = "Don't fight the algorithm's rigged dice. We forge an automated door straight to your personal kingdom.";
-    } else if (globalIdx === 11) {
-      speaker = "izno";
-      speakerQuote = "You built their audience, and now they charge you rent to email your own fans. That tyranny ends today.";
-    } else if (globalIdx === 15) {
-      speaker = "nyxa";
-      speakerQuote = "The Letter-Hall is primed. Zero ghost subscribers; only a loyal coven that opens every dispatch.";
-    } else if (globalIdx === 21) {
-      speaker = "fennick";
-      speakerQuote = "EPUB, MOBI, and PDF formatted with surgical precision. Deliveries bypassing spam traps in under 4 seconds.";
-    } else if (globalIdx === 28) {
-      speaker = "bramwell";
-      speakerQuote = "Kindle KDP categories recalibrated. We bypass the congested noise and seize page-one rank.";
-    } else if (globalIdx === 35) {
-      speaker = "hush";
-      speakerQuote = "Review farms are fool's gold. Real readers with verified accounts are flocking to your advance copy legion.";
-    } else if (globalIdx === 42) {
-      speaker = "izno";
-      speakerQuote = "Every dollar spent on retail desks goes straight to you. 100% royalties, zero middlemen dipping their beak.";
-    } else if (globalIdx === 55) {
-      speaker = "izno";
-      speakerQuote = "The castle gates are open. The automated swarm is yours. Welcome to Author Sovereignty.";
-    }
 
     return {
       globalIndex: globalIdx,
@@ -87,8 +132,8 @@ const FLAT_PANELS: FlatPanel[] = SAGAS.flatMap((saga, sIdx) =>
       title: p.title,
       prose: p.prose,
       swarmSolution: p.swarmSolution,
-      speaker,
-      speakerQuote,
+      speaker: script.speaker,
+      speakerQuote: script.quote,
       soundFx,
     };
   })
@@ -669,8 +714,8 @@ export function ComicExperience() {
                       ) : (
                         <div
                           style={{
-                            width: 34,
-                            height: 34,
+                            width: 36,
+                            height: 36,
                             borderRadius: "50%",
                             backgroundColor:
                               current.speaker === "hush"
@@ -681,14 +726,23 @@ export function ComicExperience() {
                                 ? "#2563eb"
                                 : current.speaker === "fennick"
                                 ? "#10b981"
+                                : current.speaker === "nyxa"
+                                ? "#8b5cf6"
+                                : current.speaker === "ottoline"
+                                ? "#eab308"
+                                : current.speaker === "thessaly"
+                                ? "#059669"
+                                : current.speaker === "corvinus"
+                                ? "#0f172a"
                                 : "#090d16",
                             color: "#ffffff",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
                             fontFamily: "var(--font-comic-title)",
-                            fontSize: "1.1rem",
+                            fontSize: "1.2rem",
                             border: "2px solid #090d16",
+                            boxShadow: "1.5px 1.5px 0px #090d16",
                             flexShrink: 0,
                           }}
                         >
@@ -707,6 +761,18 @@ export function ComicExperience() {
                               ? "#7c3aed"
                               : current.speaker === "author"
                               ? "#dc2626"
+                              : current.speaker === "bramwell"
+                              ? "#2563eb"
+                              : current.speaker === "fennick"
+                              ? "#10b981"
+                              : current.speaker === "nyxa"
+                              ? "#8b5cf6"
+                              : current.speaker === "ottoline"
+                              ? "#eab308"
+                              : current.speaker === "thessaly"
+                              ? "#059669"
+                              : current.speaker === "corvinus"
+                              ? "#0f172a"
                               : "#090d16",
                         }}
                       >
