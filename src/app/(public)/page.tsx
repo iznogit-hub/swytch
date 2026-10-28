@@ -225,7 +225,7 @@ export default function HousePage() {
 
           <div style={{ position: "relative", width: "100%", aspectRatio: "3/4", maxHeight: 420, borderRadius: 16, overflow: "hidden", border: "3px solid #0f172a", boxShadow: "6px 6px 0px #0f172a" }}>
             <Image
-              src="/story/gallery/panel_28.jpg"
+              src="/stories/gallery/panel_28.jpg"
               alt="Netherfiend Artifact"
               fill
               sizes="(max-width: 768px) 100vw, 420px"
