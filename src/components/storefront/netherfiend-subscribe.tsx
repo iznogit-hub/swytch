@@ -16,7 +16,7 @@ export function NetherfiendSubscribe({
 }: {
   open: boolean;
   result?: string;
-  returnTo: "book" | "page";
+  returnTo: "book" | "page" | "letters";
 }) {
   const note = result ? RESULT[result] : "";
   return (

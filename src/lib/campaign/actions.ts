@@ -59,7 +59,7 @@ export async function joinHalloween(formData: FormData) {
 }
 
 export async function subscribeNetherfiend(formData: FormData) {
-  const back = formData.get("return") === "book" ? "/netherfiend" : "/netherfiend/subscribe";
+  const back = "/letters";
   const ip = await clientIp();
   if (!rateLimit(`nf-list:${ip}`, 5, 10 * 60 * 1000)) redirect(`${back}?result=slow#letters`);
   if (clean(formData.get("company"), 80)) redirect(`${back}?result=unconfirmed#letters`);

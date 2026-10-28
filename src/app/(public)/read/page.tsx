@@ -26,7 +26,7 @@ export default function ReadIndexPage() {
         </Frame>
         <Frame>
           <h2>AJ Ghost</h2>
-          <p>Placeholder. A blurb has not been filed.</p>
+          <p>Coming soon. A blurb has not been filed.</p>
           <Link className="ls-btn ls-btn-ghost" href="/read/aj-ghost">Open</Link>
         </Frame>
         {STARTER_PUBLIC_DOMAIN.map((book) => (

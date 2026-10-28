@@ -10,7 +10,7 @@ export const POSTAL_ADDRESS =
   "Amber Kumar, Defence Road, Tilpata Karanwas, Greater Noida, Uttar Pradesh 201306, India";
 export const NETHERFIEND_EPUB = "/books/netherfiend.epub";
 export const NETHERFIEND_PDF = "/books/netherfiend.pdf";
-export const HOUSE_LINE = "the autonomous ecoverse for book authors & multi-agent launch engine";
+export const HOUSE_LINE = "the marketing agency for book authors";
 
 /** Free book and the tomb. Change the spelling here only. */
 export const BRAND_NAME = "Netherfiend";
@@ -359,13 +359,12 @@ export const CATALOG: CatalogBook[] = [
 ];
 
 export const NAV = [
-  { href: "/", label: "Home" },
-  { href: "/#sagas", label: "The Sagas" },
-  { href: "/#swarm", label: "Autonomous Swarm" },
-  { href: "/#tech-guide", label: "Tech for Dummies" },
-  { href: "/catalog", label: "Bookstore" },
-  { href: "/library", label: "Library" },
+  { href: "/", label: "House" },
+  { href: "/sagas", label: "Sagas" },
   { href: BOOK_HREF, label: BRAND_NAME },
+  { href: "/seats", label: "Seats" },
+  { href: "/library", label: "Library" },
+  { href: "/letters", label: "Letters" },
 ] as const;
 
 export const PIPELINE_LINE = "Your marketing runs itself while you write.";
