@@ -58,7 +58,7 @@ export function ComicThemeToggle({ className }: { className?: string }) {
           cursor: "pointer",
         }}
       >
-        ☀️ DAY PRINT (LIGHT)
+        DAY PRINT
       </button>
     );
   }

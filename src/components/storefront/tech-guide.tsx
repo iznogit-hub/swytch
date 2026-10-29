@@ -87,7 +87,7 @@ export function TechGuide() {
         <h2>Tech for Dummies: Author Edition.</h2>
         <p className="ls-lede">
           You didn&apos;t become a novelist to debug DNS records or fight Amazon keyword algorithms. Here is how
-          our autonomous multi-agent swarm solves every headache hand-in-hand with you.
+          the house keeps the letters, the file, and the launch desk beside you.
         </p>
       </header>
 

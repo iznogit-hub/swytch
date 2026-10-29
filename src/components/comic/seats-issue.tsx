@@ -5,15 +5,21 @@ import { FOUNDING_NOTE, PRICE_NOTICE, TIERS, WEBSITE_INCLUDED } from "@/config/s
 import { formatMinor } from "@/lib/shop/money";
 import { checkoutOpen } from "@/lib/shop/ready";
 import { Stamp } from "./pieces";
+import { SagaWalk } from "./saga-walk";
 
 export function SeatsIssue() {
   const pay = checkoutOpen();
   return (
+    <>
+    <SagaWalk
+      sagaId="saga-2"
+      lede="Saga II. After the tollbooth, the first three founding authors take a seat: Initiate, Ascendant, Sovereign."
+    />
     <section className="cb-issue">
       <header className="cb-mast">
-        <p className="cb-kicker">Seats · Founding cohort</p>
-        <h1>Three seats in the tomb.</h1>
-        <p className="cb-lede">Initiate, Ascendant, Sovereign. The founding cohort is 10 authors.</p>
+        <p className="cb-kicker">Seats · Founding three</p>
+        <h2>Three seats in the tomb.</h2>
+        <p className="cb-lede">The chapter above is the reason the seats exist. The prices below are the desks.</p>
         <p className="cb-note">{PRICE_NOTICE}</p>
         <p className="cb-note">{WEBSITE_INCLUDED}</p>
         <p className="cb-note">{FOUNDING_NOTE}</p>
@@ -52,5 +58,6 @@ export function SeatsIssue() {
         </Link>
       </div>
     </section>
+    </>
   );
 }

@@ -24,7 +24,7 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
           <HouseMark />
           <span className="ls-brand-lockup">
             <strong>{HOUSE_NAME}</strong>
-            <span className="ls-brand-by">Author Ecoverse & Swarm</span>
+            <span className="ls-brand-by">Letters, Seats & the Tomb</span>
           </span>
         </Link>
         <div className="ls-tools">
@@ -55,9 +55,9 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
                   LOYALTIES COMICS GROUP · AUTHOR SOVEREIGNTY
                 </strong>
               </div>
-              <p style={{ fontWeight: 700, color: "#334155" }}>
+              <p style={{ fontWeight: 700 }}>
                 {HOUSE_NAME} is {HOUSE_LINE}. President Izno writes {BRAND_NAME}. Reviews are never bought.
-                Lists are never rented. All 6 autonomous guardians operate directly on your behalf.
+                Lists are never rented. The house keeps the letters, the library, and the launch desk.
               </p>
             </div>
 
