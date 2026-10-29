@@ -15,6 +15,14 @@ export function useSfx() {
     }
   }, []);
 
+  useEffect(() => {
+    if (!muted) return;
+    Object.values(audioCache.current).forEach((audio) => {
+      audio.pause();
+      audio.currentTime = 0;
+    });
+  }, [muted]);
+
   const toggleMute = useCallback(() => {
     setMuted((prev) => {
       const next = !prev;
@@ -42,7 +50,8 @@ export function useSfx() {
         let audio = audioCache.current[file];
         if (!audio) {
           audio = new Audio(file);
-          audio.volume = type === "hover" ? 0.2 : 0.45;
+          audio.preload = "none";
+          audio.volume = type === "hover" ? 0.08 : type === "success" ? 0.28 : 0.18;
           audioCache.current[file] = audio;
         }
 

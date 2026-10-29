@@ -9,6 +9,7 @@ import { formatMinor } from "@/lib/shop/money";
 import { TIERS } from "@/config/storefront";
 import { useSfx } from "@/hooks/use-sfx";
 import { ComicThemeToggle } from "@/components/comic/theme-toggle";
+import { houseVoice } from "@/components/comic/saga-data";
 
 // Flatten all 56 panels into a single continuous stream
 interface FlatPanel {
@@ -30,7 +31,7 @@ interface FlatPanel {
 }
 
 const SOUND_FX_LIST = [
-  "*BAM!*", "*KRAK!*", "*SWARM_SYNCED!*", "*ZAP!*", "*DISPATCHED!*", "*CRACKLE!*",
+  "*BAM!*", "*KRAK!*", "*SEALED!*", "*ZAP!*", "*DISPATCHED!*", "*CRACKLE!*",
   "*100%_ROYALTIES!*", "*KDP_OVERRIDE!*", "*MAILER_IGNITED!*", "*SHADOW_PURGE!*"
 ];
 
@@ -90,9 +91,9 @@ const PANEL_DIALOGUE_SCRIPT: Array<{
   { speaker: "hush", quote: "The biggest launch of your career. Real readers wait because they know the difference between assembly-line content and literature." },
 
   // SAGA VI: The Counterfeit Crown (Panels 40 to 47)
-  { speaker: "author", quote: "A competitor unleashed a bot farm leaving 1-star reviews accusing me of plagiarism while their book has 2,000 fake reviews." },
-  { speaker: "author", quote: "Amazon AI rejected my appeal in 4 minutes. The platform only cares about transaction velocity, not truth." },
-  { speaker: "hush", quote: "I built those bot algorithms a decade ago. But bots cannot buy paperbacks, and bots cannot defend a book in a storm." },
+  { speaker: "author", quote: "A competitor papered my book with false one-star reviews and accused me of plagiarism, while their own listing wore two thousand fake stars." },
+  { speaker: "author", quote: "The retailer rejected my appeal in four minutes. The platform only cares about transaction velocity, not truth." },
+  { speaker: "hush", quote: "I have seen those review mills. They cannot buy a paperback, and they cannot defend a book in a storm." },
   { speaker: "ottoline", quote: "Verified ARC Fortress deployed. Individual reader authentication, watermarked files, zero paid reviews." },
   { speaker: "ottoline", quote: "150 hand-screened, passionate thriller readers receive advance copies. We ask only for their honest truth." },
   { speaker: "hush", quote: "Amazon banwave strikes! The competitor lost 1,800 fake reviews overnight and was penalized down the search ranks." },
@@ -102,7 +103,7 @@ const PANEL_DIALOGUE_SCRIPT: Array<{
   // SAGA VII: The Sovereign Covenant (Panels 48 to 55)
   { speaker: "author", quote: "I didn't want to just sell $4.99 ebooks. I created an expansive universe with deep lore. I want a permanent house." },
   { speaker: "izno", quote: "We are building an interactive reader sanctuary with ambient text-to-speech audio, downloadable EPUBs, and private vaults." },
-  { speaker: "izno", quote: "TombReader speech synthesis engine wired directly into your web reader for commute reading." },
+  { speaker: "izno", quote: "The tomb reads the book aloud in the web reader, for the hours you are away from the page." },
   { speaker: "hush", quote: "Private reader hall on Telegram deployed. Exclusive, moderated salon where superfans discuss lore directly with you." },
   { speaker: "corvinus", quote: "Patron tiers configured. 600 die-hard fans subscribed at $15/month for exclusive serialized lore." },
   { speaker: "author", quote: "$9,000 every single month in recurring patron revenue, completely independent of retailers or ad networks." },
@@ -177,12 +178,11 @@ export function ComicExperience() {
           setIsPlaying(false);
           return prev;
         }
-        play("hover");
         return prev + 1;
       });
     }, speed);
     return () => clearInterval(timer);
-  }, [isPlaying, speed, play]);
+  }, [isPlaying, speed]);
 
   // Sync Spread mode with current index
   useEffect(() => {
@@ -272,29 +272,27 @@ export function ComicExperience() {
     setSelectedGenre(genre);
     setDiagnosticRunning(true);
     play("click");
-    setDiagnosticLog([`[AGENT_INIT] Calibrating autonomous pipeline for genre: ${genre.toUpperCase()}...`]);
+    setDiagnosticLog([`[HOUSE] Opening the desk for a ${genre} manuscript...`]);
 
     setTimeout(() => {
       setDiagnosticLog((prev) => [
         ...prev,
-        `[FENNICK] Reader delivery magnet deployed. EPUB/MOBI formatting verified.`,
+        `[FENNICK] The reader file is cut and ready to hand across.`,
       ]);
-      play("hover");
     }, 400);
 
     setTimeout(() => {
       setDiagnosticLog((prev) => [
         ...prev,
-        `[NYXA] 7-Step reader loyalty drip sequence calibrated. Open-rate target: 54%.`,
+        `[NYXA] The welcome letters are drafted. You still approve the voice.`,
       ]);
-      play("hover");
     }, 800);
 
     setTimeout(() => {
       setDiagnosticLog((prev) => [
         ...prev,
-        `[BRAMWELL] Kindle KDP keyword matrices locked. Top 3 competitor category vulnerabilities identified.`,
-        `[PIPELINE_COMPLETE] Swarm ready for launch! 100% automated autonomy verified.`,
+        `[BRAMWELL] The retail week is marked. Categories wait for your yes.`,
+        `[HOUSE] The letters, the file, and the launch week are marked. The first three founding authors can take this desk.`,
       ]);
       play("success");
       setDiagnosticRunning(false);
@@ -314,6 +312,7 @@ export function ComicExperience() {
          ========================================================================= */}
       <section className="ls-wrap" style={{ marginTop: 16, marginBottom: 20 }}>
         <div
+          className="dc-sheet dc-mast"
           style={{
             backgroundColor: "#ffffff",
             border: "3.5px solid #090d16",
@@ -386,7 +385,7 @@ export function ComicExperience() {
                   textShadow: "2px 2px 0px #fde047",
                 }}
               >
-                {current.sagaNumber}: {current.sagaTitle}
+                {houseVoice(current.sagaNumber)}: {houseVoice(current.sagaTitle)}
               </h1>
             </div>
           </div>
@@ -394,16 +393,7 @@ export function ComicExperience() {
           {/* Right: Comic Code Authority Seal & Tactile Mode Controls */}
           <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
             {/* View Mode Selector */}
-            <div
-              style={{
-                display: "inline-flex",
-                backgroundColor: "#f1f5f9",
-                padding: 4,
-                borderRadius: 10,
-                border: "2.5px solid #090d16",
-                gap: 4,
-              }}
-            >
+            <div className="dc-modebar">
               <button
                 onClick={() => {
                   setViewMode("cinema");
@@ -478,7 +468,7 @@ export function ComicExperience() {
                   boxShadow: viewMode === "terminal" ? "2px 2px 0px #090d16" : "none",
                 }}
               >
-                ⚡ Swarm Deck
+                House Desk
               </button>
             </div>
 
@@ -560,6 +550,7 @@ export function ComicExperience() {
         <section className="ls-wrap">
           {/* Main Giant Comic Panel Frame */}
           <div
+            className="dc-sheet"
             style={{
               backgroundColor: "#ffffff",
               border: "4px solid #090d16",
@@ -584,7 +575,7 @@ export function ComicExperience() {
             >
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <span className="ls-kicker" style={{ margin: 0 }}>
-                  {current.sagaTag}
+                  {houseVoice(current.sagaTag)}
                 </span>
                 <span
                   style={{
@@ -594,7 +585,7 @@ export function ComicExperience() {
                     color: "#1e293b",
                   }}
                 >
-                  Panel {current.panelIndex + 1}/8 · {current.title}
+                  Panel {current.panelIndex + 1}/8 · {houseVoice(current.title)}
                 </span>
               </div>
 
@@ -604,7 +595,7 @@ export function ComicExperience() {
                   className="ls-btn ls-btn-ghost"
                   style={{ padding: "6px 16px", fontSize: "0.95rem" }}
                 >
-                  Inspect Issue Forensic Breakdown →
+                  Open this issue →
                 </Link>
               </div>
             </div>
@@ -679,7 +670,7 @@ export function ComicExperience() {
                   }}
                 >
                   <span style={{ fontFamily: "var(--font-comic-title)", fontSize: "1.15rem", letterSpacing: "0.04em" }}>
-                    {current.title}
+                    {houseVoice(current.title)}
                   </span>
                   <span style={{ fontFamily: "var(--font-comic-title)", color: "#fde047", fontSize: "0.95rem" }}>
                     PANEL {current.panelIndex + 1}
@@ -784,8 +775,8 @@ export function ComicExperience() {
                       </span>
                     </div>
 
-                    <p style={{ fontSize: "1.12rem", fontStyle: "italic", margin: 0, color: "var(--ink-primary)" }}>
-                      &ldquo;{current.speakerQuote}&rdquo;
+                    <p style={{ fontSize: "1.12rem", fontStyle: "italic", margin: 0 }}>
+                      &ldquo;{houseVoice(current.speakerQuote)}&rdquo;
                     </p>
                     <div className="dc-speech-tail" />
                     <div className="dc-speech-tail-inner" />
@@ -798,38 +789,18 @@ export function ComicExperience() {
                     <span>★ NARRATOR:</span>
                     <span>{current.sagaNumber}</span>
                   </div>
-                  <p style={{ fontSize: "1.05rem", margin: 0, color: "#090d16" }}>
-                    {current.prose}
+                  <p style={{ fontSize: "1.05rem", margin: 0 }}>
+                    {houseVoice(current.prose)}
                   </p>
                 </div>
 
                 {/* Swarm Solution Callout (The Countermeasure) */}
                 {current.swarmSolution && (
-                  <div
-                    style={{
-                      backgroundColor: "#ecfdf5",
-                      border: "3px solid #10b981",
-                      borderRadius: 12,
-                      padding: "12px 16px",
-                      boxShadow: "3px 3px 0px #10b981",
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 8,
-                        fontFamily: "var(--font-comic-title)",
-                        color: "#047857",
-                        fontSize: "1.05rem",
-                        marginBottom: 4,
-                      }}
-                    >
-                      <span>⚡ AUTONOMOUS SWARM COUNTERMEASURE</span>
+                  <div className="dc-house-desk">
+                    <div className="dc-caption-header">
+                      <span>★ HOUSE DESK</span>
                     </div>
-                    <p style={{ fontSize: "0.95rem", color: "#065f46", margin: 0, fontWeight: 700 }}>
-                      {current.swarmSolution}
-                    </p>
+                    <p>{houseVoice(current.swarmSolution)}</p>
                   </div>
                 )}
               </div>
@@ -846,7 +817,19 @@ export function ComicExperience() {
               }}
             >
               {/* Scrubber Bar (56 Panels) */}
-              <div style={{ display: "flex", gap: 3, marginBottom: 16 }}>
+              <label className="dc-scrub-range">
+                Panel {currentIndex + 1} of 56
+                <input
+                  type="range"
+                  min={0}
+                  max={FLAT_PANELS.length - 1}
+                  value={currentIndex}
+                  aria-label="Panel"
+                  onChange={(event) => jumpToPanel(Number(event.target.value))}
+                  style={{ width: "100%", minHeight: 48 }}
+                />
+              </label>
+              <div className="dc-scrubber">
                 {FLAT_PANELS.map((p, idx) => {
                   const isCurrent = idx === currentIndex;
                   const isPast = idx < currentIndex;
@@ -875,16 +858,8 @@ export function ComicExperience() {
               </div>
 
               {/* Playback Button Controls */}
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  flexWrap: "wrap",
-                  gap: 12,
-                }}
-              >
-                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <div className="dc-transport">
+                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
                   <button
                     onClick={prevPanel}
                     disabled={currentIndex === 0}
@@ -971,13 +946,7 @@ export function ComicExperience() {
         <section className="ls-wrap">
           {/* Saga Switcher Tabs */}
           <div
-            style={{
-              display: "flex",
-              gap: 8,
-              overflowX: "auto",
-              paddingBottom: 12,
-              marginBottom: 16,
-            }}
+            className="dc-issue-tabs"
           >
             {SAGAS.map((saga, sIdx) => {
               const isActive = sIdx === activeSagaSpread;
@@ -1051,15 +1020,7 @@ export function ComicExperience() {
                 {/* DC Graphic Novel Asymmetric 4-Tier Grid */}
                 <div className="dc-page-gutter">
                   {/* TIER 1: Massive Hero Splash Panel (Panel 1) */}
-                  <div
-                    className="dc-panel"
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "1.2fr 0.8fr",
-                      minHeight: 360,
-                      backgroundColor: "#ffffff",
-                    }}
-                  >
+                  <div className="dc-panel dc-spread-hero">
                     <div style={{ position: "relative", minHeight: 320 }}>
                       <Image
                         src={`/stories/gallery/${panels[0].filename}`}
@@ -1090,7 +1051,7 @@ export function ComicExperience() {
                   </div>
 
                   {/* TIER 2: Dual Action Battle Panels (Panels 2 & 3) */}
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                  <div className="dc-spread-pair">
                     {[panels[1], panels[2]].map((p, pSubIdx) => (
                       <div key={p.filename} className="dc-panel" style={{ height: 320 }}>
                         <Image
@@ -1152,14 +1113,12 @@ export function ComicExperience() {
                         display: "inline-block",
                       }}
                     >
-                      ⚡ THE AUTONOMOUS SWARM COUNTERMEASURE · PANELS 5 TO 8
+                      ★ THE HOUSE DESK · PANELS 5 TO 8
                     </div>
 
                     <div
+                      className="dc-spread-quad"
                       style={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                        gap: 14,
                         backgroundColor: "#ecfdf5",
                         border: "3.5px solid #090d16",
                         padding: 16,
@@ -1349,18 +1308,12 @@ export function ComicExperience() {
                         className="ls-btn ls-btn-ghost"
                         style={{ padding: "6px 16px", fontSize: "0.95rem" }}
                       >
-                        Inspect Issue Forensic Breakdown →
+                        Open this issue →
                       </Link>
                     </div>
 
                     {/* 8 Panels Grid for this Saga */}
-                    <div
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
-                        gap: 16,
-                      }}
-                    >
+                    <div className="dc-gallery-grid">
                       {saga.panels.map((p, pIdx) => {
                         const globalIdx = sIdx * 8 + pIdx;
                         return (
@@ -1434,10 +1387,10 @@ export function ComicExperience() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
               <div>
                 <span className="ls-kicker" style={{ backgroundColor: "#dbeafe", borderColor: "#1d4ed8", color: "#1d4ed8" }}>
-                  BATCOMPUTER // THE 6 GUARDIANS
+                  THE HOUSE DESK
                 </span>
                 <h2 style={{ fontSize: "2.2rem", marginTop: 4, marginBottom: 0 }}>
-                  Autonomous Swarm Command Console
+                  Six offices for the founding three
                 </h2>
                 <p style={{ fontWeight: 700, color: "#64748b" }}>
                   Real-time telemetry and countermeasure protocols for book authors.
@@ -1493,7 +1446,7 @@ export function ComicExperience() {
                   power: "96.5%",
                   latency: "80ms",
                   color: "#eab308",
-                  action: "Screen verified human reviewers; weed out bots",
+                  action: "Screen advance readers. A review is never bought.",
                 },
                 {
                   name: "Thessaly",
@@ -1602,7 +1555,7 @@ export function ComicExperience() {
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
                 <span style={{ color: "#fde047", fontWeight: 800, fontFamily: "var(--font-comic-title)", fontSize: "1.1rem" }}>
-                  TEST LIVE AGENT PIPELINE FOR YOUR NOVEL:
+                  TRY THE DESK ON A GENRE
                 </span>
                 <span style={{ color: "#94a3b8", fontSize: "0.85rem" }}>STATUS: LISTENING</span>
               </div>
@@ -1642,7 +1595,7 @@ export function ComicExperience() {
               >
                 {diagnosticLog.length === 0 ? (
                   <span style={{ color: "#64748b" }}>
-                    Select a genre above to watch the autonomous swarm calibrate KDP, BookFunnel, and MailerLite...
+                    Pick a genre. The house shows how the letters, the file, and the launch week would be set.
                   </span>
                 ) : (
                   diagnosticLog.map((line, idx) => (
@@ -1681,8 +1634,7 @@ export function ComicExperience() {
                   Join the Author Legion Dossier
                 </h3>
                 <p style={{ fontWeight: 700, color: "#334155", maxWidth: "65ch" }}>
-                  Lock in your direct channel to the Loyalties Swarm. Receive instant Chapter 1 formatting,
-                  free ARC templates, and private launch strategies straight to your secure dispatch.
+                  The first three founding authors leave a name. The house writes back about the letters, the file, and the launch desk.
                 </p>
               </div>
 
@@ -1830,8 +1782,7 @@ export function ComicExperience() {
                   color: "#334155",
                 }}
               >
-                You witnessed the 7 Sagas. The multi-agent swarm is ready to automate your delivery,
-                your ARC screening, and your retail desk with 100% direct royalties.
+                You witnessed the seven sagas. The house is opening the letters, the library, and the launch desk for the first three founding authors.
               </p>
             </div>
 
@@ -1966,7 +1917,7 @@ export function ComicExperience() {
                 >
                   <div>
                     <span className="ls-mark" style={{ backgroundColor: "#dc2626" }}>
-                      COMPLETE MULTI-AGENT SWARM
+                      FOUNDING SEAT · ASCENDANT
                     </span>
                     <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4 }}>
                       {TIERS[1].name} Season
@@ -1975,7 +1926,7 @@ export function ComicExperience() {
                       {formatMinor(TIERS[1].priceUsd * 100, "USD")} · {formatMinor(TIERS[1].priceInr * 100, "INR")}
                     </p>
                     <p style={{ fontSize: "0.98rem", fontWeight: 700, marginBlock: 14, color: "#334155" }}>
-                      Complete 90-day launch season. All 6 autonomous agents active. Full ARC screening legion, Kindle keyword supremacy, and 100% direct royalties.
+                      A ninety-day launch for a founding author: letters, advance readers, the retail week, and the royalties paid to you.
                     </p>
                   </div>
 
@@ -1983,12 +1934,12 @@ export function ComicExperience() {
                     onClick={() => {
                       cart.add(TIERS[1].slug);
                       play("success");
-                      triggerBurst("*SWARM_CLAIMED!*");
+                      triggerBurst("*SEATED!*");
                     }}
                     className="ls-btn"
                     style={{ width: "100%" }}
                   >
-                    Add to Cart · {cart.items.find((i) => i.slug === TIERS[1].slug) ? "Added (1)" : "Unlock Ascendant Swarm"}
+                    Add to Cart · {cart.items.find((i) => i.slug === TIERS[1].slug) ? "Added (1)" : "Take the Ascendant seat"}
                   </button>
                 </div>
               )}

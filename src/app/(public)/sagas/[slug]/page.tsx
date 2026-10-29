@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { DETAILED_SAGAS, getDetailedSagaBySlug } from "@/config/sagas-detail";
 import { Frame } from "@/components/storefront/frame";
 import { ComicThemeToggle } from "@/components/comic/theme-toggle";
+import { houseVoice } from "@/components/comic/saga-data";
 
 export function generateStaticParams() {
   const params: { slug: string }[] = [];
@@ -25,7 +26,7 @@ export async function generateMetadata({
   if (!saga) return { title: "Saga Not Found" };
   return {
     title: `${saga.romanNumeral}: ${saga.title} · DC Comic OS Issue #${saga.issueNumber}`,
-    description: `${saga.subtitle}. How our autonomous multi-agent swarm solves this author crisis in forensic detail.`,
+    description: `${houseVoice(saga.subtitle)}. The house sets the desk for this chapter.`,
   };
 }
 
@@ -120,7 +121,7 @@ export default async function SagaDetailPage({
                     letterSpacing: "0.04em",
                   }}
                 >
-                  Primary Agent: {saga.primaryAgent}
+                  Desk: {houseVoice(saga.primaryAgent)}
                 </span>
               </div>
 
@@ -140,6 +141,7 @@ export default async function SagaDetailPage({
           </div>
 
           <div
+            className="dc-issue-split"
             style={{
               display: "grid",
               gridTemplateColumns: "1fr 1fr",
@@ -160,10 +162,10 @@ export default async function SagaDetailPage({
 
             <div style={{ backgroundColor: "#f0fdf4", border: "2.5px solid #10b981", borderRadius: 12, padding: 18, boxShadow: "3px 3px 0px #10b981" }}>
               <strong style={{ color: "#047857", fontSize: "0.95rem", textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "var(--font-comic-title)" }}>
-                ⚡ The Autonomous Swarm Solution:
+                ★ The house desk:
               </strong>
               <p style={{ fontSize: "1rem", color: "#064e3b", marginTop: 6, lineHeight: 1.5, fontWeight: 700 }}>
-                {saga.swarmSolutionSummary}
+                {houseVoice(saga.swarmSolutionSummary)}
               </p>
             </div>
           </div>
@@ -190,7 +192,7 @@ export default async function SagaDetailPage({
               <span style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#f59e0b", display: "inline-block" }} />
               <span style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#10b981", display: "inline-block" }} />
               <span style={{ fontSize: "0.92rem", fontWeight: 800, color: "#fde047", marginLeft: 8, fontFamily: "var(--font-comic-title)" }}>
-                BATCOMPUTER SWARM PIPELINE MONITOR · {saga.slug.toUpperCase()}
+                HOUSE DESK · {saga.slug.toUpperCase()}
               </span>
             </div>
             <span style={{ fontSize: "0.8rem", color: "#10b981", fontWeight: 800 }}>● ALL ENGINES LIVE</span>
@@ -201,7 +203,7 @@ export default async function SagaDetailPage({
               <div key={idx} style={{ fontSize: "0.92rem", display: "flex", gap: 12 }}>
                 <span style={{ color: "#64748b" }}>[{String(idx + 1).padStart(2, "0")}]</span>
                 <span style={{ color: log.includes("SECURED") || log.includes("OK") || log.includes("VERIFIED") ? "#38bdf8" : log.includes("READY") || log.includes("COMPLETE") ? "#fde047" : "#22c55e" }}>
-                  {log}
+                  {houseVoice(log)}
                 </span>
               </div>
             ))}
@@ -224,7 +226,7 @@ export default async function SagaDetailPage({
           {saga.panels.map((p, idx) => (
             <Frame
               key={p.panelNumber}
-              className="ls-frame"
+              className="ls-frame dc-panel-split"
               style={{
                 display: "grid",
                 gridTemplateColumns: "minmax(280px, 380px) 1fr",
@@ -278,7 +280,7 @@ export default async function SagaDetailPage({
                       border: "1.5px solid #090d16",
                     }}
                   >
-                    Agent: {p.agentInCharge.name}
+                    {houseVoice(p.agentInCharge.name)}
                   </span>
                 </div>
               </div>
@@ -294,7 +296,7 @@ export default async function SagaDetailPage({
                     {p.title}
                   </h3>
                   <p style={{ fontSize: "1.1rem", fontWeight: 700, color: "#090d16", lineHeight: 1.5 }}>
-                    &ldquo;{p.storyProse}&rdquo;
+                    &ldquo;{houseVoice(p.storyProse)}&rdquo;
                   </p>
                 </div>
 
@@ -311,12 +313,12 @@ export default async function SagaDetailPage({
                 {/* How We Tackle It (Step-by-Step) */}
                 <div style={{ backgroundColor: "#f0fdf4", border: "2px solid #10b981", borderRadius: 10, padding: 14 }}>
                   <strong style={{ fontSize: "0.88rem", textTransform: "uppercase", color: "#047857", letterSpacing: "0.06em", fontFamily: "var(--font-comic-title)" }}>
-                    ⚡ How the Autonomous Swarm Solves It:
+                    ★ How the house sets this desk:
                   </strong>
                   <ul style={{ margin: "6px 0 0 0", paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4 }}>
                     {p.howWeTackleIt.map((step, sIdx) => (
                       <li key={sIdx} style={{ fontSize: "0.95rem", color: "#064e3b", fontWeight: 700 }}>
-                        {step}
+                        {houseVoice(step)}
                       </li>
                     ))}
                   </ul>

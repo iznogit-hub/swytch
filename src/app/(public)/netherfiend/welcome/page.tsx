@@ -1,60 +1,43 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Frame } from "@/components/storefront/shell";
-import { EXTRAS, TIERS, TIMELINE, WEBSITE_INCLUDED } from "@/config/storefront";
+import { SagaPath } from "@/components/comic/saga-walk";
+import { TIERS, WEBSITE_INCLUDED } from "@/config/storefront";
 import { absoluteUrl } from "@/lib/nazarick/site";
 
 export const metadata: Metadata = {
   title: "Welcome",
-  description: "Any of the three packages includes an author website hosted here and a purchased custom domain.",
+  description: "The seven issues, and a place for the first three founding authors. Every seat includes a site and a purchased domain.",
   alternates: { canonical: absoluteUrl("/netherfiend/welcome") },
 };
 
 export default function WelcomePage() {
   return (
-    <section className="ls-wrap ls-section">
-      <header>
-        <p className="ls-kicker">Welcome</p>
-        <h1>The house has your place.</h1>
-        <p className="ls-lede">{WEBSITE_INCLUDED}</p>
-      </header>
-      <div className="ls-grid ls-grid-3">
-        {TIERS.map((tier) => (
-          <Frame key={tier.id}>
-            <h2>{tier.name}</h2>
-            <p className="ls-price">${tier.priceUsd.toLocaleString("en-US")}</p>
-            <p>Includes the hosted site and the purchased domain.</p>
-          </Frame>
-        ))}
-      </div>
-      <h2>The six steps</h2>
-      <ol className="ls-grid">
-        {TIMELINE.map((step, index) => (
-          <Frame key={step.name}>
-            <p className="ls-office">Step {index + 1}</p>
-            <h3>{step.name}</h3>
-            <p>{step.detail}</p>
-          </Frame>
-        ))}
-      </ol>
-      <h2>Included, and what comes later</h2>
-      <div className="ls-grid ls-grid-3">
-        {EXTRAS.map((extra) => (
-          <Frame key={extra.name}>
-            <p className="ls-mark">{extra.status}</p>
-            <h3>{extra.name}</h3>
-            <p>{extra.detail}</p>
-          </Frame>
-        ))}
-      </div>
-      <div className="ls-actions">
-        <Link className="ls-btn" href="/tiers">
-          See the seats
-        </Link>
-        <Link className="ls-btn ls-btn-ghost" href="/library">
-          Read in the library
-        </Link>
-      </div>
-    </section>
+    <>
+      <SagaPath lede="The house has a place for the first three founding authors. Walk the issues, then take a seat." />
+      <section className="cb-issue">
+        <header className="cb-mast">
+          <p className="cb-kicker">Welcome</p>
+          <h2>The house has your place.</h2>
+          <p className="cb-lede">{WEBSITE_INCLUDED}</p>
+        </header>
+        <div className="cb-note-stack">
+          {TIERS.map((tier) => (
+            <article key={tier.id} className="cb-caption">
+              <h3>{tier.name}</h3>
+              <p className="cb-price">${tier.priceUsd.toLocaleString("en-US")}</p>
+              <p>{tier.summary}</p>
+            </article>
+          ))}
+        </div>
+        <div className="cb-actions">
+          <Link className="ls-btn" href="/tiers">
+            Saga II, the seats
+          </Link>
+          <Link className="ls-btn ls-btn-ghost" href="/library">
+            Saga IV, the library
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }

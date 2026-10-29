@@ -10,7 +10,7 @@ export const POSTAL_ADDRESS =
   "Amber Kumar, Defence Road, Tilpata Karanwas, Greater Noida, Uttar Pradesh 201306, India";
 export const NETHERFIEND_EPUB = "/books/netherfiend.epub";
 export const NETHERFIEND_PDF = "/books/netherfiend.pdf";
-export const HOUSE_LINE = "the autonomous ecoverse for book authors & multi-agent launch engine";
+export const HOUSE_LINE = "the house for book authors: letters, the retail desk, and the launch";
 
 /** Free book and the tomb. Change the spelling here only. */
 export const BRAND_NAME = "Netherfiend";
@@ -365,7 +365,7 @@ export const NAV = [
   { href: "/read/netherfiend", label: "Read Netherfiend Free" },
 ] as const;
 
-export const PIPELINE_LINE = "Your marketing runs itself while you write.";
+export const PIPELINE_LINE = "The launch desk runs while you write.";
 
 export const TIMELINE = [
   { name: "Apply", detail: "You tell the house about the book. A strategist names the seat, or the modules, that fit." },
@@ -386,7 +386,7 @@ export const WEBSITE_INCLUDED =
   "Every package includes an author website hosted on loyalties.space, and a custom domain purchased for that site. The domain is registered as part of the package. It is not a free host subdomain.";
 
 export const FOUNDING_NOTE =
-  "The founding cohort is limited to 10 authors. This page does not guess how many seats remain. The live count is on the Halloween vigil, and only when the ledger can be read.";
+  "The house is seating the first three founding authors now. The wider cohort stays capped at ten paid seats. This page does not guess how many remain. The live count is on the Halloween vigil, and only when the ledger can be read.";
 
 export const FAQS = [
   {
@@ -416,4 +416,4 @@ export const FAQS = [
 ] as const;
 
 export const PRICE_NOTICE =
-  "Founding seats are Initiate $199, Ascendant $999, and Sovereign $1,999. India pays the listed rupee amount. Razorpay opens checkout when it is connected. The founding cohort is limited to 10 authors.";
+  "Founding seats are Initiate $199, Ascendant $999, and Sovereign $1,999. India pays the listed rupee amount. Razorpay opens checkout when it is connected. The first three founding authors are being seated now. The wider cohort is limited to 10 authors.";
