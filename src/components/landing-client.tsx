@@ -61,7 +61,7 @@ export function ClientLoginButton({
     if (onClick) {
       onClick(e);
     } else {
-      router.push("/auth/login"); 
+      router.push("/dashboard"); 
     }
   };
 

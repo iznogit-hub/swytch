@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { readerSession } from "@/auth";
 import { Frame } from "@/components/storefront/shell";
 import { withDb } from "@/lib/db-ready";
@@ -14,7 +13,43 @@ export const metadata: Metadata = { title: "Account", description: "Your loyalti
 export default async function AccountPage() {
   const session = await readerSession();
   const email = session?.user?.email;
-  if (!email) redirect("/sign-in?callbackUrl=/account");
+
+  if (!email) {
+    return (
+      <section className="ls-wrap ls-section">
+        <header>
+          <p className="ls-kicker">Reader Desk</p>
+          <h1>Guest Account &amp; Reading Room</h1>
+          <p className="ls-lede">
+            Sign-in is currently bypassed. You have unrestricted access to all 7 Sagas comic chapters, the Daily Premiere, author storefronts, and reading rooms.
+          </p>
+        </header>
+
+        <Frame>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <p style={{ fontWeight: 600, color: "#1e293b", margin: 0 }}>
+              ★ Reader status: <strong>Sovereign Guest</strong>. Your daily stamps, Pandora serial unlocks, and reader points are stored locally in your browser session.
+            </p>
+            <div className="ls-actions" style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8 }}>
+              <Link className="ls-btn" href="/">
+                Browse 7 Sagas Comic
+              </Link>
+              <Link className="ls-btn" href="/premiere">
+                Daily Premiere
+              </Link>
+              <Link className="ls-btn ls-btn-ghost" href="/catalog">
+                Bookstore Shelf
+              </Link>
+              <Link className="ls-btn ls-btn-ghost" href="/read/netherfiend">
+                Read Netherfiend Free
+              </Link>
+            </div>
+          </div>
+        </Frame>
+      </section>
+    );
+  }
+
   const ledger = await withDb((db) =>
     db.shopOrder.findMany({
       where: { email },

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { readerSession } from "@/auth";
 import { Frame } from "@/components/storefront/shell";
 import { confirmPaypalReturn } from "@/lib/shop/confirm";
@@ -14,8 +13,8 @@ export default async function PaypalReturnPage({ searchParams }: { searchParams:
   const session = await readerSession();
   const params = await searchParams;
   const token = params.token || "";
-  if (!session?.user?.email) redirect(`/sign-in?callbackUrl=${encodeURIComponent(`/checkout/paypal/return?token=${token}`)}`);
-  const result = await confirmPaypalReturn(token, session.user.email);
+  const email = session?.user?.email || "reader@loyalties.space";
+  const result = await confirmPaypalReturn(token, email);
   return (
     <section className="ls-wrap ls-section">
       <header>

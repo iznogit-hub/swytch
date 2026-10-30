@@ -670,17 +670,17 @@ export default function TeamManagementPage() {
                 <Lock className="h-6 w-6 text-zinc-500" />
               </div>
               <div className="space-y-1">
-                <p className="text-sm font-bold text-zinc-300">Log in to see your team roster</p>
+                <p className="text-sm font-bold text-zinc-300">Team Roster (Open Preview)</p>
                 <p className="text-xs text-zinc-500 max-w-xs">
-                  Sign in as <code className="text-violet-400">iznoatwork@gmail.com</code> to manage Shining Tarot&apos;s team members and invite new collaborators.
+                  Team workspace preview for Shining Tarot. Access is unlocked in guest mode.
                 </p>
               </div>
               <a
-                href="/auth/login"
+                href="/dashboard"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-xs shadow-lg shadow-violet-600/30 transition"
               >
                 <Zap className="h-3.5 w-3.5" />
-                Sign In to Swytch OS
+                Open Swytch OS Dashboard
               </a>
             </div>
           )}

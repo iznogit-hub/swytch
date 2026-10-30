@@ -40,6 +40,22 @@ const PUBLIC_PAGES = [
   /^\/unsubscribe(?:\/|$)/,
   /^\/data-deletion(?:\/|$)/,
   /^\/monitoring(?:\/|$)/,
+  /^\/premiere(?:\/|$)/,
+  /^\/dashboard(?:\/|$)/,
+  /^\/advisor(?:\/|$)/,
+  /^\/niche(?:\/|$)/,
+  /^\/overseer(?:\/|$)/,
+  /^\/system(?:\/|$)/,
+  /^\/team(?:\/|$)/,
+  /^\/onboarding(?:\/|$)/,
+  /^\/auth(?:\/|$)/,
+  /^\/ugc(?:\/|$)/,
+  /^\/live(?:\/|$)/,
+  /^\/engagement(?:\/|$)/,
+  /^\/analytics(?:\/|$)/,
+  /^\/publishing(?:\/|$)/,
+  /^\/billing(?:\/|$)/,
+  /^\/campaigns(?:\/|$)/,
 ];
 
 const PUBLIC_API = [
@@ -141,16 +157,8 @@ function isPublicApi(pathname: string) {
 }
 
 async function withShopGate(request: NextRequest, pathname: string) {
-  const guarded = pathname === "/account" || pathname.startsWith("/account/") || pathname === "/checkout" || pathname.startsWith("/checkout/");
-  const deskOpen = Boolean(process.env.AUTH_SECRET && process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET);
-  if (!guarded || !deskOpen || pathname === "/checkout/cancel") return NextResponse.next();
-  const present = await sessionEmail(request);
-  if (present) return NextResponse.next();
-  const url = request.nextUrl.clone();
-  url.pathname = "/sign-in";
-  url.search = "";
-  url.searchParams.set("callbackUrl", `${pathname}${request.nextUrl.search}`);
-  return NextResponse.redirect(url);
+  // Free guest access enabled: do not gate or redirect to /sign-in
+  return NextResponse.next();
 }
 
 async function denyClosedDesk(request: NextRequest, pathname: string) {
@@ -159,14 +167,8 @@ async function denyClosedDesk(request: NextRequest, pathname: string) {
   if (pathname.startsWith("/api/")) {
     return NextResponse.json({ error: "This desk is closed." }, { status: email ? 403 : 401 });
   }
-  if (!email) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/sign-in";
-    url.search = "";
-    url.searchParams.set("callbackUrl", pathname);
-    return NextResponse.redirect(url);
-  }
-  return new NextResponse("Not found", { status: 404 });
+  // Allow all pages without forcing sign-in redirect
+  return NextResponse.next();
 }
 
 async function sessionEmail(request: NextRequest): Promise<string | null> {

@@ -56,15 +56,8 @@ export default function OverseerPage() {
   const isOverseer = userData?.email === "iznoatwork@gmail.com"; 
 
   useEffect(() => {
-    if (!authLoading) {
-      if (!userData) router.push("/auth/login");
-      else if (!isOverseer) {
-        play("error");
-        toast.error("INTRUSION DETECTED // PURGE INITIATED");
-        router.push("/dashboard");
-      }
-    }
-  }, [isOverseer, authLoading, router, userData, play]);
+    // Open preview mode - no auth login kickouts
+  }, []);
 
   const fetchOperatives = async () => {
     play("scan");

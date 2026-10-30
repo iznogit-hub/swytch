@@ -141,6 +141,22 @@ export default function LoginPage() {
 
           {/* ACTION BUTTONS */}
           <div className="space-y-3 pt-1">
+            {/* Direct Guest Bypass Button */}
+            <Link
+              href="/dashboard"
+              className="w-full h-12 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-black font-black text-xs uppercase tracking-wider transition-all rounded-full flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(16,185,129,0.35)] hover:scale-[1.01] active:scale-[0.98] cursor-pointer"
+            >
+              <Sparkles size={16} />
+              <span>Direct Guest Access &bull; Enter Dashboard</span>
+              <ArrowRight size={14} />
+            </Link>
+
+            <div className="flex items-center gap-2 my-2">
+              <div className="h-px bg-zinc-800 flex-1" />
+              <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">or login if configured</span>
+              <div className="h-px bg-zinc-800 flex-1" />
+            </div>
+
             {/* Primary Google Login Button */}
             <button
               onClick={handleGoogleLogin}

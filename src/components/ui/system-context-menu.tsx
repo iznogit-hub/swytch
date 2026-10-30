@@ -7,16 +7,12 @@ import {
   ArrowRight,
   Shield,
   LayoutDashboard,
-  LogOut,
   Terminal,
   Minimize2,
   type LucideIcon,
 } from "lucide-react";
 import { useSfx } from "@/hooks/use-sfx";
 import { cn } from "@/lib/utils";
-import { useAuth } from "@/lib/context/auth-context";
-import { signOut } from "firebase/auth";
-import { auth } from "@/lib/firebase";
 
 interface MenuPosition {
   x: number;
@@ -26,7 +22,6 @@ interface MenuPosition {
 export function SystemContextMenu() {
   const { play } = useSfx();
   const router = useRouter();
-  const { userData } = useAuth();
   const [isVisible, setIsVisible] = useState(false);
   const [position, setPosition] = useState<MenuPosition>({ x: 0, y: 0 });
   const menuRef = useRef<HTMLDivElement>(null);
@@ -62,11 +57,6 @@ export function SystemContextMenu() {
     };
   }, [play]);
 
-  const handleLogout = async () => {
-    await signOut(auth);
-    window.location.href = "/";
-  };
-
   if (!isVisible) return null;
 
   return (
@@ -88,28 +78,17 @@ export function SystemContextMenu() {
           onClick={() => window.location.reload()}
         />
         
-        {userData ? (
-          <>
-            <div className="h-px bg-white/10 my-1" />
-            <ContextItem
-              icon={LayoutDashboard}
-              label="Open Launcher"
-              onClick={() => router.push("/dashboard")}
-            />
-            <ContextItem
-              icon={LogOut}
-              label="Disconnect"
-              destructive
-              onClick={handleLogout}
-            />
-          </>
-        ) : (
-          <ContextItem
-            icon={ArrowRight}
-            label="Initialize Session"
-            onClick={() => router.push("/auth/login")}
-          />
-        )}
+        <div className="h-px bg-white/10 my-1" />
+        <ContextItem
+          icon={LayoutDashboard}
+          label="Open Dashboard"
+          onClick={() => router.push("/dashboard")}
+        />
+        <ContextItem
+          icon={ArrowRight}
+          label="Daily Premiere"
+          onClick={() => router.push("/premiere")}
+        />
 
         <div className="h-px bg-white/10 my-1" />
 
