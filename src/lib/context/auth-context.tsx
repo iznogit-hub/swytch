@@ -74,7 +74,6 @@ export interface UserData {
   preferredFoundation?: string; 
   avatar?: string;
   
-  instagramHandle?: string; 
   inventory?: InventoryItem[]; 
   websiteStatus?: string;
   prDistributions?: any[];

@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Shield,
   LayoutDashboard,
-  Terminal,
   Minimize2,
   type LucideIcon,
 } from "lucide-react";
@@ -66,8 +65,8 @@ export function SystemContextMenu() {
       className="fixed z-[9999] min-w-[200px] overflow-hidden rounded-lg border border-white/10 bg-black/90 p-1.5 shadow-2xl backdrop-blur-xl animate-in fade-in zoom-in-95 duration-100"
     >
       <div className="px-2 py-1.5 text-[10px] font-mono font-bold text-gray-500 uppercase tracking-widest border-b border-white/5 mb-1 flex justify-between items-center">
-        <span>ZAIBATSU_OS</span>
-        <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+        <span>LOYALTIES.SPACE</span>
+        <span className="w-1.5 h-1.5 rounded-full bg-violet-500 animate-pulse" />
       </div>
 
       <div className="flex flex-col gap-0.5">
@@ -81,27 +80,31 @@ export function SystemContextMenu() {
         <div className="h-px bg-white/10 my-1" />
         <ContextItem
           icon={LayoutDashboard}
-          label="Open Dashboard"
-          onClick={() => router.push("/dashboard")}
+          label="7 Sagas Comic"
+          onClick={() => router.push("/")}
         />
         <ContextItem
           icon={ArrowRight}
           label="Daily Premiere"
           onClick={() => router.push("/premiere")}
         />
+        <ContextItem
+          icon={ArrowRight}
+          label="Bookstore Shelf"
+          onClick={() => router.push("/catalog")}
+        />
+        <ContextItem
+          icon={ArrowRight}
+          label="Read Netherfiend Free"
+          onClick={() => router.push("/read/netherfiend")}
+        />
 
         <div className="h-px bg-white/10 my-1" />
-
-        <ContextItem
-          icon={Terminal}
-          label="System Status"
-          onClick={() => window.open("/api/health", "_blank")}
-        />
         
         <ContextItem
           icon={Shield}
           label="Support Uplink"
-          onClick={() => window.open("mailto:support@loyalties.space")}
+          onClick={() => window.open("mailto:hello@loyalties.space")}
         />
 
         <div className="h-px bg-white/10 my-1" />

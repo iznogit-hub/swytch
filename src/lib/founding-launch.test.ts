@@ -25,7 +25,7 @@ describe("founding launch guards", () => {
     delete process.env.UPSTASH_REDIS_REST_URL;
     delete process.env.UPSTASH_REDIS_REST_TOKEN;
     expect(redisConfigured()).toBe(false);
-    process.env.UPSTASH_REDIS_REST_URL = "https://upstash-swytch.io";
+    process.env.UPSTASH_REDIS_REST_URL = "https://upstash-placeholder.io";
     process.env.UPSTASH_REDIS_REST_TOKEN = "prod_token_vault_key";
     expect(redisConfigured()).toBe(false);
     process.env.UPSTASH_REDIS_REST_URL = "http://example.test";

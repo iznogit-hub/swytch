@@ -1,6 +1,6 @@
 import { Redis } from "@upstash/redis";
 
-const REJECTED_URLS = new Set(["https://upstash-swytch.io"]);
+const REJECTED_URLS = new Set(["https://upstash-placeholder.io"]);
 const REJECTED_TOKENS = new Set(["prod_token_vault_key"]);
 
 function credentials() {

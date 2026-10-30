@@ -87,7 +87,7 @@ describe("launch shelf", () => {
   it("reads the Nazarick role from Firebase claims and ignores a cookie-shaped field", () => {
     expect(nazarickRole({ role: "author" })).toBe("author");
     expect(nazarickRole({ nazarickRole: "owner" })).toBe("owner");
-    expect(nazarickRole({ swytch_role: "owner" })).toBe("author");
+    expect(nazarickRole({ custom_role: "owner" })).toBe("author");
   });
 
   it("signs the bot handoff body", () => {

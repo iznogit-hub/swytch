@@ -7,13 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: [
         "/api/",
-        "/admin/",
-        "/overseer",
-        "/system",
-        "/outreach",
-        "/clients",
-        "/dashboard",
-        "/explore",
         "/account",
         "/checkout",
       ],

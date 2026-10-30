@@ -1,5 +1,5 @@
 {
-  "name": "swytch-os",
+  "name": "loyalties-space",
   "version": "3.2.0",
   "private": true,
   "scripts": {
@@ -14,24 +14,7 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "analyze": "cross-env ANALYZE=true next build --webpack",
-    "outreach:live": "npx tsx scripts/outreach-live.ts",
-    "nazarick:telegram-setup": "npx tsx scripts/nazarick-telegram-setup.ts",
-    "outreach:ingest": "npx tsx scripts/ingest-leads.ts",
-    "pseo:seed": "npx tsx scripts/pseo_seed.ts",
-    "pseo:worker": "npx tsx scripts/pseo_worker.ts",
-    "pseo:worker:blog": "npx tsx scripts/pseo_worker.ts --cluster=blog",
-    "pseo:drip": "npx tsx scripts/pseo_worker.ts --batch-limit=10 --delay=2000",
-    "pseo:drip:blog": "npx tsx scripts/pseo_worker.ts --cluster=blog --batch-limit=10 --delay=2000",
-    "pseo:seed:blog": "npx tsx scripts/pseo_seed.ts --cluster=blog",
-    "pseo:worker:py": "python scripts/python/pseo_worker.py",
-    "pseo:worker:py:blog": "python scripts/python/pseo_worker.py --cluster=blog",
-    "pseo:seed:py": "python scripts/python/pseo_seed.py",
-    "data-os:collector": "npx tsx scripts/stealth_collector.ts",
-    "data-os:processor": "npx tsx scripts/deepseek_processor.ts",
-    "data-os:collector:py": "python scripts/python/stealth_collector.py",
-    "data-os:processor:py": "python scripts/python/deepseek_processor.py",
-    "data-os:firehose": "python scripts/python/firehose_streamer.py",
-    "data-os:firehose:py": "python scripts/python/firehose_streamer.py"
+    "nazarick:telegram-setup": "npx tsx scripts/nazarick-telegram-setup.ts"
   },
   "dependencies": {
     "@ai-sdk/groq": "^3.0.1",

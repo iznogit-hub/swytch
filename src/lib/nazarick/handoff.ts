@@ -15,8 +15,7 @@ export function signHandoffBody(body: string, secret: string): string {
 }
 
 /**
- * New Nazarick-only orders leave this app here.
- * Existing Swytch module routes are not called and not disabled.
+ * Nazarick orders leave this app here.
  */
 export async function handOffToBots(payload: unknown): Promise<HandoffResult> {
   const reference = handoffReference();

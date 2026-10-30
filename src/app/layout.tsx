@@ -38,14 +38,6 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
   },
-  verification: {
-    other: {
-      'facebook-domain-verification': ['m0bgpv09bkycx4pudk1bhcmtdmjgfi'],
-    },
-  },
-  other: {
-    'facebook-domain-verification': 'm0bgpv09bkycx4pudk1bhcmtdmjgfi',
-  },
 };
 
 /** The build must succeed with no database. Pages render on request instead of at build time. */
@@ -71,7 +63,6 @@ export default function RootLayout({
               "try{var k='ls-comic-theme';var s=localStorage.getItem(k);var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-comic-theme',t);var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content',t==='dark'?'#12100e':'#f3ead7');}catch(e){}",
           }}
         />
-        <meta name="facebook-domain-verification" content="m0bgpv09bkycx4pudk1bhcmtdmjgfi" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

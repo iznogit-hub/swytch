@@ -41,21 +41,6 @@ const PUBLIC_PAGES = [
   /^\/data-deletion(?:\/|$)/,
   /^\/monitoring(?:\/|$)/,
   /^\/premiere(?:\/|$)/,
-  /^\/dashboard(?:\/|$)/,
-  /^\/advisor(?:\/|$)/,
-  /^\/niche(?:\/|$)/,
-  /^\/overseer(?:\/|$)/,
-  /^\/system(?:\/|$)/,
-  /^\/team(?:\/|$)/,
-  /^\/onboarding(?:\/|$)/,
-  /^\/auth(?:\/|$)/,
-  /^\/ugc(?:\/|$)/,
-  /^\/live(?:\/|$)/,
-  /^\/engagement(?:\/|$)/,
-  /^\/analytics(?:\/|$)/,
-  /^\/publishing(?:\/|$)/,
-  /^\/billing(?:\/|$)/,
-  /^\/campaigns(?:\/|$)/,
 ];
 
 const PUBLIC_API = [
@@ -63,7 +48,6 @@ const PUBLIC_API = [
   /^\/api\/shop\/orders$/,
   /^\/api\/shop\/razorpay\/(?:webhook|confirm)$/,
   /^\/api\/data-deletion(?:\/|$)/,
-  /^\/api\/catalog\/products$/,
   /^\/api\/library\/(?:progress|narrate)$/,
   /^\/api\/nazarick\/subscribe$/,
   /^\/api\/nazarick\/contact$/,
@@ -80,9 +64,6 @@ const PUBLIC_API = [
   /^\/api\/nazarick\/cron(?:\/|$)/,
   /^\/api\/nazarick\/portal\/write$/,
   /^\/api\/nazarick\/portal$/,
-  /^\/api\/cron(?:\/|$)/,
-  /^\/api\/webhook(?:\/|$)/,
-  /^\/api\/facebook\/webhooks$/,
   /^\/api\/monitoring(?:\/|$)/,
 ];
 
@@ -105,7 +86,7 @@ export async function proxy(request: NextRequest) {
 
 async function limitOrNull(request: NextRequest, pathname: string) {
   if (!ratelimit) return null;
-  if (pathname !== "/api/leads/ingest" && !pathname.startsWith("/api/webhook")) return null;
+  if (!pathname.startsWith("/api/nazarick/") && !pathname.startsWith("/api/shop/")) return null;
   try {
     const ip = request.headers.get("x-forwarded-for") || "127.0.0.1";
     const { success, limit, reset, remaining } = await ratelimit.limit(ip);

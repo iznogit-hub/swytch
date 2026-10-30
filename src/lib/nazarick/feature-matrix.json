@@ -1,8 +1,8 @@
 [
   {
     "n": 1,
-    "name": "SWYTCH_OS_MASTER_FEATURE_AND_LOGICAL_ARCHITECTURE",
-    "sourcePath": "SWYTCH_OS_MASTER_FEATURE_AND_LOGICAL_ARCHITECTURE.md",
+    "name": "LOYALTIES_MASTER_FEATURE_AND_LOGICAL_ARCHITECTURE",
+    "sourcePath": "LOYALTIES_MASTER_FEATURE_AND_LOGICAL_ARCHITECTURE.md",
     "kind": "doc",
     "group": "Docs/Notes",
     "tierLabel": "Internal",
@@ -12,8 +12,8 @@
   },
   {
     "n": 2,
-    "name": "SWYTCH_OS_OPERATIONAL_PLAYBOOK_AND_UI_AUDIT",
-    "sourcePath": "SWYTCH_OS_OPERATIONAL_PLAYBOOK_AND_UI_AUDIT.md",
+    "name": "LOYALTIES_OPERATIONAL_PLAYBOOK_AND_UI_AUDIT",
+    "sourcePath": "LOYALTIES_OPERATIONAL_PLAYBOOK_AND_UI_AUDIT.md",
     "kind": "doc",
     "group": "Docs/Notes",
     "tierLabel": "Internal",
@@ -45,8 +45,8 @@
   },
   {
     "n": 5,
-    "name": "docs/SWYTCH_MASTER_ARCHITECTURE",
-    "sourcePath": "docs/SWYTCH_MASTER_ARCHITECTURE.md",
+    "name": "docs/LOYALTIES_MASTER_ARCHITECTURE",
+    "sourcePath": "docs/LOYALTIES_MASTER_ARCHITECTURE.md",
     "kind": "doc",
     "group": "Docs/Notes",
     "tierLabel": "Internal",
@@ -1354,8 +1354,8 @@
   },
   {
     "n": 124,
-    "name": "swytch/analytics-screen",
-    "sourcePath": "src/components/swytch/analytics-screen.tsx",
+    "name": "legacy/analytics-screen",
+    "sourcePath": "src/components/legacy/analytics-screen.tsx",
     "kind": "component",
     "group": "Reporting",
     "tierLabel": "Plus (basic) / Pro (full)",
@@ -1365,8 +1365,8 @@
   },
   {
     "n": 125,
-    "name": "swytch/command-center",
-    "sourcePath": "src/components/swytch/command-center.tsx",
+    "name": "legacy/command-center",
+    "sourcePath": "src/components/legacy/command-center.tsx",
     "kind": "component",
     "group": "Platform shell",
     "tierLabel": "Free",
@@ -1376,8 +1376,8 @@
   },
   {
     "n": 126,
-    "name": "swytch/engagement-screen",
-    "sourcePath": "src/components/swytch/engagement-screen.tsx",
+    "name": "legacy/engagement-screen",
+    "sourcePath": "src/components/legacy/engagement-screen.tsx",
     "kind": "component",
     "group": "Social (Meta)",
     "tierLabel": "Pro",
@@ -1387,8 +1387,8 @@
   },
   {
     "n": 127,
-    "name": "swytch/header",
-    "sourcePath": "src/components/swytch/header.tsx",
+    "name": "legacy/header",
+    "sourcePath": "src/components/legacy/header.tsx",
     "kind": "component",
     "group": "Platform shell",
     "tierLabel": "Free",
@@ -1398,8 +1398,8 @@
   },
   {
     "n": 128,
-    "name": "swytch/launch-readiness-banner",
-    "sourcePath": "src/components/swytch/launch-readiness-banner.tsx",
+    "name": "legacy/launch-readiness-banner",
+    "sourcePath": "src/components/legacy/launch-readiness-banner.tsx",
     "kind": "component",
     "group": "Platform shell",
     "tierLabel": "Free",
@@ -1409,8 +1409,8 @@
   },
   {
     "n": 129,
-    "name": "swytch/playbooks-screen",
-    "sourcePath": "src/components/swytch/playbooks-screen.tsx",
+    "name": "legacy/playbooks-screen",
+    "sourcePath": "src/components/legacy/playbooks-screen.tsx",
     "kind": "component",
     "group": "Playbooks UI",
     "tierLabel": "Plus",
@@ -1420,8 +1420,8 @@
   },
   {
     "n": 130,
-    "name": "swytch/publisher-screen",
-    "sourcePath": "src/components/swytch/publisher-screen.tsx",
+    "name": "legacy/publisher-screen",
+    "sourcePath": "src/components/legacy/publisher-screen.tsx",
     "kind": "component",
     "group": "Platform shell",
     "tierLabel": "Free",
@@ -1431,8 +1431,8 @@
   },
   {
     "n": 131,
-    "name": "swytch/sidebar",
-    "sourcePath": "src/components/swytch/sidebar.tsx",
+    "name": "legacy/sidebar",
+    "sourcePath": "src/components/legacy/sidebar.tsx",
     "kind": "component",
     "group": "Platform shell",
     "tierLabel": "Free",
@@ -1442,8 +1442,8 @@
   },
   {
     "n": 132,
-    "name": "swytch/system-health-screen",
-    "sourcePath": "src/components/swytch/system-health-screen.tsx",
+    "name": "legacy/system-health-screen",
+    "sourcePath": "src/components/legacy/system-health-screen.tsx",
     "kind": "component",
     "group": "Admin/Internal",
     "tierLabel": "Internal",
@@ -1603,7 +1603,7 @@
     "tierLabel": "Excluded",
     "priceLabel": "—",
     "bot": "—",
-    "compliance": "Excluded: not relevant to authors (keep in Swytch parent)"
+    "compliance": "Excluded: not relevant to authors"
   },
   {
     "n": 147,
@@ -1614,7 +1614,7 @@
     "tierLabel": "Excluded",
     "priceLabel": "—",
     "bot": "—",
-    "compliance": "Excluded: not relevant to authors (keep in Swytch parent)"
+    "compliance": "Excluded: not relevant to authors"
   },
   {
     "n": 148,
@@ -1625,7 +1625,7 @@
     "tierLabel": "Excluded",
     "priceLabel": "—",
     "bot": "—",
-    "compliance": "Excluded: not relevant to authors (keep in Swytch parent)"
+    "compliance": "Excluded: not relevant to authors"
   },
   {
     "n": 149,
@@ -1658,7 +1658,7 @@
     "tierLabel": "Excluded",
     "priceLabel": "—",
     "bot": "—",
-    "compliance": "Excluded: not relevant to authors (keep in Swytch parent)"
+    "compliance": "Excluded: not relevant to authors"
   },
   {
     "n": 152,
@@ -1669,7 +1669,7 @@
     "tierLabel": "Excluded",
     "priceLabel": "—",
     "bot": "—",
-    "compliance": "Excluded: not relevant to authors (keep in Swytch parent)"
+    "compliance": "Excluded: not relevant to authors"
   },
   {
     "n": 153,
@@ -1691,7 +1691,7 @@
     "tierLabel": "Excluded",
     "priceLabel": "—",
     "bot": "—",
-    "compliance": "Excluded: not relevant to authors (keep in Swytch parent)"
+    "compliance": "Excluded: not relevant to authors"
   },
   {
     "n": 155,
@@ -1702,7 +1702,7 @@
     "tierLabel": "Excluded",
     "priceLabel": "—",
     "bot": "—",
-    "compliance": "Excluded: not relevant to authors (keep in Swytch parent)"
+    "compliance": "Excluded: not relevant to authors"
   },
   {
     "n": 156,
@@ -1724,7 +1724,7 @@
     "tierLabel": "Excluded",
     "priceLabel": "—",
     "bot": "—",
-    "compliance": "Excluded: not relevant to authors (keep in Swytch parent)"
+    "compliance": "Excluded: not relevant to authors"
   },
   {
     "n": 158,
@@ -1735,7 +1735,7 @@
     "tierLabel": "Excluded",
     "priceLabel": "—",
     "bot": "—",
-    "compliance": "Excluded: not relevant to authors (keep in Swytch parent)"
+    "compliance": "Excluded: not relevant to authors"
   },
   {
     "n": 159,

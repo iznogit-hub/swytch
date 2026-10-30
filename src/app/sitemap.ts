@@ -4,6 +4,7 @@ const ORIGIN = "https://www.loyalties.space";
 
 const PATHS = [
   "/",
+  "/premiere",
   "/services",
   "/tiers",
   "/modules",

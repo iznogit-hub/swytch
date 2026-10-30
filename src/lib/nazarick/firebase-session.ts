@@ -4,7 +4,7 @@ export interface NazarickSession {
   uid: string;
   email: string | null;
   emailVerified: boolean;
-  /** Custom claim `role` or `nazarickRole` only. The swytch_role cookie is ignored. */
+  /** Custom claim `role` or `nazarickRole` only. Client cookies are ignored. */
   role: string;
 }
 

@@ -1,7 +1,6 @@
 /**
- * SWYTCH OS - Firebase Fusion Configuration
+ * LOYALTIES.SPACE - Firebase Configuration
  * Project: bubblepops-39e96
- * App ID: 861417216100392
  *
  * Provides modular Firebase Auth, Firestore, Analytics, and Storage
  * with offline IndexedDB persistence.
