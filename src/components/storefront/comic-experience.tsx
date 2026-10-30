@@ -311,6 +311,51 @@ export function ComicExperience() {
           1. TOP DC COMIC ISSUE MASTHEAD & OS BAR
          ========================================================================= */}
       <section className="ls-wrap" style={{ marginTop: 16, marginBottom: 20 }}>
+        {/* Daily Premiere Live Festival Alert Marquee */}
+        <div
+          style={{
+            marginBottom: 14,
+            padding: "10px 18px",
+            backgroundColor: "#dc2626",
+            color: "#ffffff",
+            border: "3px solid #090d16",
+            borderRadius: 14,
+            boxShadow: "4px 4px 0px #090d16",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 12,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <span
+              style={{
+                backgroundColor: "#fde047",
+                color: "#090d16",
+                fontFamily: "var(--font-comic-title)",
+                fontSize: "1rem",
+                padding: "2px 8px",
+                borderRadius: 4,
+                border: "1.5px solid #090d16",
+              }}
+            >
+              ● LIVE TONIGHT
+            </span>
+            <span style={{ fontWeight: 800, fontSize: "0.98rem" }}>
+              The Daily Premiere: Netflix for Indie Authors — New guest, live reading, Q&amp;A, and 40% book drop every night!
+            </span>
+          </div>
+
+          <Link
+            href="/premiere"
+            className="ls-btn ls-btn-yellow"
+            style={{ padding: "6px 16px", fontSize: "0.95rem" }}
+          >
+            Enter Daily Premiere Stage →
+          </Link>
+        </div>
+
         <div
           className="dc-sheet dc-mast"
           style={{
@@ -2089,7 +2134,14 @@ export function ComicExperience() {
                 Special Destinations:
               </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
+                <Link
+                  href="/premiere"
+                  className="ls-btn ls-btn-yellow"
+                  style={{ padding: "8px 12px", fontSize: "0.95rem" }}
+                >
+                  📺 Daily Premiere (Live)
+                </Link>
                 <Link
                   href="/read/netherfiend"
                   className="ls-btn ls-btn-ghost"
@@ -2102,7 +2154,7 @@ export function ComicExperience() {
                   className="ls-btn ls-btn-emerald"
                   style={{ padding: "8px 12px", fontSize: "0.95rem" }}
                 >
-                  🛒 Go to Checkout Desk
+                  🛒 Checkout Desk
                 </Link>
               </div>
             </div>
