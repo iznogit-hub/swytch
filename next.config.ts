@@ -22,6 +22,36 @@ const nextConfig: NextConfig = {
   },
 
   async redirects() {
+    const retiredDesks = [
+      "overseer",
+      "data-collection",
+      "data-os",
+      "explorer",
+      "launch-readiness",
+      "leads",
+      "master-check",
+      "pseo",
+      "publishing",
+      "telemetry",
+      "analytics",
+      "bookclicker",
+      "clients",
+      "dashboard",
+      "events",
+      "facebook",
+      "growth",
+      "instagram",
+      "mailerlite",
+      "onboarding",
+      "outreach",
+      "playbooks",
+      "pr-distribution",
+      "system",
+      "team",
+      "telegram",
+      "ugc",
+      "whatsapp",
+    ];
     return [
       { source: "/nazarick", destination: "/netherfiend", permanent: true },
       { source: "/nazarick/:path*", destination: "/netherfiend/:path*", permanent: true },
@@ -30,6 +60,10 @@ const nextConfig: NextConfig = {
       { source: "/pricing", destination: "/tiers", permanent: false },
       { source: "/netherfiend.epub", destination: "/books/netherfiend.epub", permanent: true },
       { source: "/netherfiend.pdf", destination: "/books/netherfiend.pdf", permanent: true },
+      ...retiredDesks.flatMap((desk) => [
+        { source: `/${desk}`, destination: "/", permanent: false },
+        { source: `/${desk}/:path*`, destination: "/", permanent: false },
+      ]),
     ];
   },
 
