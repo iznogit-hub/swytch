@@ -17,6 +17,7 @@ import { useReaderPoints } from "@/hooks/use-reader-points";
 import { useSfx } from "@/hooks/use-sfx";
 import { useCart } from "@/components/storefront/cart";
 import { ComicThemeToggle } from "@/components/comic/theme-toggle";
+import { festivalsEnabled } from "@/lib/flags";
 
 export function FestivalExperience() {
   const [activeDayIndex, setActiveDayIndex] = useState<number>(() => {
@@ -192,6 +193,55 @@ export function FestivalExperience() {
           </div>
         </div>
       </section>
+
+      {/* Worldwide Festival Map Comic CTA (when flagged) */}
+      {festivalsEnabled() && (
+        <section className="ls-wrap" style={{ marginTop: -8, marginBottom: 24 }}>
+          <Link
+            href="/festivals"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 16,
+              padding: "14px 24px",
+              backgroundColor: "var(--wash-crimson)",
+              border: "3.5px solid var(--border-ink)",
+              borderRadius: 16,
+              boxShadow: "var(--shadow-comic-md)",
+              textDecoration: "none",
+              color: "inherit",
+              flexWrap: "wrap",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+              <span style={{ fontSize: "1.8rem" }}>🗺️</span>
+              <div>
+                <strong style={{ fontFamily: "var(--font-comic-title)", fontSize: "1.2rem", color: "#dc2626" }}>
+                  WORLDWIDE FESTIVAL MAP FOR BOOK AUTHORS
+                </strong>
+                <p style={{ margin: "2px 0 0", fontSize: "0.85rem", fontWeight: 700, color: "var(--ink-secondary)" }}>
+                  Interactive 3D discovery globe of 25 premier lit fairs and indie genre cons across the US, UK, and India.
+                </p>
+              </div>
+            </div>
+            <span
+              style={{
+                fontFamily: "var(--font-comic-title)",
+                fontSize: "1rem",
+                padding: "6px 16px",
+                backgroundColor: "#dc2626",
+                color: "#ffffff",
+                borderRadius: 8,
+                border: "2px solid #090d16",
+                boxShadow: "3px 3px 0px #090d16",
+              }}
+            >
+              EXPLORE FESTIVALS →
+            </span>
+          </Link>
+        </section>
+      )}
 
       {/* Floating feedback alert */}
       {claimFeedback && (

@@ -1,3 +1,5 @@
+import sampleBooks from "@/data/book-bank/book-bank-sample.json";
+
 const GUTENDEX = "https://gutendex.com/books";
 
 export interface PublicDomainBook {
@@ -57,24 +59,99 @@ function toBook(row: GutendexBook): PublicDomainBook | null {
 export async function searchPublicDomain(query: string): Promise<PublicDomainBook[]> {
   const q = query.trim().slice(0, 80);
   if (q.length < 2) return [];
-  const response = await fetch(`${GUTENDEX}?search=${encodeURIComponent(q)}`, {
-    headers: { Accept: "application/json", "User-Agent": "loyalties.space library" },
-    next: { revalidate: 86400 },
-  });
-  if (!response.ok) throw new Error("Gutendex did not answer.");
-  const payload = (await response.json()) as { results?: GutendexBook[] };
-  return (payload.results ?? []).map(toBook).filter((book): book is PublicDomainBook => Boolean(book)).slice(0, 12);
+
+  let remoteBooks: PublicDomainBook[] = [];
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4500);
+
+    const response = await fetch(`${GUTENDEX}?search=${encodeURIComponent(q)}`, {
+      headers: { Accept: "application/json", "User-Agent": "loyalties.space library" },
+      next: { revalidate: 86400 },
+      signal: controller.signal,
+    }).finally(() => clearTimeout(timeout));
+
+    if (response.ok) {
+      const payload = (await response.json()) as { results?: GutendexBook[] };
+      remoteBooks = (payload.results ?? [])
+        .map(toBook)
+        .filter((book): book is PublicDomainBook => Boolean(book));
+    }
+  } catch {
+    // Gutendex unreachable or slow; fall through to local sample
+  }
+
+  // Local sample search fallback
+  const lowerQ = q.toLowerCase();
+  const localMatches: PublicDomainBook[] = sampleBooks
+    .filter(
+      (b) =>
+        b.title.toLowerCase().includes(lowerQ) ||
+        b.author.toLowerCase().includes(lowerQ) ||
+        b.shelf.toLowerCase().includes(lowerQ) ||
+        b.tropes.some((t) => t.toLowerCase().includes(lowerQ)) ||
+        b.mood.some((m) => m.toLowerCase().includes(lowerQ))
+    )
+    .map((b) => ({
+      id: b.gutenberg_id,
+      title: b.title,
+      authors: [b.author],
+      languages: b.languages,
+      textUrl: b.text_url,
+    }));
+
+  // Merge unique by id, prioritizing local sample with confirmed PD texts
+  const seen = new Set<number>();
+  const merged: PublicDomainBook[] = [];
+  for (const book of [...localMatches, ...remoteBooks]) {
+    if (!seen.has(book.id)) {
+      seen.add(book.id);
+      merged.push(book);
+    }
+  }
+
+  if (merged.length > 0) {
+    return merged.slice(0, 16);
+  }
+
+  return [];
 }
 
 export async function loadPublicDomain(id: number): Promise<PublicDomainBook | null> {
   if (!Number.isInteger(id) || id < 1) return null;
-  const response = await fetch(`${GUTENDEX}/${id}`, {
-    headers: { Accept: "application/json", "User-Agent": "loyalties.space library" },
-    next: { revalidate: 86400 },
-  });
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error("Gutendex did not answer.");
-  return toBook((await response.json()) as GutendexBook);
+
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4000);
+
+    const response = await fetch(`${GUTENDEX}/${id}`, {
+      headers: { Accept: "application/json", "User-Agent": "loyalties.space library" },
+      next: { revalidate: 86400 },
+      signal: controller.signal,
+    }).finally(() => clearTimeout(timeout));
+
+    if (response.status === 404) return null;
+    if (response.ok) {
+      const parsed = toBook((await response.json()) as GutendexBook);
+      if (parsed) return parsed;
+    }
+  } catch {
+    // Gutendex timed out or failed, fall back to local sample
+  }
+
+  // Local sample fallback
+  const sample = sampleBooks.find((b) => b.gutenberg_id === id);
+  if (sample) {
+    return {
+      id: sample.gutenberg_id,
+      title: sample.title,
+      authors: [sample.author],
+      languages: sample.languages,
+      textUrl: sample.text_url,
+    };
+  }
+
+  throw new Error("Gutendex did not answer.");
 }
 
 export function stripGutenbergBoilerplate(raw: string): string {
@@ -88,18 +165,27 @@ const MAX_CHARS = 500_000;
 
 export async function loadPublicDomainText(book: PublicDomainBook): Promise<{ text: string; truncated: boolean; source: string } | null> {
   if (!book.textUrl) return null;
-  const response = await fetch(book.textUrl, {
-    headers: { "User-Agent": "loyalties.space library (public-domain reader)" },
-    next: { revalidate: 86400 },
-  });
-  if (!response.ok) return null;
-  const raw = await response.text();
-  const cleaned = stripGutenbergBoilerplate(raw);
-  return {
-    text: cleaned.slice(0, MAX_CHARS),
-    truncated: cleaned.length > MAX_CHARS,
-    source: book.textUrl,
-  };
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6000);
+
+    const response = await fetch(book.textUrl, {
+      headers: { "User-Agent": "loyalties.space library (public-domain reader)" },
+      next: { revalidate: 86400 },
+      signal: controller.signal,
+    }).finally(() => clearTimeout(timeout));
+
+    if (!response.ok) return null;
+    const raw = await response.text();
+    const cleaned = stripGutenbergBoilerplate(raw);
+    return {
+      text: cleaned.slice(0, MAX_CHARS),
+      truncated: cleaned.length > MAX_CHARS,
+      source: book.textUrl,
+    };
+  } catch {
+    return null;
+  }
 }
 
 /** Well-known public-domain ids. The reader still refuses a work unless Gutendex marks copyright false. */

@@ -1,8 +1,11 @@
 import type { MetadataRoute } from "next";
+import { festivalsEnabled, bookBankEnabled, directoryEnabled, linkerEnabled } from "@/lib/flags";
+import sampleBooks from "@/data/book-bank/book-bank-sample.json";
+import linkerData from "@/data/linker/syndicates-sample.json";
 
 const ORIGIN = "https://www.loyalties.space";
 
-const PATHS = [
+const BASE_PATHS = [
   "/",
   "/premiere",
   "/services",
@@ -33,7 +36,30 @@ const PATHS = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return PATHS.map((path) => ({
+  const paths = [...BASE_PATHS];
+
+  if (festivalsEnabled()) {
+    paths.push("/festivals");
+  }
+
+  if (directoryEnabled()) {
+    paths.push("/directory");
+  }
+
+  if (linkerEnabled()) {
+    paths.push("/linker");
+    for (const syn of linkerData.syndicates) {
+      paths.push(`/linker/store/${syn.slug}`);
+    }
+  }
+
+  if (bookBankEnabled()) {
+    for (const book of sampleBooks) {
+      paths.push(`/library/${book.id}`);
+    }
+  }
+
+  return paths.map((path) => ({
     url: `${ORIGIN}${path}`,
     lastModified: now,
     changeFrequency: "weekly",

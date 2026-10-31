@@ -21,6 +21,9 @@ const NAV_KEYS: Record<string, MessageKey> = {
   "/seats": "nav.seats",
   "/library": "nav.library",
   "/letters": "nav.letters",
+  "/festivals": "nav.festivals",
+  "/directory": "nav.directory",
+  "/linker": "nav.linker",
 };
 
 export function navLabel(locale: Locale, href: string, fallback: string): string {

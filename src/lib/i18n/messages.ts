@@ -41,6 +41,15 @@ const en = {
   "reader.saved": "Progress kept for your account.",
   "reader.coming": "The manuscript is not on the shelf yet.",
   "reader.source": "Source",
+  "nav.festivals": "Festivals",
+  "nav.bookBank": "Book Bank",
+  "nav.directory": "Directory",
+  "festivals.title": "Festivals for Book Authors Worldwide",
+  "festivals.lede": "Curated discovery map of real lit fairs, horror gatherings, speculative cons, and indie book conventions.",
+  "bookBank.title": "Free Book Bank",
+  "bookBank.lede": "Stream free public-domain classics across 5 curated shelves with zero paywalls.",
+  "directory.title": "Author Directory & Swap Network",
+  "directory.lede": "Find indie book authors categorized by genre. Browse books and connect directly for newsletter swaps and cross-promotions.",
 } as const;
 
 const es: Record<keyof typeof en, string> = {
@@ -79,6 +88,15 @@ const es: Record<keyof typeof en, string> = {
   "reader.saved": "Progreso guardado en tu cuenta.",
   "reader.coming": "El manuscrito aún no está en el estante.",
   "reader.source": "Fuente",
+  "nav.festivals": "Festivales",
+  "nav.bookBank": "Banco de Libros",
+  "nav.directory": "Directorio",
+  "festivals.title": "Festivales para Autores de Libros en Todo el Mundo",
+  "festivals.lede": "Mapa de descubrimiento de ferias literarias, encuentros de terror y convenciones independientes.",
+  "bookBank.title": "Banco de Libros Gratuito",
+  "bookBank.lede": "Transmita clásicos gratuitos de dominio público en 5 estantes seleccionados sin muros de pago.",
+  "directory.title": "Directorio de Autores y Red de Intercambio",
+  "directory.lede": "Encuentre autores independientes por género. Conéctese directamente para intercambios de boletines y promociones cruzadas.",
 };
 
 const hi: Record<keyof typeof en, string> = {
@@ -117,6 +135,15 @@ const hi: Record<keyof typeof en, string> = {
   "reader.saved": "प्रगति आपके खाते में रखी गई।",
   "reader.coming": "पांडुलिपि अभी शेल्फ पर नहीं है।",
   "reader.source": "स्रोत",
+  "nav.festivals": "उत्सव",
+  "nav.bookBank": "पुस्तक बैंक",
+  "nav.directory": "निर्देशिका",
+  "festivals.title": "विश्व भर में पुस्तक लेखकों के लिए उत्सव",
+  "festivals.lede": "साहित्यिक मेलों, हॉरर सम्मेलनों और स्वतंत्र पुस्तक सम्मेलनों का खोज मानचित्र।",
+  "bookBank.title": "मुफ़्त पुस्तक बैंक",
+  "bookBank.lede": "बिना किसी भुगतान के 5 चुनिंदा अलमारियों में सार्वजनिक डोमेन की कालजयी रचनाएँ पढ़ें।",
+  "directory.title": "लेखक निर्देशिका और स्वैप नेटवर्क",
+  "directory.lede": "शैली के अनुसार स्वतंत्र पुस्तक लेखकों को खोजें। न्यूज़लेटर स्वैप और क्रॉस-प्रमोशन के लिए सीधे संपर्क करें।",
 };
 
 export const MESSAGES: Record<Locale, Record<keyof typeof en, string>> = { en, es, hi };

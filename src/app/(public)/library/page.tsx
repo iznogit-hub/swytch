@@ -2,22 +2,57 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GalleryPlate } from "@/components/comic/house-plates";
 import { SagaWalk } from "@/components/comic/saga-walk";
+import { BookBankClient } from "@/components/book-bank/book-bank-client";
 import { BRAND_NAME, FLAGSHIP } from "@/config/storefront";
 import { getLocale, t } from "@/lib/i18n";
 import { searchPublicDomain, STARTER_PUBLIC_DOMAIN } from "@/lib/library/gutendex";
+import { loadAllBookBankBooks, getEditorialPlaylists } from "@/lib/library/book-bank";
+import { bookBankEnabled } from "@/lib/flags";
 import { absoluteUrl } from "@/lib/nazarick/site";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Library",
-  description: "Saga IV, the shelf the gatekeepers could not name, then the free book and the public-domain wall.",
-  alternates: { canonical: absoluteUrl("/library") },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const isBookBank = bookBankEnabled();
+  return {
+    title: isBookBank ? "Free Book Bank" : "Library",
+    description: isBookBank
+      ? "Stream free public-domain classics across 5 curated shelves: Midnight Thrillers, Candlelit Mysteries, Gothic Horror, Dark Fantasy, and Occult."
+      : "Saga IV, the shelf the gatekeepers could not name, then the free book and the public-domain wall.",
+    alternates: { canonical: absoluteUrl("/library") },
+  };
+}
 
-export default async function LibraryPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+export default async function LibraryPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
   const locale = await getLocale();
   const query = (await searchParams).q?.trim() ?? "";
+
+  // When feature flag is ON: render the evolved Book Bank surface
+  if (bookBankEnabled()) {
+    const books = await loadAllBookBankBooks();
+    const playlists = await getEditorialPlaylists();
+
+    return (
+      <>
+        <SagaWalk
+          sagaId="saga-4"
+          lede="Saga IV. The manuscript the gatekeepers could not shelve. The library keeps a place for it, and for the first three founding authors."
+        />
+        <BookBankClient
+          books={books}
+          playlists={playlists}
+          locale={locale}
+          initialQuery={query}
+        />
+      </>
+    );
+  }
+
+  // When feature flag is OFF: preserve original library layout exactly
   let results: { id: number; title: string; authors: string[] }[] = [];
   let offline = false;
   if (query.length >= 2) {
@@ -27,7 +62,13 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       offline = true;
     }
   }
-  const shelf = results.length ? results : STARTER_PUBLIC_DOMAIN.map((book) => ({ id: book.id, title: book.title, authors: [book.author] }));
+  const shelf = results.length
+    ? results
+    : STARTER_PUBLIC_DOMAIN.map((book) => ({
+        id: book.id,
+        title: book.title,
+        authors: [book.author],
+      }));
 
   return (
     <>
@@ -66,7 +107,9 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
         </div>
 
         <h2>{t(locale, "library.public")}</h2>
-        <p className="cb-note">Imported from Gutendex. A work is shown only when that record says it is public domain. These are letters on the shelf, not new drawings.</p>
+        <p className="cb-note">
+          Imported from Gutendex. A work is shown only when that record says it is public domain. These are letters on the shelf, not new drawings.
+        </p>
         <form className="ls-form" action="/library" method="get">
           <label>
             {t(locale, "library.search")}
@@ -77,7 +120,9 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
           </button>
         </form>
         {offline ? <p className="ls-alert">{t(locale, "library.offline")}</p> : null}
-        {query && !offline && results.length === 0 ? <p className="cb-note">{t(locale, "library.empty")}</p> : null}
+        {query && !offline && results.length === 0 ? (
+          <p className="cb-note">{t(locale, "library.empty")}</p>
+        ) : null}
         <div className="cb-note-stack">
           {shelf.map((book) => (
             <Link key={book.id} className="cb-caption" href={`/read/pd-${book.id}`}>

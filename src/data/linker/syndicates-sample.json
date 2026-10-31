@@ -1,0 +1,258 @@
+{
+  "syndicates": [
+    {
+      "id": "syndicate-midnight-casefiles",
+      "slug": "midnight-casefiles",
+      "name": "The Midnight Casefiles Guild",
+      "tagline": "Tactical vigilantes, harbor cold cases, and high-altitude covert espionage",
+      "genre": "Thriller & Crime",
+      "bannerColor": "from-red-950/80 via-zinc-950 to-black",
+      "accentColor": "#dc2626",
+      "authorSlugs": ["aj-ghost", "vance-cross", "corinne-cole"],
+      "authors": [
+        {
+          "penName": "AJ Ghost",
+          "slug": "aj-ghost",
+          "tagline": "Ryan Kane Series · Tactical Vigilante Thrillers",
+          "avatarUrl": "/stories/gallery/panel_26.jpg",
+          "subscriberCount": "8.5K"
+        },
+        {
+          "penName": "Vance Cross",
+          "slug": "vance-cross",
+          "tagline": "Industrial Harbor Noir & Police Procedurals",
+          "avatarUrl": "/stories/gallery/panel_41.jpg",
+          "subscriberCount": "8.9K"
+        },
+        {
+          "penName": "Corinne Cole",
+          "slug": "corinne-cole",
+          "tagline": "Cold War Espionage & Satellite Interception",
+          "avatarUrl": "/stories/gallery/panel_38.jpg",
+          "subscriberCount": "11.1K"
+        }
+      ],
+      "combinedSubscribers": "28.5K Thriller Readers",
+      "manifesto": "Three relentless dark-thriller storytellers operating under one joint banner. We share advance ARC teams, coordinate Amazon countdown weeks, and pool our subscriber reach to beat algorithmic suppression.",
+      "bundles": [
+        {
+          "id": "bundle-triple-wire",
+          "title": "The Triple Wire: Complete 3-Novel Thriller Boxset",
+          "description": "Get three pulse-pounding, full-length thriller novels in one sovereign bundle. Includes authentic tactical blueprints and forensic field case notes.",
+          "books": [
+            "HUNTED by AJ Ghost",
+            "The Concrete Alibi by Vance Cross",
+            "Blind Intercept by Corinne Cole"
+          ],
+          "retailPriceUsd": 29.97,
+          "syndicatePriceUsd": 14.99,
+          "discountPercent": 50,
+          "perk": "Includes exclusive 45-page crossover prequel novella written collectively by all three authors."
+        }
+      ]
+    },
+    {
+      "id": "syndicate-tomb-of-arcana",
+      "slug": "tomb-of-the-arcana",
+      "name": "Tomb of the Arcana Syndicate",
+      "tagline": "Grimdark dark fantasy, esoteric tarot, and ancient mirror laws",
+      "genre": "Dark Fantasy & Esoteric",
+      "bannerColor": "from-amber-950/80 via-purple-950 to-black",
+      "accentColor": "#d97706",
+      "authorSlugs": ["izno", "morrigan-vance", "shining-series"],
+      "authors": [
+        {
+          "penName": "President Izno",
+          "slug": "izno",
+          "tagline": "Netherfiend · Skull Sovereign of the 13th Arcanum",
+          "avatarUrl": "/stories/izno.jpg",
+          "subscriberCount": "12.4K"
+        },
+        {
+          "penName": "Morrigan Vance",
+          "slug": "morrigan-vance",
+          "tagline": "Gothic Occult Fantasy & Forbidden Tarot Mysteries",
+          "avatarUrl": "/stories/gallery/panel_27.jpg",
+          "subscriberCount": "9.4K"
+        },
+        {
+          "penName": "Shining Series Authors",
+          "slug": "shining-series",
+          "tagline": "Vedic Tarot, Astrology & Esoteric Mind Science",
+          "avatarUrl": "/stories/gallery/panel_28.jpg",
+          "subscriberCount": "14.2K"
+        }
+      ],
+      "combinedSubscribers": "36.0K Dark Fantasy Seekers",
+      "manifesto": "Tarot as literal, unyielding law. We combine grimdark novella storytelling, Vedic divination handbooks, and Scottish gothic occultism into a single autonomous co-op.",
+      "bundles": [
+        {
+          "id": "bundle-arcana-initiation",
+          "title": "Major Arcana Initiation Collection",
+          "description": "A comprehensive dark fantasy and divination omnibus. Novellas, grimoire secrets, and divination guidebook bundled together.",
+          "books": [
+            "Netherfiend: A Novella of the Arcana by Izno",
+            "The Glass Coven by Morrigan Vance",
+            "The 78 Doors: Guide to the Arcana by Shining Series"
+          ],
+          "retailPriceUsd": 34.0,
+          "syndicatePriceUsd": 16.99,
+          "discountPercent": 50,
+          "perk": "Includes high-res printable 22 Major Arcana metallic violet art cards."
+        }
+      ]
+    },
+    {
+      "id": "syndicate-abyssal-vanguard",
+      "slug": "abyssal-vanguard",
+      "name": "The Abyssal Vanguard",
+      "tagline": "Atmospheric cosmic dread, southern gothic curses, and rogue cyberpunk warfare",
+      "genre": "Weird Horrors & Sci-Fi",
+      "bannerColor": "from-emerald-950/80 via-zinc-950 to-black",
+      "accentColor": "#059669",
+      "authorSlugs": ["silas-thorne", "evelyn-graves", "jaxen-volt"],
+      "authors": [
+        {
+          "penName": "Silas Thorne",
+          "slug": "silas-thorne",
+          "tagline": "Cosmic Horror & Decaying Coastal Hamlets",
+          "avatarUrl": "/stories/gallery/panel_32.jpg",
+          "subscriberCount": "6.1K"
+        },
+        {
+          "penName": "Evelyn Graves",
+          "slug": "evelyn-graves",
+          "tagline": "Southern Gothic & Puritanical Bloodlines",
+          "avatarUrl": "/stories/gallery/panel_34.jpg",
+          "subscriberCount": "5.3K"
+        },
+        {
+          "penName": "Jaxen Volt",
+          "slug": "jaxen-volt",
+          "tagline": "Military Cyberpunk & Rogue Android Mercenaries",
+          "avatarUrl": "/stories/gallery/panel_36.jpg",
+          "subscriberCount": "7.8K"
+        }
+      ],
+      "combinedSubscribers": "19.2K Speculative Readers",
+      "manifesto": "For readers who crave the edge of human sanity. We cross-pollinate fans of Lovecraftian weird fiction with gritty near-future orbital cyberpunk.",
+      "bundles": [
+        {
+          "id": "bundle-outer-rim",
+          "title": "Outer Rim & Dark Waters Omnibus",
+          "description": "Three chilling journeys beyond the boundary of known science and earthly safety.",
+          "books": [
+            "The Haunting of Blackwood Mill by Silas Thorne",
+            "Hymns for a Red Winter by Evelyn Graves",
+            "Silicon Meridian by Jaxen Volt"
+          ],
+          "retailPriceUsd": 27.99,
+          "syndicatePriceUsd": 13.99,
+          "discountPercent": 50,
+          "perk": "Includes full digital concept artbook and uncompressed atmospheric synth soundtrack."
+        }
+      ]
+    }
+  ],
+  "pings": [
+    {
+      "id": "ping-1",
+      "authorSlug": "aj-ghost",
+      "authorName": "AJ Ghost",
+      "avatarUrl": "/stories/gallery/panel_26.jpg",
+      "type": "arc_drop",
+      "typeLabel": "ARC DROP ALERT",
+      "badgeColor": "#dc2626",
+      "title": "Digital Ascent (Ryan Kane Book 3) ARCs Ready",
+      "detail": "Dropped 50 advance reader review slots for Ryan Kane Book 3. Seeking 3 syndicate thriller allies for newsletter cross-promo during mid-November launch week.",
+      "timeAgo": "12m ago",
+      "actionLabel": "Propose Swap / Claim Slot",
+      "actionTarget": "aj-ghost"
+    },
+    {
+      "id": "ping-2",
+      "authorSlug": "vance-cross",
+      "authorName": "Vance Cross",
+      "avatarUrl": "/stories/gallery/panel_41.jpg",
+      "type": "launch_countdown",
+      "typeLabel": "PROMO COUNTDOWN",
+      "badgeColor": "#2563eb",
+      "title": "Amazon 99¢ Countdown Week (Nov 12–18)",
+      "detail": "Locking in featured promo slots for The Concrete Alibi. Ready to highlight fellow syndicate crime authors in my P.S. section (8.9K readers, 48% open rate).",
+      "timeAgo": "45m ago",
+      "actionLabel": "Submit Book for Feature",
+      "actionTarget": "vance-cross"
+    },
+    {
+      "id": "ping-3",
+      "authorSlug": "morrigan-vance",
+      "authorName": "Morrigan Vance",
+      "avatarUrl": "/stories/gallery/panel_27.jpg",
+      "type": "box_set_call",
+      "typeLabel": "CO-OP STORE INVITATION",
+      "badgeColor": "#7c3aed",
+      "title": "Winter Solstice Dark Fantasy Co-Op Bundle",
+      "detail": "Assembling a 4-author holiday collection for the Tomb of the Arcana store. Seeking 1 additional gothic or grimdark novelist with clean double opt-in list.",
+      "timeAgo": "2h ago",
+      "actionLabel": "Apply to Join Bundle",
+      "actionTarget": "morrigan-vance"
+    },
+    {
+      "id": "ping-4",
+      "authorSlug": "silas-thorne",
+      "authorName": "Silas Thorne",
+      "avatarUrl": "/stories/gallery/panel_32.jpg",
+      "type": "swap_request",
+      "typeLabel": "NEWSLETTER SWAP",
+      "badgeColor": "#059669",
+      "title": "Halloween Night Horror Feature Available",
+      "detail": "Sending special midnight newsletter to 6.1K cosmic dread readers. Open for 1 swap with dark fantasy or vampire novelist.",
+      "timeAgo": "4h ago",
+      "actionLabel": "Exchange Links",
+      "actionTarget": "silas-thorne"
+    },
+    {
+      "id": "ping-5",
+      "authorSlug": "izno",
+      "authorName": "President Izno",
+      "avatarUrl": "/stories/izno.jpg",
+      "type": "festival_meet",
+      "typeLabel": "PREMIERE BROADCAST",
+      "badgeColor": "#b45309",
+      "title": "Netherfiend 2 Nov Premiere Stage & Co-Streaming",
+      "detail": "Unity + AI short film premiering on Daily Premiere stage. Syndicate authors invited to cross-host and stream on their respective Telegram and Discord halls.",
+      "timeAgo": "6h ago",
+      "actionLabel": "Join Broadcast Roster",
+      "actionTarget": "izno"
+    }
+  ],
+  "aiMatchRecommendations": [
+    {
+      "id": "match-1",
+      "author1": "AJ Ghost",
+      "author2": "Vance Cross",
+      "compatibilityScore": 98,
+      "mutualTropes": ["Tactical Operations", "Cold Cases", "Fast Pacing", "Urban Corridors"],
+      "audienceSynergy": "High overlap in binger-readers (55%) with zero narrative conflict.",
+      "recommendation": "Ideal partners for back-to-back Kindle newsletter swaps and joint 2-book crime starter packs."
+    },
+    {
+      "id": "match-2",
+      "author1": "Izno",
+      "author2": "Morrigan Vance",
+      "compatibilityScore": 96,
+      "mutualTropes": ["Arcana Law", "Forbidden Grimoires", "High Priesthood", "Gothic Intrigue"],
+      "audienceSynergy": "Combined 21.8K dark fantasy readers with 42% binger-reader loyalty.",
+      "recommendation": "Perfect candidates for shared Major Arcana merch drops and co-authored prequel chapters."
+    },
+    {
+      "id": "match-3",
+      "author1": "Jaxen Volt",
+      "author2": "Corinne Cole",
+      "compatibilityScore": 94,
+      "mutualTropes": ["Surveillance", "Encrypted Frequencies", "Covert Intel", "Tech Blackouts"],
+      "audienceSynergy": "Cross-genre bridge: military cyberpunk readers seamlessly read geopolitical techno-thrillers.",
+      "recommendation": "Strong mutual recommendation for sci-fi and thriller crossover promotions."
+    }
+  ]
+}

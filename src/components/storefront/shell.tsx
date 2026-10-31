@@ -8,11 +8,33 @@ import { Frame, Rule } from "./frame";
 import { LanguageSwitcher } from "./language-switcher";
 import { StoreNav } from "./nav";
 import { ComicThemeToggle } from "@/components/comic/theme-toggle";
+import { festivalsEnabled, bookBankEnabled, directoryEnabled, linkerEnabled } from "@/lib/flags";
 
 export { Frame, Rule };
 
 export function StorefrontShell({ children, locale = "en" }: { children: ReactNode; locale?: Locale }) {
-  const links = NAV.map((link) => ({ href: link.href, label: navLabel(locale, link.href, link.label) }));
+  const showFestivals = festivalsEnabled();
+  const showBookBank = bookBankEnabled();
+  const showDirectory = directoryEnabled();
+  const showLinker = linkerEnabled();
+
+  const navItems = [
+    { href: "/", label: "7 Sagas Comic" },
+    { href: "/premiere", label: "Daily Premiere" },
+    ...(showFestivals ? [{ href: "/festivals", label: "Festivals" }] : []),
+    ...(showDirectory ? [{ href: "/directory", label: "Directory" }] : []),
+    ...(showLinker ? [{ href: "/linker", label: "Linker AI" }] : []),
+    { href: "/catalog", label: "Bookstore" },
+    { href: "/library", label: showBookBank ? "Book Bank" : "Library" },
+    { href: "/read/netherfiend", label: "Read Netherfiend Free" },
+  ];
+
+  const links = navItems.map((link) => {
+    if (link.href === "/library" && showBookBank) {
+      return { href: link.href, label: navLabel(locale, link.href, "Book Bank") };
+    }
+    return { href: link.href, label: navLabel(locale, link.href, link.label) };
+  });
   return (
     <CartProvider>
     <div className="ls">

@@ -1,0 +1,314 @@
+[
+  {
+    "id": "author-izno",
+    "penName": "Izno",
+    "slug": "izno",
+    "tagline": "Author of Netherfiend · System Architect & Grimdark Worldbuilder",
+    "bio": "Lead author of Netherfiend: A Novella of the Arcana. Writes dark fantasy where the 22 Major Arcana are literal physical laws of the world.",
+    "location": "Sanctum Core",
+    "avatarUrl": "/stories/izno.jpg",
+    "primaryGenre": "Dark Fantasy",
+    "genres": ["Dark Fantasy", "Grimdark", "Arcana Magic", "Political Intrigue"],
+    "email": "izno@loyalties.space",
+    "contactMethod": "email",
+    "newsletterSize": "12.4K readers",
+    "swapStatus": "open_for_swaps",
+    "website": "https://www.loyalties.space/netherfiend",
+    "books": [
+      {
+        "id": "book-netherfiend",
+        "title": "Netherfiend: A Novella of the Arcana",
+        "genre": "Grimdark Dark Fantasy",
+        "logline": "Three broken survivors carry the same cursed purple glass into a city where the ruling Houses went blind, and an ancient tomb decides whether to save them or use them.",
+        "coverUrl": "/stories/gallery/panel_56.jpg",
+        "status": "published",
+        "link": "/netherfiend"
+      }
+    ],
+    "socials": {
+      "twitter": "https://twitter.com/loyalties_space"
+    }
+  },
+  {
+    "id": "author-aj-ghost",
+    "penName": "AJ Ghost",
+    "slug": "aj-ghost",
+    "tagline": "High-velocity vigilante thrillers & dark underground fiction",
+    "bio": "Author of the bestselling Ryan Kane series. Cat-and-mouse thrillers packed with relentless pacing, covert operations, and tactical grit.",
+    "location": "Pacific Northwest",
+    "avatarUrl": "/stories/gallery/panel_26.jpg",
+    "primaryGenre": "Thriller",
+    "genres": ["Thriller", "Action Suspense", "Vigilante Crime", "Dark Thriller"],
+    "email": "contact@ajghost.com",
+    "contactMethod": "email",
+    "newsletterSize": "8.5K active thriller readers",
+    "swapStatus": "open_for_swaps",
+    "website": "https://ajghost.com",
+    "books": [
+      {
+        "id": "book-hunted",
+        "title": "HUNTED (Ryan Kane Book 1)",
+        "genre": "Action Thriller",
+        "logline": "A hunted black-ops operative with forty-eight hours to clear his name across a hostile European corridor.",
+        "coverUrl": "/stories/gallery/panel_41.jpg",
+        "status": "published",
+        "link": "https://amazon.com"
+      },
+      {
+        "id": "book-fractured-ground",
+        "title": "Fractured Ground (Ryan Kane Book 2)",
+        "genre": "Tactical Thriller",
+        "logline": "When an encrypted radio frequency in the Cascades awakens sleeper cells, Kane must sever the lifeline before sunrise.",
+        "coverUrl": "/stories/gallery/panel_42.jpg",
+        "status": "published",
+        "link": "https://amazon.com"
+      },
+      {
+        "id": "book-digital-ascent",
+        "title": "Digital Ascent (Ryan Kane Book 3)",
+        "genre": "Cyber Thriller",
+        "logline": "A high-altitude sovereign vault breach triggers a global manhunt for the rogue network operator.",
+        "coverUrl": "/stories/gallery/panel_43.jpg",
+        "status": "upcoming",
+        "link": "https://ajghost.com"
+      }
+    ],
+    "socials": {
+      "amazon": "https://amazon.com/author/ajghost"
+    }
+  },
+  {
+    "id": "author-shining-series",
+    "penName": "Shining Series Authors",
+    "slug": "shining-series",
+    "tagline": "Vedic Tarot, Astrology & Esoteric Mind Science",
+    "bio": "Collective of astrologers, hypnotherapists, and mythologists behind Shining Tarot, daily panchang guides, and the 78-card Da Vinci arcane deck.",
+    "location": "New Delhi / Global",
+    "avatarUrl": "/stories/gallery/panel_27.jpg",
+    "primaryGenre": "Esoteric & Tarot",
+    "genres": ["Esoteric & Tarot", "Spiritual Mystery", "Astrology", "Mind Science"],
+    "email": "vip@shiningtarot.com",
+    "contactMethod": "email",
+    "newsletterSize": "14.2K spiritual seekers",
+    "swapStatus": "open_for_swaps",
+    "website": "https://shiningtarot.com",
+    "books": [
+      {
+        "id": "book-tarot-handbook",
+        "title": "The 78 Doors: Guide to the Arcana",
+        "genre": "Esoteric Guidebook",
+        "logline": "Every card is an initiation. A comprehensive handbook combining traditional tarot keys with practical divination.",
+        "coverUrl": "/stories/gallery/panel_28.jpg",
+        "status": "published",
+        "link": "https://shiningtarot.com"
+      }
+    ],
+    "socials": {
+      "instagram": "https://instagram.com/shiningtarot"
+    }
+  },
+  {
+    "id": "author-vance-cross",
+    "penName": "Vance Cross",
+    "slug": "vance-cross",
+    "tagline": "Industrial harbor noir & homicide procedurals",
+    "bio": "Former investigative reporter covering Chicago cold cases. Writes rain-slicked crime procedurals with authentic detective forensics.",
+    "location": "Chicago, IL",
+    "avatarUrl": "/stories/gallery/panel_41.jpg",
+    "primaryGenre": "Thriller",
+    "genres": ["Thriller", "Noir", "Police Procedural", "Crime Fiction"],
+    "email": "vance@vancecrossthrillers.com",
+    "contactMethod": "email",
+    "newsletterSize": "8.9K procedural readers",
+    "swapStatus": "open_for_swaps",
+    "website": "https://vancecrossthrillers.com",
+    "books": [
+      {
+        "id": "book-concrete-alibi",
+        "title": "The Concrete Alibi",
+        "genre": "Noir Thriller",
+        "logline": "An anonymous confession is phoned into homicide dispatch 12 minutes before the murder happens at Pier 4.",
+        "coverUrl": "/stories/gallery/panel_43.jpg",
+        "status": "published",
+        "link": "/a/vance-cross"
+      }
+    ]
+  },
+  {
+    "id": "author-morrigan-vance",
+    "penName": "Morrigan Vance",
+    "slug": "morrigan-vance",
+    "tagline": "Gothic occult fantasy & forbidden tarot mysteries",
+    "bio": "Occult folklorist and fantasy novelist based in Edinburgh. Specializes in eerie gothic worlds where occult mirrors and tarot cards govern natural law.",
+    "location": "Edinburgh, Scotland",
+    "avatarUrl": "/stories/gallery/panel_27.jpg",
+    "primaryGenre": "Gothic Horror",
+    "genres": ["Gothic Horror", "Dark Fantasy", "Occult Mystery"],
+    "email": "contact@morriganvance.com",
+    "contactMethod": "email",
+    "newsletterSize": "9.4K gothic fans",
+    "swapStatus": "open_for_swaps",
+    "website": "https://morriganvance.com",
+    "books": [
+      {
+        "id": "book-glass-coven",
+        "title": "The Glass Coven",
+        "genre": "Gothic Fantasy",
+        "logline": "In a city where mirrors are outlawed, a rogue apprentice steals the Mirror of the Moon and awakens a dead court.",
+        "coverUrl": "/stories/gallery/panel_28.jpg",
+        "status": "published",
+        "link": "/a/morrigan-vance"
+      }
+    ]
+  },
+  {
+    "id": "author-silas-thorne",
+    "penName": "Silas Thorne",
+    "slug": "silas-thorne",
+    "tagline": "Atmospheric cosmic dread & weird coastal horror",
+    "bio": "Writes slow-burn psychological horror steeped in Lovecraftian tradition and decaying New England fishing hamlets.",
+    "location": "Salem, MA",
+    "avatarUrl": "/stories/gallery/panel_32.jpg",
+    "primaryGenre": "Gothic Horror",
+    "genres": ["Gothic Horror", "Cosmic Horror", "Weird Fiction"],
+    "email": "silas@thornepress.com",
+    "contactMethod": "email",
+    "newsletterSize": "6.1K horror readers",
+    "swapStatus": "open_for_swaps",
+    "books": [
+      {
+        "id": "book-blackwood-mill",
+        "title": "The Haunting of Blackwood Mill",
+        "genre": "Cosmic Horror",
+        "logline": "A watermill that keeps turning even when the river runs dry beneath a black northern sun.",
+        "coverUrl": "/stories/gallery/panel_33.jpg",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "id": "author-evelyn-graves",
+    "penName": "Evelyn Graves",
+    "slug": "evelyn-graves",
+    "tagline": "Southern gothic, family curses & bloodline mysteries",
+    "bio": "Author of spine-chilling Southern gothic mysteries. Explores decaying plantations, puritanical hauntings, and generational sins.",
+    "location": "Baton Rouge, LA",
+    "avatarUrl": "/stories/gallery/panel_34.jpg",
+    "primaryGenre": "Gothic Horror",
+    "genres": ["Gothic Horror", "Southern Gothic", "Supernatural Mystery"],
+    "email": "evelyn@evelyngravesbooks.com",
+    "contactMethod": "email",
+    "newsletterSize": "5.3K horror enthusiasts",
+    "swapStatus": "open_for_swaps",
+    "books": [
+      {
+        "id": "book-red-winter",
+        "title": "Hymns for a Red Winter",
+        "genre": "Southern Gothic",
+        "logline": "An isolated bayou church records confessions that only its stone gargoyles can hear.",
+        "coverUrl": "/stories/gallery/panel_35.jpg",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "id": "author-jaxen-volt",
+    "penName": "Jaxen Volt",
+    "slug": "jaxen-volt",
+    "tagline": "Cyberpunk, orbital conspiracies & rogue android operators",
+    "bio": "Hard sci-fi author and hardware hacker. Writes fast-moving military cyberpunk featuring augmented mercenaries and rogue AI systems.",
+    "location": "Austin, TX",
+    "avatarUrl": "/stories/gallery/panel_36.jpg",
+    "primaryGenre": "Sci-Fi",
+    "genres": ["Sci-Fi", "Cyberpunk", "Space Opera", "Military SF"],
+    "email": "jaxen@jaxenvolt.com",
+    "contactMethod": "email",
+    "newsletterSize": "7.8K sci-fi subscribers",
+    "swapStatus": "open_for_swaps",
+    "books": [
+      {
+        "id": "book-silicon-meridian",
+        "title": "Silicon Meridian",
+        "genre": "Cyberpunk",
+        "logline": "A black-market cyberware smuggler intercepts a neural blueprint that corrupts any machine that decrypts it.",
+        "coverUrl": "/stories/gallery/panel_37.jpg",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "id": "author-corinne-cole",
+    "penName": "Corinne Cole",
+    "slug": "corinne-cole",
+    "tagline": "Cold war espionage, satellite interception & high-wire intrigue",
+    "bio": "Former intelligence analyst creating female-led political thrillers where every ally carries three forged passports.",
+    "location": "London, UK",
+    "avatarUrl": "/stories/gallery/panel_38.jpg",
+    "primaryGenre": "Thriller",
+    "genres": ["Thriller", "Espionage", "Political Intrigue"],
+    "email": "cole@corinnecolethrillers.co.uk",
+    "contactMethod": "email",
+    "newsletterSize": "11.1K thriller fans",
+    "swapStatus": "by_request",
+    "books": [
+      {
+        "id": "book-blind-intercept",
+        "title": "Blind Intercept",
+        "genre": "Espionage Thriller",
+        "logline": "A rogue listening post in Berlin intercepts a diplomatic transmission ordering their own termination.",
+        "coverUrl": "/stories/gallery/panel_39.jpg",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "id": "author-beatrice-finch",
+    "penName": "Beatrice Finch",
+    "slug": "beatrice-finch",
+    "tagline": "Victorian gaslamp mysteries & country house investigations",
+    "bio": "Award-winning cozy and historical mystery novelist. Crafting atmospheric puzzles with eccentric detectives, poisoned tea, and secret passages.",
+    "location": "Bath, UK",
+    "avatarUrl": "/stories/gallery/panel_44.jpg",
+    "primaryGenre": "Mystery & Lit",
+    "genres": ["Mystery & Lit", "Historical Mystery", "Cozy Sleuth", "Victorian"],
+    "email": "beatrice@finchmysteries.com",
+    "contactMethod": "email",
+    "newsletterSize": "6.8K mystery lovers",
+    "swapStatus": "open_for_swaps",
+    "books": [
+      {
+        "id": "book-quiet-houses",
+        "title": "A Map of Quiet Houses",
+        "genre": "Victorian Mystery",
+        "logline": "A London cartographer inherits an unlisted manor whose architecture shifts after midnight.",
+        "coverUrl": "/stories/gallery/panel_45.jpg",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "id": "author-kaelen-reed",
+    "penName": "Kaelen Reed",
+    "slug": "kaelen-reed",
+    "tagline": "Epic sword-and-sorcery & ironclad clan warfare",
+    "bio": "Chronicler of blood-soaked battlefields, ironclad oaths, and ancient god-beasts in untamed wilderness.",
+    "location": "Toronto, Canada",
+    "avatarUrl": "/stories/gallery/panel_46.jpg",
+    "primaryGenre": "Dark Fantasy",
+    "genres": ["Dark Fantasy", "Epic Fantasy", "Sword & Sorcery"],
+    "email": "kaelen@kaelenreed.com",
+    "contactMethod": "email",
+    "newsletterSize": "5.9K fantasy readers",
+    "swapStatus": "open_for_swaps",
+    "books": [
+      {
+        "id": "book-banner-bone",
+        "title": "Banner and Bone",
+        "genre": "Epic Fantasy",
+        "logline": "When the warlord's bone horn sounds, seven banished sword-clans must unite against an empire of ash.",
+        "coverUrl": "/stories/gallery/panel_47.jpg",
+        "status": "published"
+      }
+    ]
+  }
+]

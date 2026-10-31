@@ -1,0 +1,490 @@
+[
+  {
+    "id": "la-times-festival-of-books-los-angeles-ca",
+    "name": "LA Times Festival of Books",
+    "city": "Los Angeles, CA",
+    "country": "United States",
+    "lat": 34.0537,
+    "lng": -118.2428,
+    "dates": "17–18 Apr 2027",
+    "month": "Apr",
+    "language": "English",
+    "genres": [
+      "general lit",
+      "thriller",
+      "horror",
+      "dark fantasy"
+    ],
+    "tier": "T1",
+    "tier_label": "T1 Major",
+    "url": "https://latimesbookfestival.com/",
+    "description": "Exhibitors + Participants (author/storyteller) pathways on festival site; general admission free; paid headliner tickets"
+  },
+  {
+    "id": "tucson-festival-of-books-tucson-az",
+    "name": "Tucson Festival of Books",
+    "city": "Tucson, AZ",
+    "country": "United States",
+    "lat": 32.2229,
+    "lng": -110.9748,
+    "dates": "13–14 Mar 2027",
+    "month": "Mar",
+    "language": "English",
+    "genres": [
+      "general lit",
+      "thriller",
+      "dark fantasy"
+    ],
+    "tier": "T1",
+    "tier_label": "T1 Major",
+    "url": "https://tucsonfestivalofbooks.org/",
+    "description": "Author/exhibitor applications via festival site when open; panel + signing model"
+  },
+  {
+    "id": "bizarrocon-2026-portland",
+    "name": "BizarroCon 2026",
+    "city": "Portland",
+    "country": "United States",
+    "lat": 45.5152,
+    "lng": -122.6784,
+    "dates": "14–17 May 2026",
+    "month": "May",
+    "language": "English",
+    "genres": [
+      "horror",
+      "dark fantasy"
+    ],
+    "tier": "T1",
+    "tier_label": "T1 Major",
+    "url": "https://bizarrocon.com/",
+    "description": "Workshops; panels; readings; Wonderland Book Awards; Ultimate Bizarro Showdown"
+  },
+  {
+    "id": "comic-con-international-san-diego-san-diego",
+    "name": "Comic-Con International (San Diego)",
+    "city": "San Diego",
+    "country": "United States",
+    "lat": 32.7157,
+    "lng": -117.1638,
+    "dates": "22–25 Jul 2027 (Preview Night 21 Jul)",
+    "month": "Jul",
+    "language": "English",
+    "genres": [
+      "comics-anime",
+      "dark fantasy",
+      "horror"
+    ],
+    "tier": "T1",
+    "tier_label": "T1 Major",
+    "url": "https://www.comic-con.org/cc/plan-your-visit/",
+    "description": "Premier global pop-culture con."
+  },
+  {
+    "id": "brooklyn-book-festival-brooklyn-ny",
+    "name": "Brooklyn Book Festival",
+    "city": "Brooklyn, NY",
+    "country": "United States",
+    "lat": 40.6526,
+    "lng": -73.9497,
+    "dates": "2026: 20–28 Sep (Festival Day 27 Sep); 2027 TBA (typical late Sep)",
+    "month": "Sep",
+    "language": "English",
+    "genres": [
+      "general lit",
+      "thriller",
+      "dark fantasy"
+    ],
+    "tier": "T2",
+    "tier_label": "T2 Strong",
+    "url": "https://brooklynbookfestival.org/",
+    "description": "Author programming via organiser (info@brooklynbookfestival.org); Bookend proposals historically via bookends@brooklynbookfestival.org; exhibitor info on plan-your-festival pages"
+  },
+  {
+    "id": "miami-book-fair-miami-fl",
+    "name": "Miami Book Fair",
+    "city": "Miami, FL",
+    "country": "United States",
+    "lat": 25.7742,
+    "lng": -80.1936,
+    "dates": "15–22 Nov 2026 (Street Fair 20–22 Nov); 2027 TBA (typical mid–late Nov)",
+    "month": "Nov",
+    "language": "English",
+    "genres": [
+      "general lit",
+      "thriller",
+      "dark fantasy"
+    ],
+    "tier": "T2",
+    "tier_label": "T2 Strong",
+    "url": "https://miamibookfair.com/",
+    "description": "Publisher/bookseller Street Fair booths; author programming via MDC/Miami Book Fair; press accreditation on site FAQ"
+  },
+  {
+    "id": "texas-book-festival-austin-tx",
+    "name": "Texas Book Festival",
+    "city": "Austin, TX",
+    "country": "United States",
+    "lat": 30.2649,
+    "lng": -97.7474,
+    "dates": "14–15 Nov 2026; 2027 TBA (typical mid-Nov)",
+    "month": "Nov",
+    "language": "English",
+    "genres": [
+      "general lit",
+      "thriller",
+      "dark fantasy"
+    ],
+    "tier": "T2",
+    "tier_label": "T2 Strong",
+    "url": "https://texasbookfestival.org/",
+    "description": "Book submissions portal (2026 window Jan–May; check Jan 2027 for next): https://texasbookfestival.org/2026-festival-book-submissions/ — panels + signings for accepted titles; exhibitor marketplace"
+  },
+  {
+    "id": "awp-conference-bookfair-2027-chicago-il",
+    "name": "AWP Conference & Bookfair 2027",
+    "city": "Chicago, IL",
+    "country": "United States",
+    "lat": 41.8756,
+    "lng": -87.6244,
+    "dates": "17–20 Mar 2027",
+    "month": "Mar",
+    "language": "English",
+    "genres": [
+      "trade",
+      "general lit",
+      "thriller",
+      "horror"
+    ],
+    "tier": "T2",
+    "tier_label": "T2 Strong",
+    "url": "https://www.awpwriter.org/",
+    "description": "Bookfair exhibitor tables; panel proposals via AWP; https://awpwriter.org/AWP/AWP/Conference-Bookfair/Overview.aspx"
+  },
+  {
+    "id": "louisiana-book-festival-2026-22nd-baton-rouge",
+    "name": "Louisiana Book Festival 2026 (22nd)",
+    "city": "Baton Rouge",
+    "country": "United States",
+    "lat": 30.4515,
+    "lng": -91.1871,
+    "dates": "31 Oct 2026",
+    "month": "Oct",
+    "language": "English",
+    "genres": [
+      "general lit",
+      "horror",
+      "thriller"
+    ],
+    "tier": "T3",
+    "tier_label": "T3 Niche",
+    "url": "https://www.louisianabookfestival.org/information/exhibitor-information/",
+    "description": "Free state festival. Exhibitor tables (100+ exhibitors), author talks and signings. The 2026 edition falls on Halloween, with an Anne Rice 'Interview with the Vampire' 50th-anniversary discussion and Southern…"
+  },
+  {
+    "id": "norwescon-2027-seatac-seattle",
+    "name": "Norwescon 2027",
+    "city": "SeaTac / Seattle",
+    "country": "United States",
+    "lat": 47.4502,
+    "lng": -122.3088,
+    "dates": "TBA typical Easter weekend (Seattle area; confirm norwescon.org)",
+    "month": null,
+    "language": "English",
+    "genres": [
+      "sci-fi",
+      "dark fantasy",
+      "horror"
+    ],
+    "tier": "T3",
+    "tier_label": "T3 Niche",
+    "url": "https://www.norwescon.org/",
+    "description": "Membership; panels; dealer room"
+  },
+  {
+    "id": "bay-area-book-festival-2027-berkeley",
+    "name": "Bay Area Book Festival 2027",
+    "city": "Berkeley",
+    "country": "United States",
+    "lat": 37.8715,
+    "lng": -122.273,
+    "dates": "4–6 Jun 2027",
+    "month": "Jun",
+    "language": "English",
+    "genres": [
+      "general lit",
+      "thriller"
+    ],
+    "tier": "T3",
+    "tier_label": "T3 Niche",
+    "url": "https://www.baybookfest.org/2027-festival/",
+    "description": "Speaker book submissions; exhibitor (Bookworm Block Party); bookseller partnerships"
+  },
+  {
+    "id": "dragon-con-2026-atlanta",
+    "name": "Dragon Con 2026",
+    "city": "Atlanta",
+    "country": "United States",
+    "lat": 33.7545,
+    "lng": -84.3898,
+    "dates": "3–7 Sep 2026",
+    "month": "Sep",
+    "language": "English",
+    "genres": [
+      "comics-anime",
+      "dark fantasy",
+      "horror"
+    ],
+    "tier": "T4",
+    "tier_label": "T4 Seed",
+    "url": "Listed on FantasyCons 2026 calendar",
+    "description": "3–7 Sep 2026, Atlanta, GA; India relevance: Low"
+  },
+  {
+    "id": "mo-con-2026-indianapolis",
+    "name": "Mo*Con 2026",
+    "city": "Indianapolis",
+    "country": "United States",
+    "lat": 39.7684,
+    "lng": -86.1581,
+    "dates": "30 Apr – 3 May 2026",
+    "month": "Apr",
+    "language": "English",
+    "genres": [
+      "sci-fi",
+      "dark fantasy",
+      "horror"
+    ],
+    "tier": "T4",
+    "tier_label": "T4 Seed",
+    "url": "https://mauricebroaddus.com/mocon/",
+    "description": "Tickets via Eventbrite when open; community-focused speculative fiction programming at The AMP at 16 Tech"
+  },
+  {
+    "id": "international-kolkata-book-fair-50th-kolkata",
+    "name": "International Kolkata Book Fair (50th)",
+    "city": "Kolkata",
+    "country": "India",
+    "lat": 22.5726,
+    "lng": 88.3639,
+    "dates": "22 Jan – 3 Feb 2027",
+    "month": "Jan",
+    "language": "Multilingual (Bengali+English)",
+    "genres": [
+      "general lit",
+      "thriller",
+      "horror",
+      "dark fantasy"
+    ],
+    "tier": "T1",
+    "tier_label": "T1 Major",
+    "url": "https://www.ikbf2027.org/",
+    "description": "Massive public fair; India as theme country; Deadline: Stall applications opened 17 Sep 2026 (window may be closed—confirm with Guild)"
+  },
+  {
+    "id": "mathrubhumi-international-festival-of-letters-mbifl-2027-thiruvanantha",
+    "name": "Mathrubhumi International Festival of Letters (MBIFL) 2027",
+    "city": "Thiruvananthapuram",
+    "country": "India",
+    "lat": 8.5241,
+    "lng": 76.9366,
+    "dates": "28–31 Jan 2027",
+    "month": "Jan",
+    "language": "Multilingual (Malayalam+English)",
+    "genres": [
+      "general lit"
+    ],
+    "tier": "T2",
+    "tier_label": "T2 Strong",
+    "url": "https://www.mbifl.com/",
+    "description": "Programme invitations; Kanakakkunnu Palace; South India lit visibility"
+  },
+  {
+    "id": "exide-tata-steel-kolkata-literary-meet-pattern-2027-kolkata",
+    "name": "Exide / Tata Steel Kolkata Literary Meet pattern 2027",
+    "city": "Kolkata",
+    "country": "India",
+    "lat": 22.5726,
+    "lng": 88.3639,
+    "dates": "TBA Jan 2027 (2026 was 22–26 Jan Alipore Museum; confirm kolkatalitmeet.in)",
+    "month": "Jan",
+    "language": "English",
+    "genres": [
+      "general lit"
+    ],
+    "tier": "T3",
+    "tier_label": "T3 Niche",
+    "url": "https://kolkatalitmeet.in/2026/",
+    "description": "Programme invitations; free public sessions when edition opens"
+  },
+  {
+    "id": "kolkata-literary-meet-klm-2026-kolkata",
+    "name": "Kolkata Literary Meet (KLM) 2026",
+    "city": "Kolkata",
+    "country": "India",
+    "lat": 22.5726,
+    "lng": 88.3639,
+    "dates": "see notes",
+    "month": null,
+    "language": "English",
+    "genres": [
+      "general lit",
+      "sci-fi",
+      "horror"
+    ],
+    "tier": "T4",
+    "tier_label": "T4 Seed",
+    "url": "https://kolkatalitmeet.in/2026/",
+    "description": "22–26 Jan 2026, Alipore Museum; free entry; India relevance: High"
+  },
+  {
+    "id": "london-book-fair-2027-london",
+    "name": "London Book Fair 2027",
+    "city": "London",
+    "country": "United Kingdom",
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "dates": "16–18 Mar 2027",
+    "month": "Mar",
+    "language": "English",
+    "genres": [
+      "general lit",
+      "thriller",
+      "horror",
+      "dark fantasy"
+    ],
+    "tier": "T1",
+    "tier_label": "T1 Major",
+    "url": "https://www.londonbookfair.co.uk/en-gb.html",
+    "description": "Core rights fair; Author HQ; audio & digital tracks; Deadline: Exhibitor/visitor registration via londonbookfair.co.uk"
+  },
+  {
+    "id": "tomorrow-s-ghosts-festival-halloween-gathering-whitby",
+    "name": "Tomorrow’s Ghosts Festival (Halloween Gathering)",
+    "city": "Whitby",
+    "country": "United Kingdom",
+    "lat": 54.4866,
+    "lng": -0.6136,
+    "dates": "29–31 Oct 2027",
+    "month": "Oct",
+    "language": "English",
+    "genres": [
+      "horror",
+      "dark fantasy"
+    ],
+    "tier": "T2",
+    "tier_label": "T2 Strong",
+    "url": "https://www.tomorrowsghostsfestival.co.uk/",
+    "description": "https://www.tomorrowsghostsfestival.co.uk/"
+  },
+  {
+    "id": "bloody-scotland-2026-stirling",
+    "name": "Bloody Scotland 2026",
+    "city": "Stirling",
+    "country": "United Kingdom",
+    "lat": 56.1181,
+    "lng": -3.936,
+    "dates": "see notes",
+    "month": null,
+    "language": "English",
+    "genres": [
+      "thriller",
+      "general lit"
+    ],
+    "tier": "T3",
+    "tier_label": "T3 Niche",
+    "url": "https://bloodyscotland.com/",
+    "description": "18–20 Sep 2026, Scotland; India relevance: Low"
+  },
+  {
+    "id": "fan-expo-canada-2026-toronto",
+    "name": "FAN EXPO Canada 2026",
+    "city": "Toronto",
+    "country": "Canada",
+    "lat": 43.6532,
+    "lng": -79.3832,
+    "dates": "27–30 Aug 2026",
+    "month": "Aug",
+    "language": "English",
+    "genres": [
+      "comics-anime",
+      "dark fantasy"
+    ],
+    "tier": "T1",
+    "tier_label": "T1 Major",
+    "url": "https://fanexpohq.com/fanexpocanada/",
+    "description": "Same Fan Expo exhibitor channels"
+  },
+  {
+    "id": "adelaide-writers-week-2027-adelaide",
+    "name": "Adelaide Writers’ Week 2027",
+    "city": "Adelaide",
+    "country": "Australia",
+    "lat": -34.9285,
+    "lng": 138.6007,
+    "dates": "27 Feb – 4 Mar 2027",
+    "month": "Feb",
+    "language": "English",
+    "genres": [
+      "general lit"
+    ],
+    "tier": "T2",
+    "tier_label": "T2 Strong",
+    "url": "https://www.adelaidefestival.com.au/",
+    "description": "Invited international + Australian programme; free public lawn events"
+  },
+  {
+    "id": "dublin-book-festival-dublin",
+    "name": "Dublin Book Festival",
+    "city": "Dublin",
+    "country": "Ireland",
+    "lat": 53.3498,
+    "lng": -6.2603,
+    "dates": "TBA 2027 (typical Nov; confirm dublinbookfestival.com)",
+    "month": "Nov",
+    "language": "English",
+    "genres": [
+      "general lit"
+    ],
+    "tier": "T3",
+    "tier_label": "T3 Niche",
+    "url": "https://www.dublinbookfestival.com/",
+    "description": "Programme guests; publisher stalls"
+  },
+  {
+    "id": "les-imaginales-2027-pinal",
+    "name": "Les Imaginales 2027",
+    "city": "Épinal",
+    "country": "France",
+    "lat": 48.1724,
+    "lng": 6.4496,
+    "dates": "27–30 May 2027",
+    "month": "May",
+    "language": "French",
+    "genres": [
+      "dark fantasy"
+    ],
+    "tier": "T1",
+    "tier_label": "T1 Major",
+    "url": "https://www.imaginales.fr/pratique/infos/",
+    "description": "Free festival of imaginary worlds; exhibitors; invited authors; French translation route"
+  },
+  {
+    "id": "six-bridges-book-festival-2027-formerly-arkansas-literary-festival-lit",
+    "name": "Six Bridges Book Festival 2027 (formerly Arkansas Literary Festival)",
+    "city": "Little Rock",
+    "country": "United States",
+    "lat": 34.7465,
+    "lng": -92.2896,
+    "dates": "TBA 2027 (2026 edition: 27 Sep–4 Oct 2026)",
+    "month": "Sep",
+    "language": "English",
+    "genres": [
+      "general lit",
+      "thriller"
+    ],
+    "tier": "T4",
+    "tier_label": "T4 Seed",
+    "url": "https://sixbridgesbookfestival.org/",
+    "description": "Free Central Arkansas Library System programming with invited authors. The post-festival survey asks readers which authors to invite"
+  }
+]
