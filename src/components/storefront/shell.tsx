@@ -8,6 +8,7 @@ import { Frame, Rule } from "./frame";
 import { LanguageSwitcher } from "./language-switcher";
 import { StoreNav } from "./nav";
 import { ComicThemeToggle } from "@/components/comic/theme-toggle";
+import { SystemContextMenu } from "@/components/ui/system-context-menu";
 import { festivalsEnabled, bookBankEnabled, directoryEnabled, linkerEnabled } from "@/lib/flags";
 
 export { Frame, Rule };
@@ -38,6 +39,7 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
   return (
     <CartProvider>
     <div className="ls">
+      <SystemContextMenu />
       <a className="ls-skip" href="#content">
         Skip to content
       </a>

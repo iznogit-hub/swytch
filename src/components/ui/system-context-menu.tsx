@@ -8,10 +8,15 @@ import {
   Shield,
   LayoutDashboard,
   Minimize2,
+  Compass,
+  BookOpen,
+  Users,
+  Cpu,
   type LucideIcon,
 } from "lucide-react";
 import { useSfx } from "@/hooks/use-sfx";
 import { cn } from "@/lib/utils";
+import { festivalsEnabled, bookBankEnabled, directoryEnabled, linkerEnabled } from "@/lib/flags";
 
 interface MenuPosition {
   x: number;
@@ -88,6 +93,34 @@ export function SystemContextMenu() {
           label="Daily Premiere"
           onClick={() => router.push("/premiere")}
         />
+        {festivalsEnabled() && (
+          <ContextItem
+            icon={Compass}
+            label="Worldwide Festivals Map"
+            onClick={() => router.push("/festivals")}
+          />
+        )}
+        {bookBankEnabled() && (
+          <ContextItem
+            icon={BookOpen}
+            label="Free Book Bank"
+            onClick={() => router.push("/library")}
+          />
+        )}
+        {directoryEnabled() && (
+          <ContextItem
+            icon={Users}
+            label="Author Directory & Swaps"
+            onClick={() => router.push("/directory")}
+          />
+        )}
+        {linkerEnabled() && (
+          <ContextItem
+            icon={Cpu}
+            label="Linker AI (Co-Ops)"
+            onClick={() => router.push("/linker")}
+          />
+        )}
         <ContextItem
           icon={ArrowRight}
           label="Bookstore Shelf"

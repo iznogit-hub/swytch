@@ -340,13 +340,14 @@ html[data-comic-theme="dark"] body {
 
 .ls-nav a {
   font-family: var(--font-comic-title);
-  font-size: 1.05rem;
-  letter-spacing: 0.05em;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
   color: var(--ink-secondary);
-  padding: 6px 14px;
+  padding: 5px 12px;
   border-radius: 999px;
   border: 2px solid transparent;
   transition: all 0.15s ease;
+  white-space: nowrap;
 }
 
 .ls-nav a:hover,
@@ -362,7 +363,7 @@ html[data-comic-theme="dark"] body {
   display: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1140px) {
   .ls-nav {
     display: none;
   }
@@ -388,7 +389,9 @@ html[data-comic-theme="dark"] body {
     position: absolute;
     right: 0;
     top: calc(100% + 8px);
-    width: 250px;
+    width: 290px;
+    max-height: 85vh;
+    overflow-y: auto;
     background: #ffffff;
     border: 3.5px solid var(--border-ink);
     border-radius: 14px;
@@ -397,12 +400,16 @@ html[data-comic-theme="dark"] body {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    z-index: 100;
   }
   .ls-menu[open] nav a {
     font-family: var(--font-comic-title);
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     padding: 8px 12px;
     border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 }
 

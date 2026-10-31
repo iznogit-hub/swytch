@@ -10,6 +10,7 @@ import { TIERS } from "@/config/storefront";
 import { useSfx } from "@/hooks/use-sfx";
 import { ComicThemeToggle } from "@/components/comic/theme-toggle";
 import { houseVoice } from "@/components/comic/saga-data";
+import { festivalsEnabled, bookBankEnabled, directoryEnabled, linkerEnabled } from "@/lib/flags";
 
 // Flatten all 56 panels into a single continuous stream
 interface FlatPanel {
@@ -566,6 +567,107 @@ export function ComicExperience() {
               <span className="seal-star">★ ★ ★</span>
               <span className="seal-bot">LOYALTIES COMICS CODE</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Landing Page Quick Navigation Ribbon: Author & Reader Ecosystem Hubs */}
+      <section className="ls-wrap" style={{ marginTop: -10, marginBottom: 20 }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 12,
+            padding: "10px 18px",
+            backgroundColor: "var(--bg-card)",
+            border: "3px solid var(--border-ink)",
+            borderRadius: 16,
+            boxShadow: "var(--shadow-comic-md)",
+            backgroundImage: "radial-gradient(circle, rgba(203, 213, 225, 0.3) 1px, transparent 1px)",
+            backgroundSize: "12px 12px",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <span
+              style={{
+                fontFamily: "var(--font-comic-title)",
+                fontSize: "0.95rem",
+                padding: "3px 8px",
+                borderRadius: 4,
+                backgroundColor: "var(--dc-yellow)",
+                border: "2px solid var(--border-ink)",
+                color: "#090d16",
+                boxShadow: "2px 2px 0px var(--border-ink)",
+                letterSpacing: "0.04em",
+              }}
+            >
+              ★ HUBS MENU
+            </span>
+            <span style={{ fontSize: "0.85rem", fontWeight: 800, color: "var(--ink-secondary)" }}>
+              Author & Reader Ecosystem:
+            </span>
+          </div>
+
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            {festivalsEnabled() && (
+              <Link
+                href="/festivals"
+                className="ls-btn ls-btn-blue"
+                style={{ padding: "6px 12px", fontSize: "0.9rem" }}
+              >
+                🗺️ Festivals Map (3D)
+              </Link>
+            )}
+            {bookBankEnabled() && (
+              <Link
+                href="/library"
+                className="ls-btn ls-btn-yellow"
+                style={{ padding: "6px 12px", fontSize: "0.9rem" }}
+              >
+                📚 Free Book Bank
+              </Link>
+            )}
+            {directoryEnabled() && (
+              <Link
+                href="/directory"
+                className="ls-btn ls-btn-emerald"
+                style={{ padding: "6px 12px", fontSize: "0.9rem" }}
+              >
+                👥 Author Directory
+              </Link>
+            )}
+            {linkerEnabled() && (
+              <Link
+                href="/linker"
+                className="ls-btn"
+                style={{
+                  padding: "6px 12px",
+                  fontSize: "0.9rem",
+                  backgroundColor: "#7f1d1d",
+                  color: "#ffffff",
+                  border: "2px solid var(--border-ink)",
+                  boxShadow: "2px 2px 0px var(--border-ink)",
+                }}
+              >
+                ⚡ Linker AI (Co-Ops)
+              </Link>
+            )}
+            <Link
+              href="/premiere"
+              className="ls-btn ls-btn-ghost"
+              style={{ padding: "6px 12px", fontSize: "0.9rem" }}
+            >
+              📺 Daily Premiere
+            </Link>
+            <Link
+              href="/catalog"
+              className="ls-btn ls-btn-ghost"
+              style={{ padding: "6px 12px", fontSize: "0.9rem" }}
+            >
+              🏛️ Bookstore
+            </Link>
           </div>
         </div>
       </section>
@@ -2131,28 +2233,94 @@ export function ComicExperience() {
               <div style={{ height: 1, backgroundColor: "#e2e8f0", marginBlock: 8 }} />
 
               <div style={{ fontSize: "0.85rem", fontWeight: 800, color: "#64748b", textTransform: "uppercase" }}>
-                Special Destinations:
+                Author Ecosystem & Community Hubs:
               </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 8 }}>
+                {festivalsEnabled() && (
+                  <Link
+                    href="/festivals"
+                    onClick={() => setCommandOpen(false)}
+                    className="ls-btn ls-btn-blue"
+                    style={{ padding: "8px 12px", fontSize: "0.95rem", textAlign: "center" }}
+                  >
+                    🗺️ Festivals Map (3D Globe)
+                  </Link>
+                )}
+                {bookBankEnabled() && (
+                  <Link
+                    href="/library"
+                    onClick={() => setCommandOpen(false)}
+                    className="ls-btn ls-btn-yellow"
+                    style={{ padding: "8px 12px", fontSize: "0.95rem", textAlign: "center" }}
+                  >
+                    📚 Free Book Bank (30 Classics)
+                  </Link>
+                )}
+                {directoryEnabled() && (
+                  <Link
+                    href="/directory"
+                    onClick={() => setCommandOpen(false)}
+                    className="ls-btn ls-btn-emerald"
+                    style={{ padding: "8px 12px", fontSize: "0.95rem", textAlign: "center" }}
+                  >
+                    👥 Author Directory & Swaps
+                  </Link>
+                )}
+                {linkerEnabled() && (
+                  <Link
+                    href="/linker"
+                    onClick={() => setCommandOpen(false)}
+                    className="ls-btn"
+                    style={{
+                      padding: "8px 12px",
+                      fontSize: "0.95rem",
+                      textAlign: "center",
+                      backgroundColor: "#7f1d1d",
+                      color: "#ffffff",
+                      border: "2px solid #090d16",
+                      boxShadow: "2px 2px 0px #090d16",
+                    }}
+                  >
+                    ⚡ Linker AI (Co-Ops)
+                  </Link>
+                )}
+              </div>
+
+              <div style={{ fontSize: "0.85rem", fontWeight: 800, color: "#64748b", textTransform: "uppercase", marginTop: 6 }}>
+                Special Destinations & Desks:
+              </div>
+
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 8 }}>
                 <Link
                   href="/premiere"
+                  onClick={() => setCommandOpen(false)}
                   className="ls-btn ls-btn-yellow"
-                  style={{ padding: "8px 12px", fontSize: "0.95rem" }}
+                  style={{ padding: "8px 12px", fontSize: "0.95rem", textAlign: "center" }}
                 >
                   📺 Daily Premiere (Live)
                 </Link>
                 <Link
-                  href="/read/netherfiend"
+                  href="/catalog"
+                  onClick={() => setCommandOpen(false)}
                   className="ls-btn ls-btn-ghost"
-                  style={{ padding: "8px 12px", fontSize: "0.95rem" }}
+                  style={{ padding: "8px 12px", fontSize: "0.95rem", textAlign: "center" }}
                 >
-                  📖 Read Netherfiend Free
+                  🏛️ Bookstore Shelf
+                </Link>
+                <Link
+                  href="/read/netherfiend"
+                  onClick={() => setCommandOpen(false)}
+                  className="ls-btn ls-btn-ghost"
+                  style={{ padding: "8px 12px", fontSize: "0.95rem", textAlign: "center" }}
+                >
+                  📖 Read Netherfiend
                 </Link>
                 <Link
                   href="/checkout"
+                  onClick={() => setCommandOpen(false)}
                   className="ls-btn ls-btn-emerald"
-                  style={{ padding: "8px 12px", fontSize: "0.95rem" }}
+                  style={{ padding: "8px 12px", fontSize: "0.95rem", textAlign: "center" }}
                 >
                   🛒 Checkout Desk
                 </Link>

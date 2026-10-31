@@ -5,6 +5,7 @@ import { SagaWalk } from "@/components/comic/saga-walk";
 import { BookDownloads } from "@/components/storefront/book-downloads";
 import { BOOK_HREF, BRAND_NAME, FLAGSHIP, HOUSE_NAME } from "@/config/storefront";
 import { absoluteUrl } from "@/lib/nazarick/site";
+import { festivalsEnabled, bookBankEnabled, directoryEnabled, linkerEnabled } from "@/lib/flags";
 
 export const metadata: Metadata = {
   title: { absolute: `${BRAND_NAME}, a free book by Izno · loyalties.space` },
@@ -46,13 +47,33 @@ export default function NetherfiendBookPage() {
               </p>
             ))}
           </div>
-          <div className="cb-actions">
+          <div className="cb-actions" style={{ flexWrap: "wrap", gap: 8 }}>
             <Link className="ls-btn ls-btn-ghost" href="/letters">
               Letters, Saga III
             </Link>
             <Link className="ls-btn ls-btn-ghost" href="/">
-              Cinema, Saga I
+              📖 Comic, Saga I
             </Link>
+            {festivalsEnabled() && (
+              <Link className="ls-btn ls-btn-ghost" href="/festivals">
+                🗺️ Festivals Map
+              </Link>
+            )}
+            {bookBankEnabled() && (
+              <Link className="ls-btn ls-btn-ghost" href="/library">
+                📚 Book Bank
+              </Link>
+            )}
+            {directoryEnabled() && (
+              <Link className="ls-btn ls-btn-ghost" href="/directory">
+                👥 Author Directory
+              </Link>
+            )}
+            {linkerEnabled() && (
+              <Link className="ls-btn ls-btn-ghost" href="/linker">
+                ⚡ Linker AI
+              </Link>
+            )}
           </div>
         </article>
         <p className="cb-note">

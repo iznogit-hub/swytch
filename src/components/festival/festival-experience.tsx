@@ -17,7 +17,7 @@ import { useReaderPoints } from "@/hooks/use-reader-points";
 import { useSfx } from "@/hooks/use-sfx";
 import { useCart } from "@/components/storefront/cart";
 import { ComicThemeToggle } from "@/components/comic/theme-toggle";
-import { festivalsEnabled } from "@/lib/flags";
+import { festivalsEnabled, bookBankEnabled, directoryEnabled, linkerEnabled } from "@/lib/flags";
 
 export function FestivalExperience() {
   const [activeDayIndex, setActiveDayIndex] = useState<number>(() => {
@@ -196,7 +196,7 @@ export function FestivalExperience() {
 
       {/* Worldwide Festival Map Comic CTA (when flagged) */}
       {festivalsEnabled() && (
-        <section className="ls-wrap" style={{ marginTop: -8, marginBottom: 24 }}>
+        <section className="ls-wrap" style={{ marginTop: -8, marginBottom: 16 }}>
           <Link
             href="/festivals"
             style={{
@@ -242,6 +242,82 @@ export function FestivalExperience() {
           </Link>
         </section>
       )}
+
+      {/* Premiere Landing Quick Navigation Menu Bar */}
+      <section className="ls-wrap" style={{ marginBottom: 24 }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 10,
+            padding: "10px 18px",
+            backgroundColor: "var(--bg-card)",
+            border: "3px solid var(--border-ink)",
+            borderRadius: 14,
+            boxShadow: "var(--shadow-comic-md)",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <span
+              style={{
+                fontFamily: "var(--font-comic-title)",
+                fontSize: "0.95rem",
+                padding: "3px 8px",
+                borderRadius: 4,
+                backgroundColor: "var(--dc-yellow)",
+                border: "2px solid var(--border-ink)",
+                color: "#090d16",
+              }}
+            >
+              ★ HUBS MENU
+            </span>
+            <span style={{ fontSize: "0.85rem", fontWeight: 800, color: "var(--ink-secondary)" }}>
+              Navigate Author & Reader Ecosystem:
+            </span>
+          </div>
+
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <Link href="/" className="ls-btn ls-btn-ghost" style={{ padding: "6px 12px", fontSize: "0.9rem" }}>
+              📖 7 Sagas Comic
+            </Link>
+            {festivalsEnabled() && (
+              <Link href="/festivals" className="ls-btn ls-btn-blue" style={{ padding: "6px 12px", fontSize: "0.9rem" }}>
+                🗺️ Festivals Map
+              </Link>
+            )}
+            {bookBankEnabled() && (
+              <Link href="/library" className="ls-btn ls-btn-yellow" style={{ padding: "6px 12px", fontSize: "0.9rem" }}>
+                📚 Free Book Bank
+              </Link>
+            )}
+            {directoryEnabled() && (
+              <Link href="/directory" className="ls-btn ls-btn-emerald" style={{ padding: "6px 12px", fontSize: "0.9rem" }}>
+                👥 Author Directory
+              </Link>
+            )}
+            {linkerEnabled() && (
+              <Link
+                href="/linker"
+                className="ls-btn"
+                style={{
+                  padding: "6px 12px",
+                  fontSize: "0.9rem",
+                  backgroundColor: "#7f1d1d",
+                  color: "#ffffff",
+                  border: "2px solid var(--border-ink)",
+                }}
+              >
+                ⚡ Linker AI (Co-Ops)
+              </Link>
+            )}
+            <Link href="/catalog" className="ls-btn ls-btn-ghost" style={{ padding: "6px 12px", fontSize: "0.9rem" }}>
+              🏛️ Bookstore
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Floating feedback alert */}
       {claimFeedback && (
