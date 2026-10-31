@@ -1,5 +1,6 @@
 import { bookBySlug } from "@/config/bookstore";
 import { offerBySlug } from "@/config/storefront";
+import { isSampleBoxsetSlug } from "@/lib/linker/load";
 import type { Quote, QuotedItem, ShopCurrency } from "@/lib/shop/money";
 
 const MAX_QTY = 9;
@@ -21,6 +22,7 @@ export function quoteCart(lines: unknown, currency: ShopCurrency): Quote {
     }
     const next = (merged.get(slug) ?? 0) + quantity;
     if (next > MAX_QTY) return { ok: false, error: "Quantity must be from 1 to 9." };
+    if (isSampleBoxsetSlug(slug)) return { ok: false, error: "Sample boxsets are not for sale." };
     merged.set(slug, next);
   }
 

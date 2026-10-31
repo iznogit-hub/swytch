@@ -3,12 +3,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import createGlobe from "cobe";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import type { Festival } from "@/lib/festivals/load";
+import type { FestivalListItem } from "@/lib/festivals/load";
+import { pinsForGlobe, type GlobePinMode } from "@/lib/festivals/cluster";
 
 interface FestivalGlobeProps {
-  festivals: Festival[];
-  selectedFestival: Festival | null;
-  onSelectFestival?: (festival: Festival) => void;
+  festivals: FestivalListItem[];
+  selectedFestival: FestivalListItem | null;
+  onSelectFestival?: (festival: FestivalListItem) => void;
+  pinMode?: GlobePinMode;
   className?: string;
 }
 
@@ -27,7 +29,8 @@ interface FestivalGlobeProps {
 export function FestivalGlobe({
   festivals,
   selectedFestival,
-  onSelectFestival,
+  onSelectFestival: _onSelectFestival,
+  pinMode = "cluster",
   className = "",
 }: FestivalGlobeProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -61,20 +64,19 @@ export function FestivalGlobe({
   useEffect(() => {
     if (prefersReducedMotion || !canvasRef.current) return;
 
-    // Build data-driven markers
-    const markers = festivals.map((f) => {
+    const pins = pinsForGlobe(festivals, pinMode);
+    const markers = pins.map((pin) => {
+      const f = pin.festival;
       let size = 0.045;
       if (f.tier === "T1") size = 0.085;
       else if (f.tier === "T2") size = 0.065;
       else if (f.tier === "T3") size = 0.045;
       else if (f.tier === "T4") size = 0.035;
-
-      if (selectedFestival?.id === f.id) {
-        size = 0.12; // Highlight active marker
-      }
+      if (pin.count > 1) size = Math.min(0.14, size + Math.log2(pin.count) * 0.012);
+      if (selectedFestival?.id === f.id) size = 0.12;
 
       return {
-        location: [f.lat, f.lng] as [number, number],
+        location: [pin.lat, pin.lng] as [number, number],
         size,
       };
     });
@@ -130,7 +132,7 @@ export function FestivalGlobe({
     }, 50);
 
     return () => globe.destroy();
-  }, [festivals, selectedFestival, prefersReducedMotion]);
+  }, [festivals, selectedFestival, prefersReducedMotion, pinMode]);
 
   if (!mounted) {
     return (
@@ -148,7 +150,7 @@ export function FestivalGlobe({
           Interactive Globe Paused (Reduced Motion)
         </p>
         <p className="text-xs text-stone-400 max-w-md mx-auto">
-          {festivals.length} festival locations plotted worldwide. Explore using the filter tabs and festival directory below.
+          {festivals.length} gatherings on the roster. The directory below stays usable while the globe is paused.
         </p>
       </div>
     );
@@ -197,7 +199,9 @@ export function FestivalGlobe({
 
         {/* Floating Controls Overlay */}
         <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[11px] font-mono text-stone-400 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-md border border-stone-800">
-          <span>Drag to spin · {festivals.length} plotted</span>
+          <span>
+            Drag to spin · {pinsForGlobe(festivals, pinMode).length} pins · {festivals.length} on the roster
+          </span>
           {selectedFestival && (
             <span className="truncate max-w-[200px] text-amber-400 font-bold">
               ★ {selectedFestival.name} ({selectedFestival.city})

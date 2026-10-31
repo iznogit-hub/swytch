@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { filterFestivals, type FestivalTier } from "@/lib/festivals/load";
+import { filterFestivals, toFestivalListItem, type FestivalTier } from "@/lib/festivals/load";
 import { festivalsEnabled } from "@/lib/flags";
 
 export const dynamic = "force-dynamic";
@@ -15,6 +15,7 @@ export async function GET(request: NextRequest) {
   const language = searchParams.get("language") ?? undefined;
   const genre = searchParams.get("genre") ?? undefined;
   const month = searchParams.get("month") ?? undefined;
+  const format = searchParams.get("format") ?? undefined;
   const q = searchParams.get("q") ?? undefined;
   const sort = (searchParams.get("sort") as "date" | "tier" | "name" | "country") ?? "tier";
 
@@ -32,12 +33,15 @@ export async function GET(request: NextRequest) {
     language,
     genre,
     month,
+    format,
     q,
     sort,
   });
 
+  const festivals = results.map(toFestivalListItem);
+
   return NextResponse.json({
-    festivals: results,
-    total: results.length,
+    festivals,
+    total: festivals.length,
   });
 }

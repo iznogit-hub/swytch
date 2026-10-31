@@ -17,7 +17,7 @@ export function SyndicateBuilderModal({
   const [syndicateName, setSyndicateName] = useState("");
   const [genre, setGenre] = useState("Dark Fantasy");
   const [partnerAuthors, setPartnerAuthors] = useState<string[]>(
-    prefillAuthors.length > 0 ? prefillAuthors : ["AJ Ghost", "Vance Cross"]
+    prefillAuthors.length > 0 ? prefillAuthors : ["Vance Cross", "Corinne Cole"]
   );
   const [newAuthorInput, setNewAuthorInput] = useState("");
   const [bundleTitle, setBundleTitle] = useState("");

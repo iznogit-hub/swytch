@@ -617,7 +617,7 @@ export function ComicExperience() {
                 className="ls-btn ls-btn-blue"
                 style={{ padding: "6px 12px", fontSize: "0.9rem" }}
               >
-                🗺️ Festivals Map (3D)
+                🎙️ Live · Events
               </Link>
             )}
             {bookBankEnabled() && (
@@ -626,7 +626,7 @@ export function ComicExperience() {
                 className="ls-btn ls-btn-yellow"
                 style={{ padding: "6px 12px", fontSize: "0.9rem" }}
               >
-                📚 Free Book Bank
+                📚 Your Library
               </Link>
             )}
             {directoryEnabled() && (
@@ -2244,7 +2244,7 @@ export function ComicExperience() {
                     className="ls-btn ls-btn-blue"
                     style={{ padding: "8px 12px", fontSize: "0.95rem", textAlign: "center" }}
                   >
-                    🗺️ Festivals Map (3D Globe)
+                    🎙️ Live · Events
                   </Link>
                 )}
                 {bookBankEnabled() && (
@@ -2254,7 +2254,7 @@ export function ComicExperience() {
                     className="ls-btn ls-btn-yellow"
                     style={{ padding: "8px 12px", fontSize: "0.95rem", textAlign: "center" }}
                   >
-                    📚 Free Book Bank (30 Classics)
+                    📚 Your Library
                   </Link>
                 )}
                 {directoryEnabled() && (

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { DirectoryClient } from "@/components/directory/directory-client";
 import { loadAllDirectoryAuthors } from "@/lib/directory/load";
 import { directoryEnabled } from "@/lib/flags";
+import { separateByPenName } from "@/lib/pen-names";
 import { getLocale } from "@/lib/i18n";
 import { absoluteUrl } from "@/lib/nazarick/site";
 
@@ -23,7 +24,7 @@ export default async function DirectoryPage() {
   }
 
   const locale = await getLocale();
-  const authors = await loadAllDirectoryAuthors();
+  const authors = separateByPenName(await loadAllDirectoryAuthors());
 
   return <DirectoryClient initialAuthors={authors} locale={locale} />;
 }

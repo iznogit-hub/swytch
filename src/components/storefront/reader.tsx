@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { usePlayerOptional } from "@/components/player/player-provider";
 import { Progress } from "@/components/ui/progress";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { translate as t, type Locale } from "@/lib/i18n/messages";
@@ -30,6 +31,7 @@ export function TombReader({
   initialPosition: number;
   sourceUrl?: string;
 }) {
+  const player = usePlayerOptional();
   const scrollRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState(initialPosition);
   const [voices, setVoices] = useState<VoiceChoice[]>([]);
@@ -111,6 +113,20 @@ export function TombReader({
     window.speechSynthesis?.cancel();
     setSpeaking(false);
   }
+
+  const controls = useRef({ speak, pause, stop });
+  controls.current = { speak, pause, stop };
+
+  const registerReader = player?.registerReader;
+  useEffect(() => {
+    if (!registerReader) return;
+    return registerReader({
+      slug,
+      speak: () => controls.current.speak(),
+      pause: () => controls.current.pause(),
+      stop: () => controls.current.stop(),
+    });
+  }, [registerReader, slug]);
 
   async function hall() {
     const start = Math.min(paragraphs.length - 1, Math.floor(position * paragraphs.length));

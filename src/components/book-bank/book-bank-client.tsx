@@ -1,15 +1,14 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Link from "next/link";
-import { Search, Sparkles, Filter, X, ShieldAlert, BookOpen, Headphones } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { BookShelfRail } from "./book-shelf-rail";
 import { BookRailCard } from "./book-rail-card";
 import { ContinueReading } from "./continue-reading";
 import { PremiumPlaceholder } from "./premium-placeholder";
 import { GalleryPlate } from "@/components/comic/house-plates";
 import { BRAND_NAME, FLAGSHIP } from "@/config/storefront";
-import type { BookBankBook, BookBankShelf, EditorialPlaylist } from "@/lib/library/book-bank";
+import type { BookBankBook, EditorialPlaylist } from "@/lib/library/book-bank";
 import { BOOK_BANK_SHELVES } from "@/lib/library/book-bank";
 
 interface BookBankClientProps {
@@ -22,7 +21,6 @@ interface BookBankClientProps {
 export function BookBankClient({
   books,
   playlists,
-  locale = "en",
   initialQuery = "",
 }: BookBankClientProps) {
   const [query, setQuery] = useState(initialQuery);
@@ -295,15 +293,6 @@ export function BookBankClient({
             }}
             href="/netherfiend"
           />
-          <GalleryPlate
-            plate={{
-              file: "panel_26.jpg",
-              title: "AJ Ghost",
-              stamp: "SOON",
-              kicker: "House title",
-              caption: "A blurb has not been filed. The plate stays until the book is real.",
-            }}
-          />
         </div>
       </section>
 
@@ -313,8 +302,7 @@ export function BookBankClient({
       {/* 7. LICENCE FOOTNOTE */}
       <footer className="mt-8 pt-4 border-t-2 border-[var(--cb-line)] text-center text-xs font-mono text-[var(--cb-ink-soft)]">
         <p>
-          Licence: <strong>Public Domain (Project Gutenberg; Gutendex copyright:false)</strong>.
-          Every public-domain title is verified copyright-free. Audio is sourced from LibriVox volunteers.
+          Public domain (source: Project Gutenberg / Gutendex copyright:false). LibriVox volunteer audio.
         </p>
       </footer>
     </div>

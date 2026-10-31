@@ -3,7 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Headphones, BookOpen } from "lucide-react";
+import { Headphones, BookOpen, Play } from "lucide-react";
+import { usePlayer } from "@/components/player/player-provider";
 import type { BookBankBook } from "@/lib/library/book-bank";
 
 interface BookRailCardProps {
@@ -12,6 +13,7 @@ interface BookRailCardProps {
 
 export function BookRailCard({ book }: BookRailCardProps) {
   const hasAudio = Boolean(book.librivox_url);
+  const { play } = usePlayer();
 
   return (
     <div className="group relative flex-none w-[160px] sm:w-[180px] select-none snap-start">
@@ -77,24 +79,19 @@ export function BookRailCard({ book }: BookRailCardProps) {
 
       {/* Quick Actions Hover Bar */}
       <div className="mt-2 flex items-center gap-1 opacity-90 group-hover:opacity-100 transition-opacity">
+        <button
+          type="button"
+          onClick={() => play(book, hasAudio ? "audio" : "tts")}
+          className="flex items-center justify-center gap-1 py-1 px-2 text-[10px] font-mono font-bold bg-[var(--cb-gold)] text-black border border-[var(--cb-line)] rounded"
+        >
+          <Play className="w-3 h-3" /> Play
+        </button>
         <Link
           href={`/read/pd-${book.gutenberg_id}`}
           className="flex-1 flex items-center justify-center gap-1 py-1 px-2 text-[10px] font-mono font-bold bg-[var(--cb-panel)] border border-[var(--cb-line)] rounded hover:bg-[var(--cb-crimson)] hover:text-white transition-colors"
         >
           <BookOpen className="w-3 h-3" /> Read
         </Link>
-        {hasAudio && (
-          <a
-            href={book.librivox_url!}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center p-1 text-[10px] bg-[var(--cb-panel)] border border-[var(--cb-line)] rounded hover:bg-[var(--cb-gold)] hover:text-black transition-colors"
-            title="Listen free on LibriVox"
-            aria-label="Listen free on LibriVox"
-          >
-            <Headphones className="w-3 h-3" />
-          </a>
-        )}
       </div>
     </div>
   );

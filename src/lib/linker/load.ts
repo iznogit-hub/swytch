@@ -75,3 +75,12 @@ export async function loadAllPings(): Promise<SyndicatePing[]> {
 export async function loadAIMatches(): Promise<AIMatchRecommendation[]> {
   return linkerData.aiMatchRecommendations as AIMatchRecommendation[];
 }
+
+const SAMPLE_BOXSET_SLUGS = new Set(
+  (linkerData.syndicates as SyndicateStore[]).flatMap((store) => store.bundles.map((bundle) => bundle.id))
+);
+
+/** Sample syndicate bundles must never reach a payment desk. */
+export function isSampleBoxsetSlug(slug: string): boolean {
+  return SAMPLE_BOXSET_SLUGS.has(slug);
+}

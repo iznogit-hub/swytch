@@ -1,40 +1,108 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { X, ExternalLink, MapPin, Calendar, Globe2, Tag, ShieldCheck, Film } from "lucide-react";
-import type { Festival } from "@/lib/festivals/load";
+import Image from "next/image";
+import { X, ExternalLink, MapPin, Calendar, Globe2, Tag, Film } from "lucide-react";
+import type { Festival, FestivalDetails, FestivalListItem } from "@/lib/festivals/load";
 
 interface FestivalDrawerProps {
-  festival: Festival | null;
+  festivalId: string | null;
+  preview: FestivalListItem | null;
   onClose: () => void;
 }
 
-export function FestivalDrawer({ festival, onClose }: FestivalDrawerProps) {
-  const drawerRef = useRef<HTMLDivElement>(null);
+const DETAIL_FIELDS: { key: keyof FestivalDetails; label: string }[] = [
+  { key: "organizer", label: "Organizer" },
+  { key: "venue", label: "Venue" },
+  { key: "format", label: "Format" },
+  { key: "founded_year", label: "Founded" },
+  { key: "duration_days", label: "Duration (days)" },
+  { key: "next_edition_dates", label: "Next edition" },
+  { key: "submission_deadline", label: "Submission deadline" },
+  { key: "author_participation", label: "Author participation" },
+  { key: "ticket_info", label: "Tickets" },
+  { key: "typical_attendance", label: "Attendance published by the festival" },
+  { key: "audience_profile", label: "Audience" },
+  { key: "age_policy", label: "Age policy" },
+  { key: "accessibility", label: "Accessibility" },
+  { key: "language_notes", label: "Language notes" },
+  { key: "genres_focus_notes", label: "Genre notes" },
+  { key: "programme_highlights", label: "Programme" },
+  { key: "awards_given", label: "Awards" },
+  { key: "exhibitor_or_table_info", label: "Tables and exhibitors" },
+  { key: "notable_past_guests", label: "Past guests" },
+  { key: "past_editions", label: "Past editions" },
+  { key: "nearest_airport_and_transport", label: "Travel" },
+  { key: "accommodation_notes", label: "Stay" },
+];
 
-  // Close on Escape key
+function filledText(value: unknown): string | null {
+  if (value == null) return null;
+  if (typeof value === "number" && Number.isFinite(value)) return String(value);
+  if (typeof value === "string" && value.trim()) return value.trim();
+  if (Array.isArray(value)) {
+    const parts = value.map((item) => (item == null ? "" : String(item).trim())).filter(Boolean);
+    return parts.length ? parts.join(", ") : null;
+  }
+  return null;
+}
+
+function isRaster(url: string): boolean {
+  return /\.(jpe?g|png|gif|webp|avif)(\?|$)/i.test(url);
+}
+
+export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerProps) {
+  const [festival, setFestival] = useState<Festival | null>(null);
+  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+
   useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") onClose();
     }
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
-  if (!festival) return null;
+  useEffect(() => {
+    if (!festivalId) {
+      setFestival(null);
+      setStatus("idle");
+      return;
+    }
+    let cancel = false;
+    setStatus("loading");
+    setFestival(null);
+    fetch(`/api/festivals/${encodeURIComponent(festivalId)}`)
+      .then(async (response) => {
+        if (!response.ok) throw new Error("missing");
+        return (await response.json()) as { festival: Festival };
+      })
+      .then((payload) => {
+        if (!cancel) {
+          setFestival(payload.festival);
+          setStatus("idle");
+        }
+      })
+      .catch(() => {
+        if (!cancel) setStatus("error");
+      });
+    return () => {
+      cancel = true;
+    };
+  }, [festivalId]);
 
-  // Determine Daily Premiere night tie-in
-  const lowerGenres = festival.genres.map((g) => g.toLowerCase());
-  let premiereTieIn: { night: string; day: string; color: string } | null = null;
-  if (lowerGenres.some((g) => g.includes("thriller"))) {
-    premiereTieIn = { night: "Monday Thrillers", day: "Mon", color: "var(--cb-crimson)" };
-  } else if (lowerGenres.some((g) => g.includes("dark fantasy"))) {
-    premiereTieIn = { night: "Tuesday Dark Fantasy", day: "Tue", color: "#8a6424" };
-  } else if (lowerGenres.some((g) => g.includes("horror"))) {
-    premiereTieIn = { night: "Thursday Horror", day: "Thu", color: "#9d1c2f" };
-  } else if (lowerGenres.some((g) => g.includes("general lit") || g.includes("trade"))) {
-    premiereTieIn = { night: "Sunday Story Circle", day: "Sun", color: "#2563eb" };
+  const view = festival ?? preview;
+  if (!festivalId || !view) return null;
+
+  const details = festival?.details ?? null;
+  const lowerGenres = view.genres.map((genre) => genre.toLowerCase());
+  let premiereTieIn: { night: string } | null = null;
+  if (lowerGenres.some((genre) => genre.includes("thriller"))) premiereTieIn = { night: "Monday Thrillers" };
+  else if (lowerGenres.some((genre) => genre.includes("dark fantasy"))) premiereTieIn = { night: "Tuesday Dark Fantasy" };
+  else if (lowerGenres.some((genre) => genre.includes("horror"))) premiereTieIn = { night: "Thursday Horror" };
+  else if (lowerGenres.some((genre) => genre.includes("general lit") || genre.includes("trade"))) {
+    premiereTieIn = { night: "Sunday Story Circle" };
   }
 
   const tierColors: Record<string, { bg: string; text: string; border: string }> = {
@@ -43,25 +111,34 @@ export function FestivalDrawer({ festival, onClose }: FestivalDrawerProps) {
     T3: { bg: "rgba(124, 58, 237, 0.12)", text: "#7c3aed", border: "#7c3aed" },
     T4: { bg: "rgba(75, 85, 99, 0.15)", text: "#4b5563", border: "#4b5563" },
   };
+  const currentTierStyle = tierColors[view.tier] || tierColors.T1;
 
-  const currentTierStyle = tierColors[festival.tier] || tierColors.T1;
+  const blurb =
+    view.description.trim() ||
+    filledText(details?.author_participation) ||
+    filledText(details?.description) ||
+    "";
+
+  const imageUrl = filledText(details?.image_url);
+  const imageCredit = filledText(details?.image_credit);
+  const sources = (details?.sources ?? []).map((source) => source.trim()).filter((source) => /^https?:\/\//i.test(source));
+  const socials = Object.entries(details?.social_links ?? {}).filter((entry): entry is [string, string] => {
+    const url = entry[1];
+    return typeof url === "string" && /^https?:\/\//i.test(url);
+  });
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm transition-opacity"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+      className="fixed inset-0 z-[90] flex justify-end bg-black/60 backdrop-blur-sm"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
       }}
       role="dialog"
       aria-modal="true"
       aria-labelledby="festival-drawer-title"
     >
-      <div
-        ref={drawerRef}
-        className="relative w-full max-w-lg h-full overflow-y-auto bg-[var(--cb-paper)] text-[var(--cb-ink)] border-l-4 border-[var(--cb-line)] shadow-2xl p-6 flex flex-col justify-between"
-      >
+      <div className="relative w-full max-w-lg h-full overflow-y-auto bg-[var(--cb-paper)] text-[var(--cb-ink)] border-l-4 border-[var(--cb-line)] shadow-2xl p-6 flex flex-col justify-between">
         <div>
-          {/* Header */}
           <div className="flex items-start justify-between gap-4 mb-4 pb-4 border-b-2 border-[var(--cb-line)]">
             <div>
               <div className="flex items-center gap-2 mb-2 flex-wrap">
@@ -73,19 +150,18 @@ export function FestivalDrawer({ festival, onClose }: FestivalDrawerProps) {
                     borderColor: currentTierStyle.border,
                   }}
                 >
-                  {festival.tier_label}
+                  {view.tier_label}
                 </span>
                 <span className="text-xs font-mono text-[var(--cb-ink-soft)] flex items-center gap-1">
                   <MapPin className="w-3.5 h-3.5" />
-                  {festival.country}
+                  {view.country}
                 </span>
+                {!view.month ? (
+                  <span className="px-2 py-0.5 text-[10px] font-bold uppercase bg-[var(--cb-gold)] text-black rounded">Dates TBA</span>
+                ) : null}
               </div>
-              <h2
-                id="festival-drawer-title"
-                className="text-2xl font-bold leading-tight"
-                style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
-              >
-                {festival.name}
+              <h2 id="festival-drawer-title" className="text-2xl font-bold leading-tight" style={{ fontFamily: "var(--nz-display), Palatino, serif" }}>
+                {view.name}
               </h2>
             </div>
             <button
@@ -97,111 +173,169 @@ export function FestivalDrawer({ festival, onClose }: FestivalDrawerProps) {
             </button>
           </div>
 
-          {/* Quick Metrics */}
+          {status === "loading" ? <p className="text-xs font-mono mb-4 text-[var(--cb-ink-soft)]">Opening the dossier…</p> : null}
+          {status === "error" ? (
+            <p className="text-xs font-mono mb-4 text-[var(--cb-crimson)]">The full dossier did not load. The roster line is still here.</p>
+          ) : null}
+
+          {imageUrl && isRaster(imageUrl) ? (
+            <figure className="mb-4">
+              <div className="relative w-full aspect-[16/9] border-3 border-[var(--cb-line)] overflow-hidden bg-stone-900">
+                <Image src={imageUrl} alt={view.name} fill className="object-cover" sizes="480px" unoptimized />
+              </div>
+              {imageCredit ? <figcaption className="mt-1 text-[11px] font-mono text-[var(--cb-ink-soft)]">Image credit: {imageCredit}</figcaption> : null}
+            </figure>
+          ) : null}
+          {imageUrl && !isRaster(imageUrl) ? (
+            <p className="mb-4 text-xs font-mono">
+              <a href={imageUrl} target="_blank" rel="noopener noreferrer" className="underline text-[var(--cb-crimson)]">
+                Image file
+              </a>
+              {imageCredit ? <span className="text-[var(--cb-ink-soft)]"> · {imageCredit}</span> : null}
+            </p>
+          ) : null}
+
           <div className="grid grid-cols-2 gap-3 mb-6 font-mono text-xs">
             <div className="p-3 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded">
               <div className="text-[var(--cb-ink-soft)] flex items-center gap-1.5 mb-1">
                 <Calendar className="w-3.5 h-3.5" />
                 DATES
               </div>
-              <div className="font-bold">{festival.dates}</div>
+              <div className="font-bold">{view.month ? view.dates : view.dates?.trim() || "Dates TBA"}</div>
             </div>
-
             <div className="p-3 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded">
               <div className="text-[var(--cb-ink-soft)] flex items-center gap-1.5 mb-1">
                 <MapPin className="w-3.5 h-3.5" />
-                CITY / LOCATION
+                CITY
               </div>
-              <div className="font-bold truncate">{festival.city}</div>
+              <div className="font-bold truncate">{view.city}</div>
             </div>
-
             <div className="p-3 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded">
               <div className="text-[var(--cb-ink-soft)] flex items-center gap-1.5 mb-1">
                 <Globe2 className="w-3.5 h-3.5" />
                 LANGUAGE
               </div>
-              <div className="font-bold">{festival.language}</div>
+              <div className="font-bold">{view.language}</div>
             </div>
-
             <div className="p-3 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded">
               <div className="text-[var(--cb-ink-soft)] flex items-center gap-1.5 mb-1">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                COORDINATES
+                <Tag className="w-3.5 h-3.5" />
+                FORMAT
               </div>
-              <div className="font-bold font-mono">
-                {festival.lat.toFixed(2)}°, {festival.lng.toFixed(2)}°
-              </div>
+              <div className="font-bold">{view.format || filledText(details?.format) || "—"}</div>
             </div>
           </div>
 
-          {/* Genres Chips */}
-          <div className="mb-6">
-            <div className="text-xs font-mono text-[var(--cb-ink-soft)] flex items-center gap-1.5 mb-2 uppercase tracking-wider">
-              <Tag className="w-3.5 h-3.5" />
-              Focus Genres
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {festival.genres.map((g) => (
-                <span
-                  key={g}
-                  className="px-2.5 py-1 text-xs border border-[var(--cb-line)] bg-[var(--cb-panel)] rounded-full uppercase tracking-wider font-semibold"
-                >
-                  {g}
+          {view.genres.length > 0 ? (
+            <div className="mb-6 flex flex-wrap gap-2">
+              {view.genres.map((genre) => (
+                <span key={genre} className="px-2.5 py-1 text-xs border border-[var(--cb-line)] bg-[var(--cb-panel)] rounded-full uppercase tracking-wider font-semibold">
+                  {genre}
                 </span>
               ))}
             </div>
-          </div>
+          ) : null}
 
-          {/* Intel / Description */}
-          <div className="mb-6">
-            <h3 className="text-xs font-mono uppercase tracking-widest text-[var(--cb-crimson)] font-bold mb-2">
-              Author Submission & Floor Intel
-            </h3>
-            <div className="p-4 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded text-sm leading-relaxed text-[var(--cb-ink)]">
-              {festival.description}
+          {blurb ? (
+            <div className="mb-6">
+              <h3 className="text-xs font-mono uppercase tracking-widest text-[var(--cb-crimson)] font-bold mb-2">Notes</h3>
+              <div className="p-4 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded text-sm leading-relaxed">{blurb}</div>
             </div>
-          </div>
+          ) : null}
 
-          {/* Daily Premiere Connection */}
-          {premiereTieIn && (
+          {details ? (
+            <dl className="mb-6 space-y-3">
+              {DETAIL_FIELDS.map((field) => {
+                if (field.key === "author_participation" && !view.description.trim() && blurb === filledText(details.author_participation)) {
+                  return null;
+                }
+                if (field.key === "format" && (view.format || "").toLowerCase() === (filledText(details.format) ?? "").toLowerCase()) {
+                  return null;
+                }
+                const text = filledText(details[field.key]);
+                if (!text) return null;
+                return (
+                  <div key={field.key}>
+                    <dt className="text-[10px] font-mono uppercase tracking-wider text-[var(--cb-ink-soft)]">{field.label}</dt>
+                    <dd className="text-sm">{text}</dd>
+                  </div>
+                );
+              })}
+            </dl>
+          ) : null}
+
+          {socials.length > 0 ? (
+            <ul className="mb-6 flex flex-wrap gap-2 text-xs font-mono">
+              {socials.map(([name, url]) => (
+                <li key={name}>
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="underline text-[var(--cb-crimson)]">
+                    {name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          {filledText(details?.contact_url) && /^https?:\/\//i.test(String(details?.contact_url)) ? (
+            <p className="mb-4 text-xs font-mono">
+              <a href={String(details?.contact_url)} target="_blank" rel="noopener noreferrer" className="underline text-[var(--cb-crimson)]">
+                Contact link
+              </a>
+            </p>
+          ) : null}
+
+          {details?.last_verified || sources.length > 0 ? (
+            <div className="mb-6 p-3 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded text-xs">
+              {details?.last_verified ? (
+                <p className="font-mono font-bold mb-2">Last verified {details.last_verified}</p>
+              ) : null}
+              {sources.length > 0 ? (
+                <ul className="space-y-1">
+                  {sources.map((source) => (
+                    <li key={source}>
+                      <a href={source} target="_blank" rel="noopener noreferrer" className="underline break-all text-[var(--cb-crimson)]">
+                        {source}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          ) : null}
+
+          {premiereTieIn ? (
             <div className="mb-6 p-3 border-2 border-dashed border-[var(--cb-gold)] bg-[var(--cb-caption)] rounded-lg">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider mb-1 text-[var(--cb-gold)]">
                 <Film className="w-4 h-4" />
-                Daily Premiere Synergy
+                Daily Premiere
               </div>
               <p className="text-xs text-[var(--cb-ink-soft)]">
-                This festival's spotlight directly pairs with <strong>{premiereTieIn.night}</strong> on the house streaming stage.
+                Genre lines up with <strong>{premiereTieIn.night}</strong> on the house stage.
               </p>
-              <Link
-                href="/premiere"
-                className="inline-block mt-2 text-xs font-bold underline text-[var(--cb-crimson)] hover:opacity-80"
-              >
-                View Daily Premiere Schedule →
+              <Link href="/premiere" className="inline-block mt-2 text-xs font-bold underline text-[var(--cb-crimson)]">
+                View Daily Premiere →
               </Link>
             </div>
-          )}
+          ) : null}
         </div>
 
-        {/* Footer Actions */}
         <div className="pt-4 border-t-2 border-[var(--cb-line)] flex items-center gap-3">
-          {festival.url.startsWith("http") ? (
+          {view.url.startsWith("http") ? (
             <a
-              href={festival.url}
+              href={view.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-[var(--cb-crimson)] text-[var(--cb-bone)] font-bold rounded border-2 border-[var(--cb-line)] shadow-[3px_3px_0_var(--cb-gutter)] hover:translate-y-[-1px] transition-transform text-sm uppercase tracking-wider"
+              className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-[var(--cb-crimson)] text-[var(--cb-bone)] font-bold rounded border-2 border-[var(--cb-line)] shadow-[3px_3px_0_var(--cb-gutter)] text-sm uppercase tracking-wider"
             >
-              <span>Visit Official Site</span>
+              <span>Visit official site</span>
               <ExternalLink className="w-4 h-4" />
             </a>
           ) : (
-            <div className="flex-1 py-2 text-xs text-center text-[var(--cb-ink-soft)] italic">
-              {festival.url}
-            </div>
+            <div className="flex-1 py-2 text-xs text-center text-[var(--cb-ink-soft)] italic">{view.url}</div>
           )}
           <button
             onClick={onClose}
-            className="py-3 px-4 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] text-sm font-bold uppercase tracking-wider rounded hover:bg-stone-200 transition-colors"
+            className="py-3 px-4 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] text-sm font-bold uppercase tracking-wider rounded"
           >
             Close
           </button>

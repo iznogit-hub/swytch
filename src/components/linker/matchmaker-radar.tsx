@@ -3,6 +3,7 @@
 import React from "react";
 import { Sparkles, Zap, ArrowRight, ShieldCheck, HeartHandshake } from "lucide-react";
 import type { AIMatchRecommendation } from "@/lib/linker/load";
+import { SampleBadge } from "@/components/ui/sample-badge";
 
 interface MatchmakerRadarProps {
   matches: AIMatchRecommendation[];
@@ -43,8 +44,9 @@ export function MatchmakerRadar({ matches, onCollaborate }: MatchmakerRadarProps
             {/* Score Ring */}
             <div className="flex items-center gap-2 self-start sm:self-center px-3 py-1.5 rounded-xl border-2 border-emerald-600 bg-emerald-950/10 text-emerald-600">
               <Zap className="w-4 h-4 fill-emerald-600" />
+              <SampleBadge />
               <span className="font-mono font-black text-sm">
-                {match.compatibilityScore}% SYNERGY
+                {match.compatibilityScore}% sample score
               </span>
             </div>
           </div>

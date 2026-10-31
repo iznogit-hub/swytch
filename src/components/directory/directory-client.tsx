@@ -1,11 +1,14 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { Search, Users, Mail, Sparkles, Filter, X, ShieldCheck, ArrowRight } from "lucide-react";
 import { AuthorCard } from "./author-card";
 import { SwapModal } from "./swap-modal";
 import { DIRECTORY_GENRES, type DirectoryAuthor, type DirectoryGenre } from "@/lib/directory/load";
+import { SampleBadge } from "@/components/ui/sample-badge";
+import { keepOneHouse, namesAjGhost, penHouse, preferredHouse, type HouseTag } from "@/lib/pen-names";
+import { usePenSeparation } from "@/components/shell/pen-separation";
 
 interface DirectoryClientProps {
   initialAuthors: DirectoryAuthor[];
@@ -17,9 +20,10 @@ export function DirectoryClient({ initialAuthors, locale = "en" }: DirectoryClie
   const [selectedGenre, setSelectedGenre] = useState<DirectoryGenre>("All");
   const [selectedSwapStatus, setSelectedSwapStatus] = useState<string>("all");
   const [activeAuthorForSwap, setActiveAuthorForSwap] = useState<DirectoryAuthor | null>(null);
+  const { setAjGhostOnPage } = usePenSeparation();
 
   const filteredAuthors = useMemo(() => {
-    return initialAuthors.filter((author) => {
+    const matched = initialAuthors.filter((author) => {
       // Genre filter
       if (selectedGenre !== "All") {
         const matchesGenre =
@@ -52,7 +56,13 @@ export function DirectoryClient({ initialAuthors, locale = "en" }: DirectoryClie
 
       return true;
     });
+    return keepOneHouse(matched, (author): HouseTag => penHouse(author.penName), preferredHouse(searchQuery));
   }, [initialAuthors, selectedGenre, selectedSwapStatus, searchQuery]);
+
+  useEffect(() => {
+    setAjGhostOnPage(filteredAuthors.some((author) => namesAjGhost(author.penName)));
+    return () => setAjGhostOnPage(false);
+  }, [filteredAuthors, setAjGhostOnPage]);
 
   return (
     <div className="cb-issue" style={{ maxWidth: 1200 }}>
@@ -63,6 +73,7 @@ export function DirectoryClient({ initialAuthors, locale = "en" }: DirectoryClie
           <span className="text-[10px] font-mono font-bold px-2 py-0.5 bg-[var(--cb-crimson)] text-[var(--cb-bone)] rounded">
             CROSS-PROMO & NEWSLETTER SWAPS
           </span>
+          <SampleBadge />
         </div>
         <h1
           className="cb-issue-title text-4xl sm:text-5xl font-black mb-3"
@@ -71,8 +82,7 @@ export function DirectoryClient({ initialAuthors, locale = "en" }: DirectoryClie
           Author Directory
         </h1>
         <p className="cb-lede text-base sm:text-lg max-w-3xl leading-relaxed text-[var(--cb-ink-soft)]">
-          Authors find authors. Connect with fellow independent novelists for newsletter swaps,
-          cross-promotions, and advance ARC launches. Filtered by genre with direct, verified inboxes.
+          Authors find authors. This directory is sample data. Inbox addresses and list sizes are examples, not confirmed contacts.
         </p>
 
         {/* Operating Rules Notice */}

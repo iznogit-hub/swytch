@@ -10,6 +10,12 @@ import { StoreNav } from "./nav";
 import { ComicThemeToggle } from "@/components/comic/theme-toggle";
 import { SystemContextMenu } from "@/components/ui/system-context-menu";
 import { festivalsEnabled, bookBankEnabled, directoryEnabled, linkerEnabled } from "@/lib/flags";
+import { PlayerProvider } from "@/components/player/player-provider";
+import { NowPlayingBar } from "@/components/player/now-playing-bar";
+import { AppSidebar, type ShellLink } from "@/components/shell/app-sidebar";
+import { ListeningMode } from "@/components/shell/listening-mode";
+import { MobileTabBar } from "@/components/shell/mobile-tab-bar";
+import { FooterNav, HouseByline, PenSeparationProvider } from "@/components/shell/pen-separation";
 
 export { Frame, Rule };
 
@@ -22,23 +28,43 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
   const navItems = [
     { href: "/", label: "7 Sagas Comic" },
     { href: "/premiere", label: "Daily Premiere" },
-    ...(showFestivals ? [{ href: "/festivals", label: "Festivals" }] : []),
+    { href: "/search", label: "Search" },
+    ...(showFestivals ? [{ href: "/festivals", label: "Live · Events" }] : []),
     ...(showDirectory ? [{ href: "/directory", label: "Directory" }] : []),
     ...(showLinker ? [{ href: "/linker", label: "Linker AI" }] : []),
     { href: "/catalog", label: "Bookstore" },
-    { href: "/library", label: showBookBank ? "Book Bank" : "Library" },
+    { href: "/library", label: showBookBank ? "Your Library" : "Library" },
     { href: "/read/netherfiend", label: "Read Netherfiend Free" },
   ];
 
   const links = navItems.map((link) => {
     if (link.href === "/library" && showBookBank) {
-      return { href: link.href, label: navLabel(locale, link.href, "Book Bank") };
+      return { href: link.href, label: t(locale, "nav.yourLibrary") };
+    }
+    if (link.href === "/search") {
+      return { href: link.href, label: t(locale, "nav.search") };
     }
     return { href: link.href, label: navLabel(locale, link.href, link.label) };
   });
+
+  const shellLinks: ShellLink[] = [
+    { href: "/", label: navLabel(locale, "/", "Home"), group: "primary" },
+    { href: "/search", label: t(locale, "nav.search"), group: "primary" },
+    { href: "/library", label: showBookBank ? t(locale, "nav.yourLibrary") : navLabel(locale, "/library", "Library"), group: "primary" },
+    ...(showFestivals ? [{ href: "/festivals", label: navLabel(locale, "/festivals", "Live · Events"), group: "secondary" as const }] : []),
+    ...(showDirectory ? [{ href: "/directory", label: navLabel(locale, "/directory", "Authors"), group: "secondary" as const }] : []),
+    ...(showLinker ? [{ href: "/linker", label: navLabel(locale, "/linker", "Linker"), group: "secondary" as const }] : []),
+    { href: "/catalog", label: navLabel(locale, "/catalog", "Bookstore"), group: "tertiary" },
+    { href: "/premiere", label: navLabel(locale, "/premiere", "Premiere"), group: "tertiary" },
+    { href: "/read/netherfiend", label: "Read Netherfiend Free", group: "tertiary" },
+  ];
+
   return (
     <CartProvider>
+    <PenSeparationProvider>
+    <PlayerProvider>
     <div className="ls">
+      <ListeningMode />
       <SystemContextMenu />
       <a className="ls-skip" href="#content">
         Skip to content
@@ -66,9 +92,12 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
           </details>
         </div>
       </header>
-      <main id="content" className="ls-main">
-        {children}
-      </main>
+      <div className="ls-stage-row">
+        <AppSidebar links={shellLinks} houseName={HOUSE_NAME} />
+        <main id="content" className="ls-main">
+          {children}
+        </main>
+      </div>
       <footer className="ls-foot">
         <div className="ls-wrap">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 20, marginBottom: 24 }}>
@@ -79,10 +108,7 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
                   LOYALTIES COMICS GROUP · AUTHOR SOVEREIGNTY
                 </strong>
               </div>
-              <p style={{ fontWeight: 700 }}>
-                {HOUSE_NAME} is {HOUSE_LINE}. President Izno writes {BRAND_NAME}. Reviews are never bought.
-                Lists are never rented. The house keeps the letters, the library, and the launch desk.
-              </p>
+              <HouseByline houseName={HOUSE_NAME} houseLine={HOUSE_LINE} brandName={BRAND_NAME} />
             </div>
 
             <div className="dc-code-seal">
@@ -93,11 +119,7 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
           </div>
 
           <nav aria-label="House footer" style={{ borderTop: "2px solid #090d16", paddingTop: 18 }}>
-            {links.map((link) => (
-              <Link key={link.href} href={link.href}>
-                {link.label}
-              </Link>
-            ))}
+            <FooterNav links={links} />
             <Link href={`${BOOK_HREF}/authors/apply`}>Book a strategy call</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
@@ -111,7 +133,11 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
           </address>
         </div>
       </footer>
+      <NowPlayingBar />
+      <MobileTabBar links={shellLinks} />
     </div>
+    </PlayerProvider>
+    </PenSeparationProvider>
     </CartProvider>
   );
 }
