@@ -23,14 +23,15 @@ export default function ServicesPage() {
           ))}
         </div>
         <h2>The offices</h2>
-        <div className="cb-note-stack">
-          {GUARDIANS.map((guardian) => (
-            <p key={guardian.key} className="cb-caption">
-              <strong>
-                {guardian.name}, {guardian.office}.
-              </strong>{" "}
-              {guardian.duty}
-            </p>
+        <div className="st-grid">
+          {GUARDIANS.map((guardian, index) => (
+            <article key={guardian.key} className="st-card">
+              <img className="st-hero" src={`/stories/gallery/panel_${String(index * 8 + 1).padStart(2, "0")}.jpg`} alt="" />
+              <h3>
+                {guardian.name}, {guardian.office}
+              </h3>
+              <p className="st-note">{guardian.duty}</p>
+            </article>
           ))}
         </div>
         <div className="cb-actions">

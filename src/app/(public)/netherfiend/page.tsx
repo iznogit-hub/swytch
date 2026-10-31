@@ -32,6 +32,7 @@ export default function NetherfiendBookPage() {
       </nav>
       <header>
         <p className="st-kicker">Free book · {FLAGSHIP.author}</p>
+        <img className="st-hero" src="/stories/gallery/panel_49.jpg" alt="" />
         <h1>{FLAGSHIP.title}</h1>
         <p className="st-lede">{FLAGSHIP.subtitle}</p>
         <p>{FLAGSHIP.logline}</p>

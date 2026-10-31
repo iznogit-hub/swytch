@@ -318,7 +318,7 @@ export function HouseReader({
       </div>
 
       {error ? <p className="ls-hr-note">{error}</p> : null}
-      {loading ? <p className="ls-hr-note">Turning the chapter…</p> : null}
+      {loading ? <p className="ls-hr-note st-loading">Turning the chapter…</p> : null}
 
       <article
         ref={scrollRef}

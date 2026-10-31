@@ -120,12 +120,14 @@ export async function HomeStage() {
       <div className="st-rail">
         {SAGAS.map((saga) => (
           <Link key={saga.id} href={`/sagas/${saga.id}`} className="st-series">
+            <img className="st-series-img" src={`/stories/gallery/${saga.panels[0]?.filename ?? "panel_01.jpg"}`} alt="" />
             <span>{saga.number}</span>
             <strong>{saga.title}</strong>
             <em>{saga.subtitle}</em>
           </Link>
         ))}
         <Link href="/netherfiend" className="st-series">
+          <img className="st-series-img" src="/stories/gallery/panel_56.jpg" alt="" />
           <span>Free book</span>
           <strong>{FLAGSHIP.title}</strong>
           <em>
