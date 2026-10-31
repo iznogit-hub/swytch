@@ -234,7 +234,7 @@ export function HouseReader({
     }
   }
 
-  function toggleAudio() {
+  const toggleAudio = useCallback(() => {
     const audio = audioRef.current;
     if (!audio || tracks.length === 0) return;
     if (playing) {
@@ -248,8 +248,11 @@ export function HouseReader({
       setPlaying(true);
       reportListen(true, "Now listening · LibriVox");
     }).catch(() => setPlaying(false));
-  }
-  toggleAudioRef.current = toggleAudio;
+  }, [playing, reportListen, trackIndex, tracks]);
+
+  useEffect(() => {
+    toggleAudioRef.current = toggleAudio;
+  }, [toggleAudio]);
 
   function chooseTrack(next: number) {
     const index = Math.min(tracks.length - 1, Math.max(0, next));
