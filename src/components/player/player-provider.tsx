@@ -343,7 +343,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     toggleMute,
     setSleepTimer,
     registerReader,
-  }), [duration, mode, muted, note, play, playing, position, registerReader, seek, setMode, setSleepTimer, setSpeed, setVolume, sleepTimer, speed, toggle, track, volume]);
+  }), [duration, mode, muted, note, play, playing, position, registerReader, seek, setMode, setSleepTimer, setSpeed, setVolume, sleepTimer, speed, toggle, toggleMute, track, volume]);
 
   return (
     <PlayerContext.Provider value={value}>
