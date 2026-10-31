@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Checkout", description: "Pay for a s
 export default async function CheckoutPage() {
   if (!checkoutOpen() || !authOpen()) {
     return (
-      <section className="ls-wrap ls-section">
+      <section className="st-page ls-section">
         <header>
           <p className="ls-kicker">Checkout</p>
           <h1>Checkout coming soon.</h1>

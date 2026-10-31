@@ -74,7 +74,7 @@ export function CheckoutForm({ email }: { email: string }) {
         description: "Netherfiend",
         order_id: payload.razorpayOrderId,
         prefill: { email },
-        theme: { color: "#8e1b2c" },
+        theme: { color: "#22d3ee" },
         handler: async (result: { razorpay_order_id?: string; razorpay_payment_id?: string; razorpay_signature?: string }) => {
           const confirmed = await fetch("/api/shop/razorpay/confirm", {
             method: "POST",
@@ -105,7 +105,7 @@ export function CheckoutForm({ email }: { email: string }) {
   }
 
   return (
-    <section className="ls-wrap ls-section">
+    <section className="st-page ls-section">
       <header>
         <p className="ls-kicker">Checkout</p>
         <h1>Settle the account.</h1>
@@ -140,7 +140,7 @@ export function CheckoutForm({ email }: { email: string }) {
                 {error}
               </p>
             ) : null}
-            <button className="ls-btn" type="submit" disabled={pending || !quote.ok}>
+            <button className={pending ? "ls-btn st-loading" : "ls-btn"} type="submit" disabled={pending || !quote.ok}>
               {pending ? "Opening payment…" : "Pay now"}
             </button>
           </form>

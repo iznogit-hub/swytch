@@ -329,6 +329,33 @@ body {
   display: none;
 }
 
+.st-account {
+  position: relative;
+}
+
+.st-account-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 40;
+  min-width: 180px;
+  padding: 8px;
+  border-radius: 16px;
+  border: 1px solid var(--st-line);
+  background: var(--st-surface-solid);
+  box-shadow: var(--st-shadow);
+}
+
+.st-account-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--st-text);
+}
+
 .st-side a,
 .st-tabs a,
 .st-tabs button {

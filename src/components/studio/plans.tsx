@@ -100,6 +100,9 @@ export async function Plans() {
         <Link className="st-btn st-btn-ghost" href="/letters">
           Letters
         </Link>
+        <Link className="st-btn" href="/checkout">
+          Checkout
+        </Link>
         <Link className="st-btn st-btn-ghost" href="/services">
           Services
         </Link>

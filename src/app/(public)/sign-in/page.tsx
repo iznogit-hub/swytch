@@ -1,27 +1,41 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Frame } from "@/components/storefront/shell";
+import { signInWithEmail } from "@/lib/shop/sign-in-actions";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { 
-  title: "Open Access", 
-  description: "Sign-in bypassed: full open access to loyalties.space." 
+  title: "Sign in", 
+  description: "Email a sign-in link. The shelves stay open without an account." 
 };
 
-export default function SignInPage() {
+export default async function SignInPage({ searchParams }: { searchParams: Promise<{ error?: string; callbackUrl?: string }> }) {
+  const params = await searchParams;
+  const callback = params.callbackUrl || "/account";
   return (
-    <section className="ls-wrap ls-section">
+    <section className="st-page ls-section">
       <header>
-        <p className="ls-kicker">Open Access</p>
-        <h1>Direct Access Enabled</h1>
-        <p className="ls-lede">
-          Sign-in is currently bypassed. The library, series, festivals, and reading room are open without an account.
+        <p className="st-kicker">Account</p>
+        <h1>Sign in</h1>
+        <p className="st-lede">
+          The library stays open without an account. A sign-in link uses the mail desk already configured for this house.
         </p>
       </header>
       <Frame>
+        {params.error === "mail" ? <p className="ls-alert">The sign-in link could not be sent. Check the address and try again.</p> : null}
+        <form action={signInWithEmail} className="ls-form">
+          <input type="hidden" name="callbackUrl" value={callback} />
+          <label>
+            Email
+            <input name="email" type="email" autoComplete="email" required maxLength={200} />
+          </label>
+          <button className="ls-btn" type="submit">
+            Email a sign-in link
+          </button>
+        </form>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          <p style={{ fontWeight: 600, margin: 0 }}>Open a room:</p>
+          <p style={{ fontWeight: 600, margin: 0 }}>Or continue without an account:</p>
           <div className="ls-actions" style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8 }}>
             <Link className="ls-btn" href="/">
               Home
