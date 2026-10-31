@@ -11,7 +11,7 @@ function paint(theme: "light" | "dark") {
   root.setAttribute("data-comic-theme", theme);
   root.style.colorScheme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#070b14" : "#f4f7fb");
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#0a0a0b" : "#f4f7fb");
 }
 
 export function ComicThemeToggle({ className }: { className?: string }) {

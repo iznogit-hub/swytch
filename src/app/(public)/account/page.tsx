@@ -16,7 +16,7 @@ export default async function AccountPage() {
 
   if (!email) {
     return (
-      <section className="ls-wrap ls-section">
+      <section className="st-page ls-section">
         <header>
           <p className="ls-kicker">Reader Desk</p>
           <h1>Guest Account &amp; Reading Room</h1>
@@ -60,7 +60,7 @@ export default async function AccountPage() {
   );
 
   return (
-    <section className="ls-wrap ls-section">
+    <section className="st-page ls-section">
       <header>
         <p className="ls-kicker">Account</p>
         <h1>Your orders.</h1>

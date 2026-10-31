@@ -32,6 +32,7 @@ export default function NetherfiendBookPage() {
       </nav>
       <header>
         <p className="st-kicker">Free book · {FLAGSHIP.author}</p>
+        <img className="st-hero" src="/stories/gallery/panel_49.jpg" alt="" />
         <h1>{FLAGSHIP.title}</h1>
         <p className="st-lede">{FLAGSHIP.subtitle}</p>
         <p>{FLAGSHIP.logline}</p>
@@ -39,6 +40,26 @@ export default function NetherfiendBookPage() {
         <p className="st-note">The EPUB and the PDF are free. No email is required.</p>
       </header>
       <BookDownloads />
+      <form id="opt-in" className="st-card ls-form" action="/api/nazarick/book-opt-in" method="post">
+        <p className="st-kicker">Ask for letters</p>
+        <h2>Leave a name for the free book.</h2>
+        <label className="ls-hp">
+          Company
+          <input name="company" type="text" tabIndex={-1} autoComplete="off" />
+        </label>
+        <label>
+          Name
+          <input name="name" type="text" required maxLength={120} autoComplete="name" />
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" required maxLength={200} autoComplete="email" />
+        </label>
+        <input type="hidden" name="src" value="netherfiend" />
+        <button className="ls-btn" type="submit">
+          Send
+        </button>
+      </form>
       <div className="st-grid">
         {FLAGSHIP.blurb.map((paragraph) => (
           <p key={paragraph.slice(0, 24)} className="st-card">

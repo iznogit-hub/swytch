@@ -14,6 +14,7 @@ export function SeriesIndex() {
       <div className="st-grid">
         {SAGAS.map((saga) => (
           <Link key={saga.id} href={`/sagas/${saga.id}`} className="st-card" style={{ textDecoration: "none", color: "inherit" }}>
+            <img className="st-hero" src={`/stories/gallery/${saga.panels[0]?.filename ?? "panel_01.jpg"}`} alt="" />
             <p className="st-kicker">{saga.number}</p>
             <h2>{saga.title}</h2>
             <p className="st-note">{saga.subtitle}</p>
@@ -53,6 +54,7 @@ export function SeriesChapter({ slug }: { slug: string }) {
       <ol className="st-grid">
         {saga.panels.map((panel) => (
           <li key={panel.panelNumber} className="st-card">
+            <img className="st-hero" src={`/stories/gallery/${panel.filename}`} alt="" />
             <p className="st-kicker">Chapter {panel.panelNumber}</p>
             <h2>{panel.title}</h2>
             <p>{houseVoice(panel.prose)}</p>

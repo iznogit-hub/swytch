@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ApplyForm } from "@/components/nazarick/apply-form";
+import { FoundingAuthorForm } from "@/components/nazarick/founding-form";
 import { Frame } from "@/components/storefront/shell";
 import { StrategyCallForm } from "@/components/storefront/strategy-call";
 
@@ -9,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ApplyPage() {
   return (
-    <section className="ls-wrap ls-section">
+    <section className="st-page ls-section">
       <header>
         <p className="ls-kicker">Authors</p>
         <h1>Book a strategy call.</h1>
@@ -20,6 +22,12 @@ export default function ApplyPage() {
       </header>
       <Frame>
         <StrategyCallForm />
+      </Frame>
+      <Frame>
+        <FoundingAuthorForm offer="" src="apply" leadRef="" utm={{}} />
+      </Frame>
+      <Frame>
+        <ApplyForm />
       </Frame>
     </section>
   );
