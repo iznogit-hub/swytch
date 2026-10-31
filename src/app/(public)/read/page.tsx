@@ -24,11 +24,6 @@ export default function ReadIndexPage() {
           <p>Coming soon. Every card is a door.</p>
           <Link className="ls-btn" href="/read/netherfiend">Open</Link>
         </Frame>
-        <Frame>
-          <h2>AJ Ghost</h2>
-          <p>Coming soon. A blurb has not been filed.</p>
-          <Link className="ls-btn ls-btn-ghost" href="/read/aj-ghost">Open</Link>
-        </Frame>
         {STARTER_PUBLIC_DOMAIN.map((book) => (
           <Frame key={book.id}>
             <p className="ls-office">Public domain</p>

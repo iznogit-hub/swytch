@@ -19,6 +19,9 @@ describe("bookstore quote", () => {
     expect(quoteCart([{ slug: "not-a-book", quantity: 1 }], "USD").ok).toBe(false);
     expect(quoteCart([{ slug: "salt-vow", quantity: 10 }], "USD").ok).toBe(false);
     expect(quoteCart([], "INR").ok).toBe(false);
+    const sample = quoteCart([{ slug: "bundle-triple-wire", quantity: 1 }], "USD");
+    expect(sample.ok).toBe(false);
+    if (!sample.ok) expect(sample.error).toMatch(/Sample boxset/);
   });
 });
 

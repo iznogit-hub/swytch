@@ -26,7 +26,7 @@ export default function PrivacyPage() {
       </p>
       <h2>Other lists</h2>
       <p>
-        When a list desk is connected, a signup is sent as unconfirmed. The Halloween letter, a free-book claim, and the AJ Ghost newsletter are separate lists. An unticked box is not an opt-in.
+        When a list desk is connected, a signup is sent as unconfirmed. Each house list is separate. An unticked box is not an opt-in.
       </p>
       <h2>Accounts and orders</h2>
       <p>

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Store, Users, Tag, ArrowLeft, ShieldCheck, Sparkles, BookOpen } from "lucide-react";
+import { Users, ArrowLeft, BookOpen, ShieldCheck } from "lucide-react";
+import { SampleBadge } from "@/components/ui/sample-badge";
+import { PenPageMarker } from "@/components/shell/pen-page-marker";
+import { namesAjGhost, penHouse } from "@/lib/pen-names";
 import { getSyndicateBySlug } from "@/lib/linker/load";
 import { linkerEnabled } from "@/lib/flags";
 import { absoluteUrl } from "@/lib/nazarick/site";
@@ -41,8 +44,12 @@ export default async function SyndicateStorePage({
     notFound();
   }
 
+  const roster = syndicate.authors.map((author) => author.penName).join(" ");
+  const showAj = namesAjGhost(roster) && penHouse(roster) !== "izno" && !/\bizno\b/i.test(roster);
+
   return (
     <div className="cb-issue" style={{ maxWidth: 1100 }}>
+      <PenPageMarker ajGhost={showAj} />
       {/* Return to Linker */}
       <nav className="mb-6">
         <Link
@@ -57,6 +64,7 @@ export default async function SyndicateStorePage({
       <header className="p-8 sm:p-10 rounded-3xl border-4 border-[var(--cb-line)] bg-gradient-to-br from-stone-900 via-stone-950 to-black text-white shadow-[8px_8px_0_var(--cb-gutter)] mb-10 relative overflow-hidden">
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-3 flex-wrap">
+            <SampleBadge />
             <span
               className="px-3 py-1 text-xs font-mono font-bold uppercase tracking-wider rounded-md border text-white"
               style={{
@@ -197,14 +205,9 @@ export default async function SyndicateStorePage({
                     </strong>
                   </div>
 
-                  <button
-                    onClick={() => {
-                      alert(`🛒 "${bundle.title}" added to your cart at 50% discount! Proceeds route directly to ${syndicate.authors.map(a => a.penName).join(", ")}.`);
-                    }}
-                    className="w-full py-3 px-4 bg-[var(--cb-crimson)] text-white font-mono font-bold text-xs uppercase tracking-wider rounded-xl border-2 border-[var(--cb-line)] shadow-[3px_3px_0_var(--cb-gutter)] hover:translate-y-[-1px] transition-transform"
-                  >
-                    Claim Co-Op Bundle
-                  </button>
+                  <p className="w-full py-3 px-4 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] text-xs font-mono font-bold uppercase tracking-wider text-center">
+                    Sample boxset. Checkout is closed.
+                  </p>
                 </div>
               </div>
 
@@ -233,9 +236,7 @@ export default async function SyndicateStorePage({
       {/* Autonomous Payout Notice */}
       <footer className="p-4 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-paper)] text-center text-xs font-mono text-[var(--cb-ink-soft)] flex items-center justify-center gap-2">
         <ShieldCheck className="w-4 h-4 text-emerald-600" />
-        <span>
-          98% of store proceeds are split autonomously between member authors. Zero platform intermediary fees.
-        </span>
+        <span>Sample store. Subscriber counts and prices are examples. Checkout does not take payment.</span>
       </footer>
     </div>
   );

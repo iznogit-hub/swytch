@@ -328,7 +328,7 @@ export const WEEKLY_RHYTHM: DailyFestivalSchedule[] = [
     accentColor: "#f43f5e", // Rose pink
     badgeColor: "#ffe4e6",
     soundEffect: "*HEARTBEAT_DRUM!*",
-    crossPollinationNote: "Strictly segregated from AJ Ghost's no-romance list! Romance gets its own explosive, dedicated night.",
+    crossPollinationNote: "Romance keeps its own night on the premiere stage.",
     guest: {
       name: "Camilla Laurent",
       penName: "Camilla Laurent",

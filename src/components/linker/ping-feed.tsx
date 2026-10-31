@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Bell, Flame, Calendar, BookOpen, Users, Sparkles, ArrowRight } from "lucide-react";
 import type { SyndicatePing } from "@/lib/linker/load";
+import { SampleBadge } from "@/components/ui/sample-badge";
 
 interface PingFeedProps {
   pings: SyndicatePing[];
@@ -38,6 +39,7 @@ export function PingFeed({ pings, onActionClick }: PingFeedProps) {
 
               <div>
                 <div className="flex items-center gap-2 mb-1 flex-wrap">
+                  <SampleBadge />
                   <span
                     className="px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider rounded border"
                     style={{

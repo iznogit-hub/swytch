@@ -95,15 +95,6 @@ export default async function LibraryPage({
             }}
             href="/netherfiend"
           />
-          <GalleryPlate
-            plate={{
-              file: "panel_26.jpg",
-              title: "AJ Ghost",
-              stamp: "SOON",
-              kicker: "House title",
-              caption: "A blurb has not been filed. The plate stays until the book is real.",
-            }}
-          />
         </div>
 
         <h2>{t(locale, "library.public")}</h2>

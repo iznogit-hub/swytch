@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Users, Sparkles, Tag, ArrowRight, Store, Shield } from "lucide-react";
 import type { SyndicateStore } from "@/lib/linker/load";
+import { SampleBadge } from "@/components/ui/sample-badge";
 
 interface SyndicateStoreCardProps {
   syndicate: SyndicateStore;
@@ -20,6 +21,7 @@ export function SyndicateStoreCard({ syndicate }: SyndicateStoreCardProps) {
           <span className="px-2.5 py-0.5 text-xs font-mono font-bold uppercase tracking-wider rounded border border-[var(--cb-crimson)] bg-[var(--cb-paper)] text-[var(--cb-crimson)]">
             {syndicate.genre}
           </span>
+          <SampleBadge />
           <span className="flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono font-bold rounded border border-[var(--cb-gold)] bg-[var(--cb-caption)] text-[var(--cb-ink)]">
             <Users className="w-3.5 h-3.5 text-[var(--cb-gold)]" />
             {syndicate.combinedSubscribers}

@@ -128,14 +128,7 @@ export const LIBRARY_PLATES: HousePlate[] = [
     title: "Netherfiend",
     stamp: "FREE",
     kicker: "House title",
-    caption: "Izno's novella. The EPUB and the PDF are free. No address is required.",
-  },
-  {
-    file: plateFile(32),
-    title: "AJ Ghost",
-    stamp: "SOON",
-    kicker: "House title",
-    caption: "A blurb has not been filed. This plate stays on the wall until the book is real.",
+    caption: "The EPUB and the PDF are free. No address is required.",
   },
 ];
 

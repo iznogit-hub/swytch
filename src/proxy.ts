@@ -41,6 +41,12 @@ const PUBLIC_PAGES = [
   /^\/data-deletion(?:\/|$)/,
   /^\/monitoring(?:\/|$)/,
   /^\/premiere(?:\/|$)/,
+  /^\/search(?:\/|$)/,
+  /^\/festivals(?:\/|$)/,
+  /^\/directory(?:\/|$)/,
+  /^\/authors(?:\/|$)/,
+  /^\/linker(?:\/|$)/,
+  /^\/book-bank(?:\/|$)/,
 ];
 
 const PUBLIC_API = [
@@ -49,6 +55,7 @@ const PUBLIC_API = [
   /^\/api\/shop\/razorpay\/(?:webhook|confirm)$/,
   /^\/api\/data-deletion(?:\/|$)/,
   /^\/api\/library\/(?:progress|narrate)$/,
+  /^\/api\/festivals(?:\/|$)/,
   /^\/api\/nazarick\/subscribe$/,
   /^\/api\/nazarick\/contact$/,
   /^\/api\/nazarick\/book-opt-in$/,

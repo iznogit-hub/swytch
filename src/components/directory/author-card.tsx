@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Mail, MapPin, Users, BookOpen, ExternalLink, ArrowRight } from "lucide-react";
 import type { DirectoryAuthor } from "@/lib/directory/load";
+import { SampleBadge } from "@/components/ui/sample-badge";
 
 interface AuthorCardProps {
   author: DirectoryAuthor;
@@ -39,6 +40,7 @@ export function AuthorCard({ author, onConnect }: AuthorCardProps) {
           <span className="px-2.5 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider rounded border border-[var(--cb-crimson)] bg-[var(--cb-paper)] text-[var(--cb-crimson)]">
             {author.primaryGenre}
           </span>
+          <SampleBadge />
           <span
             className="px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider rounded border"
             style={{

@@ -22,6 +22,7 @@ const NAV_KEYS: Record<string, MessageKey> = {
   "/library": "nav.library",
   "/letters": "nav.letters",
   "/festivals": "nav.festivals",
+  "/search": "nav.search",
   "/directory": "nav.directory",
   "/linker": "nav.linker",
 };

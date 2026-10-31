@@ -1350,3 +1350,259 @@ html[data-comic-theme="dark"] .dc-house-desk p {
 .dc-transport button {
   min-height: 48px;
 }
+
+/* Listening shell: sidebar, now-playing, mobile tabs. Comic tokens only. */
+.ls-stage-row {
+  display: block;
+  min-width: 0;
+}
+
+.ls-sidebar {
+  display: none;
+}
+
+.ls-sample-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 2px solid var(--cb-line);
+  background: var(--cb-gold);
+  color: #16130f;
+  font-family: var(--cb-fx), "Bangers", cursive;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.ls-now {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  background: var(--cb-panel);
+  color: var(--cb-ink);
+  border-top: 4px solid var(--cb-line);
+  box-shadow: 0 -4px 0 var(--cb-gutter);
+}
+
+.ls-now-cover {
+  flex: none;
+  width: 42px;
+  height: 63px;
+  border: 2px solid var(--cb-line);
+  overflow: hidden;
+  background: #16130f;
+}
+
+.ls-now-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ls-now-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ls-now-meta strong {
+  font-family: var(--nz-display), Palatino, serif;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ls-now-meta span,
+.ls-now-meta em,
+.ls-now-empty {
+  font-family: var(--nz-text), Palatino, serif;
+  font-size: 0.75rem;
+  color: var(--cb-ink-soft);
+  font-style: normal;
+}
+
+.ls-now-transport,
+.ls-now-links,
+.ls-now-modes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ls-now-play,
+.ls-now-modes button,
+.ls-tabs button,
+.ls-tabs a,
+.ls-sidebar a {
+  border: 2px solid var(--cb-line);
+  background: var(--cb-paper);
+  color: var(--cb-ink);
+  font-family: var(--nz-display), Palatino, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  padding: 6px 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ls-now-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cb-crimson);
+  color: var(--cb-bone);
+}
+
+.ls-now-modes button[aria-pressed="true"],
+.ls-sidebar a[aria-current="page"],
+.ls-tabs a[aria-current="page"] {
+  background: var(--cb-line);
+  color: var(--cb-paper);
+}
+
+.ls-now-seek {
+  width: min(180px, 28vw);
+  accent-color: var(--cb-crimson);
+}
+
+.ls-now-links {
+  margin-left: auto;
+}
+
+.ls-tabs {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .ls.ls-listening .ls-stage-row {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .ls.ls-listening .ls-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: auto;
+    padding: 18px 14px 120px;
+    background: var(--cb-paper);
+    border-right: 4px solid var(--cb-line);
+  }
+
+  .ls.ls-listening .ls-nav,
+  .ls.ls-listening .ls-menu {
+    display: none;
+  }
+}
+
+.ls-sidebar-mark {
+  font-family: var(--nz-display), Palatino, serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.ls-sidebar-group p {
+  margin: 0 0 6px;
+  font-family: var(--cb-fx), "Bangers", cursive;
+  letter-spacing: 0.06em;
+  color: var(--cb-crimson);
+}
+
+.ls-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ls-sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 767px) {
+  .ls.ls-listening .ls-menu {
+    display: none;
+  }
+
+  .ls.ls-listening {
+    padding-bottom: 168px;
+  }
+
+  .ls-tabs {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    background: var(--cb-paper);
+    border-top: 4px solid var(--cb-line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .ls-tabs nav {
+    display: flex;
+    justify-content: space-around;
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .ls-tabs a,
+  .ls-tabs button {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    font-size: 0.62rem;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .ls-now-lift {
+    bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+
+  .ls-tabs-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 10px 0;
+  }
+
+  .ls-now-links,
+  .ls-now-modes {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .ls.ls-listening {
+    padding-bottom: 96px;
+  }
+
+  .ls.ls-listening .ls-now {
+    left: 240px;
+  }
+}

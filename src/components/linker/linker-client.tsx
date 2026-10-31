@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { Store, Bell, Sparkles, Plus, Zap, Users, ShieldCheck, Flame, ArrowRight } from "lucide-react";
 import { SyndicateStoreCard } from "./syndicate-store-card";
@@ -10,6 +10,9 @@ import { SyndicateBuilderModal } from "./syndicate-builder-modal";
 import { SwapModal } from "@/components/directory/swap-modal";
 import type { SyndicateStore, SyndicatePing, AIMatchRecommendation } from "@/lib/linker/load";
 import type { DirectoryAuthor } from "@/lib/directory/load";
+import { SampleBadge } from "@/components/ui/sample-badge";
+import { usePenSeparation } from "@/components/shell/pen-separation";
+import { keepOneHouse, namesAjGhost, penHouse, textNamesBothHouses, type HouseTag } from "@/lib/pen-names";
 
 interface LinkerClientProps {
   syndicates: SyndicateStore[];
@@ -31,13 +34,44 @@ export function LinkerClient({
   const [builderOpen, setBuilderOpen] = useState(false);
   const [builderPrefill, setBuilderPrefill] = useState<string[]>([]);
   const [activeAuthorForSwap, setActiveAuthorForSwap] = useState<DirectoryAuthor | null>(null);
+  const { setAjGhostOnPage } = usePenSeparation();
+
+  const publicSyndicates = useMemo(
+    () =>
+      keepOneHouse(syndicates, (store): HouseTag => {
+        const names = store.authors.map((author) => author.penName).join(" ");
+        if (textNamesBothHouses(names)) return "both";
+        return penHouse(names);
+      }),
+    [syndicates]
+  );
+  const publicPings = useMemo(
+    () => keepOneHouse(pings, (ping): HouseTag => penHouse(ping.authorName)),
+    [pings]
+  );
+  const publicMatches = useMemo(
+    () =>
+      keepOneHouse(matches, (match): HouseTag => {
+        const blob = `${match.author1} ${match.author2}`;
+        if (textNamesBothHouses(blob)) return "both";
+        return penHouse(blob);
+      }),
+    [matches]
+  );
+
+  useEffect(() => {
+    const aj =
+      publicSyndicates.some((store) => store.authors.some((author) => namesAjGhost(author.penName))) ||
+      publicPings.some((ping) => namesAjGhost(ping.authorName)) ||
+      publicMatches.some((match) => namesAjGhost(`${match.author1} ${match.author2}`));
+    setAjGhostOnPage(aj);
+    return () => setAjGhostOnPage(false);
+  }, [publicMatches, publicPings, publicSyndicates, setAjGhostOnPage]);
 
   const filteredSyndicates = useMemo(() => {
-    if (selectedGenre === "all") return syndicates;
-    return syndicates.filter((s) =>
-      s.genre.toLowerCase().includes(selectedGenre.toLowerCase())
-    );
-  }, [syndicates, selectedGenre]);
+    if (selectedGenre === "all") return publicSyndicates;
+    return publicSyndicates.filter((store) => store.genre.toLowerCase().includes(selectedGenre.toLowerCase()));
+  }, [publicSyndicates, selectedGenre]);
 
   function handleCollaborateMatch(match: AIMatchRecommendation) {
     setBuilderPrefill([match.author1, match.author2]);
@@ -63,6 +97,7 @@ export function LinkerClient({
           <span className="text-[10px] font-mono font-bold px-2 py-0.5 bg-[var(--cb-crimson)] text-[var(--cb-bone)] rounded">
             BEYOND BASIC BOOKCLICKER SWAPS
           </span>
+          <SampleBadge />
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-4">
@@ -95,7 +130,7 @@ export function LinkerClient({
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t-2 border-[var(--cb-line)] text-xs font-mono">
           <div className="p-3 rounded-xl border-2 border-[var(--cb-line)] bg-[var(--cb-panel)]">
             <span className="text-[10px] uppercase text-[var(--cb-ink-soft)] block">Active Guilds</span>
-            <strong className="text-base text-[var(--cb-crimson)] font-bold">{syndicates.length} Co-Op Stores</strong>
+            <strong className="text-base text-[var(--cb-crimson)] font-bold">{publicSyndicates.length} Co-Op Stores</strong>
           </div>
           <div className="p-3 rounded-xl border-2 border-[var(--cb-line)] bg-[var(--cb-panel)]">
             <span className="text-[10px] uppercase text-[var(--cb-ink-soft)] block">Pooled Audience</span>
@@ -107,7 +142,7 @@ export function LinkerClient({
           </div>
           <div className="p-3 rounded-xl border-2 border-[var(--cb-line)] bg-[var(--cb-panel)]">
             <span className="text-[10px] uppercase text-[var(--cb-ink-soft)] block">Live Collaboration</span>
-            <strong className="text-base text-[var(--cb-ink)] font-bold">{pings.length} Active Pings</strong>
+            <strong className="text-base text-[var(--cb-ink)] font-bold">{publicPings.length} Active Pings</strong>
           </div>
         </div>
       </header>
@@ -124,7 +159,7 @@ export function LinkerClient({
             }`}
           >
             <Store className="w-3.5 h-3.5" />
-            <span>Syndicate Stores ({syndicates.length})</span>
+            <span>Syndicate Stores ({publicSyndicates.length})</span>
           </button>
 
           <button
@@ -136,7 +171,7 @@ export function LinkerClient({
             }`}
           >
             <Bell className="w-3.5 h-3.5" />
-            <span>Collab Pings ({pings.length})</span>
+            <span>Collab Pings ({publicPings.length})</span>
           </button>
 
           <button
@@ -199,7 +234,7 @@ export function LinkerClient({
               </p>
             </div>
           </div>
-          <PingFeed pings={pings} onActionClick={handlePingAction} />
+          <PingFeed pings={publicPings} onActionClick={handlePingAction} />
         </section>
       )}
 
@@ -216,7 +251,7 @@ export function LinkerClient({
               The AI analyzes tropes, reader pacing, and launch dates to calculate zero-conflict author partnerships.
             </p>
           </div>
-          <MatchmakerRadar matches={matches} onCollaborate={handleCollaborateMatch} />
+          <MatchmakerRadar matches={publicMatches} onCollaborate={handleCollaborateMatch} />
         </section>
       )}
 

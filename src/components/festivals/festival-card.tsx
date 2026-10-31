@@ -2,12 +2,12 @@
 
 import React from "react";
 import { MapPin, Calendar, ExternalLink, ArrowRight } from "lucide-react";
-import type { Festival } from "@/lib/festivals/load";
+import type { FestivalListItem } from "@/lib/festivals/load";
 
 interface FestivalCardProps {
-  festival: Festival;
+  festival: FestivalListItem;
   isSelected: boolean;
-  onSelect: (festival: Festival) => void;
+  onSelect: (festival: FestivalListItem) => void;
 }
 
 export function FestivalCard({ festival, isSelected, onSelect }: FestivalCardProps) {
@@ -62,12 +62,15 @@ export function FestivalCard({ festival, isSelected, onSelect }: FestivalCardPro
         {/* Dates */}
         <div className="flex items-center gap-1.5 text-xs font-mono text-[var(--cb-ink-soft)] mb-3">
           <Calendar className="w-3.5 h-3.5 flex-shrink-0 text-[var(--cb-crimson)]" />
-          <span className="truncate">{festival.dates}</span>
+          <span className="truncate">{festival.month ? festival.dates : festival.dates?.trim() || "Dates TBA"}</span>
+          {!festival.month ? (
+            <span className="px-1 py-0.5 text-[9px] font-bold uppercase bg-[var(--cb-gold)] text-black rounded">TBA</span>
+          ) : null}
         </div>
 
         {/* Short Description */}
         <p className="text-xs text-[var(--cb-ink-soft)] line-clamp-2 leading-relaxed mb-3">
-          {festival.description}
+          {festival.description.trim() || "Author notes open in the dossier."}
         </p>
       </div>
 

@@ -54,6 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   if (bookBankEnabled()) {
+    paths.push("/search");
     for (const book of sampleBooks) {
       paths.push(`/library/${book.id}`);
     }
