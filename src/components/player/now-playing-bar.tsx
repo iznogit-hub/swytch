@@ -2,16 +2,13 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { Pause, Play, Volume2, VolumeX, Moon, Gauge } from "lucide-react";
-import { isListeningPath } from "@/components/shell/listening-paths";
 import { formatTime, mediaKind, usePlayer } from "./player-provider";
 
 const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
 const SLEEP_MINUTES: (number | null)[] = [null, 15, 30, 45, 60];
 
 export function NowPlayingBar() {
-  const pathname = usePathname() || "/";
   const {
     track,
     mode,
@@ -29,8 +26,7 @@ export function NowPlayingBar() {
     toggleMute,
     setSleepTimer,
   } = usePlayer();
-  const listening = isListeningPath(pathname);
-  if (!track && !listening) return null;
+  const listening = true;
 
   const kind = mediaKind(track?.librivoxUrl ?? null);
   const catalog = mode === "audio" && kind === "catalog";
@@ -53,7 +49,7 @@ export function NowPlayingBar() {
     <div className={`ls-now ${listening ? "ls-now-lift" : ""}`} role="region" aria-label="Now playing bar">
       {track ? (
         <>
-          <Link href={`/library/${track.id}`} className="ls-now-cover" aria-label={`View album for ${track.title}`}>
+          <Link href={`/library/${track.id}`} className="ls-now-cover" aria-label={`Open ${track.title}`}>
             {track.coverUrl ? (
               <Image src={track.coverUrl} alt={track.title} width={56} height={84} unoptimized />
             ) : null}
@@ -145,12 +141,12 @@ export function NowPlayingBar() {
             </div>
           </div>
           <div className="ls-now-links">
-            <Link href={`/library/${track.id}`}>Album</Link>
+            <Link href={`/library/${track.id}`}>Book</Link>
             <Link href={`/library/${track.id}/read`}>Read now</Link>
           </div>
         </>
       ) : (
-        <p className="ls-now-empty">Nothing on the spindle. Play a title from the shelf.</p>
+        <p className="ls-now-empty">Nothing playing. Choose a book to read or listen.</p>
       )}
     </div>
   );

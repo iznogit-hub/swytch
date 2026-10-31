@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GalleryPlate } from "@/components/comic/house-plates";
-import { SagaWalk } from "@/components/comic/saga-walk";
 import { BookBankClient } from "@/components/book-bank/book-bank-client";
 import { BRAND_NAME, FLAGSHIP } from "@/config/storefront";
 import { getLocale, t } from "@/lib/i18n";
@@ -15,10 +13,10 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const isBookBank = bookBankEnabled();
   return {
-    title: isBookBank ? "Free Book Bank" : "Library",
+    title: "Library",
     description: isBookBank
-      ? "Stream free public-domain classics across 5 curated shelves: Midnight Thrillers, Candlelit Mysteries, Gothic Horror, Dark Fantasy, and Occult."
-      : "Saga IV, the shelf the gatekeepers could not name, then the free book and the public-domain wall.",
+      ? "Free public-domain books on the house shelves, with LibriVox audio where a track is on file."
+      : "The free book and the public-domain shelf.",
     alternates: { canonical: absoluteUrl("/library") },
   };
 }
@@ -40,18 +38,12 @@ export default async function LibraryPage({
     }));
 
     return (
-      <>
-        <SagaWalk
-          sagaId="saga-4"
-          lede="Saga IV. The manuscript the gatekeepers could not shelve. The library keeps a place for it, and for the first three founding authors."
-        />
-        <BookBankClient
-          books={books}
-          playlists={playlists}
-          locale={locale}
-          initialQuery={query}
-        />
-      </>
+      <BookBankClient
+        books={books}
+        playlists={playlists}
+        locale={locale}
+        initialQuery={query}
+      />
     );
   }
 
@@ -75,11 +67,7 @@ export default async function LibraryPage({
 
   return (
     <>
-      <SagaWalk
-        sagaId="saga-4"
-        lede="Saga IV. The manuscript the gatekeepers could not shelve. The library keeps a place for it, and for the first three founding authors."
-      />
-      <section className="cb-issue">
+      <section className="st-page">
         <header className="cb-mast">
           <p className="cb-kicker">Library · After the rejections</p>
           <h2>{t(locale, "library.title")}</h2>
@@ -87,18 +75,15 @@ export default async function LibraryPage({
         </header>
 
         <h2>{t(locale, "library.magnets")}</h2>
-        <div className="cb-plate-grid">
-          <GalleryPlate
-            plate={{
-              file: "panel_49.jpg",
-              title: BRAND_NAME,
-              stamp: "FREE",
-              kicker: "House title · continues in Saga VII",
-              caption: `${FLAGSHIP.author}. ${FLAGSHIP.tagline} The EPUB and the PDF are free.`,
-            }}
-            href="/netherfiend"
-          />
-        </div>
+        <article className="st-card">
+          <p className="st-kicker">Free</p>
+          <h3>
+            <Link href="/netherfiend">{BRAND_NAME}</Link>
+          </h3>
+          <p>
+            {FLAGSHIP.author}. {FLAGSHIP.tagline} The EPUB and the PDF are free.
+          </p>
+        </article>
 
         <h2>{t(locale, "library.public")}</h2>
         <p className="cb-note">

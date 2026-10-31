@@ -164,11 +164,11 @@ export function LinkerClient({
           </div>
           <div className="p-3 rounded-xl border-2 border-[var(--cb-line)] bg-[var(--cb-panel)]">
             <span className="text-[10px] uppercase text-[var(--cb-ink-soft)] block">Pooled Audience</span>
-            <strong className="text-base text-[var(--cb-gold)] font-bold">83.7K Readers</strong>
+            <strong className="text-base font-bold">Placeholder</strong>
           </div>
           <div className="p-3 rounded-xl border-2 border-[var(--cb-line)] bg-[var(--cb-panel)]">
             <span className="text-[10px] uppercase text-[var(--cb-ink-soft)] block">Synergy Engine</span>
-            <strong className="text-base text-emerald-600 font-bold">98% Match Accuracy</strong>
+            <strong className="text-base font-bold">Placeholder</strong>
           </div>
           <div className="p-3 rounded-xl border-2 border-[var(--cb-line)] bg-[var(--cb-panel)]">
             <span className="text-[10px] uppercase text-[var(--cb-ink-soft)] block">Live Collaboration</span>

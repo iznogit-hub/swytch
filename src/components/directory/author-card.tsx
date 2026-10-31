@@ -12,7 +12,7 @@ interface AuthorCardProps {
 }
 
 const SWAP_BADGES: Record<string, { label: string; bg: string; text: string }> = {
-  open_for_swaps: { label: "Open for swaps", bg: "rgba(16, 185, 129, 0.15)", text: "#059669" },
+  open_for_swaps: { label: "Open for swaps", bg: "rgba(14, 165, 233, 0.15)", text: "#0284c7" },
   by_request: { label: "By request", bg: "rgba(217, 119, 6, 0.15)", text: "#d97706" },
   booked: { label: "Fully booked", bg: "rgba(107, 114, 128, 0.15)", text: "#4b5563" },
   listed: { label: "Public listing", bg: "rgba(30, 64, 175, 0.12)", text: "#1d4ed8" },

@@ -1,12 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { BookRailCard } from "@/components/book-bank/book-rail-card";
 import { orderedShelves, type BookBankBook } from "@/lib/library/types";
 
 export function SearchClient({ books, initialQuery = "" }: { books: BookBankBook[]; initialQuery?: string }) {
   const [query, setQuery] = useState(initialQuery);
+
+  useEffect(() => {
+    setQuery(initialQuery);
+  }, [initialQuery]);
   const [shelf, setShelf] = useState("all");
   const [pace, setPace] = useState("all");
   const [mood, setMood] = useState("all");
@@ -37,12 +41,11 @@ export function SearchClient({ books, initialQuery = "" }: { books: BookBankBook
   }, [audioOnly, books, mood, pace, query, shelf, trope]);
 
   return (
-    <div className="cb-issue" style={{ maxWidth: 1100 }}>
-      <header className="cb-mast mb-6">
-        <p className="cb-kicker">Search</p>
-        <h1 className="cb-issue-title text-4xl font-black" style={{ fontFamily: "var(--nz-display), Palatino, serif" }}>
-          Search the shelves
-        </h1>
+    <div className="st-page">
+      <header className="mb-6">
+        <p className="st-kicker">Search</p>
+        <h1>Search the shelves</h1>
+        <p className="st-lede">Results update as you type. Title, author, shelf, mood, or trope.</p>
       </header>
       <div className="p-4 border-3 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded-2xl mb-6">
         <div className="relative mb-3">
@@ -98,7 +101,8 @@ export function SearchClient({ books, initialQuery = "" }: { books: BookBankBook
           </label>
         </div>
       </div>
-      <p className="text-xs font-mono mb-4">{results.length} titles</p>
+      <p className="st-note">{results.length} {results.length === 1 ? "title" : "titles"}</p>
+      {results.length === 0 ? <p className="st-empty">No titles matched. Try another title, author, or mood.</p> : null}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
         {results.map((book) => (
           <BookRailCard key={book.id} book={book} />

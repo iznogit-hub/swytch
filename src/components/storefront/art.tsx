@@ -53,19 +53,16 @@ export function HouseMark() {
 export function CoverPlate() {
   return (
     <svg viewBox="0 0 240 360" aria-hidden="true">
-      <PaintDefs id="cover" />
-      <rect width="240" height="360" fill="#10090e" />
-      <path d="M-10 40 C40 10 90 80 150 30 C190 0 230 50 260 20 L260 110 C180 150 90 70 20 130 Z" fill="#8e1b2c" opacity="0.9" />
-      <path d="M-20 70 C50 40 80 120 160 60 C210 30 240 80 270 50" fill="none" stroke="#f0d7a2" strokeWidth="14" strokeLinecap="round" opacity="0.85" />
-      <path d="M18 20 C40 8 200 14 222 28 L228 40 L12 48 Z" fill="url(#cover-gold)" opacity="0.9" />
-      <path d="M46 150 C46 92 194 92 194 168 C194 250 168 300 120 312 C72 300 46 246 46 168 Z" fill="url(#cover-void)" />
-      <path d="M52 156 C58 100 184 104 188 168" fill="none" stroke="#fff1cc" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
-      <path d="M78 196 C96 176 144 176 162 198 C150 214 90 214 78 196 Z" fill="#8e1b2c" />
-      <path d="M120 188 L146 230 L120 218 L94 230 Z" fill="none" stroke="#e7d3a1" strokeWidth="3" />
-      <path d="M28 300 C70 286 120 318 210 292" fill="none" stroke="#e7d3a1" strokeWidth="8" strokeLinecap="round" />
-      <path d="M48 322 C90 310 150 334 196 314" fill="none" stroke="#8e1b2c" strokeWidth="5" strokeLinecap="round" />
-      <circle cx="36" cy="250" r="4" fill="#e7d3a1" opacity="0.7" />
-      <circle cx="206" cy="180" r="3" fill="#f6efe4" opacity="0.55" />
+      <defs>
+        <linearGradient id="cover-wash" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#0c4a6e" />
+          <stop offset="1" stopColor="#082033" />
+        </linearGradient>
+      </defs>
+      <rect width="240" height="360" rx="16" fill="url(#cover-wash)" />
+      <circle cx="180" cy="70" r="46" fill="#7dd3fc" opacity="0.35" />
+      <rect x="28" y="250" width="120" height="10" rx="5" fill="#e0f2fe" opacity="0.8" />
+      <rect x="28" y="272" width="80" height="8" rx="4" fill="#bae6fd" opacity="0.55" />
     </svg>
   );
 }

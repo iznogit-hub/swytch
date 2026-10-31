@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SagaPath } from "@/components/comic/saga-walk";
 import { TIERS, WEBSITE_INCLUDED } from "@/config/storefront";
 import { absoluteUrl } from "@/lib/nazarick/site";
 
 export const metadata: Metadata = {
   title: "Welcome",
-  description: "The seven issues, and a place for the first three founding authors. Every seat includes a site and a purchased domain.",
+  description: "A place for the first three founding authors. Every seat includes a site and a purchased domain.",
   alternates: { canonical: absoluteUrl("/netherfiend/welcome") },
 };
 
 export default function WelcomePage() {
   return (
     <>
-      <SagaPath lede="The house has a place for the first three founding authors. Walk the issues, then take a seat." />
-      <section className="cb-issue">
+      <section className="st-page">
         <header className="cb-mast">
           <p className="cb-kicker">Welcome</p>
           <h2>The house has your place.</h2>
@@ -30,11 +28,11 @@ export default function WelcomePage() {
           ))}
         </div>
         <div className="cb-actions">
-          <Link className="ls-btn" href="/tiers">
-            Saga II, the seats
+          <Link className="ls-btn" href="/seats">
+            The seats
           </Link>
           <Link className="ls-btn ls-btn-ghost" href="/library">
-            Saga IV, the library
+            The library
           </Link>
         </div>
       </section>

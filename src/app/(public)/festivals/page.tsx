@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "Live · Events",
+    title: "Festivals",
     description:
       "Live roster of lit fairs, horror gatherings, speculative cons, and indie book events worldwide.",
     alternates: { canonical: absoluteUrl("/festivals") },

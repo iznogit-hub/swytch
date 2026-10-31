@@ -20,6 +20,12 @@ interface ReaderBridge {
   stop: () => void;
 }
 
+interface ListenBridge {
+  id: string;
+  toggle: () => void;
+  seek?: (ratio: number) => void;
+}
+
 interface StoredTrack {
   id: string;
   title: string;
@@ -43,6 +49,9 @@ interface PlayerContextValue {
   muted: boolean;
   sleepTimer: number | null;
   play: (book: PlayableBook, mode?: PlayerMode) => void;
+  present: (book: PlayableBook, note?: string) => void;
+  registerListen: (bridge: ListenBridge) => () => void;
+  reportListen: (active: boolean, note: string, position?: number, duration?: number) => void;
   toggle: () => void;
   setMode: (mode: PlayerMode) => void;
   seek: (ratio: number) => void;
@@ -95,6 +104,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const [sleepTimer, setSleepTimerState] = useState<number | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const readerRef = useRef<ReaderBridge | null>(null);
+  const listenRef = useRef<ListenBridge | null>(null);
+  const trackIdRef = useRef<string | null>(null);
   const hydrated = useRef(false);
 
   useEffect(() => {
@@ -206,6 +217,52 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     window.speechSynthesis.speak(utterance);
   }, [speed]);
 
+  const present = useCallback((book: PlayableBook, nextNote?: string) => {
+    if (trackIdRef.current !== book.id) {
+      audioRef.current?.pause();
+      window.speechSynthesis?.cancel();
+      setPlaying(false);
+    }
+    trackIdRef.current = book.id;
+    setTrack((current) => {
+      if (current?.id === book.id) {
+        return {
+          ...current,
+          title: book.title,
+          author: book.author,
+          coverUrl: book.cover_url || current.coverUrl,
+          librivoxUrl: book.librivox_url,
+        };
+      }
+      return {
+        id: book.id,
+        title: book.title,
+        author: book.author,
+        coverUrl: book.cover_url,
+        gutenbergId: book.gutenberg_id,
+        librivoxUrl: book.librivox_url,
+        mode: book.librivox_url ? "audio" : "tts",
+        position: 0,
+      };
+    });
+    if (nextNote) setNote(nextNote);
+  }, []);
+
+  const registerListen = useCallback((bridge: ListenBridge) => {
+    listenRef.current = bridge;
+    return () => {
+      if (listenRef.current === bridge) listenRef.current = null;
+    };
+  }, []);
+
+  const reportListen = useCallback((active: boolean, nextNote: string, pos?: number, dur?: number) => {
+    if (active) audioRef.current?.pause();
+    setPlaying(active);
+    setNote(nextNote);
+    if (typeof pos === "number") setPosition(pos);
+    if (typeof dur === "number" && Number.isFinite(dur)) setDuration(dur);
+  }, []);
+
   const play = useCallback((book: PlayableBook, nextMode?: PlayerMode) => {
     const kind = mediaKind(book.librivox_url);
     const chosen: PlayerMode = nextMode ?? (kind === "none" ? "tts" : "audio");
@@ -264,6 +321,10 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
   const toggle = useCallback(() => {
     if (!track) return;
+    if (listenRef.current?.id === track.id) {
+      listenRef.current.toggle();
+      return;
+    }
     const kind = mediaKind(track.librivoxUrl);
     if (mode === "tts" || kind === "none") {
       const slug = `pd-${track.gutenbergId}`;
@@ -311,10 +372,14 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   }, [track]);
 
   const seek = useCallback((ratio: number) => {
+    if (track && listenRef.current?.id === track.id && listenRef.current.seek) {
+      listenRef.current.seek(ratio);
+      return;
+    }
     const audio = audioRef.current;
     if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
     audio.currentTime = Math.min(audio.duration, Math.max(0, ratio * audio.duration));
-  }, []);
+  }, [track]);
 
   const registerReader = useCallback((bridge: ReaderBridge) => {
     readerRef.current = bridge;
@@ -335,6 +400,9 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     muted,
     sleepTimer,
     play,
+    present,
+    registerListen,
+    reportListen,
     toggle,
     setMode,
     seek,
@@ -343,7 +411,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     toggleMute,
     setSleepTimer,
     registerReader,
-  }), [duration, mode, muted, note, play, playing, position, registerReader, seek, setMode, setSleepTimer, setSpeed, setVolume, sleepTimer, speed, toggle, toggleMute, track, volume]);
+  }), [duration, mode, muted, note, play, playing, position, present, registerListen, registerReader, reportListen, seek, setMode, setSleepTimer, setSpeed, setVolume, sleepTimer, speed, toggle, toggleMute, track, volume]);
 
   return (
     <PlayerContext.Provider value={value}>

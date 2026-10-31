@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SagaPath } from "@/components/comic/saga-walk";
 import { PIPELINE_LINE, TIMELINE, WEBSITE_INCLUDED } from "@/config/storefront";
 
 export const metadata: Metadata = {
   title: "How it works",
-  description: "The seven issues, one panel each, then the six steps of the founding desk.",
+  description: "Six steps of the founding desk. You approve the voice. The house keeps the rest.",
 };
 
-const STEP_LINKS = ["/", "/letters", "/", "/services", "/seats", "/modules"] as const;
+const STEP_LINKS = ["/sagas", "/letters", "/library", "/services", "/seats", "/modules"] as const;
 
 export default function HowItWorksPage() {
   return (
     <>
-      <SagaPath lede="Start at the cinema. Each next room holds the next saga, for the first three founding authors." />
-      <section className="cb-issue">
+      <section className="st-page">
         <header className="cb-mast">
           <p className="cb-kicker">How the desk is set</p>
           <h2>{PIPELINE_LINE}</h2>
@@ -27,7 +25,7 @@ export default function HowItWorksPage() {
               <p className="cb-kicker">Step {index + 1}</p>
               <h3>{step.name}</h3>
               <p>{step.detail}</p>
-              <Link href={STEP_LINKS[index] ?? "/"}>Read that issue</Link>
+              <Link href={STEP_LINKS[index] ?? "/"}>Open that page</Link>
             </li>
           ))}
         </ol>

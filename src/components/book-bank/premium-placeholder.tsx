@@ -25,7 +25,7 @@ export function PremiumPlaceholder() {
 
       <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-[var(--cb-ink-soft)]">
         <span className="flex items-center gap-1">
-          <Palette className="w-3.5 h-3.5 text-[var(--cb-gold)]" /> Variant Comic Covers
+          <Palette className="w-3.5 h-3.5" /> Variant covers
         </span>
         <span>·</span>
         <span className="flex items-center gap-1">

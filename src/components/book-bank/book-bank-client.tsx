@@ -1,13 +1,12 @@
 "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
-import { Search, X, BookmarkCheck, BookOpen } from "lucide-react";
+import { Search, X, BookmarkCheck } from "lucide-react";
 import Link from "next/link";
 import { BookShelfRail } from "./book-shelf-rail";
 import { BookRailCard } from "./book-rail-card";
 import { ContinueReading } from "./continue-reading";
 import { PremiumPlaceholder } from "./premium-placeholder";
-import { GalleryPlate } from "@/components/comic/house-plates";
 import { BRAND_NAME, FLAGSHIP } from "@/config/storefront";
 import type { BookBankBook, EditorialPlaylist } from "@/lib/library/types";
 import { orderedShelves } from "@/lib/library/types";
@@ -115,24 +114,15 @@ export function BookBankClient({
   }
 
   return (
-    <div className="cb-issue" style={{ maxWidth: 1200 }}>
-      {/* 1. HERO SECTION */}
-      <header className="cb-mast mb-6">
+    <div className="st-page">
+      <header className="mb-6">
         <div className="flex items-center gap-2 mb-2 flex-wrap">
-          <p className="cb-kicker">Free Book Bank · Public Domain Vault</p>
-          <span className="text-[10px] font-mono font-bold px-2 py-0.5 bg-[var(--cb-crimson)] text-[var(--cb-bone)] rounded">
-            {books.length} EDITIONS · NO PAYWALL
-          </span>
+          <p className="st-kicker">Library</p>
+          <span className="st-pill">{books.length} editions · free</span>
         </div>
-        <h1
-          className="cb-issue-title text-4xl sm:text-5xl font-black mb-3"
-          style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
-        >
-          Free Book Bank
-        </h1>
-        <p className="cb-lede text-base sm:text-lg max-w-2xl leading-relaxed text-[var(--cb-ink-soft)]">
-          Stream public-domain masterpieces, house novellas, and unabridged audiobooks.
-          Browse dense shelves from Midnight Thrillers to Gothic Dread, with zero logins required.
+        <h1>Library</h1>
+        <p className="st-lede">
+          Public-domain books and unabridged audio where a LibriVox track is on file. No sign-in is required to read.
         </p>
 
         {/* Search & Filter Toolbar */}
@@ -333,32 +323,18 @@ export function BookBankClient({
       )}
 
       {/* 5. HOUSE TITLES & SAGA MAGNETS */}
-      <section className="mt-12 pt-8 border-t-4 border-[var(--cb-line)]">
+      <section className="mt-12">
         <header className="mb-4">
-          <p className="cb-kicker">Original House Editions · Continues in Saga VII</p>
-          <h2
-            className="text-2xl font-bold tracking-tight"
-            style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
-          >
-            From loyalties.space
-          </h2>
-          <p className="text-xs text-[var(--cb-ink-soft)]">
-            Original dark fantasy novellas and advance manuscripts produced by the house.
-          </p>
+          <p className="st-kicker">From this house</p>
+          <h2>From loyalties.space</h2>
         </header>
-
-        <div className="cb-plate-grid">
-          <GalleryPlate
-            plate={{
-              file: "panel_49.jpg",
-              title: BRAND_NAME,
-              stamp: "FREE",
-              kicker: "House title · continues in Saga VII",
-              caption: `${FLAGSHIP.author}. ${FLAGSHIP.tagline} The EPUB and the PDF are free.`,
-            }}
-            href="/netherfiend"
-          />
-        </div>
+        <Link href="/netherfiend" className="st-card" style={{ display: "block", textDecoration: "none", color: "inherit" }}>
+          <p className="st-kicker">Free</p>
+          <h3>{BRAND_NAME}</h3>
+          <p className="st-note">
+            {FLAGSHIP.author}. {FLAGSHIP.tagline} The EPUB and the PDF are free.
+          </p>
+        </Link>
       </section>
 
       {/* 6. PREMIUM PLACEHOLDER */}

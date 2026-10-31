@@ -42,13 +42,13 @@ export function BookAlbumHero({ book }: { book: BookBankBook }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
       <div className="md:col-span-4 flex flex-col items-center">
-        <div className="relative w-full max-w-[280px] aspect-[2/3] border-4 border-[var(--cb-line)] bg-stone-950 shadow-[6px_6px_0_var(--cb-gutter)] overflow-hidden rounded-lg">
+        <div className="st-cover w-full max-w-[280px]">
           <Image src={book.cover_url} alt={book.title} fill priority className="object-cover" sizes="280px" unoptimized />
           <div className="absolute top-2 left-2 flex flex-col gap-1">
-            <span className="px-2 py-0.5 text-[10px] font-black font-mono tracking-wider bg-[var(--cb-crimson)] text-white border border-black uppercase">FREE</span>
+            <span className="st-pill">Free</span>
             {book.librivox_url ? (
-              <span className="px-2 py-0.5 text-[10px] font-black font-mono tracking-wider bg-[var(--cb-gold)] text-black border border-black uppercase flex items-center gap-1">
-                <Headphones className="w-3 h-3" /> AUDIO
+              <span className="st-pill">
+                <Headphones className="w-3 h-3" /> Audio
               </span>
             ) : null}
           </div>
@@ -61,7 +61,7 @@ export function BookAlbumHero({ book }: { book: BookBankBook }) {
       </div>
       <div className="md:col-span-8">
         <p className="cb-kicker">{book.shelf}</p>
-        <h1 className="text-3xl sm:text-5xl font-black leading-tight mb-2" style={{ fontFamily: "var(--nz-display), Palatino, serif" }}>
+        <h1 className="text-3xl sm:text-5xl leading-tight mb-2">
           {book.title}
         </h1>
         <p className="text-lg italic text-[var(--cb-ink-soft)] mb-4">By {book.author}</p>
@@ -73,14 +73,14 @@ export function BookAlbumHero({ book }: { book: BookBankBook }) {
           <button
             type="button"
             onClick={() => play(book, book.librivox_url ? "audio" : "tts")}
-            className="flex items-center justify-center gap-2 py-3 px-6 bg-[var(--cb-gold)] text-black font-bold text-sm uppercase rounded-xl border-3 border-[var(--cb-line)] shadow-[4px_4px_0_var(--cb-gutter)]"
+            className="st-btn"
           >
             <Headphones className="w-4 h-4" />
             Play
           </button>
           <Link
             href={`/library/${book.id}/read`}
-            className="flex items-center justify-center gap-2 py-3 px-6 bg-[var(--cb-crimson)] text-white font-bold text-sm uppercase rounded-xl border-3 border-[var(--cb-line)] shadow-[4px_4px_0_var(--cb-gutter)]"
+            className="st-btn st-btn-ghost"
           >
             <BookOpen className="w-4 h-4" />
             Read now
@@ -88,7 +88,7 @@ export function BookAlbumHero({ book }: { book: BookBankBook }) {
           {book.librivox_url ? (
             <Link
               href={`/library/${book.id}/read#listen`}
-              className="flex items-center justify-center gap-2 py-3 px-6 bg-[var(--cb-panel)] font-bold text-sm uppercase rounded-xl border-3 border-[var(--cb-line)]"
+              className="st-btn st-btn-ghost"
             >
               <Headphones className="w-4 h-4" />
               Listen
@@ -97,13 +97,11 @@ export function BookAlbumHero({ book }: { book: BookBankBook }) {
           <button
             type="button"
             onClick={toggleShelf}
-            className={`flex items-center justify-center gap-2 py-3 px-6 font-bold text-sm uppercase rounded-xl border-3 border-[var(--cb-line)] transition-colors ${
-              saved ? "bg-emerald-100 text-emerald-950 border-emerald-800" : "bg-[var(--cb-panel)]"
-            }`}
+            className={`st-btn st-btn-ghost ${saved ? "is-saved" : ""}`}
             aria-pressed={saved}
             aria-label={saved ? `Remove ${book.title} from your saved shelf` : `Save ${book.title} to your shelf`}
           >
-            {saved ? <BookmarkCheck className="w-4 h-4 text-emerald-700" /> : <BookmarkPlus className="w-4 h-4" />}
+            {saved ? <BookmarkCheck className="w-4 h-4" /> : <BookmarkPlus className="w-4 h-4" />}
             {saved ? "Saved on shelf" : "Add to shelf"}
           </button>
         </div>

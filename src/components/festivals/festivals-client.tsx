@@ -174,16 +174,16 @@ export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClie
   const grouped = sortBy === "date";
 
   return (
-    <div className="cb-issue" style={{ maxWidth: 1200 }}>
+    <div className="st-page">
       <header className="cb-mast mb-8">
         <div className="flex items-center gap-2 mb-2 flex-wrap">
-          <span className="cb-kicker">Live · Events</span>
+          <span className="st-kicker">Festivals</span>
           <span className="text-xs font-mono font-bold px-2 py-0.5 bg-[var(--cb-crimson)] text-[var(--cb-bone)] rounded">
             {initialFestivals.length} ON THE ROSTER
           </span>
         </div>
-        <h1 className="cb-issue-title text-4xl sm:text-5xl font-black mb-3" style={{ fontFamily: "var(--nz-display), Palatino, serif" }}>
-          Live · Events
+        <h1>
+          Festivals
         </h1>
         <p className="cb-lede text-base sm:text-lg max-w-3xl leading-relaxed text-[var(--cb-ink-soft)]">
           Lit fairs, horror gatherings, speculative cons, and indie book events. {initialFestivals.length} gatherings are on this roster.
