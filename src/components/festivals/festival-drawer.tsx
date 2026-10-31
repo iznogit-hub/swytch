@@ -3,13 +3,51 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { X, ExternalLink, MapPin, Calendar, Globe2, Tag, Film } from "lucide-react";
+import { X, ExternalLink, MapPin, Calendar, Globe2, Tag, Film, BookmarkPlus, BookmarkCheck, Share2, Check, Download } from "lucide-react";
 import type { Festival, FestivalDetails, FestivalListItem } from "@/lib/festivals/load";
 
 interface FestivalDrawerProps {
   festivalId: string | null;
   preview: FestivalListItem | null;
   onClose: () => void;
+}
+
+function downloadICS(festival: FestivalListItem, details?: FestivalDetails | null) {
+  const now = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  const slug = festival.id.replace(/[^a-z0-9]/gi, "-").toLowerCase();
+  const summary = `Festival: ${festival.name}`;
+  const location = `${festival.city}, ${festival.country}`;
+  const description = `${festival.description || ""}\nDates: ${festival.dates}\nOfficial Site: ${festival.url}`.trim();
+
+  const icsLines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Loyalties.space//Festival Dossier//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    `UID:fest-${festival.id}@loyalties.space`,
+    `DTSTAMP:${now}`,
+    `DTSTART:${now.slice(0, 8)}T090000Z`,
+    `DTEND:${now.slice(0, 8)}T180000Z`,
+    `SUMMARY:${summary}`,
+    `DESCRIPTION:${description.replace(/\n/g, "\\n")}`,
+    `LOCATION:${location}`,
+    `URL:${festival.url}`,
+    "STATUS:CONFIRMED",
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ];
+
+  const blob = new Blob([icsLines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${slug}-calendar.ics`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 
 const DETAIL_FIELDS: { key: keyof FestivalDetails; label: string }[] = [
@@ -55,6 +93,8 @@ function isRaster(url: string): boolean {
 export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerProps) {
   const [festival, setFestival] = useState<Festival | null>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+  const [saved, setSaved] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -69,6 +109,13 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
       setFestival(null);
       setStatus("idle");
       return;
+    }
+    try {
+      const raw = window.localStorage.getItem("ls-saved-festivals");
+      const ids = raw ? (JSON.parse(raw) as string[]) : [];
+      setSaved(ids.includes(festivalId));
+    } catch {
+      /* ignore */
     }
     let cancel = false;
     setStatus("loading");
@@ -93,6 +140,33 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
   }, [festivalId]);
 
   const view = festival ?? preview;
+
+  function toggleSave() {
+    if (!view) return;
+    try {
+      const raw = window.localStorage.getItem("ls-saved-festivals");
+      let ids = raw ? (JSON.parse(raw) as string[]) : [];
+      if (ids.includes(view.id)) {
+        ids = ids.filter((id) => id !== view.id);
+        setSaved(false);
+      } else {
+        ids.push(view.id);
+        setSaved(true);
+      }
+      window.localStorage.setItem("ls-saved-festivals", JSON.stringify(ids));
+      window.dispatchEvent(new Event("ls-festivals-updated"));
+    } catch {
+      setSaved(false);
+    }
+  }
+
+  function copyLink() {
+    if (!view) return;
+    const shareUrl = `${window.location.origin}/festivals?festival=${encodeURIComponent(view.id)}`;
+    navigator.clipboard.writeText(shareUrl);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  }
   if (!festivalId || !view) return null;
 
   const details = festival?.details ?? null;
@@ -170,6 +244,41 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
               aria-label="Close dossier"
             >
               <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Quick Dossier Tool Actions */}
+          <div className="flex items-center gap-2 mb-4 flex-wrap pb-3 border-b border-[var(--cb-line)]/30 text-xs font-mono">
+            <button
+              type="button"
+              onClick={toggleSave}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded border-2 border-[var(--cb-line)] transition-all ${
+                saved ? "bg-emerald-100 text-emerald-950 border-emerald-800 font-bold" : "bg-[var(--cb-panel)] hover:bg-[var(--cb-paper)]"
+              }`}
+              aria-pressed={saved}
+            >
+              {saved ? <BookmarkCheck className="w-3.5 h-3.5 text-emerald-700" /> : <BookmarkPlus className="w-3.5 h-3.5" />}
+              <span>{saved ? "Saved to Tour" : "Save Festival"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => downloadICS(view, details)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] hover:bg-[var(--cb-paper)] transition-all"
+              title="Download RFC 5545 iCalendar event (.ics)"
+            >
+              <Calendar className="w-3.5 h-3.5 text-[var(--cb-gold)]" />
+              <span>Add to Calendar (.ics)</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={copyLink}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] hover:bg-[var(--cb-paper)] transition-all"
+              title="Copy deep link to this festival dossier"
+            >
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5" />}
+              <span>{copied ? "Link Copied!" : "Share Dossier"}</span>
             </button>
           </div>
 

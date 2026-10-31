@@ -22,7 +22,16 @@ export function FestivalCard({ festival, isSelected, onSelect }: FestivalCardPro
 
   return (
     <article
+      tabIndex={0}
+      role="button"
+      aria-label={`View dossier for ${festival.name}, ${festival.city}, ${festival.country}`}
       onClick={() => onSelect(festival)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onSelect(festival);
+        }
+      }}
       className={`group relative flex flex-col justify-between p-4 rounded-xl border-3 transition-all cursor-pointer ${
         isSelected
           ? "border-[var(--cb-crimson)] bg-[var(--cb-caption)] shadow-[6px_6px_0_var(--cb-gutter)] translate-y-[-2px]"

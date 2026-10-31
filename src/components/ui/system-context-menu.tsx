@@ -12,6 +12,7 @@ import {
   BookOpen,
   Users,
   Cpu,
+  Search,
   type LucideIcon,
 } from "lucide-react";
 import { useSfx } from "@/hooks/use-sfx";
@@ -69,9 +70,9 @@ export function SystemContextMenu() {
       style={{ top: position.y, left: position.x }}
       className="fixed z-[9999] min-w-[200px] overflow-hidden rounded-lg border border-white/10 bg-black/90 p-1.5 shadow-2xl backdrop-blur-xl animate-in fade-in zoom-in-95 duration-100"
     >
-      <div className="px-2 py-1.5 text-[10px] font-mono font-bold text-gray-500 uppercase tracking-widest border-b border-white/5 mb-1 flex justify-between items-center">
+      <div className="px-2 py-1.5 text-[10px] font-mono font-bold text-stone-300 uppercase tracking-widest border-b border-white/10 mb-1 flex justify-between items-center">
         <span>LOYALTIES.SPACE</span>
-        <span className="w-1.5 h-1.5 rounded-full bg-violet-500 animate-pulse" />
+        <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />
       </div>
 
       <div className="flex flex-col gap-0.5">
@@ -87,6 +88,12 @@ export function SystemContextMenu() {
           icon={LayoutDashboard}
           label="7 Sagas Comic"
           onClick={() => router.push("/")}
+        />
+        <ContextItem
+          icon={Search}
+          label="Search Shelves"
+          shortcut="⌘K"
+          onClick={() => router.push("/search")}
         />
         <ContextItem
           icon={ArrowRight}
@@ -178,8 +185,8 @@ function ContextItem({
       className={cn(
         "group flex w-full items-center justify-between rounded-md px-2 py-1.5 text-xs transition-colors select-none font-mono",
         destructive
-          ? "text-red-500 hover:bg-red-900/20 hover:text-red-400"
-          : "text-gray-300 hover:bg-white/10 hover:text-white"
+          ? "text-red-400 hover:bg-red-900/30 hover:text-red-300"
+          : "text-stone-200 hover:bg-white/10 hover:text-white"
       )}
     >
       <div className="flex items-center gap-2">
@@ -187,7 +194,7 @@ function ContextItem({
         <span>{label}</span>
       </div>
       {shortcut && (
-        <span className="text-[9px] text-gray-600 group-hover:text-gray-400">
+        <span className="text-[9px] text-stone-400 group-hover:text-stone-200">
           {shortcut}
         </span>
       )}

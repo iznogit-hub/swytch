@@ -11,20 +11,18 @@ interface SwapModalProps {
 
 export function SwapModal({ author, onClose }: SwapModalProps) {
   const [copied, setCopied] = useState(false);
+  const [logged, setLogged] = useState(false);
   const [senderName, setSenderName] = useState("");
   const [senderBook, setSenderBook] = useState("");
   const [proposedDate, setProposedDate] = useState("");
   const [customNote, setCustomNote] = useState("");
 
   useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
+    function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
     }
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
-    }
   }, [onClose]);
 
   if (!author) return null;
@@ -48,9 +46,39 @@ ${senderName || "[Your Name]"}`;
     subject
   )}&body=${encodeURIComponent(bodyText)}`;
 
+  function recordProposal() {
+    if (!author) return;
+    const proposal = {
+      id: `swap-${Date.now()}`,
+      recipientPenName: author.penName,
+      recipientEmail: author.email,
+      senderName: senderName || "Anonymous Sovereign",
+      senderBook: senderBook || "Current Release",
+      proposedDate: proposedDate || "Upcoming season",
+      note: customNote,
+      createdAt: new Date().toISOString(),
+    };
+    try {
+      void fetch("/api/directory", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "propose_swap", ...proposal }),
+      });
+      const raw = window.localStorage.getItem("ls-sent-swaps");
+      const list = raw ? JSON.parse(raw) : [];
+      list.unshift(proposal);
+      window.localStorage.setItem("ls-sent-swaps", JSON.stringify(list));
+      window.dispatchEvent(new Event("ls-swaps-updated"));
+      setLogged(true);
+    } catch {
+      /* ignore */
+    }
+  }
+
   function handleCopy() {
     navigator.clipboard.writeText(bodyText);
     setCopied(true);
+    recordProposal();
     setTimeout(() => setCopied(false), 3000);
   }
 
@@ -187,10 +215,18 @@ ${senderName || "[Your Name]"}`;
           </span>
         </div>
 
+        {logged ? (
+          <div className="mb-4 p-2.5 rounded bg-emerald-100 border border-emerald-800 text-emerald-950 text-xs font-mono font-bold flex items-center gap-2">
+            <Check className="w-4 h-4 text-emerald-700" />
+            <span>Proposal recorded in your sent outreach history!</span>
+          </div>
+        ) : null}
+
         {/* Action Buttons */}
         <div className="flex items-center gap-3">
           <a
             href={mailtoUrl}
+            onClick={recordProposal}
             className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-[var(--cb-crimson)] text-white font-mono font-bold text-xs uppercase tracking-wider rounded-lg border-2 border-[var(--cb-line)] shadow-[3px_3px_0_var(--cb-gutter)] hover:translate-y-[-1px] transition-transform"
           >
             <Send className="w-3.5 h-3.5" />
@@ -200,7 +236,7 @@ ${senderName || "[Your Name]"}`;
             onClick={onClose}
             className="py-3 px-4 border-2 border-[var(--cb-line)] bg-[var(--cb-paper)] text-xs font-mono font-bold uppercase tracking-wider rounded-lg hover:bg-stone-200"
           >
-            Cancel
+            {logged ? "Done" : "Cancel"}
           </button>
         </div>
       </div>

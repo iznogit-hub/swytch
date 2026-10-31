@@ -46,7 +46,7 @@ export function BookRailCard({ book }: BookRailCardProps) {
           </div>
 
           {/* Year stamp bottom right */}
-          <span className="absolute bottom-1.5 right-1.5 px-1 py-0.2 text-[9px] font-mono font-bold bg-black/75 text-stone-300 rounded border border-stone-700">
+          <span className="absolute bottom-1.5 right-1.5 px-1 py-0.5 text-[9px] font-mono font-bold bg-black/90 text-white rounded border border-black shadow-[1px_1px_0_#000]">
             {book.year}
           </span>
         </div>

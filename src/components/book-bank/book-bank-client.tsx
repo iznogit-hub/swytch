@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import { Search, X } from "lucide-react";
+import React, { useState, useMemo, useEffect } from "react";
+import { Search, X, BookmarkCheck, BookOpen } from "lucide-react";
+import Link from "next/link";
 import { BookShelfRail } from "./book-shelf-rail";
 import { BookRailCard } from "./book-rail-card";
 import { ContinueReading } from "./continue-reading";
@@ -25,7 +26,27 @@ export function BookBankClient({
 }: BookBankClientProps) {
   const [query, setQuery] = useState(initialQuery);
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<"shelves" | "playlists">("shelves");
+  const [activeTab, setActiveTab] = useState<"shelves" | "playlists" | "saved">("shelves");
+  const [savedIds, setSavedIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    function loadSaved() {
+      try {
+        const raw = window.localStorage.getItem("ls-shelf");
+        setSavedIds(raw ? (JSON.parse(raw) as string[]) : []);
+      } catch {
+        setSavedIds([]);
+      }
+    }
+    loadSaved();
+    window.addEventListener("ls-shelf-updated", loadSaved);
+    return () => window.removeEventListener("ls-shelf-updated", loadSaved);
+  }, []);
+
+  const savedBooks = useMemo(
+    () => books.filter((book) => savedIds.includes(book.id)),
+    [books, savedIds]
+  );
 
   // Group books by shelf
   const shelfMap = useMemo(() => {
@@ -212,7 +233,7 @@ export function BookBankClient({
         /* 4. MAIN BROWSE VIEW: VIEW TABS + RAILS */
         <>
           {/* Navigation Sub-Tabs */}
-          <div className="flex items-center gap-3 mb-6 pb-2 border-b-2 border-[var(--cb-line)]">
+          <div className="flex items-center gap-3 mb-6 pb-2 border-b-2 border-[var(--cb-line)] flex-wrap">
             <button
               onClick={() => setActiveTab("shelves")}
               className={`px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-wider rounded border-2 transition-all ${
@@ -233,9 +254,51 @@ export function BookBankClient({
             >
               Curated Playlists
             </button>
+            <button
+              onClick={() => setActiveTab("saved")}
+              className={`px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-wider rounded border-2 transition-all flex items-center gap-1.5 ${
+                activeTab === "saved"
+                  ? "bg-[var(--cb-crimson)] text-white border-[var(--cb-line)] shadow-[2px_2px_0_var(--cb-gutter)]"
+                  : "bg-[var(--cb-panel)] border-[var(--cb-line)] text-[var(--cb-ink-soft)] hover:bg-stone-200"
+              }`}
+            >
+              <BookmarkCheck className="w-3.5 h-3.5" />
+              <span>Your Saved Shelf ({savedBooks.length})</span>
+            </button>
           </div>
 
-          {activeTab === "shelves" ? (
+          {activeTab === "saved" ? (
+            /* SAVED SHELF SECTION */
+            <div className="mb-10">
+              {savedBooks.length === 0 ? (
+                <div className="p-8 border-3 border-dashed border-[var(--cb-line)] bg-[var(--cb-panel)] rounded-xl text-center">
+                  <p className="font-bold text-base mb-1">Your saved shelf is empty</p>
+                  <p className="text-xs text-[var(--cb-ink-soft)] mb-4">
+                    Open any title album and click &quot;Add to shelf&quot; to pin public domain books here on your device.
+                  </p>
+                  <button
+                    onClick={() => setActiveTab("shelves")}
+                    className="px-4 py-2 bg-[var(--cb-crimson)] text-white font-bold text-xs uppercase tracking-wider rounded border-2 border-[var(--cb-line)] shadow-[2px_2px_0_var(--cb-gutter)]"
+                  >
+                    Explore Genre Shelves
+                  </button>
+                </div>
+              ) : (
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <p className="text-xs font-mono text-[var(--cb-ink-soft)]">
+                      {savedBooks.length} titles saved on this browser spindle.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    {savedBooks.map((book) => (
+                      <BookRailCard key={book.id} book={book} />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : activeTab === "shelves" ? (
             /* 5 HORIZONTAL GENRE SHELVES */
             <div className="space-y-4">
               {BOOK_BANK_SHELVES.map((shelfName) => {

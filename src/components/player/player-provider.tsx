@@ -38,15 +38,31 @@ interface PlayerContextValue {
   position: number;
   duration: number;
   note: string;
+  speed: number;
+  volume: number;
+  muted: boolean;
+  sleepTimer: number | null;
   play: (book: PlayableBook, mode?: PlayerMode) => void;
   toggle: () => void;
   setMode: (mode: PlayerMode) => void;
   seek: (ratio: number) => void;
+  setSpeed: (speed: number) => void;
+  setVolume: (volume: number) => void;
+  toggleMute: () => void;
+  setSleepTimer: (minutes: number | null) => void;
   registerReader: (bridge: ReaderBridge) => () => void;
 }
 
 const STORAGE_KEY = "ls-now-playing";
+const PREFS_KEY = "ls-player-prefs";
 const PlayerContext = createContext<PlayerContextValue | null>(null);
+
+export function formatTime(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds <= 0) return "0:00";
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+}
 
 export function mediaKind(url: string | null): "stream" | "catalog" | "none" {
   if (!url) return "none";
@@ -73,6 +89,10 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
   const [note, setNote] = useState("");
+  const [speed, setSpeedState] = useState(1);
+  const [volume, setVolumeState] = useState(1);
+  const [muted, setMuted] = useState(false);
+  const [sleepTimer, setSleepTimerState] = useState<number | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const readerRef = useRef<ReaderBridge | null>(null);
   const hydrated = useRef(false);
@@ -83,6 +103,17 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       setTrack(stored);
       setModeState(stored.mode);
       setPosition(stored.position || 0);
+    }
+    try {
+      const prefs = window.localStorage.getItem(PREFS_KEY);
+      if (prefs) {
+        const p = JSON.parse(prefs);
+        if (typeof p.speed === "number") setSpeedState(p.speed);
+        if (typeof p.volume === "number") setVolumeState(p.volume);
+        if (typeof p.muted === "boolean") setMuted(p.muted);
+      }
+    } catch {
+      /* private mode */
     }
     hydrated.current = true;
   }, []);
@@ -96,6 +127,67 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     }
   }, [track, mode, position]);
 
+  useEffect(() => {
+    if (!sleepTimer || sleepTimer <= 0) return;
+    const timer = setTimeout(() => {
+      audioRef.current?.pause();
+      window.speechSynthesis?.cancel();
+      setPlaying(false);
+      setSleepTimerState(null);
+      setNote("Sleep timer finished. Playback stopped.");
+    }, sleepTimer * 60 * 1000);
+    return () => clearTimeout(timer);
+  }, [sleepTimer]);
+
+  const setSpeed = useCallback((nextSpeed: number) => {
+    setSpeedState(nextSpeed);
+    if (audioRef.current) {
+      audioRef.current.playbackRate = nextSpeed;
+    }
+    try {
+      window.localStorage.setItem(PREFS_KEY, JSON.stringify({ speed: nextSpeed, volume, muted }));
+    } catch {
+      /* ignore */
+    }
+  }, [volume, muted]);
+
+  const setVolume = useCallback((v: number) => {
+    const clamped = Math.max(0, Math.min(1, v));
+    setVolumeState(clamped);
+    if (audioRef.current) {
+      audioRef.current.volume = clamped;
+    }
+    try {
+      window.localStorage.setItem(PREFS_KEY, JSON.stringify({ speed, volume: clamped, muted }));
+    } catch {
+      /* ignore */
+    }
+  }, [speed, muted]);
+
+  const toggleMute = useCallback(() => {
+    setMuted((prev) => {
+      const next = !prev;
+      if (audioRef.current) {
+        audioRef.current.muted = next;
+      }
+      try {
+        window.localStorage.setItem(PREFS_KEY, JSON.stringify({ speed, volume, muted: next }));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  }, [speed, volume]);
+
+  const setSleepTimer = useCallback((minutes: number | null) => {
+    setSleepTimerState(minutes);
+    if (minutes !== null) {
+      setNote(`Sleep timer: ${minutes}m`);
+    } else {
+      setNote("");
+    }
+  }, []);
+
   const speakBlurb = useCallback((current: StoredTrack) => {
     if (!window.speechSynthesis) {
       setNote("This browser has no read-aloud voice.");
@@ -106,12 +198,13 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     const utterance = new SpeechSynthesisUtterance(
       `${current.title}. By ${current.author}. Public domain, source Project Gutenberg.`
     );
+    utterance.rate = speed;
     utterance.onend = () => setPlaying(false);
     utterance.onerror = () => setPlaying(false);
     setPlaying(true);
     setNote("Read aloud uses the browser voice. Open the reader for the chapter.");
     window.speechSynthesis.speak(utterance);
-  }, []);
+  }, [speed]);
 
   const play = useCallback((book: PlayableBook, nextMode?: PlayerMode) => {
     const kind = mediaKind(book.librivox_url);
@@ -237,12 +330,20 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     position,
     duration,
     note,
+    speed,
+    volume,
+    muted,
+    sleepTimer,
     play,
     toggle,
     setMode,
     seek,
+    setSpeed,
+    setVolume,
+    toggleMute,
+    setSleepTimer,
     registerReader,
-  }), [duration, mode, note, play, playing, position, registerReader, seek, setMode, toggle, track]);
+  }), [duration, mode, muted, note, play, playing, position, registerReader, seek, setMode, setSleepTimer, setSpeed, setVolume, sleepTimer, speed, toggle, track, volume]);
 
   return (
     <PlayerContext.Provider value={value}>

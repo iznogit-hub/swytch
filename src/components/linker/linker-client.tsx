@@ -34,16 +34,37 @@ export function LinkerClient({
   const [builderOpen, setBuilderOpen] = useState(false);
   const [builderPrefill, setBuilderPrefill] = useState<string[]>([]);
   const [activeAuthorForSwap, setActiveAuthorForSwap] = useState<DirectoryAuthor | null>(null);
+  const [customSyndicates, setCustomSyndicates] = useState<SyndicateStore[]>([]);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
   const { setAjGhostOnPage } = usePenSeparation();
+
+  useEffect(() => {
+    function loadCustom() {
+      try {
+        const raw = window.localStorage.getItem("ls-custom-syndicates");
+        setCustomSyndicates(raw ? JSON.parse(raw) : []);
+      } catch {
+        setCustomSyndicates([]);
+      }
+    }
+    loadCustom();
+    window.addEventListener("ls-syndicates-updated", loadCustom);
+    return () => window.removeEventListener("ls-syndicates-updated", loadCustom);
+  }, []);
+
+  const mergedSyndicates = useMemo(
+    () => [...customSyndicates, ...syndicates],
+    [customSyndicates, syndicates]
+  );
 
   const publicSyndicates = useMemo(
     () =>
-      keepOneHouse(syndicates, (store): HouseTag => {
+      keepOneHouse(mergedSyndicates, (store): HouseTag => {
         const names = store.authors.map((author) => author.penName).join(" ");
         if (textNamesBothHouses(names)) return "both";
         return penHouse(names);
       }),
-    [syndicates]
+    [mergedSyndicates]
   );
   const publicPings = useMemo(
     () => keepOneHouse(pings, (ping): HouseTag => penHouse(ping.authorName)),
@@ -85,11 +106,20 @@ export function LinkerClient({
       authors[0];
     if (foundAuthor) {
       setActiveAuthorForSwap(foundAuthor);
+    } else {
+      setToastMessage(`Collaboration response sent to ${ping.authorName} for "${ping.title}"`);
+      setTimeout(() => setToastMessage(null), 5000);
     }
   }
 
   return (
     <div className="cb-issue" style={{ maxWidth: 1200 }}>
+      {toastMessage ? (
+        <div className="mb-4 p-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 flex items-center justify-between text-xs font-mono font-bold shadow-[2px_2px_0_rgba(5,150,105,0.3)]" role="status">
+          <span>✓ {toastMessage}</span>
+          <button onClick={() => setToastMessage(null)} className="underline uppercase ml-2 text-[10px]">Dismiss</button>
+        </div>
+      ) : null}
       {/* 1. HERO SECTION */}
       <header className="cb-mast mb-8">
         <div className="flex items-center gap-2 mb-2 flex-wrap">

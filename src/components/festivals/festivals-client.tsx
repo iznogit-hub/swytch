@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
-import { Search, Globe2, Filter, SlidersHorizontal, MapPin } from "lucide-react";
+import { Search, Globe2, Filter, SlidersHorizontal, MapPin, BookmarkCheck, Download } from "lucide-react";
 import { FestivalGlobe } from "./festival-globe";
 import { FestivalCard } from "./festival-card";
 import { FestivalDrawer } from "./festival-drawer";
@@ -28,6 +28,35 @@ export function FestivalsClient({ initialFestivals }: FestivalsClientProps) {
   const [pinMode, setPinMode] = useState<GlobePinMode>("cluster");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [activeFestival, setActiveFestival] = useState<FestivalListItem | null>(null);
+  const [savedIds, setSavedIds] = useState<string[]>([]);
+  const [savedOnly, setSavedOnly] = useState(false);
+
+  useEffect(() => {
+    function loadSaved() {
+      try {
+        const raw = window.localStorage.getItem("ls-saved-festivals");
+        setSavedIds(raw ? (JSON.parse(raw) as string[]) : []);
+      } catch {
+        setSavedIds([]);
+      }
+    }
+    loadSaved();
+    window.addEventListener("ls-festivals-updated", loadSaved);
+    return () => window.removeEventListener("ls-festivals-updated", loadSaved);
+  }, []);
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const queryId = params.get("festival");
+      if (queryId) {
+        const target = initialFestivals.find((f) => f.id === queryId);
+        if (target) setActiveFestival(target);
+      }
+    } catch {
+      /* ignore */
+    }
+  }, [initialFestivals]);
 
   const countries = useMemo(() => Array.from(new Set(initialFestivals.map((row) => row.country))).sort(), [initialFestivals]);
   const languages = useMemo(() => Array.from(new Set(initialFestivals.map((row) => row.language))).sort(), [initialFestivals]);
@@ -59,6 +88,7 @@ export function FestivalsClient({ initialFestivals }: FestivalsClientProps) {
             row.genres.some((genre) => genre.toLowerCase().includes(q));
           if (!matches) return false;
         }
+        if (savedOnly && !savedIds.includes(row.id)) return false;
         if (selectedCountry !== "all" && row.country !== selectedCountry) return false;
         if (!selectedTiers.includes(row.tier)) return false;
         if (selectedGenre !== "all" && !row.genres.some((genre) => genre.toLowerCase().includes(selectedGenre.toLowerCase()))) return false;
@@ -79,7 +109,7 @@ export function FestivalsClient({ initialFestivals }: FestivalsClientProps) {
         const mB = b.month ? months.indexOf(b.month as (typeof FESTIVAL_MONTHS)[number]) : 99;
         return mA - mB || a.name.localeCompare(b.name);
       });
-  }, [initialFestivals, searchQuery, selectedCountry, selectedTiers, selectedGenre, selectedLanguage, selectedMonth, selectedFormat, sortBy]);
+  }, [initialFestivals, savedOnly, savedIds, searchQuery, selectedCountry, selectedTiers, selectedGenre, selectedLanguage, selectedMonth, selectedFormat, sortBy]);
 
   const upcoming = useMemo(() => {
     const now = new Date().getMonth();
@@ -101,9 +131,34 @@ export function FestivalsClient({ initialFestivals }: FestivalsClientProps) {
     setVisibleCount(PAGE_SIZE);
   }
 
+  function exportCSV() {
+    const headers = ["ID", "Name", "City", "Country", "Dates", "Tier", "Language", "Genres", "Format", "Website"];
+    const rows = filteredFestivals.map((f) => [
+      `"${f.id.replace(/"/g, '""')}"`,
+      `"${f.name.replace(/"/g, '""')}"`,
+      `"${f.city.replace(/"/g, '""')}"`,
+      `"${f.country.replace(/"/g, '""')}"`,
+      `"${f.dates.replace(/"/g, '""')}"`,
+      `"${f.tier}"`,
+      `"${f.language.replace(/"/g, '""')}"`,
+      `"${f.genres.join(", ").replace(/"/g, '""')}"`,
+      `"${(f.format || "").replace(/"/g, '""')}"`,
+      `"${f.url.replace(/"/g, '""')}"`,
+    ]);
+    const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `festivals-tour-itinerary-${new Date().toISOString().slice(0, 10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
   function resetFilters() {
     setSearchQuery("");
     setSelectedCountry("all");
+    setSavedOnly(false);
     setSelectedTiers(["T1", "T2", "T3", "T4"]);
     setSelectedGenre("all");
     setSelectedLanguage("all");
@@ -276,7 +331,7 @@ export function FestivalsClient({ initialFestivals }: FestivalsClientProps) {
               </label>
             </div>
 
-            <div className="mt-4 flex gap-1.5">
+            <div className="mt-4 flex gap-1.5 flex-wrap">
               {(["T1", "T2", "T3", "T4"] as FestivalTier[]).map((tier) => {
                 const active = selectedTiers.includes(tier);
                 return (
@@ -284,22 +339,44 @@ export function FestivalsClient({ initialFestivals }: FestivalsClientProps) {
                     key={tier}
                     type="button"
                     onClick={() => toggleTier(tier)}
-                    className={`flex-1 py-1 text-xs font-mono font-bold rounded border-2 ${active ? "bg-[var(--cb-line)] text-[var(--cb-paper)]" : "bg-[var(--cb-paper)] border-[var(--cb-line)] opacity-60"}`}
+                    className={`flex-1 min-w-[50px] py-1 text-xs font-mono font-bold rounded border-2 ${active ? "bg-[var(--cb-line)] text-[var(--cb-paper)]" : "bg-[var(--cb-paper)] border-[var(--cb-line)] opacity-60"}`}
                   >
                     {tier}
                   </button>
                 );
               })}
+              <button
+                type="button"
+                onClick={() => setSavedOnly(!savedOnly)}
+                className={`px-3 py-1 text-xs font-mono font-bold rounded border-2 flex items-center justify-center gap-1.5 ${
+                  savedOnly ? "bg-[var(--cb-crimson)] text-white border-[var(--cb-line)]" : "bg-[var(--cb-paper)] border-[var(--cb-line)]"
+                }`}
+                aria-pressed={savedOnly}
+              >
+                <BookmarkCheck className="w-3.5 h-3.5" />
+                <span>Saved ({savedIds.length})</span>
+              </button>
             </div>
           </div>
 
-          <div className="flex items-center justify-between mb-4 px-1 text-xs font-mono text-[var(--cb-ink-soft)]">
+          <div className="flex items-center justify-between mb-4 px-1 text-xs font-mono text-[var(--cb-ink-soft)] flex-wrap gap-2">
             <span>
               Showing <strong>{Math.min(visibleCount, filteredFestivals.length)}</strong> of {filteredFestivals.length}. Roster total {initialFestivals.length}. Dates TBA in this view: {undatedCount}.
             </span>
-            <button type="button" onClick={resetFilters} className="font-bold text-[var(--cb-crimson)] underline">
-              Reset
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={exportCSV}
+                className="font-bold flex items-center gap-1 text-[var(--cb-gold)] hover:underline"
+                title="Export currently filtered festival roster to CSV spreadsheet"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Export Itinerary (CSV)</span>
+              </button>
+              <button type="button" onClick={resetFilters} className="font-bold text-[var(--cb-crimson)] underline">
+                Reset
+              </button>
+            </div>
           </div>
 
           {filteredFestivals.length === 0 ? (

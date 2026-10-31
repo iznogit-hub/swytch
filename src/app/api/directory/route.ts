@@ -29,3 +29,39 @@ export async function GET(request: NextRequest) {
     total: authors.length,
   });
 }
+
+export async function POST(request: NextRequest) {
+  if (!directoryEnabled()) {
+    return NextResponse.json({ error: "SIGNAL_LOST: Feature disabled" }, { status: 404 });
+  }
+
+  try {
+    const body = await request.json();
+    const action = body?.action;
+
+    if (action === "propose_swap") {
+      const { recipientPenName, recipientEmail, senderName, senderBook, proposedDate, note } = body;
+      if (!recipientPenName) {
+        return NextResponse.json({ error: "Recipient pen name required" }, { status: 400 });
+      }
+
+      const proposal = {
+        id: `swap-${Date.now()}`,
+        recipientPenName,
+        recipientEmail: recipientEmail || "",
+        senderName: senderName || "Anonymous Sovereign",
+        senderBook: senderBook || "Upcoming Title",
+        proposedDate: proposedDate || "Upcoming season",
+        note: note || "",
+        status: "Dispatched",
+        createdAt: new Date().toISOString(),
+      };
+
+      return NextResponse.json({ ok: true, proposal });
+    }
+
+    return NextResponse.json({ error: "Unknown action" }, { status: 400 });
+  } catch {
+    return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
+  }
+}

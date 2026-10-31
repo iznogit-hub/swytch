@@ -1456,13 +1456,62 @@ html[data-comic-theme="dark"] .dc-house-desk p {
   text-decoration: none;
 }
 
-.ls-now-play {
+.ls :focus-visible {
+  outline: 3px solid var(--cb-crimson) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(157, 28, 47, 0.25) !important;
+}
+
+html[data-comic-theme="dark"] .ls :focus-visible {
+  outline: 3px solid var(--cb-gold) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(231, 197, 106, 0.3) !important;
+}
+
+.ls-now-time {
+  font-family: var(--nz-display), monospace;
+  font-size: 0.72rem;
+  color: var(--cb-ink-soft);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ls-now-speed,
+.ls-now-timer,
+.ls-now-vol-btn {
+  border: 2px solid var(--cb-line);
+  background: var(--cb-paper);
+  color: var(--cb-ink);
+  font-family: var(--nz-display), Palatino, serif;
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 4px 7px;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: var(--cb-crimson);
-  color: var(--cb-bone);
+  gap: 4px;
+  min-height: 32px;
 }
+
+.ls-now-speed:hover,
+.ls-now-timer:hover,
+.ls-now-vol-btn:hover {
+  background: var(--cb-yellow);
+}
+
+.ls-touch-target {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ls-tabs a,
+.ls-tabs button {
+  min-height: 44px;
+}
+
 
 .ls-now-modes button[aria-pressed="true"],
 .ls-sidebar a[aria-current="page"],

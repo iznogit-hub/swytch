@@ -146,10 +146,10 @@ export function FestivalGlobe({
   if (prefersReducedMotion) {
     return (
       <div className={`p-6 border-2 border-stone-800 bg-stone-900/40 rounded-xl text-center ${className}`}>
-        <p className="text-sm uppercase tracking-widest text-amber-500 font-bold mb-2">
+        <p className="text-sm uppercase tracking-widest text-amber-400 font-bold mb-2">
           Interactive Globe Paused (Reduced Motion)
         </p>
-        <p className="text-xs text-stone-400 max-w-md mx-auto">
+        <p className="text-xs text-stone-200 max-w-md mx-auto">
           {festivals.length} gatherings on the roster. The directory below stays usable while the globe is paused.
         </p>
       </div>
@@ -187,6 +187,7 @@ export function FestivalGlobe({
       >
         <canvas
           ref={canvasRef}
+          aria-hidden="true"
           style={{
             width: "100%",
             height: "100%",
@@ -198,7 +199,7 @@ export function FestivalGlobe({
         />
 
         {/* Floating Controls Overlay */}
-        <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[11px] font-mono text-stone-400 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-md border border-stone-800">
+        <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[11px] font-mono text-stone-200 bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-md border border-stone-700">
           <span>
             Drag to spin · {pinsForGlobe(festivals, pinMode).length} pins · {festivals.length} on the roster
           </span>

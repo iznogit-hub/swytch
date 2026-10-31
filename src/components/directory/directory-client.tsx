@@ -20,7 +20,23 @@ export function DirectoryClient({ initialAuthors, locale = "en" }: DirectoryClie
   const [selectedGenre, setSelectedGenre] = useState<DirectoryGenre>("All");
   const [selectedSwapStatus, setSelectedSwapStatus] = useState<string>("all");
   const [activeAuthorForSwap, setActiveAuthorForSwap] = useState<DirectoryAuthor | null>(null);
+  const [sentSwaps, setSentSwaps] = useState<any[]>([]);
+  const [outreachOpen, setOutreachOpen] = useState(false);
   const { setAjGhostOnPage } = usePenSeparation();
+
+  useEffect(() => {
+    function loadSwaps() {
+      try {
+        const raw = window.localStorage.getItem("ls-sent-swaps");
+        setSentSwaps(raw ? JSON.parse(raw) : []);
+      } catch {
+        setSentSwaps([]);
+      }
+    }
+    loadSwaps();
+    window.addEventListener("ls-swaps-updated", loadSwaps);
+    return () => window.removeEventListener("ls-swaps-updated", loadSwaps);
+  }, []);
 
   const filteredAuthors = useMemo(() => {
     const matched = initialAuthors.filter((author) => {
@@ -93,13 +109,52 @@ export function DirectoryClient({ initialAuthors, locale = "en" }: DirectoryClie
               <strong>Opt-In Directory Rules:</strong> Personal outreach only. Strict do-not-contact lists enforced. Automated list scraping is forbidden.
             </span>
           </div>
-          <Link
-            href="/netherfiend/authors/apply"
-            className="text-xs font-bold text-[var(--cb-crimson)] underline hover:opacity-80"
-          >
-            Apply to list your pen name →
-          </Link>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setOutreachOpen(!outreachOpen)}
+              className="px-3 py-1.5 bg-[var(--cb-panel)] text-[var(--cb-ink)] font-mono text-xs font-bold uppercase rounded border-2 border-[var(--cb-line)] flex items-center gap-1.5 shadow-[2px_2px_0_var(--cb-gutter)] hover:bg-[var(--cb-paper)]"
+            >
+              <Mail className="w-3.5 h-3.5 text-[var(--cb-crimson)]" />
+              <span>Outreach Sent ({sentSwaps.length})</span>
+            </button>
+            <Link
+              href="/netherfiend/authors/apply"
+              className="text-xs font-bold text-[var(--cb-crimson)] underline hover:opacity-80"
+            >
+              Apply to list your pen name →
+            </Link>
+          </div>
         </div>
+
+        {/* Sent Outreach Drawer */}
+        {outreachOpen ? (
+          <div className="mt-4 p-4 rounded-xl border-3 border-[var(--cb-line)] bg-[var(--cb-panel)] shadow-[4px_4px_0_var(--cb-gutter)]">
+            <div className="flex items-center justify-between pb-2 border-b border-[var(--cb-line)] mb-3">
+              <h3 className="font-bold text-sm font-mono uppercase text-[var(--cb-crimson)]">
+                Your Sent Swap Proposals ({sentSwaps.length})
+              </h3>
+              <button onClick={() => setOutreachOpen(false)} className="text-xs underline font-mono">Close</button>
+            </div>
+            {sentSwaps.length === 0 ? (
+              <p className="text-xs text-[var(--cb-ink-soft)] font-mono">No outreach proposals logged yet. Click &quot;Request Swap&quot; on any author card.</p>
+            ) : (
+              <div className="space-y-2 max-h-60 overflow-y-auto">
+                {sentSwaps.map((swap, index) => (
+                  <div key={swap.id || index} className="p-2.5 rounded border border-[var(--cb-line)] bg-[var(--cb-paper)] text-xs font-mono flex items-center justify-between gap-2">
+                    <div>
+                      <strong>To: {swap.recipientPenName}</strong> ({swap.recipientEmail})
+                      <div className="text-[11px] text-[var(--cb-ink-soft)]">Your book: {swap.senderBook} · Proposed: {swap.proposedDate}</div>
+                    </div>
+                    <span className="px-2 py-0.5 text-[10px] uppercase font-bold rounded bg-emerald-100 text-emerald-900 border border-emerald-700 flex-shrink-0">
+                      Dispatched
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : null}
       </header>
 
       {/* 2. TOOLBAR: SEARCH & GENRE TABS */}

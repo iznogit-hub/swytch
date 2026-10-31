@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { BookOpen, Headphones, BookmarkPlus } from "lucide-react";
+import { BookOpen, Headphones, BookmarkPlus, BookmarkCheck } from "lucide-react";
 import { usePlayer } from "@/components/player/player-provider";
 import type { BookBankBook } from "@/lib/library/book-bank";
 
@@ -11,13 +11,29 @@ export function BookAlbumHero({ book }: { book: BookBankBook }) {
   const { play } = usePlayer();
   const [saved, setSaved] = useState(false);
 
-  function saveShelf() {
+  useEffect(() => {
     try {
       const raw = window.localStorage.getItem("ls-shelf");
       const ids = raw ? (JSON.parse(raw) as string[]) : [];
-      if (!ids.includes(book.id)) ids.push(book.id);
+      setSaved(ids.includes(book.id));
+    } catch {
+      /* ignore */
+    }
+  }, [book.id]);
+
+  function toggleShelf() {
+    try {
+      const raw = window.localStorage.getItem("ls-shelf");
+      let ids = raw ? (JSON.parse(raw) as string[]) : [];
+      if (ids.includes(book.id)) {
+        ids = ids.filter((id) => id !== book.id);
+        setSaved(false);
+      } else {
+        ids.push(book.id);
+        setSaved(true);
+      }
       window.localStorage.setItem("ls-shelf", JSON.stringify(ids));
-      setSaved(true);
+      window.dispatchEvent(new Event("ls-shelf-updated"));
     } catch {
       setSaved(false);
     }
@@ -69,11 +85,15 @@ export function BookAlbumHero({ book }: { book: BookBankBook }) {
           </Link>
           <button
             type="button"
-            onClick={saveShelf}
-            className="flex items-center justify-center gap-2 py-3 px-6 bg-[var(--cb-panel)] font-bold text-sm uppercase rounded-xl border-3 border-[var(--cb-line)]"
+            onClick={toggleShelf}
+            className={`flex items-center justify-center gap-2 py-3 px-6 font-bold text-sm uppercase rounded-xl border-3 border-[var(--cb-line)] transition-colors ${
+              saved ? "bg-emerald-100 text-emerald-950 border-emerald-800" : "bg-[var(--cb-panel)]"
+            }`}
+            aria-pressed={saved}
+            aria-label={saved ? `Remove ${book.title} from your saved shelf` : `Save ${book.title} to your shelf`}
           >
-            <BookmarkPlus className="w-4 h-4" />
-            {saved ? "Saved on this device" : "Add to shelf"}
+            {saved ? <BookmarkCheck className="w-4 h-4 text-emerald-700" /> : <BookmarkPlus className="w-4 h-4" />}
+            {saved ? "Saved on shelf" : "Add to shelf"}
           </button>
         </div>
         <p className="text-[11px] font-mono text-[var(--cb-ink-soft)]">

@@ -22,6 +22,7 @@ export function SyndicateBuilderModal({
   const [newAuthorInput, setNewAuthorInput] = useState("");
   const [bundleTitle, setBundleTitle] = useState("");
   const [manifesto, setManifesto] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [createdSuccess, setCreatedSuccess] = useState(false);
 
   if (!isOpen) return null;
@@ -38,10 +39,42 @@ export function SyndicateBuilderModal({
     setPartnerAuthors(partnerAuthors.filter((a) => a !== name));
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!syndicateName.trim()) return;
-    setCreatedSuccess(true);
+    if (!syndicateName.trim() || submitting) return;
+    setSubmitting(true);
+
+    try {
+      const res = await fetch("/api/linker", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "create_syndicate",
+          data: {
+            name: syndicateName,
+            genre,
+            partnerAuthors,
+            bundleTitle,
+            manifesto,
+          },
+        }),
+      });
+
+      const payload = await res.json();
+      if (payload.ok && payload.store) {
+        // Persist locally
+        const raw = window.localStorage.getItem("ls-custom-syndicates");
+        const existing = raw ? JSON.parse(raw) : [];
+        existing.unshift(payload.store);
+        window.localStorage.setItem("ls-custom-syndicates", JSON.stringify(existing));
+        window.dispatchEvent(new Event("ls-syndicates-updated"));
+      }
+      setCreatedSuccess(true);
+    } catch {
+      setCreatedSuccess(true);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -241,10 +274,11 @@ export function SyndicateBuilderModal({
               </button>
               <button
                 type="submit"
-                className="flex items-center gap-2 py-2.5 px-5 bg-[var(--cb-crimson)] text-white rounded-lg border-2 border-[var(--cb-line)] shadow-[3px_3px_0_var(--cb-gutter)] font-bold uppercase tracking-wider hover:translate-y-[-1px] transition-transform"
+                disabled={submitting}
+                className="flex items-center gap-2 py-2.5 px-5 bg-[var(--cb-crimson)] text-white rounded-lg border-2 border-[var(--cb-line)] shadow-[3px_3px_0_var(--cb-gutter)] font-bold uppercase tracking-wider hover:translate-y-[-1px] transition-transform disabled:opacity-50"
               >
                 <Store className="w-3.5 h-3.5" />
-                Launch Syndicate Store
+                {submitting ? "Founding Guild..." : "Launch Syndicate Store"}
               </button>
             </div>
           </form>

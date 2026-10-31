@@ -14,6 +14,9 @@ export const NAV_ICONS: Record<string, string> = {
   "/catalog": "🏛️",
   "/library": "📚",
   "/read/netherfiend": "📜",
+  "/seats": "💺",
+  "/letters": "✉️",
+  "/cart": "🛒",
 };
 
 export function StoreNav({ links }: { links: readonly { href: string; label: string }[] }) {

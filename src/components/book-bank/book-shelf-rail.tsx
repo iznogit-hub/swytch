@@ -46,20 +46,20 @@ export function BookShelfRail({ title, kicker, lede, books }: BookShelfRailProps
         </div>
 
         {/* Scroll Arrows */}
-        <div className="hidden sm:flex items-center gap-1.5">
+        <div className="hidden sm:flex items-center gap-2">
           <button
             onClick={() => scroll("left")}
-            className="p-1.5 rounded border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] text-[var(--cb-ink)] hover:bg-[var(--cb-paper)] active:translate-y-0.5 transition-all shadow-[2px_2px_0_var(--cb-gutter)]"
+            className="w-10 h-10 flex items-center justify-center rounded-lg border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] text-[var(--cb-ink)] hover:bg-[var(--cb-paper)] active:translate-y-0.5 transition-all shadow-[2px_2px_0_var(--cb-gutter)]"
             aria-label={`Scroll ${title} left`}
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={() => scroll("right")}
-            className="p-1.5 rounded border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] text-[var(--cb-ink)] hover:bg-[var(--cb-paper)] active:translate-y-0.5 transition-all shadow-[2px_2px_0_var(--cb-gutter)]"
+            className="w-10 h-10 flex items-center justify-center rounded-lg border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] text-[var(--cb-ink)] hover:bg-[var(--cb-paper)] active:translate-y-0.5 transition-all shadow-[2px_2px_0_var(--cb-gutter)]"
             aria-label={`Scroll ${title} right`}
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-5 h-5" />
           </button>
         </div>
       </div>
