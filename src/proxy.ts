@@ -48,7 +48,7 @@ const PUBLIC_PAGES = [
   /^\/linker(?:\/|$)/,
   /^\/book-bank(?:\/|$)/,
   /^\/gallery(?:\/|$)/,
-  /^\/(?:facebook|instagram|whatsapp|mailerlite|growth|bookclicker|analytics|dashboard|outreach|playbooks|pr-distribution|telegram|ugc|team|clients|events|system|settings|onboarding|advisor|overseer|niche|leads|explorer|telemetry|pseo|publishing|data-collection|data-os|launch-readiness|master-check|auth|blog|explore|vip)(?:\/|$)/,
+  /^\/(?:advisor|niche|auth|blog|explore|vip|settings)(?:\/|$)/,
 ];
 
 const PUBLIC_API = [

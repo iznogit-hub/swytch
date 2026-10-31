@@ -38,36 +38,9 @@ export function Rule() {
   return null;
 }
 
-const DESK_LABELS: Record<string, string> = {
-  "/dashboard": "Overview",
-  "/facebook": "Pages",
-  "/instagram": "Instagram",
-  "/whatsapp": "WhatsApp",
-  "/mailerlite": "Letter desk",
-  "/growth": "Growth",
-  "/bookclicker": "Book desk",
-  "/analytics": "Analytics",
-  "/outreach": "Outreach",
-  "/playbooks": "Playbooks",
-  "/pr-distribution": "Press",
-  "/telegram": "Reader hall",
-  "/ugc": "Reader posts",
-  "/team": "Team",
-  "/clients": "Clients",
-  "/events": "Events",
-  "/system": "System",
-  "/onboarding": "Onboarding",
-  "/advisor": "Advisor",
-  "/overseer": "Overseer",
-  "/leads": "Leads",
-  "/explorer": "Explorer",
-  "/publishing": "Publishing",
-  "/telemetry": "Telemetry",
-  "/pseo": "Page desk",
-};
-
 function deskLabel(href: string): string {
-  return DESK_LABELS[href] ?? href.replace(/^\//, "");
+  if (href === "/advisor") return "Advisor";
+  return href.replace(/^\//, "");
 }
 
 export function StorefrontShell({ children, locale = "en" }: { children: ReactNode; locale?: Locale }) {
@@ -102,7 +75,7 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
     { href: "/netherfiend/authors/apply", label: "Apply", group: "desk" },
     { href: "/arc", label: "Advance readers", group: "desk" },
     ...Object.keys(DESKS)
-      .filter((href) => !href.includes("[") && href.split("/").filter(Boolean).length === 1)
+      .filter((href) => href === "/advisor")
       .map((href) => ({ href, label: deskLabel(href), group: "desk" as const })),
   ];
 
