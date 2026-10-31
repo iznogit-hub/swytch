@@ -50,6 +50,9 @@ const en = {
   "bookBank.lede": "Stream free public-domain classics across 5 curated shelves with zero paywalls.",
   "directory.title": "Author Directory & Swap Network",
   "directory.lede": "Find indie book authors categorized by genre. Browse books and connect directly for newsletter swaps and cross-promotions.",
+  "nav.linker": "Linker AI",
+  "linker.title": "Linker · AI Author Syndicates & Co-Op Stores",
+  "linker.lede": "Where independent authors join forces. AI matchmaking, live collaboration pings, and multi-author Syndicate Stores.",
 } as const;
 
 const es: Record<keyof typeof en, string> = {
@@ -97,6 +100,9 @@ const es: Record<keyof typeof en, string> = {
   "bookBank.lede": "Transmita clásicos gratuitos de dominio público en 5 estantes seleccionados sin muros de pago.",
   "directory.title": "Directorio de Autores y Red de Intercambio",
   "directory.lede": "Encuentre autores independientes por género. Conéctese directamente para intercambios de boletines y promociones cruzadas.",
+  "nav.linker": "Linker IA",
+  "linker.title": "Linker · Sindicatos de Autores y Tiendas Cooperativas",
+  "linker.lede": "Donde los autores independientes unen fuerzas. Coincidencias por IA, alertas de colaboración y tiendas conjuntas.",
 };
 
 const hi: Record<keyof typeof en, string> = {
@@ -144,6 +150,9 @@ const hi: Record<keyof typeof en, string> = {
   "bookBank.lede": "बिना किसी भुगतान के 5 चुनिंदा अलमारियों में सार्वजनिक डोमेन की कालजयी रचनाएँ पढ़ें।",
   "directory.title": "लेखक निर्देशिका और स्वैप नेटवर्क",
   "directory.lede": "शैली के अनुसार स्वतंत्र पुस्तक लेखकों को खोजें। न्यूज़लेटर स्वैप और क्रॉस-प्रमोशन के लिए सीधे संपर्क करें।",
+  "nav.linker": "लिंकर एआई",
+  "linker.title": "लिंकर · एआई लेखक सिंडिकेट और सह-ऑप स्टोर",
+  "linker.lede": "जहाँ स्वतंत्र लेखक एकजुट होते हैं। एआई मैचमेकिंग, लाइव सहयोग पिंग और संयुक्त सिंडिकेट स्टोर।",
 };
 
 export const MESSAGES: Record<Locale, Record<keyof typeof en, string>> = { en, es, hi };
