@@ -92,7 +92,7 @@ export function SyndicateBuilderModal({
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-[var(--cb-crimson)] text-white">
-                LINKER · AI SYNDICATE BUILDER
+                LINKER · SYNDICATE BUILDER
               </span>
               <span className="text-xs font-mono text-[var(--cb-ink-soft)]">
                 Multi-Author Co-Op Store

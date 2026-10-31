@@ -99,7 +99,7 @@ const PANEL_DIALOGUE_SCRIPT: Array<{
   { speaker: "ottoline", quote: "150 hand-screened, passionate thriller readers receive advance copies. We ask only for their honest truth." },
   { speaker: "hush", quote: "Amazon banwave strikes! The competitor lost 1,800 fake reviews overnight and was penalized down the search ranks." },
   { speaker: "author", quote: "150 ARC readers posted analytical, passionate reviews across Goodreads and Reddit. Readers see the truth." },
-  { speaker: "izno", quote: "Organic momentum is an unassailable fortress. Algorithms change, bots get banned, but human devotion endures." },
+  { speaker: "izno", quote: "Organic momentum is an unassailable fortress. Platforms change, but a reader's devotion endures." },
 
   // SAGA VII: The Sovereign Covenant (Panels 48 to 55)
   { speaker: "author", quote: "I didn't want to just sell $4.99 ebooks. I created an expansive universe with deep lore. I want a permanent house." },
@@ -651,7 +651,7 @@ export function ComicExperience() {
                   boxShadow: "2px 2px 0px var(--border-ink)",
                 }}
               >
-                ⚡ Linker AI (Co-Ops)
+                ⚡ Linker
               </Link>
             )}
             <Link
@@ -2282,7 +2282,7 @@ export function ComicExperience() {
                       boxShadow: "2px 2px 0px #090d16",
                     }}
                   >
-                    ⚡ Linker AI (Co-Ops)
+                    ⚡ Linker
                   </Link>
                 )}
               </div>

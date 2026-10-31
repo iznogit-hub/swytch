@@ -55,6 +55,8 @@ const PUBLIC_API = [
   /^\/api\/shop\/razorpay\/(?:webhook|confirm)$/,
   /^\/api\/data-deletion(?:\/|$)/,
   /^\/api\/library\/(?:progress|narrate)$/,
+  /^\/api\/library\/read(?:\/|$)/,
+  /^\/api\/directory(?:\/|$)/,
   /^\/api\/festivals(?:\/|$)/,
   /^\/api\/nazarick\/subscribe$/,
   /^\/api\/nazarick\/contact$/,

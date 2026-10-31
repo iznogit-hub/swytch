@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { MapPin, Calendar, ExternalLink, ArrowRight } from "lucide-react";
 import type { FestivalListItem } from "@/lib/festivals/load";
 
@@ -104,8 +105,15 @@ export function FestivalCard({ festival, isSelected, onSelect }: FestivalCardPro
         {/* Card Action footer */}
         <div className="pt-2 border-t border-[var(--cb-line)] flex items-center justify-between text-xs font-bold uppercase tracking-wider">
           <span className="text-[var(--cb-crimson)] group-hover:underline flex items-center gap-1">
-            Dossier & Floor Plan <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            Dossier <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
           </span>
+          <Link
+            href={`/festivals/${festival.id}`}
+            onClick={(event) => event.stopPropagation()}
+            className="underline text-[var(--cb-ink)]"
+          >
+            Page
+          </Link>
           {festival.url.startsWith("http") && (
             <a
               href={festival.url}

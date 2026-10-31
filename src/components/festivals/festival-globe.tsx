@@ -5,9 +5,12 @@ import createGlobe from "cobe";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import type { FestivalListItem } from "@/lib/festivals/load";
 import { pinsForGlobe, type GlobePinMode } from "@/lib/festivals/cluster";
+import type { VenuePin } from "@/lib/places/types";
 
 interface FestivalGlobeProps {
   festivals: FestivalListItem[];
+  venues?: VenuePin[];
+  showVenues?: boolean;
   selectedFestival: FestivalListItem | null;
   onSelectFestival?: (festival: FestivalListItem) => void;
   pinMode?: GlobePinMode;
@@ -28,6 +31,8 @@ interface FestivalGlobeProps {
  */
 export function FestivalGlobe({
   festivals,
+  venues = [],
+  showVenues = false,
   selectedFestival,
   onSelectFestival: _onSelectFestival,
   pinMode = "cluster",
@@ -81,6 +86,13 @@ export function FestivalGlobe({
       };
     });
 
+    if (showVenues) {
+      for (const venue of venues) {
+        if (!Number.isFinite(venue.lat) || !Number.isFinite(venue.lng)) continue;
+        markers.push({ location: [venue.lat, venue.lng], size: 0.02 });
+      }
+    }
+
     let currentPhi = phiRef.current;
     let currentTheta = thetaRef.current;
 
@@ -132,7 +144,7 @@ export function FestivalGlobe({
     }, 50);
 
     return () => globe.destroy();
-  }, [festivals, selectedFestival, prefersReducedMotion, pinMode]);
+  }, [festivals, venues, showVenues, selectedFestival, prefersReducedMotion, pinMode]);
 
   if (!mounted) {
     return (

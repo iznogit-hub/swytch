@@ -1,4 +1,7 @@
 import sampleData from "@/data/festivals/festivals-sample.json";
+import { FESTIVAL_MONTHS } from "@/lib/festivals/constants";
+
+export { FESTIVAL_MONTHS } from "@/lib/festivals/constants";
 
 export type FestivalTier = "T1" | "T2" | "T3" | "T4";
 
@@ -69,8 +72,6 @@ export interface FestivalFilters {
   q?: string;
   sort?: "date" | "tier" | "name" | "country";
 }
-
-export const FESTIVAL_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
 
 const TIER_ORDER: Record<FestivalTier, number> = {
   T1: 1,

@@ -3,7 +3,7 @@
 import React, { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { BookRailCard } from "./book-rail-card";
-import type { BookBankBook } from "@/lib/library/book-bank";
+import type { BookBankBook } from "@/lib/library/types";
 
 interface BookShelfRailProps {
   title: string;

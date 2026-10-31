@@ -1,30 +1,43 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DirectoryClient } from "@/components/directory/directory-client";
-import { loadAllDirectoryAuthors } from "@/lib/directory/load";
+import { queryDirectory } from "@/lib/directory/load";
 import { directoryEnabled } from "@/lib/flags";
-import { separateByPenName } from "@/lib/pen-names";
-import { getLocale } from "@/lib/i18n";
 import { absoluteUrl } from "@/lib/nazarick/site";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "Author Directory & Swap Network",
-    description:
-      "Find indie book authors categorized by genre. Browse featured books and connect directly for newsletter swaps and cross-promotions.",
+    title: "Directory",
+    description: "Authors, festival organisers, illustrators, publishers, book clubs, editors, bookshops, and agents.",
     alternates: { canonical: absoluteUrl("/directory") },
   };
 }
 
-export default async function DirectoryPage() {
-  if (!directoryEnabled()) {
-    notFound();
-  }
+export default async function DirectoryPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string; genre?: string; q?: string; page?: string }>;
+}) {
+  if (!directoryEnabled()) notFound();
 
-  const locale = await getLocale();
-  const authors = separateByPenName(await loadAllDirectoryAuthors());
+  const params = await searchParams;
+  const page = Number(params.page);
+  const result = await queryDirectory({
+    category: params.category,
+    genre: params.genre,
+    q: params.q,
+    page: Number.isFinite(page) ? page : 1,
+    pageSize: 24,
+  });
 
-  return <DirectoryClient initialAuthors={authors} locale={locale} />;
+  return (
+    <DirectoryClient
+      result={result}
+      category={params.category || "all"}
+      genre={params.genre || "all"}
+      query={params.q?.trim() || ""}
+    />
+  );
 }

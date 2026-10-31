@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { BookMarked, ArrowRight } from "lucide-react";
-import type { BookBankBook } from "@/lib/library/book-bank";
+import type { BookBankBook } from "@/lib/library/types";
 
 interface ContinueReadingProps {
   books: BookBankBook[];
@@ -52,9 +52,8 @@ export function ContinueReading({ books }: ContinueReadingProps) {
 
   // Resolve matching book if possible
   const idMatch = /^pd-(\d+)$/.exec(progress.slug);
-  const matchedBook = idMatch
-    ? books.find((b) => b.gutenberg_id === Number(idMatch[1]))
-    : null;
+  const matchedBook = books.find((book) => book.id === progress.slug) ||
+    (idMatch ? books.find((book) => book.gutenberg_id === Number(idMatch[1])) : null);
 
   const displayTitle = matchedBook?.title || progress.title || "Your active reading session";
   const authorName = matchedBook?.author || "";
@@ -81,7 +80,7 @@ export function ContinueReading({ books }: ContinueReadingProps) {
       </div>
 
       <Link
-        href={`/read/${progress.slug}`}
+        href={matchedBook ? `/library/${matchedBook.id}/read` : `/library`}
         className="flex items-center justify-center gap-2 py-2 px-5 bg-[var(--cb-crimson)] text-white text-xs font-mono font-bold uppercase tracking-wider rounded border-2 border-[var(--cb-line)] shadow-[2px_2px_0_var(--cb-gutter)] hover:translate-y-[-1px] transition-transform"
       >
         <span>Resume Reading</span>

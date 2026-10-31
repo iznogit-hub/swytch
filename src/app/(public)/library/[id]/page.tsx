@@ -95,19 +95,28 @@ export default async function BookDetailPage({
                 Listen to {book.title}
               </h3>
               <p className="text-xs text-[var(--cb-ink-soft)] max-w-xl mt-1">
-                LibriVox volunteer audio. This link opens the LibriVox catalog. The house does not stream that page itself.
+                {book.audio?.totaltime ? `${book.audio.totaltime}${book.audio.language ? ` · ${book.audio.language}` : ""}. ` : ""}
+                The reading room plays the LibriVox tracks. The catalog link stays beside it.
               </p>
             </div>
 
-            <a
-              href={book.librivox_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 bg-[var(--cb-gold)] text-black font-mono font-bold text-xs uppercase tracking-wider rounded-lg border-2 border-[var(--cb-line)] shadow-[3px_3px_0_var(--cb-gutter)] flex items-center gap-2 hover:translate-y-[-1px] transition-transform"
-            >
-              <span>Open LibriVox Audio</span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href={`/library/${book.id}/read#listen`}
+                className="px-5 py-2.5 bg-[var(--cb-gold)] text-black font-mono font-bold text-xs uppercase tracking-wider rounded-lg border-2 border-[var(--cb-line)] shadow-[3px_3px_0_var(--cb-gutter)] flex items-center gap-2"
+              >
+                Listen in the reader
+              </Link>
+              <a
+                href={book.librivox_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 bg-[var(--cb-panel)] font-mono font-bold text-xs uppercase tracking-wider rounded-lg border-2 border-[var(--cb-line)] flex items-center gap-2"
+              >
+                <span>LibriVox catalog</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
           </div>
         </section>
       )}

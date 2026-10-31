@@ -124,7 +124,7 @@ export function SystemContextMenu() {
         {linkerEnabled() && (
           <ContextItem
             icon={Cpu}
-            label="Linker AI (Co-Ops)"
+            label="Linker"
             onClick={() => router.push("/linker")}
           />
         )}

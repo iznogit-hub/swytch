@@ -31,7 +31,7 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
     { href: "/search", label: "Search" },
     ...(showFestivals ? [{ href: "/festivals", label: "Live · Events" }] : []),
     ...(showDirectory ? [{ href: "/directory", label: "Directory" }] : []),
-    ...(showLinker ? [{ href: "/linker", label: "Linker AI" }] : []),
+    ...(showLinker ? [{ href: "/linker", label: "Linker" }] : []),
     { href: "/catalog", label: "Bookstore" },
     { href: "/library", label: showBookBank ? "Your Library" : "Library" },
     { href: "/read/netherfiend", label: "Read Netherfiend Free" },

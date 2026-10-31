@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { festivalsEnabled, bookBankEnabled, directoryEnabled, linkerEnabled } from "@/lib/flags";
-import sampleBooks from "@/data/book-bank/book-bank-sample.json";
+import sampleBooks from "@/data/book-bank/book-bank.json";
+import festivalRows from "@/data/festivals/festivals-sample.json";
 import linkerData from "@/data/linker/syndicates-sample.json";
 
 const ORIGIN = "https://www.loyalties.space";
@@ -40,6 +41,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   if (festivalsEnabled()) {
     paths.push("/festivals");
+    for (const festival of festivalRows) {
+      paths.push(`/festivals/${festival.id}`);
+    }
   }
 
   if (directoryEnabled()) {
@@ -57,6 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     paths.push("/search");
     for (const book of sampleBooks) {
       paths.push(`/library/${book.id}`);
+      paths.push(`/library/${book.id}/read`);
     }
   }
 

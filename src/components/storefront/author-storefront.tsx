@@ -416,7 +416,7 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
             { id: "merch", label: "🎁 Official Merch", count: author.merch.length },
             { id: "vault", label: "🔒 Secret Vault (Points)", count: author.bonusChapters.length },
             { id: "arc", label: "⭐ ARC Legion Desk", count: "Apply" },
-            { id: "audience", label: "⚡ Smart Email Telemetry", count: "Grog AI" },
+            { id: "audience", label: "⚡ Reader notes", count: "House desk" },
           ].map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -857,7 +857,7 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
                   Smarter Email Paths for {author.penName}
                 </h3>
                 <p style={{ fontWeight: 700, color: "var(--ink-secondary)", margin: 0 }}>
-                  Instead of blasting the whole list, the bots group readers by what they actually do.
+                  Instead of writing the whole list at once, the desk groups readers by what they actually do.
                 </p>
               </div>
               <div className="dc-onomatopoeia dc-burst-green">*ZERO_LIST_BLASTS*</div>

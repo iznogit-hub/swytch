@@ -7,7 +7,7 @@ export interface PlayableBook {
   title: string;
   author: string;
   cover_url: string;
-  gutenberg_id: number;
+  gutenberg_id: number | null;
   librivox_url: string | null;
 }
 
@@ -25,7 +25,7 @@ interface StoredTrack {
   title: string;
   author: string;
   coverUrl: string;
-  gutenbergId: number;
+  gutenbergId: number | null;
   librivoxUrl: string | null;
   mode: PlayerMode;
   position: number;

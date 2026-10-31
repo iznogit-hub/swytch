@@ -15,11 +15,11 @@ export function PremiumPlaceholder() {
         className="text-lg font-bold text-[var(--cb-ink)] mb-1"
         style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
       >
-        Pinky Covers & AI Narration — Coming Later
+        Pinky covers and house narration — later
       </h4>
 
       <p className="text-xs text-[var(--cb-ink-soft)] max-w-lg mx-auto leading-relaxed mb-4">
-        Custom variant comic covers, illustrated character plates, and AI voice narration models are in development.
+        Variant covers, character plates, and house narration are still on the bench.
         All reading and LibriVox listening on the Book Bank desk remain 100% free with zero paywalls.
       </p>
 

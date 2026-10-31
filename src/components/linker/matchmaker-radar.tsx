@@ -26,7 +26,7 @@ export function MatchmakerRadar({ matches, onCollaborate }: MatchmakerRadarProps
 
               <div>
                 <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[var(--cb-crimson)]">
-                  AI ALLIANCE RECOMMENDATION
+                  ALLIANCE NOTE
                 </span>
                 <h4
                   className="text-xl font-black text-[var(--cb-ink)] leading-tight flex items-center gap-2 flex-wrap"
@@ -78,7 +78,7 @@ export function MatchmakerRadar({ matches, onCollaborate }: MatchmakerRadarProps
 
               <div className="p-3 rounded-lg border border-[var(--cb-line)] bg-[var(--cb-caption)] font-sans text-xs leading-relaxed text-[var(--cb-ink)]">
                 <strong className="font-mono uppercase text-[var(--cb-gold)]">
-                  Actionable AI Plan:{" "}
+                  Next step:{" "}
                 </strong>
                 {match.recommendation}
               </div>

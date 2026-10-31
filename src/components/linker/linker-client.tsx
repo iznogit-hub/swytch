@@ -9,7 +9,7 @@ import { MatchmakerRadar } from "./matchmaker-radar";
 import { SyndicateBuilderModal } from "./syndicate-builder-modal";
 import { SwapModal } from "@/components/directory/swap-modal";
 import type { SyndicateStore, SyndicatePing, AIMatchRecommendation } from "@/lib/linker/load";
-import type { DirectoryAuthor } from "@/lib/directory/load";
+import type { DirectoryAuthor } from "@/lib/directory/types";
 import { SampleBadge } from "@/components/ui/sample-badge";
 import { usePenSeparation } from "@/components/shell/pen-separation";
 import { keepOneHouse, namesAjGhost, penHouse, textNamesBothHouses, type HouseTag } from "@/lib/pen-names";
@@ -123,7 +123,7 @@ export function LinkerClient({
       {/* 1. HERO SECTION */}
       <header className="cb-mast mb-8">
         <div className="flex items-center gap-2 mb-2 flex-wrap">
-          <p className="cb-kicker">Linker · AI Author Syndicates & Co-Op Stores</p>
+          <p className="cb-kicker">Linker · Author syndicates</p>
           <span className="text-[10px] font-mono font-bold px-2 py-0.5 bg-[var(--cb-crimson)] text-[var(--cb-bone)] rounded">
             BEYOND BASIC BOOKCLICKER SWAPS
           </span>
@@ -139,7 +139,7 @@ export function LinkerClient({
               Linker
             </h1>
             <p className="cb-lede text-base sm:text-lg max-w-2xl leading-relaxed text-[var(--cb-ink-soft)]">
-              Where independent authors join forces. Powered by AI matchmaking, Linker builds genuine author alliances:
+              Where independent authors join forces. Linker builds author alliances:
               get instant collaborative pings for upcoming launches, and co-create multi-author Syndicate Stores with pooled readership.
             </p>
           </div>
@@ -213,7 +213,7 @@ export function LinkerClient({
             }`}
           >
             <Zap className="w-3.5 h-3.5" />
-            <span>AI Matchmaker Radar</span>
+            <span>Matchmaker radar</span>
           </button>
         </div>
 
@@ -275,10 +275,10 @@ export function LinkerClient({
               className="text-2xl font-bold"
               style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
             >
-              AI Author Matchmaker Radar
+              Author matchmaker radar
             </h3>
             <p className="text-xs text-[var(--cb-ink-soft)]">
-              The AI analyzes tropes, reader pacing, and launch dates to calculate zero-conflict author partnerships.
+              The desk lines up tropes, pacing, and launch dates so two lists do not collide.
             </p>
           </div>
           <MatchmakerRadar matches={publicMatches} onCollaborate={handleCollaborateMatch} />

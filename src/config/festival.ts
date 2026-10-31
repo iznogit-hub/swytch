@@ -420,9 +420,9 @@ export const WEEKLY_RHYTHM: DailyFestivalSchedule[] = [
     },
     qa: [
       {
-        question: "Is the Dyson swarm architecture physically possible according to known physics?",
+        question: "Is the Dyson array physically possible according to known physics?",
         asker: "@hard_sf_fan",
-        answer: "Yes! Every formula for angular momentum and tension in the swarm matches papers published in Astrophysical Journal.",
+        answer: "Yes. The angular momentum and tension in the array follow papers in the Astrophysical Journal.",
         timestamp: "9:30 PM",
       },
     ],
@@ -447,7 +447,7 @@ export const WEEKLY_RHYTHM: DailyFestivalSchedule[] = [
       name: "President Izno",
       penName: "Izno",
       avatar: "/stories/izno.jpg",
-      bio: "President of Loyalties, lead author of Netherfiend, and system architect. Built the autonomous swarm so authors never pay platform rent again.",
+      bio: "President of Loyalties, lead author of Netherfiend, and system architect. Built the house desk so authors never pay platform rent again.",
       location: "Sanctum Core",
       genre: "Grimdark Dark Fantasy",
       bookTitle: "Netherfiend: A Novella of the Arcana",

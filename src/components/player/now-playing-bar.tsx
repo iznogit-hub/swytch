@@ -146,7 +146,7 @@ export function NowPlayingBar() {
           </div>
           <div className="ls-now-links">
             <Link href={`/library/${track.id}`}>Album</Link>
-            <Link href={`/read/pd-${track.gutenbergId}`}>Read</Link>
+            <Link href={`/library/${track.id}/read`}>Read now</Link>
           </div>
         </>
       ) : (

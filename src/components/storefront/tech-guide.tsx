@@ -107,7 +107,7 @@ export function TechGuide() {
 
         <div className="ls-compare-good">
           <span className="ls-mark" style={{ backgroundColor: "#10b981" }}>The Loyalties Way</span>
-          <h3 style={{ marginTop: 8 }}>The Sovereign Author Swarm</h3>
+          <h3 style={{ marginTop: 8 }}>The house desk</h3>
           <ul className="ls-compare-list">
             <li>✅ <strong>100% Automated Pipelines:</strong> BookFunnel, MailerLite & KDP on autopilot.</li>
             <li>✅ <strong>Direct Revenue (95%+):</strong> Money hits your bank directly in INR or USD.</li>
@@ -169,7 +169,7 @@ export function TechGuide() {
               }}
             >
               <p style={{ fontSize: "0.9rem", color: "#0f172a", fontWeight: 600 }}>
-                💡 <strong>The Swarm Fix:</strong> {item.theAgentSolution}
+                💡 <strong>The house fix:</strong> {item.theAgentSolution}
               </p>
             </div>
           </Frame>

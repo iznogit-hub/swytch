@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BookOpen, Headphones, BookmarkPlus, BookmarkCheck } from "lucide-react";
 import { usePlayer } from "@/components/player/player-provider";
-import type { BookBankBook } from "@/lib/library/book-bank";
+import type { BookBankBook } from "@/lib/library/types";
 
 export function BookAlbumHero({ book }: { book: BookBankBook }) {
   const { play } = usePlayer();
@@ -54,7 +54,9 @@ export function BookAlbumHero({ book }: { book: BookBankBook }) {
           </div>
         </div>
         <p className="mt-3 text-xs font-mono text-[var(--cb-ink-soft)] text-center">
-          Project Gutenberg #{book.gutenberg_id} · {book.year}
+          {book.gutenberg_id ? `Project Gutenberg #${book.gutenberg_id}` : book.source}
+          {book.year ? ` · ${book.year}` : ""}
+          {book.audio?.totaltime ? ` · Audio ${book.audio.totaltime}` : ""}
         </p>
       </div>
       <div className="md:col-span-8">
@@ -77,12 +79,21 @@ export function BookAlbumHero({ book }: { book: BookBankBook }) {
             Play
           </button>
           <Link
-            href={`/read/pd-${book.gutenberg_id}`}
+            href={`/library/${book.id}/read`}
             className="flex items-center justify-center gap-2 py-3 px-6 bg-[var(--cb-crimson)] text-white font-bold text-sm uppercase rounded-xl border-3 border-[var(--cb-line)] shadow-[4px_4px_0_var(--cb-gutter)]"
           >
             <BookOpen className="w-4 h-4" />
-            Read
+            Read now
           </Link>
+          {book.librivox_url ? (
+            <Link
+              href={`/library/${book.id}/read#listen`}
+              className="flex items-center justify-center gap-2 py-3 px-6 bg-[var(--cb-panel)] font-bold text-sm uppercase rounded-xl border-3 border-[var(--cb-line)]"
+            >
+              <Headphones className="w-4 h-4" />
+              Listen
+            </Link>
+          ) : null}
           <button
             type="button"
             onClick={toggleShelf}
