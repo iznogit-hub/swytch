@@ -5,14 +5,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { Headphones, BookOpen, Play } from "lucide-react";
 import { usePlayer } from "@/components/player/player-provider";
-import type { BookBankBook } from "@/lib/library/book-bank";
+import type { BookBankBook } from "@/lib/library/types";
 
 interface BookRailCardProps {
   book: BookBankBook;
 }
 
 export function BookRailCard({ book }: BookRailCardProps) {
-  const hasAudio = Boolean(book.librivox_url);
+  const hasAudio = Boolean(book.librivox_url || book.audio);
   const { play } = usePlayer();
 
   return (
@@ -46,9 +46,11 @@ export function BookRailCard({ book }: BookRailCardProps) {
           </div>
 
           {/* Year stamp bottom right */}
-          <span className="absolute bottom-1.5 right-1.5 px-1 py-0.5 text-[9px] font-mono font-bold bg-black/90 text-white rounded border border-black shadow-[1px_1px_0_#000]">
-            {book.year}
-          </span>
+          {book.year ? (
+            <span className="absolute bottom-1.5 right-1.5 px-1 py-0.5 text-[9px] font-mono font-bold bg-black/90 text-white rounded border border-black shadow-[1px_1px_0_#000]">
+              {book.year}
+            </span>
+          ) : null}
         </div>
 
         {/* Book Meta */}
@@ -87,12 +89,17 @@ export function BookRailCard({ book }: BookRailCardProps) {
           <Play className="w-3 h-3" /> Play
         </button>
         <Link
-          href={`/read/pd-${book.gutenberg_id}`}
-          className="flex-1 flex items-center justify-center gap-1 py-1 px-2 text-[10px] font-mono font-bold bg-[var(--cb-panel)] border border-[var(--cb-line)] rounded hover:bg-[var(--cb-crimson)] hover:text-white transition-colors"
+          href={`/library/${book.id}/read`}
+          className="flex-1 flex items-center justify-center gap-1 py-1 px-2 text-[10px] font-mono font-bold bg-[var(--cb-crimson)] text-white border border-[var(--cb-line)] rounded"
         >
-          <BookOpen className="w-3 h-3" /> Read
+          <BookOpen className="w-3 h-3" /> Read now
         </Link>
       </div>
+      {hasAudio ? (
+        <Link href={`/library/${book.id}/read#listen`} className="mt-1 block text-center text-[10px] font-mono font-bold underline text-[var(--cb-ink)]">
+          Audiobook{book.audio?.totaltime ? ` · ${book.audio.totaltime}` : ""} · LibriVox
+        </Link>
+      ) : null}
     </div>
   );
 }

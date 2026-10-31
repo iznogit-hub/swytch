@@ -1,12 +1,22 @@
-import sampleBooks from "@/data/book-bank/book-bank-sample.json";
+import bookBank from "@/data/book-bank/book-bank.json";
+import audioBank from "@/data/book-bank/audio-bank.json";
+import {
+  orderedShelves,
+  type BookAudioSummary,
+  type BookBankBook,
+  type EditorialPlaylist,
+} from "@/lib/library/types";
 
-export interface BookBankBook {
+export type { BookAudioSummary, BookBankBook, EditorialPlaylist } from "@/lib/library/types";
+export { BOOK_BANK_SHELF_ORDER, orderedShelves } from "@/lib/library/types";
+
+interface RawBook {
   id: string;
   title: string;
   author: string;
-  year: number;
+  year: number | null;
   source: string;
-  gutenberg_id: number;
+  gutenberg_id: number | null;
   cover_url: string;
   epub_url: string;
   read_url: string;
@@ -20,18 +30,56 @@ export interface BookBankBook {
   languages: string[];
 }
 
-export const BOOK_BANK_SHELVES = [
-  "Midnight Thrillers",
-  "Candlelit Mysteries",
-  "Gothic Horror",
-  "Dark Fantasy & Weird",
-  "Occult & Supernatural",
-] as const;
+interface RawAudio {
+  id: string;
+  title: string;
+  author: string;
+  librivox_url: string;
+  librivox_id: string;
+  language: string;
+  totaltime: string;
+  totaltimesecs: number;
+  zip_url: string;
+  source: string;
+}
 
-export type BookBankShelf = (typeof BOOK_BANK_SHELVES)[number];
+const rawBooks = bookBank as RawBook[];
+const rawAudio = audioBank as RawAudio[];
+
+const audioById = new Map<string, RawAudio>(rawAudio.map((row) => [row.id, row]));
+
+function toSummary(row: RawAudio | undefined, librivox: string | null): BookAudioSummary | null {
+  if (!row && !librivox) return null;
+  return {
+    totaltime: row?.totaltime || "",
+    totaltimesecs: row?.totaltimesecs || 0,
+    librivox_url: row?.librivox_url || librivox || "",
+    language: row?.language || "",
+  };
+}
+
+function toBook(row: RawBook): BookBankBook {
+  const audio = audioById.get(row.id);
+  const librivox = audio?.librivox_url || row.librivox_url || null;
+  return {
+    ...row,
+    year: row.year ?? null,
+    gutenberg_id: row.gutenberg_id ?? null,
+    text_url: row.text_url || "",
+    librivox_url: librivox,
+    audio: toSummary(audio, librivox),
+  };
+}
+
+let cache: BookBankBook[] | null = null;
 
 export async function loadAllBookBankBooks(): Promise<BookBankBook[]> {
-  return sampleBooks as BookBankBook[];
+  if (!cache) cache = rawBooks.map(toBook);
+  return cache;
+}
+
+export async function getBookAudio(id: string): Promise<RawAudio | null> {
+  return audioById.get(id) ?? null;
 }
 
 export async function getBookBankBookById(idOrGutenbergId: string | number): Promise<BookBankBook | null> {
@@ -41,55 +89,66 @@ export async function getBookBankBookById(idOrGutenbergId: string | number): Pro
 
   return (
     books.find(
-      (b) =>
-        b.id === searchStr ||
-        b.id === `pg-${searchStr}` ||
-        (!Number.isNaN(numId) && b.gutenberg_id === numId)
+      (book) =>
+        book.id === searchStr ||
+        book.id === `pg-${searchStr}` ||
+        (book.gutenberg_id != null && !Number.isNaN(numId) && book.gutenberg_id === numId)
     ) ?? null
   );
 }
 
 export async function getBookBankBooksByShelf(shelf: string): Promise<BookBankBook[]> {
   const books = await loadAllBookBankBooks();
-  return books.filter((b) => b.shelf.toLowerCase() === shelf.toLowerCase());
+  return books.filter((book) => book.shelf.toLowerCase() === shelf.toLowerCase());
 }
 
-export interface EditorialPlaylist {
-  id: string;
-  title: string;
-  kicker: string;
-  lede: string;
-  books: BookBankBook[];
+export async function bookBankShelfNames(): Promise<string[]> {
+  const books = await loadAllBookBankBooks();
+  return orderedShelves(books.map((book) => book.shelf));
+}
+
+/** Drop source-file URLs the shelf cards do not render. */
+export function toShelfCard(book: BookBankBook): BookBankBook {
+  return {
+    ...book,
+    epub_url: "",
+    read_url: "",
+    text_url: "",
+    source: "",
+    mood: book.mood.slice(0, 3),
+    tropes: book.tropes.slice(0, 4),
+    languages: book.languages.slice(0, 2),
+  };
 }
 
 export async function getEditorialPlaylists(): Promise<EditorialPlaylist[]> {
   const all = await loadAllBookBankBooks();
 
   const slowBurnGothic = all.filter(
-    (b) =>
-      b.pace === "slow-burn" ||
-      b.mood.includes("gothic") ||
-      b.mood.includes("dread") ||
-      b.tropes.includes("vampire")
+    (book) =>
+      book.pace === "slow-burn" ||
+      book.mood.includes("gothic") ||
+      book.mood.includes("dread") ||
+      book.tropes.includes("vampire")
   );
 
   const briskDetective = all.filter(
-    (b) =>
-      b.tropes.includes("detective") ||
-      b.tropes.includes("sherlock") ||
-      b.tropes.includes("deduction") ||
-      b.tropes.includes("poirot")
+    (book) =>
+      book.tropes.includes("detective") ||
+      book.tropes.includes("sherlock") ||
+      book.tropes.includes("deduction") ||
+      book.tropes.includes("poirot")
   );
 
   const cosmicDread = all.filter(
-    (b) =>
-      b.mood.includes("cosmic dread") ||
-      b.tropes.includes("lovecraft") ||
-      b.mood.includes("apocalyptic") ||
-      b.mood.includes("body horror")
+    (book) =>
+      book.mood.includes("cosmic dread") ||
+      book.tropes.includes("lovecraft") ||
+      book.mood.includes("apocalyptic") ||
+      book.mood.includes("body horror")
   );
 
-  const audioEditions = all.filter((b) => Boolean(b.librivox_url));
+  const audioEditions = all.filter((book) => Boolean(book.audio || book.librivox_url));
 
   return [
     {
@@ -117,7 +176,7 @@ export async function getEditorialPlaylists(): Promise<EditorialPlaylist[]> {
       id: "librivox-listen",
       title: "Full LibriVox Audiobooks Available",
       kicker: "Curated Playlist · Free Audio",
-      lede: "Listen directly or follow chapter recordings from LibriVox volunteers.",
+      lede: "Listen in the reading room, or open the LibriVox catalog.",
       books: audioEditions,
     },
   ];
@@ -125,17 +184,13 @@ export async function getEditorialPlaylists(): Promise<EditorialPlaylist[]> {
 
 export async function getAllTasteTags() {
   const all = await loadAllBookBankBooks();
-  const moods = Array.from(new Set(all.flatMap((b) => b.mood))).sort();
-  const paces = Array.from(new Set(all.map((b) => b.pace))).sort();
-  const tropes = Array.from(new Set(all.flatMap((b) => b.tropes))).sort();
-
+  const moods = Array.from(new Set(all.flatMap((book) => book.mood))).sort();
+  const paces = Array.from(new Set(all.map((book) => book.pace))).sort();
+  const tropes = Array.from(new Set(all.flatMap((book) => book.tropes))).sort();
   return { moods, paces, tropes };
 }
 
-export async function searchBookBank(
-  query: string,
-  filterTag?: string
-): Promise<BookBankBook[]> {
+export async function searchBookBank(query: string, filterTag?: string): Promise<BookBankBook[]> {
   const all = await loadAllBookBankBooks();
   const q = query.trim().toLowerCase();
   const tag = filterTag?.trim().toLowerCase();
@@ -144,8 +199,8 @@ export async function searchBookBank(
     if (tag) {
       const matchesTag =
         book.pace.toLowerCase() === tag ||
-        book.mood.some((m) => m.toLowerCase() === tag) ||
-        book.tropes.some((t) => t.toLowerCase() === tag) ||
+        book.mood.some((mood) => mood.toLowerCase() === tag) ||
+        book.tropes.some((trope) => trope.toLowerCase() === tag) ||
         book.shelf.toLowerCase() === tag;
       if (!matchesTag) return false;
     }
@@ -155,8 +210,8 @@ export async function searchBookBank(
         book.title.toLowerCase().includes(q) ||
         book.author.toLowerCase().includes(q) ||
         book.shelf.toLowerCase().includes(q) ||
-        book.tropes.some((t) => t.toLowerCase().includes(q)) ||
-        book.mood.some((m) => m.toLowerCase().includes(q));
+        book.tropes.some((trope) => trope.toLowerCase().includes(q)) ||
+        book.mood.some((mood) => mood.toLowerCase().includes(q));
       if (!matchesQ) return false;
     }
 

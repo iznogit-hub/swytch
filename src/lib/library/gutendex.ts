@@ -1,4 +1,4 @@
-import sampleBooks from "@/data/book-bank/book-bank-sample.json";
+import sampleBooks from "@/data/book-bank/book-bank.json";
 
 const GUTENDEX = "https://gutendex.com/books";
 
@@ -86,14 +86,15 @@ export async function searchPublicDomain(query: string): Promise<PublicDomainBoo
   const localMatches: PublicDomainBook[] = sampleBooks
     .filter(
       (b) =>
-        b.title.toLowerCase().includes(lowerQ) ||
-        b.author.toLowerCase().includes(lowerQ) ||
-        b.shelf.toLowerCase().includes(lowerQ) ||
-        b.tropes.some((t) => t.toLowerCase().includes(lowerQ)) ||
-        b.mood.some((m) => m.toLowerCase().includes(lowerQ))
+        b.gutenberg_id != null &&
+        (b.title.toLowerCase().includes(lowerQ) ||
+          b.author.toLowerCase().includes(lowerQ) ||
+          b.shelf.toLowerCase().includes(lowerQ) ||
+          b.tropes.some((t) => t.toLowerCase().includes(lowerQ)) ||
+          b.mood.some((m) => m.toLowerCase().includes(lowerQ)))
     )
     .map((b) => ({
-      id: b.gutenberg_id,
+      id: b.gutenberg_id as number,
       title: b.title,
       authors: [b.author],
       languages: b.languages,
@@ -141,13 +142,13 @@ export async function loadPublicDomain(id: number): Promise<PublicDomainBook | n
 
   // Local sample fallback
   const sample = sampleBooks.find((b) => b.gutenberg_id === id);
-  if (sample) {
+  if (sample && sample.gutenberg_id != null) {
     return {
       id: sample.gutenberg_id,
       title: sample.title,
       authors: [sample.author],
       languages: sample.languages,
-      textUrl: sample.text_url,
+      textUrl: sample.text_url || null,
     };
   }
 

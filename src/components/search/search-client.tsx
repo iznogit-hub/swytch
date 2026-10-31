@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { BookRailCard } from "@/components/book-bank/book-rail-card";
-import { BOOK_BANK_SHELVES, type BookBankBook } from "@/lib/library/book-bank";
+import { orderedShelves, type BookBankBook } from "@/lib/library/types";
 
 export function SearchClient({ books, initialQuery = "" }: { books: BookBankBook[]; initialQuery?: string }) {
   const [query, setQuery] = useState(initialQuery);
@@ -24,7 +24,7 @@ export function SearchClient({ books, initialQuery = "" }: { books: BookBankBook
       if (pace !== "all" && book.pace !== pace) return false;
       if (mood !== "all" && !book.mood.some((item) => item.toLowerCase() === mood.toLowerCase())) return false;
       if (trope !== "all" && !book.tropes.some((item) => item.toLowerCase() === trope.toLowerCase())) return false;
-      if (audioOnly && !book.librivox_url) return false;
+      if (audioOnly && !book.librivox_url && !book.audio) return false;
       if (!q) return true;
       return (
         book.title.toLowerCase().includes(q) ||
@@ -60,7 +60,7 @@ export function SearchClient({ books, initialQuery = "" }: { books: BookBankBook
             Shelf
             <select className="mt-1 w-full border-2 border-[var(--cb-line)] bg-[var(--cb-paper)] py-1.5 px-2" value={shelf} onChange={(event) => setShelf(event.target.value)}>
               <option value="all">All shelves</option>
-              {BOOK_BANK_SHELVES.map((name) => (
+              {orderedShelves(books.map((book) => book.shelf)).map((name) => (
                 <option key={name} value={name}>{name}</option>
               ))}
             </select>

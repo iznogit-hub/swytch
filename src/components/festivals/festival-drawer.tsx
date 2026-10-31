@@ -271,6 +271,13 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
               <span>Add to Calendar (.ics)</span>
             </button>
 
+            <Link
+              href={`/festivals/${view.id}`}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border-2 border-[var(--cb-line)] bg-[var(--cb-panel)]"
+            >
+              Full page
+            </Link>
+
             <button
               type="button"
               onClick={copyLink}

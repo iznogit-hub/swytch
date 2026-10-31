@@ -309,7 +309,7 @@ export function FestivalExperience() {
                   border: "2px solid var(--border-ink)",
                 }}
               >
-                ⚡ Linker AI (Co-Ops)
+                ⚡ Linker
               </Link>
             )}
             <Link href="/catalog" className="ls-btn ls-btn-ghost" style={{ padding: "6px 12px", fontSize: "0.9rem" }}>
@@ -1310,12 +1310,12 @@ export function FestivalExperience() {
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
             <div>
-              <span className="ls-kicker">AUTONOMOUS SWARM ARCHITECTURE</span>
+              <span className="ls-kicker">HOUSE DESK</span>
               <h2 style={{ fontSize: "2.2rem", margin: "4px 0 0 0" }}>
-                The Bots That Make Daily Programming Possible
+                The desk that keeps the night&apos;s programme
               </h2>
               <p style={{ fontWeight: 700, color: "var(--ink-secondary)", margin: 0 }}>
-                No humans burning out in spreadsheets. The swarm handles booking, scheduling, daily aesthetics, and zero-spam genre routing.
+                Booking, scheduling, the night&apos;s look, and genre routing stay on the house desk.
               </p>
             </div>
 

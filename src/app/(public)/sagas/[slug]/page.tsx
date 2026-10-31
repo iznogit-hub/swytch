@@ -172,7 +172,7 @@ export default async function SagaDetailPage({
         </div>
 
         {/* =========================================================================
-            COMIC OS LIVE PIPELINE TERMINAL (Simulated Swarm Activity)
+            House desk notes
            ========================================================================= */}
         <div
           style={{

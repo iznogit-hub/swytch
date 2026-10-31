@@ -6,7 +6,7 @@ import { BookBankClient } from "@/components/book-bank/book-bank-client";
 import { BRAND_NAME, FLAGSHIP } from "@/config/storefront";
 import { getLocale, t } from "@/lib/i18n";
 import { searchPublicDomain, STARTER_PUBLIC_DOMAIN } from "@/lib/library/gutendex";
-import { loadAllBookBankBooks, getEditorialPlaylists } from "@/lib/library/book-bank";
+import { loadAllBookBankBooks, getEditorialPlaylists, toShelfCard } from "@/lib/library/book-bank";
 import { bookBankEnabled } from "@/lib/flags";
 import { absoluteUrl } from "@/lib/nazarick/site";
 
@@ -33,8 +33,11 @@ export default async function LibraryPage({
 
   // When feature flag is ON: render the evolved Book Bank surface
   if (bookBankEnabled()) {
-    const books = await loadAllBookBankBooks();
-    const playlists = await getEditorialPlaylists();
+    const books = (await loadAllBookBankBooks()).map(toShelfCard);
+    const playlists = (await getEditorialPlaylists()).map((playlist) => ({
+      ...playlist,
+      books: playlist.books.map(toShelfCard),
+    }));
 
     return (
       <>

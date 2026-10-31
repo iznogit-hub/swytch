@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FestivalsClient } from "@/components/festivals/festivals-client";
 import { loadAllFestivals, toFestivalListItem } from "@/lib/festivals/load";
+import { loadVenues } from "@/lib/places/load";
 import { festivalsEnabled } from "@/lib/flags";
 import { getLocale } from "@/lib/i18n";
 import { absoluteUrl } from "@/lib/nazarick/site";
@@ -23,7 +24,10 @@ export default async function FestivalsPage() {
   }
 
   const locale = await getLocale();
-  const festivals = (await loadAllFestivals()).map(toFestivalListItem);
+  const [festivals, venues] = await Promise.all([
+    loadAllFestivals().then((rows) => rows.map(toFestivalListItem)),
+    loadVenues(),
+  ]);
 
-  return <FestivalsClient initialFestivals={festivals} locale={locale} />;
+  return <FestivalsClient initialFestivals={festivals} venues={venues} locale={locale} />;
 }

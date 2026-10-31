@@ -1655,3 +1655,184 @@ html[data-comic-theme="dark"] .ls :focus-visible {
     left: 240px;
   }
 }
+
+.ls-house-reader {
+  --hr-bg: #f4ead8;
+  --hr-ink: #1c140e;
+  --hr-panel: #fff8ee;
+  --hr-line: #1c140e;
+  --hr-muted: #5c4a3a;
+  --hr-accent: #9d1c2f;
+  max-width: 760px;
+  margin: 0 auto 48px;
+  padding: 16px 14px 32px;
+  color: var(--hr-ink);
+  background: var(--hr-bg);
+  border: 3px solid var(--hr-line);
+  box-shadow: 6px 6px 0 var(--cb-gutter, #1c140e);
+}
+
+.ls-house-reader[data-theme="gotham"] {
+  --hr-bg: #12100e;
+  --hr-ink: #f3ead7;
+  --hr-panel: #1c1916;
+  --hr-line: #e7d7bd;
+  --hr-muted: #c8bba6;
+  --hr-accent: #e8b86d;
+}
+
+.ls-house-reader h1 {
+  margin: 0;
+  font-family: var(--nz-display), Palatino, serif;
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  line-height: 0.95;
+}
+
+.ls-hr-mast p,
+.ls-hr-foot p,
+.ls-hr-note {
+  color: var(--hr-muted);
+  font-size: 0.85rem;
+}
+
+.ls-hr-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-family: var(--cb-fx), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hr-accent);
+}
+
+.ls-hr-tools,
+.ls-hr-pager,
+.ls-hr-audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+  margin: 12px 0;
+}
+
+.ls-hr-tools label,
+.ls-hr-audio-controls label {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 180px;
+  font-family: var(--cb-fx), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ls-hr-tools select,
+.ls-hr-audio-controls select {
+  min-height: 44px;
+  padding: 8px;
+  border: 2px solid var(--hr-line);
+  background: var(--hr-panel);
+  color: var(--hr-ink);
+  font-size: 0.95rem;
+}
+
+.ls-hr-seg {
+  display: flex;
+  border: 2px solid var(--hr-line);
+}
+
+.ls-hr-seg button,
+.ls-hr-pager button,
+.ls-hr-audio-controls button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+  border: 0;
+  background: var(--hr-panel);
+  color: var(--hr-ink);
+  font-family: var(--cb-fx), monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ls-hr-seg button[aria-pressed="true"] {
+  background: var(--hr-ink);
+  color: var(--hr-bg);
+}
+
+.ls-hr-page {
+  min-height: 52dvh;
+  padding: 18px 16px 28px;
+  background: var(--hr-panel);
+  border: 3px solid var(--hr-line);
+  font-size: var(--hr-size, 18px);
+  line-height: 1.65;
+}
+
+.ls-hr-page.is-scroll {
+  max-height: 68dvh;
+  overflow: auto;
+}
+
+.ls-hr-page p {
+  margin: 0 0 0.9em;
+}
+
+.ls-hr-page p:first-of-type::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--nz-display), Palatino, serif;
+  font-size: 3.1em;
+  line-height: 0.8;
+  color: var(--hr-accent);
+}
+
+.ls-hr-pager {
+  justify-content: space-between;
+}
+
+.ls-hr-pager p {
+  margin: 0;
+  align-self: center;
+  font-family: var(--cb-fx), monospace;
+  font-size: 0.75rem;
+}
+
+.ls-hr-pager button:disabled,
+.ls-hr-audio-controls button:disabled {
+  opacity: 0.4;
+}
+
+.ls-hr-audio {
+  margin-top: 16px;
+  padding: 12px;
+  border: 3px solid var(--hr-line);
+  background: var(--hr-panel);
+}
+
+.ls-hr-audio-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ls-hr-audio-head p {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ls-hr-foot {
+  margin-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .ls-hr-pager button {
+    flex: 1;
+  }
+}

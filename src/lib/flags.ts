@@ -1,26 +1,24 @@
 /**
- * Feature flag utilities for new surfaces.
- * Both Book Bank and Worldwide Festival Map ship behind feature flags.
- * Directory enables author discovery and swap partner matching.
- * Linker enables AI matchmaking, syndicate stores, and collaboration pings.
+ * Public shelves are on unless a flag is explicitly "0" or "false".
  */
 
+function surfaceEnabled(flag: string | undefined): boolean {
+  if (flag === "0" || flag === "false") return false;
+  return true;
+}
+
 export function bookBankEnabled(): boolean {
-  const flag = process.env.NEXT_PUBLIC_FEATURE_BOOK_BANK ?? process.env.FEATURE_BOOK_BANK;
-  return flag === "1" || flag === "true";
+  return surfaceEnabled(process.env.NEXT_PUBLIC_FEATURE_BOOK_BANK ?? process.env.FEATURE_BOOK_BANK);
 }
 
 export function festivalsEnabled(): boolean {
-  const flag = process.env.NEXT_PUBLIC_FEATURE_FESTIVALS ?? process.env.FEATURE_FESTIVALS;
-  return flag === "1" || flag === "true";
+  return surfaceEnabled(process.env.NEXT_PUBLIC_FEATURE_FESTIVALS ?? process.env.FEATURE_FESTIVALS);
 }
 
 export function directoryEnabled(): boolean {
-  const flag = process.env.NEXT_PUBLIC_FEATURE_DIRECTORY ?? process.env.FEATURE_DIRECTORY;
-  return flag === "1" || flag === "true";
+  return surfaceEnabled(process.env.NEXT_PUBLIC_FEATURE_DIRECTORY ?? process.env.FEATURE_DIRECTORY);
 }
 
 export function linkerEnabled(): boolean {
-  const flag = process.env.NEXT_PUBLIC_FEATURE_LINKER ?? process.env.FEATURE_LINKER;
-  return flag === "1" || flag === "true";
+  return surfaceEnabled(process.env.NEXT_PUBLIC_FEATURE_LINKER ?? process.env.FEATURE_LINKER);
 }

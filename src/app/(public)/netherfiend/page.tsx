@@ -71,7 +71,7 @@ export default function NetherfiendBookPage() {
             )}
             {linkerEnabled() && (
               <Link className="ls-btn ls-btn-ghost" href="/linker">
-                ⚡ Linker AI
+                ⚡ Linker
               </Link>
             )}
           </div>

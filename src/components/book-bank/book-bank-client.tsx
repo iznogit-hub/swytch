@@ -9,8 +9,8 @@ import { ContinueReading } from "./continue-reading";
 import { PremiumPlaceholder } from "./premium-placeholder";
 import { GalleryPlate } from "@/components/comic/house-plates";
 import { BRAND_NAME, FLAGSHIP } from "@/config/storefront";
-import type { BookBankBook, EditorialPlaylist } from "@/lib/library/book-bank";
-import { BOOK_BANK_SHELVES } from "@/lib/library/book-bank";
+import type { BookBankBook, EditorialPlaylist } from "@/lib/library/types";
+import { orderedShelves } from "@/lib/library/types";
 
 interface BookBankClientProps {
   books: BookBankBook[];
@@ -49,16 +49,18 @@ export function BookBankClient({
   );
 
   // Group books by shelf
+  const shelfNames = useMemo(() => orderedShelves(books.map((book) => book.shelf)), [books]);
+
   const shelfMap = useMemo(() => {
     const map = new Map<string, BookBankBook[]>();
-    for (const shelf of BOOK_BANK_SHELVES) {
+    for (const shelf of shelfNames) {
       map.set(
         shelf,
-        books.filter((b) => b.shelf.toLowerCase() === shelf.toLowerCase())
+        books.filter((book) => book.shelf.toLowerCase() === shelf.toLowerCase())
       );
     }
     return map;
-  }, [books]);
+  }, [books, shelfNames]);
 
   // Extract popular taste tags
   const popularTasteTags = useMemo(() => {
@@ -119,7 +121,7 @@ export function BookBankClient({
         <div className="flex items-center gap-2 mb-2 flex-wrap">
           <p className="cb-kicker">Free Book Bank · Public Domain Vault</p>
           <span className="text-[10px] font-mono font-bold px-2 py-0.5 bg-[var(--cb-crimson)] text-[var(--cb-bone)] rounded">
-            ZERO PAYWALLS · 30 CLASSICS
+            {books.length} EDITIONS · NO PAYWALL
           </span>
         </div>
         <h1
@@ -212,7 +214,7 @@ export function BookBankClient({
             <div className="p-8 border-3 border-dashed border-[var(--cb-line)] bg-[var(--cb-panel)] rounded-xl text-center">
               <p className="font-bold text-base mb-1">Nothing on the shelf matched that query</p>
               <p className="text-xs text-[var(--cb-ink-soft)] mb-4">
-                All 30 public-domain editions remain available on the main rails below.
+                The full bank is still on the shelves below.
               </p>
               <button
                 onClick={clearFilters}
@@ -242,7 +244,7 @@ export function BookBankClient({
                   : "bg-[var(--cb-panel)] border-[var(--cb-line)] text-[var(--cb-ink-soft)] hover:bg-stone-200"
               }`}
             >
-              5 Genre Shelves
+              {shelfNames.length} Shelves
             </button>
             <button
               onClick={() => setActiveTab("playlists")}
@@ -301,7 +303,7 @@ export function BookBankClient({
           ) : activeTab === "shelves" ? (
             /* 5 HORIZONTAL GENRE SHELVES */
             <div className="space-y-4">
-              {BOOK_BANK_SHELVES.map((shelfName) => {
+              {shelfNames.map((shelfName) => {
                 const shelfBooks = shelfMap.get(shelfName) || [];
                 return (
                   <BookShelfRail

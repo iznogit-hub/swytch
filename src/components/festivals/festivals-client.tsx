@@ -6,17 +6,20 @@ import { Search, Globe2, Filter, SlidersHorizontal, MapPin, BookmarkCheck, Downl
 import { FestivalGlobe } from "./festival-globe";
 import { FestivalCard } from "./festival-card";
 import { FestivalDrawer } from "./festival-drawer";
-import { FESTIVAL_MONTHS, type FestivalListItem, type FestivalTier } from "@/lib/festivals/load";
+import { FESTIVAL_MONTHS } from "@/lib/festivals/constants";
+import type { FestivalListItem, FestivalTier } from "@/lib/festivals/load";
 import type { GlobePinMode } from "@/lib/festivals/cluster";
+import type { VenuePin } from "@/lib/places/types";
 
 interface FestivalsClientProps {
   initialFestivals: FestivalListItem[];
+  venues?: VenuePin[];
   locale?: string;
 }
 
 const PAGE_SIZE = 24;
 
-export function FestivalsClient({ initialFestivals }: FestivalsClientProps) {
+export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCountry, setSelectedCountry] = useState("all");
   const [selectedTiers, setSelectedTiers] = useState<FestivalTier[]>(["T1", "T2", "T3", "T4"]);
@@ -26,6 +29,7 @@ export function FestivalsClient({ initialFestivals }: FestivalsClientProps) {
   const [selectedFormat, setSelectedFormat] = useState("all");
   const [sortBy, setSortBy] = useState<"tier" | "name" | "date" | "country">("tier");
   const [pinMode, setPinMode] = useState<GlobePinMode>("cluster");
+  const [showVenues, setShowVenues] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [activeFestival, setActiveFestival] = useState<FestivalListItem | null>(null);
   const [savedIds, setSavedIds] = useState<string[]>([]);
@@ -219,7 +223,14 @@ export function FestivalsClient({ initialFestivals }: FestivalsClientProps) {
               </div>
               <span className="text-xs font-mono text-[var(--cb-ink-soft)]">{filteredFestivals.length} in view</span>
             </div>
-            <FestivalGlobe festivals={filteredFestivals} selectedFestival={activeFestival} onSelectFestival={setActiveFestival} pinMode={pinMode} />
+            <FestivalGlobe
+              festivals={filteredFestivals}
+              venues={venues}
+              showVenues={showVenues}
+              selectedFestival={activeFestival}
+              onSelectFestival={setActiveFestival}
+              pinMode={pinMode}
+            />
             <div className="mt-3 flex flex-wrap gap-1.5">
               {(
                 [
@@ -239,7 +250,29 @@ export function FestivalsClient({ initialFestivals }: FestivalsClientProps) {
                   {label}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => setShowVenues((current) => !current)}
+                className={`px-2 py-1 text-[11px] font-mono font-bold rounded border-2 ${
+                  showVenues ? "bg-[var(--cb-gold)] text-black border-[var(--cb-line)]" : "bg-[var(--cb-paper)] border-[var(--cb-line)]"
+                }`}
+                aria-pressed={showVenues}
+              >
+                Bookshops & libraries ({venues.length})
+              </button>
             </div>
+            {showVenues ? (
+              <div className="mt-3 text-[11px] font-mono text-[var(--cb-ink-soft)]">
+                <p>
+                  Venue pins ©{" "}
+                  <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline">
+                    OpenStreetMap contributors
+                  </a>
+                  , ODbL.
+                </p>
+                <VenueShortlist venues={venues} festival={activeFestival} />
+              </div>
+            ) : null}
           </div>
           <div className="w-full mt-4 p-4 border-2 border-dashed border-[var(--cb-crimson)] bg-[var(--cb-caption)] rounded-xl">
             <p className="text-xs text-[var(--cb-ink-soft)] leading-relaxed">
@@ -411,6 +444,34 @@ export function FestivalsClient({ initialFestivals }: FestivalsClientProps) {
 
       <FestivalDrawer festivalId={activeFestival?.id ?? null} preview={activeFestival} onClose={() => setActiveFestival(null)} />
     </div>
+  );
+}
+
+function VenueShortlist({ venues, festival }: { venues: VenuePin[]; festival: FestivalListItem | null }) {
+  const pool = festival
+    ? venues.filter((venue) => venue.country === festival.country && (!festival.city || venue.city === festival.city || venue.country === festival.country))
+    : venues;
+  const cityFirst = festival
+    ? [...pool].sort((a, b) => Number(b.city === festival.city) - Number(a.city === festival.city))
+    : pool;
+  const rows = cityFirst.slice(0, 6);
+  if (rows.length === 0) return <p className="mt-2">No venues filed for this view.</p>;
+  return (
+    <ul className="mt-2 space-y-1">
+      {rows.map((venue) => (
+        <li key={venue.id}>
+          <span className="uppercase">{venue.category}</span> · {venue.name} · {venue.city}
+          {venue.website ? (
+            <>
+              {" "}
+              <a href={venue.website} target="_blank" rel="noopener noreferrer" className="underline">
+                site
+              </a>
+            </>
+          ) : null}
+        </li>
+      ))}
+    </ul>
   );
 }
 
