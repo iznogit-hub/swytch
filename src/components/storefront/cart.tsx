@@ -98,8 +98,8 @@ export function CartLink() {
   const cart = useCart();
   const count = cart.ready ? cart.count : 0;
   return (
-    <Link href="/cart" className="ls-cart-pill" title="View Author Sovereignty Cart">
-      <span>🛒 CART</span>
+    <Link href="/cart" className="ls-cart-pill" aria-label={`Cart, ${count} items`}>
+      <span>Cart</span>
       <span className="ls-cart-count" aria-live="polite">
         {count}
       </span>

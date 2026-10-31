@@ -53,19 +53,14 @@ export default async function BookDetailPage({
     .slice(0, 5);
 
   return (
-    <div className="cb-issue" style={{ maxWidth: 1100 }}>
-      {/* Back button */}
-      <nav className="mb-6">
-        <Link
-          href="/library"
-          className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[var(--cb-crimson)] hover:underline"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" /> Return to Book Bank Shelves
+    <div className="st-page">
+      <nav className="st-back" aria-label="Breadcrumb">
+        <Link href="/library" className="inline-flex items-center gap-1.5">
+          <ArrowLeft className="w-3.5 h-3.5" /> Library
         </Link>
       </nav>
 
-      {/* Main Book Dossier Plate */}
-      <article className="ls-album p-6 sm:p-8 rounded-2xl border-4 border-[var(--cb-line)] bg-[var(--cb-panel)] shadow-[8px_8px_0_var(--cb-gutter)] mb-12">
+      <article className="st-card mb-12">
         <BookAlbumHero book={book} />
         <div className="mt-6 pt-4 border-t-2 border-[var(--cb-line)] flex flex-wrap gap-4 text-xs font-mono text-[var(--cb-ink-soft)]">
           <a href={book.epub_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-[var(--cb-crimson)] hover:underline">

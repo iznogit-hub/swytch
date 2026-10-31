@@ -62,6 +62,8 @@ export default async function LibraryReadPage({ params }: { params: Promise<{ id
       shelf={book.shelf}
       year={book.year}
       licence={book.licence}
+      coverUrl={book.cover_url}
+      gutenbergId={book.gutenberg_id}
       initialChapter={0}
       chapters={document.chapters.map((chapter, index) => ({ index, title: chapter.title }))}
       initialParagraphs={toParagraphs(first.text)}

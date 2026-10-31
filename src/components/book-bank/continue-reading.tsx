@@ -21,30 +21,29 @@ export function ContinueReading({ books }: ContinueReadingProps) {
 
   useEffect(() => {
     try {
-      // Check localStorage for reader positions
-      const keys = Object.keys(localStorage).filter((k) => k.startsWith("reader_pos_"));
-      if (keys.length === 0) return;
-
-      // Find most recent
+      const keys = Object.keys(localStorage).filter((key) => key.startsWith("ls-read:") || key.startsWith("reader_pos_"));
       let latest: StoredProgress | null = null;
       for (const key of keys) {
         const raw = localStorage.getItem(key);
         if (!raw) continue;
         try {
-          const val = JSON.parse(raw);
-          if (!latest || new Date(val.updatedAt) > new Date(latest.updatedAt)) {
-            latest = val;
-          }
+          const val = JSON.parse(raw) as { updatedAt?: string; chapter?: number; page?: number; position?: number; title?: string; slug?: string };
+          const slug = key.startsWith("ls-read:") ? key.slice("ls-read:".length) : val.slug || "";
+          if (!slug || !val.updatedAt) continue;
+          const entry: StoredProgress = {
+            slug,
+            title: val.title,
+            position: typeof val.position === "number" ? val.position : 0,
+            updatedAt: val.updatedAt,
+          };
+          if (!latest || new Date(entry.updatedAt) > new Date(latest.updatedAt)) latest = entry;
         } catch {
-          // Ignore parse errors
+          /* ignore */
         }
       }
-
-      if (latest && latest.position > 0) {
-        setProgress(latest);
-      }
+      if (latest) setProgress(latest);
     } catch {
-      // LocalStorage unavailable
+      /* private mode */
     }
   }, []);
 
@@ -57,17 +56,17 @@ export function ContinueReading({ books }: ContinueReadingProps) {
 
   const displayTitle = matchedBook?.title || progress.title || "Your active reading session";
   const authorName = matchedBook?.author || "";
-  const percent = Math.min(100, Math.round(progress.position * 100));
+  const percent = progress.position > 0 && progress.position <= 1 ? Math.min(100, Math.round(progress.position * 100)) : null;
 
   return (
-    <div className="mb-8 p-4 rounded-xl border-3 border-[var(--cb-crimson)] bg-[var(--cb-panel)] shadow-[4px_4px_0_var(--cb-gutter)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="st-card mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div className="flex items-start gap-3">
         <div className="p-2.5 rounded-lg bg-[var(--cb-crimson)] text-white border-2 border-[var(--cb-line)]">
           <BookMarked className="w-5 h-5" />
         </div>
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[var(--cb-crimson)]">
-            Pick Up Where You Left Off · {percent}% complete
+          <span className="st-kicker">
+            Continue{percent != null ? ` · ${percent}%` : ""}
           </span>
           <h4
             className="text-base font-bold text-[var(--cb-ink)] leading-snug"
@@ -81,7 +80,7 @@ export function ContinueReading({ books }: ContinueReadingProps) {
 
       <Link
         href={matchedBook ? `/library/${matchedBook.id}/read` : `/library`}
-        className="flex items-center justify-center gap-2 py-2 px-5 bg-[var(--cb-crimson)] text-white text-xs font-mono font-bold uppercase tracking-wider rounded border-2 border-[var(--cb-line)] shadow-[2px_2px_0_var(--cb-gutter)] hover:translate-y-[-1px] transition-transform"
+        className="st-btn"
       >
         <span>Resume Reading</span>
         <ArrowRight className="w-4 h-4" />

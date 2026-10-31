@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { SeatsIssue } from "@/components/comic/seats-issue";
+import { Plans } from "@/components/studio/plans";
 
 export const metadata: Metadata = {
   title: "Seats",
-  description: "Saga II and the three founding seats: Initiate $199, Ascendant $999, Sovereign $1,999. The house is seating the first three authors now.",
+  description: "Free reading, and the founding seats: Initiate $199, Ascendant $999, Sovereign $1,999.",
   alternates: { canonical: "https://www.loyalties.space/seats" },
 };
 
 export default function TiersPage() {
-  return <SeatsIssue />;
+  return <Plans />;
 }

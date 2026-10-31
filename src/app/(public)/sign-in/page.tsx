@@ -16,20 +16,18 @@ export default function SignInPage() {
         <p className="ls-kicker">Open Access</p>
         <h1>Direct Access Enabled</h1>
         <p className="ls-lede">
-          Sign-in is currently bypassed. You have full, unrestricted access to the 7 Sagas Comic, Daily Premiere festivals, author storefronts, and reading rooms without logging in.
+          Sign-in is currently bypassed. The library, series, festivals, and reading room are open without an account.
         </p>
       </header>
       <Frame>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          <p style={{ fontWeight: 600, color: "#1e293b", margin: 0 }}>
-            Enjoy the full comic book OS experience as a Sovereign Guest:
-          </p>
+          <p style={{ fontWeight: 600, margin: 0 }}>Open a room:</p>
           <div className="ls-actions" style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8 }}>
             <Link className="ls-btn" href="/">
-              Explore 7 Sagas Comic
+              Home
             </Link>
-            <Link className="ls-btn" href="/premiere">
-              Watch Daily Premiere
+            <Link className="ls-btn" href="/library">
+              Library
             </Link>
             <Link className="ls-btn ls-btn-ghost" href="/catalog">
               Bookstore Shelf

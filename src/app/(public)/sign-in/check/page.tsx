@@ -15,7 +15,7 @@ export default function CheckLetterPage() {
         <p>If that address can receive mail from the house, a sign-in link is on its way. It lasts a day. This page did not keep the address.</p>
         <div className="ls-actions">
           <Link className="ls-btn" href="/">
-            Enter 7 Sagas Comic
+            Home
           </Link>
           <Link className="ls-btn ls-btn-ghost" href="/premiere">
             Daily Premiere

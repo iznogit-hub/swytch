@@ -1,94 +1,75 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useSfx } from "@/hooks/use-sfx";
+import { Moon, Sun } from "lucide-react";
 
-const STORAGE_KEY = "ls-comic-theme";
+const STORAGE_KEY = "ls-theme";
+
+function paint(theme: "light" | "dark") {
+  const root = document.documentElement;
+  root.setAttribute("data-theme", theme);
+  root.setAttribute("data-comic-theme", theme);
+  root.style.colorScheme = theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#070b14" : "#f4f7fb");
+}
 
 export function ComicThemeToggle({ className }: { className?: string }) {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [mounted, setMounted] = useState(false);
-  const { play } = useSfx();
+  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
 
   useEffect(() => {
-    // Default to light unless explicitly saved as dark
-    let currentTheme: "light" | "dark" = "light";
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === "dark") {
-        currentTheme = "dark";
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    function apply() {
+      let saved: string | null = null;
+      try {
+        saved = localStorage.getItem(STORAGE_KEY);
+      } catch {
+        saved = null;
       }
-    } catch {
-      // safe fallback
+      const next: "light" | "dark" = saved === "light" || saved === "dark" ? saved : media.matches ? "dark" : "light";
+      setTheme(next);
+      paint(next);
     }
-
-    setTheme(currentTheme);
-    document.documentElement.setAttribute("data-comic-theme", currentTheme);
-    setMounted(true);
+    apply();
+    function onChange() {
+      let saved: string | null = null;
+      try {
+        saved = localStorage.getItem(STORAGE_KEY);
+      } catch {
+        saved = null;
+      }
+      if (saved === "light" || saved === "dark") return;
+      apply();
+    }
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
   }, []);
 
   function toggle() {
-    const next = theme === "light" ? "dark" : "light";
+    const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
-    document.documentElement.setAttribute("data-comic-theme", next);
+    paint(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      // safe fallback
+      /* private mode */
     }
-    play("click");
   }
 
-  // Prevent hydration mismatch
-  if (!mounted) {
-    return (
-      <button
-        type="button"
-        className={`dc-theme-toggle ${className || ""}`}
-        style={{
-          fontFamily: "var(--font-comic-title)",
-          fontSize: "0.95rem",
-          letterSpacing: "0.04em",
-          padding: "6px 14px",
-          borderRadius: 8,
-          border: "2px solid var(--border-ink)",
-          backgroundColor: "var(--dc-yellow)",
-          color: "var(--ink-primary)",
-          boxShadow: "var(--shadow-comic-sm)",
-          cursor: "pointer",
-        }}
-      >
-        DAY PRINT
-      </button>
-    );
+  if (!theme) {
+    return <span className={`st-icon-btn ${className || ""}`} aria-hidden="true" />;
   }
 
-  const isLight = theme === "light";
-
+  const isDark = theme === "dark";
   return (
     <button
       type="button"
       onClick={toggle}
-      className={`dc-theme-toggle ${className || ""}`}
-      title={isLight ? "Switch to Midnight Gotham Noir Theme" : "Switch to Day Print Light Comic Theme"}
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 6,
-        fontFamily: "var(--font-comic-title)",
-        fontSize: "0.95rem",
-        letterSpacing: "0.04em",
-        padding: "6px 14px",
-        borderRadius: 8,
-        border: "2px solid var(--border-ink)",
-        backgroundColor: isLight ? "var(--dc-yellow)" : "#0f172a",
-        color: isLight ? "#090d16" : "#facc15",
-        boxShadow: "var(--shadow-comic-sm)",
-        cursor: "pointer",
-        transition: "transform 0.1s ease, background-color 0.15s ease",
-      }}
+      className={`st-icon-btn ${className || ""}`}
+      aria-pressed={isDark}
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
     >
-      <span>{isLight ? "☀️ DAY PRINT" : "🌙 GOTHAM NOIR"}</span>
+      {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
     </button>
   );
 }

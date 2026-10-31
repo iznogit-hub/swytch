@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Headphones, Pause, Play } from "lucide-react";
+import { usePlayer } from "@/components/player/player-provider";
 import type { AudioTrack } from "@/lib/library/audio-tracks";
 
 interface ChapterHeading {
@@ -17,6 +18,8 @@ interface HouseReaderProps {
   shelf: string;
   year: number | null;
   licence: string;
+  coverUrl?: string;
+  gutenbergId?: number | null;
   initialChapter: number;
   chapters: ChapterHeading[];
   initialParagraphs: string[];
@@ -68,6 +71,8 @@ export function HouseReader({
   shelf,
   year,
   licence,
+  coverUrl = "",
+  gutenbergId = null,
   initialChapter,
   chapters,
   initialParagraphs,
@@ -82,16 +87,41 @@ export function HouseReader({
   const [error, setError] = useState("");
   const [mode, setMode] = useState<"page" | "scroll">("page");
   const [font, setFont] = useState(18);
-  const [theme, setTheme] = useState<"day" | "gotham">("day");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [page, setPage] = useState(0);
   const [ready, setReady] = useState(false);
   const scrollRef = useRef<HTMLElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const toggleAudioRef = useRef<() => void>(() => undefined);
+  const { present, registerListen, reportListen } = usePlayer();
   const [trackIndex, setTrackIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const touchX = useRef(0);
 
   const pages = useMemo(() => paginate(paragraphs, font), [paragraphs, font]);
+
+  useEffect(() => {
+    present(
+      {
+        id: bookId,
+        title,
+        author,
+        cover_url: coverUrl,
+        gutenberg_id: gutenbergId,
+        librivox_url: librivoxUrl,
+      },
+      "Now reading",
+    );
+    return registerListen({
+      id: bookId,
+      toggle: () => toggleAudioRef.current(),
+      seek: (ratio) => {
+        const audio = audioRef.current;
+        if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+        audio.currentTime = Math.min(audio.duration, Math.max(0, ratio * audio.duration));
+      },
+    });
+  }, [author, bookId, coverUrl, gutenbergId, librivoxUrl, present, registerListen, title]);
   const pageIndex = Math.min(page, pages.length - 1);
   const storageKey = `ls-read:${bookId}`;
 
@@ -117,7 +147,8 @@ export function HouseReader({
       const storedFont = Number(window.localStorage.getItem(FONT_KEY));
       if (storedFont >= 16 && storedFont <= 26) setFont(storedFont);
       const storedTheme = window.localStorage.getItem(THEME_KEY);
-      if (storedTheme === "gotham" || storedTheme === "day") setTheme(storedTheme);
+      if (storedTheme === "dark" || storedTheme === "gotham") setTheme("dark");
+      else if (storedTheme === "light" || storedTheme === "day") setTheme("light");
       const storedMode = window.localStorage.getItem(MODE_KEY);
       if (storedMode === "scroll" || storedMode === "page") setMode(storedMode);
       const raw = window.localStorage.getItem(storageKey);
@@ -185,7 +216,7 @@ export function HouseReader({
     });
   }
 
-  function chooseTheme(next: "day" | "gotham") {
+  function chooseTheme(next: "light" | "dark") {
     setTheme(next);
     try {
       window.localStorage.setItem(THEME_KEY, next);
@@ -209,11 +240,16 @@ export function HouseReader({
     if (playing) {
       audio.pause();
       setPlaying(false);
+      reportListen(false, "Now reading");
       return;
     }
     if (!audio.src) audio.src = tracks[trackIndex]?.url || "";
-    void audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+    void audio.play().then(() => {
+      setPlaying(true);
+      reportListen(true, "Now listening · LibriVox");
+    }).catch(() => setPlaying(false));
   }
+  toggleAudioRef.current = toggleAudio;
 
   function chooseTrack(next: number) {
     const index = Math.min(tracks.length - 1, Math.max(0, next));
@@ -231,7 +267,7 @@ export function HouseReader({
     <div className="ls-house-reader" data-theme={theme} style={{ ["--hr-size" as string]: `${font}px` }}>
       <header className="ls-hr-mast">
         <Link href={`/library/${bookId}`} className="ls-hr-back">
-          <ArrowLeft className="w-3.5 h-3.5" /> Album
+          <ArrowLeft className="w-3.5 h-3.5" /> Back to the book
         </Link>
         <p className="cb-kicker">{shelf}</p>
         <h1>{title}</h1>
@@ -261,11 +297,11 @@ export function HouseReader({
           </button>
         </div>
         <div className="ls-hr-seg" role="group" aria-label="Paper">
-          <button type="button" aria-pressed={theme === "day"} onClick={() => chooseTheme("day")}>
-            Day
+          <button type="button" aria-pressed={theme === "light"} onClick={() => chooseTheme("light")}>
+            Light
           </button>
-          <button type="button" aria-pressed={theme === "gotham"} onClick={() => chooseTheme("gotham")}>
-            Gotham
+          <button type="button" aria-pressed={theme === "dark"} onClick={() => chooseTheme("dark")}>
+            Dark
           </button>
         </div>
         <div className="ls-hr-seg" role="group" aria-label="Type size">
@@ -337,12 +373,25 @@ export function HouseReader({
             ref={audioRef}
             preload="none"
             src={activeTrack?.url}
+            onTimeUpdate={(event) => {
+              const audio = event.currentTarget;
+              if (!audio.paused) reportListen(true, "Now listening · LibriVox", audio.currentTime, audio.duration || 0);
+            }}
             onEnded={() => {
               if (trackIndex < tracks.length - 1) chooseTrack(trackIndex + 1);
-              else setPlaying(false);
+              else {
+                setPlaying(false);
+                reportListen(false, "Now reading");
+              }
             }}
-            onPause={() => setPlaying(false)}
-            onPlay={() => setPlaying(true)}
+            onPause={() => {
+              setPlaying(false);
+              reportListen(false, "Now reading");
+            }}
+            onPlay={() => {
+              setPlaying(true);
+              reportListen(true, "Now listening · LibriVox");
+            }}
           />
           <div className="ls-hr-audio-controls">
             <button type="button" onClick={toggleAudio} aria-label={playing ? "Pause audiobook" : "Play audiobook"}>

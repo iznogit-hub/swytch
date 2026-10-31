@@ -67,7 +67,7 @@ export function DirectoryClient({ result, category, genre, query }: DirectoryCli
   const end = Math.min(result.total, result.page * result.pageSize);
 
   return (
-    <div className="cb-issue" style={{ maxWidth: 1200 }}>
+    <div className="st-page">
       <header className="cb-mast mb-8">
         <div className="flex items-center gap-2 mb-2 flex-wrap">
           <p className="cb-kicker">Directory</p>
@@ -75,16 +75,14 @@ export function DirectoryClient({ result, category, genre, query }: DirectoryCli
             {result.catalogTotal.toLocaleString()} PUBLIC LISTINGS
           </span>
         </div>
-        <h1 className="cb-issue-title text-4xl sm:text-5xl font-black mb-3" style={{ fontFamily: "var(--nz-display), Palatino, serif" }}>
-          Directory
-        </h1>
+        <h1>Directory</h1>
         <p className="cb-lede text-base sm:text-lg max-w-3xl leading-relaxed text-[var(--cb-ink-soft)]">
           Authors, festival desks, illustrators, publishers, book clubs, editors, bookshops, and agents.
           Contact goes through a form or a site. The house does not print inbox addresses.
         </p>
         <div className="mt-4 p-3 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-paper)] text-xs font-mono text-[var(--cb-ink-soft)] flex items-center justify-between gap-4 flex-wrap">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-[var(--st-accent)] flex-shrink-0" />
             <span>
               <strong>House rule:</strong> write to people one at a time, through the contact path on the card.
             </span>

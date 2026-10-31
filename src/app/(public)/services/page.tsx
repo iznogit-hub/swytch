@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SagaWalk } from "@/components/comic/saga-walk";
 import { GUARDIANS, SERVICES } from "@/config/storefront";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Saga VI, then the desks the house sets for the first three founding authors: letters, delivery, advance readers, and the retail week.",
+  description: "Letters, delivery, advance readers, and the retail week for founding authors.",
 };
 
 export default function ServicesPage() {
   return (
     <>
-      <SagaWalk
-        sagaId="saga-6"
-        lede="Saga VI. Honest readers, not a bought star. The desks below are what the house sets for the first three founding authors."
-      />
-      <section className="cb-issue">
+      <section className="st-page">
         <header className="cb-mast">
           <p className="cb-kicker">The desks</p>
           <h2>What the house keeps.</h2>

@@ -46,7 +46,7 @@ export const dynamic = "force-dynamic";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f3ead7",
+  themeColor: "#070b14",
 };
 
 export default function RootLayout({
@@ -55,32 +55,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var k='ls-comic-theme';var s=localStorage.getItem(k);var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-comic-theme',t);var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content',t==='dark'?'#12100e':'#f3ead7');}catch(e){}",
+              "try{var s=localStorage.getItem('ls-theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.setAttribute('data-theme',t);r.setAttribute('data-comic-theme',t);r.style.colorScheme=t;var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content',t==='dark'?'#070b14':'#f4f7fb');}catch(e){}",
           }}
         />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link 
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@600;700;800;900&display=swap" 
-          rel="stylesheet" 
-        />
       </head>
-      <body
-        className="font-sans bg-[#0a0a0a] text-slate-100 antialiased selection:bg-violet-600 selection:text-white overflow-x-hidden min-h-screen"
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
+      <body className="font-sans antialiased overflow-x-hidden min-h-screen">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <SoundProvider>
             <AuthProvider>
               <RealtimeProvider>
@@ -91,19 +76,19 @@ export default function RootLayout({
                 {/* Toast notifications */}
                 <Toaster 
                   position="bottom-right" 
-                  theme="dark"
+                  theme="system"
                   toastOptions={{
                     duration: 4000,
                     style: {
                       background: 'rgba(17, 17, 21, 0.95)',
                       backdropFilter: 'blur(20px)',
-                      border: '1px solid rgba(139, 92, 246, 0.3)',
+                      border: '1px solid rgba(125, 211, 252, 0.35)',
                       color: '#f8fafc',
                       fontFamily: 'var(--font-sans)',
                       fontSize: '13px',
                       fontWeight: '600',
                       borderRadius: '12px',
-                      boxShadow: '0 20px 40px -10px rgba(0,0,0,0.8), 0 0 25px -5px rgba(139,92,246,0.25)',
+                      boxShadow: '0 20px 40px -10px rgba(0,0,0,0.35), 0 0 25px -5px rgba(56,189,248,0.25)',
                     },
                   }} 
                 />

@@ -359,7 +359,7 @@ export const CATALOG: CatalogBook[] = [
 ];
 
 export const NAV = [
-  { href: "/", label: "7 Sagas Comic" },
+  { href: "/", label: "Home" },
   { href: "/premiere", label: "Daily Premiere" },
   { href: "/catalog", label: "Bookstore" },
   { href: "/library", label: "Library" },

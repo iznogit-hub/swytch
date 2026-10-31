@@ -42,8 +42,8 @@ export function MatchmakerRadar({ matches, onCollaborate }: MatchmakerRadarProps
             </div>
 
             {/* Score Ring */}
-            <div className="flex items-center gap-2 self-start sm:self-center px-3 py-1.5 rounded-xl border-2 border-emerald-600 bg-emerald-950/10 text-emerald-600">
-              <Zap className="w-4 h-4 fill-emerald-600" />
+            <div className="flex items-center gap-2 self-start sm:self-center px-3 py-1.5 rounded-xl border border-[var(--st-line)] text-[var(--st-accent)]">
+              <Zap className="w-4 h-4" />
               <SampleBadge />
               <span className="font-mono font-black text-sm">
                 {match.compatibilityScore}% sample score

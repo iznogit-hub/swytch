@@ -12,12 +12,7 @@ export function Frame({
   style?: CSSProperties;
 }) {
   return (
-    <div id={id} style={style} className={`ls-frame ${className}`}>
-      <span className="ls-paint" aria-hidden="true" />
-      <span className="ls-corner nw" aria-hidden="true" />
-      <span className="ls-corner ne" aria-hidden="true" />
-      <span className="ls-corner sw" aria-hidden="true" />
-      <span className="ls-corner se" aria-hidden="true" />
+    <div id={id} style={style} className={`st-card ${className}`}>
       {children}
     </div>
   );

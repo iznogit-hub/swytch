@@ -21,21 +21,21 @@ export default async function AccountPage() {
           <p className="ls-kicker">Reader Desk</p>
           <h1>Guest Account &amp; Reading Room</h1>
           <p className="ls-lede">
-            Sign-in is currently bypassed. You have unrestricted access to all 7 Sagas comic chapters, the Daily Premiere, author storefronts, and reading rooms.
+            Sign-in is currently bypassed. The library, series, and reading room stay open.
           </p>
         </header>
 
         <Frame>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            <p style={{ fontWeight: 600, color: "#1e293b", margin: 0 }}>
-              ★ Reader status: <strong>Sovereign Guest</strong>. Your daily stamps, Pandora serial unlocks, and reader points are stored locally in your browser session.
+            <p style={{ fontWeight: 600, margin: 0 }}>
+              Guest reading. Progress on this device stays in the browser until an account is connected.
             </p>
             <div className="ls-actions" style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8 }}>
               <Link className="ls-btn" href="/">
-                Browse 7 Sagas Comic
+                Home
               </Link>
-              <Link className="ls-btn" href="/premiere">
-                Daily Premiere
+              <Link className="ls-btn" href="/library">
+                Library
               </Link>
               <Link className="ls-btn ls-btn-ghost" href="/catalog">
                 Bookstore Shelf
