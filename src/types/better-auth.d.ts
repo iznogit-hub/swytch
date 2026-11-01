@@ -29,6 +29,12 @@ declare module "better-auth" {
       signUpEmail: (data: { body: { email: string; password?: string; name?: string } }) => Promise<any>;
       signOut: (context: { headers: Headers }) => Promise<any>;
     };
+    $Infer: {
+      Session: {
+        user: { id: string; email: string; name?: string; image?: string };
+        session: { id: string; userId: string; expiresAt: Date };
+      };
+    };
   };
 }
 

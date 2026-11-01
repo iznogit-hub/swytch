@@ -57,4 +57,16 @@ export const auth = betterAuth({
   },
 });
 
-export type Session = typeof auth.$Infer.Session;
+export interface Session {
+  user: {
+    id: string;
+    email: string;
+    name?: string;
+    image?: string;
+  };
+  session: {
+    id: string;
+    userId: string;
+    expiresAt: Date;
+  };
+}
