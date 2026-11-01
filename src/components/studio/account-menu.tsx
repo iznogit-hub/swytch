@@ -56,20 +56,20 @@ export function AccountMenu() {
         <div
           role="menu"
           aria-label="Account options"
-          className="absolute right-0 mt-2 w-64 p-2 rounded-2xl bg-gradient-to-b from-[#020713] to-[#000000] border border-[#00f0ff]/40 shadow-[0_0_40px_rgba(0,240,255,0.3)] backdrop-blur-2xl z-50 animate-in fade-in zoom-in-95 duration-150"
+          className="absolute right-0 mt-2 w-64 p-2 rounded-2xl bg-[var(--color-bg-card,#ffffff)] border border-[var(--color-border-cyan,rgba(2,132,199,0.25))] shadow-2xl backdrop-blur-2xl z-50 animate-in fade-in zoom-in-95 duration-150 text-[var(--color-text-primary,#0a0f1d)]"
         >
           {/* User Profile Mini Header */}
-          <div className="p-3 mb-1 rounded-xl bg-black/60 border border-[#00f0ff]/20">
+          <div className="p-3 mb-1 rounded-xl bg-[var(--color-bg-secondary,#f8fafc)] border border-[var(--color-border-glass,rgba(2,132,199,0.15))]">
             <div className="flex items-center gap-2.5">
-              <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-[#00f0ff] to-[#0284c7] text-black font-black text-sm shadow-[0_0_10px_#00f0ff]">
+              <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-[#00f0ff] to-[#0284c7] text-black font-black text-sm shadow-[0_0_10px_rgba(2,132,199,0.4)]">
                 {initial}
               </span>
               <div className="flex flex-col min-w-0">
-                <span className="text-xs font-bold text-white truncate">{displayName}</span>
-                <span className="text-[10px] text-[#00f0ff] flex items-center gap-1 font-mono">
+                <span className="text-xs font-bold text-[var(--color-text-primary,#0a0f1d)] truncate">{displayName}</span>
+                <span className="text-[10px] text-[var(--color-primary,#0284c7)] flex items-center gap-1 font-mono">
                   {isGuest ? (
                     <>
-                      <Sparkles className="w-2.5 h-2.5 text-[#ff8800]" /> <span className="text-[#ffaa44]">Guest Mode</span>
+                      <Sparkles className="w-2.5 h-2.5 text-[#ff8800]" /> <span className="text-[#ea580c]">Guest Mode</span>
                     </>
                   ) : (
                     user?.email
@@ -87,9 +87,9 @@ export function AccountMenu() {
                 play("click");
                 setOpen(false);
               }}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-[#00f0ff]/15 transition-colors"
+              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[var(--color-text-muted,#475569)] hover:text-[var(--color-text-primary,#0a0f1d)] hover:bg-[var(--wash-blue,rgba(2,132,199,0.1))] transition-colors"
             >
-              <Library className="w-4 h-4 text-[#00f0ff]" />
+              <Library className="w-4 h-4 text-[var(--color-primary,#0284c7)]" />
               <span>Your Library & Audio</span>
             </Link>
 
@@ -99,9 +99,9 @@ export function AccountMenu() {
                 play("click");
                 setOpen(false);
               }}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-[#00f0ff]/15 transition-colors"
+              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[var(--color-text-muted,#475569)] hover:text-[var(--color-text-primary,#0a0f1d)] hover:bg-[var(--wash-blue,rgba(2,132,199,0.1))] transition-colors"
             >
-              <Link2 className="w-4 h-4 text-[#00f0ff]" />
+              <Link2 className="w-4 h-4 text-[var(--color-primary,#0284c7)]" />
               <span>Linker Syndicate Network</span>
             </Link>
 
@@ -111,9 +111,9 @@ export function AccountMenu() {
                 play("click");
                 setOpen(false);
               }}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-[#00f0ff]/15 transition-colors"
+              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[var(--color-text-muted,#475569)] hover:text-[var(--color-text-primary,#0a0f1d)] hover:bg-[var(--wash-blue,rgba(2,132,199,0.1))] transition-colors"
             >
-              <Boxes className="w-4 h-4 text-[#00f0ff]" />
+              <Boxes className="w-4 h-4 text-[var(--color-primary,#0284c7)]" />
               <span>Author Modules & Desks</span>
             </Link>
 
@@ -123,14 +123,14 @@ export function AccountMenu() {
                 play("click");
                 setOpen(false);
               }}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-sky-500/20 transition-colors"
+              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[var(--color-text-muted,#475569)] hover:text-[var(--color-text-primary,#0a0f1d)] hover:bg-[var(--wash-blue,rgba(2,132,199,0.1))] transition-colors"
             >
-              <ShoppingBag className="w-4 h-4 text-sky-400" />
+              <ShoppingBag className="w-4 h-4 text-[var(--color-primary,#0284c7)]" />
               <span>Cart & Checkout</span>
             </Link>
           </div>
 
-          <div className="my-1 border-t border-sky-500/15" />
+          <div className="my-1 border-t border-[var(--color-border-glass,rgba(2,132,199,0.15))]" />
 
           {/* Sign In / Sign Out Action */}
           {user && !isGuest ? (
@@ -141,7 +141,7 @@ export function AccountMenu() {
                 authClient.signOut();
                 setOpen(false);
               }}
-              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-300 hover:bg-rose-950/40 transition-colors text-left cursor-pointer"
+              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-500/10 transition-colors text-left cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
               <span>Sign out</span>

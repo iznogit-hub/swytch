@@ -59,6 +59,19 @@ export async function POST(request: NextRequest) {
 
       if (resendKey) {
         try {
+          const emailHtml = `
+            <div style="font-family: -apple-system, sans-serif; max-width: 500px; margin: 0 auto; padding: 24px; background: #071326; color: #f0f9ff; border-radius: 16px;">
+              <h2 style="color: #38bdf8;">Welcome to Loyalties</h2>
+              <p style="color: #93c5fd; font-size: 15px;">Click below to access your sovereign reader account:</p>
+              <p style="margin: 24px 0;">
+                <a href="${loginUrl}" style="background: #0284c7; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: bold; display: inline-block;">
+                  Enter Sovereign Desk
+                </a>
+              </p>
+              <p style="font-size: 12px; color: #64748b;">Or verification code: <code>${loginToken}</code></p>
+            </div>
+          `;
+
           const emailRes = await fetch("https://api.resend.com/emails", {
             method: "POST",
             headers: {
@@ -69,21 +82,29 @@ export async function POST(request: NextRequest) {
               from: resendFrom,
               to: email,
               subject: "Your Loyalties Space Sign-In Link",
-              html: `
-                <div style="font-family: -apple-system, sans-serif; max-width: 500px; margin: 0 auto; padding: 24px; background: #071326; color: #f0f9ff; border-radius: 16px;">
-                  <h2 style="color: #38bdf8;">Welcome to Loyalties</h2>
-                  <p style="color: #93c5fd; font-size: 15px;">Click below to access your sovereign reader account:</p>
-                  <p style="margin: 24px 0;">
-                    <a href="${loginUrl}" style="background: #0284c7; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: bold; display: inline-block;">
-                      Enter Sovereign Desk
-                    </a>
-                  </p>
-                  <p style="font-size: 12px; color: #64748b;">Or verification code: <code>${loginToken}</code></p>
-                </div>
-              `,
+              html: emailHtml,
             }),
           });
-          if (emailRes.ok) emailSent = true;
+
+          if (emailRes.ok) {
+            emailSent = true;
+          } else {
+            // Fallback to onboarding@resend.dev (Resend's verified default sandbox domain)
+            const fallbackRes = await fetch("https://api.resend.com/emails", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${resendKey}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                from: "Loyalties <onboarding@resend.dev>",
+                to: email,
+                subject: "Your Loyalties Space Sign-In Link",
+                html: emailHtml,
+              }),
+            });
+            if (fallbackRes.ok) emailSent = true;
+          }
         } catch (emailErr) {
           console.warn("[Auth] Resend email dispatch failed:", emailErr);
         }
@@ -101,6 +122,8 @@ export async function POST(request: NextRequest) {
         ok: true,
         email,
         emailSent,
+        loginToken,
+        loginUrl,
         user,
         message: emailSent
           ? "Magic sign-in link dispatched! Check your inbox."

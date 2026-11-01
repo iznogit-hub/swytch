@@ -77,6 +77,167 @@
 }
 
 /* ==========================================================================
+   EDITORIAL ETHICS LIGHT THEME OVERRIDES
+   Pure White Paper · High-Contrast Ink · Subtle Electric Cyan Gradient
+   ========================================================================== */
+
+[data-comic-theme="light"] .ls,
+html[data-comic-theme="light"] body,
+html[data-theme="light"] body,
+html[data-theme="light"] .ls {
+  --bg-page: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-card: #ffffff;
+  --ink-primary: #0a0f1d;
+  --ink-secondary: #0369a1;
+  --ink-muted: #475569;
+  --border-ink: rgba(2, 132, 199, 0.22);
+  --border-light: rgba(2, 132, 199, 0.12);
+
+  --dc-navy: #ffffff;
+  --dc-ink: #0a0f1d;
+  --dc-blue: #0284c7;
+  --dc-blue-light: #0284c7;
+  --dc-red: #ea580c;
+  --dc-red-light: #ea580c;
+  --dc-yellow: #0284c7;
+  --dc-gold: #c2410c;
+  --dc-green: #0284c7;
+  --dc-purple: #0369a1;
+
+  --wash-coral: rgba(234, 88, 12, 0.05);
+  --wash-blue: rgba(2, 132, 199, 0.05);
+  --wash-amber: rgba(194, 65, 12, 0.05);
+  --wash-emerald: rgba(2, 132, 199, 0.05);
+  --wash-violet: rgba(3, 105, 161, 0.05);
+  --wash-neutral: rgba(2, 132, 199, 0.03);
+
+  --shadow-comic-sm: 0 2px 8px rgba(2, 132, 199, 0.08);
+  --shadow-comic: 0 8px 24px rgba(2, 132, 199, 0.1);
+  --shadow-comic-lg: 0 16px 36px rgba(2, 132, 199, 0.12);
+  --shadow-comic-xl: 0 24px 48px rgba(2, 132, 199, 0.15);
+  --shadow-comic-hover: 0 12px 30px rgba(2, 132, 199, 0.16);
+
+  background-color: #ffffff;
+  background-image: 
+    radial-gradient(1200px 500px at 50% -50px, rgba(0, 240, 255, 0.08), transparent 75%),
+    radial-gradient(800px 450px at 85% 15%, rgba(2, 132, 199, 0.05), transparent 60%),
+    linear-gradient(rgba(2, 132, 199, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 132, 199, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  color: #0a0f1d;
+}
+
+[data-comic-theme="light"] .ls h1,
+html[data-theme="light"] .ls h1 {
+  text-shadow: none !important;
+  color: #0a0f1d !important;
+}
+
+[data-comic-theme="light"] .ls-top,
+html[data-theme="light"] .ls-top {
+  background-color: rgba(255, 255, 255, 0.94);
+  border-bottom-color: rgba(2, 132, 199, 0.15);
+}
+
+[data-comic-theme="light"] .dc-corner-box,
+html[data-theme="light"] .dc-corner-box {
+  background-color: #ffffff;
+  color: #0a0f1d;
+  border-color: rgba(2, 132, 199, 0.25);
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08);
+}
+
+[data-comic-theme="light"] .dc-corner-box .dc-price,
+html[data-theme="light"] .dc-corner-box .dc-price {
+  color: #475569;
+}
+
+[data-comic-theme="light"] .dc-code-seal,
+html[data-theme="light"] .dc-code-seal {
+  background-color: #ffffff;
+  border-color: rgba(2, 132, 199, 0.22);
+}
+
+[data-comic-theme="light"] .dc-code-seal .seal-top,
+[data-comic-theme="light"] .dc-code-seal .seal-bot,
+html[data-theme="light"] .dc-code-seal .seal-top,
+html[data-theme="light"] .dc-code-seal .seal-bot {
+  color: #0284c7;
+}
+
+[data-comic-theme="light"] .dc-caption-box,
+html[data-theme="light"] .dc-caption-box {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  color: #0369a1;
+  border-color: #0284c7;
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.1);
+}
+
+[data-comic-theme="light"] .dc-caption-box p,
+html[data-theme="light"] .dc-caption-box p {
+  color: #0369a1;
+}
+
+[data-comic-theme="light"] .dc-speech-bubble,
+html[data-theme="light"] .dc-speech-bubble {
+  background-color: #ffffff;
+  color: #0a0f1d;
+  border-color: rgba(2, 132, 199, 0.25);
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.08);
+}
+
+[data-comic-theme="light"] .dc-speech-bubble p,
+html[data-theme="light"] .dc-speech-bubble p {
+  color: #0a0f1d;
+}
+
+[data-comic-theme="light"] .dc-speech-tail,
+html[data-theme="light"] .dc-speech-tail {
+  border-top-color: rgba(2, 132, 199, 0.25);
+}
+
+[data-comic-theme="light"] .dc-speech-tail-inner,
+html[data-theme="light"] .dc-speech-tail-inner {
+  border-top-color: #ffffff;
+}
+
+[data-comic-theme="light"] .dc-comic-page,
+html[data-theme="light"] .dc-comic-page {
+  background-color: #ffffff;
+  border-color: rgba(2, 132, 199, 0.2);
+  background-image: none;
+}
+
+[data-comic-theme="light"] .ls-frame,
+html[data-theme="light"] .ls-frame {
+  background-color: #ffffff;
+  border-color: rgba(2, 132, 199, 0.18);
+  box-shadow: 0 4px 20px -2px rgba(2, 132, 199, 0.08);
+  color: #0a0f1d;
+}
+
+[data-comic-theme="light"] .ls-btn-ghost,
+html[data-theme="light"] .ls-btn-ghost {
+  background-color: rgba(2, 132, 199, 0.05);
+  color: #0369a1;
+  border-color: rgba(2, 132, 199, 0.25);
+}
+
+[data-comic-theme="light"] .ls-foot,
+html[data-theme="light"] .ls-foot {
+  background-color: #ffffff;
+  border-top-color: rgba(2, 132, 199, 0.15);
+}
+
+[data-comic-theme="light"] .ls-cart-pill,
+html[data-theme="light"] .ls-cart-pill {
+  background-color: #ffffff;
+  border-color: rgba(2, 132, 199, 0.25);
+  color: #0a0f1d;
+}
+
+/* ==========================================================================
    MIDNIGHT GOTHAM NOIR (DARK THEME) OVERRIDES
    ========================================================================== */
 

@@ -39,8 +39,7 @@ export default function ModulesPage() {
             letterSpacing: "-0.035em",
             lineHeight: 1.05,
             margin: "0 0 12px 0",
-            color: "#ffffff",
-            textShadow: "0 0 20px rgba(0, 240, 255, 0.8)",
+            color: "var(--color-text-primary, #0a0f1d)",
           }}
         >
           Author Desks & Modules
@@ -51,7 +50,7 @@ export default function ModulesPage() {
             fontWeight: 600,
             maxWidth: "68ch",
             margin: "0 auto 16px",
-            color: "#7dd3fc",
+            color: "var(--color-text-secondary, #0369a1)",
             lineHeight: 1.5,
           }}
         >
@@ -62,9 +61,9 @@ export default function ModulesPage() {
             display: "inline-block",
             padding: "8px 18px",
             borderRadius: 9999,
-            backgroundColor: "rgba(0, 240, 255, 0.1)",
-            border: "1px solid rgba(0, 240, 255, 0.35)",
-            color: "#00f0ff",
+            backgroundColor: "var(--wash-blue, rgba(2, 132, 199, 0.08))",
+            border: "1px solid var(--color-border-cyan, rgba(2, 132, 199, 0.25))",
+            color: "var(--color-primary, #0284c7)",
             fontSize: "0.88rem",
             fontWeight: 800,
             letterSpacing: "0.04em",
@@ -89,17 +88,13 @@ export default function ModulesPage() {
           return (
             <article
               key={module.id}
+              className="st-card"
               style={{
-                backgroundColor: "rgba(3, 9, 22, 0.92)",
-                border: isFeatured ? "1.5px solid #00f0ff" : "1.5px solid rgba(0, 240, 255, 0.22)",
-                borderRadius: 14,
-                padding: 24,
-                boxShadow: isFeatured ? "0 0 25px rgba(0, 240, 255, 0.22)" : "none",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
                 position: "relative",
-                transition: "transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease",
+                border: isFeatured ? "1.5px solid var(--color-primary, #0284c7)" : undefined,
               }}
             >
               <div>
@@ -107,9 +102,6 @@ export default function ModulesPage() {
                   <span
                     className="ls-mark"
                     style={{
-                      backgroundColor: isFeatured ? "#00f0ff" : "rgba(0, 240, 255, 0.15)",
-                      color: isFeatured ? "#000000" : "#00f0ff",
-                      border: isFeatured ? "none" : "1px solid rgba(0, 240, 255, 0.4)",
                       fontWeight: 800,
                       fontSize: "0.72rem",
                       letterSpacing: "0.06em",
@@ -124,8 +116,7 @@ export default function ModulesPage() {
                       fontFamily: "var(--font-mono, monospace)",
                       fontSize: "1.35rem",
                       fontWeight: 900,
-                      color: isFeatured ? "#ffaa44" : "#00f0ff",
-                      textShadow: isFeatured ? "0 0 10px rgba(255, 136, 0, 0.6)" : "0 0 8px rgba(0, 240, 255, 0.5)",
+                      color: isFeatured ? "var(--color-amber, #ea580c)" : "var(--color-primary, #0284c7)",
                     }}
                   >
                     ${module.fromUsd}
@@ -136,7 +127,7 @@ export default function ModulesPage() {
                   style={{
                     fontSize: "1.45rem",
                     margin: "0 0 8px 0",
-                    color: "#ffffff",
+                    color: "var(--color-text-primary, #0a0f1d)",
                     letterSpacing: "-0.02em",
                   }}
                 >
@@ -146,7 +137,7 @@ export default function ModulesPage() {
                 <p
                   style={{
                     fontSize: "0.95rem",
-                    color: "#cbd5e1",
+                    color: "var(--color-text-muted, #475569)",
                     lineHeight: 1.45,
                     margin: "0 0 20px 0",
                   }}
@@ -155,7 +146,7 @@ export default function ModulesPage() {
                 </p>
               </div>
 
-              <div style={{ marginTop: "auto", paddingTop: 14, borderTop: "1px solid rgba(0, 240, 255, 0.15)" }}>
+              <div style={{ marginTop: "auto", paddingTop: 14, borderTop: "1px solid var(--color-border-glass, rgba(2, 132, 199, 0.15))" }}>
                 <OfferButton slug={module.slug} label={`Add Module · $${module.fromUsd}`} checkoutOpen={pay} />
               </div>
             </article>
@@ -169,8 +160,8 @@ export default function ModulesPage() {
           marginTop: 48,
           padding: 24,
           borderRadius: 14,
-          border: "1.5px solid rgba(255, 136, 0, 0.4)",
-          backgroundColor: "rgba(255, 136, 0, 0.06)",
+          border: "1.5px solid var(--color-border-amber, rgba(234, 88, 12, 0.3))",
+          backgroundColor: "var(--wash-amber, rgba(234, 88, 12, 0.05))",
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
@@ -179,19 +170,19 @@ export default function ModulesPage() {
         }}
       >
         <div>
-          <h4 style={{ margin: 0, color: "#ffaa44", fontSize: "1.25rem", textShadow: "0 0 10px rgba(255, 136, 0, 0.5)" }}>
+          <h4 style={{ margin: 0, color: "var(--color-text-amber, #ea580c)", fontSize: "1.25rem" }}>
             Need custom scoping or multiple desks?
           </h4>
-          <p style={{ margin: "4px 0 0 0", color: "#e2e8f0", fontSize: "0.95rem" }}>
+          <p style={{ margin: "4px 0 0 0", color: "var(--color-text-muted, #475569)", fontSize: "0.95rem" }}>
             Book a strategy session with house strategists to plan your full launch campaign.
           </p>
         </div>
 
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-          <Link className="ls-btn" href="/netherfiend/authors/apply">
+          <Link className="ls-btn ls-btn-ghost" href="/netherfiend/authors/apply">
             Book Strategy Call
           </Link>
-          <Link className="ls-btn ls-btn-amber" href="/checkout">
+          <Link className="ls-btn" href="/checkout">
             Go to Checkout Desk →
           </Link>
         </div>

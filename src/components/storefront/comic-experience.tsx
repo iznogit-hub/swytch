@@ -317,11 +317,11 @@ export function ComicExperience() {
           style={{
             marginBottom: 14,
             padding: "10px 18px",
-            backgroundColor: "rgba(3, 9, 22, 0.95)",
-            color: "#ffffff",
-            border: "1.5px solid #ff8800",
+            backgroundColor: "var(--color-bg-card, #ffffff)",
+            color: "var(--color-text-primary, #0a0f1d)",
+            border: "1.5px solid var(--color-amber, #ea580c)",
             borderRadius: 14,
-            boxShadow: "0 0 25px rgba(255, 136, 0, 0.35)",
+            boxShadow: "var(--shadow-comic, 0 4px 20px rgba(234, 88, 12, 0.15))",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -426,7 +426,7 @@ export function ComicExperience() {
           {/* Right: Comic Code Authority Seal & Tactile Mode Controls */}
           <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
             {/* View Mode Selector */}
-            <div className="dc-modebar" style={{ backgroundColor: "rgba(0, 0, 0, 0.6)", padding: 4, borderRadius: 8, border: "1px solid rgba(0, 240, 255, 0.25)" }}>
+            <div className="dc-modebar">
               <button
                 onClick={() => {
                   setViewMode("cinema");
@@ -1768,7 +1768,7 @@ export function ComicExperience() {
                 ★ SPECIAL DISPATCH FOR BOOK AUTHORS ★
               </div>
 
-              <h2 style={{ fontFamily: "var(--font-display, var(--st-font))", fontSize: "clamp(2.4rem, 5.5vw, 3.8rem)", fontWeight: 900, letterSpacing: "-0.035em", lineHeight: 1.05, margin: 0, color: "#ffffff", textShadow: "0 0 20px rgba(0, 240, 255, 0.85)" }}>
+              <h2 style={{ fontFamily: "var(--font-display, var(--st-font))", fontSize: "clamp(2.4rem, 5.5vw, 3.8rem)", fontWeight: 900, letterSpacing: "-0.035em", lineHeight: 1.05, margin: 0, color: "var(--color-text-primary, #0a0f1d)" }}>
                 STOP PAYING 85% TAXES TO TRADITIONAL GATEKEEPERS!
               </h2>
               <p
@@ -1777,7 +1777,7 @@ export function ComicExperience() {
                   margin: "12px auto 0",
                   fontSize: "1.15rem",
                   fontWeight: 700,
-                  color: "#7dd3fc",
+                  color: "var(--color-text-secondary, #0369a1)",
                 }}
               >
                 You witnessed the seven sagas. Deploy modular author desks — reader magnets, ARC legion, deliverability, and custom storefronts — with zero royalties surrendered.
@@ -1794,12 +1794,8 @@ export function ComicExperience() {
             >
               {/* Card 1: Netherfiend (Free Novella) */}
               <div
+                className="st-card"
                 style={{
-                  backgroundColor: "rgba(3, 9, 22, 0.9)",
-                  border: "1.5px solid rgba(0, 240, 255, 0.3)",
-                  borderRadius: 14,
-                  padding: 24,
-                  boxShadow: "0 0 25px rgba(0, 240, 255, 0.15)",
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
@@ -1814,8 +1810,8 @@ export function ComicExperience() {
                         height: 68,
                         borderRadius: 12,
                         overflow: "hidden",
-                        border: "2px solid #00f0ff",
-                        boxShadow: "0 0 12px rgba(0, 240, 255, 0.5)",
+                        border: "2px solid var(--color-primary, #0284c7)",
+                        boxShadow: "0 0 12px var(--color-primary-glow, rgba(2, 132, 199, 0.3))",
                         flexShrink: 0,
                       }}
                     >
@@ -1829,19 +1825,19 @@ export function ComicExperience() {
                       />
                     </div>
                     <div>
-                      <span className="ls-mark" style={{ backgroundColor: "rgba(0, 240, 255, 0.15)", color: "#00f0ff", border: "1px solid #00f0ff" }}>
+                      <span className="ls-mark" style={{ fontWeight: 800 }}>
                         FREE NOVELLA
                       </span>
-                      <h3 style={{ fontSize: "1.5rem", margin: "4px 0 0 0", color: "#ffffff", textShadow: "0 0 8px rgba(0, 240, 255, 0.6)" }}>
+                      <h3 style={{ fontSize: "1.5rem", margin: "4px 0 0 0", color: "var(--color-text-primary, #0a0f1d)" }}>
                         Netherfiend
                       </h3>
-                      <p style={{ fontSize: "0.85rem", fontWeight: 800, color: "#7dd3fc", margin: 0 }}>
+                      <p style={{ fontSize: "0.85rem", fontWeight: 800, color: "var(--color-primary, #0284c7)", margin: 0 }}>
                         By President Izno · Arcana Novella
                       </p>
                     </div>
                   </div>
 
-                  <p style={{ fontSize: "0.98rem", fontWeight: 700, marginBlock: 12, color: "#e0f2fe" }}>
+                  <p style={{ fontSize: "0.98rem", fontWeight: 600, marginBlock: 12, color: "var(--color-text-muted, #475569)" }}>
                     Experience the dark fantasy writing of Loyalties President Izno. Instant free access in the web reading room. No login or payment required.
                   </p>
                 </div>
@@ -1860,28 +1856,25 @@ export function ComicExperience() {
                 const magnetModule = MODULES.find((m) => m.id === "magnet") ?? MODULES[0];
                 return (
                   <div
+                    className="st-card"
                     style={{
-                      backgroundColor: "rgba(3, 9, 22, 0.9)",
-                      border: "1.5px solid rgba(0, 240, 255, 0.4)",
-                      borderRadius: 14,
-                      padding: 24,
-                      boxShadow: "0 0 30px rgba(0, 240, 255, 0.2)",
+                      border: "1.5px solid var(--color-primary, #0284c7)",
                       display: "flex",
                       flexDirection: "column",
                       justifyContent: "space-between",
                     }}
                   >
                     <div>
-                      <span className="ls-mark" style={{ backgroundColor: "#00f0ff", color: "#000000", fontWeight: 900 }}>
+                      <span className="ls-mark" style={{ fontWeight: 800 }}>
                         FEATURED MODULE
                       </span>
-                      <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4, color: "#ffffff", textShadow: "0 0 10px rgba(0, 240, 255, 0.7)" }}>
+                      <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4, color: "var(--color-text-primary, #0a0f1d)" }}>
                         {magnetModule.name}
                       </h3>
-                      <p style={{ fontSize: "1rem", fontWeight: 800, color: "#00f0ff" }}>
+                      <p style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--color-primary, #0284c7)" }}>
                         {formatMinor(magnetModule.fromUsd * 100, "USD")}
                       </p>
-                      <p style={{ fontSize: "0.98rem", fontWeight: 700, marginBlock: 14, color: "#e0f2fe" }}>
+                      <p style={{ fontSize: "0.98rem", fontWeight: 600, marginBlock: 14, color: "var(--color-text-muted, #475569)" }}>
                         Automated BookFunnel reader magnet delivery and MailerLite double opt-in sequence. Build a reader list you own forever.
                       </p>
                     </div>
@@ -1906,12 +1899,9 @@ export function ComicExperience() {
                 const siteModule = MODULES.find((m) => m.id === "site") ?? MODULES[MODULES.length - 1];
                 return (
                   <div
+                    className="st-card"
                     style={{
-                      backgroundColor: "rgba(3, 9, 22, 0.9)",
-                      border: "1.5px solid #ff8800",
-                      borderRadius: 14,
-                      padding: 24,
-                      boxShadow: "0 0 30px rgba(255, 136, 0, 0.35)",
+                      border: "1.5px solid var(--color-amber, #ea580c)",
                       display: "flex",
                       flexDirection: "column",
                       justifyContent: "space-between",
@@ -1919,16 +1909,16 @@ export function ComicExperience() {
                     }}
                   >
                     <div>
-                      <span className="ls-mark" style={{ backgroundColor: "#ff8800", color: "#000000", fontWeight: 900 }}>
+                      <span className="ls-mark" style={{ backgroundColor: "var(--wash-amber, rgba(234, 88, 12, 0.12))", color: "var(--color-text-amber, #c2410c)", fontWeight: 800 }}>
                         SOVEREIGN STOREFRONT
                       </span>
-                      <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4, color: "#ffffff", textShadow: "0 0 10px rgba(255, 136, 0, 0.7)" }}>
+                      <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4, color: "var(--color-text-primary, #0a0f1d)" }}>
                         {siteModule.name}
                       </h3>
-                      <p style={{ fontSize: "1rem", fontWeight: 800, color: "#ffaa44" }}>
+                      <p style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--color-amber, #ea580c)" }}>
                         {formatMinor(siteModule.fromUsd * 100, "USD")}
                       </p>
-                      <p style={{ fontSize: "0.98rem", fontWeight: 700, marginBlock: 14, color: "#e0f2fe" }}>
+                      <p style={{ fontSize: "0.98rem", fontWeight: 600, marginBlock: 14, color: "var(--color-text-muted, #475569)" }}>
                         A dedicated author website hosted on loyalties.space and a registered custom domain with direct payment processing.
                       </p>
                     </div>
@@ -2029,23 +2019,23 @@ export function ComicExperience() {
           <div
             onClick={(e) => e.stopPropagation()}
             style={{
-              backgroundColor: "rgba(2, 7, 18, 0.96)",
-              border: "1.5px solid rgba(0, 240, 255, 0.45)",
+              backgroundColor: "var(--color-bg-card, #ffffff)",
+              border: "1.5px solid var(--color-border-cyan, rgba(2, 132, 199, 0.25))",
               borderRadius: 18,
-              boxShadow: "0 0 50px rgba(0, 240, 255, 0.35)",
+              boxShadow: "0 20px 60px rgba(0, 0, 0, 0.35)",
               width: "min(680px, 100%)",
               maxHeight: "85vh",
               overflowY: "auto",
               padding: 24,
-              color: "#ffffff",
+              color: "var(--color-text-primary, #0a0f1d)",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
               <div>
-                <span className="ls-kicker" style={{ margin: 0, color: "#00f0ff" }}>
+                <span className="ls-kicker" style={{ margin: 0, color: "var(--color-primary, #0284c7)" }}>
                   GRID OS // COMMAND DECK
                 </span>
-                <h3 style={{ fontSize: "1.6rem", margin: "4px 0 0 0", color: "#ffffff", textShadow: "0 0 10px rgba(0, 240, 255, 0.7)" }}>Quick Navigation Index</h3>
+                <h3 style={{ fontSize: "1.6rem", margin: "4px 0 0 0", color: "var(--color-text-primary, #0a0f1d)" }}>Quick Navigation Index</h3>
               </div>
               <button
                 onClick={() => setCommandOpen(false)}
@@ -2054,9 +2044,9 @@ export function ComicExperience() {
                   fontSize: "1.2rem",
                   padding: "4px 12px",
                   borderRadius: 6,
-                  border: "1px solid #ff8800",
-                  backgroundColor: "rgba(255, 136, 0, 0.2)",
-                  color: "#ffaa44",
+                  border: "1px solid var(--color-amber, #ea580c)",
+                  backgroundColor: "var(--wash-amber, rgba(234, 88, 12, 0.12))",
+                  color: "var(--color-text-amber, #ea580c)",
                   cursor: "pointer",
                 }}
               >
@@ -2065,7 +2055,7 @@ export function ComicExperience() {
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <div style={{ fontSize: "0.85rem", fontWeight: 800, color: "#7dd3fc", textTransform: "uppercase" }}>
+              <div style={{ fontSize: "0.85rem", fontWeight: 800, color: "var(--color-text-secondary, #0369a1)", textTransform: "uppercase" }}>
                 Jump to Saga Issue:
               </div>
 
@@ -2079,29 +2069,29 @@ export function ComicExperience() {
                     alignItems: "center",
                     padding: "10px 14px",
                     borderRadius: 8,
-                    border: "1px solid rgba(0, 240, 255, 0.25)",
-                    backgroundColor: "rgba(3, 9, 22, 0.8)",
-                    color: "#ffffff",
+                    border: "1px solid var(--color-border-glass, rgba(2, 132, 199, 0.18))",
+                    backgroundColor: "var(--color-bg-secondary, #f8fafc)",
+                    color: "var(--color-text-primary, #0a0f1d)",
                     cursor: "pointer",
                     textAlign: "left",
                     transition: "all 0.15s ease",
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = "rgba(0, 240, 255, 0.2)";
-                    e.currentTarget.style.borderColor = "#00f0ff";
+                    e.currentTarget.style.backgroundColor = "var(--wash-blue, rgba(2, 132, 199, 0.1))";
+                    e.currentTarget.style.borderColor = "var(--color-primary, #0284c7)";
                     e.currentTarget.style.transform = "translateX(4px)";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = "rgba(3, 9, 22, 0.8)";
-                    e.currentTarget.style.borderColor = "rgba(0, 240, 255, 0.25)";
+                    e.currentTarget.style.backgroundColor = "var(--color-bg-secondary, #f8fafc)";
+                    e.currentTarget.style.borderColor = "var(--color-border-glass, rgba(2, 132, 199, 0.18))";
                     e.currentTarget.style.transform = "none";
                   }}
                 >
                   <div>
-                    <strong style={{ fontFamily: "var(--font-comic-title)", fontSize: "1.1rem", color: "#00f0ff" }}>
+                    <strong style={{ fontFamily: "var(--font-comic-title)", fontSize: "1.1rem", color: "var(--color-primary, #0284c7)" }}>
                       Issue #{sIdx + 1}: {saga.title}
                     </strong>
-                    <div style={{ fontSize: "0.85rem", color: "#7dd3fc", fontWeight: 700 }}>
+                    <div style={{ fontSize: "0.85rem", color: "var(--color-text-secondary, #0369a1)", fontWeight: 700 }}>
                       {saga.subtitle}
                     </div>
                   </div>

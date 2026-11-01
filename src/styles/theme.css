@@ -1,7 +1,7 @@
-/* Loyalties Space — Official Tron: Legacy & Cyber-Editorial Design System
+/* Loyalties Space — Official Dual Mode Cyber-Editorial & Tron: Legacy Design System
    Dark: Pure Cyber Void Black (#000000) with Electric Neon Cyan (#00f0ff) and Blazing Neon Amber (#ff8800).
-   Light: Clean Platinum Slate (#f8fafc) with Obsidian Ink (#020617), Deep Electric Cobalt (#0284c7) and Burning Amber (#ea580c).
-   Digital Grid Horizon, Obsidian Glassmorphism, and Laser-Edged Light Piping. */
+   Light: Editorial Ethics on Pure White (#ffffff) with Slate Ink (#0a0f1d), Cobalt (#0284c7), and subtle Tron blue gradient wash.
+   Digital Grid Horizon, Obsidian/Paper Glassmorphism, and Laser-Edged Light Piping. */
 
 :root {
   /* Sophisticated Typography Stack */
@@ -49,35 +49,47 @@
   --color-blue-frost: #e0fcff;
 }
 
-/* Polished Light Theme */
+/* Pristine Editorial Light Theme — Pure White Paper with Subtle Blue Gradient & High-Contrast Ink */
 html[data-theme="light"],
 html.light,
+html[data-comic-theme="light"],
 [data-theme="light"] {
   color-scheme: light;
-  --color-bg-primary: #f8fafc;
-  --color-bg-secondary: #f1f5f9;
-  --color-bg-card: rgba(255, 255, 255, 0.94);
-  --color-bg-glass: rgba(255, 255, 255, 0.85);
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8fafc;
+  --color-bg-card: #ffffff;
+  --color-bg-glass: rgba(255, 255, 255, 0.94);
 
-  --color-text-primary: #020617;
+  /* Editorial Ethics: Authoritative Obsidian Ink Typography */
+  --color-text-primary: #0a0f1d;
   --color-text-secondary: #0369a1;
   --color-text-muted: #475569;
   --color-text-amber: #c2410c;
 
+  /* Refined Editorial Cyan & Cobalt Blue Gradient Touch */
   --color-primary: #0284c7;
   --color-primary-dark: #0369a1;
-  --color-primary-glow: rgba(2, 132, 199, 0.3);
+  --color-primary-glow: rgba(2, 132, 199, 0.2);
   --color-accent: #0284c7;
   --color-accent-light: #e0f2fe;
 
   --color-amber: #ea580c;
   --color-amber-dark: #c2410c;
   --color-amber-light: #fdba74;
-  --color-amber-glow: rgba(234, 88, 12, 0.35);
+  --color-amber-glow: rgba(234, 88, 12, 0.25);
 
-  --color-border-cyan: rgba(2, 132, 199, 0.28);
-  --color-border-amber: rgba(234, 88, 12, 0.35);
-  --color-border-glass: rgba(2, 132, 199, 0.15);
+  /* Clean Crisp Borders & Hairlines */
+  --color-border-cyan: rgba(2, 132, 199, 0.2);
+  --color-border-amber: rgba(234, 88, 12, 0.25);
+  --color-border-glass: rgba(2, 132, 199, 0.12);
+
+  --color-blue-deep: #ffffff;
+  --color-blue-navy: #f8fafc;
+  --color-blue-cobalt: #f0f9ff;
+  --color-blue-azure: #0284c7;
+  --color-blue-sky: #0ea5e9;
+  --color-blue-cyan: #0369a1;
+  --color-blue-frost: #e0f2fe;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -99,9 +111,21 @@ html.light,
 .bg-tron-cyan {
   background: linear-gradient(135deg, #00f0ff 0%, #0284c7 100%);
 }
+html[data-theme="light"] .bg-tron-cyan,
+html[data-comic-theme="light"] .bg-tron-cyan,
+[data-theme="light"] .bg-tron-cyan {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+}
+
 .bg-tron-amber {
   background: linear-gradient(135deg, #ffaa00 0%, #ff5500 100%);
 }
+html[data-theme="light"] .bg-tron-amber,
+html[data-comic-theme="light"] .bg-tron-amber,
+[data-theme="light"] .bg-tron-amber {
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+}
+
 .bg-tron-grid {
   background-color: #000000;
   background-image:
@@ -109,6 +133,17 @@ html.light,
     radial-gradient(800px 500px at 10% 25%, rgba(255, 136, 0, 0.12), transparent 60%),
     linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+html[data-theme="light"] .bg-tron-grid,
+html[data-comic-theme="light"] .bg-tron-grid,
+[data-theme="light"] .bg-tron-grid {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(1200px 500px at 50% -50px, rgba(0, 240, 255, 0.08), transparent 75%),
+    radial-gradient(800px 450px at 85% 15%, rgba(2, 132, 199, 0.05), transparent 60%),
+    linear-gradient(rgba(2, 132, 199, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 132, 199, 0.035) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
 }
 
@@ -122,15 +157,42 @@ html.light,
   color: #00f0ff;
   text-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 25px rgba(0, 240, 255, 0.45);
 }
+html[data-theme="light"] .text-glow-cyan,
+html[data-comic-theme="light"] .text-glow-cyan,
+[data-theme="light"] .text-glow-cyan {
+  color: #0284c7;
+  text-shadow: none;
+}
+
 .text-glow-amber {
   color: #ffaa44;
   text-shadow: 0 0 10px rgba(255, 136, 0, 0.8), 0 0 25px rgba(255, 100, 0, 0.45);
 }
+html[data-theme="light"] .text-glow-amber,
+html[data-comic-theme="light"] .text-glow-amber,
+[data-theme="light"] .text-glow-amber {
+  color: #ea580c;
+  text-shadow: none;
+}
+
 .border-tron-cyan {
   border: 1px solid rgba(0, 240, 255, 0.4);
   box-shadow: 0 0 15px rgba(0, 240, 255, 0.2), inset 0 0 10px rgba(0, 240, 255, 0.05);
 }
+html[data-theme="light"] .border-tron-cyan,
+html[data-comic-theme="light"] .border-tron-cyan,
+[data-theme="light"] .border-tron-cyan {
+  border: 1px solid rgba(2, 132, 199, 0.22);
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.08);
+}
+
 .border-tron-amber {
   border: 1px solid rgba(255, 136, 0, 0.45);
   box-shadow: 0 0 15px rgba(255, 136, 0, 0.25), inset 0 0 10px rgba(255, 136, 0, 0.05);
+}
+html[data-theme="light"] .border-tron-amber,
+html[data-comic-theme="light"] .border-tron-amber,
+[data-theme="light"] .border-tron-amber {
+  border: 1px solid rgba(234, 88, 12, 0.25);
+  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.08);
 }
