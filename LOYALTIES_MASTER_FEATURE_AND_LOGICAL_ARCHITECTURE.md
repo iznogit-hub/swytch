@@ -1,6 +1,6 @@
-# SWYTCH OS: Master Logical Architecture & Technical Specification
+# Loyalties Space: Master Logical Architecture & Technical Specification
 
-**System Identity:** SWYTCH OS (v4.0.0 — Enterprise Live Edition)  
+**System Identity:** Loyalties Space (v4.0.0 — Enterprise Live Edition)  
 **Meta App ID:** `861417216100392` (Graph API v23.0 & Llama 3 70B Integration)  
 **Production Domain:** `https://loyalties.space`  
 **Secondary Domain:** `https://shiningtarot.com`  
@@ -15,7 +15,7 @@
 
 ## 1. Executive Summary & Zero-Mock Policy
 
-SWYTCH OS is an enterprise-grade private creator distribution, commerce, and audience intelligence operating system built natively on **Meta Graph API v23.0**. It orchestrates content distribution, real-time customer acquisition, social commerce, and encrypted token management across **Instagram, Facebook, WhatsApp, Threads, and Messenger**.
+Loyalties Space is an enterprise-grade private creator distribution, commerce, and audience intelligence operating system built natively on **Meta Graph API v23.0**. It orchestrates content distribution, real-time customer acquisition, social commerce, and encrypted token management across **Instagram, Facebook, WhatsApp, Threads, and Messenger**.
 
 ### The 4 Zero-Mock Tenets
 1. **Live Platform Pings Only:** Connection status cards, API latency measurements, and identity validations execute live network calls against Meta Graph API endpoints (`https://graph.facebook.com/v23.0/me`) or deterministic local mathematical engines. No hardcoded or dummy latency meters.
@@ -41,7 +41,7 @@ graph TD
     subgraph Security_Layer["2. Security, Auth & Identity Layer"]
         FA["Firebase Auth<br/>(Custom Role Claims: owner / creator)"]
         TV["Token Vault (AES-256-GCM)<br/>Keyring v1 (v0 Fallback)"]
-        TI["Tenant Isolation Guard<br/>(swytch_active_tenant)"]
+        TI["Tenant Isolation Guard<br/>(loyalties_active_tenant)"]
         IF["Ingress Fortress<br/>(HMAC SHA-256 Webhook Auth)"]
     end
 
@@ -113,7 +113,7 @@ graph TD
 - **Custom / Manual Page Configuration:**
   - `POST /api/connections` with `action: 'select_facebook_page'` or `'set_facebook_page'`: Stores `pageName`, `pageId`, and custom `pageAccessToken` into the tenant's Token Vault.
 - **Tenant Context Management:**
-  - Manages session cookies (`swytch_active_tenant`, `swytch_role`) with 30-day longevity, `HttpOnly`, and `SameSite=Lax`.
+  - Manages session cookies (`loyalties_active_tenant`, `loyalties_role`) with 30-day longevity, `HttpOnly`, and `SameSite=Lax`.
 
 ### 3.4 Cryptographic Token Vault (AES-256-GCM)
 - **Primary Sources:** `src/lib/user-token-bridge.ts`, `src/lib/crypto.ts`

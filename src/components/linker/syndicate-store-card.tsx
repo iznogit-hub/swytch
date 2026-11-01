@@ -110,14 +110,21 @@ export function SyndicateStoreCard({ syndicate }: SyndicateStoreCardProps) {
       </div>
 
       {/* Action Footers */}
-      <div className="pt-3 border-t-2 border-[var(--cb-line)] flex items-center justify-between gap-3">
+      <div className="pt-3 border-t-2 border-[var(--cb-line)] flex flex-wrap items-center justify-between gap-2">
         <Link
           href={`/linker/store/${syndicate.slug}`}
-          className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-[var(--cb-crimson)] text-white font-mono font-bold text-xs uppercase tracking-wider rounded-xl border-2 border-[var(--cb-line)] shadow-[2px_2px_0_var(--cb-gutter)] hover:translate-y-[-1px] transition-transform text-center"
+          className="flex-1 min-w-[140px] flex items-center justify-center gap-2 py-2.5 px-3 bg-[var(--cb-crimson)] text-white font-mono font-bold text-xs uppercase tracking-wider rounded-xl border border-sky-400/40 shadow hover:translate-y-[-1px] transition-transform text-center"
         >
           <Store className="w-3.5 h-3.5" />
-          <span>Enter Co-Op Store</span>
+          <span>Co-Op Store</span>
           <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+        <Link
+          href="/sagas?mode=comic"
+          className="flex items-center justify-center gap-1.5 py-2.5 px-3 bg-sky-500/20 text-sky-200 border border-sky-400/30 font-mono font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-sky-500/30 transition-colors"
+          title="Read the syndicated story in Cinema Comic mode"
+        >
+          <span>🎭 Dual Sagas</span>
         </Link>
       </div>
     </article>

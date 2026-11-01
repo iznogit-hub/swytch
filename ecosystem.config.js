@@ -1,7 +1,7 @@
 module.exports = {
   apps: [
     {
-      name: "swytch-web",
+      name: "loyalties-web",
       script: "npm",
       args: "start",
       exec_mode: "cluster",

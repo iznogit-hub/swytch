@@ -143,12 +143,12 @@ service cloud.firestore {
       allow read, write: if isAdmin();
     }
 
-    match /swytch_system/{document=**} {
+    match /loyalties_system/{document=**} {
       allow read, write: if isAdmin();
     }
 
     // ==========================================
-    // 8B. BRAND CONFIGS & SWYTCH OS 30/30 LIVE – NEW – For independence to add products
+    // 8B. BRAND CONFIGS & LOYALTIES SPACE 30/30 LIVE – NEW – For independence to add products
     // ==========================================
 
     match /brand_configs/{brandId} {

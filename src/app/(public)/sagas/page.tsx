@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { SeriesIndex } from "@/components/studio/series-page";
+import { DualSagasExperience } from "@/components/reader/dual-sagas-experience";
 import { absoluteUrl } from "@/lib/nazarick/site";
 
 export const metadata: Metadata = {
-  title: "Series",
-  description: "Seven series from the house record, written as plain chapters.",
+  title: "Sagas · Dual Comic & Book Experience",
+  description: "Seven sagas of author sovereignty, available in both interactive cinema comic and clean book format.",
   alternates: { canonical: absoluteUrl("/sagas") },
 };
 
 export default function SagasPage() {
-  return <SeriesIndex />;
+  return <DualSagasExperience />;
 }

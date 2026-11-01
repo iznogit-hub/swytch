@@ -1,7 +1,7 @@
-# SWYTCH OS: Master Architecture & Platform Specification (v4.0.0 Enterprise)
+# Loyalties Space: Master Architecture & Platform Specification (v4.0.0 Enterprise)
 
 **Meta App ID:** `861417216100392`  
-**Official App Name:** `Swytch` (SWYTCH OS)  
+**Official App Name:** `Loyalties` (Loyalties Space)  
 **Operating Mode:** Development Mode (Meta Graph API v23.0 & Llama 3 70B Integration)  
 **Production Domains:** `loyalties.space` & `shiningtarot.com`  
 **Primary Users / Verified Testers:**  
@@ -15,7 +15,7 @@
 
 ## 1. Executive Summary & Zero-Mock Policy
 
-SWYTCH OS is a high-speed private creator distribution, commerce, and audience intelligence operating system built natively on **Meta Graph API v23.0**. It orchestrates multi-channel publishing, real-time customer acquisition, social commerce, and encrypted token management across **Instagram, Facebook, WhatsApp, Threads, and Messenger**.
+Loyalties Space is a high-speed private creator distribution, commerce, and audience intelligence operating system built natively on **Meta Graph API v23.0**. It orchestrates multi-channel publishing, real-time customer acquisition, social commerce, and encrypted token management across **Instagram, Facebook, WhatsApp, Threads, and Messenger**.
 
 ### The 4 Zero-Mock Tenets
 1. **Live Platform Pings Only:** Every connection card, latency probe, and account metric is resolved against live Meta Graph API endpoints (`https://graph.facebook.com/v23.0/me`) or calculated via deterministic local engines.
@@ -41,7 +41,7 @@ graph TD
     subgraph Security_Layer["2. Security, Auth & Identity Layer"]
         FA["Firebase Auth<br/>(Custom Role Claims: owner / creator)"]
         TV["Token Vault (AES-256-GCM)<br/>Keyring v1 (v0 Fallback)"]
-        TI["Tenant Isolation Guard<br/>(swytch_active_tenant)"]
+        TI["Tenant Isolation Guard<br/>(loyalties_active_tenant)"]
         IF["Ingress Fortress<br/>(HMAC SHA-256 Webhook Auth)"]
     end
 

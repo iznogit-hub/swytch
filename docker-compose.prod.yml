@@ -5,7 +5,7 @@ services:
     image: atendai/evolution-api:latest
     restart: always
     environment:
-      - SERVER_URL=https://api.swytchos.com # Update with your domain
+      - SERVER_URL=https://api.loyalties.space # Update with your domain
       - AUTHENTICATION_API_KEY=${EVOLUTION_API_KEY}
       - DATABASE_PROVIDER=postgresql
       - DATABASE_CONNECTION_URI=${DATABASE_URL}

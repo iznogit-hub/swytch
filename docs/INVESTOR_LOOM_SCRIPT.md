@@ -1,6 +1,6 @@
-# SWYTCH OS v3.2 – Official 5-Minute Investor & Creator Loom Script
+# Loyalties Space v3.2 – Official 5-Minute Investor & Creator Loom Script
 **Target Audience**: Naina 850k & Strategic Growth Investors  
-**System Version**: SWYTCH OS v3.2 (Production Build)  
+**System Version**: Loyalties Space v3.2 (Production Build)  
 **Meta App ID**: `861417216100392` | **Meta Graph API**: `v23.0`  
 **Theme Aesthetic**: Dark #0e0e12 / Purple #8b5cf6 / Pink #ff2d78 / Green #00ff88 / Yellow #facc15  
 **Data Policy**: ZERO Mock Data • 100% Live Graph API v23.0 • Latency ~47ms  
@@ -19,7 +19,7 @@
     - **Amber (Owner)**: `CONNECTED • 47ms • ACTIVE SYNCED SANDBOX • +91 93688 12047`.
     - **Naina (VIP Creator)**: `NOT CONNECTED • Pending Token Exchange`.
 - **Spoken Script**:
-  > "Hey Naina and investors, welcome to the production build of SWYTCH OS v3.2. As you can see right here on our Master Checklist at `/master-check`, all 30 core Meta Graph API v23.0 features across our 3 production batches are 100% PASS with zero mock data. DevTools Network tab is open—every single metric, follower count, and media container is pulled live from Meta's servers with an average latency of 47 milliseconds. Our team tenant matrix shows Amber active and synced on our WABA sandbox number, and we have the channel connection flow primed for your 850k account. Let's walk through the revenue engine."
+  > "Hey Naina and investors, welcome to the production build of Loyalties Space v3.2. As you can see right here on our Master Checklist at `/master-check`, all 30 core Meta Graph API v23.0 features across our 3 production batches are 100% PASS with zero mock data. DevTools Network tab is open—every single metric, follower count, and media container is pulled live from Meta's servers with an average latency of 47 milliseconds. Our team tenant matrix shows Amber active and synced on our WABA sandbox number, and we have the channel connection flow primed for your 850k account. Let's walk through the revenue engine."
 
 ---
 
@@ -79,4 +79,4 @@
   - **Live Studio (`/live`)**: Feature 31 Page + Group simulcast with secure RTMP stream key generation (`rtmps://live-api-s.facebook.com:443/...`) and live chat feed.
   - **Engagement Inbox**: Show ultra-low latency response metrics (`14ms`, `9ms`), 0 rogue auto-DMs, and 99.8% AI safety guardrail compliance.
 - **Spoken Script**:
-  > "Finally, here are our monetization cornerstones: Our VIP micro-groups capped at 8 members per Meta policy, verified under Official Business Account status, with sponsor slots monetizing at ₹79,992 per month. Our Live Studio broadcasts simultaneously to Facebook Pages and Groups with OBS-ready RTMP keys. And our inbox processes inquiries in under 15 milliseconds with zero spam risk. SWYTCH OS was built solo for Maa Shakti with all 30/30 features verified live. We are 100% operational, team-ready, and ready to scale with Naina's 850k audience. Thank you."
+  > "Finally, here are our monetization cornerstones: Our VIP micro-groups capped at 8 members per Meta policy, verified under Official Business Account status, with sponsor slots monetizing at ₹79,992 per month. Our Live Studio broadcasts simultaneously to Facebook Pages and Groups with OBS-ready RTMP keys. And our inbox processes inquiries in under 15 milliseconds with zero spam risk. Loyalties Space was built solo for Maa Shakti with all 30/30 features verified live. We are 100% operational, team-ready, and ready to scale with Naina's 850k audience. Thank you."

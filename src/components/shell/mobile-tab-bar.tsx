@@ -3,27 +3,29 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useId, useState } from "react";
-import { ChevronRight, Home, Library, Menu, Search, Ticket } from "lucide-react";
+import { ChevronRight, Clapperboard, Home, Library, Link2, Menu, Search, Ticket } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ShellLink } from "./nav-model";
 import { GROUP_ICON, GROUP_LABEL, LINK_ICONS, activeGroup, isCurrent, isTopLevel, type NavGroup } from "./nav-model";
 import { useNavOpen } from "./nav-state";
 import { useHideOtherHouse } from "./pen-separation";
+import { useSfx } from "@/hooks/use-sfx";
 
-const TABS = ["/", "/search", "/library", "/seats"] as const;
-const PROMOTED = ["/authors", "/festivals", "/directory", "/linker"] as const;
+const TABS = ["/", "/sagas", "/linker", "/library"] as const;
+const PROMOTED = ["/seats", "/search", "/authors", "/festivals", "/directory"] as const;
 
 const TAB_ICONS: Record<string, LucideIcon> = {
   "/": Home,
-  "/search": Search,
+  "/sagas": Clapperboard,
+  "/linker": Link2,
   "/library": Library,
-  "/seats": Ticket,
 };
 
 export function MobileTabBar({ links }: { links: ShellLink[] }) {
   const path = usePathname() || "/";
   const hideOther = useHideOtherHouse();
   const uid = useId();
+  const { play } = useSfx();
   const [sheet, setSheet] = useState(false);
   const visible = hideOther
     ? links.filter((link) => !/netherfiend/i.test(link.href) && !/netherfiend/i.test(link.label))
@@ -63,15 +65,34 @@ export function MobileTabBar({ links }: { links: ShellLink[] }) {
           const current = isCurrent(link.href, path);
           const Icon = TAB_ICONS[link.href] ?? Library;
           return (
-            <Link key={link.href} href={link.href} aria-current={current ? "page" : undefined}>
-              <Icon aria-hidden="true" className="w-5 h-5" />
-              {link.href === "/seats" ? "Seats" : link.label}
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={current ? "page" : undefined}
+              onClick={() => play("click")}
+              className="relative flex flex-col items-center justify-center"
+            >
+              <Icon aria-hidden="true" className="w-5 h-5 transition-transform active:scale-90" />
+              <span className="text-[11px] font-medium tracking-tight mt-0.5">
+                {link.href === "/sagas" ? "Cinema" : link.href === "/linker" ? "Linker" : link.label}
+              </span>
+              {current && (
+                <span className="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]"></span>
+              )}
             </Link>
           );
         })}
-        <button type="button" aria-expanded={sheet} onClick={() => setSheet((value) => !value)}>
-          <Menu aria-hidden="true" className="w-5 h-5" />
-          More
+        <button
+          type="button"
+          aria-expanded={sheet}
+          onClick={() => {
+            play("click");
+            setSheet((value) => !value);
+          }}
+          className="flex flex-col items-center justify-center"
+        >
+          <Menu aria-hidden="true" className="w-5 h-5 transition-transform active:scale-90" />
+          <span className="text-[11px] font-medium tracking-tight mt-0.5">More</span>
         </button>
       </nav>
     </div>

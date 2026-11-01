@@ -1,4 +1,4 @@
-// SWYTCH LOVE CHECK - App 861417216100392
+// LOYALTIES LOVE CHECK - App 861417216100392
 // Run: node check-love.js
 
 const fs = require('fs');
@@ -27,7 +27,7 @@ const TOKEN = process.env.TOKEN_VAULT_LONG_LIVED || process.env.META_USER_ACCESS
 const IG_ID = process.env.IG_USER_ID || process.env.NEXT_PUBLIC_INSTAGRAM_BUSINESS_ID || "17841400000000001"; // your @st33ngy_n33ga IG Business ID
 
 async function check() {
-  console.log("🕉️ SWYTCH LOVE CHECK for", APP_ID, "\n");
+  console.log("🕉️ LOYALTIES LOVE CHECK for", APP_ID, "\n");
 
   // 1. App Token Check (Handles Web & Games/Desktop app types)
   let appTokenValid = false;
@@ -105,7 +105,7 @@ async function check() {
   if (TOKEN && IG_ID) {
     try {
       const containerRes = await fetch(
-        `https://graph.facebook.com/v23.0/${IG_ID}/media?access_token=${TOKEN}&image_url=https://shiningtarot.com/test.jpg&caption=SWYTCH%20LOVE%20CHECK%20-%20Jai%20Maa%20Shakti`,
+        `https://graph.facebook.com/v23.0/${IG_ID}/media?access_token=${TOKEN}&image_url=https://shiningtarot.com/test.jpg&caption=LOYALTIES%20LOVE%20CHECK%20-%20Jai%20Maa%20Shakti`,
         { method: "POST" }
       );
       containerData = await containerRes.json();

@@ -12,7 +12,7 @@ services:
       - DOCKER_ENV=true
       - LOG_LEVEL=ERROR
       - AUTHENTICATION_TYPE=apikey
-      - AUTHENTICATION_API_KEY=${EVOLUTION_API_KEY:-swytch_evolution_secret}
+      - AUTHENTICATION_API_KEY=${EVOLUTION_API_KEY:-loyalties_evolution_secret}
       - DATABASE_PROVIDER=postgresql
       - DATABASE_CONNECTION_URI=postgresql://postgres:postgres@evolution-postgres:5432/evolution?schema=public
       - DATABASE_CONNECTION_CLIENT_NAME=evolution_api

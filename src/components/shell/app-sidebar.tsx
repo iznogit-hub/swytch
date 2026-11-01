@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronRight, Library, PanelLeft, PanelLeftClose } from "lucide-react";
+import { useSfx } from "@/hooks/use-sfx";
 import { useHideOtherHouse } from "./pen-separation";
 import { GROUP_ICON, GROUP_LABEL, LINK_ICONS, activeGroup, isCurrent, isTopLevel, type NavGroup, type ShellLink } from "./nav-model";
 import { useCompactSidebar, useNavOpen } from "./nav-state";
@@ -259,10 +260,47 @@ export function AppSidebar({ links, houseName }: { links: ShellLink[]; houseName
 function SideLink({ link, path }: { link: ShellLink; path: string }) {
   const Icon = LINK_ICONS[link.href] ?? Library;
   const current = isCurrent(link.href, path);
+  const { play } = useSfx();
+  const isLinker = link.href === "/linker";
+  const isSagas = link.href === "/sagas";
+
   return (
-    <Link href={link.href} aria-current={current ? "page" : undefined} title={link.label}>
-      <Icon aria-hidden="true" className="w-4 h-4" />
-      <span className="st-side-name">{link.label}</span>
+    <Link
+      href={link.href}
+      aria-current={current ? "page" : undefined}
+      title={link.label}
+      onClick={() => play("click")}
+      onMouseEnter={() => play("hover")}
+      className="group relative flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-200"
+    >
+      <span
+        className={`relative flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-200 ${
+          current
+            ? "bg-gradient-to-br from-sky-400 to-blue-600 text-white shadow-[0_0_15px_rgba(56,189,248,0.45)]"
+            : "bg-white/5 group-hover:bg-sky-500/15 group-hover:text-sky-300 text-slate-300"
+        }`}
+      >
+        <Icon aria-hidden="true" className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" />
+        {isLinker && (
+          <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-500"></span>
+          </span>
+        )}
+      </span>
+      <span className="st-side-name flex-1 text-sm font-medium tracking-tight group-hover:text-sky-200 transition-colors">
+        {link.label}
+      </span>
+      {isSagas && (
+        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">
+          Cinema
+        </span>
+      )}
+      {isLinker && (
+        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+          Live
+        </span>
+      )}
     </Link>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { SeriesChapter } from "@/components/studio/series-page";
+import { notFound } from "next/navigation";
+import { DualSagaDetail } from "@/components/reader/dual-saga-detail";
 import { DETAILED_SAGAS, getDetailedSagaBySlug } from "@/config/sagas-detail";
 import { absoluteUrl } from "@/lib/nazarick/site";
 
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const saga = getDetailedSagaBySlug(slug);
   if (!saga) return { title: "Series" };
   return {
-    title: `${saga.romanNumeral}: ${saga.title}`,
+    title: `${saga.romanNumeral}: ${saga.title} · Issue #${saga.issueNumber}`,
     description: saga.subtitle,
     alternates: { canonical: absoluteUrl(`/sagas/${saga.slug}`) },
   };
@@ -25,5 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function SagaDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  return <SeriesChapter slug={slug} />;
+  const saga = getDetailedSagaBySlug(slug);
+  if (!saga) notFound();
+
+  return <DualSagaDetail slug={slug} saga={saga} />;
 }

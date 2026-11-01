@@ -1,4 +1,4 @@
-# SWYTCH OS: Production Launch & Live Cutover Runbook
+# Loyalties Space: Production Launch & Live Cutover Runbook
 **App ID:** `861417216100392`  
 **Primary Production Domain:** `https://loyalties.space`  
 **Commerce & Content Domain:** `https://shiningtarot.com`  
@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-This document governs the official production cutover sequence for SWYTCH OS. Prior to routing live Meta webhook events, public creator traffic, and in-chat UPI payments, all steps in this checklist must be executed and confirmed.
+This document governs the official production cutover sequence for Loyalties Space. Prior to routing live Meta webhook events, public creator traffic, and in-chat UPI payments, all steps in this checklist must be executed and confirmed.
 
 ---
 
@@ -63,7 +63,7 @@ Navigate to [Meta for Developers](https://developers.facebook.com/apps/861417216
 - **Data Deletion Status URL:** `https://loyalties.space/data-deletion/status`
 
 ### 3.2 Webhook Subscriptions Configuration
-Configure the following webhook endpoints with Verify Token `swytch_meta_verify_token_dev_861417216100392`:
+Configure the following webhook endpoints with Verify Token `loyalties_meta_verify_token_dev_861417216100392`:
 
 1. **Instagram Webhooks (`/api/webhook/instagram`):**
    - [x] `messages` (DM incoming events)
@@ -89,7 +89,7 @@ Background queues and telemetry drainage are handled by the worker cluster. Keep
 module.exports = {
   apps: [
     {
-      name: 'swytch-worker-cluster',
+      name: 'loyalties-worker-cluster',
       script: 'node_modules/tsx/dist/cli.mjs',
       args: 'scripts/worker-cluster.ts',
       instances: 1,
@@ -115,7 +115,7 @@ pm2 start ecosystem.config.js
 
 # Inspect worker health & queue drainage
 pm2 status
-pm2 logs swytch-worker-cluster
+pm2 logs loyalties-worker-cluster
 
 # Save process list across system reboots
 pm2 save
@@ -158,7 +158,7 @@ npx tsx scripts/launch-checklist.ts
 **Expected Sign-Off Output:**
 ```
 ========================================================================
-🚀 SWYTCH OS: PRODUCTION LAUNCH & LIVE CUTOVER VERIFICATION
+🚀 Loyalties Space: PRODUCTION LAUNCH & LIVE CUTOVER VERIFICATION
 Target: https://loyalties.space | App ID: 861417216100392
 ========================================================================
 [✔] Database & Token Vault ........................ PASS (3ms)

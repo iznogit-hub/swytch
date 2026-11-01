@@ -1,4 +1,4 @@
-// SWYTCH OS Prisma Schema - App ID: 861417216100392
+// Loyalties Space Prisma Schema - App ID: 861417216100392
 // Database: PostgreSQL with Prisma ORM
 
 generator client {
@@ -404,7 +404,7 @@ model TaggedUGC {
 model WhatsAppBroadcast {
   id            String   @id @default(cuid())
   accountPhone  String   @default("+1 (****) 8842")
-  templateName  String   @default("swytch_launch_v1")
+  templateName  String   @default("loyalties_launch_v1")
   recipientCount Int     @default(150)
   deliveredCount Int     @default(148)
   clicksCount    Int     @default(54)
@@ -416,7 +416,7 @@ model WhatsAppBroadcast {
 
 model DataDeletionRequest {
   id              String   @id @default(cuid())
-  confirmationCode String  @unique // "SWYTCH-DEL-{userId}-{timestamp}"
+  confirmationCode String  @unique // "LOYAL-DEL-{userId}-{timestamp}"
   userId          String
   status          String   @default("COMPLETED")
   requestedAt     DateTime @default(now())

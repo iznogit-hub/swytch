@@ -76,17 +76,22 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
             <div className="app-row">
               <AppSidebar links={shellLinks} houseName={HOUSE_NAME} />
               <div className="app-column">
-                <header className="st-top">
-                  <Link href="/" className="st-brand st-brand-mobile">
+                <header className="st-top flex items-center justify-between gap-3 px-4 md:px-6 py-3 sticky top-0 z-40 bg-slate-950/70 backdrop-blur-2xl border-b border-sky-500/20 shadow-sm">
+                  <Link href="/" className="st-brand st-brand-mobile flex items-center gap-2 text-white font-black tracking-tight text-base hover:opacity-90 transition-opacity">
+                    <span className="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
                     <strong>{HOUSE_NAME}</strong>
                   </Link>
-                  <Suspense fallback={<div className="st-search" />}>
-                    <ShellSearch />
-                  </Suspense>
-                  <ComicThemeToggle />
-                  <LanguageSwitcher locale={locale} />
-                  <AccountMenu />
-                  <CartLink />
+                  <div className="flex-1 max-w-lg min-w-0">
+                    <Suspense fallback={<div className="st-search" />}>
+                      <ShellSearch />
+                    </Suspense>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <ComicThemeToggle />
+                    <LanguageSwitcher locale={locale} />
+                    <AccountMenu />
+                    <CartLink />
+                  </div>
                 </header>
                 <main id="content" className="app-main">
                   {children}

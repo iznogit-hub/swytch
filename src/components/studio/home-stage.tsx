@@ -53,6 +53,40 @@ export async function HomeStage() {
         <p className="st-kicker">Home</p>
         <h1>Your books, in one place.</h1>
         <p className="st-lede">{HOUSE_LINE}.</p>
+
+        {/* Dual-System Cinema Comic Feature Callout */}
+        <div className="mt-6 p-6 rounded-2xl bg-gradient-to-r from-[#0a1f3d] via-[#0f2d59] to-[#0284c7]/40 border border-sky-400/30 shadow-[0_10px_35px_rgba(2,132,199,0.25)] flex flex-wrap items-center justify-between gap-4">
+          <div className="max-w-xl">
+            <div className="flex items-center gap-2 mb-2">
+              <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/30">
+                ★ DUAL-SYSTEM READER
+              </span>
+              <span className="text-[10px] font-bold text-sky-300">
+                56 Interactive Panels + Clean Book Rails
+              </span>
+            </div>
+            <h2 className="text-xl md:text-2xl font-black text-white tracking-tight">
+              Experience the Sagas in Cinema Comic Mode
+            </h2>
+            <p className="text-sm text-slate-300 mt-1">
+              Read free books with character dialogue bubbles, dynamic sound effect bursts, or switch to clean editorial reading anytime.
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/sagas?mode=comic"
+              className="st-btn px-5 py-2.5 text-sm font-bold flex items-center gap-2"
+            >
+              🎭 Launch Cinema Comic
+            </Link>
+            <Link
+              href="/linker"
+              className="st-btn st-btn-ghost px-4 py-2.5 text-sm font-semibold flex items-center gap-2"
+            >
+              ⚡ Linker Syndicates
+            </Link>
+          </div>
+        </div>
       </header>
 
       <section id="premiere" className="st-premiere" aria-label="Premiere">

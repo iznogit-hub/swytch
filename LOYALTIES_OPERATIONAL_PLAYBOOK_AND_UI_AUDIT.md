@@ -1,4 +1,4 @@
-# SWYTCH OS: Complete Operational Playbook & UI Verification Architecture
+# Loyalties Space: Complete Operational Playbook & UI Verification Architecture
 
 **App ID:** `861417216100392` (Meta Graph API v23.0 & Llama 3)  
 **Production Domain:** `https://loyalties.space`  
@@ -12,7 +12,7 @@ Following Developer Mode stabilization (`commit 616bc91`), this document maps th
 ---
 
 ```
-                                  SWYTCH OS ARCHITECTURE MATRIX
+                                  Loyalties Space ARCHITECTURE MATRIX
                                   
     +---------------------------------------------------------------------------------------+
     |                                   PROXY ROLE FIREWALL                                 |
@@ -47,7 +47,7 @@ Following Developer Mode stabilization (`commit 616bc91`), this document maps th
                                  v
     +---------------------------------------------------------------------------------------+
     |                            SUPERVISED BACKGROUND WORKER                               |
-    |              (PM2 Cluster: swytch-web + swytch-worker: scripts/worker-cluster.ts)      |
+    |              (PM2 Cluster: loyalties-web + loyalties-worker: scripts/worker-cluster.ts)      |
     |  - /api/cron/publish-scheduled                                                        |
     |  - /api/cron/sync-analytics-to-firestore                                              |
     |  - /api/cron/refresh-tokens                                                           |
@@ -63,7 +63,7 @@ Following Developer Mode stabilization (`commit 616bc91`), this document maps th
 ### 1. Multi-Platform Reel & Post Distribution Composer
 - **Route & Access Point:**  
   - Path: `/publishing`  
-  - Navigation: Top Header Navigation $\to$ **Publishing** ([header.tsx](file:///c:/Users/izno.DESKTOP-E9LV81P/Documents/GitHub/portal-z/src/components/swytch/header.tsx))  
+  - Navigation: Top Header Navigation $\to$ **Publishing** ([header.tsx](file:///c:/Users/izno.DESKTOP-E9LV81P/Documents/GitHub/portal-z/src/components/loyalties/header.tsx))  
   - Command Menu: `CTRL+K` $\to$ Search "Publishing Studio"  
 - **Target Persona:** Both `@amber` (Admin) & `@naina_850k` (Creator)  
 - **Logical Use Case:** Publish vertical Reels and carousel drops from a single upload intent across both Amber's official presence and Naina's 850k creator profile via official Instagram Co-Author tagging and simultaneous Facebook Page syndication.
@@ -73,7 +73,7 @@ Following Developer Mode stabilization (`commit 616bc91`), this document maps th
      - **Target Accounts Checkboxes:** Toggle target profiles (`Amber // @st33ngy_n33ga`, `Naina // @naina_850k`, `Shining Tarot FB Page`).
      - **Co-Author & Syndication Toggles:** Enable `Invite Co-Author (@naina_850k)` and `Cross-post to Facebook Pages`.
      - **Media Assets:** Enter CDN video URL (`.mp4`) and optional cover image thumbnail URL.
-     - **Caption & Smart Tags:** Write caption with auto-detected hashtags (`#distribution`, `#creatorgrowth`, `#swytch`) and trigger AI hook suggestions.
+     - **Caption & Smart Tags:** Write caption with auto-detected hashtags (`#distribution`, `#creatorgrowth`, `#loyalties`) and trigger AI hook suggestions.
      - **Schedule Dispatch:** Choose `Publish Immediately (NOW)`, `Meta Optimal Time (OPTIMAL - 6:00 PM Thu)`, or `Custom Date/Time`.
   3. *Step 3: Execution / Feedback:* User clicks **"Dispatch Content Everywhere"** (`bg-violet-600`). The button displays a spinning loader (`Publishing to Meta...`), plays an audio click chime via `useSfx()`, triggers an optimistic quota deduction (`quotaRemaining - 1`), and surfaces an emerald confirmation banner displaying: `Successfully published container! Post ID: 179... — Distributed to Amber + Collab @naina_850k + 3 Facebook Pages.`
   4. *Step 4: Backend Handshake:*
@@ -93,7 +93,7 @@ Following Developer Mode stabilization (`commit 616bc91`), this document maps th
 ### 2. Autonomous Scheduled Publisher Cron Pipeline
 - **Route & Access Point:**  
   - Path: `GET /api/cron/publish-scheduled`  
-  - Authentication: Authorization header `Bearer swytch_cron_secret_dev` (Enforced by [cron-auth.ts](file:///c:/Users/izno.DESKTOP-E9LV81P/Documents/GitHub/portal-z/src/lib/cron-auth.ts))  
+  - Authentication: Authorization header `Bearer loyalties_cron_secret_dev` (Enforced by [cron-auth.ts](file:///c:/Users/izno.DESKTOP-E9LV81P/Documents/GitHub/portal-z/src/lib/cron-auth.ts))  
   - Worker Loop: Managed automatically by PM2 worker `scripts/worker-cluster.ts` every 5 minutes.
 - **Target Persona:** Headless / Supervised Background Daemon  
 - **Logical Use Case:** Reliably releases scheduled Reels at exact creator peak audience windows (Thursday 6:00 PM / 9:00 PM IST) without requiring manual creator intervention.
@@ -144,7 +144,7 @@ Following Developer Mode stabilization (`commit 616bc91`), this document maps th
 ### 2. Background Analytics Sync Pipeline
 - **Route & Access Point:**  
   - Path: `GET /api/cron/sync-analytics-to-firestore`  
-  - Authentication: Authorization header `Bearer swytch_cron_secret_dev`  
+  - Authentication: Authorization header `Bearer loyalties_cron_secret_dev`  
 - **Target Persona:** Headless Worker Daemon  
 - **Logical Use Case:** Continuously archives historical metrics to Firestore so long-term growth trends and follower conversions remain accessible even when Meta Graph API tokens expire or undergo rotation.
 - **Step-by-Step User Flow:**
@@ -164,7 +164,7 @@ Following Developer Mode stabilization (`commit 616bc91`), this document maps th
   - Path: `/` (Root) or `/dashboard`  
   - Command Menu: `CTRL+K` $\to$ `HQ`  
 - **Target Persona:** Both `@amber` (Admin) & `@naina_850k` (Creator)  
-- **Logical Use Case:** The daily operating cockpit for SWYTCH OS. Provides quick-action buttons for 1-click publishing, system status, active VIP leads, and AI approval queues.
+- **Logical Use Case:** The daily operating cockpit for Loyalties Space. Provides quick-action buttons for 1-click publishing, system status, active VIP leads, and AI approval queues.
 - **Step-by-Step User Flow:**
   1. *Step 1: Ingress / View:* User lands on `/` and is met by the **Command Center Hero Banner**.
      - If logged in as `@amber`: Sees full controls, system diagnostics shortcuts, token health badges, and the multi-platform publishing drawer.
@@ -298,7 +298,7 @@ Following Developer Mode stabilization (`commit 616bc91`), this document maps th
 ### 2. Token Vault 60-Day Auto-Refresh Cron
 - **Route & Access Point:**  
   - Path: `GET /api/cron/refresh-tokens`  
-  - Authentication: Authorization header `Bearer swytch_cron_secret_dev`  
+  - Authentication: Authorization header `Bearer loyalties_cron_secret_dev`  
 - **Target Persona:** Headless Worker Daemon  
 - **Logical Use Case:** Meta long-lived user tokens expire after 60 days. This cron job runs every 24 hours to automatically exchange existing tokens for fresh 60-day tokens before expiry, ensuring zero downtime.
 - **Step-by-Step User Flow:**
@@ -316,15 +316,15 @@ Following Developer Mode stabilization (`commit 616bc91`), this document maps th
   - Public Status Route: `GET /data-deletion/status?code=...`  
   - Static Legal Pages: `/privacy` and `/terms`  
 - **Target Persona:** Meta Compliance Reviewers & Public Users  
-- **Logical Use Case:** Fulfills Meta's strict GDPR/CCPA Platform Terms requirement: When a user removes SWYTCH OS from their Facebook/Instagram settings, Meta sends a signed request. The server immediately schedules deletion, returns a confirmation code, and provides a real-time status check page.
+- **Logical Use Case:** Fulfills Meta's strict GDPR/CCPA Platform Terms requirement: When a user removes Loyalties Space from their Facebook/Instagram settings, Meta sends a signed request. The server immediately schedules deletion, returns a confirmation code, and provides a real-time status check page.
 - **Step-by-Step User Flow:**
   1. *Step 1:* Meta servers send `POST /api/data-deletion` with `signed_request`.
   2. *Step 2:* Server verifies HMAC-SHA256 signature using `META_APP_SECRET`.
-  3. *Step 3:* Generates a unique tracking code (`SWYTCH-DEL-...`) and returns:
+  3. *Step 3:* Generates a unique tracking code (`Loyalties-DEL-...`) and returns:
      ```json
      {
-       "url": "https://loyalties.space/data-deletion/status?code=SWYTCH-DEL-...",
-       "confirmation_code": "SWYTCH-DEL-..."
+       "url": "https://loyalties.space/data-deletion/status?code=Loyalties-DEL-...",
+       "confirmation_code": "Loyalties-DEL-..."
      }
      ```
   4. *Step 4:* When the user or reviewer visits `/data-deletion/status?code=...`, the page loads with **zero authentication required** (whitelisted in [proxy.ts](file:///c:/Users/izno.DESKTOP-E9LV81P/Documents/GitHub/portal-z/src/proxy.ts)) and displays real-time SLA verification and deletion timestamp.
@@ -344,13 +344,13 @@ Following Developer Mode stabilization (`commit 616bc91`), this document maps th
 - **Logical Use Case:** When Naina posts a Reel with the CTA *"Click link in bio for VIP creator access"*, followers open this page inside Instagram's In-App Browser (IAB). It provides a sub-second, ultra-luxurious mobile funnel that captures high-intent leads and directs them straight into WhatsApp VIP allocation without requiring Meta app review permissions.
 - **Step-by-Step User Flow:**
   1. *Step 1: Ingress / View:* User lands on `/vip/naina`. Ambient violet glow accents a dark-mode card reading:
-     `SWYTCH OS // VIP ALLOCATION GATEWAY`  
+     `Loyalties Space // VIP ALLOCATION GATEWAY`  
      `Exclusive Access Allocated via @naina`  
      Displays active VIP allocation status (`4 Slots Remaining for Indian Entrepreneurs`).
   2. *Step 2: Action / Input:* User reviews the 5 automated growth features included in the ecosystem (Map SEO Shield, Instant Loyalty Cards, Sub-second WhatsApp CRM).
   3. *Step 3: Execution / Feedback:* User taps **"Claim VIP Protocol Access"** (`bg-gradient-to-r from-violet-600 to-emerald-500`).
   4. *Step 4: Backend Handshake:* Seamlessly redirects to pre-filled `wa.me` deep-link:
-     `https://wa.me/919368812047?text=Hey%20Swytch%20OS%2C%20I%20saw%20%40naina's%20VIP%20Collab%20link...`
+     `https://wa.me/919368812047?text=Hey%20Loyalties%20OS%2C%20I%20saw%20%40naina's%20VIP%20Collab%20link...`
   5. *Step 5: State Persistence:* Referral attribution logged in Firestore telemetry.
 - **Current UI/UX Assessment:** Mobile-first, sub-second load time, zero cookie walls, flawless In-App Browser rendering.
 - **Polish & Refinement Opportunities:** Add an animated countdown timer (`Offer expires in 14:59`) to enhance conversion urgency.
@@ -362,7 +362,7 @@ Following Developer Mode stabilization (`commit 616bc91`), this document maps th
   - Path: `/niche/[id]/demo` (e.g. `/niche/tattoo/demo`, `/niche/tarot/demo`, `/niche/streetwear/demo`)  
   - Command Menu: `CTRL+K` $\to$ `SIM`  
 - **Target Persona:** Prospects & Clients  
-- **Logical Use Case:** 24+ dynamically rendered, interactive client demo simulations demonstrating how the SWYTCH OS automated growth stack works for specific business verticals (e.g. Tattoo Studio, Tarot Reader, Sneaker Customizer, Streetwear Brand).
+- **Logical Use Case:** 24+ dynamically rendered, interactive client demo simulations demonstrating how the Loyalties Space automated growth stack works for specific business verticals (e.g. Tattoo Studio, Tarot Reader, Sneaker Customizer, Streetwear Brand).
 - **Step-by-Step User Flow:**
   1. *Step 1: Ingress / View:* User lands on dynamic demo page. Renders vertical-specific visual assets, interactive product cards, and simulator controls.
   2. *Step 2: Action / Input:* User interacts with the live components (e.g. simulates booking a tattoo slot, drawing a tarot card, or purchasing a drop).
@@ -469,13 +469,13 @@ Following Developer Mode stabilization (`commit 616bc91`), this document maps th
 - **Target Persona:** System Infrastructure & DevOps  
 - **Logical Use Case:** Supervises the web server and background workers as two distinct, isolated production processes with auto-restart on memory leaks or unexpected crashes.
 - **Process Architecture:**
-  1. **`swytch-web` (Web Server):**
+  1. **`loyalties-web` (Web Server):**
      - Script: `node_modules/next/dist/bin/next`
      - Args: `start -p 3000`
      - Exec Mode: `cluster` (`instances: 'max'`)
      - Memory Ceiling: `1G` (Auto-restarts gracefully if memory exceeds limit)
      - Log Destination: `./logs/pm2-out.log` & `./logs/pm2-error.log`
-  2. **`swytch-worker` (Background Queue Worker):**
+  2. **`loyalties-worker` (Background Queue Worker):**
      - Script: `scripts/worker-cluster.ts` via `tsx`
      - Exec Mode: `fork` (`instances: 1`)
      - Memory Ceiling: `512M`

@@ -2,14 +2,14 @@
   {
     "event": "daily_card_generated",
     "timestamp": "2026-09-05T17:41:47.409Z",
-    "idempotencyKey": "swytch-test-1788630107409",
+    "idempotencyKey": "loyalties-test-1788630107409",
     "processedAt": "2026-09-05T17:41:49.666Z",
     "data": {
       "cardName": "The Fool",
       "cardImageUrl": "https://shiningtarot.com/cards/major-00-fool.png",
       "nakshatra": "Ashwini",
       "tithi": "Shukla Pratipada",
-      "panchangText": "live bridge test from swytch side",
+      "panchangText": "live bridge test from loyalties side",
       "date": "2026-09-05T17:41:47.409Z",
       "hasProduct": true,
       "productId": "prod_monthly_pass_99"
