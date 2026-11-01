@@ -2,61 +2,66 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { Home, Library, Menu, Search, Ticket } from "lucide-react";
+import { useId, useState } from "react";
+import { ChevronRight, Home, Library, Menu, Search, Ticket } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import type { ShellLink } from "./app-sidebar";
+import type { ShellLink } from "./nav-model";
+import { GROUP_ICON, GROUP_LABEL, LINK_ICONS, activeGroup, isCurrent, isTopLevel, type NavGroup } from "./nav-model";
+import { useNavOpen } from "./nav-state";
 import { useHideOtherHouse } from "./pen-separation";
 
 const TABS = ["/", "/search", "/library", "/seats"] as const;
+const PROMOTED = ["/authors", "/festivals", "/directory", "/linker"] as const;
 
-const ICONS: Record<string, LucideIcon> = {
+const TAB_ICONS: Record<string, LucideIcon> = {
   "/": Home,
   "/search": Search,
   "/library": Library,
   "/seats": Ticket,
 };
 
-const GROUP_LABEL = {
-  listen: "Browse",
-  house: "House",
-  discover: "Discover",
-  desk: "Desk",
-} as const;
-
 export function MobileTabBar({ links }: { links: ShellLink[] }) {
   const path = usePathname() || "/";
   const hideOther = useHideOtherHouse();
-  const [open, setOpen] = useState(false);
+  const uid = useId();
+  const [sheet, setSheet] = useState(false);
   const visible = hideOther
     ? links.filter((link) => !/netherfiend/i.test(link.href) && !/netherfiend/i.test(link.label))
     : links;
   const tabs = TABS.map((href) => visible.find((link) => link.href === href)).filter((link): link is ShellLink => Boolean(link));
   const more = visible.filter((link) => !TABS.includes(link.href as (typeof TABS)[number]));
-  const groups = (["listen", "house", "discover", "desk"] as const).filter((group) => more.some((link) => link.group === group));
+  const promoted = PROMOTED.map((href) => more.find((link) => link.href === href)).filter((link): link is ShellLink => Boolean(link));
+  const rest = more.filter((link) => !isTopLevel(link.href));
+  const groups = (["house", "discover", "desk"] as const).filter((group) => rest.some((link) => link.group === group));
+  const active = activeGroup(visible, path);
+  const { open, toggle } = useNavOpen(active);
 
   return (
     <div className="st-tabs">
-      {open ? (
+      {sheet ? (
         <div className="st-more" role="dialog" aria-label="More">
+          {promoted.map((link) => (
+            <MoreLink key={link.href} link={link} path={path} onNavigate={() => setSheet(false)} />
+          ))}
           {groups.map((group) => (
-            <div key={group}>
-              <p className="st-side-label">{GROUP_LABEL[group]}</p>
-              {more
-                .filter((link) => link.group === group)
-                .map((link) => (
-                  <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
-                    {link.label}
-                  </Link>
-                ))}
-            </div>
+            <MoreGroup
+              key={group}
+              group={group}
+              uid={uid}
+              open={open[group]}
+              current={active === group}
+              links={rest.filter((link) => link.group === group)}
+              path={path}
+              onToggle={() => toggle(group)}
+              onNavigate={() => setSheet(false)}
+            />
           ))}
         </div>
       ) : null}
       <nav aria-label="Primary">
         {tabs.map((link) => {
-          const current = link.href === "/" ? path === "/" : path === link.href || path.startsWith(`${link.href}/`);
-          const Icon = ICONS[link.href] ?? Library;
+          const current = isCurrent(link.href, path);
+          const Icon = TAB_ICONS[link.href] ?? Library;
           return (
             <Link key={link.href} href={link.href} aria-current={current ? "page" : undefined}>
               <Icon aria-hidden="true" className="w-5 h-5" />
@@ -64,11 +69,70 @@ export function MobileTabBar({ links }: { links: ShellLink[] }) {
             </Link>
           );
         })}
-        <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+        <button type="button" aria-expanded={sheet} onClick={() => setSheet((value) => !value)}>
           <Menu aria-hidden="true" className="w-5 h-5" />
           More
         </button>
       </nav>
+    </div>
+  );
+}
+
+function MoreLink({ link, path, onNavigate }: { link: ShellLink; path: string; onNavigate: () => void }) {
+  const Icon = LINK_ICONS[link.href] ?? Library;
+  return (
+    <Link href={link.href} aria-current={isCurrent(link.href, path) ? "page" : undefined} onClick={onNavigate}>
+      <Icon aria-hidden="true" className="w-4 h-4" />
+      <span>{link.label}</span>
+    </Link>
+  );
+}
+
+function MoreGroup({
+  group,
+  uid,
+  open,
+  current,
+  links,
+  path,
+  onToggle,
+  onNavigate,
+}: {
+  group: NavGroup;
+  uid: string;
+  open: boolean;
+  current: boolean;
+  links: ShellLink[];
+  path: string;
+  onToggle: () => void;
+  onNavigate: () => void;
+}) {
+  const label = GROUP_LABEL[group];
+  const Icon = GROUP_ICON[group];
+  const panelId = `${uid}-more-${group}`;
+  return (
+    <div className="st-side-group">
+      <button
+        type="button"
+        className="st-side-toggle"
+        aria-expanded={open}
+        aria-controls={panelId}
+        data-current={current ? "true" : undefined}
+        onClick={onToggle}
+      >
+        <Icon aria-hidden="true" className="w-4 h-4" />
+        <span className="st-side-name">{label}</span>
+        <ChevronRight aria-hidden="true" className="st-chevron" />
+      </button>
+      <div id={panelId} className="st-disclose" data-open={open ? "true" : "false"} inert={!open}>
+        <div className="st-disclose-clip">
+          <nav aria-label={label}>
+            {links.map((link) => (
+              <MoreLink key={link.href} link={link} path={path} onNavigate={onNavigate} />
+            ))}
+          </nav>
+        </div>
+      </div>
     </div>
   );
 }

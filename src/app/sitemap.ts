@@ -8,11 +8,9 @@ const ORIGIN = "https://www.loyalties.space";
 
 const BASE_PATHS = [
   "/",
-  "/premiere",
   "/services",
   "/tiers",
   "/modules",
-  "/catalog",
   "/library",
   "/sagas",
   "/seats",
@@ -21,7 +19,6 @@ const BASE_PATHS = [
   "/terms",
   "/netherfiend",
   "/netherfiend/subscribe",
-  "/netherfiend/halloween",
   "/privacy",
   "/unsubscribe",
   "/netherfiend/how-it-works",

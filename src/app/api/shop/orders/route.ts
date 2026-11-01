@@ -17,11 +17,8 @@ export async function POST(request: Request) {
   const email = session?.user?.email;
   if (!email) return NextResponse.json({ error: "Sign in before checkout." }, { status: 401 });
 
-  const body = (await request.json().catch(() => null)) as { region?: unknown; items?: unknown } | null;
-  const region = body?.region === "IN" ? "IN" : body?.region === "INTL" ? "INTL" : null;
-  if (!region) return NextResponse.json({ error: "Choose dollars or rupees." }, { status: 400 });
-
-  const currency = region === "IN" ? "INR" : "USD";
+  const body = (await request.json().catch(() => null)) as { items?: unknown } | null;
+  const currency = "USD" as const;
   const quote = quoteCart(body?.items, currency);
   if (!quote.ok) return NextResponse.json({ error: quote.error }, { status: 400 });
 

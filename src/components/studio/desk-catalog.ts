@@ -11,17 +11,6 @@ export interface DeskRecord {
 }
 
 export const DESKS: Record<string, DeskRecord> = {
-  "/advisor": {
-    "title": "Strategic Business Advisor",
-    "lede": "This desk is part of the house. Nothing sends until an account is connected. Live counts are not shown here.",
-    "items": [
-      {
-        "title": "Strategic Business Advisor",
-        "detail": "Opened from the house desk. No private keys are shown on this page.",
-        "href": ""
-      }
-    ]
-  },
   "/niche/[id]/demo": {
     "title": "demo",
     "lede": "This desk is part of the house. Nothing sends until an account is connected. Live counts are not shown here.",

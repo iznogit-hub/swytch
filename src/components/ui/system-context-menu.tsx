@@ -97,8 +97,8 @@ export function SystemContextMenu() {
         />
         <ContextItem
           icon={ArrowRight}
-          label="Daily Premiere"
-          onClick={() => router.push("/premiere")}
+          label="Premiere"
+          onClick={() => router.push("/#premiere")}
         />
         {festivalsEnabled() && (
           <ContextItem
@@ -130,8 +130,8 @@ export function SystemContextMenu() {
         )}
         <ContextItem
           icon={ArrowRight}
-          label="Bookstore Shelf"
-          onClick={() => router.push("/catalog")}
+            label="Library"
+            onClick={() => router.push("/library")}
         />
         <ContextItem
           icon={ArrowRight}

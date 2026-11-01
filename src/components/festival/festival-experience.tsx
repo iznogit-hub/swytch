@@ -221,7 +221,7 @@ export function FestivalExperience() {
                   WORLDWIDE FESTIVAL MAP FOR BOOK AUTHORS
                 </strong>
                 <p style={{ margin: "2px 0 0", fontSize: "0.85rem", fontWeight: 700, color: "var(--ink-secondary)" }}>
-                  Interactive 3D discovery globe of 25 premier lit fairs and indie genre cons across the US, UK, and India.
+                  Interactive 3D discovery globe of premier lit fairs and indie genre cons.
                 </p>
               </div>
             </div>
@@ -312,7 +312,7 @@ export function FestivalExperience() {
                 ⚡ Linker
               </Link>
             )}
-            <Link href="/catalog" className="ls-btn ls-btn-ghost" style={{ padding: "6px 12px", fontSize: "0.9rem" }}>
+            <Link href="/library" className="ls-btn ls-btn-ghost" style={{ padding: "6px 12px", fontSize: "0.9rem" }}>
               🏛️ Bookstore
             </Link>
           </div>
@@ -1071,10 +1071,10 @@ export function FestivalExperience() {
 
                   <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBlock: 10 }}>
                     <span style={{ fontSize: "1.8rem", fontFamily: "var(--font-comic-title)", color: "#dc2626" }}>
-                      ${currentDay.drop.priceUsd} / ₹{currentDay.drop.priceInr}
+                      ${currentDay.drop.priceUsd}
                     </span>
                     <span style={{ textDecoration: "line-through", color: "var(--ink-muted)", fontSize: "1.1rem" }}>
-                      ${currentDay.drop.originalPriceUsd} / ₹{currentDay.drop.originalPriceInr}
+                      ${currentDay.drop.originalPriceUsd}
                     </span>
                     <span
                       style={{

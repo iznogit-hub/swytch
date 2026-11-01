@@ -621,7 +621,7 @@ export const BOT_ARCHITECTS: BotArchitect[] = [
     badge: "Calendar 100% Filled",
     telemetryMetric: "7/7 Nights Synchronized",
     howItWorks:
-      "Coordinates live reading audio drops, synchronizes Q&A windows across US, UK, and India time zones, and switches daily stages automatically at midnight.",
+      "Coordinates live reading audio drops, synchronizes Q&A windows across time zones, and switches daily stages automatically at midnight.",
   },
   {
     name: "Pandora",

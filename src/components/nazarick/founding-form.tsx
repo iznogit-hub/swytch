@@ -70,8 +70,11 @@ export function FoundingAuthorForm({
       <div className="nz-leaf">
         <h2 className="nz-display" style={{ fontSize: "1.8rem" }}>Check your email.</h2>
         <p className="nz-lede">
-          We asked MailerLite to send a confirmation. You are not on the list until you confirm. Nothing else is sent before that.
+          We asked MailerLite to send a confirmation. You are not on the list until you confirm. Nothing else is sent before that. A seat is paid in US dollars on the seats page.
         </p>
+        <Link className="ls-btn" href="/seats">
+          See the seats
+        </Link>
       </div>
     );
   }

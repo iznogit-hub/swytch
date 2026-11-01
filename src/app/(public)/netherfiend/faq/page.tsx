@@ -5,7 +5,7 @@ import { FAQS } from "@/config/storefront";
 
 export const metadata: Metadata = {
   title: "Questions",
-  description: "Who owns the list, what a seat includes, and how US and India payments work.",
+  description: "Who owns the list, what a seat includes, and how payment works.",
 };
 
 export default function FaqPage() {

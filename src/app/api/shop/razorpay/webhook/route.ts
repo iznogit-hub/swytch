@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { afterPaidOrder } from "@/lib/shop/founding-seat";
 import { markOrderPaid } from "@/lib/shop/orders";
 import { fetchRazorpayPayment, razorpayWebhookValid } from "@/lib/shop/razorpay";
-import type { ShopCurrency } from "@/lib/shop/money";
 import { nazarickDb } from "@/lib/nazarick/db";
 
 export const dynamic = "force-dynamic";
@@ -33,14 +32,13 @@ export async function POST(request: Request) {
     ? await db.shopOrder.findUnique({ where: { id: shopOrderId } })
     : await db.shopOrder.findFirst({ where: { provider: "razorpay", providerOrderId: remote.order_id || entity.order_id } });
   if (!local) return NextResponse.json({ error: "Unknown order." }, { status: 404 });
-  const currency = (remote.currency === "INR" || remote.currency === "USD" ? remote.currency : null) as ShopCurrency | null;
-  if (!currency || remote.amount !== local.amountMinor || remote.order_id !== local.providerOrderId) {
+  if (remote.currency !== "USD" || remote.amount !== local.amountMinor || remote.order_id !== local.providerOrderId) {
     return NextResponse.json({ error: "Amount did not match." }, { status: 409 });
   }
   const result = await markOrderPaid({
     orderId: local.id,
     provider: "razorpay",
-    currency,
+    currency: "USD",
     amountMinor: remote.amount,
     providerPaymentId: remote.id,
   });

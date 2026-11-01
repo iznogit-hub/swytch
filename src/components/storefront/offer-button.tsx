@@ -11,12 +11,12 @@ export function OfferButton({ slug, label, checkoutOpen }: { slug: string; label
   const held = cart.ready && cart.items.some((line) => line.slug === slug);
   return (
     <div className="ls-actions">
-      <button className="ls-btn" type="button" onClick={() => cart.add(slug)}>
+      <button className="ls-btn" type="button" onClick={() => cart.add(slug)} disabled={held}>
         {held ? "In the cart" : label}
       </button>
       {held ? (
-        <Link className="ls-btn ls-btn-ghost" href="/cart">
-          Open the cart
+        <Link className="ls-btn" href="/checkout">
+          Pay at checkout
         </Link>
       ) : null}
     </div>

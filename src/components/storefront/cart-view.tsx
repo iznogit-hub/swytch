@@ -10,7 +10,6 @@ import { quoteCart } from "@/lib/shop/quote";
 
 export function CartView() {
   const cart = useCart();
-  const inr = quoteCart(cart.items, "INR");
   const usd = quoteCart(cart.items, "USD");
 
   return (
@@ -24,8 +23,8 @@ export function CartView() {
         <Frame>
           <p>The cart is empty. {BRAND_NAME} is free and is not sold here.</p>
           <div className="ls-actions">
-            <Link className="ls-btn" href="/catalog">
-              Browse the shelf
+            <Link className="ls-btn" href="/library">
+              Browse the library
             </Link>
           </div>
         </Frame>
@@ -41,13 +40,13 @@ export function CartView() {
               return (
                 <li key={line.slug} className="ls-cart-line">
                   <div>
-                    <h2>{book ? <Link href={`/books/${book.slug}`}>{title}</Link> : title}</h2>
+                    <h2>{book ? <Link href="/library">{title}</Link> : title}</h2>
                     <p>{book ? book.author : "House seat"}</p>
                     <p>
                       {book
                         ? priceLabel(book)
                         : offer
-                          ? `${formatMinor(offer.priceUsdCents, "USD")} · ${formatMinor(offer.priceInr * 100, "INR")}`
+                          ? formatMinor(offer.priceUsdCents, "USD")
                           : ""}
                     </p>
                   </div>
@@ -67,10 +66,8 @@ export function CartView() {
               );
             })}
           </ul>
-          {inr.ok && usd.ok ? (
-            <p>
-              India {formatMinor(inr.amountMinor, "INR")}. International {formatMinor(usd.amountMinor, "USD")}.
-            </p>
+          {usd.ok ? (
+            <p>Due {formatMinor(usd.amountMinor, "USD")}.</p>
           ) : (
             <p>One of these titles cannot be sold. Remove it and the total will return.</p>
           )}
@@ -78,7 +75,7 @@ export function CartView() {
             <Link className="ls-btn" href="/checkout">
               Continue to checkout
             </Link>
-            <Link className="ls-btn ls-btn-ghost" href="/catalog">
+            <Link className="ls-btn ls-btn-ghost" href="/library">
               Keep browsing
             </Link>
           </div>

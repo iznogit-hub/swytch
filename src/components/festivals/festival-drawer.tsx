@@ -428,7 +428,7 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
               <p className="text-xs text-[var(--cb-ink-soft)]">
                 Genre lines up with <strong>{premiereTieIn.night}</strong> on the house stage.
               </p>
-              <Link href="/premiere" className="inline-block mt-2 text-xs font-bold underline text-[var(--cb-crimson)]">
+              <Link href="/#premiere" className="inline-block mt-2 text-xs font-bold underline text-[var(--cb-crimson)]">
                 View Daily Premiere →
               </Link>
             </div>

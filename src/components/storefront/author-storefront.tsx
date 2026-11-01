@@ -513,7 +513,7 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
 
                   <h3 style={{ fontSize: "1.5rem", margin: "6px 0 4px 0" }}>{b.title}</h3>
                   <div style={{ fontSize: "1.4rem", fontFamily: "var(--font-comic-title)", color: "#1d4ed8", marginBottom: 8 }}>
-                    {b.priceUsd === 0 ? "FREE NOVELLA" : `$${b.priceUsd} / ₹${b.priceInr}`}
+                    {b.priceUsd === 0 ? "FREE NOVELLA" : `$${b.priceUsd}`}
                   </div>
                   <p style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--ink-secondary)", lineHeight: 1.5 }}>
                     {b.logline}
@@ -591,7 +591,7 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
 
                   <h3 style={{ fontSize: "1.6rem", margin: "6px 0" }}>{s.title}</h3>
                   <div style={{ fontSize: "1.5rem", fontFamily: "var(--font-comic-title)", color: "#dc2626", marginBottom: 10 }}>
-                    ${s.priceUsd} / ₹{s.priceInr}
+                    ${s.priceUsd}
                   </div>
                   <p style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--ink-secondary)" }}>
                     {s.perk}
@@ -643,7 +643,7 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
                   </span>
                   <h4 style={{ fontSize: "1.35rem", margin: "8px 0 4px 0" }}>{m.name}</h4>
                   <div style={{ fontSize: "1.3rem", fontFamily: "var(--font-comic-title)", color: "#7c3aed", marginBottom: 6 }}>
-                    ${m.priceUsd} / ₹{m.priceInr}
+                    ${m.priceUsd}
                   </div>
                   <p style={{ fontSize: "0.9rem", fontWeight: 700, color: "var(--ink-secondary)" }}>
                     {m.description}

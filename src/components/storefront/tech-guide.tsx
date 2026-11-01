@@ -110,7 +110,7 @@ export function TechGuide() {
           <h3 style={{ marginTop: 8 }}>The house desk</h3>
           <ul className="ls-compare-list">
             <li>✅ <strong>100% Automated Pipelines:</strong> BookFunnel, MailerLite & KDP on autopilot.</li>
-            <li>✅ <strong>Direct Revenue (95%+):</strong> Money hits your bank directly in INR or USD.</li>
+            <li>✅ <strong>Direct Revenue (95%+):</strong> Money hits your bank directly in US dollars.</li>
             <li>✅ <strong>Owned Reader Coven:</strong> Every buyer joins your private mailing list.</li>
             <li>✅ <strong>Automated ARC Legion:</strong> 150 vetted, watermarked reviewers managed for you.</li>
             <li>✅ <strong>Pure Creative Freedom:</strong> You write the stories. The agents run the machine.</li>
