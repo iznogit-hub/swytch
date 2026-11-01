@@ -12,7 +12,7 @@
   /* Tron Grid Void Base (Default Dark) */
   --color-bg-primary: #000000;
   --color-bg-secondary: #020612;
-  --color-bg-card: rgba(3, 9, 22, 0.88);
+  --color-bg-card: rgba(3, 9, 22, 0.92);
   --color-bg-glass: rgba(2, 6, 17, 0.75);
 
   /* High-Contrast Luminous Text */
@@ -39,6 +39,16 @@
   --color-border-amber: rgba(255, 136, 0, 0.4);
   --color-border-glass: rgba(0, 240, 255, 0.18);
 
+  /* Wash Tints */
+  --wash-blue: rgba(0, 240, 255, 0.12);
+  --wash-amber: rgba(255, 136, 0, 0.12);
+
+  /* Glow & Shadows */
+  --text-glow-cyan: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 25px rgba(0, 240, 255, 0.45);
+  --text-glow-amber: 0 0 10px rgba(255, 136, 0, 0.8), 0 0 25px rgba(255, 100, 0, 0.45);
+  --card-shadow: 0 0 35px rgba(0, 240, 255, 0.2);
+  --card-shadow-amber: 0 0 35px rgba(255, 136, 0, 0.25);
+
   /* Deep Grid Depth Tones */
   --color-blue-deep: #000000;
   --color-blue-navy: #020612;
@@ -49,7 +59,7 @@
   --color-blue-frost: #e0fcff;
 }
 
-/* Pristine Editorial Light Theme — Pure White Paper with Subtle Blue Gradient & High-Contrast Ink */
+/* Complete Rework: Pristine Editorial Light Theme — Pure White Paper with Cobalt Gradient & Slate Ink */
 html[data-theme="light"],
 html.light,
 html[data-comic-theme="light"],
@@ -82,6 +92,16 @@ html[data-comic-theme="light"],
   --color-border-cyan: rgba(2, 132, 199, 0.2);
   --color-border-amber: rgba(234, 88, 12, 0.25);
   --color-border-glass: rgba(2, 132, 199, 0.12);
+
+  /* Light Mode Washes */
+  --wash-blue: rgba(2, 132, 199, 0.08);
+  --wash-amber: rgba(234, 88, 12, 0.08);
+
+  /* Light Mode Zero-Fuzz Shadows & Crisp Depth */
+  --text-glow-cyan: none;
+  --text-glow-amber: none;
+  --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(2, 132, 199, 0.04);
+  --card-shadow-amber: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(234, 88, 12, 0.04);
 
   --color-blue-deep: #ffffff;
   --color-blue-navy: #f8fafc;

@@ -341,6 +341,46 @@ html[data-comic-theme="light"] .ls-now::before {
   filter: drop-shadow(0 0 4px rgba(2, 132, 199, 0.5));
 }
 
+html[data-theme="light"] .st-tabs,
+html[data-comic-theme="light"] .st-tabs {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-top: 1px solid rgba(2, 132, 199, 0.16) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+html[data-theme="light"] .st-tabs a,
+html[data-comic-theme="light"] .st-tabs a,
+html[data-theme="light"] .st-tabs button,
+html[data-comic-theme="light"] .st-tabs button {
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .st-tabs a[aria-current="page"],
+html[data-comic-theme="light"] .st-tabs a[aria-current="page"] {
+  color: #0284c7 !important;
+  font-weight: 800 !important;
+}
+
+html[data-theme="light"] .st-flyout,
+html[data-comic-theme="light"] .st-flyout,
+html[data-theme="light"] .st-more,
+html[data-comic-theme="light"] .st-more {
+  background: #ffffff !important;
+  border: 1px solid rgba(2, 132, 199, 0.2) !important;
+  box-shadow: 0 10px 30px rgba(2, 132, 199, 0.12) !important;
+}
+
+html[data-theme="light"] .st-side-toggle,
+html[data-comic-theme="light"] .st-side-toggle {
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .st-side-toggle:hover,
+html[data-comic-theme="light"] .st-side-toggle:hover {
+  color: #0284c7 !important;
+  background: rgba(2, 132, 199, 0.08) !important;
+}
+
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]),
   html:not([data-theme="light"]) body {
