@@ -106,7 +106,7 @@ export function TechGuide() {
         </div>
 
         <div className="ls-compare-good">
-          <span className="ls-mark" style={{ backgroundColor: "#10b981" }}>The Loyalties Way</span>
+          <span className="ls-mark" style={{ backgroundColor: "var(--color-primary, #00f0ff)", color: "#000000" }}>The Loyalties Way</span>
           <h3 style={{ marginTop: 8 }}>The house desk</h3>
           <ul className="ls-compare-list">
             <li>✅ <strong>100% Automated Pipelines:</strong> BookFunnel, MailerLite & KDP on autopilot.</li>
@@ -120,60 +120,62 @@ export function TechGuide() {
 
       {/* 6 Step-by-Step Problem Cards */}
       <div className="ls-grid ls-grid-3" style={{ marginTop: 40 }}>
-        {DUMMY_GUIDE.map((item) => (
-          <Frame key={item.number} className="ls-frame" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-            <div>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-                <span style={{ fontSize: "1.2rem", fontWeight: 800, color: "#0f172a" }}>#{item.number}</span>
-                <span
-                  style={{
-                    fontSize: "0.75rem",
-                    fontWeight: 800,
-                    textTransform: "uppercase",
-                    padding: "3px 8px",
-                    borderRadius: 999,
-                    backgroundColor:
-                      item.tagColor === "coral"
-                        ? "#fff1f2"
-                        : item.tagColor === "blue"
-                        ? "#eff6ff"
-                        : item.tagColor === "amber"
-                        ? "#fefce8"
-                        : "#ecfdf5",
-                    color:
-                      item.tagColor === "coral"
-                        ? "#f43f5e"
-                        : item.tagColor === "blue"
-                        ? "#2563eb"
-                        : item.tagColor === "amber"
-                        ? "#b45309"
-                        : "#047857",
-                    border: "1px solid currentColor",
-                  }}
-                >
-                  {item.agentName}
-                </span>
-              </div>
-              <h3 style={{ fontSize: "1.15rem", marginBottom: 10, color: "#0f172a" }}>{item.question}</h3>
-              <p style={{ fontSize: "0.92rem", color: "#64748b", marginBottom: 14 }}>
-                <strong>The Headache:</strong> {item.theOldHeadache}
-              </p>
-            </div>
-            <div
+        {DUMMY_GUIDE.map((item) => {
+          const isAmber = item.tagColor === "amber" || item.tagColor === "coral";
+          return (
+            <Frame
+              key={item.number}
+              className="ls-frame"
               style={{
-                backgroundColor: "#f8fafc",
-                border: "1.5px solid #0f172a",
-                borderRadius: 10,
-                padding: "12px 14px",
-                marginTop: 12,
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                backgroundColor: "var(--color-bg-card, #000000)",
+                border: "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.25))",
+                boxShadow: "var(--card-shadow, 0 0 20px rgba(0, 240, 255, 0.15))",
               }}
             >
-              <p style={{ fontSize: "0.9rem", color: "#0f172a", fontWeight: 600 }}>
-                💡 <strong>The house fix:</strong> {item.theAgentSolution}
-              </p>
-            </div>
-          </Frame>
-        ))}
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+                  <span style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--color-primary, #00f0ff)" }}>#{item.number}</span>
+                  <span
+                    style={{
+                      fontSize: "0.75rem",
+                      fontWeight: 800,
+                      textTransform: "uppercase",
+                      padding: "3px 10px",
+                      borderRadius: 999,
+                      backgroundColor: isAmber ? "var(--wash-amber)" : "var(--wash-blue)",
+                      color: isAmber ? "var(--color-amber, #ff8800)" : "var(--color-primary, #00f0ff)",
+                      border: isAmber
+                        ? "1px solid var(--color-border-amber, rgba(255, 136, 0, 0.4))"
+                        : "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.35))",
+                    }}
+                  >
+                    {item.agentName}
+                  </span>
+                </div>
+                <h3 style={{ fontSize: "1.15rem", marginBottom: 10, color: "var(--color-text-primary, #ffffff)" }}>{item.question}</h3>
+                <p style={{ fontSize: "0.92rem", color: "var(--color-text-secondary, #7dd3fc)", marginBottom: 14 }}>
+                  <strong>The Headache:</strong> {item.theOldHeadache}
+                </p>
+              </div>
+              <div
+                style={{
+                  backgroundColor: "var(--wash-blue, rgba(0, 240, 255, 0.08))",
+                  border: "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.3))",
+                  borderRadius: 10,
+                  padding: "12px 14px",
+                  marginTop: 12,
+                }}
+              >
+                <p style={{ fontSize: "0.9rem", color: "var(--color-text-primary, #ffffff)", fontWeight: 600, margin: 0 }}>
+                  💡 <strong>The house fix:</strong> {item.theAgentSolution}
+                </p>
+              </div>
+            </Frame>
+          );
+        })}
       </div>
     </section>
   );

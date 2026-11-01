@@ -148,8 +148,8 @@ export const WEEKLY_RHYTHM: DailyFestivalSchedule[] = [
     themeTitle: "Tarot & Shadows",
     themeTagline: "Dark fantasy, forbidden occult grimoires, and arcane political intrigue.",
     genre: "Dark Fantasy & Occult",
-    accentColor: "#7c3aed", // Occult purple
-    badgeColor: "#f3e8ff",
+    accentColor: "#00f0ff", // Tron Neon Cyan
+    badgeColor: "rgba(0, 240, 255, 0.25)",
     soundEffect: "*ARCANA_UNVEILED!*",
     crossPollinationNote: "Directly wired into Shining Tarot & Netherfiend Arcana. Dark fantasy devotees gather under the 13th card.",
     guest: {
@@ -211,8 +211,8 @@ export const WEEKLY_RHYTHM: DailyFestivalSchedule[] = [
     themeTitle: "Debut Night",
     themeTagline: "Celebrating first-time authors launching their debut masterpiece into the world.",
     genre: "Debut Launches",
-    accentColor: "#2563eb", // Debut cobalt
-    badgeColor: "#eff6ff",
+    accentColor: "#0284c7", // Tron Azure
+    badgeColor: "rgba(2, 132, 199, 0.25)",
     soundEffect: "*DEBUT_FANFARE!*",
     crossPollinationNote: "The launchpad: vetted debut authors receive the full weight of the collective audience on release day.",
     guest: {
@@ -268,8 +268,8 @@ export const WEEKLY_RHYTHM: DailyFestivalSchedule[] = [
     themeTitle: "Haunted Hours",
     themeTagline: "Psychological dread, cosmic horror, and things that whisper in empty halls.",
     genre: "Horror & Dread",
-    accentColor: "#0f172a", // Midnight black
-    badgeColor: "#f1f5f9",
+    accentColor: "#ff6600", // Tron Fire Orange
+    badgeColor: "rgba(255, 102, 0, 0.25)",
     soundEffect: "*DOOR_CREAK!*",
     crossPollinationNote: "Chills strictly for horror readers. No romance or cozy mystery readers receive this alert.",
     guest: {
@@ -325,8 +325,8 @@ export const WEEKLY_RHYTHM: DailyFestivalSchedule[] = [
     themeTitle: "Heartbreak Hotel",
     themeTagline: "Slow-burn romance, enemies-to-lovers, and fierce emotional stakes.",
     genre: "Romance & Drama",
-    accentColor: "#f43f5e", // Rose pink
-    badgeColor: "#ffe4e6",
+    accentColor: "#ffaa44", // Tron Electric Gold
+    badgeColor: "rgba(255, 170, 68, 0.25)",
     soundEffect: "*HEARTBEAT_DRUM!*",
     crossPollinationNote: "Romance keeps its own night on the premiere stage.",
     guest: {
@@ -382,8 +382,8 @@ export const WEEKLY_RHYTHM: DailyFestivalSchedule[] = [
     themeTitle: "Worldbuilders",
     themeTagline: "Epic fantasy, sprawling sci-fi universes, graphic novels, and comic creators.",
     genre: "Sci-Fi & Epic Fantasy",
-    accentColor: "#059669", // Emerald green
-    badgeColor: "#d1fae5",
+    accentColor: "#7dd3fc", // Tron Ice Cyan
+    badgeColor: "rgba(125, 211, 252, 0.25)",
     soundEffect: "*HYPERSPACE_JUMP!*",
     crossPollinationNote: "Readers who crave intricate star charts, magic systems, and graphic novel lore converge here.",
     guest: {
@@ -629,7 +629,7 @@ export const BOT_ARCHITECTS: BotArchitect[] = [
     role: "Visual Themes & Week-Long Serial Author",
     jurisdiction: "Creates each day's distinct DC-comic look and authors the weekly 7-part serial hook.",
     avatar: "/stories/gallery/panel_36.jpg",
-    color: "#7c3aed",
+    color: "#7dd3fc",
     badge: "Serial Part Active",
     telemetryMetric: "1,240 Daily Readers Collecting",
     howItWorks:
@@ -641,7 +641,7 @@ export const BOT_ARCHITECTS: BotArchitect[] = [
     role: "Smart Reader Clustering & Zero-Spam Delivery",
     jurisdiction: "Sends each day's invitation ONLY to readers who actually read that genre.",
     avatar: "/stories/gallery/panel_47.jpg",
-    color: "#10b981",
+    color: "#ffaa44",
     badge: "Zero-Spam Filter ON",
     telemetryMetric: "68% Open Rate on Monday Thrillers",
     howItWorks:

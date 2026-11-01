@@ -343,18 +343,19 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
           {/* Author Info & Standings */}
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 6 }}>
-              <span className="ls-mark" style={{ backgroundColor: "#1d4ed8" }}>
+              <span className="ls-mark" style={{ backgroundColor: "var(--color-primary, #00f0ff)", color: "#000000" }}>
                 SOVEREIGN AUTHOR STOREFRONT
               </span>
               <span
                 style={{
-                  backgroundColor: "#ecfdf5",
-                  color: "#059669",
-                  border: "1.5px solid #10b981",
+                  backgroundColor: "var(--wash-blue, rgba(0, 240, 255, 0.1))",
+                  color: "var(--color-primary, #00f0ff)",
+                  border: "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.35))",
                   borderRadius: 999,
                   padding: "2px 10px",
                   fontSize: "0.82rem",
                   fontWeight: 900,
+                  boxShadow: "0 0 10px rgba(0, 240, 255, 0.2)",
                 }}
               >
                 ★ Standing: {author.standingScore}% Reliable
@@ -709,8 +710,9 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
                   <div
                     key={ch.id}
                     style={{
-                      backgroundColor: isUnlocked ? "#ecfdf5" : "var(--wash-neutral)",
-                      border: isUnlocked ? "2.5px solid #10b981" : "2px solid var(--border-ink)",
+                      backgroundColor: isUnlocked ? "var(--wash-blue, rgba(0, 240, 255, 0.08))" : "var(--wash-neutral)",
+                      border: isUnlocked ? "1px solid var(--color-primary, #00f0ff)" : "1px solid var(--border-ink)",
+                      boxShadow: isUnlocked ? "0 0 15px rgba(0, 240, 255, 0.2)" : "none",
                       borderRadius: 14,
                       padding: 18,
                       display: "flex",
@@ -729,7 +731,7 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
 
                     <div>
                       {isUnlocked ? (
-                        <span style={{ color: "#059669", fontWeight: 900, fontSize: "1rem" }}>
+                        <span style={{ color: "var(--color-primary, #00f0ff)", fontWeight: 900, fontSize: "1rem" }}>
                           ✓ UNLOCKED & READY TO READ
                         </span>
                       ) : (
@@ -882,26 +884,26 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
                   segment: "Waiting Fans",
                   pct: author.audienceClustering.nextReleaseFans,
                   desc: "Anticipating the next release. Receive intimate lore updates and pre-order alerts.",
-                  color: "#00f0ff",
+                  color: "var(--color-primary, #00f0ff)",
                 },
                 {
                   segment: "Reviewers / ARC",
                   pct: author.audienceClustering.reviewers,
                   desc: "Vetted readers who leave honest reviews. Receive watermarked advance digital copies.",
-                  color: "#10b981",
+                  color: "var(--color-text-secondary, #7dd3fc)",
                 },
                 {
                   segment: "Quiet / Hibernating",
                   pct: author.audienceClustering.quietReaders,
                   desc: "Readers who have gone quiet. Nurtured with calm, non-salesy reconnection letters.",
-                  color: "#64748b",
+                  color: "var(--ink-muted, #38bdf8)",
                 },
               ].map((c) => (
                 <div
                   key={c.segment}
                   style={{
                     backgroundColor: "var(--wash-neutral)",
-                    border: "2.5px solid var(--border-ink)",
+                    border: "1px solid var(--border-ink)",
                     borderRadius: 14,
                     padding: 18,
                   }}
@@ -929,14 +931,14 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
         <div
           style={{
             backgroundColor: "var(--wash-blue)",
-            border: "3.5px solid var(--border-ink)",
+            border: "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.35))",
             borderRadius: 20,
             padding: "32px",
-            boxShadow: "var(--shadow-comic-lg)",
+            boxShadow: "var(--card-shadow)",
             textAlign: "center",
           }}
         >
-          <span className="ls-mark" style={{ backgroundColor: "#1d4ed8" }}>
+          <span className="ls-mark" style={{ backgroundColor: "var(--color-primary, #00f0ff)", color: "#000000" }}>
             DIRECT AUTHOR COVEN
           </span>
           <h2 style={{ fontSize: "2.3rem", margin: "10px 0 6px 0" }}>
@@ -960,10 +962,11 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
               style={{
                 display: "inline-block",
                 padding: "12px 24px",
-                backgroundColor: "#ecfdf5",
-                border: "2px solid #10b981",
+                backgroundColor: "var(--wash-blue, rgba(0, 240, 255, 0.1))",
+                border: "1px solid var(--color-primary, #00f0ff)",
                 borderRadius: 12,
-                color: "#065f46",
+                color: "var(--color-primary, #00f0ff)",
+                boxShadow: "0 0 15px rgba(0, 240, 255, 0.25)",
                 fontWeight: 900,
               }}
             >
