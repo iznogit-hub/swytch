@@ -145,7 +145,7 @@ export function ComicExperience() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState<number>(5000); // 5s per panel
-  const [viewMode, setViewMode] = useState<"cinema" | "spread" | "gallery" | "terminal">("cinema");
+  const [viewMode, setViewMode] = useState<"cinema" | "spread" | "terminal">("cinema");
   const [activeSagaSpread, setActiveSagaSpread] = useState(0); // 0 to 6 for spread mode
   const [commandOpen, setCommandOpen] = useState(false);
   const [burstActive, setBurstActive] = useState<string | null>(null);
@@ -483,26 +483,6 @@ export function ComicExperience() {
                 }}
               >
                 📖 Comic Spread
-              </button>
-              <button
-                onClick={() => {
-                  setViewMode("gallery");
-                  play("click");
-                }}
-                style={{
-                  fontFamily: "var(--font-comic-title)",
-                  fontSize: "1rem",
-                  padding: "6px 12px",
-                  borderRadius: 6,
-                  border: viewMode === "gallery" ? "1px solid #00f0ff" : "1px solid transparent",
-                  backgroundColor: viewMode === "gallery" ? "#00f0ff" : "transparent",
-                  color: viewMode === "gallery" ? "#000000" : "#7dd3fc",
-                  cursor: "pointer",
-                  fontWeight: viewMode === "gallery" ? 800 : 500,
-                  boxShadow: viewMode === "gallery" ? "0 0 15px rgba(0, 240, 255, 0.6)" : "none",
-                }}
-              >
-                🖼️ 56-Panel Gallery
               </button>
               <button
                 onClick={() => {
@@ -1383,180 +1363,7 @@ export function ComicExperience() {
         </section>
       )}
 
-      {/* =========================================================================
-          VIEW MODE 3: ALL 56 BOOK AUTHOR SAGA PANELS (COMPLETE COMIC GALLERY)
-         ========================================================================= */}
-      {viewMode === "gallery" && (
-        <section className="ls-wrap">
-          <div
-            style={{
-              backgroundColor: "rgba(2, 7, 18, 0.94)",
-              border: "1.5px solid rgba(0, 240, 255, 0.35)",
-              borderRadius: 20,
-              padding: "28px 32px",
-              boxShadow: "0 0 40px rgba(0, 240, 255, 0.2)",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: 16,
-                marginBottom: 28,
-                borderBottom: "1.5px solid rgba(0, 240, 255, 0.25)",
-                paddingBottom: 16,
-              }}
-            >
-              <div>
-                <span className="ls-kicker" style={{ color: "#00f0ff", textShadow: "0 0 8px #00f0ff" }}>ALL 56 SAGA PANELS</span>
-                <h2 style={{ fontSize: "2.4rem", margin: "4px 0 0 0", color: "#ffffff", textShadow: "0 0 15px rgba(0, 240, 255, 0.8)" }}>
-                  The 56-Panel Author Sovereignty Anthology
-                </h2>
-                <p style={{ fontWeight: 700, color: "#7dd3fc", margin: "4px 0 0 0" }}>
-                  Every chapter and turning point illustrated across the 7 Sagas. Click any panel to jump into Cinema Auto-Play.
-                </p>
-              </div>
 
-              <div className="dc-onomatopoeia" style={{ fontSize: "1.1rem", backgroundColor: "#ff8800", color: "#000000", fontWeight: 900, border: "1px solid #ffaa44", boxShadow: "0 0 20px rgba(255, 136, 0, 0.7)" }}>
-                *56 UNIQUE PANELS*
-              </div>
-            </div>
-
-            {/* Render all 7 Sagas */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
-              {SAGAS.map((saga, sIdx) => {
-                const sagaSlug = saga.id || `saga-${sIdx + 1}`;
-                return (
-                  <div
-                    key={sagaSlug}
-                    style={{
-                      border: "1.5px solid rgba(0, 240, 255, 0.3)",
-                      borderRadius: 16,
-                      padding: 24,
-                      backgroundColor: "rgba(3, 9, 22, 0.85)",
-                      boxShadow: "0 0 25px rgba(0, 240, 255, 0.12)",
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        flexWrap: "wrap",
-                        gap: 12,
-                        marginBottom: 18,
-                        borderBottom: "1px solid rgba(0, 240, 255, 0.2)",
-                        paddingBottom: 12,
-                      }}
-                    >
-                      <div>
-                        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                          <span
-                            style={{
-                              backgroundColor: "rgba(0, 240, 255, 0.15)",
-                              color: "#00f0ff",
-                              fontFamily: "var(--font-comic-title)",
-                              fontSize: "0.95rem",
-                              padding: "2px 8px",
-                              borderRadius: 4,
-                              border: "1px solid #00f0ff",
-                              boxShadow: "0 0 8px rgba(0, 240, 255, 0.4)",
-                            }}
-                          >
-                            ISSUE #{sIdx + 1}
-                          </span>
-                          <span className="ls-mark" style={{ backgroundColor: "rgba(255, 136, 0, 0.2)", color: "#ffaa44", border: "1px solid rgba(255, 136, 0, 0.4)" }}>
-                            {saga.tag}
-                          </span>
-                        </div>
-                        <h3 style={{ fontSize: "1.7rem", margin: "6px 0 2px 0", color: "#ffffff", textShadow: "0 0 10px rgba(0, 240, 255, 0.7)" }}>
-                          {saga.number}: {saga.title}
-                        </h3>
-                        <span style={{ fontSize: "0.95rem", color: "#7dd3fc", fontWeight: 700, fontStyle: "italic" }}>
-                          {saga.subtitle}
-                        </span>
-                      </div>
-
-                      <Link
-                        href={`/sagas/${sagaSlug}`}
-                        className="ls-btn ls-btn-ghost"
-                        style={{ padding: "6px 16px", fontSize: "0.95rem" }}
-                      >
-                        Open this issue →
-                      </Link>
-                    </div>
-
-                    {/* 8 Panels Grid for this Saga */}
-                    <div className="dc-gallery-grid">
-                      {saga.panels.map((p, pIdx) => {
-                        const globalIdx = sIdx * 8 + pIdx;
-                        return (
-                          <div
-                            key={p.filename}
-                            onClick={() => {
-                              jumpToPanel(globalIdx);
-                              setViewMode("cinema");
-                            }}
-                            className="dc-panel"
-                            style={{
-                              cursor: "pointer",
-                              height: 290,
-                              backgroundColor: "#000000",
-                              border: "1px solid rgba(0, 240, 255, 0.35)",
-                              borderRadius: 10,
-                              overflow: "hidden",
-                              boxShadow: "0 0 15px rgba(0, 240, 255, 0.15)",
-                            }}
-                            title={`Click to play Panel ${globalIdx + 1}: ${p.title} in Cinema Mode`}
-                          >
-                            <Image
-                              src={`/stories/gallery/${p.filename}`}
-                              alt={p.title}
-                              fill
-                              unoptimized
-                              sizes="(max-width: 768px) 100vw, 260px"
-                              style={{ objectFit: "cover" }}
-                            />
-                            <span
-                              className="dc-panel-badge"
-                              style={{
-                                backgroundColor: "#00f0ff",
-                                color: "#000000",
-                                fontWeight: 900,
-                                fontSize: "0.85rem",
-                              }}
-                            >
-                              #{globalIdx + 1}
-                            </span>
-
-                            <div
-                              className="dc-panel-caption"
-                              style={{
-                                fontSize: "0.82rem",
-                                padding: "8px 10px",
-                                backgroundColor: "rgba(2, 6, 17, 0.95)",
-                                borderTop: "1px solid #00f0ff",
-                                color: "#ffffff",
-                              }}
-                            >
-                              <strong style={{ color: "#00f0ff" }}>{p.title}</strong>
-                              <p style={{ margin: "2px 0 0 0", color: "#e0f2fe", fontSize: "0.78rem" }}>
-                                {p.prose.slice(0, 68)}...
-                              </p>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
       {viewMode === "terminal" && (
         <section className="ls-wrap">
           <div

@@ -51,7 +51,6 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
     { href: "/netherfiend", label: navLabel(locale, "/netherfiend", "Netherfiend"), group: "house" },
     { href: "/seats", label: navLabel(locale, "/seats", "Seats"), group: "house" },
     { href: "/letters", label: navLabel(locale, "/letters", "Letters"), group: "house" },
-    { href: "/gallery", label: "Gallery", group: "house" },
     ...(showDirectory ? [{ href: "/directory", label: navLabel(locale, "/directory", "Directory"), group: "discover" as const }] : []),
     ...(showFestivals ? [{ href: "/festivals", label: "Festivals", group: "discover" as const }] : []),
     ...(showLinker ? [{ href: "/linker", label: navLabel(locale, "/linker", "Linker"), group: "discover" as const }] : []),

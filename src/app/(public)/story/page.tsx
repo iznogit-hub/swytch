@@ -51,9 +51,6 @@ export default function HousePage() {
         <Link className="st-btn st-btn-ghost" href="/letters">
           Letters
         </Link>
-        <Link className="st-btn st-btn-ghost" href="/gallery">
-          Gallery
-        </Link>
       </div>
     </article>
   );
