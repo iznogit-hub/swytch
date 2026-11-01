@@ -581,16 +581,16 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
               >
                 <div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                    <span className="ls-mark" style={{ backgroundColor: "#dc2626" }}>
+                    <span className="ls-mark" style={{ backgroundColor: "#ff8800", color: "#000000", boxShadow: "0 0 10px rgba(255,136,0,0.4)" }}>
                       HAND-SIGNED EDITION
                     </span>
-                    <span style={{ fontSize: "0.85rem", fontWeight: 900, color: "#dc2626" }}>
+                    <span style={{ fontSize: "0.85rem", fontWeight: 900, color: "#ff8800" }}>
                       ★ Only {s.remaining} Remaining
                     </span>
                   </div>
 
                   <h3 style={{ fontSize: "1.6rem", margin: "6px 0" }}>{s.title}</h3>
-                  <div style={{ fontSize: "1.5rem", fontFamily: "var(--font-comic-title)", color: "#dc2626", marginBottom: 10 }}>
+                  <div style={{ fontSize: "1.5rem", fontFamily: "var(--font-comic-title)", color: "#00f0ff", textShadow: "0 0 12px rgba(0,240,255,0.5)", marginBottom: 10 }}>
                     ${s.priceUsd}
                   </div>
                   <p style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--ink-secondary)" }}>
@@ -876,13 +876,13 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
                   segment: "Bingers",
                   pct: author.audienceClustering.bingers,
                   desc: "Devour entire backlist in 48 hours. Receive automatic boxset discounts & VIP early links.",
-                  color: "#dc2626",
+                  color: "#ff8800",
                 },
                 {
                   segment: "Waiting Fans",
                   pct: author.audienceClustering.nextReleaseFans,
                   desc: "Anticipating the next release. Receive intimate lore updates and pre-order alerts.",
-                  color: "#2563eb",
+                  color: "#00f0ff",
                 },
                 {
                   segment: "Reviewers / ARC",

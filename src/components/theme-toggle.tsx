@@ -20,7 +20,7 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={toggleTheme}
-      className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white border border-white/5"
+      className="w-9 h-9 rounded-full bg-black/60 hover:bg-[#00f0ff]/15 text-cyan-400 hover:text-[#00f0ff] border border-[#00f0ff]/30 hover:shadow-[0_0_12px_rgba(0,240,255,0.4)] transition-all"
     >
       <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
       <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />

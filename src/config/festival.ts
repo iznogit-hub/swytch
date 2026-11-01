@@ -85,8 +85,8 @@ export const WEEKLY_RHYTHM: DailyFestivalSchedule[] = [
     themeTitle: "Midnight Manhunt",
     themeTagline: "High-octane thrillers, forensic procedural, and gritty noir crime.",
     genre: "Thriller & Crime",
-    accentColor: "#dc2626", // Crime red
-    badgeColor: "#fee2e2",
+    accentColor: "#ff8800", // Tron Amber
+    badgeColor: "rgba(255, 136, 0, 0.25)",
     soundEffect: "*GUNSHOT_ECHO!*",
     crossPollinationNote: "Grog bot routes this invitation exclusively to readers tagged for high-stakes suspense.",
     guest: {
@@ -439,8 +439,8 @@ export const WEEKLY_RHYTHM: DailyFestivalSchedule[] = [
     themeTitle: "Story Circle",
     themeTagline: "Community salon, reader votes for next week's theme, and author MVP crowning.",
     genre: "Community & Salon",
-    accentColor: "#eab308", // Sun gold
-    badgeColor: "#fef9c3",
+    accentColor: "#00f0ff", // Tron Cyan
+    badgeColor: "rgba(0, 240, 255, 0.25)",
     soundEffect: "*CROWNING_CHEER!*",
     crossPollinationNote: "Where all tribes meet. Readers vote on next week's wildcards, and the weekly MVP author is honored.",
     guest: {
@@ -605,7 +605,7 @@ export const BOT_ARCHITECTS: BotArchitect[] = [
     role: "Automated Author Queue & Vetting",
     jurisdiction: "Keeps a 90-day queue of guest authors booked months ahead with zero human fatigue.",
     avatar: "/stories/gallery/panel_12.jpg",
-    color: "#dc2626",
+    color: "#ff8800",
     badge: "90-Day Queue Locked",
     telemetryMetric: "142 Authors in Review Pipeline",
     howItWorks:
@@ -617,7 +617,7 @@ export const BOT_ARCHITECTS: BotArchitect[] = [
     role: "Time-Lock Scheduling & Broadcast Slots",
     jurisdiction: "Fills the 7-day broadcast calendar, handles global timezones, and locks stage timing.",
     avatar: "/stories/gallery/panel_21.jpg",
-    color: "#2563eb",
+    color: "#00f0ff",
     badge: "Calendar 100% Filled",
     telemetryMetric: "7/7 Nights Synchronized",
     howItWorks:

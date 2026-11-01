@@ -1,22 +1,24 @@
-/* loyalties.space — Sovereign Blue to Light-Blue Palette.
-   Deep Midnight Navy (#061325) transitioning to Radiant Electric Sky (#38bdf8 / #7dd3fc).
-   Glossy cobalt glassmorphism, luminous cyan borders, and tactile UI tokens. */
+/* loyalties.space — Official Tron: Legacy Aesthetic
+   Pitch Cyber Void Black (#000000) with Electric Neon Cyan (#00f0ff) and Blazing Amber (#ff8800).
+   Digital Grid Horizon, Obsidian Glassmorphism, and Laser-Edged Light Piping. */
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   --st-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
-  --st-bg: #f0f7ff;
-  --st-bg-raise: #e0f0fe;
-  --st-surface: rgba(255, 255, 255, 0.88);
-  --st-surface-solid: #ffffff;
-  --st-text: #07192f;
-  --st-muted: #1e3a5f;
-  --st-accent: #0284c7;
-  --st-accent-2: #38bdf8;
-  --st-accent-ink: #ffffff;
-  --st-line: rgba(2, 132, 199, 0.14);
-  --st-shadow: 0 10px 30px rgba(2, 132, 199, 0.08);
-  --st-glow: 0 0 0 1px rgba(2, 132, 199, 0.15), 0 12px 40px rgba(56, 189, 248, 0.2);
+  --st-bg: #000000;
+  --st-bg-raise: #020612;
+  --st-surface: rgba(3, 9, 22, 0.88);
+  --st-surface-solid: #040e22;
+  --st-text: #ffffff;
+  --st-muted: #7dd3fc;
+  --st-accent: #00f0ff;
+  --st-accent-2: #ff8800;
+  --st-accent-amber: #ff8800;
+  --st-accent-ink: #000000;
+  --st-line: rgba(0, 240, 255, 0.25);
+  --st-shadow: 0 16px 40px rgba(0, 0, 0, 0.95);
+  --st-glow: 0 0 25px rgba(0, 240, 255, 0.45), 0 0 0 1px #00f0ff;
+  --st-glow-amber: 0 0 25px rgba(255, 136, 0, 0.5), 0 0 0 1px #ff8800;
   --st-radius: 20px;
   --st-sidebar: 232px;
   --st-player: 76px;
@@ -26,9 +28,9 @@
   --nz-text: var(--st-font);
   --cb-fx: var(--st-font);
   --font-comic-title: var(--st-font);
-  --cb-bone: #f0f7ff;
-  --cb-crimson: #0284c7;
-  --cb-gold: #38bdf8;
+  --cb-bone: #040e22;
+  --cb-crimson: #00f0ff;
+  --cb-gold: #ff8800;
   --cb-paper: var(--st-bg);
   --cb-panel: var(--st-surface-solid);
   --cb-ink: var(--st-text);
@@ -36,44 +38,44 @@
   --cb-line: var(--st-line);
   --cb-gutter: transparent;
   --cb-shadow: var(--st-shadow);
-  --cb-caption: color-mix(in srgb, var(--st-accent-2) 12%, var(--st-surface-solid));
+  --cb-caption: rgba(3, 10, 24, 0.92);
   --cb-balloon: var(--st-surface-solid);
-  --cb-pink: #bae6fd;
-  --cb-yellow: #bae6fd;
+  --cb-pink: #ff8800;
+  --cb-yellow: #00f0ff;
   --cb-dot: transparent;
-  --cb-ink-wash: color-mix(in srgb, var(--st-accent) 8%, var(--st-bg));
+  --cb-ink-wash: rgba(0, 240, 255, 0.08);
   --background: var(--st-bg);
   --foreground: var(--st-text);
   --card: var(--st-surface-solid);
   --border: var(--st-line);
   --primary: var(--st-accent);
-  --ring: var(--st-accent-2);
+  --ring: var(--st-accent);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --st-bg: #061325;
-    --st-bg-raise: #0a1f3d;
-    --st-surface: rgba(10, 31, 61, 0.82);
-    --st-surface-solid: #0e2a52;
-    --st-text: #f0f9ff;
-    --st-muted: #93c5fd;
-    --st-accent: #0284c7;
-    --st-accent-2: #38bdf8;
-    --st-accent-ink: #ffffff;
-    --st-line: rgba(56, 189, 248, 0.2);
-    --st-shadow: 0 16px 40px rgba(3, 11, 23, 0.65);
-    --st-glow: 0 0 28px rgba(56, 189, 248, 0.24), 0 0 0 1px rgba(56, 189, 248, 0.35);
-    --cb-bone: #0a1f3d;
-    --cb-crimson: #0284c7;
-    --cb-gold: #38bdf8;
+    --st-bg: #000000;
+    --st-bg-raise: #020612;
+    --st-surface: rgba(3, 9, 22, 0.88);
+    --st-surface-solid: #040e22;
+    --st-text: #ffffff;
+    --st-muted: #7dd3fc;
+    --st-accent: #00f0ff;
+    --st-accent-2: #ff8800;
+    --st-accent-ink: #000000;
+    --st-line: rgba(0, 240, 255, 0.25);
+    --st-shadow: 0 16px 40px rgba(0, 0, 0, 0.95);
+    --st-glow: 0 0 25px rgba(0, 240, 255, 0.45), 0 0 0 1px #00f0ff;
+    --cb-bone: #040e22;
+    --cb-crimson: #00f0ff;
+    --cb-gold: #ff8800;
     --cb-paper: var(--st-bg);
     --cb-panel: var(--st-surface-solid);
     --cb-ink: var(--st-text);
     --cb-ink-soft: var(--st-muted);
     --cb-line: var(--st-line);
-    --cb-caption: rgba(14, 42, 82, 0.9);
+    --cb-caption: rgba(3, 10, 24, 0.92);
     --cb-balloon: var(--st-surface-solid);
     --background: var(--st-bg);
     --foreground: var(--st-text);
@@ -81,76 +83,50 @@
   }
 }
 
-html[data-theme="dark"] {
+html[data-theme="dark"],
+html[data-theme="light"],
+html {
   color-scheme: dark;
-  --st-bg: #061325;
-  --st-bg-raise: #0a1f3d;
-  --st-surface: rgba(10, 31, 61, 0.82);
-  --st-surface-solid: #0e2a52;
-  --st-text: #f0f9ff;
-  --st-muted: #93c5fd;
-  --st-accent: #0284c7;
-  --st-accent-2: #38bdf8;
-  --st-accent-ink: #ffffff;
-  --st-line: rgba(56, 189, 248, 0.2);
-  --st-shadow: 0 16px 40px rgba(3, 11, 23, 0.65);
-  --st-glow: 0 0 28px rgba(56, 189, 248, 0.24), 0 0 0 1px rgba(56, 189, 248, 0.35);
-  --cb-bone: #0a1f3d;
-  --cb-crimson: #0284c7;
-  --cb-gold: #38bdf8;
+  --st-bg: #000000;
+  --st-bg-raise: #020612;
+  --st-surface: rgba(3, 9, 22, 0.88);
+  --st-surface-solid: #040e22;
+  --st-text: #ffffff;
+  --st-muted: #7dd3fc;
+  --st-accent: #00f0ff;
+  --st-accent-2: #ff8800;
+  --st-accent-ink: #000000;
+  --st-line: rgba(0, 240, 255, 0.25);
+  --st-shadow: 0 16px 40px rgba(0, 0, 0, 0.95);
+  --st-glow: 0 0 25px rgba(0, 240, 255, 0.45), 0 0 0 1px #00f0ff;
+  --cb-bone: #040e22;
+  --cb-crimson: #00f0ff;
+  --cb-gold: #ff8800;
   --cb-paper: var(--st-bg);
   --cb-panel: var(--st-surface-solid);
   --cb-ink: var(--st-text);
   --cb-ink-soft: var(--st-muted);
   --cb-line: var(--st-line);
-  --cb-caption: rgba(14, 42, 82, 0.9);
+  --cb-caption: rgba(3, 10, 24, 0.92);
   --cb-balloon: var(--st-surface-solid);
   --background: var(--st-bg);
   --foreground: var(--st-text);
   --card: var(--st-surface-solid);
 }
 
-html[data-theme="light"] {
-  color-scheme: light;
-  --st-bg: #f0f7ff;
-  --st-bg-raise: #e0f0fe;
-  --st-surface: rgba(255, 255, 255, 0.88);
-  --st-surface-solid: #ffffff;
-  --st-text: #07192f;
-  --st-muted: #1e3a5f;
-  --st-accent: #0284c7;
-  --st-accent-2: #38bdf8;
-  --st-accent-ink: #ffffff;
-  --st-line: rgba(2, 132, 199, 0.14);
-  --st-shadow: 0 10px 30px rgba(2, 132, 199, 0.08);
-  --st-glow: 0 0 0 1px rgba(2, 132, 199, 0.15), 0 12px 40px rgba(56, 189, 248, 0.2);
-  --cb-paper: var(--st-bg);
-  --cb-panel: var(--st-surface-solid);
-  --cb-ink: var(--st-text);
-  --cb-ink-soft: var(--st-muted);
-  --cb-line: var(--st-line);
-  --cb-gold: #bae6fd;
-  --cb-caption: #f0f9ff;
-  --background: var(--st-bg);
-  --foreground: var(--st-text);
-}
-
 html,
-body {
-  background:
-    radial-gradient(1100px 600px at 15% -5%, rgba(2, 132, 199, 0.32), transparent 70%),
-    radial-gradient(900px 500px at 85% 5%, rgba(56, 189, 248, 0.24), transparent 60%),
-    linear-gradient(180deg, #051329 0%, #071a36 45%, #0a2347 100%);
-  color: var(--st-text);
-  font-family: var(--st-font);
-}
-
+body,
 html[data-theme="dark"],
 html[data-theme="dark"] body {
-  background:
-    radial-gradient(1100px 600px at 15% -5%, rgba(2, 132, 199, 0.32), transparent 70%),
-    radial-gradient(900px 500px at 85% 5%, rgba(56, 189, 248, 0.24), transparent 60%),
-    linear-gradient(180deg, #051329 0%, #071a36 45%, #0a2347 100%);
+  background-color: #000000;
+  background-image:
+    radial-gradient(1200px 600px at 50% 0%, rgba(0, 240, 255, 0.22), transparent 75%),
+    radial-gradient(800px 500px at 15% 25%, rgba(255, 136, 0, 0.12), transparent 60%),
+    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  color: var(--st-text);
+  font-family: var(--st-font);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -744,41 +720,60 @@ body {
   min-height: 44px;
   padding: 0 20px;
   border-radius: 999px;
-  border: 1px solid rgba(125, 211, 252, 0.3);
-  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
-  color: #ffffff;
+  border: 1px solid #00f0ff;
+  background: linear-gradient(135deg, #00f0ff 0%, #0284c7 100%);
+  color: #000000;
   font: inherit;
-  font-weight: 650;
+  font-weight: 800;
   text-decoration: none;
   cursor: pointer;
-  text-shadow: 0 1px 2px rgba(3, 11, 23, 0.35);
-  box-shadow: 0 4px 18px rgba(2, 132, 199, 0.35), 0 0 25px rgba(56, 189, 248, 0.2);
+  text-shadow: none;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.6), 0 0 40px rgba(0, 240, 255, 0.25);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .st-btn:hover,
 .ls-btn:hover {
   transform: translateY(-1.5px);
-  filter: brightness(1.08);
-  box-shadow: 0 6px 22px rgba(2, 132, 199, 0.45), 0 0 35px rgba(56, 189, 248, 0.35);
+  filter: brightness(1.15);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.8), 0 0 50px rgba(0, 240, 255, 0.4);
+}
+
+.st-btn-amber,
+.ls-btn-yellow,
+.ls-btn-amber {
+  background: linear-gradient(135deg, #ffaa00 0%, #ff5500 100%) !important;
+  border: 1px solid #ff8800 !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 20px rgba(255, 136, 0, 0.65), 0 0 40px rgba(255, 136, 0, 0.3) !important;
+}
+
+.st-btn-amber:hover,
+.ls-btn-yellow:hover,
+.ls-btn-amber:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 0 30px rgba(255, 136, 0, 0.85), 0 0 50px rgba(255, 136, 0, 0.5) !important;
 }
 
 .st-btn-ghost,
 .ls-btn-ghost,
 .ls-btn-blue,
 .ls-btn-emerald {
-  background: rgba(10, 31, 61, 0.4);
-  color: var(--st-text);
-  border: 1px solid var(--st-line);
-  box-shadow: none;
-  backdrop-filter: blur(12px);
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  background: rgba(2, 8, 20, 0.7);
+  color: #00f0ff;
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.15);
+  backdrop-filter: blur(14px);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .st-btn-ghost:hover,
 .ls-btn-ghost:hover {
-  background: rgba(14, 42, 82, 0.65);
-  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(0, 240, 255, 0.15);
+  border-color: #00f0ff;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+  color: #ffffff;
 }
 
 .st-card,
@@ -789,10 +784,10 @@ body {
 .ls-frame,
 .ls-book,
 .st-plan {
-  background: linear-gradient(145deg, rgba(10, 31, 61, 0.75) 0%, rgba(14, 42, 82, 0.55) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: linear-gradient(145deg, rgba(2, 7, 18, 0.92) 0%, rgba(3, 11, 26, 0.85) 100%);
+  border: 1px solid rgba(0, 240, 255, 0.25);
   border-radius: var(--st-radius);
-  box-shadow: 0 12px 36px rgba(3, 11, 23, 0.45);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85), 0 0 20px rgba(0, 240, 255, 0.08);
   backdrop-filter: blur(20px);
   padding: 18px;
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
@@ -800,8 +795,8 @@ body {
 
 .st-card:hover,
 .ls-frame:hover {
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 16px 40px rgba(3, 11, 23, 0.55), 0 0 24px rgba(56, 189, 248, 0.16);
+  border-color: rgba(0, 240, 255, 0.6);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95), 0 0 30px rgba(0, 240, 255, 0.25);
 }
 
 .st-plan.is-popular {

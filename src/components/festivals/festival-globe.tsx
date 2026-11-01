@@ -106,9 +106,9 @@ export function FestivalGlobe({
       diffuse: 1.25,
       mapSamples: 16000,
       mapBrightness: 5.5,
-      baseColor: [0.04, 0.08, 0.14],
-      markerColor: [125 / 255, 211 / 255, 252 / 255],
-      glowColor: [14 / 255, 165 / 255, 233 / 255],
+      baseColor: [0.01, 0.03, 0.08],
+      markerColor: [0 / 255, 240 / 255, 255 / 255],
+      glowColor: [0 / 255, 200 / 255, 240 / 255],
       markers,
       onRender: (state) => {
         if (!pointerInteracting.current) {

@@ -12,27 +12,27 @@
 }
 
 .ls {
-  /* DC Comics Core Colorway */
-  --bg-page: #ffffff;
-  --bg-subtle: #f8fafc;
-  --bg-card: #ffffff;
-  --ink-primary: #090d16;
-  --ink-secondary: #1e293b;
-  --ink-muted: #64748b;
-  --border-ink: #090d16;
-  --border-light: #e2e8f0;
+  /* Tron Legacy Cyber Grid Colorway */
+  --bg-page: #000000;
+  --bg-subtle: #020612;
+  --bg-card: rgba(3, 9, 22, 0.92);
+  --ink-primary: #ffffff;
+  --ink-secondary: #7dd3fc;
+  --ink-muted: #38bdf8;
+  --border-ink: rgba(0, 240, 255, 0.35);
+  --border-light: rgba(0, 240, 255, 0.18);
 
-  /* Classic DC Heroic Primary & Accent Palette */
-  --dc-navy: #090d16;
+  /* Tron Legacy Dual Light Cycle Palette */
+  --dc-navy: #000000;
   --dc-ink: #000000;
-  --dc-blue: #1d4ed8;       /* Metropolis / Dark Knight Cobalt */
-  --dc-blue-light: #3b82f6;
-  --dc-red: #dc2626;        /* Action Comics Crimson / Scarlet */
-  --dc-red-light: #ef4444;
-  --dc-yellow: #fde047;     /* Bat-Signal / Classic Caption Gold */
-  --dc-gold: #eab308;
-  --dc-green: #10b981;      /* Kryptonite / Autonomous Swarm Operational */
-  --dc-purple: #7c3aed;     /* Shadow Magic / Reformed Hush Arts */
+  --dc-blue: #00f0ff;       /* Electric Tron Neon Cyan */
+  --dc-blue-light: #7dd3fc;
+  --dc-red: #ff8800;        /* Blazing Tron Neon Amber / Fire Orange */
+  --dc-red-light: #ffaa44;
+  --dc-yellow: #00f0ff;     /* Neon Cyan Horizon Glow */
+  --dc-gold: #ffaa00;
+  --dc-green: #00f0ff;      /* Grid Online */
+  --dc-purple: #ff8800;     /* Rinzler Combat Ribbon */
 
   /* Standard Aliases */
   --accent-coral: var(--dc-red);
@@ -42,19 +42,19 @@
   --accent-violet: var(--dc-purple);
 
   /* Soft Halftone & Tint Washes */
-  --wash-coral: #fff1f2;
-  --wash-blue: #eff6ff;
-  --wash-amber: #fefce8;
-  --wash-emerald: #ecfdf5;
-  --wash-violet: #f5f3ff;
-  --wash-neutral: #f1f5f9;
+  --wash-coral: rgba(255, 136, 0, 0.1);
+  --wash-blue: rgba(0, 240, 255, 0.08);
+  --wash-amber: rgba(255, 170, 0, 0.1);
+  --wash-emerald: rgba(0, 240, 255, 0.08);
+  --wash-violet: rgba(255, 136, 0, 0.1);
+  --wash-neutral: rgba(0, 240, 255, 0.04);
 
-  /* Iconic DC Comic Pop & 3D Offset Shadows */
-  --shadow-comic-sm: 2.5px 2.5px 0px #090d16;
-  --shadow-comic: 4px 4px 0px #090d16;
-  --shadow-comic-lg: 6px 6px 0px #090d16;
-  --shadow-comic-xl: 8px 8px 0px #090d16;
-  --shadow-comic-hover: 6px 6px 0px #090d16;
+  /* Tron Laser Glow Shadows */
+  --shadow-comic-sm: 0 0 10px rgba(0, 240, 255, 0.25);
+  --shadow-comic: 0 0 20px rgba(0, 240, 255, 0.3);
+  --shadow-comic-lg: 0 0 30px rgba(0, 240, 255, 0.45);
+  --shadow-comic-xl: 0 0 45px rgba(0, 240, 255, 0.6);
+  --shadow-comic-hover: 0 0 35px rgba(0, 240, 255, 0.5);
 
   /* DC Comic Lettering Typography */
   --font-comic-title: "Bangers", "Bebas Neue", Impact, "Arial Black", sans-serif;

@@ -96,20 +96,20 @@ export function NativeAuthCard({ callbackUrl = "/account", onSuccess }: NativeAu
   }
 
   return (
-    <div className="w-full max-w-md mx-auto p-6 md:p-8 rounded-3xl bg-gradient-to-br from-[#0a1f3d] via-[#0f2d59] to-[#0c2340] border border-sky-400/30 shadow-[0_16px_50px_rgba(2,132,199,0.35)] backdrop-blur-2xl">
+    <div className="w-full max-w-md mx-auto p-6 md:p-8 rounded-3xl bg-gradient-to-br from-[#010612] via-[#030d22] to-[#01040a] border border-[#00f0ff]/40 shadow-[0_0_50px_rgba(0,240,255,0.25)] backdrop-blur-2xl">
       {/* Native App Header */}
       <div className="text-center mb-6">
-        <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 text-white shadow-[0_0_20px_rgba(56,189,248,0.4)] mb-3">
-          <Shield className="w-6 h-6" />
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-[#00f0ff] to-[#0284c7] text-black shadow-[0_0_20px_rgba(0,240,255,0.8)] mb-3">
+          <Shield className="w-6 h-6 stroke-[2.5]" />
         </div>
-        <h2 className="text-2xl font-black text-white tracking-tight">Sovereign Account</h2>
-        <p className="text-xs text-slate-300 mt-1">
+        <h2 className="text-2xl font-black text-white tracking-tight text-glow-cyan">Sovereign Account</h2>
+        <p className="text-xs text-sky-200 mt-1">
           Sign in to save reading bookmarks, unlock author seats, and sync syndicates.
         </p>
       </div>
 
       {/* Native iOS-style Segmented Switch */}
-      <div className="flex p-1 rounded-full bg-slate-950/60 border border-sky-500/20 mb-6">
+      <div className="flex p-1 rounded-full bg-black/80 border border-[#00f0ff]/30 mb-6">
         <button
           type="button"
           onClick={() => {
@@ -118,8 +118,8 @@ export function NativeAuthCard({ callbackUrl = "/account", onSuccess }: NativeAu
           }}
           className={`flex-1 py-2 rounded-full text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 ${
             tab === "magic"
-              ? "bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-sm"
-              : "text-slate-400 hover:text-sky-300"
+              ? "bg-gradient-to-r from-[#00f0ff] to-[#0284c7] text-black font-black shadow-[0_0_15px_rgba(0,240,255,0.7)]"
+              : "text-slate-400 hover:text-[#00f0ff]"
           }`}
         >
           <Mail className="w-3.5 h-3.5" />
@@ -133,8 +133,8 @@ export function NativeAuthCard({ callbackUrl = "/account", onSuccess }: NativeAu
           }}
           className={`flex-1 py-2 rounded-full text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 ${
             tab === "password"
-              ? "bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-sm"
-              : "text-slate-400 hover:text-sky-300"
+              ? "bg-gradient-to-r from-[#00f0ff] to-[#0284c7] text-black font-black shadow-[0_0_15px_rgba(0,240,255,0.7)]"
+              : "text-slate-400 hover:text-[#00f0ff]"
           }`}
         >
           <Key className="w-3.5 h-3.5" />
@@ -143,16 +143,16 @@ export function NativeAuthCard({ callbackUrl = "/account", onSuccess }: NativeAu
       </div>
 
       {magicSent ? (
-        <div className="p-5 rounded-2xl bg-sky-950/50 border border-sky-400/40 text-center space-y-3">
-          <CheckCircle2 className="w-10 h-10 text-sky-400 mx-auto animate-bounce" />
+        <div className="p-5 rounded-2xl bg-[#00f0ff]/10 border border-[#00f0ff]/50 text-center space-y-3 shadow-[0_0_20px_rgba(0,240,255,0.2)]">
+          <CheckCircle2 className="w-10 h-10 text-[#00f0ff] mx-auto animate-bounce" />
           <h3 className="text-lg font-bold text-white">Check Your Inbox</h3>
           <p className="text-xs text-slate-300 leading-relaxed">
-            We sent a secure login link to <strong className="text-sky-300">{email}</strong>. Click it to be signed in instantly.
+            We sent a secure login link to <strong className="text-[#00f0ff]">{email}</strong>. Click it to be signed in instantly.
           </p>
           <button
             type="button"
             onClick={() => setMagicSent(false)}
-            className="text-xs text-sky-400 hover:underline font-semibold pt-2 block mx-auto"
+            className="text-xs text-[#00f0ff] hover:underline font-semibold pt-2 block mx-auto cursor-pointer"
           >
             ← Use a different address
           </button>
@@ -170,17 +170,17 @@ export function NativeAuthCard({ callbackUrl = "/account", onSuccess }: NativeAu
               placeholder="author@loyalties.space"
               autoComplete="email"
               required
-              className="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-sky-500/30 text-white text-sm focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20 placeholder:text-slate-500"
+              className="w-full px-4 py-3 rounded-xl bg-black/80 border border-[#00f0ff]/30 text-white text-sm focus:outline-none focus:border-[#00f0ff] focus:ring-2 focus:ring-[#00f0ff]/30 placeholder:text-slate-500"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-sky-400 to-blue-600 hover:from-sky-300 hover:to-blue-500 text-white shadow-[0_0_20px_rgba(56,189,248,0.35)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full py-3.5 px-4 rounded-xl font-black text-sm bg-gradient-to-r from-[#00f0ff] via-[#38bdf8] to-[#0284c7] hover:brightness-110 text-black shadow-[0_0_25px_rgba(0,240,255,0.6)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {loading ? (
-              <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              <span className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
             ) : (
               <>
                 <span>Email a Magic Link</span>
@@ -202,7 +202,7 @@ export function NativeAuthCard({ callbackUrl = "/account", onSuccess }: NativeAu
               placeholder="author@loyalties.space"
               autoComplete="email"
               required
-              className="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-sky-500/30 text-white text-sm focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20 placeholder:text-slate-500"
+              className="w-full px-4 py-3 rounded-xl bg-black/80 border border-[#00f0ff]/30 text-white text-sm focus:outline-none focus:border-[#00f0ff] focus:ring-2 focus:ring-[#00f0ff]/30 placeholder:text-slate-500"
             />
           </div>
 
@@ -217,17 +217,17 @@ export function NativeAuthCard({ callbackUrl = "/account", onSuccess }: NativeAu
               placeholder="••••••••"
               autoComplete="current-password"
               required
-              className="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-sky-500/30 text-white text-sm focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20 placeholder:text-slate-500"
+              className="w-full px-4 py-3 rounded-xl bg-black/80 border border-[#00f0ff]/30 text-white text-sm focus:outline-none focus:border-[#00f0ff] focus:ring-2 focus:ring-[#00f0ff]/30 placeholder:text-slate-500"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-sky-400 to-blue-600 hover:from-sky-300 hover:to-blue-500 text-white shadow-[0_0_20px_rgba(56,189,248,0.35)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full py-3.5 px-4 rounded-xl font-black text-sm bg-gradient-to-r from-[#00f0ff] via-[#38bdf8] to-[#0284c7] hover:brightness-110 text-black shadow-[0_0_25px_rgba(0,240,255,0.6)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {loading ? (
-              <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              <span className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
             ) : (
               <>
                 <span>Sign In / Create Account</span>
@@ -239,15 +239,17 @@ export function NativeAuthCard({ callbackUrl = "/account", onSuccess }: NativeAu
       )}
 
       {/* Frictionless Sovereign Guest Bypass */}
-      <div className="mt-6 pt-5 border-t border-sky-500/20 text-center">
+      <div className="mt-6 pt-5 border-t border-[#00f0ff]/20 text-center">
         <p className="text-xs text-slate-400 mb-3 font-medium">Or continue immediately without an account:</p>
         <button
           type="button"
           onClick={handleGuestAccess}
-          className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-sky-200 bg-sky-950/40 hover:bg-sky-900/50 border border-sky-400/30 flex items-center justify-center gap-2 transition-all cursor-pointer"
+          className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-[#ffaa44] bg-gradient-to-r from-[#ff8800]/20 to-[#ff5500]/10 hover:bg-[#ff8800]/30 border border-[#ff8800]/60 shadow-[0_0_15px_rgba(255,136,0,0.35)] flex items-center justify-center gap-2 transition-all cursor-pointer"
         >
-          <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+          <Sparkles className="w-3.5 h-3.5 text-[#ff8800]" />
           <span>⚡ Enter as Sovereign Guest</span>
+        </button>
+      </div>
         </button>
       </div>
     </div>

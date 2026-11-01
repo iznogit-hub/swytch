@@ -276,28 +276,28 @@ function SideLink({ link, path }: { link: ShellLink; path: string }) {
       <span
         className={`relative flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-200 ${
           current
-            ? "bg-gradient-to-br from-sky-400 to-blue-600 text-white shadow-[0_0_15px_rgba(56,189,248,0.45)]"
-            : "bg-white/5 group-hover:bg-sky-500/15 group-hover:text-sky-300 text-slate-300"
+            ? "bg-gradient-to-br from-[#00f0ff] to-[#0284c7] text-black shadow-[0_0_18px_rgba(0,240,255,0.7)]"
+            : "bg-white/5 group-hover:bg-[#00f0ff]/15 group-hover:text-[#00f0ff] text-slate-300"
         }`}
       >
         <Icon aria-hidden="true" className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" />
         {isLinker && (
           <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-500"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff8800] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#ffaa00]"></span>
           </span>
         )}
       </span>
-      <span className="st-side-name flex-1 text-sm font-medium tracking-tight group-hover:text-sky-200 transition-colors">
+      <span className="st-side-name flex-1 text-sm font-medium tracking-tight group-hover:text-[#00f0ff] transition-colors">
         {link.label}
       </span>
       {isSagas && (
-        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">
+        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#00f0ff]/15 text-[#00f0ff] border border-[#00f0ff]/40 shadow-[0_0_8px_rgba(0,240,255,0.3)]">
           Cinema
         </span>
       )}
       {isLinker && (
-        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#ff8800]/15 text-[#ffaa44] border border-[#ff8800]/40 shadow-[0_0_8px_rgba(255,136,0,0.3)]">
           Live
         </span>
       )}

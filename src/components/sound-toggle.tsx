@@ -22,7 +22,7 @@ export function SoundToggle() {
       variant="ghost"
       size="icon"
       onClick={handleClick}
-      className="relative overflow-hidden w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/5 text-gray-400 hover:text-white transition-colors"
+      className="relative overflow-hidden w-9 h-9 rounded-full bg-black/60 hover:bg-[#00f0ff]/15 border border-[#00f0ff]/30 text-cyan-400 hover:text-[#00f0ff] hover:shadow-[0_0_12px_rgba(0,240,255,0.4)] transition-all"
       aria-label={isMuted ? "Unmute sounds" : "Mute sounds"}
     >
       {isMuted ? (

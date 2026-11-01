@@ -1,56 +1,60 @@
 .ls {
-  --cb-bone: #f6efe4;
-  --cb-crimson: #9d1c2f;
-  --cb-gold: #8a6424;
-  --cb-paper: #f3ead7;
-  --cb-panel: #fffaf2;
-  --cb-ink: #16130f;
-  --cb-ink-soft: #4a4036;
-  --cb-line: #16130f;
-  --cb-gutter: #100e0c;
-  --cb-shadow: 5px 5px 0 #100e0c;
-  --cb-caption: #fff6df;
-  --cb-balloon: #fffdf8;
-  --cb-pink: #f4b8c8;
-  --cb-yellow: #f3e39a;
-  --cb-dot: rgba(22, 19, 15, 0.08);
-  --cb-ink-wash: #efe4d0;
-  --ink: var(--cb-paper);
+  --cb-bone: #030a1c;
+  --cb-crimson: #00f0ff;
+  --cb-gold: #ff8800;
+  --cb-paper: #000000;
+  --cb-panel: #030917;
+  --cb-ink: #ffffff;
+  --cb-ink-soft: #7dd3fc;
+  --cb-line: rgba(0, 240, 255, 0.35);
+  --cb-gutter: #000000;
+  --cb-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+  --cb-caption: rgba(2, 6, 17, 0.95);
+  --cb-balloon: #040d22;
+  --cb-pink: #ff8800;
+  --cb-yellow: #00f0ff;
+  --cb-dot: rgba(0, 240, 255, 0.08);
+  --cb-ink-wash: rgba(0, 240, 255, 0.08);
+  --ink: var(--cb-ink);
   --panel: var(--cb-panel);
   --line: var(--cb-line);
   --gold: var(--cb-gold);
   --gold-deep: var(--cb-gold);
   --crimson: var(--cb-crimson);
-  --bone: var(--cb-ink);
+  --bone: var(--cb-bone);
   --mute: var(--cb-ink-soft);
   color: var(--cb-ink);
-  color-scheme: light;
+  color-scheme: dark;
   background-color: var(--cb-paper);
-  background-image: radial-gradient(var(--cb-dot) 0.65px, transparent 0.8px);
-  background-size: 5px 5px;
+  background-image:
+    radial-gradient(1200px 600px at 50% 0%, rgba(0, 240, 255, 0.18), transparent 75%),
+    linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 30px 30px, 30px 30px;
 }
 
-html[data-comic-theme="dark"] .ls {
-  --cb-crimson: #e23b4e;
-  --cb-gold: #e7c56a;
-  --cb-paper: #12100e;
-  --cb-panel: #1c1814;
-  --cb-ink: #f3ead7;
-  --cb-ink-soft: #d9cbb3;
-  --cb-line: #f3ead7;
-  --cb-gutter: #050403;
-  --cb-shadow: 5px 5px 0 #000;
-  --cb-caption: #241c16;
-  --cb-balloon: #f6efe2;
-  --cb-pink: #e7a0b4;
-  --cb-yellow: #e6d48a;
-  --cb-dot: rgba(243, 234, 215, 0.06);
-  --cb-ink-wash: #2a241e;
+html[data-comic-theme="dark"] .ls,
+html[data-comic-theme="light"] .ls {
+  --cb-crimson: #00f0ff;
+  --cb-gold: #ff8800;
+  --cb-paper: #000000;
+  --cb-panel: #030917;
+  --cb-ink: #ffffff;
+  --cb-ink-soft: #7dd3fc;
+  --cb-line: rgba(0, 240, 255, 0.35);
+  --cb-gutter: #000000;
+  --cb-shadow: 0 0 25px rgba(0, 240, 255, 0.35);
+  --cb-caption: rgba(2, 6, 17, 0.95);
+  --cb-balloon: #040d22;
+  --cb-pink: #ff8800;
+  --cb-yellow: #00f0ff;
+  --cb-dot: rgba(0, 240, 255, 0.08);
+  --cb-ink-wash: rgba(0, 240, 255, 0.08);
   color-scheme: dark;
 }
 
 .ls h1 {
-  text-shadow: 3px 3px 0 var(--cb-crimson);
+  text-shadow: 0 0 15px rgba(0, 240, 255, 0.8), 0 0 30px rgba(0, 240, 255, 0.4);
 }
 
 .cb-seal {
@@ -936,14 +940,14 @@ body:has(.cb-stage) .ls-main {
   right: 8px;
   z-index: 2;
   padding: 4px 8px;
-  border: 2px solid #090d16;
-  background: var(--dc-yellow, #fde047);
-  color: #090d16;
+  border: 1.5px solid #ffffff;
+  background: var(--cb-gold, #ff8800);
+  color: #000000;
   font-family: var(--font-comic-title), var(--cb-fx), Impact, sans-serif;
   font-size: 0.95rem;
   letter-spacing: 0.06em;
   line-height: 1;
-  box-shadow: 2px 2px 0 #090d16;
+  box-shadow: 0 0 12px rgba(255, 136, 0, 0.6);
 }
 
 .cb-plate-ribbon {
@@ -954,9 +958,10 @@ body:has(.cb-stage) .ls-main {
   z-index: 2;
   margin: 0;
   padding: 8px 10px;
-  background: rgba(9, 13, 22, 0.92);
-  color: #fffaf2;
-  border-top: 3px solid var(--dc-yellow, #fde047);
+  background: rgba(2, 6, 17, 0.95);
+  color: #e2f8ff;
+  border-top: 2px solid var(--cb-crimson, #00f0ff);
+  box-shadow: 0 -2px 10px rgba(0, 240, 255, 0.3);
   font-family: var(--font-comic-title), var(--cb-fx), Impact, sans-serif;
   font-size: 1.05rem;
   letter-spacing: 0.04em;
@@ -1237,7 +1242,7 @@ html[data-comic-theme="dark"] .dc-house-desk p {
   display: block;
   width: 100%;
   height: 48px;
-  accent-color: #dc2626;
+  accent-color: #00f0ff;
 }
 
 .dc-mast {
@@ -1297,7 +1302,7 @@ html[data-comic-theme="dark"] .dc-house-desk p {
   .ls h1 {
     font-size: clamp(1.65rem, 9vw, 2.35rem);
     overflow-wrap: anywhere;
-    text-shadow: 2px 2px 0 var(--dc-yellow, #fde047);
+    text-shadow: 0 0 15px rgba(0, 240, 255, 0.7);
   }
 
   .ls-wrap,

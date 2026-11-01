@@ -6,8 +6,8 @@
       "name": "The Midnight Casefiles Guild",
       "tagline": "Tactical vigilantes, harbor cold cases, and high-altitude covert espionage",
       "genre": "Thriller & Crime",
-      "bannerColor": "from-red-950/80 via-zinc-950 to-black",
-      "accentColor": "#dc2626",
+      "bannerColor": "from-amber-950/40 via-cyan-950/20 to-black",
+      "accentColor": "#ff8800",
       "authorSlugs": ["aj-ghost", "vance-cross", "corinne-cole"],
       "authors": [
         {
@@ -162,7 +162,7 @@
       "avatarUrl": "/stories/gallery/panel_26.jpg",
       "type": "arc_drop",
       "typeLabel": "ARC DROP ALERT",
-      "badgeColor": "#dc2626",
+      "badgeColor": "#ff8800",
       "title": "Digital Ascent (Ryan Kane Book 3) ARCs Ready",
       "detail": "Dropped 50 advance reader review slots for Ryan Kane Book 3. Seeking 3 syndicate thriller allies for newsletter cross-promo during mid-November launch week.",
       "timeAgo": "12m ago",

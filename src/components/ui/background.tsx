@@ -85,21 +85,21 @@ export function Background() {
       ref={containerRef} 
       className="fixed inset-0 z-10 h-full w-full overflow-hidden pointer-events-none"
     >
-      {/* 🧪 DYNAMIC NEURAL GRID */}
+      {/* 🧪 DYNAMIC NEURAL GRID - Tron: Legacy Perspective Cyan Grid */}
       <div
         ref={gridRef}
         className={cn(
           "absolute inset-[-20%] h-[140%] w-[140%] transition-opacity duration-1000",
-          "bg-[linear-gradient(to_right,rgba(6,182,212,0.12)_1px,transparent:1px),linear-gradient(to_bottom,rgba(6,182,212,0.12)_1px,transparent_1px)]",
-          "bg-[size:60px_60px]",
+          "bg-[linear-gradient(to_right,rgba(0,240,255,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,240,255,0.12)_1px,transparent_1px)]",
+          "bg-[size:50px_50px]",
           "mask-[radial-gradient(ellipse_80%_80%_at_50%_50%,#000_20%,transparent_100%)]",
           isFocusMode ? "opacity-10" : "opacity-100"
         )}
       />
 
-      {/* 🧪 AMBIENT GLOWS */}
-      <div className={cn("absolute top-[-5%] left-[-5%] w-[40%] h-[40%] bg-cyan-500/5 blur-[120px] rounded-full mix-blend-hard-light animate-pulse transition-opacity duration-700", isFocusMode && "opacity-20")} />
-      <div className={cn("absolute bottom-[-5%] right-[-5%] w-[40%] h-[40%] bg-pink-500/5 blur-[120px] rounded-full mix-blend-hard-light animate-pulse [animation-delay:1.5s] transition-opacity duration-700", isFocusMode && "opacity-20")} />
+      {/* 🧪 AMBIENT GLOWS: Tron Cyan & Tron Amber Dual Energy Horizon */}
+      <div className={cn("absolute top-[-5%] left-[-5%] w-[45%] h-[45%] bg-[#00f0ff]/8 blur-[140px] rounded-full mix-blend-screen animate-pulse transition-opacity duration-700", isFocusMode && "opacity-20")} />
+      <div className={cn("absolute bottom-[-5%] right-[-5%] w-[45%] h-[45%] bg-[#ff8800]/8 blur-[140px] rounded-full mix-blend-screen animate-pulse [animation-delay:1.5s] transition-opacity duration-700", isFocusMode && "opacity-20")} />
 
       {/* 🧪 DIGITAL GRAIN */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay brightness-125">
@@ -114,15 +114,15 @@ export function Background() {
           
           {/* 1. AUDIO VISUALIZER */}
           <div className={cn(
-              "flex items-center gap-1 h-8 px-3 bg-black/60 backdrop-blur-md border border-cyan-500/30 rounded-sm transition-all duration-500",
+              "flex items-center gap-1 h-8 px-3 bg-black/80 backdrop-blur-md border border-[#00f0ff]/40 rounded-sm shadow-[0_0_15px_rgba(0,240,255,0.2)] transition-all duration-500",
               isMuted ? "opacity-0 translate-y-4" : "opacity-100 translate-y-0"
           )}>
-              <span className="text-[9px] font-mono text-cyan-500 animate-pulse">LIVE_FEED</span>
+              <span className="text-[9px] font-mono text-[#00f0ff] animate-pulse">GRID_FEED</span>
               <div className="flex items-end gap-0.5 h-3 ml-2">
                   {[0, 1, 2, 3, 4].map((i) => (
                       <div 
                         key={i} 
-                        className="w-0.5 bg-cyan-500 animate-[bounce_1s_infinite]" 
+                        className="w-0.5 bg-[#00f0ff] animate-[bounce_1s_infinite] shadow-[0_0_6px_#00f0ff]" 
                         style={{ 
                           height: `${barHeights[i]}%`, // ⚡ FIX: Uses state instead of Math.random() directly
                           animationDelay: `${i * 0.1}s` 
@@ -133,7 +133,7 @@ export function Background() {
           </div>
 
           {/* 2. MAIN CONTROLLER */}
-          <div className="flex items-center gap-2 p-1.5 bg-black/80 backdrop-blur-xl border border-white/10 rounded-full shadow-[0_0_30px_rgba(0,0,0,0.5)] transition-all hover:border-cyan-500/50">
+          <div className="flex items-center gap-2 p-1.5 bg-black/90 backdrop-blur-xl border border-[#00f0ff]/30 rounded-full shadow-[0_0_25px_rgba(0,0,0,0.8)] transition-all hover:border-[#00f0ff] hover:shadow-[0_0_20px_rgba(0,240,255,0.3)]">
               
               {/* UNMUTE BUTTON */}
               <button 
@@ -141,8 +141,8 @@ export function Background() {
                   className={cn(
                       "w-10 h-10 rounded-full flex items-center justify-center transition-all border",
                       isMuted 
-                        ? "bg-white/5 border-white/10 text-gray-400 hover:bg-white/10 hover:text-white" 
-                        : "bg-cyan-500/10 border-cyan-500/50 text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.3)]"
+                        ? "bg-white/5 border-white/10 text-gray-400 hover:bg-[#00f0ff]/15 hover:text-[#00f0ff] hover:border-[#00f0ff]/40" 
+                        : "bg-[#00f0ff]/20 border-[#00f0ff] text-[#00f0ff] shadow-[0_0_15px_rgba(0,240,255,0.5)]"
                   )}
               >
                   {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
@@ -151,7 +151,7 @@ export function Background() {
               {/* PROGRESS BAR */}
               <div className="w-16 h-1 bg-white/10 rounded-full overflow-hidden mx-1">
                   <div 
-                    className="h-full bg-cyan-500 transition-all duration-300 ease-linear" 
+                    className="h-full bg-[#00f0ff] shadow-[0_0_8px_#00f0ff] transition-all duration-300 ease-linear" 
                     style={{ width: `${progress}%` }} 
                   />
               </div>
@@ -161,7 +161,7 @@ export function Background() {
                   onClick={toggleFocus}
                   className={cn(
                       "w-8 h-8 rounded-full flex items-center justify-center transition-all hover:bg-white/10",
-                      isFocusMode ? "text-yellow-400" : "text-gray-500"
+                      isFocusMode ? "text-[#ff8800] drop-shadow-[0_0_8px_rgba(255,136,0,0.8)]" : "text-cyan-300/60 hover:text-[#00f0ff]"
                   )}
                   title={isFocusMode ? "Exit Focus" : "Enter Focus"}
               >

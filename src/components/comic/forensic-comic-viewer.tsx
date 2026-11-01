@@ -27,11 +27,11 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
           </Link>
           <div className="flex items-center gap-3">
             <ComicThemeToggle />
-            <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">
+            <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-[#00f0ff]/15 text-[#00f0ff] border border-[#00f0ff]/40 shadow-[0_0_10px_rgba(0,240,255,0.3)]">
               *EPISODE_{saga.issueNumber}_CINEMA*
             </span>
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-sky-500/30">
-              <div className="relative w-7 h-7 rounded-full overflow-hidden border border-sky-400">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/80 border border-[#00f0ff]/30">
+              <div className="relative w-7 h-7 rounded-full overflow-hidden border border-[#00f0ff]">
                 <Image
                   src="/stories/izno.jpg"
                   alt="President Izno"
@@ -42,7 +42,7 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
                 />
               </div>
               <div className="flex flex-col text-left">
-                <span className="text-[10px] font-bold text-sky-300">ISSUE #{saga.issueNumber}</span>
+                <span className="text-[10px] font-bold text-[#00f0ff]">ISSUE #{saga.issueNumber}</span>
                 <span className="text-[9px] text-slate-400 font-medium">SOVEREIGN</span>
               </div>
             </div>
@@ -50,48 +50,48 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
         </div>
 
         {/* Issue Cover Banner */}
-        <div className="relative p-6 md:p-8 rounded-2xl bg-gradient-to-br from-[#0c2340] via-[#0f2e54] to-[#164375] border border-sky-400/30 shadow-[0_12px_40px_rgba(2,132,199,0.3)] mb-8">
+        <div className="relative p-6 md:p-8 rounded-2xl bg-gradient-to-br from-[#010612] via-[#030d22] to-[#01040a] border border-[#00f0ff]/40 shadow-[0_0_40px_rgba(0,240,255,0.25)] mb-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/30">
+                <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#00f0ff]/15 text-[#00f0ff] border border-[#00f0ff]/30">
                   {saga.heroKicker}
                 </span>
-                <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#ff8800]/15 text-[#ffaa44] border border-[#ff8800]/30">
                   Desk: {houseVoice(saga.primaryAgent)}
                 </span>
               </div>
 
-              <h1 className="text-3xl md:text-5xl font-black text-white tracking-tight mb-2">
+              <h1 className="text-3xl md:text-5xl font-black text-white tracking-tight mb-2 text-glow-cyan">
                 {saga.romanNumeral}: {saga.title}
               </h1>
-              <p className="text-lg md:text-xl font-bold text-sky-300 italic mb-4">
+              <p className="text-lg md:text-xl font-bold text-[#7dd3fc] italic mb-4">
                 {saga.subtitle}
               </p>
             </div>
 
-            <div className="flex flex-col items-center justify-center p-3 rounded-xl bg-slate-900/70 border border-sky-400/40 text-center">
-              <span className="text-[10px] font-bold text-sky-400">APPROVED DESK</span>
-              <span className="text-xs text-sky-200">★ ★ ★</span>
-              <span className="text-[10px] font-bold text-slate-300">IZNO & HUSH</span>
+            <div className="flex flex-col items-center justify-center p-3 rounded-xl bg-black/70 border border-[#00f0ff]/40 text-center">
+              <span className="text-[10px] font-bold text-[#00f0ff]">APPROVED DESK</span>
+              <span className="text-xs text-[#00f0ff]">★ ★ ★</span>
+              <span className="text-[10px] font-bold text-slate-300">IZNO &amp; HUSH</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 pt-6 border-t border-sky-500/20">
-            <div className="p-4 rounded-xl bg-rose-950/40 border border-rose-500/30">
-              <strong className="text-xs font-black uppercase text-rose-300 tracking-wider">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 pt-6 border-t border-[#00f0ff]/20">
+            <div className="p-4 rounded-xl bg-[#ff8800]/15 border border-[#ff8800]/50 shadow-[0_0_15px_rgba(255,136,0,0.2)]">
+              <strong className="text-xs font-black uppercase text-[#ffaa44] tracking-wider">
                 ⚠️ The Author Crisis:
               </strong>
-              <p className="text-sm font-semibold text-rose-100 mt-2 leading-relaxed">
+              <p className="text-sm font-semibold text-orange-100 mt-2 leading-relaxed">
                 {saga.crisisSummary}
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-sky-950/40 border border-sky-500/30">
-              <strong className="text-xs font-black uppercase text-sky-300 tracking-wider">
+            <div className="p-4 rounded-xl bg-[#00f0ff]/15 border border-[#00f0ff]/50 shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+              <strong className="text-xs font-black uppercase text-[#00f0ff] tracking-wider">
                 ★ The Sovereign Solution:
               </strong>
-              <p className="text-sm font-semibold text-sky-100 mt-2 leading-relaxed">
+              <p className="text-sm font-semibold text-cyan-100 mt-2 leading-relaxed">
                 {houseVoice(saga.swarmSolutionSummary)}
               </p>
             </div>
@@ -103,7 +103,7 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
           <h2 className="text-2xl font-black text-white tracking-tight">
             The 8-Panel Story Sequence:
           </h2>
-          <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">
+          <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#00f0ff]/15 text-[#00f0ff] border border-[#00f0ff]/40">
             *8_PANELS*
           </span>
         </div>
@@ -112,11 +112,11 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
           {saga.panels.map((p, idx) => (
             <Frame
               key={p.panelNumber}
-              className="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-6 p-6 rounded-2xl bg-gradient-to-br from-[#0a1f3d]/90 to-[#0e2a52]/80 border border-sky-500/30 shadow-[0_10px_30px_rgba(2,132,199,0.2)]"
+              className="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-6 p-6 rounded-2xl bg-gradient-to-br from-[#020712] to-[#040e22] border border-[#00f0ff]/30 shadow-[0_0_25px_rgba(0,240,255,0.15)]"
             >
               {/* Comic Artwork */}
               <div>
-                <div className="relative aspect-square w-full rounded-xl overflow-hidden border border-sky-400/40 shadow-lg">
+                <div className="relative aspect-square w-full rounded-xl overflow-hidden border border-[#00f0ff]/40 shadow-lg">
                   <Image
                     src={`/stories/gallery/${p.filename}`}
                     alt={p.title}
