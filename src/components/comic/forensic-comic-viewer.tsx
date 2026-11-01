@@ -234,7 +234,3 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
     </div>
   );
 }
-      </div>
-    </div>
-  );
-}

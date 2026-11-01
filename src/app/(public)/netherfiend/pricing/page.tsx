@@ -1,1 +1,5 @@
-export { metadata, default } from "../../tiers/page";
+import { redirect } from "next/navigation";
+
+export default function NetherfiendPricingPage() {
+  redirect("/modules");
+}
