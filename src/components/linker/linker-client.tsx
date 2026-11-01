@@ -123,9 +123,8 @@ export function LinkerClient({
       {/* 1. HERO SECTION */}
       <header className="cb-mast mb-8">
         <div className="flex items-center gap-2 mb-2 flex-wrap">
-          <p className="cb-kicker">Linker · Author syndicates</p>
-          <span className="text-[10px] font-mono font-bold px-2 py-0.5 bg-[var(--cb-crimson)] text-[var(--cb-bone)] rounded">
-            BEYOND BASIC BOOKCLICKER SWAPS
+          <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 bg-[var(--cb-crimson)] text-black rounded uppercase tracking-wider">
+            AUTHOR SYNDICATES & ALLIANCES
           </span>
           <SampleBadge />
         </div>
@@ -133,8 +132,8 @@ export function LinkerClient({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-4">
           <div>
             <h1
-              className="cb-issue-title text-4xl sm:text-5xl font-black mb-2"
-              style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
+              className="cb-issue-title text-5xl sm:text-6xl md:text-7xl font-black mb-2 tracking-tight"
+              style={{ fontFamily: "var(--font-display, var(--st-font))" }}
             >
               Linker
             </h1>

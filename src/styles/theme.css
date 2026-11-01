@@ -1,9 +1,15 @@
-/* Loyalties Space — Official Tron: Legacy Aesthetic Design System
-   Pure Cyber Void Black (#000000) with Electric Neon Cyan (#00f0ff) and Blazing Neon Amber (#ff8800).
+/* Loyalties Space — Official Tron: Legacy & Cyber-Editorial Design System
+   Dark: Pure Cyber Void Black (#000000) with Electric Neon Cyan (#00f0ff) and Blazing Neon Amber (#ff8800).
+   Light: Clean Platinum Slate (#f8fafc) with Obsidian Ink (#020617), Deep Electric Cobalt (#0284c7) and Burning Amber (#ea580c).
    Digital Grid Horizon, Obsidian Glassmorphism, and Laser-Edged Light Piping. */
 
 :root {
-  /* Tron Grid Void Base */
+  /* Sophisticated Typography Stack */
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Chakra Petch", sans-serif;
+  --font-body: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Tron Grid Void Base (Default Dark) */
   --color-bg-primary: #000000;
   --color-bg-secondary: #020612;
   --color-bg-card: rgba(3, 9, 22, 0.88);
@@ -43,8 +49,39 @@
   --color-blue-frost: #e0fcff;
 }
 
+/* Polished Light Theme */
+html[data-theme="light"],
+html.light,
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg-primary: #f8fafc;
+  --color-bg-secondary: #f1f5f9;
+  --color-bg-card: rgba(255, 255, 255, 0.94);
+  --color-bg-glass: rgba(255, 255, 255, 0.85);
+
+  --color-text-primary: #020617;
+  --color-text-secondary: #0369a1;
+  --color-text-muted: #475569;
+  --color-text-amber: #c2410c;
+
+  --color-primary: #0284c7;
+  --color-primary-dark: #0369a1;
+  --color-primary-glow: rgba(2, 132, 199, 0.3);
+  --color-accent: #0284c7;
+  --color-accent-light: #e0f2fe;
+
+  --color-amber: #ea580c;
+  --color-amber-dark: #c2410c;
+  --color-amber-light: #fdba74;
+  --color-amber-glow: rgba(234, 88, 12, 0.35);
+
+  --color-border-cyan: rgba(2, 132, 199, 0.28);
+  --color-border-amber: rgba(234, 88, 12, 0.35);
+  --color-border-glass: rgba(2, 132, 199, 0.15);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --color-bg-primary: #000000;
     --color-bg-secondary: #020612;
     --color-bg-card: rgba(3, 9, 22, 0.92);

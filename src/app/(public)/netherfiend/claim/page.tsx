@@ -67,7 +67,7 @@ export default async function ClaimPage({ searchParams }: { searchParams: Promis
           <Link className="ls-btn ls-btn-ghost" href="/read/netherfiend">
             Open the reading room
           </Link>
-          <Link className="ls-btn ls-btn-ghost" href="/netherfiend/welcome">
+          <Link className="ls-btn ls-btn-ghost" href="/services">
             What the packages include
           </Link>
         </div>

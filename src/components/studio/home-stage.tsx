@@ -50,9 +50,10 @@ export async function HomeStage() {
   return (
     <div className="st-page">
       <header className="st-page-head">
-        <p className="st-kicker">Home</p>
-        <h1>Your books, in one place.</h1>
-        <p className="st-lede">{HOUSE_LINE}.</p>
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.05]">
+          Your books, in one place.
+        </h1>
+        <p className="st-lede text-base sm:text-lg">{HOUSE_LINE}.</p>
 
         {/* Dual-System Cinema Comic Feature Callout - Tron: Legacy Cyber Deck */}
         <div className="mt-6 p-6 rounded-2xl bg-gradient-to-r from-black via-[#020714] to-[#041226] border border-[#00f0ff]/40 shadow-[0_0_35px_rgba(0,240,255,0.25)] flex flex-wrap items-center justify-between gap-4">
@@ -92,8 +93,7 @@ export async function HomeStage() {
       <section id="premiere" className="st-premiere" aria-label="Premiere">
         <div className="st-rail-head">
           <div>
-            <p className="st-kicker">Premiere</p>
-            <h2>A new premiere every night.</h2>
+            <h2 className="text-2xl sm:text-3xl font-black tracking-tight">A new premiere every night.</h2>
           </div>
         </div>
         <p className="st-lede">The week is named. Tonight’s title is not published on this page yet.</p>

@@ -58,7 +58,6 @@ export const LINK_ICONS: Record<string, LucideIcon> = {
   "/netherfiend": BookOpen,
   "/seats": Ticket,
   "/letters": Mail,
-  "/gallery": Images,
   "/directory": Users,
   "/festivals": CalendarDays,
   "/linker": Link2,
@@ -67,7 +66,6 @@ export const LINK_ICONS: Record<string, LucideIcon> = {
   "/services": Wrench,
   "/modules": Boxes,
   "/netherfiend/how-it-works": ListChecks,
-  "/netherfiend/welcome": HandHeart,
   "/netherfiend/faq": CircleHelp,
   "/netherfiend/authors/apply": FilePen,
 };

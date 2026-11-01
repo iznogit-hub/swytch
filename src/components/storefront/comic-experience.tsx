@@ -406,33 +406,16 @@ export function ComicExperience() {
             </div>
 
             <div>
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span
-                  style={{
-                    backgroundColor: "rgba(0, 240, 255, 0.15)",
-                    color: "#00f0ff",
-                    fontFamily: "var(--font-comic-title)",
-                    fontSize: "0.95rem",
-                    padding: "2px 8px",
-                    borderRadius: 4,
-                    border: "1px solid #00f0ff",
-                    letterSpacing: "0.05em",
-                    boxShadow: "0 0 10px rgba(0, 240, 255, 0.3)",
-                  }}
-                >
-                  ALL-STAR AUTHOR LEGION
-                </span>
-                <span style={{ fontSize: "0.85rem", fontWeight: 800, color: "#7dd3fc" }}>
-                  PANEL {currentIndex + 1} OF 56
-                </span>
-              </div>
               <h1
                 style={{
-                  fontSize: "1.85rem",
-                  marginTop: 4,
-                  marginBottom: 0,
+                  fontFamily: "var(--font-display, var(--st-font))",
+                  fontSize: "clamp(2.3rem, 5vw, 3.5rem)",
+                  fontWeight: 900,
+                  letterSpacing: "-0.035em",
+                  lineHeight: 1.05,
+                  margin: 0,
                   color: "#ffffff",
-                  textShadow: "0 0 15px rgba(0, 240, 255, 0.8), 0 0 30px rgba(0, 240, 255, 0.4)",
+                  textShadow: "0 0 20px rgba(0, 240, 255, 0.8), 0 0 40px rgba(0, 240, 255, 0.4)",
                 }}
               >
                 {houseVoice(current.sagaNumber)}: {houseVoice(current.sagaTitle)}
@@ -581,21 +564,19 @@ export function ComicExperience() {
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <span
               style={{
-                fontFamily: "var(--font-comic-title)",
-                fontSize: "0.95rem",
-                padding: "3px 8px",
-                borderRadius: 4,
+                fontFamily: "var(--font-mono, monospace)",
+                fontSize: "0.82rem",
+                fontWeight: 900,
+                padding: "3px 10px",
+                borderRadius: 999,
                 backgroundColor: "rgba(0, 240, 255, 0.15)",
                 border: "1px solid #00f0ff",
                 color: "#00f0ff",
                 boxShadow: "0 0 10px rgba(0, 240, 255, 0.4)",
-                letterSpacing: "0.04em",
+                letterSpacing: "0.05em",
               }}
             >
-              ★ HUBS MENU
-            </span>
-            <span style={{ fontSize: "0.85rem", fontWeight: 800, color: "#7dd3fc" }}>
-              Author &amp; Reader Ecosystem:
+              ECOSYSTEM
             </span>
           </div>
 
@@ -705,19 +686,33 @@ export function ComicExperience() {
                 marginBottom: 16,
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span className="ls-kicker" style={{ margin: 0, color: "#00f0ff", textShadow: "0 0 10px rgba(0, 240, 255, 0.5)" }}>
-                  {houseVoice(current.sagaTag)}
-                </span>
-                <span
+              <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+                <h2
                   style={{
-                    fontFamily: "var(--font-comic-body)",
-                    fontWeight: 800,
-                    fontSize: "0.95rem",
-                    color: "#7dd3fc",
+                    fontFamily: "var(--font-display, var(--st-font))",
+                    fontSize: "clamp(1.5rem, 3.5vw, 2.3rem)",
+                    fontWeight: 900,
+                    letterSpacing: "-0.03em",
+                    margin: 0,
+                    color: "#ffffff",
+                    textShadow: "0 0 15px rgba(0, 240, 255, 0.6)",
                   }}
                 >
-                  Panel {current.panelIndex + 1}/8 · {houseVoice(current.title)}
+                  {houseVoice(current.title)}
+                </h2>
+                <span
+                  style={{
+                    fontFamily: "var(--font-mono, monospace)",
+                    fontWeight: 800,
+                    fontSize: "0.82rem",
+                    padding: "3px 10px",
+                    borderRadius: 999,
+                    backgroundColor: "rgba(0, 240, 255, 0.15)",
+                    border: "1px solid #00f0ff",
+                    color: "#00f0ff",
+                  }}
+                >
+                  PANEL {currentIndex + 1}/56
                 </span>
               </div>
 
@@ -734,12 +729,6 @@ export function ComicExperience() {
 
             {/* Giant Comic Panel Layout (Grid: Artwork Left, Comic Speech/Narrative Right) */}
             <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1.1fr 0.9fr",
-                gap: 28,
-                alignItems: "center",
-              }}
               className="dc-cinema-grid"
             >
               {/* Artwork Box with Comic Panel Border */}
@@ -1377,13 +1366,21 @@ export function ComicExperience() {
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
               <div>
-                <span className="ls-kicker" style={{ backgroundColor: "rgba(0, 240, 255, 0.15)", borderColor: "#00f0ff", color: "#00f0ff", boxShadow: "0 0 10px rgba(0, 240, 255, 0.4)" }}>
-                  THE SOVEREIGN DESK
-                </span>
-                <h2 style={{ fontSize: "2.2rem", marginTop: 4, marginBottom: 0, color: "#ffffff", textShadow: "0 0 15px rgba(0, 240, 255, 0.8)" }}>
+                <h2
+                  style={{
+                    fontFamily: "var(--font-display, var(--st-font))",
+                    fontSize: "clamp(2rem, 4.5vw, 3rem)",
+                    fontWeight: 900,
+                    letterSpacing: "-0.035em",
+                    lineHeight: 1.05,
+                    margin: 0,
+                    color: "#ffffff",
+                    textShadow: "0 0 20px rgba(0, 240, 255, 0.8)",
+                  }}
+                >
                   Six offices for the founding three
                 </h2>
-                <p style={{ fontWeight: 700, color: "#7dd3fc" }}>
+                <p style={{ fontWeight: 600, color: "#7dd3fc", marginTop: 6, fontSize: "1.05rem" }}>
                   Real-time telemetry and countermeasure protocols for book authors.
                 </p>
               </div>
@@ -1624,11 +1621,10 @@ export function ComicExperience() {
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
               <div>
-                <span className="ls-kicker" style={{ color: "#00f0ff", textShadow: "0 0 8px #00f0ff" }}>SOVEREIGN IDENTITY REGISTRATION</span>
-                <h3 style={{ fontSize: "1.8rem", marginTop: 4, marginBottom: 6, color: "#ffffff", textShadow: "0 0 12px rgba(0, 240, 255, 0.7)" }}>
+                <h2 style={{ fontFamily: "var(--font-display, var(--st-font))", fontSize: "clamp(2rem, 4.5vw, 2.8rem)", fontWeight: 900, letterSpacing: "-0.03em", marginTop: 0, marginBottom: 6, color: "#ffffff", textShadow: "0 0 15px rgba(0, 240, 255, 0.7)" }}>
                   Join the Author Sovereign Dossier
-                </h3>
-                <p style={{ fontWeight: 700, color: "#7dd3fc", maxWidth: "65ch" }}>
+                </h2>
+                <p style={{ fontWeight: 600, color: "#7dd3fc", maxWidth: "65ch", fontSize: "1.05rem" }}>
                   The first three founding authors leave a name. The house writes back about the letters, the file, and the launch desk.
                 </p>
               </div>
@@ -1772,7 +1768,7 @@ export function ComicExperience() {
                 ★ SPECIAL DISPATCH FOR BOOK AUTHORS ★
               </div>
 
-              <h2 style={{ fontSize: "2.8rem", margin: 0, color: "#ffffff", textShadow: "0 0 20px rgba(0, 240, 255, 0.85)" }}>
+              <h2 style={{ fontFamily: "var(--font-display, var(--st-font))", fontSize: "clamp(2.4rem, 5.5vw, 3.8rem)", fontWeight: 900, letterSpacing: "-0.035em", lineHeight: 1.05, margin: 0, color: "#ffffff", textShadow: "0 0 20px rgba(0, 240, 255, 0.85)" }}>
                 STOP PAYING 85% TAXES TO TRADITIONAL GATEKEEPERS!
               </h2>
               <p

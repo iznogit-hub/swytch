@@ -130,10 +130,14 @@ export function FestivalExperience() {
               </div>
               <h1
                 style={{
-                  fontSize: "clamp(1.8rem, 4.5vw, 2.7rem)",
+                  fontFamily: "var(--font-display, var(--st-font))",
+                  fontSize: "clamp(2.4rem, 6vw, 3.8rem)",
+                  fontWeight: 900,
+                  letterSpacing: "-0.035em",
+                  lineHeight: 1.05,
                   marginTop: 6,
                   marginBottom: 0,
-                  textShadow: "2px 2px 0px var(--dc-yellow)",
+                  textShadow: "0 0 20px rgba(0, 240, 255, 0.7)",
                 }}
               >
                 The Daily Premiere & Weekly Festival

@@ -59,7 +59,6 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
     { href: "/services", label: "Services", group: "desk" },
     { href: "/modules", label: "Modules", group: "desk" },
     { href: "/netherfiend/how-it-works", label: "How it works", group: "desk" },
-    { href: "/netherfiend/welcome", label: "Welcome", group: "desk" },
     { href: "/netherfiend/faq", label: "Questions", group: "desk" },
     { href: "/netherfiend/authors/apply", label: "Apply", group: "desk" },
   ];

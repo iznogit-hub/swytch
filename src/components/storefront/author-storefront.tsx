@@ -364,7 +364,7 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
               </span>
             </div>
 
-            <h1 style={{ fontSize: "clamp(2rem, 5vw, 3rem)", margin: "2px 0 6px 0" }}>
+            <h1 style={{ fontFamily: "var(--font-display, var(--st-font))", fontSize: "clamp(2.6rem, 6.5vw, 4.2rem)", fontWeight: 900, letterSpacing: "-0.035em", lineHeight: 1.05, margin: "4px 0 8px 0" }}>
               {author.penName}
             </h1>
             <p style={{ fontSize: "1.08rem", fontWeight: 700, color: "var(--ink-secondary)", margin: 0, maxWidth: "60ch" }}>

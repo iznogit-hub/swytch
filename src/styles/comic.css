@@ -34,7 +34,7 @@
 }
 
 html[data-comic-theme="dark"] .ls,
-html[data-comic-theme="light"] .ls {
+html:not([data-comic-theme="light"]):not([data-theme="light"]) .ls {
   --cb-crimson: #00f0ff;
   --cb-gold: #ff8800;
   --cb-paper: #000000;
@@ -51,6 +51,26 @@ html[data-comic-theme="light"] .ls {
   --cb-dot: rgba(0, 240, 255, 0.08);
   --cb-ink-wash: rgba(0, 240, 255, 0.08);
   color-scheme: dark;
+}
+
+html[data-comic-theme="light"] .ls,
+html[data-theme="light"] .ls {
+  --cb-crimson: #0284c7;
+  --cb-gold: #ea580c;
+  --cb-paper: #f8fafc;
+  --cb-panel: #ffffff;
+  --cb-ink: #020617;
+  --cb-ink-soft: #334155;
+  --cb-line: rgba(2, 132, 199, 0.25);
+  --cb-gutter: #f1f5f9;
+  --cb-shadow: 0 10px 30px rgba(2, 132, 199, 0.1);
+  --cb-caption: #f1f5f9;
+  --cb-balloon: #ffffff;
+  --cb-pink: #ea580c;
+  --cb-yellow: #0284c7;
+  --cb-dot: rgba(2, 132, 199, 0.04);
+  --cb-ink-wash: rgba(2, 132, 199, 0.05);
+  color-scheme: light;
 }
 
 .ls h1 {
@@ -126,27 +146,22 @@ html[data-comic-theme="dark"] .cb-theme-dark {
 .cb-mast h1,
 .cb-cover-title,
 .cb-issue-title {
-  font-family: var(--nz-display), Palatino, serif;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  line-height: 0.95;
+  font-family: var(--font-display, var(--st-font));
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
 }
 
 .ls .cb-issue-title,
 .ls .cb-cover-title {
   display: block;
-  margin: 0;
-  font-size: clamp(2.2rem, 8vw, 4.4rem);
-  text-shadow: 3px 3px 0 var(--cb-crimson);
+  margin: 0 0 12px;
+  font-size: clamp(2.8rem, 8.5vw, 5.2rem);
+  text-shadow: 0 0 20px var(--color-primary-glow, rgba(0, 240, 255, 0.5));
 }
 
 .cb-kicker {
-  margin: 0 0 8px;
-  color: var(--cb-crimson);
-  font-family: var(--nz-display), Palatino, serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  display: none; /* Sub-headings removed in favor of commanding, prominent headings */
 }
 
 .cb-lede,
@@ -1298,9 +1313,18 @@ html[data-comic-theme="dark"] .dc-house-desk p {
   }
 }
 
+.dc-cinema-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
 @media (max-width: 720px) {
   .ls h1 {
-    font-size: clamp(1.65rem, 9vw, 2.35rem);
+    font-size: clamp(2.2rem, 8vw, 3.2rem);
+    letter-spacing: -0.04em;
+    line-height: 1.05;
     overflow-wrap: anywhere;
     text-shadow: 0 0 15px rgba(0, 240, 255, 0.7);
   }
@@ -1308,7 +1332,17 @@ html[data-comic-theme="dark"] .dc-house-desk p {
   .ls-wrap,
   .cb-issue,
   .cb-walk {
-    width: min(1100px, calc(100% - 16px));
+    width: min(1100px, calc(100% - 12px));
+  }
+
+  .dc-sheet {
+    padding: 16px 12px !important;
+    border-radius: 16px !important;
+  }
+
+  .dc-cinema-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
   }
 
   .dc-comic-page {
