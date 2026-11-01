@@ -32,10 +32,9 @@ async function loadRazorpay(): Promise<void> {
 
 export function CheckoutForm({ email }: { email: string }) {
   const cart = useCart();
-  const [region, setRegion] = useState<"IN" | "INTL">("INTL");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
-  const quote = quoteCart(cart.items, region === "IN" ? "INR" : "USD");
+  const quote = quoteCart(cart.items, "USD");
 
   async function pay(event: FormEvent) {
     event.preventDefault();
@@ -49,7 +48,7 @@ export function CheckoutForm({ email }: { email: string }) {
       const response = await fetch("/api/shop/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ region, items: cart.items }),
+        body: JSON.stringify({ items: cart.items }),
       });
       const payload = (await response.json().catch(() => ({}))) as {
         error?: string;
@@ -57,9 +56,9 @@ export function CheckoutForm({ email }: { email: string }) {
         orderId?: string;
         razorpayOrderId?: string;
         amount?: number;
-        currency?: "INR" | "USD";
+        currency?: string;
       };
-      if (!response.ok || !payload.keyId || !payload.razorpayOrderId || !payload.orderId || !payload.amount || !payload.currency) {
+      if (!response.ok || !payload.keyId || !payload.razorpayOrderId || !payload.orderId || !payload.amount || payload.currency !== "USD") {
         setError(payload.error || "The desk could not open payment.");
         setPending(false);
         return;
@@ -69,12 +68,18 @@ export function CheckoutForm({ email }: { email: string }) {
       const checkout = new window.Razorpay({
         key: payload.keyId,
         amount: payload.amount,
-        currency: payload.currency,
+        currency: "USD",
         name: "loyalties.space",
-        description: "Netherfiend",
+        description: "loyalties.space",
         order_id: payload.razorpayOrderId,
         prefill: { email },
         theme: { color: "#22d3ee" },
+        modal: {
+          ondismiss: () => {
+            setError("Payment was not completed. Nothing was marked paid.");
+            setPending(false);
+          },
+        },
         handler: async (result: { razorpay_order_id?: string; razorpay_payment_id?: string; razorpay_signature?: string }) => {
           const confirmed = await fetch("/api/shop/razorpay/confirm", {
             method: "POST",
@@ -87,7 +92,9 @@ export function CheckoutForm({ email }: { email: string }) {
             }),
           });
           if (!confirmed.ok) {
-            window.location.assign(`/checkout/return?order_id=${encodeURIComponent(payload.orderId || "")}`);
+            const body = (await confirmed.json().catch(() => ({}))) as { error?: string };
+            setError(body.error || "Payment was not confirmed. Nothing was marked paid.");
+            setPending(false);
             return;
           }
           window.location.assign(`/checkout/return?order_id=${encodeURIComponent(payload.orderId || "")}`);
@@ -109,32 +116,21 @@ export function CheckoutForm({ email }: { email: string }) {
       <header>
         <p className="ls-kicker">Checkout</p>
         <h1>Settle the account.</h1>
-        <p className="ls-lede">Signed in as {email}. Razorpay takes the amount from the shelf, in dollars or rupees.</p>
+        <p className="ls-lede">Signed in as {email}. Razorpay charges the shelf amount in US dollars.</p>
       </header>
       {!cart.ready ? <p>Opening the cart.</p> : null}
       {cart.ready && cart.items.length === 0 ? (
         <Frame>
           <p>The cart is empty.</p>
-          <Link className="ls-btn" href="/catalog">
-            Browse the shelf
+          <Link className="ls-btn" href="/seats">
+            See the seats
           </Link>
         </Frame>
       ) : null}
       {cart.ready && cart.items.length > 0 ? (
         <Frame>
           <form className="ls-form" onSubmit={pay}>
-            <fieldset className="ls-choice">
-              <legend>Currency</legend>
-              <label>
-                <input type="radio" name="region" value="INTL" checked={region === "INTL"} onChange={() => setRegion("INTL")} />
-                US dollars
-              </label>
-              <label>
-                <input type="radio" name="region" value="IN" checked={region === "IN"} onChange={() => setRegion("IN")} />
-                Indian rupees
-              </label>
-            </fieldset>
-            {quote.ok ? <p>Due {formatMinor(quote.amountMinor, quote.currency)}.</p> : <p>{quote.error}</p>}
+            {quote.ok ? <p>Due {formatMinor(quote.amountMinor, "USD")}.</p> : <p>{quote.error}</p>}
             {error ? (
               <p className="ls-alert" role="alert">
                 {error}

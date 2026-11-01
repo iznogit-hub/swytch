@@ -349,7 +349,7 @@ export function ComicExperience() {
           </div>
 
           <Link
-            href="/premiere"
+            href="/#premiere"
             className="ls-btn ls-btn-yellow"
             style={{ padding: "6px 16px", fontSize: "0.95rem" }}
           >
@@ -655,14 +655,14 @@ export function ComicExperience() {
               </Link>
             )}
             <Link
-              href="/premiere"
+              href="/#premiere"
               className="ls-btn ls-btn-ghost"
               style={{ padding: "6px 12px", fontSize: "0.9rem" }}
             >
               📺 Daily Premiere
             </Link>
             <Link
-              href="/catalog"
+              href="/library"
               className="ls-btn ls-btn-ghost"
               style={{ padding: "6px 12px", fontSize: "0.9rem" }}
             >
@@ -2026,7 +2026,7 @@ export function ComicExperience() {
                       {TIERS[0].name} Launch
                     </h3>
                     <p style={{ fontSize: "1rem", fontWeight: 800, color: "#1d4ed8" }}>
-                      {formatMinor(TIERS[0].priceUsd * 100, "USD")} · {formatMinor(TIERS[0].priceInr * 100, "INR")}
+                      {formatMinor(TIERS[0].priceUsd * 100, "USD")}
                     </p>
                     <p style={{ fontSize: "0.98rem", fontWeight: 700, marginBlock: 14, color: "#334155" }}>
                       Full BookFunnel delivery magnet, MailerLite funnel automation, custom author website, and custom domain setup.
@@ -2070,7 +2070,7 @@ export function ComicExperience() {
                       {TIERS[1].name} Season
                     </h3>
                     <p style={{ fontSize: "1rem", fontWeight: 800, color: "#dc2626" }}>
-                      {formatMinor(TIERS[1].priceUsd * 100, "USD")} · {formatMinor(TIERS[1].priceInr * 100, "INR")}
+                      {formatMinor(TIERS[1].priceUsd * 100, "USD")}
                     </p>
                     <p style={{ fontSize: "0.98rem", fontWeight: 700, marginBlock: 14, color: "#334155" }}>
                       A ninety-day launch for a founding author: letters, advance readers, the retail week, and the royalties paid to you.
@@ -2114,7 +2114,7 @@ export function ComicExperience() {
                     ★ YOUR CART HOLDS {cart.count} ITEM(S)
                   </h4>
                   <p style={{ margin: 0, color: "#065f46", fontWeight: 700, fontSize: "0.95rem" }}>
-                    Direct checkout powered by Razorpay (UPI, Netbanking) and PayPal (USD, EUR).
+                    Direct checkout charged in US dollars.
                   </p>
                 </div>
 
@@ -2293,7 +2293,7 @@ export function ComicExperience() {
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 8 }}>
                 <Link
-                  href="/premiere"
+                  href="/#premiere"
                   onClick={() => setCommandOpen(false)}
                   className="ls-btn ls-btn-yellow"
                   style={{ padding: "8px 12px", fontSize: "0.95rem", textAlign: "center" }}
@@ -2301,7 +2301,7 @@ export function ComicExperience() {
                   📺 Daily Premiere (Live)
                 </Link>
                 <Link
-                  href="/catalog"
+                  href="/library"
                   onClick={() => setCommandOpen(false)}
                   className="ls-btn ls-btn-ghost"
                   style={{ padding: "8px 12px", fontSize: "0.95rem", textAlign: "center" }}

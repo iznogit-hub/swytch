@@ -57,8 +57,8 @@ export function bookBySlug(slug: string): ShelfBook | undefined {
 
 export function priceLabel(book: ShelfBook): string {
   if (!book.forSale) return "Free";
-  return `${formatMinor(book.priceInr * 100, "INR")} · ${formatMinor(book.priceUsdCents, "USD")}`;
+  return formatMinor(book.priceUsdCents, "USD");
 }
 
 export const BOOK_PRICE_NOTICE =
-  "Placeholder seed prices, filed in the house config until each author names a final price. Netherfiend is free. The other titles are not live offers. India pays in rupees. Everywhere else pays in dollars. The server sets the amount.";
+  "Placeholder seed prices, filed in the house config until each author names a final price. Netherfiend is free. The other titles are not live offers. The charge is in US dollars. The server sets the amount.";

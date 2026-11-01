@@ -2,86 +2,267 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  BookOpen,
-  CalendarDays,
-  Clapperboard,
-  Home,
-  Images,
-  Library,
-  Mail,
-  ScrollText,
-  Search,
-  Sparkles,
-  Ticket,
-  Users,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { ChevronRight, Library, PanelLeft, PanelLeftClose } from "lucide-react";
 import { useHideOtherHouse } from "./pen-separation";
+import { GROUP_ICON, GROUP_LABEL, LINK_ICONS, activeGroup, isCurrent, isTopLevel, type NavGroup, type ShellLink } from "./nav-model";
+import { useCompactSidebar, useNavOpen } from "./nav-state";
 
-export interface ShellLink {
-  href: string;
-  label: string;
-  group: "listen" | "house" | "discover" | "desk";
-}
+export type { ShellLink };
 
-const GROUP_LABEL: Record<ShellLink["group"], string> = {
-  listen: "Browse",
-  house: "House",
-  discover: "Discover",
-  desk: "Desk",
-};
-
-const ICONS: Record<string, LucideIcon> = {
-  "/": Home,
-  "/search": Search,
-  "/library": Library,
-  "/story": Home,
-  "/sagas": ScrollText,
-  "/netherfiend": BookOpen,
-  "/seats": Ticket,
-  "/letters": Mail,
-  "/gallery": Images,
-  "/directory": Users,
-  "/festivals": CalendarDays,
-  "/linker": Sparkles,
-  "/premiere": Clapperboard,
-  "/catalog": Library,
-};
+const COLLAPSIBLE: NavGroup[] = ["house", "discover", "desk"];
 
 export function AppSidebar({ links, houseName }: { links: ShellLink[]; houseName: string }) {
   const path = usePathname() || "/";
   const hideOther = useHideOtherHouse();
+  const uid = useId();
   const visible = hideOther
     ? links.filter((link) => !/netherfiend/i.test(link.href) && !/netherfiend/i.test(link.label))
     : links;
-  const groups = (["listen", "house", "discover", "desk"] as const).filter((group) => visible.some((link) => link.group === group));
+  const browse = visible.filter((link) => link.group === "listen");
+  const promoted = (["/authors", "/festivals", "/directory", "/linker"] as const)
+    .map((href) => visible.find((link) => link.href === href))
+    .filter((link): link is ShellLink => Boolean(link));
+  const groups = COLLAPSIBLE.filter((group) => visible.some((link) => link.group === group && !isTopLevel(link.href)));
+  const active = activeGroup(visible, path);
+  const { open, toggle } = useNavOpen(active);
+  const { compact, toggleCompact } = useCompactSidebar();
+  const [flyout, setFlyout] = useState<NavGroup | null>(null);
+  const [pinned, setPinned] = useState(false);
+  const pinnedRef = useRef(false);
+  const [pos, setPos] = useState({ top: 8, left: 84 });
+  const [mounted, setMounted] = useState(false);
+  const buttons = useRef<Partial<Record<NavGroup, HTMLButtonElement | null>>>({});
+  const closeTimer = useRef<number | null>(null);
+
+  useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    if (!compact) {
+      setFlyout(null);
+      setPinnedOpen(false);
+    }
+  }, [compact]);
+
+  function cancelClose() {
+    if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  }
+
+  function setPinnedOpen(value: boolean) {
+    pinnedRef.current = value;
+    setPinned(value);
+  }
+
+  function scheduleClose() {
+    cancelClose();
+    closeTimer.current = window.setTimeout(() => {
+      if (pinnedRef.current) return;
+      setFlyout(null);
+    }, 140);
+  }
+
+  useLayoutEffect(() => {
+    if (!flyout) return;
+    const el = buttons.current[flyout];
+    if (!el) return;
+    function place() {
+      const node = buttons.current[flyout!];
+      if (!node) return;
+      const rect = node.getBoundingClientRect();
+      const width = 240;
+      setPos({
+        top: Math.min(Math.max(8, rect.top), window.innerHeight - 88),
+        left: Math.min(rect.right + 8, window.innerWidth - width - 12),
+      });
+    }
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+    };
+  }, [flyout, compact]);
+
+  useEffect(() => {
+    if (!flyout) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setFlyout(null);
+        setPinnedOpen(false);
+      }
+    }
+    function onPointer(event: MouseEvent) {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (document.getElementById(`${uid}-fly`)?.contains(target)) return;
+      const button = flyout ? buttons.current[flyout] : null;
+      if (button?.contains(target)) return;
+      setFlyout(null);
+      setPinnedOpen(false);
+    }
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onPointer);
+    };
+  }, [flyout, uid]);
+
+  function itemsFor(group: NavGroup) {
+    return visible.filter((link) => link.group === group && !isTopLevel(link.href));
+  }
+
+  function focusFirst(panelId: string) {
+    window.requestAnimationFrame(() => {
+      const link = document.getElementById(panelId)?.querySelector("a");
+      if (link instanceof HTMLElement) link.focus();
+    });
+  }
+
+  const flyoutLinks = flyout ? itemsFor(flyout) : [];
 
   return (
     <aside className="st-side" aria-label="Primary">
-      <Link href="/" className="st-brand">
-        <strong>{houseName}</strong>
-        <span>Books, letters, and seats</span>
-      </Link>
-      {groups.map((group) => (
-        <div key={group}>
-          <p className="st-side-label">{GROUP_LABEL[group]}</p>
-          <nav aria-label={GROUP_LABEL[group]}>
-            {visible
-              .filter((link) => link.group === group)
-              .map((link) => {
-                const current = link.href === "/" ? path === "/" : path === link.href || path.startsWith(`${link.href}/`);
-                const Icon = ICONS[link.href] ?? Library;
-                return (
-                  <Link key={link.href} href={link.href} aria-current={current ? "page" : undefined}>
-                    <Icon aria-hidden="true" className="w-4 h-4" />
-                    {link.label}
-                  </Link>
-                );
-              })}
-          </nav>
-        </div>
-      ))}
+      <div className="st-side-head">
+        <Link href="/" className="st-brand" aria-label={houseName}>
+          <Library aria-hidden="true" className="st-brand-mark" />
+          <strong>{houseName}</strong>
+          <span>Books, letters, and seats</span>
+        </Link>
+        <button
+          type="button"
+          className="st-side-compact"
+          aria-pressed={compact}
+          aria-label={compact ? "Expand the sidebar" : "Compact sidebar"}
+          onClick={toggleCompact}
+        >
+          {compact ? <PanelLeft aria-hidden="true" className="w-4 h-4" /> : <PanelLeftClose aria-hidden="true" className="w-4 h-4" />}
+        </button>
+      </div>
+      {browse.length > 0 ? (
+        <nav aria-label={GROUP_LABEL.listen}>
+          <p className="st-side-label">{GROUP_LABEL.listen}</p>
+          {browse.map((link) => (
+            <SideLink key={link.href} link={link} path={path} />
+          ))}
+        </nav>
+      ) : null}
+      {promoted.length > 0 ? (
+        <nav className="st-side-promoted" aria-label="Features">
+          {promoted.map((link) => (
+            <SideLink key={link.href} link={link} path={path} />
+          ))}
+        </nav>
+      ) : null}
+      {groups.map((group) => {
+        const label = GROUP_LABEL[group];
+        const Icon = GROUP_ICON[group];
+        const inlineOpen = !compact && open[group];
+        const flyoutOpen = compact && flyout === group;
+        const expanded = inlineOpen || flyoutOpen;
+        const panelId = inlineOpen ? `${uid}-${group}` : `${uid}-fly`;
+        const current = active === group;
+        const rows = itemsFor(group);
+        return (
+          <div key={group} className="st-side-group">
+            <button
+              type="button"
+              className="st-side-toggle"
+              ref={(node) => {
+                buttons.current[group] = node;
+              }}
+              aria-expanded={expanded}
+              aria-controls={expanded ? panelId : undefined}
+              data-current={current ? "true" : undefined}
+              onMouseEnter={() => {
+                if (!compact) return;
+                cancelClose();
+                if (pinned && flyout && flyout !== group) return;
+                setFlyout(group);
+              }}
+              onMouseLeave={() => {
+                if (!compact || pinned) return;
+                scheduleClose();
+              }}
+              onClick={() => {
+                if (!compact) {
+                  toggle(group);
+                  return;
+                }
+                if (flyout === group && pinned) {
+                  setFlyout(null);
+                  setPinnedOpen(false);
+                  return;
+                }
+                setFlyout(group);
+                setPinnedOpen(true);
+              }}
+              onKeyDown={(event) => {
+                if (event.key !== "ArrowDown") return;
+                event.preventDefault();
+                if (compact) {
+                  setFlyout(group);
+                  setPinnedOpen(true);
+                  focusFirst(`${uid}-fly`);
+                  return;
+                }
+                if (!open[group]) toggle(group);
+                focusFirst(`${uid}-${group}`);
+              }}
+            >
+              <Icon aria-hidden="true" className="w-4 h-4" />
+              <span className="st-side-name">{label}</span>
+              <ChevronRight aria-hidden="true" className="st-chevron" />
+            </button>
+            <div id={`${uid}-${group}`} className="st-disclose" data-open={inlineOpen ? "true" : "false"} inert={!inlineOpen}>
+              <div className="st-disclose-clip">
+                <nav aria-label={label}>
+                  {rows.map((link) => (
+                    <SideLink key={link.href} link={link} path={path} />
+                  ))}
+                </nav>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+      {mounted && flyout
+        ? createPortal(
+            <div
+              id={`${uid}-fly`}
+              className="st-flyout"
+              role="region"
+              aria-label={GROUP_LABEL[flyout]}
+              style={{ top: pos.top, left: pos.left }}
+              onMouseEnter={cancelClose}
+              onMouseLeave={() => {
+                if (!pinned) scheduleClose();
+              }}
+            >
+              <p className="st-side-label">{GROUP_LABEL[flyout]}</p>
+              <nav aria-label={GROUP_LABEL[flyout]}>
+                {flyoutLinks.map((link) => (
+                  <SideLink key={link.href} link={link} path={path} />
+                ))}
+              </nav>
+            </div>,
+            document.body,
+          )
+        : null}
     </aside>
+  );
+}
+
+function SideLink({ link, path }: { link: ShellLink; path: string }) {
+  const Icon = LINK_ICONS[link.href] ?? Library;
+  const current = isCurrent(link.href, path);
+  return (
+    <Link href={link.href} aria-current={current ? "page" : undefined} title={link.label}>
+      <Icon aria-hidden="true" className="w-4 h-4" />
+      <span className="st-side-name">{link.label}</span>
+    </Link>
   );
 }

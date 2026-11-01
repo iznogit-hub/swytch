@@ -17,8 +17,8 @@ export default function CheckLetterPage() {
           <Link className="ls-btn" href="/">
             Home
           </Link>
-          <Link className="ls-btn ls-btn-ghost" href="/premiere">
-            Daily Premiere
+          <Link className="ls-btn ls-btn-ghost" href="/#premiere">
+            Premiere
           </Link>
         </div>
       </Frame>

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { OfferButton } from "@/components/storefront/offer-button";
 import { PublisherSeal } from "./seal";
 import { FOUNDING_NOTE, PRICE_NOTICE, TIERS, WEBSITE_INCLUDED } from "@/config/storefront";
-import { formatMinor } from "@/lib/shop/money";
 import { checkoutOpen } from "@/lib/shop/ready";
 import { Stamp } from "./pieces";
 import { SagaWalk } from "./saga-walk";
@@ -38,7 +37,6 @@ export function SeatsIssue() {
             <p className="cb-price">
               ${tier.priceUsd.toLocaleString("en-US")} <span>{tier.cadence}</span>
             </p>
-            <p className="cb-inr">India {formatMinor(tier.priceInr * 100, "INR")}</p>
             <p>{tier.summary}</p>
             <ul className="cb-includes">
               {tier.includes.map((item) => (

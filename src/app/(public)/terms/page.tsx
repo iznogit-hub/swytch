@@ -18,11 +18,11 @@ export default function TermsPage() {
       </p>
       <h2>Seats and modules</h2>
       <p>
-        Initiate is $199, Ascendant is $999, and Sovereign is $1,999. India pays the listed rupee amount. Modules start between $49 and $299. {WEBSITE_INCLUDED}
+        Initiate is $199, Ascendant is $999, and Sovereign is $1,999. Modules start between $49 and $299. {WEBSITE_INCLUDED}
       </p>
       <h2>Payment</h2>
       <p>
-        Razorpay takes US dollars or Indian rupees. Checkout stays closed until that desk is connected. A return page reports the ledger. It does not invent a paid order.
+        Razorpay charges US dollars. A return page reports the ledger. It does not invent a paid order.
       </p>
       <h2>Free reads</h2>
       <p>

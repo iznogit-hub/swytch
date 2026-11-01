@@ -278,7 +278,7 @@ export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClie
             <p className="text-xs text-[var(--cb-ink-soft)] leading-relaxed">
               Daily Premiere still runs at 8:00 PM. This map is the live events roster beside it.
             </p>
-            <Link href="/premiere" className="mt-2 inline-block text-xs font-bold text-[var(--cb-crimson)] underline">
+            <Link href="/#premiere" className="mt-2 inline-block text-xs font-bold text-[var(--cb-crimson)] underline">
               Tonight&apos;s stage →
             </Link>
           </div>

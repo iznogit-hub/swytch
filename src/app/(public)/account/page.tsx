@@ -3,7 +3,7 @@ import Link from "next/link";
 import { readerSession } from "@/auth";
 import { Frame } from "@/components/storefront/shell";
 import { withDb } from "@/lib/db-ready";
-import { formatMinor, type ShopCurrency } from "@/lib/shop/money";
+import { formatMinor } from "@/lib/shop/money";
 import { signOutReader } from "@/lib/shop/sign-in-actions";
 
 export const dynamic = "force-dynamic";
@@ -36,9 +36,6 @@ export default async function AccountPage() {
               </Link>
               <Link className="ls-btn" href="/library">
                 Library
-              </Link>
-              <Link className="ls-btn ls-btn-ghost" href="/catalog">
-                Bookstore Shelf
               </Link>
               <Link className="ls-btn ls-btn-ghost" href="/read/netherfiend">
                 Read Netherfiend Free
@@ -73,20 +70,19 @@ export default async function AccountPage() {
       ) : ledger.value.length === 0 ? (
         <Frame>
           <p>No orders yet.</p>
-          <Link className="ls-btn" href="/catalog">
-            Browse the shelf
+          <Link className="ls-btn" href="/library">
+            Browse the library
           </Link>
         </Frame>
       ) : (
         <Frame>
           <ul className="ls-cart-list">
             {ledger.value.map((order) => {
-              const currency: ShopCurrency = order.currency === "USD" ? "USD" : "INR";
               return (
                 <li key={order.id} className="ls-cart-line">
                   <h2>{order.items.map((item) => `${item.title} × ${item.quantity}`).join(", ")}</h2>
                   <p>
-                    {formatMinor(order.amountMinor, currency)} · {order.provider} · {order.status}
+                    {order.currency === "USD" ? formatMinor(order.amountMinor, "USD") : "Amount on file"} · {order.provider} · {order.status}
                   </p>
                   <p>{order.createdAt.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
                 </li>

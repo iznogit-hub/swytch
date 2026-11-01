@@ -360,9 +360,9 @@ export const CATALOG: CatalogBook[] = [
 
 export const NAV = [
   { href: "/", label: "Home" },
-  { href: "/premiere", label: "Daily Premiere" },
-  { href: "/catalog", label: "Bookstore" },
+  { href: "/#premiere", label: "Premiere" },
   { href: "/library", label: "Library" },
+  { href: "/seats", label: "Seats" },
   { href: "/read/netherfiend", label: "Read Netherfiend Free" },
 ] as const;
 
@@ -408,7 +408,7 @@ export const FAQS = [
   },
   {
     q: "How do I pay?",
-    a: "Razorpay takes US dollars or Indian rupees. Checkout stays dark until that desk is switched on. Nothing is charged before then.",
+    a: "Razorpay charges US dollars. Nothing is charged until checkout confirms the payment.",
   },
   {
     q: "What if I only need one piece?",
@@ -417,4 +417,4 @@ export const FAQS = [
 ] as const;
 
 export const PRICE_NOTICE =
-  "Founding seats are Initiate $199, Ascendant $999, and Sovereign $1,999. India pays the listed rupee amount. Razorpay opens checkout when it is connected. The first three founding authors are being seated now. The wider cohort is limited to 10 authors.";
+  "Founding seats are Initiate $199, Ascendant $999, and Sovereign $1,999. Razorpay charges those amounts in US dollars. The first three founding authors are being seated now. The wider cohort is limited to 10 authors.";

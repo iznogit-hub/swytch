@@ -81,6 +81,14 @@ const PUBLIC_API = [
 export async function proxy(request: NextRequest) {
   const canonical = canonicalHostRedirect(request);
   if (canonical) return canonical;
+  const path = request.nextUrl.pathname;
+  if (path === "/premiere" || path.startsWith("/premiere/")) {
+    const dest = new URL(request.url);
+    dest.pathname = "/";
+    dest.search = "";
+    dest.hash = "premiere";
+    return new NextResponse(null, { status: 307, headers: { Location: dest.toString() } });
+  }
   const book = bookFileRedirect(request);
   if (book) return book;
 

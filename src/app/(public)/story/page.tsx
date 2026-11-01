@@ -54,9 +54,6 @@ export default function HousePage() {
         <Link className="st-btn st-btn-ghost" href="/gallery">
           Gallery
         </Link>
-        <Link className="st-btn st-btn-ghost" href="/netherfiend/halloween">
-          Seat ledger
-        </Link>
       </div>
     </article>
   );

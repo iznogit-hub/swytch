@@ -43,9 +43,6 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
             <Link className="ls-btn" href="/library">
               Library
             </Link>
-            <Link className="ls-btn ls-btn-ghost" href="/catalog">
-              Bookstore Shelf
-            </Link>
             <Link className="ls-btn ls-btn-ghost" href="/read/netherfiend">
               Read Netherfiend Free
             </Link>

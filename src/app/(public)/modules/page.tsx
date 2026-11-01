@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { OfferButton } from "@/components/storefront/offer-button";
 import { MODULES, PRICE_NOTICE } from "@/config/storefront";
-import { formatMinor } from "@/lib/shop/money";
 import { checkoutOpen } from "@/lib/shop/ready";
 
 export const metadata: Metadata = {
@@ -24,9 +23,7 @@ export default function ModulesPage() {
           {MODULES.map((module) => (
             <article key={module.id} className="cb-caption">
               <h3>{module.name}</h3>
-              <p>
-                From ${module.fromUsd.toLocaleString("en-US")}. India from {formatMinor(module.fromInr * 100, "INR")}.
-              </p>
+              <p>From ${module.fromUsd.toLocaleString("en-US")}.</p>
               <p>{module.summary}</p>
               <OfferButton slug={module.slug} label="Add this module" checkoutOpen={pay} />
             </article>

@@ -37,7 +37,7 @@ export default async function CheckoutReturnPage({ searchParams }: { searchParam
         {result.state === "paid" || result.state === "pending" || result.state === "failed" ? (
           <>
             <p>
-              {result.order.items.map((item) => item.title).join(", ")} · {formatMinor(result.order.amountMinor, result.order.currency === "USD" ? "USD" : "INR")}
+              {result.order.items.map((item) => item.title).join(", ")} · {result.order.currency === "USD" ? formatMinor(result.order.amountMinor, "USD") : "Amount on file"}
             </p>
             <p>Status: {result.order.status}.</p>
           </>

@@ -19,45 +19,6 @@ async function clientIp(): Promise<string> {
   return headerList.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
 }
 
-export async function joinHalloween(formData: FormData) {
-  const ip = await clientIp();
-  if (!rateLimit(`halloween:${ip}`, 5, 10 * 60 * 1000)) redirect("/netherfiend/halloween?result=slow#opt-in");
-  if (clean(formData.get("company"), 80)) redirect("/netherfiend/halloween?result=held#opt-in");
-  const name = clean(formData.get("name"), 120);
-  const email = clean(formData.get("email"), 200).toLowerCase();
-  const consent = formData.get("consent") === "on";
-  const tierRaw = clean(formData.get("tier"), 20);
-  const tierInterest = tierRaw === "initiate" || tierRaw === "ascendant" || tierRaw === "sovereign" ? tierRaw : "";
-  if (!name || !EMAIL.test(email) || !consent) redirect("/netherfiend/halloween?result=error#opt-in");
-
-  let mailed = false;
-  const mail = await addUnconfirmedSubscriber({
-    email,
-    name,
-    groupId: process.env.MAILERLITE_HALLOWEEN_GROUP_ID,
-    fields: tierInterest ? { tier_interest: tierInterest, src: "halloween-2026" } : { src: "halloween-2026" },
-  });
-  mailed = mail.ok;
-
-  let stored = false;
-  if (databaseConfigured()) {
-    try {
-      await nazarickDb().halloweenOptIn.upsert({
-        where: { email },
-        create: { email, name, tierInterest: tierInterest || null, status: mailed ? "unconfirmed" : "held" },
-        update: { name, tierInterest: tierInterest || null, status: mailed ? "unconfirmed" : "held" },
-      });
-      stored = true;
-    } catch (error) {
-      console.warn("[halloween]", error instanceof Error ? error.message : "ledger");
-    }
-  }
-
-  if (mailed) redirect("/netherfiend/halloween?result=unconfirmed#opt-in");
-  if (stored) redirect("/netherfiend/halloween?result=held#opt-in");
-  redirect("/netherfiend/halloween?result=unstored#opt-in");
-}
-
 export async function subscribeNetherfiend(formData: FormData) {
   const back = "/letters";
   const ip = await clientIp();

@@ -113,7 +113,7 @@ export const SAGAS: Saga[] = [
         panelNumber: 13,
         filename: "panel_13.jpg",
         title: "The Custom Storefront",
-        prose: "Izno's engine deployed her dedicated author site with instant multi-currency checkout: Razorpay for India, PayPal and Stripe globally.",
+        prose: "Izno's engine deployed her dedicated author site with checkout charged in US dollars.",
         swarmSolution: "Direct customer transactions with 95%+ net margin to the author.",
       },
       {
@@ -127,7 +127,7 @@ export const SAGAS: Saga[] = [
         panelNumber: 15,
         filename: "panel_15.jpg",
         title: "The Reader Exodus",
-        prose: "Readers happily bought directly. They paid with Apple Pay and UPI in one tap, and their verified emails joined her private list.",
+        prose: "Readers happily bought directly. They paid in US dollars in one tap, and their verified emails joined her private list.",
         swarmSolution: "Every buyer automatically becomes an owned subscriber.",
       },
       {

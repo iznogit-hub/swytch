@@ -7,18 +7,27 @@ import { createHmac } from "crypto";
 
 describe("bookstore quote", () => {
   it("prices a sale title from the shelf and ignores a client price", () => {
-    const quote = quoteCart([{ slug: "salt-vow", quantity: 2, priceInr: 1 }], "INR");
+    const quote = quoteCart([{ slug: "salt-vow", quantity: 2, priceInr: 1 }], "USD");
     expect(quote.ok).toBe(true);
     if (!quote.ok) return;
-    expect(quote.amountMinor).toBe(349 * 100 * 2);
+    expect(quote.currency).toBe("USD");
+    expect(quote.amountMinor).toBe(499 * 2);
     expect(quote.items[0]?.title).toBe("The Salt Vow");
+  });
+
+  it("quotes a founding seat in US cents, the Razorpay minor unit", () => {
+    const quote = quoteCart([{ slug: "seat-initiate", quantity: 1 }], "USD");
+    expect(quote.ok).toBe(true);
+    if (!quote.ok) return;
+    expect(quote.currency).toBe("USD");
+    expect(quote.amountMinor).toBe(19900);
   });
 
   it("refuses the free book, an unknown slug, and a wild quantity", () => {
     expect(quoteCart([{ slug: "netherfiend", quantity: 1 }], "USD").ok).toBe(false);
     expect(quoteCart([{ slug: "not-a-book", quantity: 1 }], "USD").ok).toBe(false);
     expect(quoteCart([{ slug: "salt-vow", quantity: 10 }], "USD").ok).toBe(false);
-    expect(quoteCart([], "INR").ok).toBe(false);
+    expect(quoteCart([], "USD").ok).toBe(false);
     const sample = quoteCart([{ slug: "bundle-triple-wire", quantity: 1 }], "USD");
     expect(sample.ok).toBe(false);
     if (!sample.ok) expect(sample.error).toMatch(/Sample boxset/);

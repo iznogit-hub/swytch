@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { readerSession } from "@/auth";
 import { nazarickDb } from "@/lib/nazarick/db";
 import { afterPaidOrder } from "@/lib/shop/founding-seat";
-import type { ShopCurrency } from "@/lib/shop/money";
 import { markOrderPaid } from "@/lib/shop/orders";
 import { checkoutSignatureValid, fetchRazorpayPayment } from "@/lib/shop/razorpay";
 import { sameOrigin } from "@/lib/shop/origin";
@@ -35,14 +34,13 @@ export async function POST(request: Request) {
   if (!local || local.email !== email || local.provider !== "razorpay" || local.providerOrderId !== body.razorpayOrderId) {
     return NextResponse.json({ error: "Unknown order." }, { status: 404 });
   }
-  const currency = (remote.currency === "INR" || remote.currency === "USD" ? remote.currency : null) as ShopCurrency | null;
-  if (!currency || remote.amount !== local.amountMinor) {
+  if (remote.currency !== "USD" || remote.amount !== local.amountMinor) {
     return NextResponse.json({ error: "Amount did not match." }, { status: 409 });
   }
   const result = await markOrderPaid({
     orderId: local.id,
     provider: "razorpay",
-    currency,
+    currency: "USD",
     amountMinor: remote.amount,
     providerPaymentId: remote.id ?? null,
   });

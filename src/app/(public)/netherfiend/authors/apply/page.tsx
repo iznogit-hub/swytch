@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ApplyForm } from "@/components/nazarick/apply-form";
 import { FoundingAuthorForm } from "@/components/nazarick/founding-form";
 import { Frame } from "@/components/storefront/shell";
@@ -16,10 +17,14 @@ export default function ApplyPage() {
         <p className="ls-kicker">Authors</p>
         <h1>Book a strategy call.</h1>
         <p className="ls-lede">
-          Say who you are and which book is ready. The house writes back. This form does not charge a card. Seats are paid
-          later through Razorpay, in US dollars or Indian rupees, once that desk is connected.
+          Say who you are and which book is ready. The house writes back. This form does not charge a card. A founding seat is paid in US dollars on the seats page.
         </p>
       </header>
+      <p className="st-actions">
+        <Link className="st-btn" href="/seats">
+          See the seats
+        </Link>
+      </p>
       <Frame>
         <StrategyCallForm />
       </Frame>

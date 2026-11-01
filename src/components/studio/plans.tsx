@@ -9,7 +9,6 @@ import {
   WEBSITE_INCLUDED,
 } from "@/config/storefront";
 import { foundingSeats } from "@/lib/campaign/seats";
-import { formatMinor } from "@/lib/shop/money";
 import { checkoutOpen } from "@/lib/shop/ready";
 
 export async function Plans() {
@@ -56,7 +55,6 @@ export async function Plans() {
             <p className="st-price">
               ${tier.priceUsd.toLocaleString("en-US")} <span>{tier.cadence}</span>
             </p>
-            <p className="st-note">India {formatMinor(tier.priceInr * 100, "INR")}</p>
             <p>{tier.summary}</p>
             <ul className="cb-includes">
               {tier.includes.map((item) => (
@@ -74,9 +72,7 @@ export async function Plans() {
         {MODULES.map((module) => (
           <article key={module.id} className="st-card">
             <h3>{module.name}</h3>
-            <p>
-              From ${module.fromUsd.toLocaleString("en-US")}. India from {formatMinor(module.fromInr * 100, "INR")}.
-            </p>
+            <p>From ${module.fromUsd.toLocaleString("en-US")}.</p>
             <p className="st-note">{module.summary}</p>
             <OfferButton slug={module.slug} label="Add this module" checkoutOpen={pay} />
           </article>
