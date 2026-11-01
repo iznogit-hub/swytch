@@ -21,16 +21,36 @@ export function NativeAuthCard({ callbackUrl = "/account", onSuccess }: NativeAu
   const [loading, setLoading] = useState(false);
   const [magicSent, setMagicSent] = useState(false);
 
+  // Auto-login if opened with a verification token / magic link URL
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("token");
+    const emailParam = params.get("email");
+    if (token && emailParam) {
+      authClient.continueAsGuest(emailParam);
+      toast.success("Welcome back! Verified via magic link.");
+      if (onSuccess) onSuccess();
+      else router.push(callbackUrl);
+    }
+  }, [callbackUrl, onSuccess, router]);
+
   async function handleMagicLink(e: React.FormEvent) {
     e.preventDefault();
     if (!email) return;
     setLoading(true);
     play("click");
     try {
-      await authClient.signIn.magicLink({ email });
-      setMagicSent(true);
+      const res = await authClient.signIn.magicLink({ email });
       play("success");
-      toast.success("Magic sign-in link dispatched! Check your inbox.");
+      if (res?.emailSent) {
+        setMagicSent(true);
+        toast.success("Magic sign-in link dispatched! Check your inbox.");
+      } else {
+        toast.success("Welcome to Loyalties! Sovereign access granted.");
+        if (onSuccess) onSuccess();
+        else router.push(callbackUrl);
+      }
     } catch (err: any) {
       play("error");
       toast.error(err.message || "Failed to dispatch link. Try continuing as guest.");

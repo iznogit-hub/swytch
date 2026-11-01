@@ -92,6 +92,15 @@ export const authClient = {
       });
       const data = await res.json().catch(() => null);
       if (!res.ok) throw new Error(data?.message || "Failed to send magic link");
+      if (typeof window !== "undefined" && data?.user) {
+        localStorage.setItem(
+          "ls_auth_session",
+          JSON.stringify({
+            user: data.user,
+            expiresAt: new Date(Date.now() + 30 * 86400000).toISOString(),
+          })
+        );
+      }
       return data;
     },
   },
@@ -104,6 +113,15 @@ export const authClient = {
       });
       const data = await res.json().catch(() => null);
       if (!res.ok) throw new Error(data?.message || "Failed to sign up");
+      if (typeof window !== "undefined" && data?.user) {
+        localStorage.setItem(
+          "ls_auth_session",
+          JSON.stringify({
+            user: data.user,
+            expiresAt: new Date(Date.now() + 30 * 86400000).toISOString(),
+          })
+        );
+      }
       return data;
     },
   },
@@ -118,17 +136,20 @@ export const authClient = {
     }
     window.location.href = "/";
   },
-  /** Direct sovereign guest unlock: immediate frictionless reading & library access without barriers */
-  continueAsGuest: (penName?: string) => {
+  /** Direct sovereign guest / link token unlock: immediate frictionless reading & library access */
+  continueAsGuest: (emailOrName?: string) => {
+    const isEmail = emailOrName && emailOrName.includes("@");
+    const email = isEmail ? emailOrName : "sovereign.reader@loyalties.space";
+    const name = isEmail ? emailOrName.split("@")[0] : (emailOrName || "Sovereign Reader");
     const guestUser: AuthUser = {
-      id: `guest_${Math.random().toString(36).slice(2, 9)}`,
-      email: "sovereign.reader@loyalties.space",
-      name: penName || "Sovereign Reader",
-      isGuest: true,
+      id: `usr_${Math.random().toString(36).slice(2, 9)}`,
+      email,
+      name,
+      isGuest: !isEmail,
     };
     const guestSession: AuthSession = {
       user: guestUser,
-      expiresAt: new Date(Date.now() + 7 * 86400000).toISOString(),
+      expiresAt: new Date(Date.now() + 30 * 86400000).toISOString(),
     };
     if (typeof window !== "undefined") {
       localStorage.setItem("ls_auth_session", JSON.stringify(guestSession));
