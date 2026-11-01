@@ -6,7 +6,7 @@ import Link from "next/link";
 import { SAGAS } from "./sagas-viewer";
 import { useCart } from "./cart";
 import { formatMinor } from "@/lib/shop/money";
-import { TIERS } from "@/config/storefront";
+import { MODULES } from "@/config/storefront";
 import { useSfx } from "@/hooks/use-sfx";
 import { ComicThemeToggle } from "@/components/comic/theme-toggle";
 import { houseVoice } from "@/components/comic/saga-data";
@@ -1780,11 +1780,11 @@ export function ComicExperience() {
                   color: "#7dd3fc",
                 }}
               >
-                You witnessed the seven sagas. The house is opening the letters, the library, and the launch desk for the first three founding authors.
+                You witnessed the seven sagas. Deploy modular author desks — reader magnets, ARC legion, deliverability, and custom storefronts — with zero royalties surrendered.
               </p>
             </div>
 
-            {/* 3 Offer Columns (Netherfiend Free Read, Founding Launch, Ascendant Season) */}
+            {/* 3 Offer Columns (Netherfiend Free Read, Reader Magnet Module, Author Site Module) */}
             <div
               style={{
                 display: "grid",
@@ -1855,92 +1855,118 @@ export function ComicExperience() {
                 </Link>
               </div>
 
-              {/* Card 2: Initiate / Founding Seat */}
-              {TIERS[0] && (
-                <div
-                  style={{
-                    backgroundColor: "rgba(3, 9, 22, 0.9)",
-                    border: "1.5px solid rgba(0, 240, 255, 0.4)",
-                    borderRadius: 14,
-                    padding: 24,
-                    boxShadow: "0 0 30px rgba(0, 240, 255, 0.2)",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <div>
-                    <span className="ls-mark" style={{ backgroundColor: "#00f0ff", color: "#000000", fontWeight: 900 }}>
-                      FOUNDING AUTHOR LAUNCH
-                    </span>
-                    <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4, color: "#ffffff", textShadow: "0 0 10px rgba(0, 240, 255, 0.7)" }}>
-                      {TIERS[0].name} Launch
-                    </h3>
-                    <p style={{ fontSize: "1rem", fontWeight: 800, color: "#00f0ff" }}>
-                      {formatMinor(TIERS[0].priceUsd * 100, "USD")}
-                    </p>
-                    <p style={{ fontSize: "0.98rem", fontWeight: 700, marginBlock: 14, color: "#e0f2fe" }}>
-                      Full BookFunnel delivery magnet, MailerLite funnel automation, custom author website, and custom domain setup.
-                    </p>
-                  </div>
-
-                  <button
-                    onClick={() => {
-                      cart.add(TIERS[0].slug);
-                      play("success");
-                      triggerBurst("*FOUNDING_ADDED!*");
+              {/* Card 2: Reader Magnet & BookFunnel Module ($189) */}
+              {(() => {
+                const magnetModule = MODULES.find((m) => m.id === "magnet") ?? MODULES[0];
+                return (
+                  <div
+                    style={{
+                      backgroundColor: "rgba(3, 9, 22, 0.9)",
+                      border: "1.5px solid rgba(0, 240, 255, 0.4)",
+                      borderRadius: 14,
+                      padding: 24,
+                      boxShadow: "0 0 30px rgba(0, 240, 255, 0.2)",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
                     }}
-                    className="ls-btn"
-                    style={{ width: "100%" }}
                   >
-                    Add to Cart · {cart.items.find((i) => i.slug === TIERS[0].slug) ? "Added (1)" : "Unlock Founding Seat"}
-                  </button>
-                </div>
-              )}
+                    <div>
+                      <span className="ls-mark" style={{ backgroundColor: "#00f0ff", color: "#000000", fontWeight: 900 }}>
+                        FEATURED MODULE
+                      </span>
+                      <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4, color: "#ffffff", textShadow: "0 0 10px rgba(0, 240, 255, 0.7)" }}>
+                        {magnetModule.name}
+                      </h3>
+                      <p style={{ fontSize: "1rem", fontWeight: 800, color: "#00f0ff" }}>
+                        {formatMinor(magnetModule.fromUsd * 100, "USD")}
+                      </p>
+                      <p style={{ fontSize: "0.98rem", fontWeight: 700, marginBlock: 14, color: "#e0f2fe" }}>
+                        Automated BookFunnel reader magnet delivery and MailerLite double opt-in sequence. Build a reader list you own forever.
+                      </p>
+                    </div>
 
-              {/* Card 3: Ascendant Swarm Season */}
-              {TIERS[1] && (
-                <div
-                  style={{
-                    backgroundColor: "rgba(3, 9, 22, 0.9)",
-                    border: "1.5px solid #ff8800",
-                    borderRadius: 14,
-                    padding: 24,
-                    boxShadow: "0 0 30px rgba(255, 136, 0, 0.35)",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    position: "relative",
-                  }}
-                >
-                  <div>
-                    <span className="ls-mark" style={{ backgroundColor: "#ff8800", color: "#000000", fontWeight: 900 }}>
-                      FOUNDING SEAT · ASCENDANT
-                    </span>
-                    <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4, color: "#ffffff", textShadow: "0 0 10px rgba(255, 136, 0, 0.7)" }}>
-                      {TIERS[1].name} Season
-                    </h3>
-                    <p style={{ fontSize: "1rem", fontWeight: 800, color: "#ffaa44" }}>
-                      {formatMinor(TIERS[1].priceUsd * 100, "USD")}
-                    </p>
-                    <p style={{ fontSize: "0.98rem", fontWeight: 700, marginBlock: 14, color: "#e0f2fe" }}>
-                      A ninety-day launch for a founding author: letters, advance readers, the retail week, and the royalties paid to you.
-                    </p>
+                    <button
+                      onClick={() => {
+                        cart.add(magnetModule.slug);
+                        play("success");
+                        triggerBurst("*MODULE_ADDED!*");
+                      }}
+                      className="ls-btn"
+                      style={{ width: "100%" }}
+                    >
+                      Add to Cart · {cart.items.find((i) => i.slug === magnetModule.slug) ? "Added (1)" : `Take Module ($${magnetModule.fromUsd})`}
+                    </button>
                   </div>
+                );
+              })()}
 
-                  <button
-                    onClick={() => {
-                      cart.add(TIERS[1].slug);
-                      play("success");
-                      triggerBurst("*SEATED!*");
+              {/* Card 3: Author Website & Custom Domain Module ($299) */}
+              {(() => {
+                const siteModule = MODULES.find((m) => m.id === "site") ?? MODULES[MODULES.length - 1];
+                return (
+                  <div
+                    style={{
+                      backgroundColor: "rgba(3, 9, 22, 0.9)",
+                      border: "1.5px solid #ff8800",
+                      borderRadius: 14,
+                      padding: 24,
+                      boxShadow: "0 0 30px rgba(255, 136, 0, 0.35)",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                      position: "relative",
                     }}
-                    className="ls-btn ls-btn-amber"
-                    style={{ width: "100%" }}
                   >
-                    Add to Cart · {cart.items.find((i) => i.slug === TIERS[1].slug) ? "Added (1)" : "Take the Ascendant seat"}
-                  </button>
-                </div>
-              )}
+                    <div>
+                      <span className="ls-mark" style={{ backgroundColor: "#ff8800", color: "#000000", fontWeight: 900 }}>
+                        SOVEREIGN STOREFRONT
+                      </span>
+                      <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4, color: "#ffffff", textShadow: "0 0 10px rgba(255, 136, 0, 0.7)" }}>
+                        {siteModule.name}
+                      </h3>
+                      <p style={{ fontSize: "1rem", fontWeight: 800, color: "#ffaa44" }}>
+                        {formatMinor(siteModule.fromUsd * 100, "USD")}
+                      </p>
+                      <p style={{ fontSize: "0.98rem", fontWeight: 700, marginBlock: 14, color: "#e0f2fe" }}>
+                        A dedicated author website hosted on loyalties.space and a registered custom domain with direct payment processing.
+                      </p>
+                    </div>
+
+                    <button
+                      onClick={() => {
+                        cart.add(siteModule.slug);
+                        play("success");
+                        triggerBurst("*MODULE_ADDED!*");
+                      }}
+                      className="ls-btn ls-btn-amber"
+                      style={{ width: "100%" }}
+                    >
+                      Add to Cart · {cart.items.find((i) => i.slug === siteModule.slug) ? "Added (1)" : `Take Module ($${siteModule.fromUsd})`}
+                    </button>
+                  </div>
+                );
+              })()}
+            </div>
+
+            <div style={{ marginTop: 24, textAlign: "center" }}>
+              <Link
+                href="/modules"
+                className="ls-btn ls-btn-ghost"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 10,
+                  padding: "12px 28px",
+                  fontSize: "1.05rem",
+                  fontWeight: 700,
+                  letterSpacing: "0.02em",
+                  border: "1.5px solid rgba(0, 240, 255, 0.6)",
+                  boxShadow: "0 0 20px rgba(0, 240, 255, 0.25)",
+                }}
+              >
+                Browse All 13 Specialized Author Modules & Desks →
+              </Link>
             </div>
 
             {/* Instant Checkout Drawer Alert */}
@@ -2170,6 +2196,14 @@ export function ComicExperience() {
                   style={{ padding: "8px 12px", fontSize: "0.95rem", textAlign: "center" }}
                 >
                   📖 Read Netherfiend
+                </Link>
+                <Link
+                  href="/modules"
+                  onClick={() => setCommandOpen(false)}
+                  className="ls-btn"
+                  style={{ padding: "8px 12px", fontSize: "0.95rem", textAlign: "center" }}
+                >
+                  📦 Author Modules
                 </Link>
                 <Link
                   href="/checkout"

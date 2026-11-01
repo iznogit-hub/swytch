@@ -17,12 +17,12 @@ export default function ApplyPage() {
         <p className="ls-kicker">Authors</p>
         <h1>Book a strategy call.</h1>
         <p className="ls-lede">
-          Say who you are and which book is ready. The house writes back. This form does not charge a card. A founding seat is paid in US dollars on the seats page.
+          Say who you are and which book is ready. The house writes back. This form does not charge a card. Author modules are selected and paid in US dollars on the modules page.
         </p>
       </header>
       <p className="st-actions">
-        <Link className="st-btn" href="/seats">
-          See the seats
+        <Link className="st-btn" href="/modules">
+          Browse Author Modules
         </Link>
       </p>
       <Frame>

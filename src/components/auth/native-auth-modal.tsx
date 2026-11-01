@@ -104,7 +104,7 @@ export function NativeAuthCard({ callbackUrl = "/account", onSuccess }: NativeAu
         </div>
         <h2 className="text-2xl font-black text-white tracking-tight text-glow-cyan">Sovereign Account</h2>
         <p className="text-xs text-sky-200 mt-1">
-          Sign in to save reading bookmarks, unlock author seats, and sync syndicates.
+          Sign in to save reading bookmarks, configure author modules, and sync syndicates.
         </p>
       </div>
 

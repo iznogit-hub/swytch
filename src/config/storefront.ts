@@ -210,7 +210,7 @@ export const SERVICES: HouseService[] = [
     status: "open",
     summary: "A short report of what moved, and what should move next.",
     detail:
-      "Ottoline writes the numbers in plain language: letters, delivery, the retail page, and the hall. Sovereign seats receive that report every week.",
+      "Ottoline writes the numbers in plain language: letters, delivery, the retail page, and the hall. The Weekly Analytics desk provides that report every week.",
   },
 ];
 
@@ -362,17 +362,17 @@ export const NAV = [
   { href: "/", label: "Home" },
   { href: "/#premiere", label: "Premiere" },
   { href: "/library", label: "Library" },
-  { href: "/seats", label: "Seats" },
+  { href: "/modules", label: "Modules" },
   { href: "/read/netherfiend", label: "Read Netherfiend Free" },
 ] as const;
 
 export const PIPELINE_LINE = "The launch desk runs while you write.";
 
 export const TIMELINE = [
-  { name: "Apply", detail: "You tell the house about the book. A strategist names the seat, or the modules, that fit." },
+  { name: "Apply", detail: "You tell the house about the book. A strategist names the modules that fit your launch." },
   { name: "Build the list", detail: "Corvinus researches readers and authors. Thessaly drafts the letters. You approve the voice." },
   { name: "Reader magnet", detail: "Fennick sets the reader magnet in the BookFunnel style. Nyxa opens the welcome on your MailerLite account." },
-  { name: "ARC team", detail: "Ottoline seats the advance team and the street team. Reviews stay honest. No one is paid for a star." },
+  { name: "ARC team", detail: "Ottoline coordinates the advance team and the street team. Reviews stay honest. No one is paid for a star." },
   { name: "Launch week", detail: "Bramwell runs the Amazon and KDP campaign and opens the Telegram hall for readers who want in." },
   { name: "Report", detail: "The inbox is tended, deliverability is watched, and the numbers come back to you on a schedule." },
 ] as const;
@@ -384,10 +384,10 @@ export const EXTRAS = [
 ] as const;
 
 export const WEBSITE_INCLUDED =
-  "Every package includes an author website hosted on loyalties.space, and a custom domain purchased for that site. The domain is registered as part of the package. It is not a free host subdomain.";
+  "The Author Website module includes an author website hosted on loyalties.space, and a custom domain purchased for that site. The domain is registered as part of the module. It is not a free host subdomain.";
 
 export const FOUNDING_NOTE =
-  "The house is seating the first three founding authors now. The wider cohort stays capped at ten paid seats. This page does not guess how many remain. The live count is on the Halloween vigil, and only when the ledger can be read.";
+  "The house provides specialized author modules for independent authors. Every module connects directly to your readers without middleman royalties or platform lock-in.";
 
 export const FAQS = [
   {
@@ -400,7 +400,7 @@ export const FAQS = [
   },
   {
     q: "Is a website included?",
-    a: "Every package includes an author website hosted on loyalties.space, and a custom domain purchased for that site. It is not a free host subdomain. A site on its own starts at $299.",
+    a: "The Author Website and Domain module ($299) includes a custom author site hosted on loyalties.space and a registered custom domain with direct payment processing.",
   },
   {
     q: "Will you buy reviews?",
@@ -411,10 +411,10 @@ export const FAQS = [
     a: "Razorpay charges US dollars. Nothing is charged until checkout confirms the payment.",
   },
   {
-    q: "What if I only need one piece?",
-    a: "Take a module. Each one starts between $49 and $299. A strategy call can widen the scope before you pay.",
+    q: "How do modules work?",
+    a: "Take any à la carte module. Each one starts between $49 and $299. Add items directly to your cart and checkout instantly.",
   },
 ] as const;
 
 export const PRICE_NOTICE =
-  "Founding seats are Initiate $199, Ascendant $999, and Sovereign $1,999. Razorpay charges those amounts in US dollars. The first three founding authors are being seated now. The wider cohort is limited to 10 authors.";
+  "Author modules start from $49 to $299. Direct checkout is charged in US dollars with instant confirmation.";

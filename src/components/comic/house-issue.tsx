@@ -143,9 +143,9 @@ const items: ReaderItem[] = [
             <Stamp tone="free">Free</Stamp>
             Free book
           </Link>
-          <Link className="cb-door" href="/seats">
-            <Stamp tone="founding">Founding</Stamp>
-            Founding seat
+          <Link className="cb-door" href="/modules">
+            <Stamp tone="founding">Modules</Stamp>
+            Author modules
           </Link>
         </div>
       </article>

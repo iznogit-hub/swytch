@@ -40,8 +40,8 @@ export function DeskScreen({
         <Link className="st-btn st-btn-ghost" href="/">
           Home
         </Link>
-        <Link className="st-btn st-btn-ghost" href="/seats">
-          Seats
+        <Link className="st-btn st-btn-ghost" href="/modules">
+          Modules
         </Link>
         <Link className="st-btn st-btn-ghost" href="/checkout">
           Checkout

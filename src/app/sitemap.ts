@@ -9,11 +9,9 @@ const ORIGIN = "https://www.loyalties.space";
 const BASE_PATHS = [
   "/",
   "/services",
-  "/tiers",
   "/modules",
   "/library",
   "/sagas",
-  "/seats",
   "/letters",
   "/read",
   "/terms",

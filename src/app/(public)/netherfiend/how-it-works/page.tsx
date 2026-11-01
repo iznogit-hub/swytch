@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Six steps of the founding desk. You approve the voice. The house keeps the rest.",
 };
 
-const STEP_LINKS = ["/sagas", "/letters", "/library", "/services", "/seats", "/modules"] as const;
+const STEP_LINKS = ["/sagas", "/letters", "/library", "/services", "/modules", "/read"] as const;
 
 export default function HowItWorksPage() {
   return (
@@ -33,8 +33,8 @@ export default function HowItWorksPage() {
           <Link className="ls-btn" href="/netherfiend/authors/apply">
             Book a strategy call
           </Link>
-          <Link className="ls-btn ls-btn-ghost" href="/seats">
-            The seats
+          <Link className="ls-btn ls-btn-ghost" href="/modules">
+            The modules
           </Link>
         </div>
       </section>

@@ -122,8 +122,8 @@ export function CheckoutForm({ email }: { email: string }) {
       {cart.ready && cart.items.length === 0 ? (
         <Frame>
           <p>The cart is empty.</p>
-          <Link className="ls-btn" href="/seats">
-            See the seats
+          <Link className="ls-btn" href="/modules">
+            Browse Author Modules
           </Link>
         </Frame>
       ) : null}

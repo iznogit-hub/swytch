@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
-import { User, Library, Link2, Ticket, ShoppingBag, LogOut, LogIn, Sparkles } from "lucide-react";
+import { User, Library, Link2, Boxes, ShoppingBag, LogOut, LogIn, Sparkles } from "lucide-react";
 import { useSession, authClient } from "@/lib/auth-client";
 import { useSfx } from "@/hooks/use-sfx";
 
@@ -106,15 +106,15 @@ export function AccountMenu() {
             </Link>
 
             <Link
-              href="/seats"
+              href="/modules"
               onClick={() => {
                 play("click");
                 setOpen(false);
               }}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-sky-500/20 transition-colors"
+              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-[#00f0ff]/15 transition-colors"
             >
-              <Ticket className="w-4 h-4 text-sky-400" />
-              <span>Author Founding Seats</span>
+              <Boxes className="w-4 h-4 text-[#00f0ff]" />
+              <span>Author Modules & Desks</span>
             </Link>
 
             <Link

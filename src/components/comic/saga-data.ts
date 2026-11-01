@@ -454,7 +454,7 @@ export function sagaById(id: string): Saga {
 
 export const ISSUE_PATH = [
   { href: "/", label: "I · Cinema", sagaId: "saga-1" },
-  { href: "/seats", label: "II · Seats", sagaId: "saga-2" },
+  { href: "/modules", label: "II · Storefront", sagaId: "saga-2" },
   { href: "/letters", label: "III · Letters", sagaId: "saga-3" },
   { href: "/library", label: "IV · Library", sagaId: "saga-4" },
   { href: "/modules", label: "V · Modules", sagaId: "saga-5" },

@@ -131,7 +131,7 @@ export function AppSidebar({ links, houseName }: { links: ShellLink[]; houseName
         <Link href="/" className="st-brand" aria-label={houseName}>
           <Library aria-hidden="true" className="st-brand-mark" />
           <strong>{houseName}</strong>
-          <span>Books, letters, and seats</span>
+          <span>Books, letters, and modules</span>
         </Link>
         <button
           type="button"

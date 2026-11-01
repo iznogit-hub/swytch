@@ -71,8 +71,8 @@ export default function NetherfiendBookPage() {
         {HOUSE_NAME} keeps this book free, and a launch desk for authors who want the same house.
       </p>
       <div className="st-actions">
-        <Link className="st-btn" href="/seats">
-          Founding seats
+        <Link className="st-btn" href="/modules">
+          Author modules
         </Link>
         <Link className="st-btn st-btn-ghost" href="/letters">
           Letters

@@ -5,36 +5,28 @@ import {
   FOUNDING_NOTE,
   MODULES,
   PRICE_NOTICE,
-  TIERS,
   WEBSITE_INCLUDED,
 } from "@/config/storefront";
-import { foundingSeats } from "@/lib/campaign/seats";
 import { checkoutOpen } from "@/lib/shop/ready";
 
 export async function Plans() {
   const pay = checkoutOpen();
-  const ledger = await foundingSeats();
 
   return (
     <div className="st-page">
       <header>
-        <p className="st-kicker">Seats</p>
-        <h1>Free reading. Paid seats.</h1>
+        <p className="st-kicker">Modules</p>
+        <h1>Free reading. Author modules.</h1>
         <p className="st-lede">
-          Readers stay on the free shelf. Authors take a founding seat when they want the launch desk. Prices below are the ones on file.
+          Readers stay on the free shelf. Authors deploy à la carte modules when they want the launch desk.
         </p>
       </header>
 
       <p className="st-note">{PRICE_NOTICE}</p>
       <p className="st-note">{WEBSITE_INCLUDED}</p>
       <p className="st-note">{FOUNDING_NOTE}</p>
-      <p className="st-note">
-        {ledger
-          ? `Ledger: ${ledger.taken} paid ${ledger.taken === 1 ? "seat" : "seats"} of ${ledger.limit}. ${ledger.remaining} remain.`
-          : "Placeholder. This page will not guess how many seats remain until the ledger can be read."}
-      </p>
 
-      <div className="st-plans st-plans-4">
+      <div className="st-plans">
         <article className="st-plan" id="reader">
           <p className="st-kicker">Reader</p>
           <h2>Free</h2>
@@ -48,26 +40,10 @@ export async function Plans() {
             </Link>
           </div>
         </article>
-        {TIERS.map((tier) => (
-          <article key={tier.id} id={tier.id} className={tier.popular ? "st-plan is-popular" : "st-plan"}>
-            <p className="st-kicker">{tier.popular ? "Most called for" : "Founding seat"}</p>
-            <h2>{tier.name}</h2>
-            <p className="st-price">
-              ${tier.priceUsd.toLocaleString("en-US")} <span>{tier.cadence}</span>
-            </p>
-            <p>{tier.summary}</p>
-            <ul className="cb-includes">
-              {tier.includes.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <OfferButton slug={tier.slug} label="Add this seat" checkoutOpen={pay} />
-          </article>
-        ))}
       </div>
 
-      <h2>Single modules</h2>
-      <p className="st-note">Each module starts at the price already listed. A wider scope is a conversation before anyone pays.</p>
+      <h2>Author Desks & Modules</h2>
+      <p className="st-note">Each module starts at the price listed below. Full control, direct author checkout.</p>
       <div className="st-grid">
         {MODULES.map((module) => (
           <article key={module.id} className="st-card">
@@ -98,9 +74,6 @@ export async function Plans() {
         </Link>
         <Link className="st-btn" href="/checkout">
           Checkout
-        </Link>
-        <Link className="st-btn st-btn-ghost" href="/services">
-          Services
         </Link>
       </div>
     </div>

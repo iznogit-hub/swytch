@@ -14,14 +14,14 @@ export const NAV_ICONS: Record<string, string> = {
   "/catalog": "🏛️",
   "/library": "📚",
   "/read/netherfiend": "📜",
-  "/seats": "💺",
+  "/modules": "📦",
   "/letters": "✉️",
   "/cart": "🛒",
 };
 
 export function StoreNav({ links }: { links: readonly { href: string; label: string }[] }) {
   const pathname = usePathname() || "/";
-  const path = pathname === "/tiers" ? "/seats" : pathname;
+  const path = pathname;
   const hideOther = useHideOtherHouse();
   const shown = hideOther
     ? links.filter((link) => !/netherfiend/i.test(link.href) && !/netherfiend/i.test(link.label) && !/\bizno\b/i.test(link.label))

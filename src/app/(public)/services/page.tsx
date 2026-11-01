@@ -38,8 +38,8 @@ export default function ServicesPage() {
           <Link className="ls-btn" href="/netherfiend/authors/apply">
             Book a strategy call
           </Link>
-          <Link className="ls-btn ls-btn-ghost" href="/seats">
-            Saga II, the seats
+          <Link className="ls-btn ls-btn-ghost" href="/modules">
+            Browse Author Modules
           </Link>
         </div>
       </section>

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FOUNDING_NOTE, GUARDIANS, HOUSE_LINE, TIERS } from "@/config/storefront";
+import { FOUNDING_NOTE, GUARDIANS, HOUSE_LINE, MODULES } from "@/config/storefront";
 import { absoluteUrl } from "@/lib/nazarick/site";
 
 export const metadata: Metadata = {
   title: "House",
-  description: "The house for book authors: letters, the library, the launch desk, and the founding seats.",
+  description: "The house for book authors: letters, the library, the launch desk, and author modules.",
   alternates: { canonical: absoluteUrl("/story") },
 };
 
@@ -19,13 +19,13 @@ export default function HousePage() {
       <p className="st-lede">{HOUSE_LINE}.</p>
       <img className="st-hero" src="/stories/gallery/panel_56.jpg" alt="" />
       <p className="st-note">{FOUNDING_NOTE}</p>
-      <h2>Founding seats</h2>
-      <div className="st-plans">
-        {TIERS.map((tier) => (
-          <article key={tier.id} className="st-card">
-            <p className="st-kicker">{tier.name}</p>
-            <p className="st-price">${tier.priceUsd.toLocaleString("en-US")}</p>
-            <p>{tier.summary}</p>
+      <h2>Author Modules</h2>
+      <div className="st-grid">
+        {MODULES.slice(0, 6).map((module) => (
+          <article key={module.id} className="st-card">
+            <p className="st-kicker">{module.name}</p>
+            <p className="st-price">From ${module.fromUsd.toLocaleString("en-US")}</p>
+            <p>{module.summary}</p>
           </article>
         ))}
       </div>
@@ -45,8 +45,8 @@ export default function HousePage() {
         <Link className="st-btn" href="/sagas">
           Series
         </Link>
-        <Link className="st-btn st-btn-ghost" href="/seats">
-          Seats
+        <Link className="st-btn st-btn-ghost" href="/modules">
+          Modules
         </Link>
         <Link className="st-btn st-btn-ghost" href="/letters">
           Letters

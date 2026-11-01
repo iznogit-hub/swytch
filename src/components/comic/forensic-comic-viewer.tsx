@@ -217,11 +217,11 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
               </Link>
             ) : (
               <Link
-                href="/seats"
+                href="/modules"
                 onClick={() => play("click")}
                 className="st-btn text-sm font-semibold"
               >
-                Claim Author Seat →
+                Explore Author Modules →
               </Link>
             )}
           </div>

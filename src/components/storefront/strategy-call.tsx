@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { TIERS } from "@/config/storefront";
+import { MODULES } from "@/config/storefront";
 
 export function StrategyCallForm() {
   const [status, setStatus] = useState<"idle" | "sent" | "error">("idle");
@@ -54,12 +54,13 @@ export function StrategyCallForm() {
         <input name="book" maxLength={200} />
       </label>
       <label>
-        Seat
-        <select name="seat" defaultValue="Ascendant">
-          {TIERS.map((tier) => (
-            <option key={tier.id}>{tier.name}</option>
+        Module / Desk of interest
+        <select name="seat" defaultValue="Reader magnet and BookFunnel">
+          {MODULES.map((module) => (
+            <option key={module.id} value={module.name}>{module.name} (${module.fromUsd})</option>
           ))}
-          <option>Not sure yet</option>
+          <option value="Multiple Desks">Multiple Desks / Full Campaign</option>
+          <option value="Not sure yet">Not sure yet</option>
         </select>
       </label>
       <label>

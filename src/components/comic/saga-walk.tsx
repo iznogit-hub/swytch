@@ -73,7 +73,7 @@ export function SagaPath({ lede }: { lede?: string }) {
         <h1>Walk the sagas.</h1>
         <p className="cb-lede">
           {lede ??
-            "Each room of the house holds the next chapter. The cinema opens Saga I. The seats, letters, library, modules, services, and the book carry the rest."}
+            "Each room of the house holds the next chapter. The cinema opens Saga I. The modules, letters, library, services, and the book carry the rest."}
         </p>
       </header>
       <FoundingCallout>{FOUNDING_LINE}</FoundingCallout>

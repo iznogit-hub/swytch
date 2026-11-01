@@ -12,7 +12,7 @@ import { useHideOtherHouse } from "./pen-separation";
 import { useSfx } from "@/hooks/use-sfx";
 
 const TABS = ["/", "/sagas", "/linker", "/library"] as const;
-const PROMOTED = ["/seats", "/search", "/authors", "/festivals", "/directory"] as const;
+const PROMOTED = ["/modules", "/search", "/authors", "/festivals", "/directory"] as const;
 
 const TAB_ICONS: Record<string, LucideIcon> = {
   "/": Home,

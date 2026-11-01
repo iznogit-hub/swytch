@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { 
   title: "Sign in · Loyalties Space", 
-  description: "Sign in or continue as a sovereign guest to access your books, seats, and syndicate." 
+  description: "Sign in or continue as a sovereign guest to access your books, modules, and syndicate." 
 };
 
 export default async function SignInPage({ searchParams }: { searchParams: Promise<{ error?: string; callbackUrl?: string }> }) {
