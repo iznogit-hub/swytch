@@ -250,8 +250,6 @@ export function NativeAuthCard({ callbackUrl = "/account", onSuccess }: NativeAu
           <span>⚡ Enter as Sovereign Guest</span>
         </button>
       </div>
-        </button>
-      </div>
     </div>
   );
 }
