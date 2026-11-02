@@ -171,12 +171,6 @@ function ContextItem({
   shortcut?: string;
   onClick: () => void;
   destructive?: boolean;
-}: {
-  icon: LucideIcon;
-  label: string;
-  shortcut?: string;
-  onClick: () => void;
-  destructive?: boolean;
 }) {
   const { play } = useSfx();
 
@@ -191,7 +185,7 @@ function ContextItem({
       className={cn(
         "group flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-xs transition-colors select-none font-mono",
         destructive
-          ? "text-amber-600 dark:text-[#ff8800] hover:bg-amber-500/15 hover:text-amber-700 dark:hover:text-[#ffaa00]"
+          ? "text-amber-700 dark:text-[#ff9b21] hover:bg-amber-500/15 hover:text-amber-800 dark:hover:text-[#fff885]"
           : "text-slate-700 dark:text-cyan-100 hover:bg-sky-500/15 hover:text-sky-700 dark:hover:text-sky-300"
       )}
     >
