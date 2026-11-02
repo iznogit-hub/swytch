@@ -421,65 +421,35 @@ export function ComicExperience() {
 
           {/* Right: Comic Code Authority Seal & Tactile Mode Controls */}
           <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-            {/* View Mode Selector */}
+            {/* View Mode Selector - Dual Realm (Hell Molten Magma / Heaven Dawn Gold) */}
             <div className="dc-modebar">
               <button
+                type="button"
                 onClick={() => {
                   setViewMode("cinema");
                   play("click");
                 }}
-                style={{
-                  fontFamily: "var(--font-comic-title)",
-                  fontSize: "1rem",
-                  padding: "6px 12px",
-                  borderRadius: 6,
-                  border: viewMode === "cinema" ? "1px solid #38bdf8" : "1px solid transparent",
-                  backgroundColor: viewMode === "cinema" ? "#38bdf8" : "transparent",
-                  color: viewMode === "cinema" ? "#000000" : "#7dd3fc",
-                  cursor: "pointer",
-                  fontWeight: viewMode === "cinema" ? 800 : 500,
-                  boxShadow: viewMode === "cinema" ? "0 0 15px rgba(56, 189, 248, 0.6)" : "none",
-                }}
+                className={`dc-mode-btn ${viewMode === "cinema" ? "is-active" : ""}`}
               >
                 🎬 Cinema Video
               </button>
               <button
+                type="button"
                 onClick={() => {
                   setViewMode("spread");
                   play("click");
                 }}
-                style={{
-                  fontFamily: "var(--font-comic-title)",
-                  fontSize: "1rem",
-                  padding: "6px 12px",
-                  borderRadius: 6,
-                  border: viewMode === "spread" ? "1px solid #38bdf8" : "1px solid transparent",
-                  backgroundColor: viewMode === "spread" ? "#38bdf8" : "transparent",
-                  color: viewMode === "spread" ? "#000000" : "#7dd3fc",
-                  cursor: "pointer",
-                  fontWeight: viewMode === "spread" ? 800 : 500,
-                  boxShadow: viewMode === "spread" ? "0 0 15px rgba(56, 189, 248, 0.6)" : "none",
-                }}
+                className={`dc-mode-btn ${viewMode === "spread" ? "is-active" : ""}`}
               >
                 📖 Comic Spread
               </button>
               <button
+                type="button"
                 onClick={() => {
                   setViewMode("terminal");
                   play("click");
                 }}
-                style={{
-                  fontFamily: "var(--font-comic-title)",
-                  fontSize: "1rem",
-                  padding: "6px 12px",
-                  borderRadius: 6,
-                  border: viewMode === "terminal" ? "1px solid #38bdf8" : "1px solid transparent",
-                  backgroundColor: viewMode === "terminal" ? "#38bdf8" : "transparent",
-                  color: viewMode === "terminal" ? "#000000" : "#7dd3fc",
-                  cursor: "pointer",
-                  fontWeight: viewMode === "terminal" ? 800 : 500,
-                  boxShadow: viewMode === "terminal" ? "0 0 15px rgba(56, 189, 248, 0.6)" : "none",
-                }}
+                className={`dc-mode-btn ${viewMode === "terminal" ? "is-active" : ""}`}
               >
                 House Desk
               </button>
@@ -490,50 +460,46 @@ export function ComicExperience() {
 
             {/* Sound FX Toggle */}
             <button
+              type="button"
               onClick={toggleMute}
               title={muted ? "Unmute comic sounds" : "Mute comic sounds"}
-              style={{
-                fontFamily: "var(--font-comic-title)",
-                fontSize: "1.05rem",
-                padding: "8px 14px",
-                borderRadius: 10,
-                border: muted ? "1px solid rgba(56, 189, 248, 0.2)" : "1px solid #38bdf8",
-                backgroundColor: muted ? "rgba(2, 6, 17, 0.6)" : "rgba(56, 189, 248, 0.15)",
-                color: muted ? "#64748b" : "#38bdf8",
-                cursor: "pointer",
-                boxShadow: muted ? "none" : "0 0 15px rgba(56, 189, 248, 0.4)",
-              }}
+              className={`dc-sfx-toggle ${muted ? "is-muted" : "is-active"}`}
             >
               {muted ? "🔇 SFX OFF" : "🔊 SFX ON"}
             </button>
 
             {/* Tactical Command Palette Button */}
             <button
+              type="button"
               onClick={() => {
                 setCommandOpen(true);
                 play("click");
               }}
+              className="btn-magma text-xs px-4 py-2"
               style={{
                 fontFamily: "var(--font-comic-title)",
-                fontSize: "1.05rem",
-                padding: "8px 14px",
-                borderRadius: 10,
-                border: "1px solid #ff9b21",
-                background: "linear-gradient(135deg, #ffaa00 0%, #ff5500 100%)",
-                color: "#000000",
-                fontWeight: 900,
-                cursor: "pointer",
-                boxShadow: "0 0 20px rgba(255, 155, 33, 0.65)",
+                letterSpacing: "0.03em",
               }}
             >
               ⚡ GRID OS (⌘K)
             </button>
 
             {/* Comics Code Authority Seal */}
-            <div className="dc-code-seal" style={{ border: "1px solid rgba(255, 255, 255, 0.1)", backgroundColor: "var(--color-bg-secondary, #0c1017)", color: "var(--color-primary, #38bdf8)", borderRadius: 8, padding: "4px 8px" }}>
-              <span className="seal-top" style={{ color: "var(--color-text-secondary, #94a3b8)" }}>APPROVED BY THE</span>
-              <span className="seal-star" style={{ color: "var(--color-primary, #38bdf8)" }}>★ ★ ★</span>
-              <span className="seal-bot" style={{ color: "var(--color-primary, #38bdf8)" }}>LOYALTIES SOVEREIGN CODE</span>
+            <div
+              className="dc-code-seal"
+              style={{
+                border: "1px solid var(--color-border-glass)",
+                backgroundColor: "var(--color-bg-card)",
+                borderRadius: 9999,
+                padding: "4px 12px",
+                display: "inline-flex",
+                flexDirection: "column",
+                alignItems: "center",
+              }}
+            >
+              <span className="seal-top" style={{ color: "var(--color-text-muted)", fontSize: "9px" }}>APPROVED BY THE</span>
+              <span className="seal-star" style={{ color: "var(--color-primary)", fontSize: "10px" }}>★ ★ ★</span>
+              <span className="seal-bot" style={{ color: "var(--color-primary)", fontSize: "9px" }}>LOYALTIES SOVEREIGN CODE</span>
             </div>
           </div>
         </div>
@@ -989,30 +955,35 @@ export function ComicExperience() {
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => {
                       setIsPlaying((p) => !p);
                       play("click");
                     }}
-                    className="ls-btn"
+                    className={isPlaying ? "btn-magma" : "btn-ice"}
                     style={{
-                      padding: "8px 20px",
-                      backgroundColor: isPlaying ? "#ff9b21" : "#38bdf8",
-                      color: "#000000",
+                      padding: "8px 22px",
+                      borderRadius: 9999,
+                      cursor: "pointer",
+                      fontFamily: "var(--font-comic-title)",
+                      fontSize: "1rem",
                       fontWeight: 900,
-                      border: isPlaying ? "1px solid #ffaa44" : "1px solid #38bdf8",
-                      boxShadow: isPlaying ? "0 0 20px rgba(255, 155, 33, 0.7)" : "0 0 20px rgba(56, 189, 248, 0.7)",
                     }}
                   >
                     {isPlaying ? "⏸ Pause Cinema" : "▶ Auto-Play Comic"}
                   </button>
 
                   <button
+                    type="button"
                     onClick={nextPanel}
                     disabled={currentIndex === FLAT_PANELS.length - 1}
-                    className="ls-btn ls-btn-amber"
+                    className="btn-magma"
                     style={{
-                      padding: "8px 16px",
+                      padding: "8px 18px",
+                      borderRadius: 9999,
                       opacity: currentIndex === FLAT_PANELS.length - 1 ? 0.4 : 1,
+                      fontFamily: "var(--font-comic-title)",
+                      fontSize: "1rem",
                     }}
                   >
                     Next Panel →
@@ -1025,7 +996,8 @@ export function ComicExperience() {
                     style={{
                       fontFamily: "var(--font-comic-title)",
                       fontSize: "0.95rem",
-                      color: "#7dd3fc",
+                      color: "var(--color-text-secondary)",
+                      fontWeight: 800,
                     }}
                   >
                     CINEMA SPEED:
@@ -1037,20 +1009,17 @@ export function ComicExperience() {
                   ].map((s) => (
                     <button
                       key={s.ms}
+                      type="button"
                       onClick={() => {
                         setSpeed(s.ms);
                         play("click");
                       }}
+                      className={speed === s.ms ? "btn-magma" : "btn-ice"}
                       style={{
                         fontFamily: "var(--font-comic-title)",
-                        fontSize: "0.95rem",
-                        padding: "4px 10px",
-                        borderRadius: 6,
-                        border: speed === s.ms ? "1px solid #38bdf8" : "1px solid rgba(56, 189, 248, 0.25)",
-                        backgroundColor: speed === s.ms ? "#38bdf8" : "rgba(2, 6, 17, 0.6)",
-                        color: speed === s.ms ? "#000000" : "#7dd3fc",
-                        fontWeight: speed === s.ms ? 900 : 500,
-                        boxShadow: speed === s.ms ? "0 0 12px rgba(56, 189, 248, 0.6)" : "none",
+                        fontSize: "0.9rem",
+                        padding: "4px 12px",
+                        borderRadius: 9999,
                         cursor: "pointer",
                       }}
                     >
@@ -1080,21 +1049,18 @@ export function ComicExperience() {
               return (
                 <button
                   key={sagaSlug}
+                  type="button"
                   onClick={() => {
                     setActiveSagaSpread(sIdx);
                     setCurrentIndex(sIdx * 8);
                     play("click");
                   }}
+                  className={isActive ? "btn-magma" : "btn-ice"}
                   style={{
                     fontFamily: "var(--font-comic-title)",
-                    fontSize: "1.1rem",
-                    padding: "8px 16px",
-                    borderRadius: 10,
-                    border: isActive ? "1.5px solid #38bdf8" : "1px solid rgba(56, 189, 248, 0.25)",
-                    backgroundColor: isActive ? "#38bdf8" : "rgba(2, 7, 18, 0.85)",
-                    color: isActive ? "#000000" : "#7dd3fc",
-                    boxShadow: isActive ? "0 0 20px rgba(56, 189, 248, 0.6)" : "none",
-                    fontWeight: isActive ? 900 : 500,
+                    fontSize: "1rem",
+                    padding: "8px 18px",
+                    borderRadius: 9999,
                     cursor: "pointer",
                     whiteSpace: "nowrap",
                   }}

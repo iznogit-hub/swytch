@@ -40,7 +40,7 @@ export function AccountMenu() {
           play("click");
           setOpen((v) => !v);
         }}
-        className="flex items-center gap-2 p-1.5 pr-3 rounded-full backdrop-blur-2xl bg-[#fbf9f4]/88 dark:bg-[#0e0806]/88 border border-black/8 dark:border-white/12 text-foreground shadow-sm hover:border-amber-500/50 dark:hover:border-[#ff9b21]/50 transition-all duration-200 cursor-pointer active:scale-95"
+        className="flex items-center gap-2 p-1.5 pr-3 rounded-full apple-glass bg-[var(--color-bg-card)]/88 border border-[var(--color-border-glass)] text-foreground shadow-sm hover:border-amber-500/50 dark:hover:border-[#ff9b21]/50 transition-all duration-200 cursor-pointer active:scale-95"
       >
         <span className="relative flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 dark:from-[#ff6a00] dark:to-[#cc2f0e] text-white font-black text-xs shadow-[0_2px_10px_rgba(255,106,0,0.4)]">
           {initial}

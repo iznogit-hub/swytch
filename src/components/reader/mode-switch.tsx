@@ -31,7 +31,7 @@ export function ReaderModeSwitch({ mode, onChange, className = "" }: ReaderModeS
     <div
       role="group"
       aria-label="Reader experience mode"
-      className={`relative inline-flex items-center p-1.5 rounded-full backdrop-blur-3xl bg-[#fbf9f4]/88 dark:bg-[#0e0806]/88 border border-black/8 dark:border-white/12 shadow-[0_8px_30px_rgba(24,28,27,0.08)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.85)] ${className}`}
+      className={`relative inline-flex items-center p-1.5 rounded-full apple-glass bg-[var(--color-bg-card)]/90 border border-[var(--color-border-glass)] shadow-[var(--card-shadow)] ${className}`}
     >
       {/* Comic Mode Button */}
       <button
@@ -43,13 +43,13 @@ export function ReaderModeSwitch({ mode, onChange, className = "" }: ReaderModeS
         className={`relative z-10 flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer ${
           mode === "comic"
             ? "text-sky-950 dark:text-black font-black"
-            : "text-muted-foreground hover:text-sky-600 dark:hover:text-sky-300"
+            : "text-muted-foreground hover:text-sky-600 dark:hover:text-[#ffea79]"
         }`}
       >
         <Clapperboard className="w-3.5 h-3.5" />
         <span>Cinema Comic</span>
         {mode === "comic" && (
-          <span className="flex h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+          <span className="flex h-1.5 w-1.5 rounded-full bg-white dark:bg-black animate-pulse" />
         )}
       </button>
 
@@ -77,7 +77,7 @@ export function ReaderModeSwitch({ mode, onChange, className = "" }: ReaderModeS
       <div
         className={`absolute top-1.5 bottom-1.5 rounded-full transition-all duration-300 ease-out pointer-events-none ${
           mode === "comic"
-            ? "left-1.5 w-[calc(50%-6px)] bg-gradient-to-r from-sky-400 to-cyan-500 border border-sky-300/60 shadow-[0_4px_20px_rgba(56,189,248,0.5),inset_0_1px_0_rgba(255,255,255,0.7)]"
+            ? "left-1.5 w-[calc(50%-6px)] bg-gradient-to-r from-sky-400 to-cyan-500 dark:from-[#ff6a00] dark:via-[#ff9b21] dark:to-[#ffea79] border border-sky-300/60 dark:border-[#ffea79]/80 shadow-[0_4px_20px_rgba(56,189,248,0.5),inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-[0_4px_24px_rgba(255,106,0,0.65),inset_0_1px_0_rgba(255,248,133,0.6)]"
             : "left-[calc(50%+3px)] w-[calc(50%-6px)] bg-gradient-to-r from-amber-400 to-amber-600 dark:from-[#ff6a00] dark:to-[#cc2f0e] border border-amber-300/60 dark:border-[#ff9b21]/70 shadow-[0_4px_20px_rgba(217,119,6,0.4),inset_0_1px_0_rgba(255,255,255,0.5)] dark:shadow-[0_4px_20px_rgba(255,106,0,0.5),inset_0_1px_0_rgba(255,248,133,0.4)]"
         }`}
       />

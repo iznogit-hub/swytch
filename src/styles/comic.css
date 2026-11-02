@@ -1212,32 +1212,157 @@ html.light .dc-caption-box,
   font-weight: 800;
 }
 
-html[data-comic-theme="light"] .dc-modebar,
-html[data-theme="light"] .dc-modebar {
-  background: #f4eee3 !important;
-  border: 1px solid rgba(217, 119, 6, 0.2) !important;
-  box-shadow: 0 2px 10px rgba(217, 119, 6, 0.06) !important;
-}
-
+/* Modebar Apple Glass Capsule (Hell / Heaven Dual Realm) */
 .dc-modebar {
-  display: flex;
+  display: inline-flex;
+  align-items: center;
   flex-wrap: wrap;
   max-width: 100%;
   gap: 4px;
   padding: 4px;
-  border-radius: 10px;
-  border: 2.5px solid var(--border-ink, #090d16);
-  background: #f1f5f9;
+  border-radius: 9999px;
+  background: rgba(18, 12, 10, 0.88);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 120, 40, 0.28);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 200, 120, 0.2);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+html[data-comic-theme="light"] .dc-modebar,
+html[data-theme="light"] .dc-modebar,
+html.light .dc-modebar,
+[data-theme="light"] .dc-modebar {
+  background: rgba(255, 254, 250, 0.92) !important;
+  border: 1px solid rgba(217, 119, 6, 0.25) !important;
+  box-shadow: 0 6px 24px rgba(217, 119, 6, 0.1), inset 0 1px 0 #ffffff !important;
+}
+
+.dc-mode-btn,
 .dc-modebar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   flex: none;
-  min-height: 44px;
-  font-family: var(--font-comic-title), Impact, sans-serif;
-  font-size: 1rem;
-  padding: 6px 12px;
-  border-radius: 6px;
+  min-height: 38px;
+  font-family: var(--font-comic-title), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #a8a29e;
   cursor: pointer;
+  font-weight: 600;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dc-mode-btn:hover,
+.dc-modebar button:hover {
+  color: #ffea79;
+  background: rgba(255, 106, 0, 0.12);
+  border-color: rgba(255, 155, 33, 0.3);
+}
+
+/* Active State in Dark Mode (Hell Realm: Molten Magma River & White-Hot Flare) */
+.dc-mode-btn.is-active,
+.dc-modebar button.is-active {
+  background: linear-gradient(135deg, #ff6a00 0%, #ff9b21 60%, #ffea79 100%) !important;
+  color: #000000 !important;
+  font-weight: 900 !important;
+  border: 1px solid #ffea79 !important;
+  box-shadow: 0 0 20px rgba(255, 106, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  text-shadow: none !important;
+}
+
+/* In Light Mode (Heaven Realm: Celestial Dawn Sunburst) */
+html[data-comic-theme="light"] .dc-mode-btn,
+html[data-theme="light"] .dc-mode-btn,
+html.light .dc-mode-btn,
+[data-theme="light"] .dc-mode-btn,
+html[data-comic-theme="light"] .dc-modebar button,
+html[data-theme="light"] .dc-modebar button,
+html.light .dc-modebar button,
+[data-theme="light"] .dc-modebar button {
+  color: #64748b;
+}
+
+html[data-comic-theme="light"] .dc-mode-btn:hover,
+html[data-theme="light"] .dc-mode-btn:hover,
+html.light .dc-mode-btn:hover,
+[data-theme="light"] .dc-mode-btn:hover,
+html[data-comic-theme="light"] .dc-modebar button:hover,
+html[data-theme="light"] .dc-modebar button:hover,
+html.light .dc-modebar button:hover,
+[data-theme="light"] .dc-modebar button:hover {
+  color: #b45309;
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.25);
+}
+
+html[data-comic-theme="light"] .dc-mode-btn.is-active,
+html[data-theme="light"] .dc-mode-btn.is-active,
+html.light .dc-mode-btn.is-active,
+[data-theme="light"] .dc-mode-btn.is-active,
+html[data-comic-theme="light"] .dc-modebar button.is-active,
+html[data-theme="light"] .dc-modebar button.is-active,
+html.light .dc-modebar button.is-active,
+[data-theme="light"] .dc-modebar button.is-active {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 4px 16px rgba(217, 119, 6, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Sound FX Toggle Pill */
+.dc-sfx-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  font-family: var(--font-comic-title), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  font-weight: 700;
+}
+
+.dc-sfx-toggle.is-muted {
+  background: rgba(18, 12, 10, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #78716c;
+}
+
+.dc-sfx-toggle.is-active {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25) 0%, rgba(14, 165, 233, 0.15) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.6);
+  color: #38bdf8;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+}
+
+html[data-comic-theme="light"] .dc-sfx-toggle.is-muted,
+html[data-theme="light"] .dc-sfx-toggle.is-muted,
+html.light .dc-sfx-toggle.is-muted,
+[data-theme="light"] .dc-sfx-toggle.is-muted {
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #94a3b8;
+}
+
+html[data-comic-theme="light"] .dc-sfx-toggle.is-active,
+html[data-theme="light"] .dc-sfx-toggle.is-active,
+html.light .dc-sfx-toggle.is-active,
+[data-theme="light"] .dc-sfx-toggle.is-active {
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.95) 0%, rgba(186, 230, 253, 0.6) 100%);
+  border: 1px solid rgba(2, 132, 199, 0.45);
+  color: #0369a1;
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.2);
 }
 
 .dc-cinema-grid.is-next {
