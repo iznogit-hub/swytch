@@ -3,13 +3,18 @@
 const STORAGE_KEY = "ls-comic-theme";
 
 function applyTheme(theme: "light" | "dark") {
-  document.documentElement.setAttribute("data-theme", theme);
-  document.documentElement.setAttribute("data-comic-theme", theme);
+  const root = document.documentElement;
+  root.setAttribute("data-theme", theme);
+  root.setAttribute("data-comic-theme", theme);
+  root.classList.remove("light", "dark");
+  root.classList.add(theme);
+  root.style.colorScheme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#fffbfa");
   try {
     localStorage.setItem(STORAGE_KEY, theme);
     localStorage.setItem("loyalties-theme", theme);
+    localStorage.setItem("ls-theme", theme);
   } catch {
     /* private mode */
   }

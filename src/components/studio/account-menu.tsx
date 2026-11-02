@@ -59,17 +59,17 @@ export function AccountMenu() {
           className="absolute right-0 mt-2 w-64 p-2 rounded-2xl bg-[var(--color-bg-card,#ffffff)] border border-[var(--color-border-cyan,rgba(2,132,199,0.25))] shadow-2xl backdrop-blur-2xl z-50 animate-in fade-in zoom-in-95 duration-150 text-[var(--color-text-primary,#0a0f1d)]"
         >
           {/* User Profile Mini Header */}
-          <div className="p-3 mb-1 rounded-xl bg-[var(--color-bg-secondary,#f8fafc)] border border-[var(--color-border-glass,rgba(2,132,199,0.15))]">
+          <div className="p-3 mb-1 rounded-xl bg-[var(--color-bg-secondary,#fff1f2)] border border-[var(--color-border-glass,rgba(255,45,85,0.15))]">
             <div className="flex items-center gap-2.5">
-              <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-[#00f0ff] to-[#0284c7] text-black font-black text-sm shadow-[0_0_10px_rgba(2,132,199,0.4)]">
+              <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff2d55] to-[#e11d48] text-white dark:from-[#00f0ff] dark:to-[#0284c7] dark:text-black font-black text-sm shadow-[0_0_10px_rgba(255,45,85,0.3)] dark:shadow-[0_0_10px_rgba(0,240,255,0.4)]">
                 {initial}
               </span>
               <div className="flex flex-col min-w-0">
-                <span className="text-xs font-bold text-[var(--color-text-primary,#0a0f1d)] truncate">{displayName}</span>
-                <span className="text-[10px] text-[var(--color-primary,#0284c7)] flex items-center gap-1 font-mono">
+                <span className="text-xs font-bold text-[var(--color-text-primary,#231215)] truncate">{displayName}</span>
+                <span className="text-[10px] text-[var(--color-primary,#ff2d55)] flex items-center gap-1 font-mono">
                   {isGuest ? (
                     <>
-                      <Sparkles className="w-2.5 h-2.5 text-[#ff8800]" /> <span className="text-[#ea580c]">Guest Mode</span>
+                      <Sparkles className="w-2.5 h-2.5 text-[#d97706] dark:text-[#ff8800]" /> <span className="text-[#d97706] dark:text-[#ea580c]">Guest Mode</span>
                     </>
                   ) : (
                     user?.email

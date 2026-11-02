@@ -85,11 +85,11 @@ export function Background() {
       ref={containerRef} 
       className="fixed inset-0 z-10 h-full w-full overflow-hidden pointer-events-none"
     >
-      {/* 🧪 DYNAMIC NEURAL GRID - Tron: Legacy Perspective Cyan Grid */}
+      {/* 🧪 DYNAMIC NEURAL GRID - Tron: Legacy Perspective Cyan Grid (Dark Mode Only) */}
       <div
         ref={gridRef}
         className={cn(
-          "absolute inset-[-20%] h-[140%] w-[140%] transition-opacity duration-1000",
+          "absolute inset-[-20%] h-[140%] w-[140%] transition-opacity duration-1000 hidden dark:block",
           "bg-[linear-gradient(to_right,rgba(0,240,255,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,240,255,0.12)_1px,transparent_1px)]",
           "bg-[size:50px_50px]",
           "mask-[radial-gradient(ellipse_80%_80%_at_50%_50%,#000_20%,transparent_100%)]",
@@ -97,12 +97,12 @@ export function Background() {
         )}
       />
 
-      {/* 🧪 AMBIENT GLOWS: Tron Cyan & Tron Amber Dual Energy Horizon */}
-      <div className={cn("absolute top-[-5%] left-[-5%] w-[45%] h-[45%] bg-[#00f0ff]/8 blur-[140px] rounded-full mix-blend-screen animate-pulse transition-opacity duration-700", isFocusMode && "opacity-20")} />
-      <div className={cn("absolute bottom-[-5%] right-[-5%] w-[45%] h-[45%] bg-[#ff8800]/8 blur-[140px] rounded-full mix-blend-screen animate-pulse [animation-delay:1.5s] transition-opacity duration-700", isFocusMode && "opacity-20")} />
+      {/* 🧪 AMBIENT GLOWS: Tron Cyan & Tron Amber Dual Energy Horizon (Dark Mode Only) */}
+      <div className={cn("absolute top-[-5%] left-[-5%] w-[45%] h-[45%] bg-[#00f0ff]/8 blur-[140px] rounded-full mix-blend-screen animate-pulse transition-opacity duration-700 hidden dark:block", isFocusMode && "opacity-20")} />
+      <div className={cn("absolute bottom-[-5%] right-[-5%] w-[45%] h-[45%] bg-[#ff8800]/8 blur-[140px] rounded-full mix-blend-screen animate-pulse [animation-delay:1.5s] transition-opacity duration-700 hidden dark:block", isFocusMode && "opacity-20")} />
 
-      {/* 🧪 DIGITAL GRAIN */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay brightness-125">
+      {/* 🧪 DIGITAL GRAIN (Dark Mode Only) */}
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay brightness-125 hidden dark:block">
         <svg className="h-full w-full">
           <filter id="hudNoise"><feTurbulence type="fractalNoise" baseFrequency="0.80" numOctaves="4" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
           <rect width="100%" height="100%" filter="url(#hudNoise)" />

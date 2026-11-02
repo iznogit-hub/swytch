@@ -55,34 +55,34 @@ export async function HomeStage() {
         </h1>
         <p className="st-lede text-base sm:text-lg">{HOUSE_LINE}.</p>
 
-        {/* Dual-System Cinema Comic Feature Callout - Tron: Legacy Cyber Deck */}
-        <div className="mt-6 p-6 rounded-2xl bg-gradient-to-r from-black via-[#020714] to-[#041226] border border-[#00f0ff]/40 shadow-[0_0_35px_rgba(0,240,255,0.25)] flex flex-wrap items-center justify-between gap-4">
+        {/* Dual-System Cinema Comic Feature Callout - Dual Theme Harmonized */}
+        <div className="mt-6 p-6 rounded-2xl bg-gradient-to-r from-[#fff1f2] via-[#ffe4e6] to-[#fffbfa] border border-rose-200 shadow-[0_4px_24px_rgba(225,29,72,0.08)] dark:bg-gradient-to-r dark:from-black dark:via-[#020714] dark:to-[#041226] dark:border-[#00f0ff]/40 dark:shadow-[0_0_35px_rgba(0,240,255,0.25)] flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-xl">
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#00f0ff]/15 text-[#00f0ff] border border-[#00f0ff]/40 shadow-[0_0_10px_rgba(0,240,255,0.25)]">
+              <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#ff2d55]/10 text-[#ff2d55] border border-[#ff2d55]/25 dark:bg-[#00f0ff]/15 dark:text-[#00f0ff] dark:border-[#00f0ff]/40 dark:shadow-[0_0_10px_rgba(0,240,255,0.25)]">
                 ★ DUAL-SYSTEM READER
               </span>
-              <span className="text-[10px] font-bold text-[#ff8800] tracking-wide">
+              <span className="text-[10px] font-bold text-[#d97706] dark:text-[#ff8800] tracking-wide">
                 56 Interactive Panels + Clean Book Rails
               </span>
             </div>
-            <h2 className="text-xl md:text-2xl font-black text-white tracking-tight">
+            <h2 className="text-xl md:text-2xl font-black text-[#231215] dark:text-white tracking-tight">
               Experience the Sagas in Cinema Comic Mode
             </h2>
-            <p className="text-sm text-slate-300 mt-1">
+            <p className="text-sm text-[#5c4046] dark:text-slate-300 mt-1">
               Read free books with character dialogue bubbles, dynamic sound effect bursts, or switch to clean editorial reading anytime.
             </p>
           </div>
           <div className="flex items-center gap-3">
             <Link
               href="/sagas?mode=comic"
-              className="px-5 py-2.5 text-sm font-black rounded-lg bg-[#00f0ff] text-black shadow-[0_0_20px_rgba(0,240,255,0.6)] hover:bg-white hover:shadow-[0_0_25px_rgba(0,240,255,0.9)] transition-all flex items-center gap-2"
+              className="px-5 py-2.5 text-sm font-black rounded-lg bg-[#ff2d55] text-white shadow-[0_4px_14px_rgba(255,45,85,0.3)] hover:brightness-110 dark:bg-[#00f0ff] dark:text-black dark:shadow-[0_0_20px_rgba(0,240,255,0.6)] dark:hover:bg-white dark:hover:shadow-[0_0_25px_rgba(0,240,255,0.9)] transition-all flex items-center gap-2"
             >
               🎭 Launch Cinema Comic
             </Link>
             <Link
               href="/linker"
-              className="px-4 py-2.5 text-sm font-bold rounded-lg bg-[#ff8800]/15 text-[#ff8800] border border-[#ff8800]/50 shadow-[0_0_15px_rgba(255,136,0,0.25)] hover:bg-[#ff8800] hover:text-black hover:shadow-[0_0_20px_rgba(255,136,0,0.6)] transition-all flex items-center gap-2"
+              className="px-4 py-2.5 text-sm font-bold rounded-lg bg-[#d97706]/10 text-[#d97706] border border-[#d97706]/30 hover:bg-[#d97706] hover:text-white dark:bg-[#ff8800]/15 dark:text-[#ff8800] dark:border-[#ff8800]/50 dark:shadow-[0_0_15px_rgba(255,136,0,0.25)] dark:hover:bg-[#ff8800] dark:hover:text-black dark:hover:shadow-[0_0_20px_rgba(255,136,0,0.6)] transition-all flex items-center gap-2"
             >
               ⚡ Linker Syndicates
             </Link>
