@@ -314,14 +314,13 @@ export function ComicExperience() {
       <section className="ls-wrap" style={{ marginTop: 16, marginBottom: 20 }}>
         {/* Daily Premiere Live Festival Alert Marquee */}
         <div
+          className="apple-glass"
           style={{
             marginBottom: 14,
             padding: "10px 18px",
-            backgroundColor: "var(--color-bg-card, #ffffff)",
-            color: "var(--color-text-primary)",
-            border: "1.5px solid var(--color-amber, #ea580c)",
+            border: "1.5px solid var(--color-amber, #ff6a00)",
             borderRadius: 14,
-            boxShadow: "var(--shadow-comic, 0 4px 20px rgba(234, 88, 12, 0.15))",
+            boxShadow: "0 8px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -332,28 +331,28 @@ export function ComicExperience() {
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <span
               style={{
-                backgroundColor: "#ffaa00",
+                backgroundColor: "var(--color-amber, #ff9b21)",
                 color: "#000000",
                 fontFamily: "var(--font-comic-title)",
                 fontSize: "1rem",
                 padding: "2px 10px",
                 borderRadius: 4,
-                border: "1px solid #ffdd44",
+                border: "1px solid var(--color-amber-light, #ffea79)",
                 fontWeight: 900,
-                boxShadow: "0 0 12px rgba(255, 170, 0, 0.6)",
+                boxShadow: "0 0 12px rgba(255, 106, 0, 0.5)",
               }}
             >
               ● LIVE TONIGHT
             </span>
-            <span style={{ fontWeight: 800, fontSize: "0.98rem", color: "#f0fdff" }}>
+            <span style={{ fontWeight: 800, fontSize: "0.98rem", color: "var(--color-text-primary)" }}>
               The Daily Premiere: Sovereign Desk for Indie Authors — New guest, live reading, Q&amp;A, and author syndicates every night!
             </span>
           </div>
 
           <Link
             href="/#premiere"
-            className="ls-btn ls-btn-amber"
-            style={{ padding: "6px 16px", fontSize: "0.95rem" }}
+            className="btn-magma"
+            style={{ padding: "6px 16px", fontSize: "0.95rem", borderRadius: 9999 }}
           >
             Enter Daily Premiere Stage →
           </Link>
@@ -362,7 +361,6 @@ export function ComicExperience() {
         <div
           className="dc-sheet dc-mast"
           style={{
-            backgroundColor: "var(--color-bg-card, #ffffff)",
             border: "1.5px solid var(--color-border-cyan)",
             borderRadius: 16,
             padding: "16px 20px",
@@ -551,7 +549,7 @@ export function ComicExperience() {
             flexWrap: "wrap",
             gap: 12,
             padding: "10px 18px",
-            backgroundColor: "var(--color-bg-card, #ffffff)",
+            backgroundColor: "var(--color-bg-card, rgba(18, 12, 10, 0.88))",
             border: "1px solid var(--color-border-cyan, rgba(2, 132, 199, 0.2))",
             borderRadius: 16,
             boxShadow: "var(--card-shadow)",
@@ -660,7 +658,7 @@ export function ComicExperience() {
           <div
             className="dc-sheet"
             style={{
-              backgroundColor: "var(--color-bg-card, #ffffff)",
+              backgroundColor: "var(--color-bg-card, rgba(18, 12, 10, 0.88))",
               border: "1.5px solid var(--color-border-cyan)",
               borderRadius: 20,
               padding: "24px 28px",
@@ -801,15 +799,7 @@ export function ComicExperience() {
               <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
                 {/* Character Dialogue Speech Balloon */}
                 {current.speakerQuote && (
-                  <div
-                    className="dc-speech-bubble"
-                    style={{
-                      backgroundColor: "var(--color-bg-card, #ffffff)",
-                      border: "1.5px solid var(--color-border-cyan)",
-                      boxShadow: "var(--card-shadow)",
-                      color: "var(--color-text-primary)",
-                    }}
-                  >
+                  <div className="dc-speech-bubble">
                     <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
                       {current.speaker === "izno" ? (
                         <div
@@ -876,48 +866,32 @@ export function ComicExperience() {
                       </span>
                     </div>
 
-                    <p style={{ fontSize: "1.12rem", fontStyle: "italic", margin: 0, color: "var(--color-text-primary)" }}>
+                    <p style={{ fontSize: "1.12rem", fontStyle: "italic", margin: 0 }}>
                       &ldquo;{houseVoice(current.speakerQuote)}&rdquo;
                     </p>
-                    <div className="dc-speech-tail" style={{ borderTopColor: "var(--color-border-cyan)" }} />
-                    <div className="dc-speech-tail-inner" style={{ borderTopColor: "var(--color-bg-card, #ffffff)" }} />
+                    <div className="dc-speech-tail" />
+                    <div className="dc-speech-tail-inner" />
                   </div>
                 )}
 
                 {/* Classic DC Narrative Caption Box */}
-                <div
-                  className="dc-caption-box"
-                  style={{
-                    backgroundColor: "var(--color-bg-secondary, #f8fafc)",
-                    border: "1.5px solid var(--color-border-amber, rgba(234, 88, 12, 0.4))",
-                    boxShadow: "var(--card-shadow-amber)",
-                    color: "var(--color-text-primary)",
-                  }}
-                >
-                  <div className="dc-caption-header" style={{ color: "var(--color-amber, #ea580c)", fontWeight: 800 }}>
+                <div className="dc-caption-box">
+                  <div className="dc-caption-header" style={{ color: "var(--color-amber, #ff9b21)", fontWeight: 800 }}>
                     <span>★ NARRATOR:</span>
-                    <span style={{ color: "var(--color-primary, #0284c7)" }}>{current.sagaNumber}</span>
+                    <span style={{ color: "var(--color-primary, #38bdf8)" }}>{current.sagaNumber}</span>
                   </div>
-                  <p style={{ fontSize: "1.05rem", margin: 0, color: "var(--color-text-primary)" }}>
+                  <p style={{ fontSize: "1.05rem", margin: 0 }}>
                     {houseVoice(current.prose)}
                   </p>
                 </div>
 
                 {/* Swarm Solution Callout (The Countermeasure) */}
                 {current.swarmSolution && (
-                  <div
-                    className="dc-house-desk"
-                    style={{
-                      backgroundColor: "var(--color-bg-card, #ffffff)",
-                      border: "1.5px solid var(--color-border-cyan, rgba(2, 132, 199, 0.4))",
-                      boxShadow: "var(--card-shadow)",
-                      color: "var(--color-text-primary)",
-                    }}
-                  >
-                    <div className="dc-caption-header" style={{ color: "var(--color-primary, #0284c7)", fontWeight: 800 }}>
+                  <div className="dc-house-desk">
+                    <div className="dc-caption-header" style={{ color: "var(--color-primary, #38bdf8)", fontWeight: 800 }}>
                       <span>★ HOUSE DESK</span>
                     </div>
-                    <p style={{ color: "var(--color-text-primary)" }}>{houseVoice(current.swarmSolution)}</p>
+                    <p>{houseVoice(current.swarmSolution)}</p>
                   </div>
                 )}
               </div>
@@ -1110,7 +1084,7 @@ export function ComicExperience() {
             const panels = currentSaga.panels;
 
             return (
-              <div className="dc-comic-page" style={{ backgroundColor: "var(--color-bg-card, #ffffff)", border: "1.5px solid var(--color-border-cyan, rgba(2, 132, 199, 0.25))", borderRadius: 20, padding: 24, boxShadow: "var(--card-shadow)" }}>
+              <div className="dc-comic-page" style={{ backgroundColor: "var(--color-bg-card, rgba(18, 12, 10, 0.88))", border: "1.5px solid var(--color-border-cyan, rgba(2, 132, 199, 0.25))", borderRadius: 20, padding: 24, boxShadow: "var(--card-shadow)" }}>
                 {/* Comic Issue Masthead Top Header */}
                 <div
                   style={{
@@ -1165,7 +1139,7 @@ export function ComicExperience() {
                         display: "flex",
                         flexDirection: "column",
                         justifyContent: "center",
-                        backgroundColor: "var(--color-bg-secondary, #f8fafc)",
+                        backgroundColor: "var(--color-bg-secondary, rgba(14, 8, 6, 0.88))",
                         borderLeft: "2px solid var(--color-border-cyan)",
                       }}
                     >
@@ -1250,7 +1224,7 @@ export function ComicExperience() {
                     <div
                       className="dc-spread-quad"
                       style={{
-                        backgroundColor: "var(--color-bg-card, #ffffff)",
+                        backgroundColor: "var(--color-bg-card, rgba(18, 12, 10, 0.88))",
                         border: "1.5px solid var(--color-border-cyan)",
                         padding: 16,
                         borderRadius: "0 12px 12px 12px",
@@ -1347,8 +1321,9 @@ export function ComicExperience() {
       {viewMode === "terminal" && (
         <section className="ls-wrap">
           <div
+            className="apple-glass"
             style={{
-              backgroundColor: "var(--color-bg-card, #ffffff)",
+              backgroundColor: "var(--color-bg-card, rgba(18, 12, 10, 0.88))",
               border: "1.5px solid var(--color-border-cyan)",
               borderRadius: 20,
               padding: "28px",
@@ -1449,7 +1424,7 @@ export function ComicExperience() {
                 <div
                   key={agent.name}
                   style={{
-                    backgroundColor: "var(--color-bg-secondary, #f8fafc)",
+                    backgroundColor: "var(--color-bg-secondary, rgba(14, 8, 6, 0.88))",
                     border: "1.5px solid var(--color-border-cyan, rgba(2, 132, 199, 0.2))",
                     borderRadius: 14,
                     padding: 18,
@@ -1524,7 +1499,7 @@ export function ComicExperience() {
             {/* Interactive Swarm Live Diagnostic Simulator */}
             <div
               style={{
-                backgroundColor: "var(--color-bg-primary, #ffffff)",
+                backgroundColor: "var(--color-bg-primary, #080504)",
                 border: "2px solid var(--color-border-cyan)",
                 borderRadius: 14,
                 padding: 20,
@@ -1565,7 +1540,7 @@ export function ComicExperience() {
 
               <div
                 style={{
-                  backgroundColor: "var(--color-bg-secondary, #f8fafc)",
+                  backgroundColor: "var(--color-bg-secondary, rgba(14, 8, 6, 0.88))",
                   padding: 14,
                   borderRadius: 8,
                   border: "1px solid var(--color-border-cyan, rgba(2, 132, 199, 0.2))",
@@ -1600,8 +1575,9 @@ export function ComicExperience() {
       {currentIndex >= 12 && currentIndex <= 24 && (
         <section className="ls-wrap" style={{ marginTop: 32 }}>
           <div
+            className="apple-glass"
             style={{
-              backgroundColor: "var(--color-bg-card, #ffffff)",
+              backgroundColor: "var(--color-bg-card, rgba(18, 12, 10, 0.88))",
               border: "1.5px solid var(--color-border-cyan)",
               borderRadius: 18,
               padding: "28px 32px",
@@ -1676,7 +1652,7 @@ export function ComicExperience() {
                     padding: "12px 16px",
                     borderRadius: 10,
                     border: "1px solid var(--color-border-cyan, rgba(2, 132, 199, 0.25))",
-                    backgroundColor: "var(--color-bg-primary, #ffffff)",
+                    backgroundColor: "var(--color-bg-primary, #080504)",
                     color: "var(--color-text-primary)",
                     fontFamily: "var(--font-comic-body)",
                     fontWeight: 700,
@@ -1692,7 +1668,7 @@ export function ComicExperience() {
                     padding: "12px 16px",
                     borderRadius: 10,
                     border: "1px solid var(--color-border-cyan, rgba(2, 132, 199, 0.25))",
-                    backgroundColor: "var(--color-bg-primary, #ffffff)",
+                    backgroundColor: "var(--color-bg-primary, #080504)",
                     color: "var(--color-text-primary)",
                     fontFamily: "var(--font-comic-body)",
                     fontWeight: 700,
@@ -1709,7 +1685,7 @@ export function ComicExperience() {
                     padding: "12px 16px",
                     borderRadius: 10,
                     border: "1px solid var(--color-border-cyan, rgba(2, 132, 199, 0.25))",
-                    backgroundColor: "var(--color-bg-primary, #ffffff)",
+                    backgroundColor: "var(--color-bg-primary, #080504)",
                     color: "var(--color-text-primary)",
                     fontFamily: "var(--font-comic-body)",
                     fontWeight: 700,
@@ -1729,8 +1705,9 @@ export function ComicExperience() {
       {currentIndex >= 44 && (
         <section className="ls-wrap" style={{ marginTop: 36 }}>
           <div
+            className="apple-glass"
             style={{
-              backgroundColor: "var(--color-bg-card, #ffffff)",
+              backgroundColor: "var(--color-bg-card, rgba(18, 12, 10, 0.88))",
               border: "1.5px solid var(--color-border-cyan)",
               borderRadius: 22,
               padding: "36px 32px",
@@ -2008,8 +1985,9 @@ export function ComicExperience() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
+            className="apple-glass"
             style={{
-              backgroundColor: "var(--color-bg-card, #ffffff)",
+              backgroundColor: "var(--color-bg-card, rgba(18, 12, 10, 0.92))",
               border: "1.5px solid var(--color-border-cyan, rgba(2, 132, 199, 0.25))",
               borderRadius: 18,
               boxShadow: "0 20px 60px rgba(0, 0, 0, 0.35)",
@@ -2060,7 +2038,7 @@ export function ComicExperience() {
                     padding: "10px 14px",
                     borderRadius: 8,
                     border: "1px solid var(--color-border-glass, rgba(2, 132, 199, 0.18))",
-                    backgroundColor: "var(--color-bg-secondary, #f8fafc)",
+                    backgroundColor: "var(--color-bg-secondary, rgba(14, 8, 6, 0.88))",
                     color: "var(--color-text-primary)",
                     cursor: "pointer",
                     textAlign: "left",
@@ -2072,7 +2050,7 @@ export function ComicExperience() {
                     e.currentTarget.style.transform = "translateX(4px)";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = "var(--color-bg-secondary, #f8fafc)";
+                    e.currentTarget.style.backgroundColor = "var(--color-bg-secondary, rgba(14, 8, 6, 0.88))";
                     e.currentTarget.style.borderColor = "var(--color-border-glass, rgba(2, 132, 199, 0.18))";
                     e.currentTarget.style.transform = "none";
                   }}
