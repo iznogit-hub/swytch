@@ -39,7 +39,7 @@ export default function ModulesPage() {
             letterSpacing: "-0.035em",
             lineHeight: 1.05,
             margin: "0 0 12px 0",
-            color: "var(--color-text-primary, #0a0f1d)",
+            color: "var(--color-text-primary)",
           }}
         >
           Author Desks & Modules
@@ -47,10 +47,10 @@ export default function ModulesPage() {
         <p
           style={{
             fontSize: "1.15rem",
-            fontWeight: 600,
+            fontWeight: 500,
             maxWidth: "68ch",
             margin: "0 auto 16px",
-            color: "var(--color-text-secondary, #0369a1)",
+            color: "var(--color-text-secondary)",
             lineHeight: 1.5,
           }}
         >
@@ -127,7 +127,7 @@ export default function ModulesPage() {
                   style={{
                     fontSize: "1.45rem",
                     margin: "0 0 8px 0",
-                    color: "var(--color-text-primary, #0a0f1d)",
+                    color: "var(--color-text-primary)",
                     letterSpacing: "-0.02em",
                   }}
                 >
@@ -137,7 +137,7 @@ export default function ModulesPage() {
                 <p
                   style={{
                     fontSize: "0.95rem",
-                    color: "var(--color-text-muted, #475569)",
+                    color: "var(--color-text-secondary)",
                     lineHeight: 1.45,
                     margin: "0 0 20px 0",
                   }}

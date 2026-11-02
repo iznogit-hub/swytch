@@ -130,9 +130,11 @@ export function TechGuide() {
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
-                backgroundColor: "var(--color-bg-card, #000000)",
-                border: "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.25))",
-                boxShadow: "var(--card-shadow, 0 0 20px rgba(0, 240, 255, 0.15))",
+                backgroundColor: "var(--color-bg-card, #0f141f)",
+                border: "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
+                boxShadow: "var(--card-shadow)",
+                borderRadius: 14,
+                padding: 22,
               }}
             >
               <div>
@@ -148,29 +150,32 @@ export function TechGuide() {
                       backgroundColor: isAmber ? "var(--wash-amber)" : "var(--wash-blue)",
                       color: isAmber ? "var(--color-amber, #ff8800)" : "var(--color-primary, #00f0ff)",
                       border: isAmber
-                        ? "1px solid var(--color-border-amber, rgba(255, 136, 0, 0.4))"
-                        : "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.35))",
+                        ? "1px solid var(--color-border-amber, rgba(255, 136, 0, 0.25))"
+                        : "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.25))",
                     }}
                   >
                     {item.agentName}
                   </span>
                 </div>
-                <h3 style={{ fontSize: "1.15rem", marginBottom: 10, color: "var(--color-text-primary, #ffffff)" }}>{item.question}</h3>
-                <p style={{ fontSize: "0.92rem", color: "var(--color-text-secondary, #7dd3fc)", marginBottom: 14 }}>
-                  <strong>The Headache:</strong> {item.theOldHeadache}
+                <h3 style={{ fontSize: "1.2rem", marginBottom: 10, color: "var(--color-text-primary, #f8fafc)", fontWeight: 700 }}>{item.question}</h3>
+                <p style={{ fontSize: "0.95rem", color: "var(--color-text-secondary, #94a3b8)", marginBottom: 14, lineHeight: 1.55 }}>
+                  <strong style={{ color: "var(--color-text-primary, #f8fafc)" }}>The Headache:</strong> {item.theOldHeadache}
                 </p>
               </div>
               <div
                 style={{
-                  backgroundColor: "var(--wash-blue, rgba(0, 240, 255, 0.08))",
-                  border: "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.3))",
+                  backgroundColor: "var(--wash-blue, rgba(0, 240, 255, 0.05))",
+                  borderLeft: "3px solid var(--color-primary, #00f0ff)",
+                  borderTop: "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
+                  borderRight: "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
+                  borderBottom: "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
                   borderRadius: 10,
                   padding: "12px 14px",
                   marginTop: 12,
                 }}
               >
-                <p style={{ fontSize: "0.9rem", color: "var(--color-text-primary, #ffffff)", fontWeight: 600, margin: 0 }}>
-                  💡 <strong>The house fix:</strong> {item.theAgentSolution}
+                <p style={{ fontSize: "0.9rem", color: "var(--color-text-primary, #f8fafc)", fontWeight: 500, margin: 0, lineHeight: 1.5 }}>
+                  💡 <strong style={{ color: "var(--color-primary, #00f0ff)" }}>The house fix:</strong> {item.theAgentSolution}
                 </p>
               </div>
             </Frame>

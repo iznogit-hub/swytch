@@ -40,7 +40,7 @@ export function SagasViewer() {
           gap: 8,
           overflowX: "auto",
           paddingBottom: 12,
-          borderBottom: "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.25))",
+          borderBottom: "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
           marginBottom: 24,
         }}
       >
@@ -58,16 +58,16 @@ export function SagasViewer() {
                 borderRadius: "999px",
                 border: isActive
                   ? "1px solid var(--color-primary, #00f0ff)"
-                  : "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.25))",
+                  : "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
                 fontWeight: 700,
                 fontSize: "0.88rem",
                 cursor: "pointer",
                 whiteSpace: "nowrap",
                 backgroundColor: isActive
                   ? "var(--color-primary, #00f0ff)"
-                  : "var(--color-bg-card, #000000)",
-                color: isActive ? "#000000" : "var(--color-text-primary, #ffffff)",
-                boxShadow: isActive ? "0 0 15px rgba(0, 240, 255, 0.45)" : "none",
+                  : "var(--color-bg-card, #0f141f)",
+                color: isActive ? "#000000" : "var(--color-text-primary, #f8fafc)",
+                boxShadow: isActive ? "0 4px 16px -2px rgba(0, 240, 255, 0.35)" : "none",
                 transition: "all 0.15s ease",
               }}
             >
@@ -85,9 +85,9 @@ export function SagasViewer() {
           gridTemplateColumns: "minmax(320px, 1fr) 1fr",
           gap: 32,
           alignItems: "center",
-          backgroundColor: "var(--color-bg-card, #000000)",
-          border: "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.25))",
-          boxShadow: "var(--card-shadow, 0 0 25px rgba(0, 240, 255, 0.2))",
+          backgroundColor: "var(--color-bg-card, #0f141f)",
+          border: "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
+          boxShadow: "var(--card-shadow)",
           borderRadius: 16,
           padding: 32,
         }}
@@ -101,9 +101,9 @@ export function SagasViewer() {
               aspectRatio: "1 / 1",
               borderRadius: 12,
               overflow: "hidden",
-              border: "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.35))",
-              boxShadow: "0 0 20px rgba(0, 240, 255, 0.2)",
-              backgroundColor: "var(--color-bg-secondary, #020612)",
+              border: "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.1))",
+              boxShadow: "0 10px 30px -10px rgba(0, 0, 0, 0.6)",
+              backgroundColor: "var(--color-bg-secondary, #0c1017)",
             }}
           >
             <Image
@@ -126,10 +126,10 @@ export function SagasViewer() {
             <span
               style={{
                 fontSize: "0.82rem",
-                fontWeight: 800,
+                fontWeight: 700,
                 textTransform: "uppercase",
                 letterSpacing: "0.08em",
-                color: "var(--color-text-secondary, #7dd3fc)",
+                color: "var(--color-text-muted, #64748b)",
               }}
             >
               Panel {activePanelIndex + 1} of 8 · Image #{currentPanel.panelNumber}
@@ -138,12 +138,11 @@ export function SagasViewer() {
               style={{
                 fontSize: "0.82rem",
                 fontWeight: 800,
-                backgroundColor: "var(--wash-amber, rgba(255, 136, 0, 0.12))",
+                backgroundColor: "var(--wash-amber, rgba(255, 136, 0, 0.08))",
                 color: "var(--color-amber, #ff8800)",
                 padding: "3px 10px",
                 borderRadius: "999px",
-                border: "1px solid var(--color-border-amber, rgba(255, 136, 0, 0.4))",
-                boxShadow: "0 0 10px rgba(255, 136, 0, 0.2)",
+                border: "1px solid var(--color-border-amber, rgba(255, 136, 0, 0.25))",
               }}
             >
               {currentSaga.tag}
@@ -170,8 +169,9 @@ export function SagasViewer() {
                 fontSize: "2rem",
                 marginTop: 6,
                 marginBottom: 10,
-                color: "var(--color-text-primary, #ffffff)",
+                color: "var(--color-text-primary, #f8fafc)",
                 fontWeight: 800,
+                letterSpacing: "-0.025em",
               }}
             >
               {currentPanel.title}
@@ -179,8 +179,8 @@ export function SagasViewer() {
             <p
               style={{
                 fontSize: "1.12rem",
-                lineHeight: 1.6,
-                color: "var(--color-text-secondary, #7dd3fc)",
+                lineHeight: 1.65,
+                color: "var(--color-text-secondary, #94a3b8)",
               }}
             >
               {currentPanel.prose}
@@ -191,18 +191,21 @@ export function SagasViewer() {
           {currentPanel.swarmSolution && (
             <div
               style={{
-                backgroundColor: "var(--wash-blue, rgba(0, 240, 255, 0.08))",
-                border: "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.35))",
+                backgroundColor: "var(--wash-blue, rgba(0, 240, 255, 0.05))",
+                borderLeft: "3px solid var(--color-primary, #00f0ff)",
+                borderTop: "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
+                borderRight: "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
+                borderBottom: "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
                 borderRadius: 12,
                 padding: "16px 20px",
-                boxShadow: "0 0 15px rgba(0, 240, 255, 0.15)",
+                boxShadow: "0 8px 24px -6px rgba(0, 0, 0, 0.5)",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
                 <span style={{ fontSize: "1rem", color: "var(--color-primary, #00f0ff)" }}>⚡</span>
                 <strong
                   style={{
-                    fontSize: "0.88rem",
+                    fontSize: "0.85rem",
                     textTransform: "uppercase",
                     letterSpacing: "0.08em",
                     color: "var(--color-primary, #00f0ff)",
@@ -214,9 +217,10 @@ export function SagasViewer() {
               <p
                 style={{
                   fontSize: "0.95rem",
-                  color: "var(--color-text-primary, #ffffff)",
-                  fontWeight: 600,
+                  color: "var(--color-text-primary, #f8fafc)",
+                  fontWeight: 500,
                   margin: 0,
+                  lineHeight: 1.55,
                 }}
               >
                 {houseVoice(currentPanel.swarmSolution ?? "")}
@@ -246,11 +250,6 @@ export function SagasViewer() {
               className="ls-btn"
               style={{
                 flex: 1,
-                backgroundColor: "var(--color-primary, #00f0ff)",
-                color: "#000000",
-                fontWeight: 800,
-                border: "1px solid var(--color-primary, #00f0ff)",
-                boxShadow: "0 0 15px rgba(0, 240, 255, 0.3)",
                 opacity:
                   activeSagaIndex === SAGAS.length - 1 &&
                   activePanelIndex === currentSaga.panels.length - 1
@@ -270,13 +269,13 @@ export function SagasViewer() {
                 onClick={() => setActivePanelIndex(pIdx)}
                 style={{
                   flex: 1,
-                  height: 6,
+                  height: 5,
                   borderRadius: 999,
                   border: "none",
                   backgroundColor:
                     pIdx === activePanelIndex
                       ? "var(--color-primary, #00f0ff)"
-                      : "var(--color-border-cyan, rgba(0, 240, 255, 0.25))",
+                      : "var(--color-border-glass, rgba(255, 255, 255, 0.12))",
                   boxShadow:
                     pIdx === activePanelIndex
                       ? "0 0 8px var(--color-primary, #00f0ff)"

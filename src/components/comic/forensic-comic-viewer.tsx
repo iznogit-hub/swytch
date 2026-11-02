@@ -65,7 +65,7 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-[var(--color-text-primary,#ffffff)] tracking-tight mb-3 leading-[1.05]">
                 {saga.romanNumeral}: {saga.title}
               </h1>
-              <p className="text-xl sm:text-2xl font-bold text-[var(--color-text-secondary,#7dd3fc)] italic mb-4 leading-snug">
+              <p className="text-xl sm:text-2xl font-bold text-[var(--color-text-secondary,#cbd5e1)] italic mb-4 leading-snug">
                 {saga.subtitle}
               </p>
             </div>

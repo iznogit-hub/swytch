@@ -19,28 +19,28 @@ export default function ReadIndexPage() {
       {/* Editorial Room Header */}
       <header className="max-w-4xl">
         <p className="ls-kicker">Sovereign Reading Room</p>
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-[var(--color-text-primary,#0a0f1d)] tracking-tight mt-2 mb-4 leading-[1.08]">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-[var(--color-text-primary)] tracking-tight mt-2 mb-4 leading-[1.08]">
           Open a Graphic Novel or Book
         </h1>
-        <p className="text-lg sm:text-xl text-[var(--color-text-muted,#475569)] font-medium leading-relaxed">
+        <p className="text-lg sm:text-xl text-[var(--color-text-secondary)] font-medium leading-relaxed">
           The official Loyalties reading sanctuary. Experience all 7 interactive graphic novel sagas, read our flagship dark fantasy novella, or explore rights-cleared literary classics directly on screen.
         </p>
       </header>
 
       {/* Featured: Graphic Novel Comic Sagas */}
       <section className="space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-3 border-b border-[var(--color-border-cyan,rgba(0,240,255,0.3))]">
+        <div className="flex flex-wrap items-end justify-between gap-4 pb-3 border-b border-[var(--color-border-glass)]">
           <div>
-            <span className="text-xs font-black uppercase tracking-wider text-[var(--color-primary,#00f0ff)]">
+            <span className="text-xs font-black uppercase tracking-wider text-[var(--color-primary)]">
               ★ VISUAL CINEMA NOVEL
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[var(--color-text-primary,#0a0f1d)] tracking-tight mt-1">
+            <h2 className="text-2xl sm:text-3xl font-black text-[var(--color-text-primary)] tracking-tight mt-1">
               The 7 Author Sagas · 56-Panel Graphic Novel
             </h2>
           </div>
           <Link
             href="/sagas"
-            className="st-btn font-bold text-sm flex items-center gap-2"
+            className="ls-btn font-bold text-sm flex items-center gap-2"
           >
             <span>Launch Cinema Player (All 56 Panels)</span>
             <span>→</span>
@@ -52,7 +52,7 @@ export default function ReadIndexPage() {
           {DETAILED_SAGAS.map((saga) => (
             <div
               key={saga.slug}
-              className="st-card group flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--color-border-cyan,rgba(0,240,255,0.3))] p-0 transition-all duration-300 hover:scale-[1.02]"
+              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--color-border-glass)] bg-[var(--color-bg-card)] p-0 transition-all duration-300 hover:border-[var(--color-border-cyan)] hover:shadow-lg"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/90">
                 <Image
@@ -64,27 +64,27 @@ export default function ReadIndexPage() {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-                <span className="absolute top-3 left-3 text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md bg-black/85 text-[var(--color-primary,#00f0ff)] border border-[var(--color-border-cyan,rgba(0,240,255,0.4))] shadow">
+                <span className="absolute top-3 left-3 text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md bg-black/85 text-[var(--color-primary)] border border-[var(--color-border-glass)] shadow">
                   {saga.romanNumeral} · ISSUE #{saga.issueNumber}
                 </span>
-                <span className="absolute bottom-3 left-3 text-xs font-bold text-sky-200">
+                <span className="absolute bottom-3 left-3 text-xs font-bold text-slate-300">
                   8 Illustrated Panels
                 </span>
               </div>
 
               <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                 <div>
-                  <h3 className="text-xl font-black text-[var(--color-text-primary,#0a0f1d)] tracking-tight leading-snug">
+                  <h3 className="text-xl font-black text-[var(--color-text-primary)] tracking-tight leading-snug">
                     {saga.title}
                   </h3>
-                  <p className="text-xs text-[var(--color-text-muted,#475569)] font-medium mt-1.5 line-clamp-2">
+                  <p className="text-xs text-[var(--color-text-secondary)] font-medium mt-1.5 line-clamp-2">
                     {saga.subtitle}
                   </p>
                 </div>
 
                 <Link
                   href={`/sagas/${saga.slug}`}
-                  className="st-btn st-btn-ghost w-full text-center font-bold text-xs py-2.5 flex items-center justify-center gap-1.5"
+                  className="ls-btn ls-btn-ghost w-full text-center font-bold text-xs py-2.5 flex items-center justify-center gap-1.5"
                 >
                   <span>Open Comic Reader</span>
                   <span>→</span>
@@ -97,18 +97,18 @@ export default function ReadIndexPage() {
 
       {/* Featured: Flagship Novella */}
       <section className="space-y-6 pt-4">
-        <div className="pb-3 border-b border-[var(--color-border-cyan,rgba(0,240,255,0.3))]">
-          <span className="text-xs font-black uppercase tracking-wider text-[var(--color-amber,#ff8800)]">
+        <div className="pb-3 border-b border-[var(--color-border-glass)]">
+          <span className="text-xs font-black uppercase tracking-wider text-[var(--color-amber)]">
             ★ DARK FANTASY FLAGSHIP
           </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-[var(--color-text-primary,#0a0f1d)] tracking-tight mt-1">
+          <h2 className="text-2xl sm:text-3xl font-black text-[var(--color-text-primary)] tracking-tight mt-1">
             {FLAGSHIP.title}: {FLAGSHIP.subtitle}
           </h2>
         </div>
 
-        <Frame className="p-6 sm:p-8 rounded-3xl space-y-6">
+        <Frame className="p-6 sm:p-8 rounded-3xl space-y-6 bg-[var(--color-bg-card)] border border-[var(--color-border-glass)]">
           <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-6 sm:gap-8 items-start">
-            <div className="relative aspect-[3/4] w-full max-w-[240px] rounded-2xl overflow-hidden border border-[var(--color-border-cyan,rgba(0,240,255,0.35))] shadow-2xl bg-black/80 mx-auto md:mx-0">
+            <div className="relative aspect-[3/4] w-full max-w-[240px] rounded-2xl overflow-hidden border border-[var(--color-border-glass)] shadow-2xl bg-black/80 mx-auto md:mx-0">
               <Image
                 src="/stories/izno.jpg"
                 alt="Netherfiend Book Cover"
@@ -119,19 +119,19 @@ export default function ReadIndexPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
               <div className="absolute bottom-3 left-3 right-3 text-center">
-                <span className="text-xs font-black uppercase text-[var(--color-primary,#00f0ff)]">By {FLAGSHIP.author}</span>
+                <span className="text-xs font-black uppercase text-[var(--color-primary)]">By {FLAGSHIP.author}</span>
               </div>
             </div>
 
             <div className="space-y-4">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-primary,#00f0ff)]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">
                   {FLAGSHIP.world}
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-black text-[var(--color-text-primary,#0a0f1d)] tracking-tight mt-1 mb-2">
+                <h3 className="text-2xl sm:text-3xl font-black text-[var(--color-text-primary)] tracking-tight mt-1 mb-2">
                   {FLAGSHIP.tagline} {FLAGSHIP.taglineAlt}
                 </h3>
-                <p className="text-sm sm:text-base text-[var(--color-text-primary,#0a0f1d)] font-medium leading-relaxed">
+                <p className="text-sm sm:text-base text-[var(--color-text-secondary)] font-medium leading-relaxed">
                   {FLAGSHIP.summary}
                 </p>
               </div>
@@ -140,7 +140,7 @@ export default function ReadIndexPage() {
                 {FLAGSHIP.genres.map((g) => (
                   <span
                     key={g}
-                    className="px-3 py-1 rounded-full bg-[var(--wash-blue,rgba(0,240,255,0.1))] text-[var(--color-primary,#00f0ff)] border border-[var(--color-border-cyan,rgba(0,240,255,0.25))]"
+                    className="px-3 py-1 rounded-full bg-[var(--wash-blue)] text-[var(--color-primary)] border border-[var(--color-border-cyan)]"
                   >
                     {g}
                   </span>
@@ -150,7 +150,7 @@ export default function ReadIndexPage() {
               <div className="flex flex-wrap items-center gap-3 pt-3">
                 <Link
                   href="/read/netherfiend"
-                  className="st-btn font-bold text-sm px-6 py-3 flex items-center gap-2"
+                  className="ls-btn font-bold text-sm px-6 py-3 flex items-center gap-2"
                 >
                   <span>Read in Browser</span>
                   <span>→</span>
@@ -158,14 +158,14 @@ export default function ReadIndexPage() {
                 <a
                   href="/books/netherfiend.epub"
                   download
-                  className="st-btn st-btn-ghost text-xs font-bold px-4 py-2.5"
+                  className="ls-btn ls-btn-ghost text-xs font-bold px-4 py-2.5"
                 >
                   Download EPUB
                 </a>
                 <a
                   href="/books/netherfiend.pdf"
                   download
-                  className="st-btn st-btn-ghost text-xs font-bold px-4 py-2.5"
+                  className="ls-btn ls-btn-ghost text-xs font-bold px-4 py-2.5"
                 >
                   Download PDF
                 </a>
@@ -177,29 +177,29 @@ export default function ReadIndexPage() {
 
       {/* Section: Public Domain Classics */}
       <section className="space-y-6 pt-4">
-        <div className="pb-3 border-b border-[var(--color-border-cyan,rgba(0,240,255,0.3))]">
-          <span className="text-xs font-black uppercase tracking-wider text-[var(--color-text-muted,#475569)]">
+        <div className="pb-3 border-b border-[var(--color-border-glass)]">
+          <span className="text-xs font-black uppercase tracking-wider text-[var(--color-text-muted)]">
             RIGHTS-CLEARED ARCHIVE
           </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-[var(--color-text-primary,#0a0f1d)] tracking-tight mt-1">
+          <h2 className="text-2xl sm:text-3xl font-black text-[var(--color-text-primary)] tracking-tight mt-1">
             Book Bank &amp; Literary Classics
           </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {STARTER_PUBLIC_DOMAIN.map((book) => (
-            <Frame key={book.id} className="p-6 rounded-2xl flex flex-col justify-between space-y-4">
+            <Frame key={book.id} className="p-6 rounded-2xl flex flex-col justify-between space-y-4 bg-[var(--color-bg-card)] border border-[var(--color-border-glass)]">
               <div>
-                <p className="text-xs font-bold text-[var(--color-primary,#00f0ff)] uppercase tracking-wider mb-1">
+                <p className="text-xs font-bold text-[var(--color-primary)] uppercase tracking-wider mb-1">
                   Public domain
                 </p>
-                <h3 className="text-lg font-bold text-[var(--color-text-primary,#0a0f1d)] leading-snug">
+                <h3 className="text-lg font-bold text-[var(--color-text-primary)] leading-snug">
                   {book.title}
                 </h3>
-                <p className="text-xs text-[var(--color-text-muted,#475569)] mt-1">{book.author}</p>
+                <p className="text-xs text-[var(--color-text-muted)] mt-1">{book.author}</p>
               </div>
               <Link
-                className="st-btn st-btn-ghost text-xs font-bold py-2 text-center"
+                className="ls-btn ls-btn-ghost text-xs font-bold py-2 text-center"
                 href={`/read/pd-${book.id}`}
               >
                 Read in Browser

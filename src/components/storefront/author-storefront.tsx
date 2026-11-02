@@ -890,13 +890,13 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
                   segment: "Reviewers / ARC",
                   pct: author.audienceClustering.reviewers,
                   desc: "Vetted readers who leave honest reviews. Receive watermarked advance digital copies.",
-                  color: "var(--color-text-secondary, #7dd3fc)",
+                  color: "var(--color-amber, #ff8800)",
                 },
                 {
                   segment: "Quiet / Hibernating",
                   pct: author.audienceClustering.quietReaders,
                   desc: "Readers who have gone quiet. Nurtured with calm, non-salesy reconnection letters.",
-                  color: "var(--ink-muted, #38bdf8)",
+                  color: "var(--color-text-muted, #64748b)",
                 },
               ].map((c) => (
                 <div

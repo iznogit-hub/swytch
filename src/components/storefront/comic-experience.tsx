@@ -318,7 +318,7 @@ export function ComicExperience() {
             marginBottom: 14,
             padding: "10px 18px",
             backgroundColor: "var(--color-bg-card, #ffffff)",
-            color: "var(--color-text-primary, #0a0f1d)",
+            color: "var(--color-text-primary)",
             border: "1.5px solid var(--color-amber, #ea580c)",
             borderRadius: 14,
             boxShadow: "var(--shadow-comic, 0 4px 20px rgba(234, 88, 12, 0.15))",
@@ -363,7 +363,7 @@ export function ComicExperience() {
           className="dc-sheet dc-mast"
           style={{
             backgroundColor: "var(--color-bg-card, #ffffff)",
-            border: "1.5px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))",
+            border: "1.5px solid var(--color-border-cyan)",
             borderRadius: 16,
             padding: "16px 20px",
             boxShadow: "var(--card-shadow)",
@@ -376,7 +376,7 @@ export function ComicExperience() {
         >
           {/* Left: DC Corner Issue Box & Issue Title */}
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div className="dc-corner-box" style={{ minWidth: 68, backgroundColor: "var(--wash-blue, rgba(2, 132, 199, 0.08))", border: "1px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))", borderRadius: 10, padding: 4 }}>
+            <div className="dc-corner-box" style={{ minWidth: 68, backgroundColor: "var(--wash-blue, rgba(2, 132, 199, 0.08))", border: "1px solid var(--color-border-cyan)", borderRadius: 10, padding: 4 }}>
               <span className="dc-logo" style={{ color: "var(--color-primary, #00f0ff)", fontWeight: 900 }}>GRID / SAGA</span>
               <div
                 style={{
@@ -400,7 +400,7 @@ export function ComicExperience() {
                 />
               </div>
               <span className="dc-issue" style={{ color: "var(--color-amber, #ffaa00)", fontWeight: 800 }}>#{current.sagaIndex + 1}</span>
-              <span className="dc-price" style={{ color: "var(--color-text-secondary, #7dd3fc)" }}>FREE · 100%</span>
+              <span className="dc-price" style={{ color: "var(--color-text-secondary)" }}>FREE · 100%</span>
             </div>
 
             <div>
@@ -412,8 +412,8 @@ export function ComicExperience() {
                   letterSpacing: "-0.035em",
                   lineHeight: 1.05,
                   margin: 0,
-                  color: "var(--color-text-primary, #0a0f1d)",
-                  textShadow: "var(--text-glow-cyan, none)",
+                  color: "var(--color-text-primary)",
+                  textShadow: "none",
                 }}
               >
                 {houseVoice(current.sagaNumber)}: {houseVoice(current.sagaTitle)}
@@ -532,10 +532,10 @@ export function ComicExperience() {
             </button>
 
             {/* Comics Code Authority Seal */}
-            <div className="dc-code-seal" style={{ border: "1px solid rgba(0, 240, 255, 0.4)", backgroundColor: "rgba(0, 240, 255, 0.08)", color: "#00f0ff", borderRadius: 8, padding: "4px 8px" }}>
-              <span className="seal-top" style={{ color: "#7dd3fc" }}>APPROVED BY THE</span>
-              <span className="seal-star" style={{ color: "#00f0ff", textShadow: "0 0 8px #00f0ff" }}>★ ★ ★</span>
-              <span className="seal-bot" style={{ color: "#00f0ff" }}>LOYALTIES SOVEREIGN CODE</span>
+            <div className="dc-code-seal" style={{ border: "1px solid rgba(255, 255, 255, 0.1)", backgroundColor: "var(--color-bg-secondary, #0c1017)", color: "var(--color-primary, #00f0ff)", borderRadius: 8, padding: "4px 8px" }}>
+              <span className="seal-top" style={{ color: "var(--color-text-secondary, #94a3b8)" }}>APPROVED BY THE</span>
+              <span className="seal-star" style={{ color: "var(--color-primary, #00f0ff)" }}>★ ★ ★</span>
+              <span className="seal-bot" style={{ color: "var(--color-primary, #00f0ff)" }}>LOYALTIES SOVEREIGN CODE</span>
             </div>
           </div>
         </div>
@@ -661,7 +661,7 @@ export function ComicExperience() {
             className="dc-sheet"
             style={{
               backgroundColor: "var(--color-bg-card, #ffffff)",
-              border: "1.5px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))",
+              border: "1.5px solid var(--color-border-cyan)",
               borderRadius: 20,
               padding: "24px 28px",
               boxShadow: "var(--card-shadow)",
@@ -687,8 +687,8 @@ export function ComicExperience() {
                     fontWeight: 900,
                     letterSpacing: "-0.03em",
                     margin: 0,
-                    color: "var(--color-text-primary, #0a0f1d)",
-                    textShadow: "var(--text-glow-cyan, none)",
+                    color: "var(--color-text-primary)",
+                    textShadow: "none",
                   }}
                 >
                   {houseVoice(current.title)}
@@ -701,7 +701,7 @@ export function ComicExperience() {
                     padding: "3px 10px",
                     borderRadius: 999,
                     backgroundColor: "var(--wash-blue, rgba(2, 132, 199, 0.12))",
-                    border: "1px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))",
+                    border: "1px solid var(--color-border-cyan)",
                     color: "var(--color-primary, #0284c7)",
                   }}
                 >
@@ -729,7 +729,7 @@ export function ComicExperience() {
                 style={{
                   position: "relative",
                   borderRadius: 14,
-                  border: "2px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))",
+                  border: "2px solid var(--color-border-cyan)",
                   boxShadow: "var(--card-shadow)",
                   overflow: "hidden",
                   backgroundColor: "#000000",
@@ -805,9 +805,9 @@ export function ComicExperience() {
                     className="dc-speech-bubble"
                     style={{
                       backgroundColor: "var(--color-bg-card, #ffffff)",
-                      border: "1.5px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))",
+                      border: "1.5px solid var(--color-border-cyan)",
                       boxShadow: "var(--card-shadow)",
-                      color: "var(--color-text-primary, #0a0f1d)",
+                      color: "var(--color-text-primary)",
                     }}
                   >
                     <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
@@ -876,10 +876,10 @@ export function ComicExperience() {
                       </span>
                     </div>
 
-                    <p style={{ fontSize: "1.12rem", fontStyle: "italic", margin: 0, color: "var(--color-text-primary, #0a0f1d)" }}>
+                    <p style={{ fontSize: "1.12rem", fontStyle: "italic", margin: 0, color: "var(--color-text-primary)" }}>
                       &ldquo;{houseVoice(current.speakerQuote)}&rdquo;
                     </p>
-                    <div className="dc-speech-tail" style={{ borderTopColor: "var(--color-border-cyan, rgba(2, 132, 199, 0.35))" }} />
+                    <div className="dc-speech-tail" style={{ borderTopColor: "var(--color-border-cyan)" }} />
                     <div className="dc-speech-tail-inner" style={{ borderTopColor: "var(--color-bg-card, #ffffff)" }} />
                   </div>
                 )}
@@ -891,14 +891,14 @@ export function ComicExperience() {
                     backgroundColor: "var(--color-bg-secondary, #f8fafc)",
                     border: "1.5px solid var(--color-border-amber, rgba(234, 88, 12, 0.4))",
                     boxShadow: "var(--card-shadow-amber)",
-                    color: "var(--color-text-primary, #0a0f1d)",
+                    color: "var(--color-text-primary)",
                   }}
                 >
                   <div className="dc-caption-header" style={{ color: "var(--color-amber, #ea580c)", fontWeight: 800 }}>
                     <span>★ NARRATOR:</span>
                     <span style={{ color: "var(--color-primary, #0284c7)" }}>{current.sagaNumber}</span>
                   </div>
-                  <p style={{ fontSize: "1.05rem", margin: 0, color: "var(--color-text-primary, #0a0f1d)" }}>
+                  <p style={{ fontSize: "1.05rem", margin: 0, color: "var(--color-text-primary)" }}>
                     {houseVoice(current.prose)}
                   </p>
                 </div>
@@ -911,13 +911,13 @@ export function ComicExperience() {
                       backgroundColor: "var(--color-bg-card, #ffffff)",
                       border: "1.5px solid var(--color-border-cyan, rgba(2, 132, 199, 0.4))",
                       boxShadow: "var(--card-shadow)",
-                      color: "var(--color-text-primary, #0a0f1d)",
+                      color: "var(--color-text-primary)",
                     }}
                   >
                     <div className="dc-caption-header" style={{ color: "var(--color-primary, #0284c7)", fontWeight: 800 }}>
                       <span>★ HOUSE DESK</span>
                     </div>
-                    <p style={{ color: "var(--color-text-primary, #0a0f1d)" }}>{houseVoice(current.swarmSolution)}</p>
+                    <p style={{ color: "var(--color-text-primary)" }}>{houseVoice(current.swarmSolution)}</p>
                   </div>
                 )}
               </div>
@@ -1126,10 +1126,10 @@ export function ComicExperience() {
                     <span className="ls-kicker" style={{ margin: 0, color: "var(--color-primary, #0284c7)" }}>
                       ISSUE #{activeSagaSpread + 1} · {currentSaga.tag}
                     </span>
-                    <h2 style={{ fontSize: "2.4rem", marginTop: 4, marginBottom: 0, color: "var(--color-text-primary, #0a0f1d)", textShadow: "var(--text-glow-cyan, none)" }}>
+                    <h2 style={{ fontSize: "2.4rem", marginTop: 4, marginBottom: 0, color: "var(--color-text-primary)", textShadow: "none" }}>
                       {currentSaga.number}: {currentSaga.title}
                     </h2>
-                    <p style={{ fontStyle: "italic", fontWeight: 700, color: "var(--color-text-secondary, #0369a1)", margin: 0 }}>
+                    <p style={{ fontStyle: "italic", fontWeight: 700, color: "var(--color-text-secondary)", margin: 0 }}>
                       {currentSaga.subtitle}
                     </p>
                   </div>
@@ -1146,7 +1146,7 @@ export function ComicExperience() {
                 {/* DC Graphic Novel Asymmetric 4-Tier Grid */}
                 <div className="dc-page-gutter">
                   {/* TIER 1: Massive Hero Splash Panel (Panel 1) */}
-                  <div className="dc-panel dc-spread-hero" style={{ border: "2px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))", boxShadow: "var(--card-shadow)", borderRadius: 14, overflow: "hidden" }}>
+                  <div className="dc-panel dc-spread-hero" style={{ border: "2px solid var(--color-border-cyan)", boxShadow: "var(--card-shadow)", borderRadius: 14, overflow: "hidden" }}>
                     <div style={{ position: "relative", minHeight: 320 }}>
                       <Image
                         src={`/stories/gallery/${panels[0].filename}`}
@@ -1166,11 +1166,11 @@ export function ComicExperience() {
                         flexDirection: "column",
                         justifyContent: "center",
                         backgroundColor: "var(--color-bg-secondary, #f8fafc)",
-                        borderLeft: "2px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))",
+                        borderLeft: "2px solid var(--color-border-cyan)",
                       }}
                     >
                       <h3 style={{ fontSize: "1.6rem", color: "var(--color-primary, #0284c7)" }}>{panels[0].title}</h3>
-                      <p style={{ fontSize: "1.05rem", fontWeight: 700, color: "var(--color-text-primary, #0a0f1d)", marginTop: 8 }}>
+                      <p style={{ fontSize: "1.05rem", fontWeight: 700, color: "var(--color-text-primary)", marginTop: 8 }}>
                         {panels[0].prose}
                       </p>
                     </div>
@@ -1179,7 +1179,7 @@ export function ComicExperience() {
                   {/* TIER 2: Dual Action Battle Panels (Panels 2 & 3) */}
                   <div className="dc-spread-pair">
                     {[panels[1], panels[2]].map((p, pSubIdx) => (
-                      <div key={p.filename} className="dc-panel" style={{ height: 320, border: "2px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))", borderRadius: 12, overflow: "hidden", boxShadow: "var(--card-shadow)" }}>
+                      <div key={p.filename} className="dc-panel" style={{ height: 320, border: "2px solid var(--color-border-cyan)", borderRadius: 12, overflow: "hidden", boxShadow: "var(--card-shadow)" }}>
                         <Image
                           src={`/stories/gallery/${p.filename}`}
                           alt={p.title}
@@ -1189,7 +1189,7 @@ export function ComicExperience() {
                           style={{ objectFit: "cover" }}
                         />
                         <span className="dc-panel-badge" style={{ backgroundColor: "var(--color-primary, #0284c7)", color: "#ffffff", fontWeight: 900 }}>PANEL {pSubIdx + 2}</span>
-                        <div className="dc-panel-caption" style={{ backgroundColor: "var(--color-bg-card, rgba(255, 255, 255, 0.96))", borderTop: "1.5px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))", color: "var(--color-text-primary, #0a0f1d)" }}>
+                        <div className="dc-panel-caption" style={{ backgroundColor: "var(--color-bg-card)", borderTop: "1.5px solid var(--color-border-cyan)", color: "var(--color-text-primary)" }}>
                           <strong style={{ color: "var(--color-primary, #0284c7)" }}>{p.title}:</strong> {p.prose}
                         </div>
                       </div>
@@ -1221,7 +1221,7 @@ export function ComicExperience() {
                       className="dc-panel-caption"
                       style={{
                         background: "var(--wash-amber, rgba(234, 88, 12, 0.15))",
-                        color: "var(--color-text-primary, #0a0f1d)",
+                        color: "var(--color-text-primary)",
                         fontWeight: 800,
                         borderTop: "2px solid var(--color-amber, #ea580c)",
                       }}
@@ -1239,7 +1239,7 @@ export function ComicExperience() {
                         fontFamily: "var(--font-comic-title)",
                         fontSize: "1.2rem",
                         padding: "6px 16px",
-                        border: "1px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))",
+                        border: "1px solid var(--color-border-cyan)",
                         borderRadius: "8px 8px 0 0",
                         display: "inline-block",
                       }}
@@ -1251,7 +1251,7 @@ export function ComicExperience() {
                       className="dc-spread-quad"
                       style={{
                         backgroundColor: "var(--color-bg-card, #ffffff)",
-                        border: "1.5px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))",
+                        border: "1.5px solid var(--color-border-cyan)",
                         padding: 16,
                         borderRadius: "0 12px 12px 12px",
                         boxShadow: "var(--card-shadow)",
@@ -1277,14 +1277,14 @@ export function ComicExperience() {
                           <div
                             className="dc-panel-caption"
                             style={{
-                              background: "var(--color-bg-card, rgba(255, 255, 255, 0.96))",
-                              borderTop: "1.5px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))",
-                              color: "var(--color-text-primary, #0a0f1d)",
+                              background: "var(--color-bg-card)",
+                              borderTop: "1.5px solid var(--color-border-cyan)",
+                              color: "var(--color-text-primary)",
                               fontSize: "0.85rem",
                             }}
                           >
                             <strong style={{ color: "var(--color-primary, #0284c7)" }}>{p.title}</strong>
-                            <p style={{ margin: "4px 0 0 0", color: "var(--color-text-muted, #475569)" }}>{p.prose.slice(0, 85)}...</p>
+                            <p style={{ margin: "4px 0 0 0", color: "var(--color-text-muted)" }}>{p.prose.slice(0, 85)}...</p>
                           </div>
                         </div>
                       ))}
@@ -1349,7 +1349,7 @@ export function ComicExperience() {
           <div
             style={{
               backgroundColor: "var(--color-bg-card, #ffffff)",
-              border: "1.5px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))",
+              border: "1.5px solid var(--color-border-cyan)",
               borderRadius: 20,
               padding: "28px",
               boxShadow: "var(--card-shadow)",
@@ -1365,13 +1365,13 @@ export function ComicExperience() {
                     letterSpacing: "-0.035em",
                     lineHeight: 1.05,
                     margin: 0,
-                    color: "var(--color-text-primary, #0a0f1d)",
-                    textShadow: "var(--text-glow-cyan, none)",
+                    color: "var(--color-text-primary)",
+                    textShadow: "none",
                   }}
                 >
                   Six offices for the founding three
                 </h2>
-                <p style={{ fontWeight: 600, color: "var(--color-text-secondary, #0369a1)", marginTop: 6, fontSize: "1.05rem" }}>
+                <p style={{ fontWeight: 600, color: "var(--color-text-secondary)", marginTop: 6, fontSize: "1.05rem" }}>
                   Real-time telemetry and countermeasure protocols for book authors.
                 </p>
               </div>
@@ -1477,7 +1477,7 @@ export function ComicExperience() {
                         {agent.name[0]}
                       </div>
                       <div>
-                        <h4 style={{ margin: 0, fontSize: "1.2rem", color: "var(--color-text-primary, #0a0f1d)" }}>{agent.name}</h4>
+                        <h4 style={{ margin: 0, fontSize: "1.2rem", color: "var(--color-text-primary)" }}>{agent.name}</h4>
                         <span style={{ fontSize: "0.8rem", fontWeight: 800, color: "var(--color-primary, #0284c7)" }}>
                           {agent.title}
                         </span>
@@ -1499,7 +1499,7 @@ export function ComicExperience() {
                     </span>
                   </div>
 
-                  <p style={{ fontSize: "0.92rem", fontWeight: 600, marginBlock: 12, color: "var(--color-text-muted, #475569)" }}>
+                  <p style={{ fontSize: "0.92rem", fontWeight: 600, marginBlock: 12, color: "var(--color-text-muted)" }}>
                     {agent.action}
                   </p>
 
@@ -1514,7 +1514,7 @@ export function ComicExperience() {
                       justifyContent: "space-between",
                     }}
                   >
-                    <span style={{ color: "var(--color-text-secondary, #0369a1)" }}>Domain: {agent.jurisdiction}</span>
+                    <span style={{ color: "var(--color-text-secondary)" }}>Domain: {agent.jurisdiction}</span>
                     <span style={{ color: "var(--color-amber, #ea580c)" }}>Sync: {agent.latency}</span>
                   </div>
                 </div>
@@ -1525,10 +1525,10 @@ export function ComicExperience() {
             <div
               style={{
                 backgroundColor: "var(--color-bg-primary, #ffffff)",
-                border: "2px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))",
+                border: "2px solid var(--color-border-cyan)",
                 borderRadius: 14,
                 padding: 20,
-                color: "var(--color-text-primary, #0a0f1d)",
+                color: "var(--color-text-primary)",
                 fontFamily: "monospace",
                 boxShadow: "var(--card-shadow)",
               }}
@@ -1572,7 +1572,7 @@ export function ComicExperience() {
                   minHeight: 110,
                   fontSize: "0.9rem",
                   lineHeight: 1.5,
-                  color: "var(--color-text-primary, #0a0f1d)",
+                  color: "var(--color-text-primary)",
                 }}
               >
                 {diagnosticLog.length === 0 ? (
@@ -1602,27 +1602,27 @@ export function ComicExperience() {
           <div
             style={{
               backgroundColor: "var(--color-bg-card, #ffffff)",
-              border: "1.5px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))",
+              border: "1.5px solid var(--color-border-cyan)",
               borderRadius: 18,
               padding: "28px 32px",
               boxShadow: "var(--card-shadow)",
-              color: "var(--color-text-primary, #0a0f1d)",
+              color: "var(--color-text-primary)",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
               <div>
-                <h2 style={{ fontFamily: "var(--font-display, var(--st-font))", fontSize: "clamp(2rem, 4.5vw, 2.8rem)", fontWeight: 900, letterSpacing: "-0.03em", marginTop: 0, marginBottom: 6, color: "var(--color-text-primary, #0a0f1d)", textShadow: "var(--text-glow-cyan, none)" }}>
+                <h2 style={{ fontFamily: "var(--font-display, var(--st-font))", fontSize: "clamp(2rem, 4.5vw, 2.8rem)", fontWeight: 900, letterSpacing: "-0.03em", marginTop: 0, marginBottom: 6, color: "var(--color-text-primary)", textShadow: "none" }}>
                   Join the Author Sovereign Dossier
                 </h2>
-                <p style={{ fontWeight: 600, color: "var(--color-text-secondary, #0369a1)", maxWidth: "65ch", fontSize: "1.05rem" }}>
+                <p style={{ fontWeight: 600, color: "var(--color-text-secondary)", maxWidth: "65ch", fontSize: "1.05rem" }}>
                   The first three founding authors leave a name. The house writes back about the letters, the file, and the launch desk.
                 </p>
               </div>
 
-              <div className="dc-corner-box" style={{ backgroundColor: "var(--wash-blue, rgba(2, 132, 199, 0.08))", border: "1px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))", borderRadius: 10, padding: 6 }}>
+              <div className="dc-corner-box" style={{ backgroundColor: "var(--wash-blue, rgba(2, 132, 199, 0.08))", border: "1px solid var(--color-border-cyan)", borderRadius: 10, padding: 6 }}>
                 <span className="dc-logo" style={{ color: "var(--color-primary, #0284c7)" }}>DOSSIER</span>
                 <span className="dc-issue" style={{ color: "var(--color-amber, #ea580c)" }}>#AUTH</span>
-                <span className="dc-price" style={{ color: "var(--color-text-muted, #475569)" }}>SECURE</span>
+                <span className="dc-price" style={{ color: "var(--color-text-muted)" }}>SECURE</span>
               </div>
             </div>
 
@@ -1641,7 +1641,7 @@ export function ComicExperience() {
                 }}
               >
                 <div>
-                  <h4 style={{ margin: 0, color: "#00f0ff", fontSize: "1.2rem", textShadow: "0 0 8px #00f0ff" }}>
+                  <h4 style={{ margin: 0, color: "var(--color-primary, #00f0ff)", fontSize: "1.2rem", fontWeight: 800 }}>
                     ★ AUTHOR IDENTITY REGISTERED: {penName || authorName || authorEmail}
                   </h4>
                   <p style={{ margin: 0, color: "#e0f2fe", fontSize: "0.9rem", fontWeight: 700 }}>
@@ -1677,7 +1677,7 @@ export function ComicExperience() {
                     borderRadius: 10,
                     border: "1px solid var(--color-border-cyan, rgba(2, 132, 199, 0.25))",
                     backgroundColor: "var(--color-bg-primary, #ffffff)",
-                    color: "var(--color-text-primary, #0a0f1d)",
+                    color: "var(--color-text-primary)",
                     fontFamily: "var(--font-comic-body)",
                     fontWeight: 700,
                     fontSize: "0.95rem",
@@ -1693,7 +1693,7 @@ export function ComicExperience() {
                     borderRadius: 10,
                     border: "1px solid var(--color-border-cyan, rgba(2, 132, 199, 0.25))",
                     backgroundColor: "var(--color-bg-primary, #ffffff)",
-                    color: "var(--color-text-primary, #0a0f1d)",
+                    color: "var(--color-text-primary)",
                     fontFamily: "var(--font-comic-body)",
                     fontWeight: 700,
                     fontSize: "0.95rem",
@@ -1710,7 +1710,7 @@ export function ComicExperience() {
                     borderRadius: 10,
                     border: "1px solid var(--color-border-cyan, rgba(2, 132, 199, 0.25))",
                     backgroundColor: "var(--color-bg-primary, #ffffff)",
-                    color: "var(--color-text-primary, #0a0f1d)",
+                    color: "var(--color-text-primary)",
                     fontFamily: "var(--font-comic-body)",
                     fontWeight: 700,
                     fontSize: "0.95rem",
@@ -1731,11 +1731,11 @@ export function ComicExperience() {
           <div
             style={{
               backgroundColor: "var(--color-bg-card, #ffffff)",
-              border: "1.5px solid var(--color-border-cyan, rgba(2, 132, 199, 0.35))",
+              border: "1.5px solid var(--color-border-cyan)",
               borderRadius: 22,
               padding: "36px 32px",
               boxShadow: "var(--card-shadow)",
-              color: "var(--color-text-primary, #0a0f1d)",
+              color: "var(--color-text-primary)",
             }}
           >
             {/* Tron Sovereign Dispatch Header */}
@@ -1758,7 +1758,7 @@ export function ComicExperience() {
                 ★ SPECIAL DISPATCH FOR BOOK AUTHORS ★
               </div>
 
-              <h2 style={{ fontFamily: "var(--font-display, var(--st-font))", fontSize: "clamp(2.4rem, 5.5vw, 3.8rem)", fontWeight: 900, letterSpacing: "-0.035em", lineHeight: 1.05, margin: 0, color: "var(--color-text-primary, #0a0f1d)" }}>
+              <h2 style={{ fontFamily: "var(--font-display, var(--st-font))", fontSize: "clamp(2.4rem, 5.5vw, 3.8rem)", fontWeight: 900, letterSpacing: "-0.035em", lineHeight: 1.05, margin: 0, color: "var(--color-text-primary)" }}>
                 STOP PAYING 85% TAXES TO TRADITIONAL GATEKEEPERS!
               </h2>
               <p
@@ -1767,7 +1767,7 @@ export function ComicExperience() {
                   margin: "12px auto 0",
                   fontSize: "1.15rem",
                   fontWeight: 700,
-                  color: "var(--color-text-secondary, #0369a1)",
+                  color: "var(--color-text-secondary)",
                 }}
               >
                 You witnessed the seven sagas. Deploy modular author desks — reader magnets, ARC legion, deliverability, and custom storefronts — with zero royalties surrendered.
@@ -1818,7 +1818,7 @@ export function ComicExperience() {
                       <span className="ls-mark" style={{ fontWeight: 800 }}>
                         FREE NOVELLA
                       </span>
-                      <h3 style={{ fontSize: "1.5rem", margin: "4px 0 0 0", color: "var(--color-text-primary, #0a0f1d)" }}>
+                      <h3 style={{ fontSize: "1.5rem", margin: "4px 0 0 0", color: "var(--color-text-primary)" }}>
                         Netherfiend
                       </h3>
                       <p style={{ fontSize: "0.85rem", fontWeight: 800, color: "var(--color-primary, #0284c7)", margin: 0 }}>
@@ -1827,7 +1827,7 @@ export function ComicExperience() {
                     </div>
                   </div>
 
-                  <p style={{ fontSize: "0.98rem", fontWeight: 600, marginBlock: 12, color: "var(--color-text-muted, #475569)" }}>
+                  <p style={{ fontSize: "0.98rem", fontWeight: 600, marginBlock: 12, color: "var(--color-text-muted)" }}>
                     Experience the dark fantasy writing of Loyalties President Izno. Instant free access in the web reading room. No login or payment required.
                   </p>
                 </div>
@@ -1858,13 +1858,13 @@ export function ComicExperience() {
                       <span className="ls-mark" style={{ fontWeight: 800 }}>
                         FEATURED MODULE
                       </span>
-                      <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4, color: "var(--color-text-primary, #0a0f1d)" }}>
+                      <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4, color: "var(--color-text-primary)" }}>
                         {magnetModule.name}
                       </h3>
                       <p style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--color-primary, #0284c7)" }}>
                         {formatMinor(magnetModule.fromUsd * 100, "USD")}
                       </p>
-                      <p style={{ fontSize: "0.98rem", fontWeight: 600, marginBlock: 14, color: "var(--color-text-muted, #475569)" }}>
+                      <p style={{ fontSize: "0.98rem", fontWeight: 600, marginBlock: 14, color: "var(--color-text-muted)" }}>
                         Automated BookFunnel reader magnet delivery and MailerLite double opt-in sequence. Build a reader list you own forever.
                       </p>
                     </div>
@@ -1899,16 +1899,16 @@ export function ComicExperience() {
                     }}
                   >
                     <div>
-                      <span className="ls-mark" style={{ backgroundColor: "var(--wash-amber, rgba(234, 88, 12, 0.12))", color: "var(--color-text-amber, #c2410c)", fontWeight: 800 }}>
+                      <span className="ls-mark" style={{ backgroundColor: "var(--wash-amber, rgba(234, 88, 12, 0.12))", color: "var(--color-text-amber)", fontWeight: 800 }}>
                         SOVEREIGN STOREFRONT
                       </span>
-                      <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4, color: "var(--color-text-primary, #0a0f1d)" }}>
+                      <h3 style={{ fontSize: "1.6rem", marginTop: 10, marginBottom: 4, color: "var(--color-text-primary)" }}>
                         {siteModule.name}
                       </h3>
                       <p style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--color-amber, #ea580c)" }}>
                         {formatMinor(siteModule.fromUsd * 100, "USD")}
                       </p>
-                      <p style={{ fontSize: "0.98rem", fontWeight: 600, marginBlock: 14, color: "var(--color-text-muted, #475569)" }}>
+                      <p style={{ fontSize: "0.98rem", fontWeight: 600, marginBlock: 14, color: "var(--color-text-muted)" }}>
                         A dedicated author website hosted on loyalties.space and a registered custom domain with direct payment processing.
                       </p>
                     </div>
@@ -1967,7 +1967,7 @@ export function ComicExperience() {
                 }}
               >
                 <div>
-                  <h4 style={{ margin: 0, color: "#00f0ff", fontSize: "1.3rem", textShadow: "0 0 10px #00f0ff" }}>
+                  <h4 style={{ margin: 0, color: "var(--color-primary, #00f0ff)", fontSize: "1.3rem", fontWeight: 800 }}>
                     ★ YOUR CART HOLDS {cart.count} ITEM(S)
                   </h4>
                   <p style={{ margin: 0, color: "#e0f2fe", fontWeight: 700, fontSize: "0.95rem" }}>
@@ -2017,7 +2017,7 @@ export function ComicExperience() {
               maxHeight: "85vh",
               overflowY: "auto",
               padding: 24,
-              color: "var(--color-text-primary, #0a0f1d)",
+              color: "var(--color-text-primary)",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
@@ -2025,7 +2025,7 @@ export function ComicExperience() {
                 <span className="ls-kicker" style={{ margin: 0, color: "var(--color-primary, #0284c7)" }}>
                   GRID OS // COMMAND DECK
                 </span>
-                <h3 style={{ fontSize: "1.6rem", margin: "4px 0 0 0", color: "var(--color-text-primary, #0a0f1d)" }}>Quick Navigation Index</h3>
+                <h3 style={{ fontSize: "1.6rem", margin: "4px 0 0 0", color: "var(--color-text-primary)" }}>Quick Navigation Index</h3>
               </div>
               <button
                 onClick={() => setCommandOpen(false)}
@@ -2036,7 +2036,7 @@ export function ComicExperience() {
                   borderRadius: 6,
                   border: "1px solid var(--color-amber, #ea580c)",
                   backgroundColor: "var(--wash-amber, rgba(234, 88, 12, 0.12))",
-                  color: "var(--color-text-amber, #ea580c)",
+                  color: "var(--color-text-amber)",
                   cursor: "pointer",
                 }}
               >
@@ -2045,7 +2045,7 @@ export function ComicExperience() {
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <div style={{ fontSize: "0.85rem", fontWeight: 800, color: "var(--color-text-secondary, #0369a1)", textTransform: "uppercase" }}>
+              <div style={{ fontSize: "0.85rem", fontWeight: 800, color: "var(--color-text-secondary)", textTransform: "uppercase" }}>
                 Jump to Saga Issue:
               </div>
 
@@ -2061,7 +2061,7 @@ export function ComicExperience() {
                     borderRadius: 8,
                     border: "1px solid var(--color-border-glass, rgba(2, 132, 199, 0.18))",
                     backgroundColor: "var(--color-bg-secondary, #f8fafc)",
-                    color: "var(--color-text-primary, #0a0f1d)",
+                    color: "var(--color-text-primary)",
                     cursor: "pointer",
                     textAlign: "left",
                     transition: "all 0.15s ease",
@@ -2081,7 +2081,7 @@ export function ComicExperience() {
                     <strong style={{ fontFamily: "var(--font-comic-title)", fontSize: "1.1rem", color: "var(--color-primary, #0284c7)" }}>
                       Issue #{sIdx + 1}: {saga.title}
                     </strong>
-                    <div style={{ fontSize: "0.85rem", color: "var(--color-text-secondary, #0369a1)", fontWeight: 700 }}>
+                    <div style={{ fontSize: "0.85rem", color: "var(--color-text-secondary)", fontWeight: 700 }}>
                       {saga.subtitle}
                     </div>
                   </div>

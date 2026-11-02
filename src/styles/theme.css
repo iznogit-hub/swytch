@@ -1,65 +1,73 @@
-/* Loyalties Space — Official Dual Mode Cyber-Editorial & Tron: Legacy Design System
-   Dark: Pure Cyber Void Black (#000000) with Electric Neon Cyan (#00f0ff) and Blazing Neon Amber (#ff8800).
-   Light: Editorial Ethics on Pure White (#ffffff) with Slate Ink (#0a0f1d), Cobalt (#0284c7), and subtle Tron blue gradient wash.
-   Digital Grid Horizon, Obsidian/Paper Glassmorphism, and Laser-Edged Light Piping. */
+/* ==========================================================================
+   LOYALTIES: Cyber-Editorial Design System
+   TRON: LEGACY Visual System
+   - Dark Mode: Pure Digital Void (#030508), Dual Lightcycles (Flynn Cyan #00f0ff & Clu Amber #ff8800),
+                Laser-Precision Hairlines & Ultra-Crisp Luminous Typography
+   - Light Mode: Architectural Studio & Editorial White
+   ========================================================================== */
 
 :root {
-  /* Sophisticated Typography Stack */
+  /* Typography Stack */
   --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Chakra Petch", sans-serif;
   --font-body: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
-  /* Tron Grid Void Base (Default Dark) */
-  --color-bg-primary: #000000;
-  --color-bg-secondary: #020612;
-  --color-bg-card: rgba(3, 9, 22, 0.92);
-  --color-bg-glass: rgba(2, 6, 17, 0.75);
+  /* Tron: Legacy Deep Digital Void Base */
+  --color-bg-primary: #030508;
+  --color-bg-secondary: #070b14;
+  --color-bg-card: #0a0f1d;
+  --color-bg-glass: rgba(7, 11, 22, 0.82);
 
-  /* High-Contrast Luminous Text */
+  /* High-Legibility Luminous Typography (Crisp Diamond White & Cool Silver Slate) */
   --color-text-primary: #ffffff;
-  --color-text-secondary: #7dd3fc;
-  --color-text-muted: #38bdf8;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #64748b;
   --color-text-amber: #ffaa44;
 
-  /* Primary Light Cycle: Sam Flynn / Grid Electric Neon Cyan */
+  /* Flynn Lightcycle: Pure Electric Neon Cyan */
   --color-primary: #00f0ff;
   --color-primary-dark: #0284c7;
-  --color-primary-glow: rgba(0, 240, 255, 0.6);
+  --color-primary-glow: rgba(0, 240, 255, 0.35);
   --color-accent: #00f0ff;
   --color-accent-light: #e0fcff;
 
-  /* Secondary Light Cycle: Clu / Rinzler Blazing Neon Amber */
+  /* Clu Lightcycle: Blazing Solar Neon Amber */
   --color-amber: #ff8800;
   --color-amber-dark: #ea580c;
-  --color-amber-light: #ffdd44;
-  --color-amber-glow: rgba(255, 136, 0, 0.65);
+  --color-amber-light: #ffaa44;
+  --color-amber-glow: rgba(255, 136, 0, 0.35);
 
-  /* Laser Border & Grid Tokens */
-  --color-border-cyan: rgba(0, 240, 255, 0.35);
-  --color-border-amber: rgba(255, 136, 0, 0.4);
-  --color-border-glass: rgba(0, 240, 255, 0.18);
+  /* Laser Precision Hairlines */
+  --color-border-cyan: rgba(0, 240, 255, 0.28);
+  --color-border-amber: rgba(255, 136, 0, 0.32);
+  --color-border-glass: rgba(0, 240, 255, 0.14);
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
 
-  /* Wash Tints */
-  --wash-blue: rgba(0, 240, 255, 0.12);
-  --wash-amber: rgba(255, 136, 0, 0.12);
+  /* Subtle Tint Washes */
+  --wash-blue: rgba(0, 240, 255, 0.06);
+  --wash-amber: rgba(255, 136, 0, 0.06);
+  --wash-neutral: rgba(255, 255, 255, 0.03);
 
-  /* Glow & Shadows */
-  --text-glow-cyan: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 25px rgba(0, 240, 255, 0.45);
-  --text-glow-amber: 0 0 10px rgba(255, 136, 0, 0.8), 0 0 25px rgba(255, 100, 0, 0.45);
-  --card-shadow: 0 0 35px rgba(0, 240, 255, 0.2);
-  --card-shadow-amber: 0 0 35px rgba(255, 136, 0, 0.25);
+  /* Zero-Blur Shadows with Ambient Laser Depth */
+  --text-glow-cyan: none;
+  --text-glow-amber: none;
+  --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 240, 255, 0.14);
+  --card-shadow-amber: 0 10px 30px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 136, 0, 0.28);
+  --card-shadow-glow: 0 16px 40px -12px rgba(0, 0, 0, 0.9), 0 0 25px -5px rgba(0, 240, 255, 0.25), 0 0 0 1px rgba(0, 240, 255, 0.4);
 
-  /* Deep Grid Depth Tones */
-  --color-blue-deep: #000000;
-  --color-blue-navy: #020612;
-  --color-blue-cobalt: #040e22;
+  /* Depth Tones */
+  --color-blue-deep: #030508;
+  --color-blue-navy: #070b14;
+  --color-blue-cobalt: #0a0f1d;
   --color-blue-azure: #0284c7;
   --color-blue-sky: #00f0ff;
   --color-blue-cyan: #7dd3fc;
   --color-blue-frost: #e0fcff;
 }
 
-/* Complete Rework: Pristine Editorial Light Theme — Pure White Paper with Cobalt Gradient & Slate Ink */
+/* ==========================================================================
+   LIGHT MODE: Pristine Architectural Studio & Editorial White
+   ========================================================================== */
 html[data-theme="light"],
 html.light,
 html[data-comic-theme="light"],
@@ -70,38 +78,41 @@ html[data-comic-theme="light"],
   --color-bg-card: #ffffff;
   --color-bg-glass: rgba(255, 255, 255, 0.94);
 
-  /* Editorial Ethics: Authoritative Obsidian Ink Typography */
-  --color-text-primary: #0a0f1d;
-  --color-text-secondary: #0369a1;
-  --color-text-muted: #475569;
+  /* Editorial Ink Typography */
+  --color-text-primary: #090d16;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
   --color-text-amber: #c2410c;
 
-  /* Refined Editorial Cyan & Cobalt Blue Gradient Touch */
+  /* Cobalt Azure & Warm Amber Accents */
   --color-primary: #0284c7;
   --color-primary-dark: #0369a1;
-  --color-primary-glow: rgba(2, 132, 199, 0.2);
+  --color-primary-glow: rgba(2, 132, 199, 0.15);
   --color-accent: #0284c7;
   --color-accent-light: #e0f2fe;
 
   --color-amber: #ea580c;
   --color-amber-dark: #c2410c;
   --color-amber-light: #fdba74;
-  --color-amber-glow: rgba(234, 88, 12, 0.25);
+  --color-amber-glow: rgba(234, 88, 12, 0.2);
 
-  /* Clean Crisp Borders & Hairlines */
-  --color-border-cyan: rgba(2, 132, 199, 0.2);
-  --color-border-amber: rgba(234, 88, 12, 0.25);
-  --color-border-glass: rgba(2, 132, 199, 0.12);
+  /* Clean Crisp Hairlines */
+  --color-border-cyan: rgba(2, 132, 199, 0.18);
+  --color-border-amber: rgba(234, 88, 12, 0.2);
+  --color-border-glass: rgba(15, 23, 42, 0.08);
+  --color-border-subtle: rgba(15, 23, 42, 0.06);
 
-  /* Light Mode Washes */
-  --wash-blue: rgba(2, 132, 199, 0.08);
-  --wash-amber: rgba(234, 88, 12, 0.08);
+  /* Light Washes */
+  --wash-blue: rgba(2, 132, 199, 0.05);
+  --wash-amber: rgba(234, 88, 12, 0.05);
+  --wash-neutral: rgba(15, 23, 42, 0.03);
 
-  /* Light Mode Zero-Fuzz Shadows & Crisp Depth */
+  /* Crisp Diffuse Card Shadows */
   --text-glow-cyan: none;
   --text-glow-amber: none;
-  --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(2, 132, 199, 0.04);
-  --card-shadow-amber: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(234, 88, 12, 0.04);
+  --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.06);
+  --card-shadow-amber: 0 4px 20px -2px rgba(234, 88, 12, 0.06), 0 0 0 1px rgba(234, 88, 12, 0.18);
+  --card-shadow-glow: 0 12px 30px -4px rgba(2, 132, 199, 0.15), 0 0 0 1px rgba(2, 132, 199, 0.25);
 
   --color-blue-deep: #ffffff;
   --color-blue-navy: #f8fafc;
@@ -113,58 +124,65 @@ html[data-comic-theme="light"],
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --color-bg-primary: #000000;
-    --color-bg-secondary: #020612;
-    --color-bg-card: rgba(3, 9, 22, 0.92);
+  :root:not([data-theme="light"]):not([data-comic-theme="light"]) {
+    --color-bg-primary: #030508;
+    --color-bg-secondary: #070b14;
+    --color-bg-card: #0a0f1d;
+    --color-bg-glass: rgba(7, 11, 22, 0.82);
     --color-text-primary: #ffffff;
-    --color-text-secondary: #7dd3fc;
+    --color-text-secondary: #cbd5e1;
+    --color-text-muted: #64748b;
     --color-primary: #00f0ff;
     --color-accent: #00f0ff;
     --color-amber: #ff8800;
   }
 }
 
-/* Tron Gradient Utility Classes */
+/* ==========================================================================
+   Utility Classes & Gradient Micro-Surfaces
+   ========================================================================== */
 .bg-primary { background-color: var(--color-primary); }
 .bg-accent { background-color: var(--color-accent); }
+
 .bg-tron-cyan {
   background: linear-gradient(135deg, #00f0ff 0%, #0284c7 100%);
+  color: #000000;
 }
 html[data-theme="light"] .bg-tron-cyan,
 html[data-comic-theme="light"] .bg-tron-cyan,
 [data-theme="light"] .bg-tron-cyan {
   background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff;
 }
 
 .bg-tron-amber {
-  background: linear-gradient(135deg, #ffaa00 0%, #ff5500 100%);
+  background: linear-gradient(135deg, #ff8800 0%, #ea580c 100%);
+  color: #000000;
 }
 html[data-theme="light"] .bg-tron-amber,
 html[data-comic-theme="light"] .bg-tron-amber,
 [data-theme="light"] .bg-tron-amber {
   background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+  color: #ffffff;
 }
 
 .bg-tron-grid {
-  background-color: #000000;
+  background-color: var(--color-bg-primary, #030508);
   background-image:
-    radial-gradient(1200px 600px at 50% 0%, rgba(0, 240, 255, 0.22), transparent 75%),
-    radial-gradient(800px 500px at 10% 25%, rgba(255, 136, 0, 0.12), transparent 60%),
-    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    radial-gradient(1400px 600px at 50% 0px, rgba(0, 240, 255, 0.08), transparent 75%),
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
 }
 html[data-theme="light"] .bg-tron-grid,
 html[data-comic-theme="light"] .bg-tron-grid,
 [data-theme="light"] .bg-tron-grid {
   background-color: #ffffff;
   background-image:
-    radial-gradient(1200px 500px at 50% -50px, rgba(0, 240, 255, 0.08), transparent 75%),
-    radial-gradient(800px 450px at 85% 15%, rgba(2, 132, 199, 0.05), transparent 60%),
-    linear-gradient(rgba(2, 132, 199, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(2, 132, 199, 0.035) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    radial-gradient(1200px 500px at 50% -80px, rgba(2, 132, 199, 0.06), transparent 75%),
+    linear-gradient(rgba(2, 132, 199, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 132, 199, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
 }
 
 .text-primary { color: var(--color-primary); }
@@ -172,10 +190,10 @@ html[data-comic-theme="light"] .bg-tron-grid,
 .text-amber { color: var(--color-amber); }
 .text-sky { color: var(--color-primary); }
 
-/* Tron Neon Glow Utility Classes */
+/* Text Accents without fuzzy blur */
 .text-glow-cyan {
   color: #00f0ff;
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 25px rgba(0, 240, 255, 0.45);
+  text-shadow: none;
 }
 html[data-theme="light"] .text-glow-cyan,
 html[data-comic-theme="light"] .text-glow-cyan,
@@ -185,8 +203,8 @@ html[data-comic-theme="light"] .text-glow-cyan,
 }
 
 .text-glow-amber {
-  color: #ffaa44;
-  text-shadow: 0 0 10px rgba(255, 136, 0, 0.8), 0 0 25px rgba(255, 100, 0, 0.45);
+  color: #fb923c;
+  text-shadow: none;
 }
 html[data-theme="light"] .text-glow-amber,
 html[data-comic-theme="light"] .text-glow-amber,
@@ -196,23 +214,23 @@ html[data-comic-theme="light"] .text-glow-amber,
 }
 
 .border-tron-cyan {
-  border: 1px solid rgba(0, 240, 255, 0.4);
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2), inset 0 0 10px rgba(0, 240, 255, 0.05);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  box-shadow: 0 4px 16px -4px rgba(0, 240, 255, 0.15);
 }
 html[data-theme="light"] .border-tron-cyan,
 html[data-comic-theme="light"] .border-tron-cyan,
 [data-theme="light"] .border-tron-cyan {
-  border: 1px solid rgba(2, 132, 199, 0.22);
-  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.08);
+  border: 1px solid rgba(2, 132, 199, 0.2);
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.06);
 }
 
 .border-tron-amber {
-  border: 1px solid rgba(255, 136, 0, 0.45);
-  box-shadow: 0 0 15px rgba(255, 136, 0, 0.25), inset 0 0 10px rgba(255, 136, 0, 0.05);
+  border: 1px solid rgba(255, 136, 0, 0.25);
+  box-shadow: 0 4px 16px -4px rgba(255, 136, 0, 0.15);
 }
 html[data-theme="light"] .border-tron-amber,
 html[data-comic-theme="light"] .border-tron-amber,
 [data-theme="light"] .border-tron-amber {
-  border: 1px solid rgba(234, 88, 12, 0.25);
-  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.08);
+  border: 1px solid rgba(234, 88, 12, 0.22);
+  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.06);
 }
