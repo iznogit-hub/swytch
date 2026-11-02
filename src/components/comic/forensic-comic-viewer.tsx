@@ -183,13 +183,6 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
                     Time Saved: <strong className="text-emerald-500 dark:text-emerald-400 font-bold">{p.timeSaved}</strong>
                   </div>
                 </div>
-                  <div>
-                    Mechanism: <strong className="text-sky-600 dark:text-sky-300">{p.technicalMechanism}</strong>
-                  </div>
-                  <div>
-                    Time Saved: <strong className="text-emerald-500 dark:text-emerald-400 font-bold">{p.timeSaved}</strong>
-                  </div>
-                </div>
               </div>
             </Frame>
           ))}

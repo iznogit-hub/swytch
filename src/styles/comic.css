@@ -1529,11 +1529,87 @@ html[data-theme="light"] .dc-house-desk p {
   }
 }
 
+/* ==========================================================================
+   DESKTOP COMIC BOOK PANEL REDESIGN (Allocations & Expanded Scale)
+   - Mobile: Preserved 100% untouched and responsive
+   - Desktop: Expanded canvas, authentic comic book gutters, dominant artwork
+   ========================================================================== */
+.dc-cinema-art {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #000000;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 520px;
+  margin: 0 auto;
+  border: 2.5px solid var(--color-border-cyan);
+  box-shadow: var(--card-shadow);
+}
+
 .dc-cinema-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
+  gap: 24px;
   align-items: start;
+}
+
+@media (min-width: 901px) {
+  .ls-comic-os .ls-wrap {
+    width: min(1340px, calc(100% - 32px)) !important;
+    max-width: 1340px;
+  }
+
+  .dc-cinema-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.35fr) minmax(360px, 0.9fr) !important;
+    gap: 32px !important;
+    align-items: stretch !important;
+  }
+
+  .dc-cinema-art {
+    aspect-ratio: auto !important;
+    height: 100% !important;
+    min-height: 580px !important;
+    max-height: 680px !important;
+  }
+
+  .dc-cinema-column-narrative {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    height: 100% !important;
+  }
+
+  .dc-spread-hero {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr) !important;
+  }
+
+  .dc-spread-hero > div:first-child {
+    min-height: 420px !important;
+  }
+
+  .dc-spread-pair .dc-panel {
+    height: 380px !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ls-comic-os .ls-wrap {
+    width: min(1440px, calc(100% - 48px)) !important;
+    max-width: 1440px;
+  }
+
+  .dc-cinema-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(420px, 0.88fr) !important;
+    gap: 36px !important;
+  }
+
+  .dc-cinema-art {
+    min-height: 640px !important;
+    max-height: 740px !important;
+  }
 }
 
 @media (max-width: 720px) {

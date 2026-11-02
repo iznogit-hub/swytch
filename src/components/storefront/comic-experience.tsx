@@ -722,20 +722,9 @@ export function ComicExperience() {
             <div
               className="dc-cinema-grid"
             >
-              {/* Artwork Box with Comic Panel Border */}
+              {/* Artwork Box with Authentic Comic Book Panel Border */}
               <div
-                style={{
-                  position: "relative",
-                  borderRadius: 14,
-                  border: "2px solid var(--color-border-cyan)",
-                  boxShadow: "var(--card-shadow)",
-                  overflow: "hidden",
-                  backgroundColor: "#000000",
-                  aspectRatio: "1 / 1",
-                  maxHeight: 520,
-                  margin: "0 auto",
-                  width: "100%",
-                }}
+                className="dc-cinema-art"
               >
                 <Image
                   src={`/stories/gallery/${current.filename}`}
@@ -743,9 +732,36 @@ export function ComicExperience() {
                   fill
                   priority
                   unoptimized
-                  sizes="(max-width: 900px) 100vw, 540px"
+                  sizes="(max-width: 900px) 100vw, 850px"
                   style={{ objectFit: "cover" }}
                 />
+
+                {/* Top-Left Comic Corner Stamp */}
+                <div
+                  className="dc-corner-badge"
+                  style={{
+                    position: "absolute",
+                    top: 14,
+                    left: 14,
+                    zIndex: 25,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 6,
+                    padding: "4px 10px",
+                    borderRadius: 6,
+                    backgroundColor: "rgba(8, 5, 4, 0.82)",
+                    backdropFilter: "blur(12px)",
+                    border: "1px solid var(--color-border-cyan)",
+                    fontFamily: "var(--font-mono, monospace)",
+                    fontSize: "0.78rem",
+                    fontWeight: 900,
+                    color: "var(--color-primary, #38bdf8)",
+                    boxShadow: "0 4px 12px rgba(0, 0, 0, 0.6)",
+                  }}
+                >
+                  <span style={{ color: "var(--color-amber, #ff9b21)" }}>★</span>
+                  <span>PANEL {currentIndex + 1} / 56</span>
+                </div>
 
                 {/* Top-Right Sound Effect Starburst */}
                 <button
@@ -764,6 +780,7 @@ export function ComicExperience() {
                     fontWeight: 900,
                     border: "1px solid var(--color-amber, #ffaa44)",
                     boxShadow: "0 0 20px rgba(255, 155, 33, 0.5)",
+                    transform: "rotate(-3deg)",
                   }}
                 >
                   {current.soundFx}
@@ -776,27 +793,37 @@ export function ComicExperience() {
                     bottom: 0,
                     left: 0,
                     right: 0,
-                    backgroundColor: "var(--color-bg-card, rgba(2, 6, 17, 0.94))",
+                    backgroundColor: "rgba(8, 5, 4, 0.92)",
                     borderTop: "2px solid var(--color-primary, #38bdf8)",
                     color: "var(--color-text-primary, #ffffff)",
-                    padding: "10px 16px",
+                    padding: "12px 18px",
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
-                    backdropFilter: "blur(6px)",
+                    backdropFilter: "blur(10px)",
                   }}
                 >
-                  <span style={{ fontFamily: "var(--font-comic-title)", fontSize: "1.15rem", letterSpacing: "0.04em", color: "var(--color-text-primary, #ffffff)" }}>
+                  <span style={{ fontFamily: "var(--font-comic-title)", fontSize: "1.22rem", letterSpacing: "0.03em", color: "var(--color-text-primary, #ffffff)" }}>
                     {houseVoice(current.title)}
                   </span>
-                  <span style={{ fontFamily: "var(--font-comic-title)", color: "var(--color-primary, #38bdf8)", fontSize: "0.95rem" }}>
-                    PANEL {current.panelIndex + 1}
+                  <span
+                    style={{
+                      fontFamily: "var(--font-comic-title)",
+                      backgroundColor: "var(--color-primary, #38bdf8)",
+                      color: "#000000",
+                      padding: "2px 8px",
+                      borderRadius: 4,
+                      fontSize: "0.85rem",
+                      fontWeight: 900,
+                    }}
+                  >
+                    ACT #{Math.floor(currentIndex / 8) + 1}
                   </span>
                 </div>
               </div>
 
               {/* Right Column: Comic Speech Balloon & Narrative Yellow Card */}
-              <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+              <div className="dc-cinema-column-narrative" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
                 {/* Character Dialogue Speech Balloon */}
                 {current.speakerQuote && (
                   <div className="dc-speech-bubble">
