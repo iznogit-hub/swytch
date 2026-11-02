@@ -26,7 +26,7 @@ function TabsList({
     <TabsPrimitive.List
       data-slot="tabs-list"
       className={cn(
-        "bg-muted text-muted-foreground inline-flex h-9 w-fit items-center justify-center rounded-lg p-[3px]",
+        "bg-white/10 dark:bg-white/5 border border-white/15 dark:border-white/10 backdrop-blur-xl rounded-full p-1 h-11 inline-flex items-center text-muted-foreground shadow-sm",
         className
       )}
       {...props}
@@ -42,7 +42,7 @@ function TabsTrigger({
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "data-[state=active]:bg-background dark:data-[state=active]:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 text-foreground dark:text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:shadow-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide transition-all data-[state=active]:bg-gradient-to-br data-[state=active]:from-sky-400/30 data-[state=active]:to-sky-600/15 data-[state=active]:text-sky-900 dark:data-[state=active]:text-sky-100 data-[state=active]:border data-[state=active]:border-sky-300/40 data-[state=active]:shadow-[0_4px_16px_rgba(56,189,248,0.25)] hover:text-foreground",
         className
       )}
       {...props}

@@ -55,34 +55,38 @@ export async function HomeStage() {
         </h1>
         <p className="st-lede text-base sm:text-lg">{HOUSE_LINE}.</p>
 
-        {/* Dual-System Cinema Comic Feature Callout - Dual Theme Harmonized */}
-        <div className="mt-6 p-6 rounded-2xl bg-gradient-to-r from-[#fff1f2] via-[#ffe4e6] to-[#fffbfa] border border-rose-200 shadow-[0_4px_24px_rgba(225,29,72,0.08)] dark:bg-gradient-to-r dark:from-black dark:via-[#020714] dark:to-[#041226] dark:border-[#00f0ff]/40 dark:shadow-[0_0_35px_rgba(0,240,255,0.25)] flex flex-wrap items-center justify-between gap-4">
-          <div className="max-w-xl">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#ff2d55]/10 text-[#ff2d55] border border-[#ff2d55]/25 dark:bg-[#00f0ff]/15 dark:text-[#00f0ff] dark:border-[#00f0ff]/40 dark:shadow-[0_0_10px_rgba(0,240,255,0.25)]">
-                ★ DUAL-SYSTEM READER
+        {/* Dual-System Cinema Comic Feature Callout - Dual-Realm Theme Harmonized */}
+        <div className="mt-8 p-6 md:p-8 rounded-3xl apple-glass border border-white/60 dark:border-white/10 shadow-[0_8px_32px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.6)] flex flex-wrap items-center justify-between gap-6 relative overflow-hidden">
+          {/* Subtle Realm Ambient Aura inside card */}
+          <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-sky-400/15 dark:bg-sky-400/10 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-amber-400/15 dark:bg-[#ff5500]/15 blur-3xl pointer-events-none" />
+
+          <div className="max-w-xl relative z-10">
+            <div className="flex items-center gap-2 mb-2.5">
+              <span className="text-[10px] font-mono font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-400/30 dark:shadow-[0_0_10px_rgba(56,189,248,0.25)]">
+                // SYS.DUAL_READER
               </span>
-              <span className="text-[10px] font-bold text-[#d97706] dark:text-[#ff8800] tracking-wide">
+              <span className="text-[11px] font-mono font-semibold text-amber-600 dark:text-[#ff8800] tracking-wide">
                 56 Interactive Panels + Clean Book Rails
               </span>
             </div>
-            <h2 className="text-xl md:text-2xl font-black text-[#231215] dark:text-white tracking-tight">
+            <h2 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
               Experience the Sagas in Cinema Comic Mode
             </h2>
-            <p className="text-sm text-[#5c4046] dark:text-slate-300 mt-1">
+            <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
               Read free books with character dialogue bubbles, dynamic sound effect bursts, or switch to clean editorial reading anytime.
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 relative z-10">
             <Link
               href="/sagas?mode=comic"
-              className="px-5 py-2.5 text-sm font-black rounded-lg bg-[#ff2d55] text-white shadow-[0_4px_14px_rgba(255,45,85,0.3)] hover:brightness-110 dark:bg-[#00f0ff] dark:text-black dark:shadow-[0_0_20px_rgba(0,240,255,0.6)] dark:hover:bg-white dark:hover:shadow-[0_0_25px_rgba(0,240,255,0.9)] transition-all flex items-center gap-2"
+              className="btn-ice px-5 py-2.5 rounded-full text-sm font-bold flex items-center gap-2"
             >
               🎭 Launch Cinema Comic
             </Link>
             <Link
               href="/linker"
-              className="px-4 py-2.5 text-sm font-bold rounded-lg bg-[#d97706]/10 text-[#d97706] border border-[#d97706]/30 hover:bg-[#d97706] hover:text-white dark:bg-[#ff8800]/15 dark:text-[#ff8800] dark:border-[#ff8800]/50 dark:shadow-[0_0_15px_rgba(255,136,0,0.25)] dark:hover:bg-[#ff8800] dark:hover:text-black dark:hover:shadow-[0_0_20px_rgba(255,136,0,0.6)] transition-all flex items-center gap-2"
+              className="btn-magma px-5 py-2.5 rounded-full text-sm font-bold flex items-center gap-2"
             >
               ⚡ Linker Syndicates
             </Link>

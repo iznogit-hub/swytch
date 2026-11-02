@@ -41,12 +41,12 @@ export function HudHeader({
             "group flex items-center gap-2 text-muted-foreground hover:text-foreground pl-0 hover:bg-transparent"
           )}
         >
-          <div className="flex items-center justify-center w-8 h-8 rounded-full border border-border/50 bg-background/50 backdrop-blur-sm group-hover:border-primary/50 group-hover:text-primary transition-all">
+          <div className="flex items-center justify-center w-8 h-8 rounded-full border border-black/10 dark:border-white/15 bg-white/70 dark:bg-white/5 backdrop-blur-xl shadow-sm group-hover:border-sky-400/50 group-hover:text-sky-500 dark:group-hover:text-sky-300 transition-all">
             <ArrowLeft className="w-4 h-4" />
           </div>
           <span className="flex flex-col items-start text-xs font-mono">
             <span className="uppercase tracking-widest font-bold">Back</span>
-            <div className="h-[1px] w-0 bg-primary group-hover:w-full transition-all duration-300">
+            <div className="h-[1px] w-0 bg-sky-500 dark:bg-sky-400 group-hover:w-full transition-all duration-300">
               <span className="text-[10px] text-muted-foreground/50 hidden sm:block">
                 RETURN_TO_BASE
               </span>
@@ -56,7 +56,7 @@ export function HudHeader({
       </div>
 
       <div className="floating-header flex flex-col items-end gap-2">
-        <div className={cn("flex items-center gap-2 rounded-full border px-4 py-1.5 backdrop-blur-sm", borderColor, backgroundColor)}>
+        <div className={cn("flex items-center gap-2 rounded-full border px-4 py-1.5 backdrop-blur-xl shadow-sm", borderColor, backgroundColor)}>
           <span className="relative flex h-2 w-2">
             <span className={cn("animate-ping absolute inline-flex h-full w-full rounded-full opacity-75", dotColor)}></span>
             <span className={cn("relative inline-flex rounded-full h-2 w-2", dotColor)}></span>
@@ -66,7 +66,7 @@ export function HudHeader({
           </span>
           <Icon className={cn("h-3 w-3", textColor)} />
         </div>
-        <div className="flex items-center gap-2 text-[10px] font-mono text-muted-foreground/70 bg-black/40 px-3 py-1 rounded-md border border-white/5 backdrop-blur-md">
+        <div className="flex items-center gap-2 text-[10px] font-mono text-slate-600 dark:text-muted-foreground/80 bg-white/80 dark:bg-black/50 px-3 py-1 rounded-full border border-black/5 dark:border-white/10 backdrop-blur-xl shadow-sm">
           {telemetry}
         </div>
       </div>

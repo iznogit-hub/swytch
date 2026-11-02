@@ -5,18 +5,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center justify-center rounded-full border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden",
+  "inline-flex items-center justify-center rounded-full border px-2.5 py-0.5 text-xs font-mono tracking-wider w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1.5 [&>svg]:pointer-events-none backdrop-blur-md transition-all",
   {
     variants: {
       variant: {
+        /* 🧊 Tinted Light Blue Ice Chip */
         default:
-          "border-transparent bg-primary text-primary-foreground [a&]:hover:bg-primary/90",
+          "bg-sky-400/15 border-sky-400/40 text-sky-400 dark:text-sky-300 text-sky-700 shadow-[0_2px_12px_rgba(56,189,248,0.2)]",
+        /* 🔥 Volcanic Magma Flame Chip */
         secondary:
-          "border-transparent bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90",
+          "bg-orange-500/15 border-orange-500/40 text-amber-400 dark:text-amber-300 text-amber-700 shadow-[0_2px_12px_rgba(255,102,0,0.2)]",
         destructive:
-          "border-transparent bg-destructive text-white [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+          "bg-red-500/20 border-red-500/40 text-red-300 shadow-[0_2px_12px_rgba(239,68,68,0.2)]",
+        /* Apple Frosted Glass Outline */
         outline:
-          "text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
+          "border-white/20 dark:border-white/15 border-slate-300 bg-white/10 dark:bg-white/5 text-foreground shadow-sm",
       },
     },
     defaultVariants: {
