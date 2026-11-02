@@ -13,10 +13,10 @@ interface FestivalCardProps {
 
 export function FestivalCard({ festival, isSelected, onSelect }: FestivalCardProps) {
   const tierBadges: Record<string, { bg: string; text: string; border: string }> = {
-    T1: { bg: "rgba(157, 28, 47, 0.12)", text: "var(--cb-crimson)", border: "var(--cb-crimson)" },
-    T2: { bg: "rgba(138, 100, 36, 0.15)", text: "var(--cb-gold)", border: "var(--cb-gold)" },
-    T3: { bg: "rgba(124, 58, 237, 0.12)", text: "#7c3aed", border: "#7c3aed" },
-    T4: { bg: "rgba(75, 85, 99, 0.15)", text: "#4b5563", border: "#4b5563" },
+    T1: { bg: "rgba(56, 189, 248, 0.15)", text: "#38bdf8", border: "rgba(56, 189, 248, 0.4)" },
+    T2: { bg: "rgba(255, 155, 33, 0.15)", text: "var(--color-amber, #ff9b21)", border: "rgba(255, 155, 33, 0.4)" },
+    T3: { bg: "rgba(168, 85, 247, 0.15)", text: "#a855f7", border: "rgba(168, 85, 247, 0.4)" },
+    T4: { bg: "rgba(148, 163, 184, 0.15)", text: "#94a3b8", border: "rgba(148, 163, 184, 0.4)" },
   };
 
   const currentTier = tierBadges[festival.tier] || tierBadges.T1;
@@ -33,10 +33,10 @@ export function FestivalCard({ festival, isSelected, onSelect }: FestivalCardPro
           onSelect(festival);
         }
       }}
-      className={`group relative flex flex-col justify-between p-4 rounded-xl border-3 transition-all cursor-pointer ${
+      className={`group relative flex flex-col justify-between p-5 rounded-3xl border transition-all cursor-pointer backdrop-blur-2xl ${
         isSelected
-          ? "border-[var(--cb-crimson)] bg-[var(--cb-caption)] shadow-[6px_6px_0_var(--cb-gutter)] translate-y-[-2px]"
-          : "border-[var(--cb-line)] bg-[var(--cb-panel)] shadow-[3px_3px_0_var(--cb-gutter)] hover:border-[var(--cb-gold)] hover:shadow-[5px_5px_0_var(--cb-gutter)] hover:translate-y-[-1px]"
+          ? "border-sky-400 bg-sky-500/10 shadow-[0_12px_40px_rgba(56,189,248,0.25),inset_0_1px_0_rgba(255,255,255,0.25)] translate-y-[-2px]"
+          : "border-white/20 dark:border-white/10 bg-white/75 dark:bg-[#140f0c]/85 shadow-[0_4px_24px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.15)] hover:border-sky-400/40 hover:shadow-[0_8px_30px_rgba(56,189,248,0.15)] hover:translate-y-[-1px]"
       }`}
       style={{
         minHeight: 220,
@@ -44,9 +44,9 @@ export function FestivalCard({ festival, isSelected, onSelect }: FestivalCardPro
     >
       <div>
         {/* Top bar: Tier & Location */}
-        <div className="flex items-center justify-between gap-2 mb-2">
+        <div className="flex items-center justify-between gap-2 mb-2.5">
           <span
-            className="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded border"
+            className="px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider rounded-full border shadow-sm"
             style={{
               backgroundColor: currentTier.bg,
               color: currentTier.text,
@@ -55,62 +55,62 @@ export function FestivalCard({ festival, isSelected, onSelect }: FestivalCardPro
           >
             {festival.tier_label}
           </span>
-          <span className="text-[11px] font-mono font-semibold text-[var(--cb-ink-soft)] flex items-center gap-1 truncate max-w-[150px]">
-            <MapPin className="w-3 h-3 flex-shrink-0" />
+          <span className="text-[11px] font-mono font-semibold text-[var(--st-muted)] flex items-center gap-1 truncate max-w-[150px]">
+            <MapPin className="w-3 h-3 flex-shrink-0 text-sky-400" />
             {festival.city}, {festival.country}
           </span>
         </div>
 
         {/* Title */}
-        <h3
-          className="text-base font-bold leading-tight line-clamp-2 mb-2 group-hover:text-[var(--cb-crimson)] transition-colors"
-          style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
+        <h2
+          className="text-base font-bold leading-tight line-clamp-2 mb-2 group-hover:text-sky-500 dark:group-hover:text-sky-400 transition-colors"
+          style={{ fontFamily: "var(--font-display, var(--st-font))" }}
         >
           {festival.name}
-        </h3>
+        </h2>
 
         {/* Dates */}
-        <div className="flex items-center gap-1.5 text-xs font-mono text-[var(--cb-ink-soft)] mb-3">
-          <Calendar className="w-3.5 h-3.5 flex-shrink-0 text-[var(--cb-crimson)]" />
+        <div className="flex items-center gap-1.5 text-xs font-mono text-[var(--st-muted)] mb-3">
+          <Calendar className="w-3.5 h-3.5 flex-shrink-0 text-sky-400" />
           <span className="truncate">{festival.month ? festival.dates : festival.dates?.trim() || "Dates TBA"}</span>
           {!festival.month ? (
-            <span className="px-1 py-0.5 text-[9px] font-bold uppercase bg-[var(--cb-gold)] text-black rounded">TBA</span>
+            <span className="px-1.5 py-0.5 text-[9px] font-bold uppercase bg-[var(--color-amber,#ff9b21)] text-black rounded-full">TBA</span>
           ) : null}
         </div>
 
         {/* Short Description */}
-        <p className="text-xs text-[var(--cb-ink-soft)] line-clamp-2 leading-relaxed mb-3">
+        <p className="text-xs text-[var(--st-muted)] line-clamp-2 leading-relaxed mb-3">
           {festival.description.trim() || "Author notes open in the dossier."}
         </p>
       </div>
 
       <div>
         {/* Genre Tags */}
-        <div className="flex flex-wrap gap-1 mb-3">
+        <div className="flex flex-wrap gap-1.5 mb-3">
           {festival.genres.slice(0, 3).map((genre) => (
             <span
               key={genre}
-              className="px-1.5 py-0.5 text-[10px] uppercase tracking-wider font-semibold border border-[var(--cb-line)] rounded bg-[var(--cb-paper)]"
+              className="px-2 py-0.5 text-[10px] uppercase tracking-wider font-semibold border border-black/5 dark:border-white/10 rounded-full bg-white/50 dark:bg-white/5 text-[var(--color-text)]"
             >
               {genre}
             </span>
           ))}
           {festival.genres.length > 3 && (
-            <span className="text-[10px] font-mono text-[var(--cb-ink-soft)] self-center">
+            <span className="text-[10px] font-mono text-[var(--st-muted)] self-center">
               +{festival.genres.length - 3}
             </span>
           )}
         </div>
 
         {/* Card Action footer */}
-        <div className="pt-2 border-t border-[var(--cb-line)] flex items-center justify-between text-xs font-bold uppercase tracking-wider">
-          <span className="text-[var(--cb-crimson)] group-hover:underline flex items-center gap-1">
+        <div className="pt-3 border-t border-black/5 dark:border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+          <span className="text-sky-500 dark:text-sky-400 group-hover:underline flex items-center gap-1">
             Dossier <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
           </span>
           <Link
             href={`/festivals/${festival.id}`}
             onClick={(event) => event.stopPropagation()}
-            className="underline text-[var(--cb-ink)]"
+            className="text-[var(--st-muted)] hover:text-[var(--color-text)] transition-colors"
           >
             Page
           </Link>
@@ -120,7 +120,7 @@ export function FestivalCard({ festival, isSelected, onSelect }: FestivalCardPro
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="p-1 hover:text-[var(--cb-crimson)] transition-colors"
+              className="p-1 hover:text-sky-400 transition-colors"
               title="Open festival website in new tab"
               aria-label="Open festival website in new tab"
             >

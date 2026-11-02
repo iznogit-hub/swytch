@@ -48,52 +48,52 @@ export default async function SyndicateStorePage({
   const showAj = namesAjGhost(roster) && penHouse(roster) !== "izno" && !/\bizno\b/i.test(roster);
 
   return (
-    <div className="cb-issue" style={{ maxWidth: 1100 }}>
+    <div className="st-page" style={{ maxWidth: 1100 }}>
       <PenPageMarker ajGhost={showAj} />
       {/* Return to Linker */}
       <nav className="mb-6">
         <Link
           href="/linker"
-          className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[var(--cb-crimson)] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-sky-500 hover:text-sky-400 hover:underline"
         >
           <ArrowLeft className="w-3.5 h-3.5" /> Return to Linker Guilds & Pings
         </Link>
       </nav>
 
       {/* Hero Banner Plate */}
-      <header className="p-8 sm:p-10 rounded-3xl border-4 border-[var(--cb-line)] bg-gradient-to-br from-stone-900 via-stone-950 to-black text-white shadow-[8px_8px_0_var(--cb-gutter)] mb-10 relative overflow-hidden">
+      <header className="p-8 sm:p-10 rounded-3xl border border-white/20 dark:border-white/10 bg-gradient-to-br from-[#140f0c] via-[#09090b] to-black text-white shadow-[0_20px_50px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] mb-10 relative overflow-hidden backdrop-blur-2xl">
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-3 flex-wrap">
             <SampleBadge />
             <span
-              className="px-3 py-1 text-xs font-mono font-bold uppercase tracking-wider rounded-md border text-white"
+              className="px-3 py-1 text-xs font-mono font-bold uppercase tracking-wider rounded-full border text-white shadow-sm"
               style={{
-                backgroundColor: syndicate.accentColor,
-                borderColor: syndicate.accentColor,
+                backgroundColor: syndicate.accentColor || "#38bdf8",
+                borderColor: syndicate.accentColor || "#38bdf8",
               }}
             >
               {syndicate.genre} CO-OP
             </span>
-            <span className="flex items-center gap-1.5 px-3 py-1 text-xs font-mono font-bold rounded-md border border-stone-700 bg-stone-900/80 text-stone-300">
-              <Users className="w-3.5 h-3.5 text-amber-400" />
+            <span className="flex items-center gap-1.5 px-3 py-1 text-xs font-mono font-bold rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-300">
+              <Users className="w-3.5 h-3.5 text-sky-400" />
               {syndicate.combinedSubscribers}
             </span>
           </div>
 
           <h1
-            className="text-3xl sm:text-5xl font-black mb-3 leading-tight tracking-tight"
-            style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
+            className="text-3xl sm:text-5xl font-black mb-3 leading-tight tracking-tight text-white drop-shadow-sm"
+            style={{ fontFamily: "var(--font-display, var(--st-font))" }}
           >
             {syndicate.name}
           </h1>
 
-          <p className="text-base sm:text-lg text-stone-300 max-w-2xl leading-relaxed mb-6 font-serif">
+          <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed mb-6 font-serif">
             {syndicate.tagline}
           </p>
 
-          <div className="p-4 rounded-xl border border-stone-800 bg-black/60 max-w-2xl text-xs text-stone-400 leading-relaxed font-sans">
-            <strong className="text-amber-400 uppercase tracking-widest font-mono block mb-1">
-              Syndicate Manifesto
+          <div className="p-4 rounded-2xl border border-white/10 bg-black/50 backdrop-blur-xl max-w-2xl text-xs text-slate-300 leading-relaxed font-sans">
+            <strong className="text-[var(--color-amber,#ff9b21)] uppercase tracking-widest font-mono block mb-1">
+              // Syndicate Manifesto
             </strong>
             {syndicate.manifesto}
           </div>
@@ -102,10 +102,10 @@ export default async function SyndicateStorePage({
 
       {/* Allied Authors Roster */}
       <section className="mb-12">
-        <div className="mb-4 pb-2 border-b-2 border-[var(--cb-line)] flex items-center justify-between">
+        <div className="mb-4 pb-2 border-b border-black/10 dark:border-white/10 flex items-center justify-between">
           <h2
             className="text-2xl font-bold"
-            style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
+            style={{ fontFamily: "var(--font-display, var(--st-font))" }}
           >
             Allied Author Roster ({syndicate.authors.length} Pen Names)
           </h2>
@@ -115,27 +115,27 @@ export default async function SyndicateStorePage({
           {syndicate.authors.map((author) => (
             <div
               key={author.slug}
-              className="p-5 rounded-2xl border-3 border-[var(--cb-line)] bg-[var(--cb-panel)] shadow-[4px_4px_0_var(--cb-gutter)] flex flex-col justify-between"
+              className="p-5 rounded-3xl border border-white/20 dark:border-white/10 bg-white/75 dark:bg-[#140f0c]/85 backdrop-blur-2xl shadow-sm flex flex-col justify-between"
             >
               <div>
                 <strong
-                  className="text-lg font-bold text-[var(--cb-ink)] block mb-1"
-                  style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
+                  className="text-lg font-bold text-[var(--color-text)] block mb-1"
+                  style={{ fontFamily: "var(--font-display, var(--st-font))" }}
                 >
                   {author.penName}
                 </strong>
-                <p className="text-xs text-[var(--cb-ink-soft)] leading-relaxed mb-3">
+                <p className="text-xs text-[var(--st-muted)] leading-relaxed mb-3">
                   {author.tagline}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[var(--cb-line)] flex items-center justify-between text-xs font-mono">
-                <span className="font-bold text-[var(--cb-crimson)]">
+              <div className="pt-3 border-t border-black/5 dark:border-white/10 flex items-center justify-between text-xs font-mono">
+                <span className="font-bold text-sky-500 dark:text-sky-400">
                   {author.subscriberCount} Readers
                 </span>
                 <Link
                   href={`/directory`}
-                  className="hover:underline font-bold text-[var(--cb-ink)] flex items-center gap-1"
+                  className="hover:underline font-bold text-[var(--color-text)] flex items-center gap-1"
                 >
                   Dossier →
                 </Link>
@@ -147,14 +147,14 @@ export default async function SyndicateStorePage({
 
       {/* Featured Syndicate Bundles */}
       <section className="mb-12">
-        <div className="mb-4 pb-2 border-b-2 border-[var(--cb-line)] flex items-center justify-between">
+        <div className="mb-4 pb-2 border-b border-black/10 dark:border-white/10 flex items-center justify-between">
           <h2
             className="text-2xl font-bold"
-            style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
+            style={{ fontFamily: "var(--font-display, var(--st-font))" }}
           >
             Collaborative Store Bundles
           </h2>
-          <span className="text-xs font-mono text-[var(--cb-ink-soft)]">
+          <span className="text-xs font-mono text-[var(--st-muted)]">
             Autonomous Royalty Split (98% Direct to Authors)
           </span>
         </div>
@@ -163,66 +163,66 @@ export default async function SyndicateStorePage({
           {syndicate.bundles.map((bundle) => (
             <div
               key={bundle.id}
-              className="p-6 sm:p-8 rounded-3xl border-4 border-[var(--cb-line)] bg-[var(--cb-panel)] shadow-[6px_6px_0_var(--cb-gutter)]"
+              className="p-6 sm:p-8 rounded-3xl border border-white/20 dark:border-white/10 bg-white/75 dark:bg-[#140f0c]/85 backdrop-blur-2xl shadow-sm"
             >
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-6">
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="px-2.5 py-0.5 text-xs font-mono font-bold uppercase rounded bg-[var(--cb-crimson)] text-white">
+                    <span className="px-3 py-1 text-xs font-mono font-bold uppercase rounded-full bg-[var(--color-amber,#ff9b21)] text-black">
                       {bundle.discountPercent}% OFF BUNDLE
                     </span>
-                    <span className="text-xs font-mono text-[var(--cb-ink-soft)]">
+                    <span className="text-xs font-mono text-[var(--st-muted)]">
                       Instant DRM-Free EPUB + PDF Delivery
                     </span>
                   </div>
 
                   <h3
-                    className="text-2xl sm:text-3xl font-black text-[var(--cb-ink)] mb-2"
-                    style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
+                    className="text-2xl sm:text-3xl font-black text-[var(--color-text)] mb-2"
+                    style={{ fontFamily: "var(--font-display, var(--st-font))" }}
                   >
                     {bundle.title}
                   </h3>
 
-                  <p className="text-sm text-[var(--cb-ink-soft)] leading-relaxed max-w-2xl mb-4">
+                  <p className="text-sm text-[var(--st-muted)] leading-relaxed max-w-2xl mb-4">
                     {bundle.description}
                   </p>
 
-                  <div className="p-3 rounded-xl border-2 border-dashed border-[var(--cb-gold)] bg-[var(--cb-caption)] text-xs font-mono font-bold text-[var(--cb-gold)]">
+                  <div className="p-3.5 rounded-2xl border border-[#ff9b21]/30 bg-[#ff9b21]/10 text-xs font-mono font-bold text-[var(--color-amber,#ff9b21)]">
                     ★ Collective Guild Perk: {bundle.perk}
                   </div>
                 </div>
 
-                <div className="p-6 rounded-2xl border-3 border-[var(--cb-line)] bg-[var(--cb-paper)] text-center flex-shrink-0 min-w-[220px]">
-                  <span className="text-xs font-mono uppercase text-[var(--cb-ink-soft)] block mb-1">
+                <div className="p-6 rounded-3xl border border-white/20 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-xl text-center flex-shrink-0 min-w-[220px]">
+                  <span className="text-xs font-mono uppercase text-[var(--st-muted)] block mb-1">
                     Syndicate Price
                   </span>
                   <div className="mb-2">
-                    <span className="line-through text-sm font-mono text-[var(--cb-ink-soft)] mr-2">
+                    <span className="line-through text-sm font-mono text-[var(--st-muted)] mr-2">
                       ${bundle.retailPriceUsd.toFixed(2)}
                     </span>
-                    <strong className="text-3xl font-black text-[var(--cb-crimson)]">
+                    <strong className="text-3xl font-black text-[var(--color-amber,#ff9b21)]">
                       ${bundle.syndicatePriceUsd.toFixed(2)}
                     </strong>
                   </div>
 
-                  <p className="w-full py-3 px-4 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] text-xs font-mono font-bold uppercase tracking-wider text-center">
-                    Sample boxset. Checkout is closed.
+                  <p className="w-full py-2.5 px-4 rounded-xl border border-black/10 dark:border-white/10 bg-white/40 dark:bg-black/30 text-xs font-mono font-bold uppercase tracking-wider text-center text-[var(--st-muted)]">
+                    Sample boxset. Checkout closed.
                   </p>
                 </div>
               </div>
 
               {/* Books Included */}
-              <div className="pt-4 border-t-2 border-[var(--cb-line)]">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--cb-ink-soft)] block mb-2">
-                  Novels Included in This Co-Op Collection:
+              <div className="pt-4 border-t border-black/5 dark:border-white/10">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--st-muted)] block mb-2">
+                  // Novels Included in This Co-Op Collection:
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   {bundle.books.map((bName, idx) => (
                     <div
                       key={idx}
-                      className="p-3 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-paper)] flex items-center gap-2 text-xs font-bold text-[var(--cb-ink)]"
+                      className="p-3 rounded-2xl border border-black/5 dark:border-white/5 bg-white/50 dark:bg-white/5 flex items-center gap-2 text-xs font-bold text-[var(--color-text)]"
                     >
-                      <BookOpen className="w-4 h-4 text-[var(--cb-crimson)] flex-shrink-0" />
+                      <BookOpen className="w-4 h-4 text-sky-400 flex-shrink-0" />
                       <span className="truncate">{bName}</span>
                     </div>
                   ))}
@@ -234,8 +234,8 @@ export default async function SyndicateStorePage({
       </section>
 
       {/* Autonomous Payout Notice */}
-      <footer className="p-4 rounded-xl border border-[var(--cb-line)] bg-[var(--cb-paper)] text-center text-xs font-mono text-[var(--cb-ink-soft)] flex items-center justify-center gap-2">
-        <ShieldCheck className="w-4 h-4 text-emerald-600" />
+      <footer className="p-4 rounded-2xl border border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-xl text-center text-xs font-mono text-[var(--st-muted)] flex items-center justify-center gap-2">
+        <ShieldCheck className="w-4 h-4 text-emerald-500" />
         <span>Sample store. Subscriber counts and prices are examples. Checkout does not take payment.</span>
       </footer>
     </div>

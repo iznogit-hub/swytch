@@ -17,43 +17,43 @@ export default function GlobalError({
 
   return (
     <html lang="en">
-      <body className="bg-black text-[#ff8800] font-mono overflow-hidden h-screen w-screen flex flex-col items-center justify-center p-4 selection:bg-[#ff8800]/30 selection:text-white">
-        <div className="max-w-2xl w-full border-2 border-[#ff8800] p-8 md:p-12 relative shadow-[0_0_50px_rgba(255,136,0,0.4)] bg-[#020612]/95 backdrop-blur-md">
-          {/* Tron Cyber Scanline Overlay */}
-          <div className="absolute inset-0 pointer-events-none opacity-15 bg-[linear-gradient(rgba(0,240,255,0)_50%,rgba(0,0,0,0.4)_50%),linear-gradient(90deg,rgba(255,136,0,0.08),rgba(0,240,255,0.04),rgba(255,136,0,0.08))] bg-size-[100%_2px,3px_100%]" />
+      <body className="bg-[#09090b] text-[#ff9b21] font-mono overflow-hidden h-screen w-screen flex flex-col items-center justify-center p-4 selection:bg-[#ff9b21]/30 selection:text-white">
+        <div className="max-w-2xl w-full border border-white/10 p-8 md:p-12 relative rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.15)] bg-[#140f0c]/90 backdrop-blur-2xl">
+          {/* Cyber Scanline Overlay */}
+          <div className="absolute inset-0 pointer-events-none opacity-15 rounded-3xl bg-[linear-gradient(rgba(56,189,248,0)_50%,rgba(0,0,0,0.4)_50%),linear-gradient(90deg,rgba(255,155,33,0.08),rgba(56,189,248,0.04),rgba(255,155,33,0.08))] bg-size-[100%_2px,3px_100%]" />
 
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter mb-8 text-[#ff8800] drop-shadow-[0_0_20px_rgba(255,136,0,0.8)]">
-            GRID_DERESOLUTION
+          <h1 className="text-4xl md:text-6xl font-black tracking-tighter mb-8 text-[#ff9b21] drop-shadow-[0_0_20px_rgba(255,155,33,0.8)]">
+            SYSTEM_DEVIATION
           </h1>
 
-          <div className="space-y-4 mb-8 text-sm md:text-base border-l-2 border-[#ff8800]/50 pl-4 text-amber-100/90">
+          <div className="space-y-4 mb-8 text-sm md:text-base border-l-2 border-[#ff9b21]/50 pl-4 text-amber-100/90">
             <p>
-              A fatal de-resolution event has occurred at Grid vector 0x
+              An unexpected execution anomaly occurred at vector 0x
               {error.digest?.substring(0, 8) || "UNKNOWN"}.
             </p>
-            <p className="uppercase text-[#00f0ff] font-bold">Trace: {error.message}</p>
-            <p className="text-[#ff8800]">
-              The current program has been isolated to protect the integrity of the Sovereign Grid.
+            <p className="uppercase text-[#38bdf8] font-bold">Trace: {error.message}</p>
+            <p className="text-[#ff9b21]">
+              The current session has been isolated to protect the integrity of the Sovereign Grid.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 mt-8">
             <button
               onClick={() => reset()}
-              className="px-6 py-3 bg-[#ff8800] text-black font-black hover:bg-white hover:text-black transition-all shadow-[0_0_20px_rgba(255,136,0,0.6)] uppercase tracking-wider rounded-lg"
+              className="px-6 py-3 bg-gradient-to-r from-[#ff9b21] to-[#cc2f0e] text-white font-bold hover:brightness-110 active:scale-95 transition-all shadow-[0_4px_20px_rgba(255,155,33,0.4),inset_0_1px_0_rgba(255,255,255,0.4)] uppercase tracking-wider rounded-2xl"
             >
-              Recompile_Grid
+              Recompile Grid
             </button>
             <button
               onClick={() => window.location.reload()}
-              className="px-6 py-3 border border-[#00f0ff] text-[#00f0ff] hover:bg-[#00f0ff] hover:text-black transition-all shadow-[0_0_20px_rgba(0,240,255,0.4)] uppercase tracking-wider rounded-lg font-bold"
+              className="px-6 py-3 bg-gradient-to-r from-sky-400 to-cyan-500 text-slate-950 font-bold hover:brightness-110 active:scale-95 transition-all shadow-[0_4px_20px_rgba(56,189,248,0.4),inset_0_1px_0_rgba(255,255,255,0.5)] uppercase tracking-wider rounded-2xl"
             >
-              System_Reboot
+              System Reboot
             </button>
           </div>
 
-          <div className="absolute bottom-2 right-2 text-[10px] text-cyan-400/60 font-mono">
-            SYS_GRID_CODE: 0xFLYNN_ROOT
+          <div className="absolute bottom-4 right-6 text-[10px] text-[#38bdf8]/70 font-mono tracking-widest">
+            // SYS_GRID_CODE: 0xLOYALTIES_ROOT
           </div>
         </div>
 

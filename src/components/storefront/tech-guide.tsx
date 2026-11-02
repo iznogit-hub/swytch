@@ -106,7 +106,7 @@ export function TechGuide() {
         </div>
 
         <div className="ls-compare-good">
-          <span className="ls-mark" style={{ backgroundColor: "var(--color-primary, #00f0ff)", color: "#000000" }}>The Loyalties Way</span>
+          <span className="ls-mark" style={{ backgroundColor: "var(--color-primary, #38bdf8)", color: "#000000" }}>The Loyalties Way</span>
           <h3 style={{ marginTop: 8 }}>The house desk</h3>
           <ul className="ls-compare-list">
             <li>✅ <strong>100% Automated Pipelines:</strong> BookFunnel, MailerLite & KDP on autopilot.</li>
@@ -139,7 +139,7 @@ export function TechGuide() {
             >
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-                  <span style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--color-primary, #00f0ff)" }}>#{item.number}</span>
+                  <span style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--color-primary, #38bdf8)" }}>#{item.number}</span>
                   <span
                     style={{
                       fontSize: "0.75rem",
@@ -148,10 +148,10 @@ export function TechGuide() {
                       padding: "3px 10px",
                       borderRadius: 999,
                       backgroundColor: isAmber ? "var(--wash-amber)" : "var(--wash-blue)",
-                      color: isAmber ? "var(--color-amber, #ff8800)" : "var(--color-primary, #00f0ff)",
+                      color: isAmber ? "var(--color-amber, #ff9b21)" : "var(--color-primary, #38bdf8)",
                       border: isAmber
-                        ? "1px solid var(--color-border-amber, rgba(255, 136, 0, 0.25))"
-                        : "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.25))",
+                        ? "1px solid var(--color-border-amber, rgba(255, 155, 33, 0.25))"
+                        : "1px solid var(--color-border-cyan, rgba(56, 189, 248, 0.25))",
                     }}
                   >
                     {item.agentName}
@@ -164,8 +164,8 @@ export function TechGuide() {
               </div>
               <div
                 style={{
-                  backgroundColor: "var(--wash-blue, rgba(0, 240, 255, 0.05))",
-                  borderLeft: "3px solid var(--color-primary, #00f0ff)",
+                  backgroundColor: "var(--wash-blue, rgba(56, 189, 248, 0.05))",
+                  borderLeft: "3px solid var(--color-primary, #38bdf8)",
                   borderTop: "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
                   borderRight: "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
                   borderBottom: "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
@@ -175,7 +175,7 @@ export function TechGuide() {
                 }}
               >
                 <p style={{ fontSize: "0.9rem", color: "var(--color-text-primary, #f8fafc)", fontWeight: 500, margin: 0, lineHeight: 1.5 }}>
-                  💡 <strong style={{ color: "var(--color-primary, #00f0ff)" }}>The house fix:</strong> {item.theAgentSolution}
+                  💡 <strong style={{ color: "var(--color-primary, #38bdf8)" }}>The house fix:</strong> {item.theAgentSolution}
                 </p>
               </div>
             </Frame>

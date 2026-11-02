@@ -59,28 +59,28 @@ export function ContinueReading({ books }: ContinueReadingProps) {
   const percent = progress.position > 0 && progress.position <= 1 ? Math.min(100, Math.round(progress.position * 100)) : null;
 
   return (
-    <div className="st-card mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div className="flex items-start gap-3">
-        <div className="p-2.5 rounded-lg bg-[var(--cb-crimson)] text-white border-2 border-[var(--cb-line)]">
+    <div className="st-card mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 rounded-3xl">
+      <div className="flex items-start gap-3.5">
+        <div className="p-3 rounded-2xl bg-sky-500/10 text-sky-400 border border-sky-400/30 shadow-sm">
           <BookMarked className="w-5 h-5" />
         </div>
         <div>
-          <span className="st-kicker">
-            Continue{percent != null ? ` · ${percent}%` : ""}
+          <span className="cyber-chip mb-1 inline-block">
+            // CONTINUE{percent != null ? ` · ${percent}%` : ""}
           </span>
-          <h4
-            className="text-base font-bold text-[var(--cb-ink)] leading-snug"
-            style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
+          <h3
+            className="text-base font-bold text-[var(--color-text)] leading-snug"
+            style={{ fontFamily: "var(--font-display, var(--st-font))" }}
           >
             {displayTitle}
-          </h4>
-          {authorName && <p className="text-xs text-[var(--cb-ink-soft)]">{authorName}</p>}
+          </h3>
+          {authorName && <p className="text-xs text-[var(--st-muted)]">{authorName}</p>}
         </div>
       </div>
 
       <Link
         href={matchedBook ? `/library/${matchedBook.id}/read` : `/library`}
-        className="st-btn"
+        className="btn-ice py-2.5 px-5 font-bold text-xs uppercase tracking-wider rounded-2xl flex items-center gap-2"
       >
         <span>Resume Reading</span>
         <ArrowRight className="w-4 h-4" />

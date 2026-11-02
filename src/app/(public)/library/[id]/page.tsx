@@ -62,11 +62,11 @@ export default async function BookDetailPage({
 
       <article className="st-card mb-12">
         <BookAlbumHero book={book} />
-        <div className="mt-6 pt-4 border-t-2 border-[var(--cb-line)] flex flex-wrap gap-4 text-xs font-mono text-[var(--cb-ink-soft)]">
-          <a href={book.epub_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-[var(--cb-crimson)] hover:underline">
+        <div className="mt-6 pt-4 border-t border-black/5 dark:border-white/10 flex flex-wrap gap-4 text-xs font-mono text-[var(--st-muted)]">
+          <a href={book.epub_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-sky-400 hover:underline">
             <Download className="w-3.5 h-3.5" /> Download EPUB3
           </a>
-          <a href={book.read_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-[var(--cb-crimson)] hover:underline">
+          <a href={book.read_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-sky-400 hover:underline">
             <ExternalLink className="w-3.5 h-3.5" /> Project Gutenberg listing
           </a>
         </div>
@@ -74,39 +74,39 @@ export default async function BookDetailPage({
 
       {/* LibriVox catalog link when the house cannot stream the file */}
       {book.librivox_url && (
-        <section className="mb-12 p-6 rounded-2xl border-3 border-[var(--cb-gold)] bg-[var(--cb-caption)] shadow-[5px_5px_0_var(--cb-gutter)]">
+        <section className="mb-12 p-6 sm:p-8 rounded-3xl border border-white/20 dark:border-white/10 bg-white/75 dark:bg-[#140f0c]/85 backdrop-blur-2xl shadow-sm">
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
-              <div className="flex items-center gap-2 mb-1">
-                <Headphones className="w-4 h-4 text-[var(--cb-gold)]" />
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--cb-gold)]">
-                  LibriVox Public Domain Audiobook
+              <div className="flex items-center gap-2 mb-1.5">
+                <Headphones className="w-4 h-4 text-sky-400" />
+                <span className="cyber-chip">
+                  // LIBRIVOX PUBLIC DOMAIN AUDIOBOOK
                 </span>
               </div>
-              <h3
-                className="text-xl font-bold"
-                style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
+              <h2
+                className="text-2xl font-bold text-[var(--color-text)]"
+                style={{ fontFamily: "var(--font-display, var(--st-font))" }}
               >
                 Listen to {book.title}
-              </h3>
-              <p className="text-xs text-[var(--cb-ink-soft)] max-w-xl mt-1">
+              </h2>
+              <p className="text-xs text-[var(--st-muted)] max-w-xl mt-1">
                 {book.audio?.totaltime ? `${book.audio.totaltime}${book.audio.language ? ` · ${book.audio.language}` : ""}. ` : ""}
                 The reading room plays the LibriVox tracks. The catalog link stays beside it.
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2.5">
               <Link
                 href={`/library/${book.id}/read#listen`}
-                className="px-5 py-2.5 bg-[var(--cb-gold)] text-black font-mono font-bold text-xs uppercase tracking-wider rounded-lg border-2 border-[var(--cb-line)] shadow-[3px_3px_0_var(--cb-gutter)] flex items-center gap-2"
+                className="btn-ice px-5 py-2.5 font-mono font-bold text-xs uppercase tracking-wider rounded-2xl flex items-center gap-2"
               >
-                Listen in the reader
+                Listen in Reader
               </Link>
               <a
                 href={book.librivox_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 bg-[var(--cb-panel)] font-mono font-bold text-xs uppercase tracking-wider rounded-lg border-2 border-[var(--cb-line)] flex items-center gap-2"
+                className="px-5 py-2.5 rounded-2xl border border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-sky-500/10 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 transition-colors"
               >
                 <span>LibriVox catalog</span>
                 <ExternalLink className="w-4 h-4" />
@@ -119,13 +119,13 @@ export default async function BookDetailPage({
       {/* Related Titles from the same shelf */}
       {relatedBooks.length > 0 && (
         <section className="mb-12">
-          <div className="mb-4 pb-2 border-b-2 border-[var(--cb-line)]">
-            <h3
-              className="text-xl font-bold"
-              style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
+          <div className="mb-4 pb-2 border-b border-black/5 dark:border-white/10">
+            <h2
+              className="text-xl font-bold text-[var(--color-text)]"
+              style={{ fontFamily: "var(--font-display, var(--st-font))" }}
             >
               More from {book.shelf}
-            </h3>
+            </h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
             {relatedBooks.map((relBook) => (

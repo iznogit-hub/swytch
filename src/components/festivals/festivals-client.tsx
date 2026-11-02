@@ -178,20 +178,20 @@ export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClie
       <header className="cb-mast mb-8">
         <div className="flex items-center gap-2 mb-2 flex-wrap">
           <span className="st-kicker">Festivals</span>
-          <span className="text-xs font-mono font-bold px-2 py-0.5 bg-[var(--cb-crimson)] text-[var(--cb-bone)] rounded">
+          <span className="text-xs font-mono font-bold px-2 py-0.5 bg-sky-500/15 text-sky-400 border border-sky-400/30 rounded">
             {initialFestivals.length} ON THE ROSTER
           </span>
         </div>
         <h1>
           Festivals
         </h1>
-        <p className="cb-lede text-base sm:text-lg max-w-3xl leading-relaxed text-[var(--cb-ink-soft)]">
+        <p className="cb-lede text-base sm:text-lg max-w-3xl leading-relaxed text-[var(--st-muted)]">
           Lit fairs, horror gatherings, speculative cons, and indie book events. {initialFestivals.length} gatherings are on this roster.
           Dates that are not filed stay under Dates TBA.
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-mono pt-3 border-t-2 border-[var(--cb-line)]">
           <span className="font-bold uppercase tracking-wider">Tiers:</span>
-          <span className="text-[var(--cb-crimson)] font-bold">T1 Major</span>
+          <span className="text-sky-500 dark:text-sky-400 font-bold">T1 Major</span>
           <span className="text-[var(--cb-gold)] font-bold">T2 Strong</span>
           <span className="text-purple-700 font-bold">T3 Niche</span>
           <span className="text-stone-600 font-bold">T4 Seed</span>
@@ -215,13 +215,13 @@ export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClie
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-10">
         <div className="lg:col-span-5 flex flex-col items-center">
-          <div className="w-full p-4 border-3 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded-2xl shadow-[6px_6px_0_var(--cb-gutter)]">
-            <div className="flex items-center justify-between mb-3 pb-2 border-b-2 border-[var(--cb-line)] gap-2">
+          <div className="w-full p-5 border border-white/20 dark:border-white/10 bg-white/75 dark:bg-[#140f0c]/85 rounded-3xl backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.15)]">
+            <div className="flex items-center justify-between mb-3 pb-2 border-b border-black/5 dark:border-white/10 gap-2">
               <div className="flex items-center gap-2">
-                <Globe2 className="w-4 h-4 text-[var(--cb-crimson)]" />
-                <span className="font-mono text-xs font-bold uppercase tracking-wider">Globe</span>
+                <Globe2 className="w-4 h-4 text-sky-400" />
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--color-text)]">Globe</span>
               </div>
-              <span className="text-xs font-mono text-[var(--cb-ink-soft)]">{filteredFestivals.length} in view</span>
+              <span className="text-xs font-mono text-[var(--st-muted)]">{filteredFestivals.length} in view</span>
             </div>
             <FestivalGlobe
               festivals={filteredFestivals}
@@ -243,8 +243,10 @@ export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClie
                   key={mode}
                   type="button"
                   onClick={() => setPinMode(mode)}
-                  className={`px-2 py-1 text-[11px] font-mono font-bold rounded border-2 ${
-                    pinMode === mode ? "bg-[var(--cb-line)] text-[var(--cb-paper)]" : "bg-[var(--cb-paper)] border-[var(--cb-line)]"
+                  className={`px-3 py-1 text-[11px] font-mono font-bold rounded-full border transition-all ${
+                    pinMode === mode
+                      ? "btn-ice"
+                      : "border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 text-[var(--st-muted)] hover:bg-sky-500/10"
                   }`}
                 >
                   {label}
@@ -253,8 +255,10 @@ export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClie
               <button
                 type="button"
                 onClick={() => setShowVenues((current) => !current)}
-                className={`px-2 py-1 text-[11px] font-mono font-bold rounded border-2 ${
-                  showVenues ? "bg-[var(--cb-gold)] text-black border-[var(--cb-line)]" : "bg-[var(--cb-paper)] border-[var(--cb-line)]"
+                className={`px-3 py-1 text-[11px] font-mono font-bold rounded-full border transition-all ${
+                  showVenues
+                    ? "bg-[var(--color-amber,#ff9b21)] text-black border-amber-500 font-bold"
+                    : "border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 text-[var(--st-muted)] hover:bg-sky-500/10"
                 }`}
                 aria-pressed={showVenues}
               >
@@ -262,10 +266,10 @@ export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClie
               </button>
             </div>
             {showVenues ? (
-              <div className="mt-3 text-[11px] font-mono text-[var(--cb-ink-soft)]">
+              <div className="mt-3 text-[11px] font-mono text-[var(--st-muted)]">
                 <p>
                   Venue pins ©{" "}
-                  <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline">
+                  <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline text-sky-400">
                     OpenStreetMap contributors
                   </a>
                   , ODbL.
@@ -274,20 +278,20 @@ export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClie
               </div>
             ) : null}
           </div>
-          <div className="w-full mt-4 p-4 border-2 border-dashed border-[var(--cb-crimson)] bg-[var(--cb-caption)] rounded-xl">
-            <p className="text-xs text-[var(--cb-ink-soft)] leading-relaxed">
+          <div className="w-full mt-4 p-4 border border-[#ff9b21]/30 bg-[#ff9b21]/10 rounded-2xl backdrop-blur-xl">
+            <p className="text-xs text-[var(--st-muted)] leading-relaxed">
               Daily Premiere still runs at 8:00 PM. This map is the live events roster beside it.
             </p>
-            <Link href="/#premiere" className="mt-2 inline-block text-xs font-bold text-[var(--cb-crimson)] underline">
+            <Link href="/#premiere" className="mt-2 inline-block text-xs font-bold text-sky-500 dark:text-sky-400 underline">
               Tonight&apos;s stage →
             </Link>
           </div>
         </div>
 
         <div className="lg:col-span-7">
-          <div className="p-5 border-3 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded-2xl shadow-[5px_5px_0_var(--cb-gutter)] mb-6">
+          <div className="p-6 border border-white/20 dark:border-white/10 bg-white/75 dark:bg-[#140f0c]/85 rounded-3xl backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.15)] mb-6">
             <div className="relative mb-4">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--cb-ink-soft)]" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--st-muted)]" />
               <input
                 type="search"
                 value={searchQuery}
@@ -296,27 +300,27 @@ export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClie
                   setVisibleCount(PAGE_SIZE);
                 }}
                 placeholder="Search name, city, country, or genre…"
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border-2 border-[var(--cb-line)] bg-[var(--cb-paper)] text-sm focus:outline-none focus:border-[var(--cb-crimson)]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-black/40 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--cb-ink-soft)]">
+              <label className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--st-muted)]">
                 <span className="flex items-center gap-1 mb-1">
-                  <MapPin className="w-3.5 h-3.5" /> Country
+                  <MapPin className="w-3.5 h-3.5 text-sky-400" /> Country
                 </span>
-                <select className="w-full py-1.5 px-2 border-2 border-[var(--cb-line)] bg-[var(--cb-paper)] text-[var(--cb-ink)]" value={selectedCountry} onChange={(event) => { setSelectedCountry(event.target.value); setVisibleCount(PAGE_SIZE); }}>
+                <select className="w-full py-2 px-3 rounded-xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-[#140f0c] text-[var(--color-text)]" value={selectedCountry} onChange={(event) => { setSelectedCountry(event.target.value); setVisibleCount(PAGE_SIZE); }}>
                   <option value="all">All countries ({initialFestivals.length})</option>
                   {countries.map((country) => (
                     <option key={country} value={country}>{country}</option>
                   ))}
                 </select>
               </label>
-              <label className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--cb-ink-soft)]">
+              <label className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--st-muted)]">
                 <span className="flex items-center gap-1 mb-1">
-                  <Filter className="w-3.5 h-3.5" /> Month
+                  <Filter className="w-3.5 h-3.5 text-sky-400" /> Month
                 </span>
-                <select className="w-full py-1.5 px-2 border-2 border-[var(--cb-line)] bg-[var(--cb-paper)] text-[var(--cb-ink)]" value={selectedMonth} onChange={(event) => { setSelectedMonth(event.target.value); setVisibleCount(PAGE_SIZE); }}>
+                <select className="w-full py-2 px-3 rounded-xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-[#140f0c] text-[var(--color-text)]" value={selectedMonth} onChange={(event) => { setSelectedMonth(event.target.value); setVisibleCount(PAGE_SIZE); }}>
                   <option value="all">All months</option>
                   {FESTIVAL_MONTHS.map((month) => (
                     <option key={month} value={month}>{month}</option>
@@ -324,7 +328,7 @@ export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClie
                   <option value="tba">Dates TBA</option>
                 </select>
               </label>
-              <label className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--cb-ink-soft)]">
+              <label className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--st-muted)]">
                 Language
                 <select className="mt-1 w-full py-1.5 px-2 border-2 border-[var(--cb-line)] bg-[var(--cb-paper)] text-[var(--cb-ink)]" value={selectedLanguage} onChange={(event) => { setSelectedLanguage(event.target.value); setVisibleCount(PAGE_SIZE); }}>
                   <option value="all">All languages</option>
@@ -333,7 +337,7 @@ export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClie
                   ))}
                 </select>
               </label>
-              <label className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--cb-ink-soft)]">
+              <label className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--st-muted)]">
                 Genre
                 <select className="mt-1 w-full py-1.5 px-2 border-2 border-[var(--cb-line)] bg-[var(--cb-paper)] text-[var(--cb-ink)]" value={selectedGenre} onChange={(event) => { setSelectedGenre(event.target.value); setVisibleCount(PAGE_SIZE); }}>
                   <option value="all">All genres</option>
@@ -342,7 +346,7 @@ export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClie
                   ))}
                 </select>
               </label>
-              <label className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--cb-ink-soft)]">
+              <label className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--st-muted)]">
                 Format
                 <select className="mt-1 w-full py-1.5 px-2 border-2 border-[var(--cb-line)] bg-[var(--cb-paper)] text-[var(--cb-ink)]" value={selectedFormat} onChange={(event) => { setSelectedFormat(event.target.value); setVisibleCount(PAGE_SIZE); }}>
                   <option value="all">All formats</option>
@@ -351,7 +355,7 @@ export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClie
                   ))}
                 </select>
               </label>
-              <label className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--cb-ink-soft)]">
+              <label className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--st-muted)]">
                 <span className="flex items-center gap-1 mb-1">
                   <SlidersHorizontal className="w-3.5 h-3.5" /> Sort
                 </span>
@@ -382,7 +386,7 @@ export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClie
                 type="button"
                 onClick={() => setSavedOnly(!savedOnly)}
                 className={`px-3 py-1 text-xs font-mono font-bold rounded border-2 flex items-center justify-center gap-1.5 ${
-                  savedOnly ? "bg-[var(--cb-crimson)] text-white border-[var(--cb-line)]" : "bg-[var(--cb-paper)] border-[var(--cb-line)]"
+                  savedOnly ? "btn-ice font-bold" : "border border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 text-[var(--st-muted)]"
                 }`}
                 aria-pressed={savedOnly}
               >
@@ -392,7 +396,7 @@ export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClie
             </div>
           </div>
 
-          <div className="flex items-center justify-between mb-4 px-1 text-xs font-mono text-[var(--cb-ink-soft)] flex-wrap gap-2">
+          <div className="flex items-center justify-between mb-4 px-1 text-xs font-mono text-[var(--st-muted)] flex-wrap gap-2">
             <span>
               Showing <strong>{Math.min(visibleCount, filteredFestivals.length)}</strong> of {filteredFestivals.length}. Roster total {initialFestivals.length}. Dates TBA in this view: {undatedCount}.
             </span>
@@ -406,16 +410,16 @@ export function FestivalsClient({ initialFestivals, venues = [] }: FestivalsClie
                 <Download className="w-3.5 h-3.5" />
                 <span>Export Itinerary (CSV)</span>
               </button>
-              <button type="button" onClick={resetFilters} className="font-bold text-[var(--cb-crimson)] underline">
+              <button type="button" onClick={resetFilters} className="font-bold text-sky-500 dark:text-sky-400 underline">
                 Reset
               </button>
             </div>
           </div>
 
           {filteredFestivals.length === 0 ? (
-            <div className="p-8 border-3 border-dashed border-[var(--cb-line)] bg-[var(--cb-panel)] rounded-xl text-center">
-              <p className="font-bold mb-3">No events match these filters</p>
-              <button type="button" onClick={resetFilters} className="px-4 py-2 bg-[var(--cb-crimson)] text-white font-bold text-xs uppercase rounded border-2 border-[var(--cb-line)]">
+            <div className="p-8 border border-white/20 dark:border-white/10 bg-white/60 dark:bg-white/5 rounded-3xl backdrop-blur-xl text-center">
+              <p className="font-bold mb-3 text-[var(--color-text)]">No events match these filters</p>
+              <button type="button" onClick={resetFilters} className="btn-ice px-5 py-2 font-bold text-xs uppercase rounded-xl">
                 Reset filters
               </button>
             </div>
@@ -496,7 +500,7 @@ function MonthGroups({
     <div className="space-y-6">
       {order.filter((key) => buckets.has(key)).map((key) => (
         <section key={key}>
-          <h3 className="text-sm font-mono font-bold uppercase tracking-wider mb-3 text-[var(--cb-crimson)]">
+          <h3 className="text-sm font-mono font-bold uppercase tracking-wider mb-3 text-sky-500 dark:text-sky-400">
             {key === "TBA" ? "Dates TBA" : key}
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

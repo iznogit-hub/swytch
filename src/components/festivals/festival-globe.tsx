@@ -149,7 +149,7 @@ export function FestivalGlobe({
   if (!mounted) {
     return (
       <div className={`relative flex items-center justify-center min-h-[380px] ${className}`}>
-        <div className="w-12 h-12 border-4 border-amber-600 border-t-transparent rounded-full animate-spin" />
+        <div className="w-12 h-12 border-2 border-sky-400 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }

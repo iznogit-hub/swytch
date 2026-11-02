@@ -343,19 +343,19 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
           {/* Author Info & Standings */}
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 6 }}>
-              <span className="ls-mark" style={{ backgroundColor: "var(--color-primary, #00f0ff)", color: "#000000" }}>
+              <span className="ls-mark" style={{ backgroundColor: "var(--color-primary, #38bdf8)", color: "#000000" }}>
                 SOVEREIGN AUTHOR STOREFRONT
               </span>
               <span
                 style={{
-                  backgroundColor: "var(--wash-blue, rgba(0, 240, 255, 0.1))",
-                  color: "var(--color-primary, #00f0ff)",
-                  border: "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.35))",
+                  backgroundColor: "var(--wash-blue, rgba(56, 189, 248, 0.1))",
+                  color: "var(--color-primary, #38bdf8)",
+                  border: "1px solid var(--color-border-cyan, rgba(56, 189, 248, 0.35))",
                   borderRadius: 999,
                   padding: "2px 10px",
                   fontSize: "0.82rem",
                   fontWeight: 900,
-                  boxShadow: "0 0 10px rgba(0, 240, 255, 0.2)",
+                  boxShadow: "0 0 10px rgba(56, 189, 248, 0.2)",
                 }}
               >
                 ★ Standing: {author.standingScore}% Reliable
@@ -582,16 +582,16 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
               >
                 <div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                    <span className="ls-mark" style={{ backgroundColor: "#ff8800", color: "#000000", boxShadow: "0 0 10px rgba(255,136,0,0.4)" }}>
+                    <span className="ls-mark" style={{ backgroundColor: "#ff9b21", color: "#000000", boxShadow: "0 0 10px rgba(255,155,33,0.4)" }}>
                       HAND-SIGNED EDITION
                     </span>
-                    <span style={{ fontSize: "0.85rem", fontWeight: 900, color: "#ff8800" }}>
+                    <span style={{ fontSize: "0.85rem", fontWeight: 900, color: "#ff9b21" }}>
                       ★ Only {s.remaining} Remaining
                     </span>
                   </div>
 
                   <h3 style={{ fontSize: "1.6rem", margin: "6px 0" }}>{s.title}</h3>
-                  <div style={{ fontSize: "1.5rem", fontFamily: "var(--font-comic-title)", color: "#00f0ff", textShadow: "0 0 12px rgba(0,240,255,0.5)", marginBottom: 10 }}>
+                  <div style={{ fontSize: "1.5rem", fontFamily: "var(--font-comic-title)", color: "#38bdf8", textShadow: "0 0 12px rgba(56,189,248,0.5)", marginBottom: 10 }}>
                     ${s.priceUsd}
                   </div>
                   <p style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--ink-secondary)" }}>
@@ -710,9 +710,9 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
                   <div
                     key={ch.id}
                     style={{
-                      backgroundColor: isUnlocked ? "var(--wash-blue, rgba(0, 240, 255, 0.08))" : "var(--wash-neutral)",
-                      border: isUnlocked ? "1px solid var(--color-primary, #00f0ff)" : "1px solid var(--border-ink)",
-                      boxShadow: isUnlocked ? "0 0 15px rgba(0, 240, 255, 0.2)" : "none",
+                      backgroundColor: isUnlocked ? "var(--wash-blue, rgba(56, 189, 248, 0.08))" : "var(--wash-neutral)",
+                      border: isUnlocked ? "1px solid var(--color-primary, #38bdf8)" : "1px solid var(--border-ink)",
+                      boxShadow: isUnlocked ? "0 0 15px rgba(56, 189, 248, 0.2)" : "none",
                       borderRadius: 14,
                       padding: 18,
                       display: "flex",
@@ -731,7 +731,7 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
 
                     <div>
                       {isUnlocked ? (
-                        <span style={{ color: "var(--color-primary, #00f0ff)", fontWeight: 900, fontSize: "1rem" }}>
+                        <span style={{ color: "var(--color-primary, #38bdf8)", fontWeight: 900, fontSize: "1rem" }}>
                           ✓ UNLOCKED & READY TO READ
                         </span>
                       ) : (
@@ -878,19 +878,19 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
                   segment: "Bingers",
                   pct: author.audienceClustering.bingers,
                   desc: "Devour entire backlist in 48 hours. Receive automatic boxset discounts & VIP early links.",
-                  color: "#ff8800",
+                  color: "#ff9b21",
                 },
                 {
                   segment: "Waiting Fans",
                   pct: author.audienceClustering.nextReleaseFans,
                   desc: "Anticipating the next release. Receive intimate lore updates and pre-order alerts.",
-                  color: "var(--color-primary, #00f0ff)",
+                  color: "var(--color-primary, #38bdf8)",
                 },
                 {
                   segment: "Reviewers / ARC",
                   pct: author.audienceClustering.reviewers,
                   desc: "Vetted readers who leave honest reviews. Receive watermarked advance digital copies.",
-                  color: "var(--color-amber, #ff8800)",
+                  color: "var(--color-amber, #ff9b21)",
                 },
                 {
                   segment: "Quiet / Hibernating",
@@ -931,14 +931,14 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
         <div
           style={{
             backgroundColor: "var(--wash-blue)",
-            border: "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.35))",
+            border: "1px solid var(--color-border-cyan, rgba(56, 189, 248, 0.35))",
             borderRadius: 20,
             padding: "32px",
             boxShadow: "var(--card-shadow)",
             textAlign: "center",
           }}
         >
-          <span className="ls-mark" style={{ backgroundColor: "var(--color-primary, #00f0ff)", color: "#000000" }}>
+          <span className="ls-mark" style={{ backgroundColor: "var(--color-primary, #38bdf8)", color: "#000000" }}>
             DIRECT AUTHOR COVEN
           </span>
           <h2 style={{ fontSize: "2.3rem", margin: "10px 0 6px 0" }}>
@@ -962,11 +962,11 @@ export function AuthorStorefront({ authorSlug }: { authorSlug: string }) {
               style={{
                 display: "inline-block",
                 padding: "12px 24px",
-                backgroundColor: "var(--wash-blue, rgba(0, 240, 255, 0.1))",
-                border: "1px solid var(--color-primary, #00f0ff)",
+                backgroundColor: "var(--wash-blue, rgba(56, 189, 248, 0.1))",
+                border: "1px solid var(--color-primary, #38bdf8)",
                 borderRadius: 12,
-                color: "var(--color-primary, #00f0ff)",
-                boxShadow: "0 0 15px rgba(0, 240, 255, 0.25)",
+                color: "var(--color-primary, #38bdf8)",
+                boxShadow: "0 0 15px rgba(56, 189, 248, 0.25)",
                 fontWeight: 900,
               }}
             >

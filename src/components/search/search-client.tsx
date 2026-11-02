@@ -43,61 +43,68 @@ export function SearchClient({ books, initialQuery = "" }: { books: BookBankBook
   return (
     <div className="st-page">
       <header className="mb-6">
-        <p className="st-kicker">Search</p>
-        <h1>Search the shelves</h1>
-        <p className="st-lede">Results update as you type. Title, author, shelf, mood, or trope.</p>
+        <p className="cyber-chip mb-2.5 inline-block">// SEARCH</p>
+        <h1
+          className="text-4xl sm:text-5xl font-black mb-2 tracking-tight"
+          style={{ fontFamily: "var(--font-display, var(--st-font))" }}
+        >
+          Search the Shelves
+        </h1>
+        <p className="st-lede text-[var(--st-muted)]">Results update as you type. Title, author, shelf, mood, or trope.</p>
       </header>
-      <div className="p-4 border-3 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded-2xl mb-6">
-        <div className="relative mb-3">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" />
+      <div className="p-6 border border-white/20 dark:border-white/10 bg-white/75 dark:bg-[#140f0c]/85 rounded-3xl backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.15)] mb-8">
+        <div className="relative mb-4">
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--st-muted)]" />
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Title, author, mood, trope…"
-            className="w-full pl-10 py-2.5 border-2 border-[var(--cb-line)] bg-[var(--cb-paper)] rounded-lg"
+            className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-black/40 text-sm text-[var(--color-text)] focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400"
           />
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs font-mono">
-          <label>
-            Shelf
-            <select className="mt-1 w-full border-2 border-[var(--cb-line)] bg-[var(--cb-paper)] py-1.5 px-2" value={shelf} onChange={(event) => setShelf(event.target.value)}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
+          <label className="text-[var(--st-muted)] font-bold">
+            // SHELF
+            <select className="mt-1 w-full rounded-xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-[#140f0c] text-[var(--color-text)] py-2 px-3" value={shelf} onChange={(event) => setShelf(event.target.value)}>
               <option value="all">All shelves</option>
               {orderedShelves(books.map((book) => book.shelf)).map((name) => (
                 <option key={name} value={name}>{name}</option>
               ))}
             </select>
           </label>
-          <label>
-            Pace
-            <select className="mt-1 w-full border-2 border-[var(--cb-line)] bg-[var(--cb-paper)] py-1.5" value={pace} onChange={(event) => setPace(event.target.value)}>
+          <label className="text-[var(--st-muted)] font-bold">
+            // PACE
+            <select className="mt-1 w-full rounded-xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-[#140f0c] text-[var(--color-text)] py-2 px-3" value={pace} onChange={(event) => setPace(event.target.value)}>
               <option value="all">Any pace</option>
               {paces.map((item) => (
                 <option key={item} value={item}>{item}</option>
               ))}
             </select>
           </label>
-          <label>
-            Mood
-            <select className="mt-1 w-full border-2 border-[var(--cb-line)] bg-[var(--cb-paper)] py-1.5" value={mood} onChange={(event) => setMood(event.target.value)}>
+          <label className="text-[var(--st-muted)] font-bold">
+            // MOOD
+            <select className="mt-1 w-full rounded-xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-[#140f0c] text-[var(--color-text)] py-2 px-3" value={mood} onChange={(event) => setMood(event.target.value)}>
               <option value="all">Any mood</option>
               {moods.map((item) => (
                 <option key={item} value={item}>{item}</option>
               ))}
             </select>
           </label>
-          <label>
-            Trope
-            <select className="mt-1 w-full border-2 border-[var(--cb-line)] bg-[var(--cb-paper)] py-1.5" value={trope} onChange={(event) => setTrope(event.target.value)}>
+          <label className="text-[var(--st-muted)] font-bold">
+            // TROPE
+            <select className="mt-1 w-full rounded-xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-[#140f0c] text-[var(--color-text)] py-2 px-3" value={trope} onChange={(event) => setTrope(event.target.value)}>
               <option value="all">Any trope</option>
               {tropes.map((item) => (
                 <option key={item} value={item}>{item}</option>
               ))}
             </select>
           </label>
-          <label className="flex items-end gap-2 pb-1">
-            <input type="checkbox" checked={audioOnly} onChange={(event) => setAudioOnly(event.target.checked)} />
-            Audio only
+        </div>
+        <div className="mt-4 pt-3 border-t border-black/5 dark:border-white/10 flex items-center">
+          <label className="flex items-center gap-2 text-xs font-mono font-bold text-[var(--color-text)] cursor-pointer">
+            <input type="checkbox" checked={audioOnly} onChange={(event) => setAudioOnly(event.target.checked)} className="rounded text-sky-500" />
+            <span>Audio tracks available only</span>
           </label>
         </div>
       </div>

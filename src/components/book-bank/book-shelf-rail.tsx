@@ -29,37 +29,37 @@ export function BookShelfRail({ title, kicker, lede, books }: BookShelfRailProps
       <div className="flex items-end justify-between mb-3 px-1">
         <div>
           {kicker && (
-            <p className="cb-kicker text-xs font-mono uppercase tracking-widest text-[var(--cb-crimson)] mb-0.5">
-              {kicker}
+            <p className="cyber-chip mb-1.5 inline-block">
+              // {kicker}
             </p>
           )}
-          <h3
-            className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--cb-ink)]"
-            style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
+          <h2
+            className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--color-text)]"
+            style={{ fontFamily: "var(--font-display, var(--st-font))" }}
           >
             {title}
-            <span className="ml-2 text-xs font-mono text-[var(--cb-ink-soft)] font-normal">
+            <span className="ml-2 text-xs font-mono text-[var(--st-muted)] font-normal">
               ({books.length} titles)
             </span>
-          </h3>
-          {lede && <p className="text-xs text-[var(--cb-ink-soft)] mt-0.5">{lede}</p>}
+          </h2>
+          {lede && <p className="text-xs text-[var(--st-muted)] mt-0.5">{lede}</p>}
         </div>
 
         {/* Scroll Arrows */}
         <div className="hidden sm:flex items-center gap-2">
           <button
             onClick={() => scroll("left")}
-            className="w-10 h-10 flex items-center justify-center rounded-lg border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] text-[var(--cb-ink)] hover:bg-[var(--cb-paper)] active:translate-y-0.5 transition-all shadow-[2px_2px_0_var(--cb-gutter)]"
+            className="w-9 h-9 flex items-center justify-center rounded-full border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/5 text-[var(--color-text)] hover:border-sky-400 hover:text-sky-400 active:scale-95 transition-all backdrop-blur-xl shadow-sm"
             aria-label={`Scroll ${title} left`}
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             onClick={() => scroll("right")}
-            className="w-10 h-10 flex items-center justify-center rounded-lg border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] text-[var(--cb-ink)] hover:bg-[var(--cb-paper)] active:translate-y-0.5 transition-all shadow-[2px_2px_0_var(--cb-gutter)]"
+            className="w-9 h-9 flex items-center justify-center rounded-full border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/5 text-[var(--color-text)] hover:border-sky-400 hover:text-sky-400 active:scale-95 transition-all backdrop-blur-xl shadow-sm"
             aria-label={`Scroll ${title} right`}
           >
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className="w-4 h-4" />
           </button>
         </div>
       </div>

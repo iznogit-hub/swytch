@@ -34,10 +34,10 @@ export function Cursor() {
       ref={cursorRef} 
       className="pointer-events-none fixed top-0 left-0 z-[9999] hidden lg:block"
     >
-      {/* VISUAL: Tron: Legacy Light Grid Laser Pointer
-         Electric Cyan with white-hot core and neon bloom.
+      {/* VISUAL: Apple Glassmorphism + 90s Cyberpunk Laser Reticle
+         Exact Ice Cyan (#38bdf8) with white-hot core and glacial aura bloom.
       */}
-      <div className="w-2 h-2 bg-[#00f0ff] rounded-full shadow-[0_0_12px_rgba(0,240,255,1),0_0_4px_#ffffff]" />
+      <div className="w-2 h-2 bg-[#38bdf8] rounded-full shadow-[0_0_12px_rgba(56,189,248,1),0_0_4px_#ffffff]" />
     </div>
   );
 }

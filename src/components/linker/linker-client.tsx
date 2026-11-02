@@ -113,31 +113,31 @@ export function LinkerClient({
   }
 
   return (
-    <div className="cb-issue" style={{ maxWidth: 1200 }}>
+    <div className="st-page" style={{ maxWidth: 1200 }}>
       {toastMessage ? (
-        <div className="mb-4 p-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 flex items-center justify-between text-xs font-mono font-bold shadow-[2px_2px_0_rgba(5,150,105,0.3)]" role="status">
+        <div className="mb-4 p-3.5 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 backdrop-blur-xl flex items-center justify-between text-xs font-mono font-bold shadow-sm" role="status">
           <span>✓ {toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="underline uppercase ml-2 text-[10px]">Dismiss</button>
+          <button onClick={() => setToastMessage(null)} className="underline uppercase ml-2 text-[10px] hover:text-emerald-400">Dismiss</button>
         </div>
       ) : null}
       {/* 1. HERO SECTION */}
-      <header className="cb-mast mb-8">
-        <div className="flex items-center gap-2 mb-2 flex-wrap">
-          <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 bg-[var(--cb-crimson)] text-black rounded uppercase tracking-wider">
-            AUTHOR SYNDICATES & ALLIANCES
+      <header className="st-card mb-8 p-6 sm:p-8">
+        <div className="flex items-center gap-2 mb-3 flex-wrap">
+          <span className="cyber-chip">
+            // AUTHOR SYNDICATES & ALLIANCES
           </span>
           <SampleBadge />
         </div>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
           <div>
             <h1
-              className="cb-issue-title text-5xl sm:text-6xl md:text-7xl font-black mb-2 tracking-tight"
+              className="text-4xl sm:text-5xl md:text-6xl font-black mb-3 tracking-tight"
               style={{ fontFamily: "var(--font-display, var(--st-font))" }}
             >
               Linker
             </h1>
-            <p className="cb-lede text-base sm:text-lg max-w-2xl leading-relaxed text-[var(--cb-ink-soft)]">
+            <p className="text-base sm:text-lg max-w-2xl leading-relaxed text-[var(--st-muted)]">
               Where independent authors join forces. Linker builds author alliances:
               get instant collaborative pings for upcoming launches, and co-create multi-author Syndicate Stores with pooled readership.
             </p>
@@ -148,7 +148,7 @@ export function LinkerClient({
               setBuilderPrefill([]);
               setBuilderOpen(true);
             }}
-            className="flex-shrink-0 flex items-center justify-center gap-2 py-3.5 px-6 bg-[var(--cb-crimson)] text-white font-mono font-bold text-xs uppercase tracking-wider rounded-xl border-3 border-[var(--cb-line)] shadow-[4px_4px_0_var(--cb-gutter)] hover:translate-y-[-1px] transition-transform"
+            className="btn-ice flex-shrink-0 flex items-center justify-center gap-2 py-3 px-6 font-mono font-bold text-xs uppercase tracking-wider rounded-2xl"
           >
             <Plus className="w-4 h-4" />
             <span>Found an Author Syndicate</span>
@@ -156,35 +156,35 @@ export function LinkerClient({
         </div>
 
         {/* Live Metrics Ribbon */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t-2 border-[var(--cb-line)] text-xs font-mono">
-          <div className="p-3 rounded-xl border-2 border-[var(--cb-line)] bg-[var(--cb-panel)]">
-            <span className="text-[10px] uppercase text-[var(--cb-ink-soft)] block">Active Guilds</span>
-            <strong className="text-base text-[var(--cb-crimson)] font-bold">{publicSyndicates.length} Co-Op Stores</strong>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-black/5 dark:border-white/10 text-xs font-mono">
+          <div className="p-3.5 rounded-2xl border border-black/5 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-xl">
+            <span className="text-[10px] uppercase text-[var(--st-muted)] block tracking-wider">// Active Guilds</span>
+            <strong className="text-base text-sky-500 dark:text-sky-400 font-bold">{publicSyndicates.length} Co-Op Stores</strong>
           </div>
-          <div className="p-3 rounded-xl border-2 border-[var(--cb-line)] bg-[var(--cb-panel)]">
-            <span className="text-[10px] uppercase text-[var(--cb-ink-soft)] block">Pooled Audience</span>
-            <strong className="text-base font-bold">Placeholder</strong>
+          <div className="p-3.5 rounded-2xl border border-black/5 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-xl">
+            <span className="text-[10px] uppercase text-[var(--st-muted)] block tracking-wider">// Pooled Audience</span>
+            <strong className="text-base font-bold text-[var(--color-amber,#ff9b21)]">Sovereign Readership</strong>
           </div>
-          <div className="p-3 rounded-xl border-2 border-[var(--cb-line)] bg-[var(--cb-panel)]">
-            <span className="text-[10px] uppercase text-[var(--cb-ink-soft)] block">Synergy Engine</span>
-            <strong className="text-base font-bold">Placeholder</strong>
+          <div className="p-3.5 rounded-2xl border border-black/5 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-xl">
+            <span className="text-[10px] uppercase text-[var(--st-muted)] block tracking-wider">// Synergy Engine</span>
+            <strong className="text-base font-bold text-sky-500 dark:text-sky-400">90s Cyber Match</strong>
           </div>
-          <div className="p-3 rounded-xl border-2 border-[var(--cb-line)] bg-[var(--cb-panel)]">
-            <span className="text-[10px] uppercase text-[var(--cb-ink-soft)] block">Live Collaboration</span>
-            <strong className="text-base text-[var(--cb-ink)] font-bold">{publicPings.length} Active Pings</strong>
+          <div className="p-3.5 rounded-2xl border border-black/5 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-xl">
+            <span className="text-[10px] uppercase text-[var(--st-muted)] block tracking-wider">// Live Collaboration</span>
+            <strong className="text-base font-bold text-[var(--color-text)]">{publicPings.length} Active Pings</strong>
           </div>
         </div>
       </header>
 
       {/* 2. NAVIGATION TABS BAR */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 border-3 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded-2xl shadow-[5px_5px_0_var(--cb-gutter)] mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 border border-white/20 dark:border-white/10 bg-white/70 dark:bg-[#09090b]/80 backdrop-blur-xl rounded-2xl shadow-sm mb-8">
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => setActiveTab("stores")}
-            className={`flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-lg border-2 transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-xl transition-all ${
               activeTab === "stores"
-                ? "bg-[var(--cb-crimson)] text-white border-[var(--cb-line)] shadow-[2px_2px_0_var(--cb-gutter)]"
-                : "bg-[var(--cb-paper)] border-[var(--cb-line)] text-[var(--cb-ink)] hover:bg-stone-200"
+                ? "btn-ice"
+                : "text-[var(--st-muted)] hover:text-[var(--color-text)] hover:bg-white/50 dark:hover:bg-white/5"
             }`}
           >
             <Store className="w-3.5 h-3.5" />
@@ -193,10 +193,10 @@ export function LinkerClient({
 
           <button
             onClick={() => setActiveTab("pings")}
-            className={`flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-lg border-2 transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-xl transition-all ${
               activeTab === "pings"
-                ? "bg-[var(--cb-crimson)] text-white border-[var(--cb-line)] shadow-[2px_2px_0_var(--cb-gutter)]"
-                : "bg-[var(--cb-paper)] border-[var(--cb-line)] text-[var(--cb-ink)] hover:bg-stone-200"
+                ? "btn-ice"
+                : "text-[var(--st-muted)] hover:text-[var(--color-text)] hover:bg-white/50 dark:hover:bg-white/5"
             }`}
           >
             <Bell className="w-3.5 h-3.5" />
@@ -205,29 +205,29 @@ export function LinkerClient({
 
           <button
             onClick={() => setActiveTab("radar")}
-            className={`flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-lg border-2 transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-xl transition-all ${
               activeTab === "radar"
-                ? "bg-[var(--cb-crimson)] text-white border-[var(--cb-line)] shadow-[2px_2px_0_var(--cb-gutter)]"
-                : "bg-[var(--cb-paper)] border-[var(--cb-line)] text-[var(--cb-ink)] hover:bg-stone-200"
+                ? "btn-ice"
+                : "text-[var(--st-muted)] hover:text-[var(--color-text)] hover:bg-white/50 dark:hover:bg-white/5"
             }`}
           >
             <Zap className="w-3.5 h-3.5" />
-            <span>Matchmaker radar</span>
+            <span>Matchmaker Radar</span>
           </button>
         </div>
 
         {/* Quick Genre Filter */}
         {activeTab === "stores" && (
-          <div className="flex items-center gap-1.5 overflow-x-auto text-xs font-mono">
-            <span className="text-[var(--cb-ink-soft)] font-bold mr-1">Filter:</span>
+          <div className="flex items-center gap-1.5 overflow-x-auto text-xs font-mono px-2">
+            <span className="text-[var(--st-muted)] font-bold mr-1">// FILTER:</span>
             {["all", "thriller", "dark fantasy", "sci-fi"].map((g) => (
               <button
                 key={g}
                 onClick={() => setSelectedGenre(g)}
-                className={`px-2.5 py-1 rounded border uppercase text-[10px] font-bold ${
+                className={`px-3 py-1 rounded-full uppercase text-[10px] font-bold transition-all ${
                   selectedGenre === g
-                    ? "bg-[var(--cb-gold)] text-black border-[var(--cb-line)]"
-                    : "bg-[var(--cb-paper)] border-[var(--cb-line)] text-[var(--cb-ink-soft)]"
+                    ? "bg-[var(--color-amber,#ff9b21)] text-black shadow-sm font-bold"
+                    : "border border-black/10 dark:border-white/10 text-[var(--st-muted)] hover:border-sky-400/40"
                 }`}
               >
                 {g}
@@ -250,15 +250,15 @@ export function LinkerClient({
 
       {activeTab === "pings" && (
         <section className="mb-12">
-          <div className="mb-4 pb-2 border-b-2 border-[var(--cb-line)] flex items-center justify-between">
+          <div className="mb-4 pb-2 border-b border-black/10 dark:border-white/10 flex items-center justify-between">
             <div>
-              <h3
+              <h2
                 className="text-2xl font-bold"
-                style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
+                style={{ fontFamily: "var(--font-display, var(--st-font))" }}
               >
                 Live Collaborative Radar
-              </h3>
-              <p className="text-xs text-[var(--cb-ink-soft)]">
+              </h2>
+              <p className="text-xs text-[var(--st-muted)]">
                 Real-time pings from allied authors: ARC openings, promo countdown pushes, and co-op store invitations.
               </p>
             </div>
@@ -269,14 +269,14 @@ export function LinkerClient({
 
       {activeTab === "radar" && (
         <section className="mb-12">
-          <div className="mb-4 pb-2 border-b-2 border-[var(--cb-line)]">
-            <h3
+          <div className="mb-4 pb-2 border-b border-black/10 dark:border-white/10">
+            <h2
               className="text-2xl font-bold"
-              style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
+              style={{ fontFamily: "var(--font-display, var(--st-font))" }}
             >
-              Author matchmaker radar
-            </h3>
-            <p className="text-xs text-[var(--cb-ink-soft)]">
+              Author Matchmaker Radar
+            </h2>
+            <p className="text-xs text-[var(--st-muted)]">
               The desk lines up tropes, pacing, and launch dates so two lists do not collide.
             </p>
           </div>

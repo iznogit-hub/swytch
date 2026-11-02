@@ -78,13 +78,13 @@ export function Preloader({ contentLoaded }: PreloaderProps) {
       className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black text-white"
     >
       <div className="relative z-10 flex flex-col items-center gap-8 w-64">
-        <div className="w-full h-[2px] bg-[#00f0ff]/20 overflow-hidden relative rounded-full">
+        <div className="w-full h-[2px] bg-[#38bdf8]/20 overflow-hidden relative rounded-full">
           <div
-            className="absolute left-0 top-0 h-full bg-[#00f0ff] shadow-[0_0_15px_#00f0ff,0_0_5px_#ffffff] transition-all duration-100 ease-out"
+            className="absolute left-0 top-0 h-full bg-[#38bdf8] shadow-[0_0_15px_#38bdf8,0_0_5px_#ffffff] transition-all duration-100 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>
-        <div className="flex justify-between w-full text-[10px] font-mono tracking-widest text-cyan-400 font-bold">
+        <div className="flex justify-between w-full text-[10px] font-mono tracking-widest text-[#38bdf8] font-bold">
           <span>{statusText}</span>
           <span>{Math.round(progress)}%</span>
         </div>

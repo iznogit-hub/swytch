@@ -5,34 +5,33 @@ import { Sparkles, Mic, Palette } from "lucide-react";
 
 export function PremiumPlaceholder() {
   return (
-    <div className="my-10 p-6 rounded-2xl border-2 border-dashed border-[var(--cb-line)] bg-[var(--cb-panel)]/60 text-center select-none">
-      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[var(--cb-line)] bg-[var(--cb-paper)] text-xs font-mono font-bold uppercase tracking-widest text-[var(--cb-ink-soft)] mb-3">
-        <Sparkles className="w-3.5 h-3.5 text-[var(--cb-gold)]" />
-        In The Vault · Future Additions
+    <div className="my-10 p-6 sm:p-8 rounded-3xl border border-white/20 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-xl text-center select-none shadow-sm">
+      <div className="cyber-chip mb-3 inline-block">
+        // IN THE VAULT · FUTURE ADDITIONS
       </div>
 
-      <h4
-        className="text-lg font-bold text-[var(--cb-ink)] mb-1"
-        style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
+      <h3
+        className="text-lg font-bold text-[var(--color-text)] mb-1.5"
+        style={{ fontFamily: "var(--font-display, var(--st-font))" }}
       >
         Pinky covers and house narration — later
-      </h4>
+      </h3>
 
-      <p className="text-xs text-[var(--cb-ink-soft)] max-w-lg mx-auto leading-relaxed mb-4">
+      <p className="text-xs text-[var(--st-muted)] max-w-lg mx-auto leading-relaxed mb-4">
         Variant covers, character plates, and house narration are still on the bench.
         All reading and LibriVox listening on the Book Bank desk remain 100% free with zero paywalls.
       </p>
 
-      <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-[var(--cb-ink-soft)]">
+      <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-[var(--st-muted)]">
         <span className="flex items-center gap-1">
-          <Palette className="w-3.5 h-3.5" /> Variant covers
+          <Palette className="w-3.5 h-3.5 text-sky-400" /> Variant covers
         </span>
         <span>·</span>
         <span className="flex items-center gap-1">
-          <Mic className="w-3.5 h-3.5 text-[var(--cb-crimson)]" /> Synthetic Voice Cast
+          <Mic className="w-3.5 h-3.5 text-sky-400" /> Synthetic Voice Cast
         </span>
         <span>·</span>
-        <span className="font-bold text-[var(--cb-ink)]">Free Public Domain Always</span>
+        <span className="font-bold text-[var(--color-text)]">Free Public Domain Always</span>
       </div>
     </div>
   );

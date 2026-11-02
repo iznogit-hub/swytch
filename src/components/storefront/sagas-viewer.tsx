@@ -57,17 +57,17 @@ export function SagasViewer() {
                 padding: "8px 18px",
                 borderRadius: "999px",
                 border: isActive
-                  ? "1px solid var(--color-primary, #00f0ff)"
+                  ? "1px solid var(--color-primary, #38bdf8)"
                   : "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
                 fontWeight: 700,
                 fontSize: "0.88rem",
                 cursor: "pointer",
                 whiteSpace: "nowrap",
                 backgroundColor: isActive
-                  ? "var(--color-primary, #00f0ff)"
+                  ? "var(--color-primary, #38bdf8)"
                   : "var(--color-bg-card, #0f141f)",
                 color: isActive ? "#000000" : "var(--color-text-primary, #f8fafc)",
-                boxShadow: isActive ? "0 4px 16px -2px rgba(0, 240, 255, 0.35)" : "none",
+                boxShadow: isActive ? "0 4px 16px -2px rgba(56, 189, 248, 0.35)" : "none",
                 transition: "all 0.15s ease",
               }}
             >
@@ -138,11 +138,11 @@ export function SagasViewer() {
               style={{
                 fontSize: "0.82rem",
                 fontWeight: 800,
-                backgroundColor: "var(--wash-amber, rgba(255, 136, 0, 0.08))",
-                color: "var(--color-amber, #ff8800)",
+                backgroundColor: "var(--wash-amber, rgba(255, 155, 33, 0.08))",
+                color: "var(--color-amber, #ff9b21)",
                 padding: "3px 10px",
                 borderRadius: "999px",
-                border: "1px solid var(--color-border-amber, rgba(255, 136, 0, 0.25))",
+                border: "1px solid var(--color-border-amber, rgba(255, 155, 33, 0.25))",
               }}
             >
               {currentSaga.tag}
@@ -159,7 +159,7 @@ export function SagasViewer() {
                 fontWeight: 800,
                 textTransform: "uppercase",
                 letterSpacing: "0.08em",
-                color: "var(--color-primary, #00f0ff)",
+                color: "var(--color-primary, #38bdf8)",
               }}
             >
               {currentSaga.number} · {currentSaga.title}
@@ -191,8 +191,8 @@ export function SagasViewer() {
           {currentPanel.swarmSolution && (
             <div
               style={{
-                backgroundColor: "var(--wash-blue, rgba(0, 240, 255, 0.05))",
-                borderLeft: "3px solid var(--color-primary, #00f0ff)",
+                backgroundColor: "var(--wash-blue, rgba(56, 189, 248, 0.05))",
+                borderLeft: "3px solid var(--color-primary, #38bdf8)",
                 borderTop: "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
                 borderRight: "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
                 borderBottom: "1px solid var(--color-border-glass, rgba(255, 255, 255, 0.08))",
@@ -202,13 +202,13 @@ export function SagasViewer() {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                <span style={{ fontSize: "1rem", color: "var(--color-primary, #00f0ff)" }}>⚡</span>
+                <span style={{ fontSize: "1rem", color: "var(--color-primary, #38bdf8)" }}>⚡</span>
                 <strong
                   style={{
                     fontSize: "0.85rem",
                     textTransform: "uppercase",
                     letterSpacing: "0.08em",
-                    color: "var(--color-primary, #00f0ff)",
+                    color: "var(--color-primary, #38bdf8)",
                   }}
                 >
                   House Desk Solution
@@ -274,11 +274,11 @@ export function SagasViewer() {
                   border: "none",
                   backgroundColor:
                     pIdx === activePanelIndex
-                      ? "var(--color-primary, #00f0ff)"
+                      ? "var(--color-primary, #38bdf8)"
                       : "var(--color-border-glass, rgba(255, 255, 255, 0.12))",
                   boxShadow:
                     pIdx === activePanelIndex
-                      ? "0 0 8px var(--color-primary, #00f0ff)"
+                      ? "0 0 8px var(--color-primary, #38bdf8)"
                       : "none",
                   cursor: "pointer",
                   transition: "all 0.2s ease",

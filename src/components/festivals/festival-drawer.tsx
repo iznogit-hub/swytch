@@ -180,10 +180,10 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
   }
 
   const tierColors: Record<string, { bg: string; text: string; border: string }> = {
-    T1: { bg: "rgba(157, 28, 47, 0.12)", text: "var(--cb-crimson)", border: "var(--cb-crimson)" },
-    T2: { bg: "rgba(138, 100, 36, 0.15)", text: "var(--cb-gold)", border: "var(--cb-gold)" },
-    T3: { bg: "rgba(124, 58, 237, 0.12)", text: "#7c3aed", border: "#7c3aed" },
-    T4: { bg: "rgba(75, 85, 99, 0.15)", text: "#4b5563", border: "#4b5563" },
+    T1: { bg: "rgba(56, 189, 248, 0.15)", text: "#38bdf8", border: "rgba(56, 189, 248, 0.4)" },
+    T2: { bg: "rgba(255, 155, 33, 0.15)", text: "var(--color-amber, #ff9b21)", border: "rgba(255, 155, 33, 0.4)" },
+    T3: { bg: "rgba(168, 85, 247, 0.15)", text: "#a855f7", border: "rgba(168, 85, 247, 0.4)" },
+    T4: { bg: "rgba(148, 163, 184, 0.15)", text: "#94a3b8", border: "rgba(148, 163, 184, 0.4)" },
   };
   const currentTierStyle = tierColors[view.tier] || tierColors.T1;
 
@@ -203,7 +203,7 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex justify-end bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-[90] flex justify-end bg-black/70 backdrop-blur-md"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -211,13 +211,13 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
       aria-modal="true"
       aria-labelledby="festival-drawer-title"
     >
-      <div className="relative w-full max-w-lg h-full overflow-y-auto bg-[var(--cb-paper)] text-[var(--cb-ink)] border-l-4 border-[var(--cb-line)] shadow-2xl p-6 flex flex-col justify-between">
+      <div className="relative w-full max-w-lg h-full overflow-y-auto bg-white/90 dark:bg-[#09090b]/95 text-[var(--color-text)] border-l border-white/20 dark:border-white/10 backdrop-blur-2xl shadow-2xl p-6 sm:p-8 flex flex-col justify-between">
         <div>
-          <div className="flex items-start justify-between gap-4 mb-4 pb-4 border-b-2 border-[var(--cb-line)]">
+          <div className="flex items-start justify-between gap-4 mb-4 pb-4 border-b border-black/5 dark:border-white/10">
             <div>
               <div className="flex items-center gap-2 mb-2 flex-wrap">
                 <span
-                  className="px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider rounded border"
+                  className="px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider rounded-full border shadow-sm"
                   style={{
                     backgroundColor: currentTierStyle.bg,
                     color: currentTierStyle.text,
@@ -226,21 +226,21 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
                 >
                   {view.tier_label}
                 </span>
-                <span className="text-xs font-mono text-[var(--cb-ink-soft)] flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5" />
+                <span className="text-xs font-mono text-[var(--st-muted)] flex items-center gap-1">
+                  <MapPin className="w-3.5 h-3.5 text-sky-400" />
                   {view.country}
                 </span>
                 {!view.month ? (
-                  <span className="px-2 py-0.5 text-[10px] font-bold uppercase bg-[var(--cb-gold)] text-black rounded">Dates TBA</span>
+                  <span className="px-2 py-0.5 text-[10px] font-bold uppercase bg-[var(--color-amber,#ff9b21)] text-black rounded-full">Dates TBA</span>
                 ) : null}
               </div>
-              <h2 id="festival-drawer-title" className="text-2xl font-bold leading-tight" style={{ fontFamily: "var(--nz-display), Palatino, serif" }}>
+              <h2 id="festival-drawer-title" className="text-2xl font-bold leading-tight" style={{ fontFamily: "var(--font-display, var(--st-font))" }}>
                 {view.name}
               </h2>
             </div>
             <button
               onClick={onClose}
-              className="p-2 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] hover:bg-[var(--cb-crimson)] hover:text-white transition-colors rounded"
+              className="p-2 rounded-full border border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:border-sky-400 hover:text-sky-400 transition-colors"
               aria-label="Close dossier"
             >
               <X className="w-5 h-5" />
@@ -248,32 +248,32 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
           </div>
 
           {/* Quick Dossier Tool Actions */}
-          <div className="flex items-center gap-2 mb-4 flex-wrap pb-3 border-b border-[var(--cb-line)]/30 text-xs font-mono">
+          <div className="flex items-center gap-2 mb-4 flex-wrap pb-3 border-b border-black/5 dark:border-white/10 text-xs font-mono">
             <button
               type="button"
               onClick={toggleSave}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded border-2 border-[var(--cb-line)] transition-all ${
-                saved ? "bg-emerald-100 text-emerald-950 border-emerald-800 font-bold" : "bg-[var(--cb-panel)] hover:bg-[var(--cb-paper)]"
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border transition-all ${
+                saved ? "bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border-emerald-500/40 font-bold" : "border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-sky-500/10"
               }`}
               aria-pressed={saved}
             >
-              {saved ? <BookmarkCheck className="w-3.5 h-3.5 text-emerald-700" /> : <BookmarkPlus className="w-3.5 h-3.5" />}
+              {saved ? <BookmarkCheck className="w-3.5 h-3.5 text-emerald-500" /> : <BookmarkPlus className="w-3.5 h-3.5" />}
               <span>{saved ? "Saved to Tour" : "Save Festival"}</span>
             </button>
 
             <button
               type="button"
               onClick={() => downloadICS(view, details)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] hover:bg-[var(--cb-paper)] transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-sky-500/10 transition-all"
               title="Download RFC 5545 iCalendar event (.ics)"
             >
-              <Calendar className="w-3.5 h-3.5 text-[var(--cb-gold)]" />
+              <Calendar className="w-3.5 h-3.5 text-sky-400" />
               <span>Add to Calendar (.ics)</span>
             </button>
 
             <Link
               href={`/festivals/${view.id}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border-2 border-[var(--cb-line)] bg-[var(--cb-panel)]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-sky-500/10 transition-all"
             >
               Full page
             </Link>
@@ -281,60 +281,60 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
             <button
               type="button"
               onClick={copyLink}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] hover:bg-[var(--cb-paper)] transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-sky-500/10 transition-all"
               title="Copy deep link to this festival dossier"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Share2 className="w-3.5 h-3.5" />}
               <span>{copied ? "Link Copied!" : "Share Dossier"}</span>
             </button>
           </div>
 
-          {status === "loading" ? <p className="text-xs font-mono mb-4 text-[var(--cb-ink-soft)]">Opening the dossier…</p> : null}
+          {status === "loading" ? <p className="text-xs font-mono mb-4 text-[var(--st-muted)]">Opening the dossier…</p> : null}
           {status === "error" ? (
-            <p className="text-xs font-mono mb-4 text-[var(--cb-crimson)]">The full dossier did not load. The roster line is still here.</p>
+            <p className="text-xs font-mono mb-4 text-sky-500 dark:text-sky-400">The full dossier did not load. The roster line is still here.</p>
           ) : null}
 
           {imageUrl && isRaster(imageUrl) ? (
             <figure className="mb-4">
-              <div className="relative w-full aspect-[16/9] border-3 border-[var(--cb-line)] overflow-hidden bg-stone-900">
+              <div className="relative w-full aspect-[16/9] border border-white/10 rounded-2xl overflow-hidden bg-stone-900">
                 <Image src={imageUrl} alt={view.name} fill className="object-cover" sizes="480px" unoptimized />
               </div>
-              {imageCredit ? <figcaption className="mt-1 text-[11px] font-mono text-[var(--cb-ink-soft)]">Image credit: {imageCredit}</figcaption> : null}
+              {imageCredit ? <figcaption className="mt-1 text-[11px] font-mono text-[var(--st-muted)]">Image credit: {imageCredit}</figcaption> : null}
             </figure>
           ) : null}
           {imageUrl && !isRaster(imageUrl) ? (
             <p className="mb-4 text-xs font-mono">
-              <a href={imageUrl} target="_blank" rel="noopener noreferrer" className="underline text-[var(--cb-crimson)]">
+              <a href={imageUrl} target="_blank" rel="noopener noreferrer" className="underline text-sky-500 dark:text-sky-400">
                 Image file
               </a>
-              {imageCredit ? <span className="text-[var(--cb-ink-soft)]"> · {imageCredit}</span> : null}
+              {imageCredit ? <span className="text-[var(--st-muted)]"> · {imageCredit}</span> : null}
             </p>
           ) : null}
 
           <div className="grid grid-cols-2 gap-3 mb-6 font-mono text-xs">
-            <div className="p-3 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded">
-              <div className="text-[var(--cb-ink-soft)] flex items-center gap-1.5 mb-1">
+            <div className="p-3 border border-black/5 dark:border-white/10 bg-white/50 dark:bg-white/5 rounded-2xl">
+              <div className="text-[var(--st-muted)] flex items-center gap-1.5 mb-1">
                 <Calendar className="w-3.5 h-3.5" />
                 DATES
               </div>
               <div className="font-bold">{view.month ? view.dates : view.dates?.trim() || "Dates TBA"}</div>
             </div>
-            <div className="p-3 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded">
-              <div className="text-[var(--cb-ink-soft)] flex items-center gap-1.5 mb-1">
+            <div className="p-3 border border-black/5 dark:border-white/10 bg-white/50 dark:bg-white/5 rounded-2xl">
+              <div className="text-[var(--st-muted)] flex items-center gap-1.5 mb-1">
                 <MapPin className="w-3.5 h-3.5" />
                 CITY
               </div>
               <div className="font-bold truncate">{view.city}</div>
             </div>
-            <div className="p-3 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded">
-              <div className="text-[var(--cb-ink-soft)] flex items-center gap-1.5 mb-1">
+            <div className="p-3 border border-black/5 dark:border-white/10 bg-white/50 dark:bg-white/5 rounded-2xl">
+              <div className="text-[var(--st-muted)] flex items-center gap-1.5 mb-1">
                 <Globe2 className="w-3.5 h-3.5" />
                 LANGUAGE
               </div>
               <div className="font-bold">{view.language}</div>
             </div>
-            <div className="p-3 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded">
-              <div className="text-[var(--cb-ink-soft)] flex items-center gap-1.5 mb-1">
+            <div className="p-3 border border-black/5 dark:border-white/10 bg-white/50 dark:bg-white/5 rounded-2xl">
+              <div className="text-[var(--st-muted)] flex items-center gap-1.5 mb-1">
                 <Tag className="w-3.5 h-3.5" />
                 FORMAT
               </div>
@@ -345,7 +345,7 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
           {view.genres.length > 0 ? (
             <div className="mb-6 flex flex-wrap gap-2">
               {view.genres.map((genre) => (
-                <span key={genre} className="px-2.5 py-1 text-xs border border-[var(--cb-line)] bg-[var(--cb-panel)] rounded-full uppercase tracking-wider font-semibold">
+                <span key={genre} className="px-2.5 py-1 text-xs border border-black/5 dark:border-white/10 bg-white/50 dark:bg-white/5 rounded-full text-[var(--color-text)] uppercase tracking-wider font-semibold">
                   {genre}
                 </span>
               ))}
@@ -354,8 +354,8 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
 
           {blurb ? (
             <div className="mb-6">
-              <h3 className="text-xs font-mono uppercase tracking-widest text-[var(--cb-crimson)] font-bold mb-2">Notes</h3>
-              <div className="p-4 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded text-sm leading-relaxed">{blurb}</div>
+              <h3 className="text-xs font-mono uppercase tracking-widest text-sky-500 dark:text-sky-400 font-bold mb-2">Notes</h3>
+              <div className="p-4 border border-black/5 dark:border-white/10 bg-white/50 dark:bg-white/5 rounded-2xl text-sm leading-relaxed">{blurb}</div>
             </div>
           ) : null}
 
@@ -372,7 +372,7 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
                 if (!text) return null;
                 return (
                   <div key={field.key}>
-                    <dt className="text-[10px] font-mono uppercase tracking-wider text-[var(--cb-ink-soft)]">{field.label}</dt>
+                    <dt className="text-[10px] font-mono uppercase tracking-wider text-[var(--st-muted)]">{field.label}</dt>
                     <dd className="text-sm">{text}</dd>
                   </div>
                 );
@@ -384,7 +384,7 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
             <ul className="mb-6 flex flex-wrap gap-2 text-xs font-mono">
               {socials.map(([name, url]) => (
                 <li key={name}>
-                  <a href={url} target="_blank" rel="noopener noreferrer" className="underline text-[var(--cb-crimson)]">
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="underline text-sky-500 dark:text-sky-400">
                     {name}
                   </a>
                 </li>
@@ -394,14 +394,14 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
 
           {filledText(details?.contact_url) && /^https?:\/\//i.test(String(details?.contact_url)) ? (
             <p className="mb-4 text-xs font-mono">
-              <a href={String(details?.contact_url)} target="_blank" rel="noopener noreferrer" className="underline text-[var(--cb-crimson)]">
+              <a href={String(details?.contact_url)} target="_blank" rel="noopener noreferrer" className="underline text-sky-500 dark:text-sky-400">
                 Contact link
               </a>
             </p>
           ) : null}
 
           {details?.last_verified || sources.length > 0 ? (
-            <div className="mb-6 p-3 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] rounded text-xs">
+            <div className="mb-6 p-3 border border-black/5 dark:border-white/10 bg-white/50 dark:bg-white/5 rounded-2xl text-xs">
               {details?.last_verified ? (
                 <p className="font-mono font-bold mb-2">Last verified {details.last_verified}</p>
               ) : null}
@@ -409,7 +409,7 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
                 <ul className="space-y-1">
                   {sources.map((source) => (
                     <li key={source}>
-                      <a href={source} target="_blank" rel="noopener noreferrer" className="underline break-all text-[var(--cb-crimson)]">
+                      <a href={source} target="_blank" rel="noopener noreferrer" className="underline break-all text-sky-500 dark:text-sky-400">
                         {source}
                       </a>
                     </li>
@@ -420,38 +420,38 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
           ) : null}
 
           {premiereTieIn ? (
-            <div className="mb-6 p-3 border-2 border-dashed border-[var(--cb-gold)] bg-[var(--cb-caption)] rounded-lg">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider mb-1 text-[var(--cb-gold)]">
+            <div className="mb-6 p-3 border border-[#ff9b21]/30 bg-[#ff9b21]/10 rounded-2xl">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider mb-1 text-[var(--color-amber,#ff9b21)]">
                 <Film className="w-4 h-4" />
                 Daily Premiere
               </div>
-              <p className="text-xs text-[var(--cb-ink-soft)]">
+              <p className="text-xs text-[var(--st-muted)]">
                 Genre lines up with <strong>{premiereTieIn.night}</strong> on the house stage.
               </p>
-              <Link href="/#premiere" className="inline-block mt-2 text-xs font-bold underline text-[var(--cb-crimson)]">
+              <Link href="/#premiere" className="inline-block mt-2 text-xs font-bold underline text-sky-500 dark:text-sky-400">
                 View Daily Premiere →
               </Link>
             </div>
           ) : null}
         </div>
 
-        <div className="pt-4 border-t-2 border-[var(--cb-line)] flex items-center gap-3">
+        <div className="pt-4 border-t border-black/5 dark:border-white/10 flex items-center gap-3">
           {view.url.startsWith("http") ? (
             <a
               href={view.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-[var(--cb-crimson)] text-[var(--cb-bone)] font-bold rounded border-2 border-[var(--cb-line)] shadow-[3px_3px_0_var(--cb-gutter)] text-sm uppercase tracking-wider"
+              className="btn-ice flex-1 flex items-center justify-center gap-2 py-3 px-4 font-bold rounded-2xl text-sm uppercase tracking-wider"
             >
-              <span>Visit official site</span>
+              <span>Visit Official Site</span>
               <ExternalLink className="w-4 h-4" />
             </a>
           ) : (
-            <div className="flex-1 py-2 text-xs text-center text-[var(--cb-ink-soft)] italic">{view.url}</div>
+            <div className="flex-1 py-2 text-xs text-center text-[var(--st-muted)] italic">{view.url}</div>
           )}
           <button
             onClick={onClose}
-            className="py-3 px-4 border-2 border-[var(--cb-line)] bg-[var(--cb-panel)] text-sm font-bold uppercase tracking-wider rounded"
+            className="py-3 px-5 border border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-white/80 dark:hover:bg-white/10 text-sm font-bold uppercase tracking-wider rounded-2xl transition-colors"
           >
             Close
           </button>

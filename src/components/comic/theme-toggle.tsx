@@ -13,7 +13,7 @@ function paint(theme: "light" | "dark") {
   root.classList.add(theme);
   root.style.colorScheme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#fffbfa");
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#09090b" : "#fbf9f4");
 }
 
 export function ComicThemeToggle({ className }: { className?: string }) {

@@ -40,13 +40,13 @@ export function AccountMenu() {
           play("click");
           setOpen((v) => !v);
         }}
-        className="flex items-center gap-2 p-1.5 pr-3 rounded-full bg-black/85 hover:bg-black border border-[#00f0ff]/35 transition-all duration-200 cursor-pointer shadow-[0_0_15px_rgba(0,240,255,0.2)] active:scale-95"
+        className="flex items-center gap-2 p-1.5 pr-3 rounded-full backdrop-blur-2xl bg-[#fbf9f4]/88 dark:bg-[#09090b]/88 border border-white/80 dark:border-white/15 text-[#1c2321] dark:text-white shadow-sm hover:border-sky-400/50 transition-all duration-200 cursor-pointer active:scale-95"
       >
-        <span className="relative flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-br from-[#00f0ff] to-[#0284c7] text-black font-black text-xs shadow-[0_0_10px_#00f0ff]">
+        <span className="relative flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-br from-sky-400 to-cyan-500 text-white dark:text-black font-black text-xs shadow-[0_2px_10px_rgba(56,189,248,0.4)]">
           {initial}
-          <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-[#00f0ff] border border-black shadow-[0_0_6px_#00f0ff]" />
+          <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-sky-400 border border-white dark:border-black shadow-[0_0_6px_#38bdf8]" />
         </span>
-        <span className="text-xs font-semibold text-slate-200 max-w-[90px] truncate hidden sm:inline">
+        <span className="text-xs font-semibold text-[#1c2321] dark:text-slate-200 max-w-[90px] truncate hidden sm:inline">
           {displayName}
         </span>
       </button>
@@ -56,20 +56,20 @@ export function AccountMenu() {
         <div
           role="menu"
           aria-label="Account options"
-          className="absolute right-0 mt-2 w-64 p-2 rounded-2xl bg-[var(--color-bg-card,#ffffff)] border border-[var(--color-border-cyan,rgba(2,132,199,0.25))] shadow-2xl backdrop-blur-2xl z-50 animate-in fade-in zoom-in-95 duration-150 text-[var(--color-text-primary,#0a0f1d)]"
+          className="absolute right-0 mt-2 w-64 p-2 rounded-2xl apple-glass border border-white/80 dark:border-white/15 shadow-2xl backdrop-blur-2xl z-50 animate-in fade-in zoom-in-95 duration-150 text-[#1c2321] dark:text-white"
         >
           {/* User Profile Mini Header */}
-          <div className="p-3 mb-1 rounded-xl bg-[var(--color-bg-secondary,#fff1f2)] border border-[var(--color-border-glass,rgba(255,45,85,0.15))]">
+          <div className="p-3 mb-1 rounded-xl bg-slate-900/5 dark:bg-white/5 border border-black/5 dark:border-white/10">
             <div className="flex items-center gap-2.5">
-              <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff2d55] to-[#e11d48] text-white dark:from-[#00f0ff] dark:to-[#0284c7] dark:text-black font-black text-sm shadow-[0_0_10px_rgba(255,45,85,0.3)] dark:shadow-[0_0_10px_rgba(0,240,255,0.4)]">
+              <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-cyan-500 text-white dark:text-black font-black text-sm shadow-[0_2px_10px_rgba(56,189,248,0.4)]">
                 {initial}
               </span>
               <div className="flex flex-col min-w-0">
-                <span className="text-xs font-bold text-[var(--color-text-primary,#231215)] truncate">{displayName}</span>
-                <span className="text-[10px] text-[var(--color-primary,#ff2d55)] flex items-center gap-1 font-mono">
+                <span className="text-xs font-bold text-[#1c2321] dark:text-white truncate">{displayName}</span>
+                <span className="text-[10px] text-sky-600 dark:text-sky-300 flex items-center gap-1 font-mono">
                   {isGuest ? (
                     <>
-                      <Sparkles className="w-2.5 h-2.5 text-[#d97706] dark:text-[#ff8800]" /> <span className="text-[#d97706] dark:text-[#ea580c]">Guest Mode</span>
+                      <Sparkles className="w-2.5 h-2.5 text-[#d97706] dark:text-[#ff9b21]" /> <span className="text-[#d97706] dark:text-[#ff9b21]">Guest Mode</span>
                     </>
                   ) : (
                     user?.email
@@ -153,7 +153,7 @@ export function AccountMenu() {
                 play("click");
                 setOpen(false);
               }}
-              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-sky-300 hover:bg-sky-950/40 transition-colors text-left"
+              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-sky-600 dark:text-sky-300 hover:bg-sky-500/10 transition-colors text-left"
             >
               <LogIn className="w-4 h-4" />
               <span>Sign in with Email</span>

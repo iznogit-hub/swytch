@@ -128,18 +128,18 @@ export function BookBankClient({
         {/* Search & Filter Toolbar */}
         <div className="mt-5 max-w-xl">
           <div className="relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--cb-ink-soft)]" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--st-muted)]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by title, author, detective, vampire, or mood..."
-              className="w-full pl-10 pr-10 py-3 rounded-xl border-3 border-[var(--cb-line)] bg-[var(--cb-panel)] text-sm font-sans focus:outline-none focus:border-[var(--cb-crimson)] shadow-[3px_3px_0_var(--cb-gutter)] text-[var(--cb-ink)]"
+              className="w-full pl-10 pr-10 py-3 rounded-2xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-black/40 text-sm font-sans focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-[var(--color-text)] shadow-sm"
             />
             {query && (
               <button
                 onClick={() => setQuery("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-[var(--cb-ink-soft)] hover:text-[var(--cb-crimson)]"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-[var(--st-muted)] hover:text-sky-400"
               >
                 CLEAR
               </button>
@@ -148,8 +148,8 @@ export function BookBankClient({
 
           {/* Taste Tag Chips */}
           <div className="mt-3 flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--cb-ink-soft)] mr-1">
-              Taste Tags:
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--st-muted)] mr-1">
+              // TASTE TAGS:
             </span>
             {popularTasteTags.map((item) => {
               const active = selectedTag === item.tag;
@@ -157,10 +157,10 @@ export function BookBankClient({
                 <button
                   key={item.tag}
                   onClick={() => setSelectedTag(active ? null : item.tag)}
-                  className={`px-2.5 py-1 text-xs font-mono rounded-full border transition-all ${
+                  className={`px-3 py-1 text-xs font-mono rounded-full border transition-all ${
                     active
-                      ? "bg-[var(--cb-crimson)] text-white border-[var(--cb-line)] shadow-[2px_2px_0_var(--cb-gutter)] font-bold"
-                      : "bg-[var(--cb-paper)] border-[var(--cb-line)] text-[var(--cb-ink-soft)] hover:border-[var(--cb-gold)]"
+                      ? "btn-ice font-bold"
+                      : "border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 text-[var(--st-muted)] hover:border-sky-400/40 hover:text-[var(--color-text)]"
                   }`}
                 >
                   #{item.label}
@@ -170,7 +170,7 @@ export function BookBankClient({
             {selectedTag && (
               <button
                 onClick={() => setSelectedTag(null)}
-                className="px-2 py-1 text-xs text-[var(--cb-crimson)] font-bold flex items-center gap-1 hover:underline"
+                className="px-2 py-1 text-xs text-sky-500 dark:text-sky-400 font-bold flex items-center gap-1 hover:underline"
               >
                 <X className="w-3 h-3" /> Clear Tag
               </button>
@@ -185,30 +185,30 @@ export function BookBankClient({
       {/* 3. FILTERED SEARCH RESULTS (IF SEARCH / TAG ACTIVE) */}
       {filteredBooks !== null ? (
         <section className="mb-12">
-          <div className="flex items-center justify-between mb-4 pb-2 border-b-2 border-[var(--cb-line)]">
-            <h3
+          <div className="flex items-center justify-between mb-4 pb-2 border-b border-black/5 dark:border-white/10">
+            <h2
               className="text-xl font-bold"
-              style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
+              style={{ fontFamily: "var(--font-display, var(--st-font))" }}
             >
               Search Results ({filteredBooks.length} titles)
-            </h3>
+            </h2>
             <button
               onClick={clearFilters}
-              className="text-xs font-mono font-bold text-[var(--cb-crimson)] uppercase underline"
+              className="text-xs font-mono font-bold text-sky-500 dark:text-sky-400 uppercase underline"
             >
               Show All Shelves
             </button>
           </div>
 
           {filteredBooks.length === 0 ? (
-            <div className="p-8 border-3 border-dashed border-[var(--cb-line)] bg-[var(--cb-panel)] rounded-xl text-center">
-              <p className="font-bold text-base mb-1">Nothing on the shelf matched that query</p>
-              <p className="text-xs text-[var(--cb-ink-soft)] mb-4">
+            <div className="p-8 border border-white/20 dark:border-white/10 bg-white/60 dark:bg-white/5 rounded-3xl backdrop-blur-xl text-center">
+              <p className="font-bold text-base mb-1 text-[var(--color-text)]">Nothing on the shelf matched that query</p>
+              <p className="text-xs text-[var(--st-muted)] mb-4">
                 The full bank is still on the shelves below.
               </p>
               <button
                 onClick={clearFilters}
-                className="px-4 py-2 bg-[var(--cb-crimson)] text-white font-bold text-xs uppercase tracking-wider rounded border-2 border-[var(--cb-line)] shadow-[2px_2px_0_var(--cb-gutter)]"
+                className="btn-ice px-5 py-2.5 font-bold text-xs uppercase tracking-wider rounded-2xl"
               >
                 Return to Full Book Bank
               </button>
@@ -225,33 +225,33 @@ export function BookBankClient({
         /* 4. MAIN BROWSE VIEW: VIEW TABS + RAILS */
         <>
           {/* Navigation Sub-Tabs */}
-          <div className="flex items-center gap-3 mb-6 pb-2 border-b-2 border-[var(--cb-line)] flex-wrap">
+          <div className="flex items-center gap-2 mb-6 pb-2 border-b border-black/5 dark:border-white/10 flex-wrap">
             <button
               onClick={() => setActiveTab("shelves")}
-              className={`px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-wider rounded border-2 transition-all ${
+              className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-full border transition-all ${
                 activeTab === "shelves"
-                  ? "bg-[var(--cb-line)] text-[var(--cb-paper)] border-[var(--cb-line)] shadow-[2px_2px_0_var(--cb-gutter)]"
-                  : "bg-[var(--cb-panel)] border-[var(--cb-line)] text-[var(--cb-ink-soft)] hover:bg-stone-200"
+                  ? "btn-ice"
+                  : "border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 text-[var(--st-muted)] hover:bg-sky-500/10"
               }`}
             >
               {shelfNames.length} Shelves
             </button>
             <button
               onClick={() => setActiveTab("playlists")}
-              className={`px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-wider rounded border-2 transition-all ${
+              className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-full border transition-all ${
                 activeTab === "playlists"
-                  ? "bg-[var(--cb-line)] text-[var(--cb-paper)] border-[var(--cb-line)] shadow-[2px_2px_0_var(--cb-gutter)]"
-                  : "bg-[var(--cb-panel)] border-[var(--cb-line)] text-[var(--cb-ink-soft)] hover:bg-stone-200"
+                  ? "btn-ice"
+                  : "border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 text-[var(--st-muted)] hover:bg-sky-500/10"
               }`}
             >
               Curated Playlists
             </button>
             <button
               onClick={() => setActiveTab("saved")}
-              className={`px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-wider rounded border-2 transition-all flex items-center gap-1.5 ${
+              className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-full border transition-all flex items-center gap-1.5 ${
                 activeTab === "saved"
-                  ? "bg-[var(--cb-crimson)] text-white border-[var(--cb-line)] shadow-[2px_2px_0_var(--cb-gutter)]"
-                  : "bg-[var(--cb-panel)] border-[var(--cb-line)] text-[var(--cb-ink-soft)] hover:bg-stone-200"
+                  ? "btn-ice"
+                  : "border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 text-[var(--st-muted)] hover:bg-sky-500/10"
               }`}
             >
               <BookmarkCheck className="w-3.5 h-3.5" />
@@ -263,14 +263,14 @@ export function BookBankClient({
             /* SAVED SHELF SECTION */
             <div className="mb-10">
               {savedBooks.length === 0 ? (
-                <div className="p-8 border-3 border-dashed border-[var(--cb-line)] bg-[var(--cb-panel)] rounded-xl text-center">
-                  <p className="font-bold text-base mb-1">Your saved shelf is empty</p>
-                  <p className="text-xs text-[var(--cb-ink-soft)] mb-4">
+                <div className="p-8 border border-white/20 dark:border-white/10 bg-white/60 dark:bg-white/5 rounded-3xl backdrop-blur-xl text-center">
+                  <p className="font-bold text-base mb-1 text-[var(--color-text)]">Your saved shelf is empty</p>
+                  <p className="text-xs text-[var(--st-muted)] mb-4">
                     Open any title album and click &quot;Add to shelf&quot; to pin public domain books here on your device.
                   </p>
                   <button
                     onClick={() => setActiveTab("shelves")}
-                    className="px-4 py-2 bg-[var(--cb-crimson)] text-white font-bold text-xs uppercase tracking-wider rounded border-2 border-[var(--cb-line)] shadow-[2px_2px_0_var(--cb-gutter)]"
+                    className="btn-ice px-5 py-2.5 font-bold text-xs uppercase tracking-wider rounded-2xl"
                   >
                     Explore Genre Shelves
                   </button>

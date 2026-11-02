@@ -260,7 +260,7 @@ export function Background() {
               "w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200",
               isFocusMode 
                 // Magma flame amber when focus is engaged
-                ? "text-amber-500 dark:text-[#ff8800] bg-amber-500/15 border border-amber-500/40 shadow-[0_0_12px_rgba(255,136,0,0.6)]" 
+                ? "text-amber-500 dark:text-[#ff9b21] bg-amber-500/15 border border-amber-500/40 shadow-[0_0_12px_rgba(255,155,33,0.6)]" 
                 : "text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 hover:bg-black/5 dark:hover:bg-white/10"
             )}
             title={isFocusMode ? "Exit Focus Mode" : "Enter Focus Mode"}

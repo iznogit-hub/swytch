@@ -111,7 +111,7 @@ export function FestivalExperience() {
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 <span
                   style={{
-                    backgroundColor: "#ff8800",
+                    backgroundColor: "#ff9b21",
                     color: "#000000",
                     fontFamily: "var(--font-comic-title)",
                     fontSize: "0.95rem",
@@ -119,7 +119,7 @@ export function FestivalExperience() {
                     borderRadius: 4,
                     border: "1.5px solid #ffffff",
                     letterSpacing: "0.06em",
-                    boxShadow: "0 0 12px rgba(255,136,0,0.5)",
+                    boxShadow: "0 0 12px rgba(255,155,33,0.5)",
                   }}
                 >
                   ● NETFLIX FOR INDIE AUTHORS
@@ -137,7 +137,7 @@ export function FestivalExperience() {
                   lineHeight: 1.05,
                   marginTop: 6,
                   marginBottom: 0,
-                  textShadow: "0 0 20px rgba(0, 240, 255, 0.7)",
+                  textShadow: "0 0 20px rgba(56, 189, 248, 0.7)",
                 }}
               >
                 The Daily Premiere & Weekly Festival
@@ -222,7 +222,7 @@ export function FestivalExperience() {
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
               <span style={{ fontSize: "1.8rem" }}>🗺️</span>
               <div>
-                <strong style={{ fontFamily: "var(--font-comic-title)", fontSize: "1.2rem", color: "#00f0ff", textShadow: "0 0 10px rgba(0,240,255,0.4)" }}>
+                <strong style={{ fontFamily: "var(--font-comic-title)", fontSize: "1.2rem", color: "#38bdf8", textShadow: "0 0 10px rgba(56,189,248,0.4)" }}>
                   WORLDWIDE FESTIVAL MAP FOR BOOK AUTHORS
                 </strong>
                 <p style={{ margin: "2px 0 0", fontSize: "0.85rem", fontWeight: 700, color: "var(--ink-secondary)" }}>
@@ -235,11 +235,11 @@ export function FestivalExperience() {
                 fontFamily: "var(--font-comic-title)",
                 fontSize: "1rem",
                 padding: "6px 16px",
-                backgroundColor: "#00f0ff",
+                backgroundColor: "#38bdf8",
                 color: "#000000",
                 borderRadius: 8,
                 border: "1.5px solid #ffffff",
-                boxShadow: "0 0 15px rgba(0, 240, 255, 0.5)",
+                boxShadow: "0 0 15px rgba(56, 189, 248, 0.5)",
               }}
             >
               EXPLORE FESTIVALS →
@@ -309,11 +309,11 @@ export function FestivalExperience() {
                 style={{
                   padding: "6px 12px",
                   fontSize: "0.9rem",
-                  backgroundColor: "var(--color-amber, #ff8800)",
+                  backgroundColor: "var(--color-amber, #ff9b21)",
                   color: "#000000",
                   fontWeight: 800,
-                  border: "1px solid var(--color-border-amber, rgba(255, 136, 0, 0.4))",
-                  boxShadow: "0 0 12px rgba(255, 136, 0, 0.4)",
+                  border: "1px solid var(--color-border-amber, rgba(255, 155, 33, 0.4))",
+                  boxShadow: "0 0 12px rgba(255, 155, 33, 0.4)",
                 }}
               >
                 ⚡ Linker
@@ -334,13 +334,13 @@ export function FestivalExperience() {
             top: 24,
             right: 24,
             zIndex: 9999,
-            backgroundColor: "var(--color-primary, #00f0ff)",
+            backgroundColor: "var(--color-primary, #38bdf8)",
             color: "#000000",
             fontWeight: 800,
             padding: "14px 22px",
             borderRadius: 12,
-            border: "1px solid var(--color-primary, #00f0ff)",
-            boxShadow: "0 0 25px rgba(0, 240, 255, 0.5)",
+            border: "1px solid var(--color-primary, #38bdf8)",
+            boxShadow: "0 0 25px rgba(56, 189, 248, 0.5)",
             fontFamily: "var(--font-comic-title)",
             fontSize: "1.2rem",
             animation: "slideInRight 0.3s ease-out forwards",
@@ -389,14 +389,14 @@ export function FestivalExperience() {
               style={{
                 margin: "24px auto",
                 padding: "14px",
-                backgroundColor: "rgba(255, 136, 0, 0.15)",
-                border: "1.5px solid #ff8800",
+                backgroundColor: "rgba(255, 155, 33, 0.15)",
+                border: "1.5px solid #ff9b21",
                 borderRadius: 14,
-                color: "#ff8800",
+                color: "#ff9b21",
                 fontWeight: 900,
                 fontSize: "1.2rem",
-                textShadow: "0 0 10px rgba(255,136,0,0.5)",
-                boxShadow: "0 0 20px rgba(255, 136, 0, 0.2)",
+                textShadow: "0 0 10px rgba(255,155,33,0.5)",
+                boxShadow: "0 0 20px rgba(255, 155, 33, 0.2)",
               }}
             >
               ★ +200 BONUS READER POINTS AWARDED ★
@@ -470,14 +470,14 @@ export function FestivalExperience() {
                       top: 6,
                       right: 6,
                       fontSize: "0.75rem",
-                      backgroundColor: isActive ? "#ffffff" : "var(--color-primary, #00f0ff)",
+                      backgroundColor: isActive ? "#ffffff" : "var(--color-primary, #38bdf8)",
                       color: "#000000",
                       fontFamily: "var(--font-comic-title)",
                       fontWeight: 800,
                       padding: "1px 6px",
                       borderRadius: 999,
                       border: "1px solid var(--border-ink)",
-                      boxShadow: "0 0 10px rgba(0, 240, 255, 0.3)",
+                      boxShadow: "0 0 10px rgba(56, 189, 248, 0.3)",
                     }}
                   >
                     ✓ PIECE
@@ -636,11 +636,11 @@ export function FestivalExperience() {
                     style={{
                       fontSize: "0.78rem",
                       fontWeight: 800,
-                      backgroundColor: "var(--wash-blue, rgba(0, 240, 255, 0.1))",
-                      color: "var(--color-primary, #00f0ff)",
+                      backgroundColor: "var(--wash-blue, rgba(56, 189, 248, 0.1))",
+                      color: "var(--color-primary, #38bdf8)",
                       padding: "1px 6px",
                       borderRadius: 4,
-                      border: "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.35))",
+                      border: "1px solid var(--color-border-cyan, rgba(56, 189, 248, 0.35))",
                     }}
                   >
                     ★ Standing: {currentDay.guest.standingScore}%
@@ -792,7 +792,7 @@ export function FestivalExperience() {
                       style={{
                         padding: "8px 18px",
                         fontSize: "1rem",
-                        backgroundColor: audioPlaying ? "var(--color-amber, #ff8800)" : currentDay.accentColor,
+                        backgroundColor: audioPlaying ? "var(--color-amber, #ff9b21)" : currentDay.accentColor,
                         color: "#000000",
                         fontWeight: 800,
                         border: "1px solid currentColor",
@@ -934,11 +934,11 @@ export function FestivalExperience() {
                     <div
                       style={{
                         padding: 16,
-                        backgroundColor: "var(--wash-blue, rgba(0, 240, 255, 0.08))",
-                        border: "1px solid var(--color-primary, #00f0ff)",
-                        boxShadow: "0 0 15px rgba(0, 240, 255, 0.25)",
+                        backgroundColor: "var(--wash-blue, rgba(56, 189, 248, 0.08))",
+                        border: "1px solid var(--color-primary, #38bdf8)",
+                        boxShadow: "0 0 15px rgba(56, 189, 248, 0.25)",
                         borderRadius: 12,
-                        color: "var(--color-primary, #00f0ff)",
+                        color: "var(--color-primary, #38bdf8)",
                         fontWeight: 700,
                       }}
                     >
@@ -1039,7 +1039,7 @@ export function FestivalExperience() {
                     lineHeight: 1.5,
                   }}
                 >
-                  <div style={{ color: "#ff8800", marginBottom: 6, fontWeight: 800, textShadow: "0 0 8px rgba(255,136,0,0.5)" }}>
+                  <div style={{ color: "#ff9b21", marginBottom: 6, fontWeight: 800, textShadow: "0 0 8px rgba(255,155,33,0.5)" }}>
                     [AUTHOR_VAULT_DECRYPTED] // ARTIFACT #{currentDay.dayIndex + 1}:
                   </div>
                   {currentDay.bts.artifactSnippet}
@@ -1058,8 +1058,8 @@ export function FestivalExperience() {
                 style={{
                   position: "relative",
                   borderRadius: 14,
-                  border: "2px solid #00f0ff",
-                  boxShadow: "0 0 25px rgba(0,240,255,0.25)",
+                  border: "2px solid #38bdf8",
+                  boxShadow: "0 0 25px rgba(56,189,248,0.25)",
                   overflow: "hidden",
                   aspectRatio: "1 / 1",
                   backgroundColor: "#000000",
@@ -1072,7 +1072,7 @@ export function FestivalExperience() {
                   unoptimized
                   style={{ objectFit: "cover" }}
                 />
-                <span className="dc-panel-badge" style={{ backgroundColor: "#ff8800", color: "#000000", border: "1px solid #ffffff", boxShadow: "0 0 10px rgba(255,136,0,0.5)" }}>
+                <span className="dc-panel-badge" style={{ backgroundColor: "#ff9b21", color: "#000000", border: "1px solid #ffffff", boxShadow: "0 0 10px rgba(255,155,33,0.5)" }}>
                   {currentDay.drop.badge}
                 </span>
               </div>
@@ -1086,7 +1086,7 @@ export function FestivalExperience() {
                   <h3 style={{ fontSize: "1.85rem", margin: "8px 0 6px 0" }}>{currentDay.drop.title}</h3>
 
                   <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBlock: 10 }}>
-                    <span style={{ fontSize: "1.8rem", fontFamily: "var(--font-comic-title)", color: "#00f0ff", textShadow: "0 0 12px rgba(0,240,255,0.5)" }}>
+                    <span style={{ fontSize: "1.8rem", fontFamily: "var(--font-comic-title)", color: "#38bdf8", textShadow: "0 0 12px rgba(56,189,248,0.5)" }}>
                       ${currentDay.drop.priceUsd}
                     </span>
                     <span style={{ textDecoration: "line-through", color: "var(--ink-muted)", fontSize: "1.1rem" }}>
@@ -1094,13 +1094,13 @@ export function FestivalExperience() {
                     </span>
                     <span
                       style={{
-                        backgroundColor: "var(--wash-blue, rgba(0, 240, 255, 0.12))",
-                        color: "var(--color-primary, #00f0ff)",
+                        backgroundColor: "var(--wash-blue, rgba(56, 189, 248, 0.12))",
+                        color: "var(--color-primary, #38bdf8)",
                         fontWeight: 900,
                         fontSize: "0.85rem",
                         padding: "2px 8px",
                         borderRadius: 4,
-                        border: "1px solid var(--color-border-cyan, rgba(0, 240, 255, 0.35))",
+                        border: "1px solid var(--color-border-cyan, rgba(56, 189, 248, 0.35))",
                       }}
                     >
                       SAVE 40%
@@ -1203,13 +1203,13 @@ export function FestivalExperience() {
                     play("click");
                   }}
                   style={{
-                    backgroundColor: isCollected ? "rgba(0, 240, 255, 0.12)" : "rgba(3, 9, 24, 0.9)",
-                    border: isCollected ? "2px solid #00f0ff" : "1.5px dashed rgba(0, 240, 255, 0.3)",
+                    backgroundColor: isCollected ? "rgba(56, 189, 248, 0.12)" : "rgba(3, 9, 24, 0.9)",
+                    border: isCollected ? "2px solid #38bdf8" : "1.5px dashed rgba(56, 189, 248, 0.3)",
                     borderRadius: 14,
                     padding: "14px 10px",
                     cursor: "pointer",
                     textAlign: "center",
-                    boxShadow: isCollected ? "0 0 15px rgba(0, 240, 255, 0.3)" : "none",
+                    boxShadow: isCollected ? "0 0 15px rgba(56, 189, 248, 0.3)" : "none",
                     position: "relative",
                     transition: "transform 0.1s ease",
                   }}
@@ -1218,7 +1218,7 @@ export function FestivalExperience() {
                     style={{
                       fontFamily: "var(--font-comic-title)",
                       fontSize: "0.85rem",
-                      color: isCollected ? "#00f0ff" : "#64748b",
+                      color: isCollected ? "#38bdf8" : "#64748b",
                       textTransform: "uppercase",
                     }}
                   >
@@ -1231,15 +1231,15 @@ export function FestivalExperience() {
                       height: 48,
                       borderRadius: "50%",
                       margin: "8px auto",
-                      backgroundColor: isCollected ? "#00f0ff" : "#041022",
+                      backgroundColor: isCollected ? "#38bdf8" : "#041022",
                       color: isCollected ? "#000000" : "#64748b",
                       fontFamily: "var(--font-comic-title)",
                       fontSize: "1.4rem",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      border: "1.5px solid " + (isCollected ? "#ffffff" : "rgba(0, 240, 255, 0.3)"),
-                      boxShadow: isCollected ? "0 0 12px rgba(0, 240, 255, 0.6)" : "none",
+                      border: "1.5px solid " + (isCollected ? "#ffffff" : "rgba(56, 189, 248, 0.3)"),
+                      boxShadow: isCollected ? "0 0 12px rgba(56, 189, 248, 0.6)" : "none",
                     }}
                   >
                     {isCollected ? "✓" : idx + 1}
@@ -1253,14 +1253,14 @@ export function FestivalExperience() {
                     <span
                       style={{
                         display: "inline-block",
-                        backgroundColor: "#ff8800",
+                        backgroundColor: "#ff9b21",
                         color: "#000000",
                         fontSize: "0.72rem",
                         fontWeight: 900,
                         padding: "2px 8px",
                         borderRadius: 4,
                         marginTop: 6,
-                        boxShadow: "0 0 8px rgba(255,136,0,0.5)",
+                        boxShadow: "0 0 8px rgba(255,155,33,0.5)",
                       }}
                     >
                       STAMP TODAY!
@@ -1475,15 +1475,15 @@ export function FestivalExperience() {
               marginBottom: 28,
             }}
           >
-            <div style={{ backgroundColor: "rgba(3, 9, 24, 0.9)", border: "1.5px solid rgba(255, 136, 0, 0.35)", borderRadius: 14, padding: 20 }}>
-              <strong style={{ color: "#ff8800", fontSize: "1.1rem" }}>❌ Old Way: Newsletter Swaps</strong>
+            <div style={{ backgroundColor: "rgba(3, 9, 24, 0.9)", border: "1.5px solid rgba(255, 155, 33, 0.35)", borderRadius: 14, padding: 20 }}>
+              <strong style={{ color: "#ff9b21", fontSize: "1.1rem" }}>❌ Old Way: Newsletter Swaps</strong>
               <p style={{ fontSize: "0.92rem", fontWeight: 600, color: "var(--ink-secondary)", marginTop: 6 }}>
                 You blast your list with 6 links to strangers&apos; books. 85% unsubscribes. Readers feel spammed. Amazon takes 70% of the scraps.
               </p>
             </div>
 
-            <div style={{ backgroundColor: "rgba(3, 9, 24, 0.9)", border: "1.5px solid rgba(0, 240, 255, 0.35)", borderRadius: 14, padding: 20 }}>
-              <strong style={{ color: "#00f0ff", fontSize: "1.1rem" }}>✓ Loyalties Way: The Daily Premiere</strong>
+            <div style={{ backgroundColor: "rgba(3, 9, 24, 0.9)", border: "1.5px solid rgba(56, 189, 248, 0.35)", borderRadius: 14, padding: 20 }}>
+              <strong style={{ color: "#38bdf8", fontSize: "1.1rem" }}>✓ Loyalties Way: The Daily Premiere</strong>
               <p style={{ fontSize: "0.92rem", fontWeight: 600, color: "var(--ink-secondary)", marginTop: 6 }}>
                 You take the Main Stage. Live reading, Q&A, festival drop. Readers flock to your personal storefront. You keep <strong>98% direct royalties</strong>.
               </p>
@@ -1548,10 +1548,10 @@ export function FestivalExperience() {
                   fontSize: "1.2rem",
                   padding: "4px 12px",
                   borderRadius: 6,
-                  border: "1.5px solid #ff8800",
-                  backgroundColor: "rgba(255, 136, 0, 0.15)",
-                  color: "#ff8800",
-                  boxShadow: "0 0 10px rgba(255,136,0,0.3)",
+                  border: "1.5px solid #ff9b21",
+                  backgroundColor: "rgba(255, 155, 33, 0.15)",
+                  color: "#ff9b21",
+                  boxShadow: "0 0 10px rgba(255,155,33,0.3)",
                   cursor: "pointer",
                 }}
               >
@@ -1567,17 +1567,17 @@ export function FestivalExperience() {
               style={{
                 marginTop: 24,
                 padding: 16,
-                backgroundColor: "rgba(0, 240, 255, 0.1)",
-                border: "1.5px solid #00f0ff",
+                backgroundColor: "rgba(56, 189, 248, 0.1)",
+                border: "1.5px solid #38bdf8",
                 borderRadius: 12,
-                boxShadow: "0 0 15px rgba(0, 240, 255, 0.2)",
+                boxShadow: "0 0 15px rgba(56, 189, 248, 0.2)",
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
               }}
             >
               <div>
-                <strong style={{ color: "#00f0ff" }}>Artifact: {selectedSerialChapter.pieceArtifactName}</strong>
+                <strong style={{ color: "#38bdf8" }}>Artifact: {selectedSerialChapter.pieceArtifactName}</strong>
                 <span style={{ display: "block", fontSize: "0.85rem", color: "#94a3b8" }}>
                   {collectedChapters.includes(selectedSerialChapter.dayIndex)
                     ? "✓ Stamped in your dossier"
@@ -1643,10 +1643,10 @@ export function FestivalExperience() {
                   fontSize: "1.2rem",
                   padding: "4px 12px",
                   borderRadius: 6,
-                  border: "1.5px solid #ff8800",
-                  backgroundColor: "rgba(255, 136, 0, 0.15)",
-                  color: "#ff8800",
-                  boxShadow: "0 0 10px rgba(255,136,0,0.3)",
+                  border: "1.5px solid #ff9b21",
+                  backgroundColor: "rgba(255, 155, 33, 0.15)",
+                  color: "#ff9b21",
+                  boxShadow: "0 0 10px rgba(255,155,33,0.3)",
                   cursor: "pointer",
                 }}
               >

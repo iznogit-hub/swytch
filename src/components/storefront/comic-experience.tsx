@@ -377,7 +377,7 @@ export function ComicExperience() {
           {/* Left: DC Corner Issue Box & Issue Title */}
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <div className="dc-corner-box" style={{ minWidth: 68, backgroundColor: "var(--wash-blue, rgba(2, 132, 199, 0.08))", border: "1px solid var(--color-border-cyan)", borderRadius: 10, padding: 4 }}>
-              <span className="dc-logo" style={{ color: "var(--color-primary, #00f0ff)", fontWeight: 900 }}>GRID / SAGA</span>
+              <span className="dc-logo" style={{ color: "var(--color-primary, #38bdf8)", fontWeight: 900 }}>GRID / SAGA</span>
               <div
                 style={{
                   position: "relative",
@@ -386,8 +386,8 @@ export function ComicExperience() {
                   borderRadius: "50%",
                   overflow: "hidden",
                   margin: "3px auto",
-                  border: "2px solid var(--color-primary, #00f0ff)",
-                  boxShadow: "0 0 10px var(--color-primary-glow, rgba(0, 240, 255, 0.5))",
+                  border: "2px solid var(--color-primary, #38bdf8)",
+                  boxShadow: "0 0 10px var(--color-primary-glow, rgba(56, 189, 248, 0.5))",
                 }}
               >
                 <Image
@@ -435,12 +435,12 @@ export function ComicExperience() {
                   fontSize: "1rem",
                   padding: "6px 12px",
                   borderRadius: 6,
-                  border: viewMode === "cinema" ? "1px solid #00f0ff" : "1px solid transparent",
-                  backgroundColor: viewMode === "cinema" ? "#00f0ff" : "transparent",
+                  border: viewMode === "cinema" ? "1px solid #38bdf8" : "1px solid transparent",
+                  backgroundColor: viewMode === "cinema" ? "#38bdf8" : "transparent",
                   color: viewMode === "cinema" ? "#000000" : "#7dd3fc",
                   cursor: "pointer",
                   fontWeight: viewMode === "cinema" ? 800 : 500,
-                  boxShadow: viewMode === "cinema" ? "0 0 15px rgba(0, 240, 255, 0.6)" : "none",
+                  boxShadow: viewMode === "cinema" ? "0 0 15px rgba(56, 189, 248, 0.6)" : "none",
                 }}
               >
                 🎬 Cinema Video
@@ -455,12 +455,12 @@ export function ComicExperience() {
                   fontSize: "1rem",
                   padding: "6px 12px",
                   borderRadius: 6,
-                  border: viewMode === "spread" ? "1px solid #00f0ff" : "1px solid transparent",
-                  backgroundColor: viewMode === "spread" ? "#00f0ff" : "transparent",
+                  border: viewMode === "spread" ? "1px solid #38bdf8" : "1px solid transparent",
+                  backgroundColor: viewMode === "spread" ? "#38bdf8" : "transparent",
                   color: viewMode === "spread" ? "#000000" : "#7dd3fc",
                   cursor: "pointer",
                   fontWeight: viewMode === "spread" ? 800 : 500,
-                  boxShadow: viewMode === "spread" ? "0 0 15px rgba(0, 240, 255, 0.6)" : "none",
+                  boxShadow: viewMode === "spread" ? "0 0 15px rgba(56, 189, 248, 0.6)" : "none",
                 }}
               >
                 📖 Comic Spread
@@ -475,12 +475,12 @@ export function ComicExperience() {
                   fontSize: "1rem",
                   padding: "6px 12px",
                   borderRadius: 6,
-                  border: viewMode === "terminal" ? "1px solid #00f0ff" : "1px solid transparent",
-                  backgroundColor: viewMode === "terminal" ? "#00f0ff" : "transparent",
+                  border: viewMode === "terminal" ? "1px solid #38bdf8" : "1px solid transparent",
+                  backgroundColor: viewMode === "terminal" ? "#38bdf8" : "transparent",
                   color: viewMode === "terminal" ? "#000000" : "#7dd3fc",
                   cursor: "pointer",
                   fontWeight: viewMode === "terminal" ? 800 : 500,
-                  boxShadow: viewMode === "terminal" ? "0 0 15px rgba(0, 240, 255, 0.6)" : "none",
+                  boxShadow: viewMode === "terminal" ? "0 0 15px rgba(56, 189, 248, 0.6)" : "none",
                 }}
               >
                 House Desk
@@ -499,11 +499,11 @@ export function ComicExperience() {
                 fontSize: "1.05rem",
                 padding: "8px 14px",
                 borderRadius: 10,
-                border: muted ? "1px solid rgba(0, 240, 255, 0.2)" : "1px solid #00f0ff",
-                backgroundColor: muted ? "rgba(2, 6, 17, 0.6)" : "rgba(0, 240, 255, 0.15)",
-                color: muted ? "#64748b" : "#00f0ff",
+                border: muted ? "1px solid rgba(56, 189, 248, 0.2)" : "1px solid #38bdf8",
+                backgroundColor: muted ? "rgba(2, 6, 17, 0.6)" : "rgba(56, 189, 248, 0.15)",
+                color: muted ? "#64748b" : "#38bdf8",
                 cursor: "pointer",
-                boxShadow: muted ? "none" : "0 0 15px rgba(0, 240, 255, 0.4)",
+                boxShadow: muted ? "none" : "0 0 15px rgba(56, 189, 248, 0.4)",
               }}
             >
               {muted ? "🔇 SFX OFF" : "🔊 SFX ON"}
@@ -520,22 +520,22 @@ export function ComicExperience() {
                 fontSize: "1.05rem",
                 padding: "8px 14px",
                 borderRadius: 10,
-                border: "1px solid #ff8800",
+                border: "1px solid #ff9b21",
                 background: "linear-gradient(135deg, #ffaa00 0%, #ff5500 100%)",
                 color: "#000000",
                 fontWeight: 900,
                 cursor: "pointer",
-                boxShadow: "0 0 20px rgba(255, 136, 0, 0.65)",
+                boxShadow: "0 0 20px rgba(255, 155, 33, 0.65)",
               }}
             >
               ⚡ GRID OS (⌘K)
             </button>
 
             {/* Comics Code Authority Seal */}
-            <div className="dc-code-seal" style={{ border: "1px solid rgba(255, 255, 255, 0.1)", backgroundColor: "var(--color-bg-secondary, #0c1017)", color: "var(--color-primary, #00f0ff)", borderRadius: 8, padding: "4px 8px" }}>
+            <div className="dc-code-seal" style={{ border: "1px solid rgba(255, 255, 255, 0.1)", backgroundColor: "var(--color-bg-secondary, #0c1017)", color: "var(--color-primary, #38bdf8)", borderRadius: 8, padding: "4px 8px" }}>
               <span className="seal-top" style={{ color: "var(--color-text-secondary, #94a3b8)" }}>APPROVED BY THE</span>
-              <span className="seal-star" style={{ color: "var(--color-primary, #00f0ff)" }}>★ ★ ★</span>
-              <span className="seal-bot" style={{ color: "var(--color-primary, #00f0ff)" }}>LOYALTIES SOVEREIGN CODE</span>
+              <span className="seal-star" style={{ color: "var(--color-primary, #38bdf8)" }}>★ ★ ★</span>
+              <span className="seal-bot" style={{ color: "var(--color-primary, #38bdf8)" }}>LOYALTIES SOVEREIGN CODE</span>
             </div>
           </div>
         </div>
@@ -761,11 +761,11 @@ export function ComicExperience() {
                     top: 14,
                     right: 14,
                     zIndex: 25,
-                    backgroundColor: "var(--color-amber, #ff8800)",
+                    backgroundColor: "var(--color-amber, #ff9b21)",
                     color: "#000000",
                     fontWeight: 900,
                     border: "1px solid var(--color-amber, #ffaa44)",
-                    boxShadow: "0 0 20px rgba(255, 136, 0, 0.5)",
+                    boxShadow: "0 0 20px rgba(255, 155, 33, 0.5)",
                   }}
                 >
                   {current.soundFx}
@@ -779,7 +779,7 @@ export function ComicExperience() {
                     left: 0,
                     right: 0,
                     backgroundColor: "var(--color-bg-card, rgba(2, 6, 17, 0.94))",
-                    borderTop: "2px solid var(--color-primary, #00f0ff)",
+                    borderTop: "2px solid var(--color-primary, #38bdf8)",
                     color: "var(--color-text-primary, #ffffff)",
                     padding: "10px 16px",
                     display: "flex",
@@ -791,7 +791,7 @@ export function ComicExperience() {
                   <span style={{ fontFamily: "var(--font-comic-title)", fontSize: "1.15rem", letterSpacing: "0.04em", color: "var(--color-text-primary, #ffffff)" }}>
                     {houseVoice(current.title)}
                   </span>
-                  <span style={{ fontFamily: "var(--font-comic-title)", color: "var(--color-primary, #00f0ff)", fontSize: "0.95rem" }}>
+                  <span style={{ fontFamily: "var(--font-comic-title)", color: "var(--color-primary, #38bdf8)", fontSize: "0.95rem" }}>
                     PANEL {current.panelIndex + 1}
                   </span>
                 </div>
@@ -819,9 +819,9 @@ export function ComicExperience() {
                             height: 38,
                             borderRadius: "50%",
                             overflow: "hidden",
-                            border: "2px solid var(--color-primary, #00f0ff)",
+                            border: "2px solid var(--color-primary, #38bdf8)",
                             flexShrink: 0,
-                            boxShadow: "0 0 10px rgba(0, 240, 255, 0.6)",
+                            boxShadow: "0 0 10px rgba(56, 189, 248, 0.6)",
                           }}
                         >
                           <Image
@@ -841,8 +841,8 @@ export function ComicExperience() {
                             borderRadius: "50%",
                             backgroundColor:
                               current.speaker === "author"
-                                ? "#ff8800"
-                                : "#00f0ff",
+                                ? "#ff9b21"
+                                : "#38bdf8",
                             color: "#000000",
                             display: "flex",
                             alignItems: "center",
@@ -851,7 +851,7 @@ export function ComicExperience() {
                             fontSize: "1.2rem",
                             fontWeight: 900,
                             border: "1px solid #ffffff",
-                            boxShadow: current.speaker === "author" ? "0 0 10px rgba(255, 136, 0, 0.6)" : "0 0 10px rgba(0, 240, 255, 0.6)",
+                            boxShadow: current.speaker === "author" ? "0 0 10px rgba(255, 155, 33, 0.6)" : "0 0 10px rgba(56, 189, 248, 0.6)",
                             flexShrink: 0,
                           }}
                         >
@@ -865,8 +865,8 @@ export function ComicExperience() {
                           margin: 0,
                           backgroundColor:
                             current.speaker === "author"
-                              ? "var(--color-amber, #ff8800)"
-                              : "var(--color-primary, #00f0ff)",
+                              ? "var(--color-amber, #ff9b21)"
+                              : "var(--color-primary, #38bdf8)",
                           color: "#000000",
                           fontWeight: 900,
                           border: "1px solid #ffffff",
@@ -930,7 +930,7 @@ export function ComicExperience() {
               style={{
                 marginTop: 28,
                 paddingTop: 20,
-                borderTop: "1.5px solid rgba(0, 240, 255, 0.25)",
+                borderTop: "1.5px solid rgba(56, 189, 248, 0.25)",
               }}
             >
               {/* Scrubber Bar (56 Panels) */}
@@ -943,7 +943,7 @@ export function ComicExperience() {
                   value={currentIndex}
                   aria-label="Panel"
                   onChange={(event) => jumpToPanel(Number(event.target.value))}
-                  style={{ width: "100%", minHeight: 48, accentColor: "#00f0ff" }}
+                  style={{ width: "100%", minHeight: 48, accentColor: "#38bdf8" }}
                 />
               </label>
               <div className="dc-scrubber">
@@ -959,16 +959,16 @@ export function ComicExperience() {
                         flex: 1,
                         height: isCurrent ? 24 : 14,
                         backgroundColor: isCurrent
-                          ? "#ff8800"
+                          ? "#ff9b21"
                           : isPast
-                          ? "#00f0ff"
-                          : "rgba(0, 240, 255, 0.18)",
-                        border: isCurrent ? "1.5px solid #ffaa44" : "1px solid rgba(0, 240, 255, 0.3)",
+                          ? "#38bdf8"
+                          : "rgba(56, 189, 248, 0.18)",
+                        border: isCurrent ? "1.5px solid #ffaa44" : "1px solid rgba(56, 189, 248, 0.3)",
                         borderRadius: 3,
                         cursor: "pointer",
                         transition: "all 0.1s ease",
                         transform: isCurrent ? "scaleY(1.3)" : "none",
-                        boxShadow: isCurrent ? "0 0 12px #ff8800" : isPast ? "0 0 6px rgba(0, 240, 255, 0.4)" : "none",
+                        boxShadow: isCurrent ? "0 0 12px #ff9b21" : isPast ? "0 0 6px rgba(56, 189, 248, 0.4)" : "none",
                       }}
                     />
                   );
@@ -995,11 +995,11 @@ export function ComicExperience() {
                     className="ls-btn"
                     style={{
                       padding: "8px 20px",
-                      backgroundColor: isPlaying ? "#ff8800" : "#00f0ff",
+                      backgroundColor: isPlaying ? "#ff9b21" : "#38bdf8",
                       color: "#000000",
                       fontWeight: 900,
-                      border: isPlaying ? "1px solid #ffaa44" : "1px solid #00f0ff",
-                      boxShadow: isPlaying ? "0 0 20px rgba(255, 136, 0, 0.7)" : "0 0 20px rgba(0, 240, 255, 0.7)",
+                      border: isPlaying ? "1px solid #ffaa44" : "1px solid #38bdf8",
+                      boxShadow: isPlaying ? "0 0 20px rgba(255, 155, 33, 0.7)" : "0 0 20px rgba(56, 189, 248, 0.7)",
                     }}
                   >
                     {isPlaying ? "⏸ Pause Cinema" : "▶ Auto-Play Comic"}
@@ -1045,11 +1045,11 @@ export function ComicExperience() {
                         fontSize: "0.95rem",
                         padding: "4px 10px",
                         borderRadius: 6,
-                        border: speed === s.ms ? "1px solid #00f0ff" : "1px solid rgba(0, 240, 255, 0.25)",
-                        backgroundColor: speed === s.ms ? "#00f0ff" : "rgba(2, 6, 17, 0.6)",
+                        border: speed === s.ms ? "1px solid #38bdf8" : "1px solid rgba(56, 189, 248, 0.25)",
+                        backgroundColor: speed === s.ms ? "#38bdf8" : "rgba(2, 6, 17, 0.6)",
                         color: speed === s.ms ? "#000000" : "#7dd3fc",
                         fontWeight: speed === s.ms ? 900 : 500,
-                        boxShadow: speed === s.ms ? "0 0 12px rgba(0, 240, 255, 0.6)" : "none",
+                        boxShadow: speed === s.ms ? "0 0 12px rgba(56, 189, 248, 0.6)" : "none",
                         cursor: "pointer",
                       }}
                     >
@@ -1089,10 +1089,10 @@ export function ComicExperience() {
                     fontSize: "1.1rem",
                     padding: "8px 16px",
                     borderRadius: 10,
-                    border: isActive ? "1.5px solid #00f0ff" : "1px solid rgba(0, 240, 255, 0.25)",
-                    backgroundColor: isActive ? "#00f0ff" : "rgba(2, 7, 18, 0.85)",
+                    border: isActive ? "1.5px solid #38bdf8" : "1px solid rgba(56, 189, 248, 0.25)",
+                    backgroundColor: isActive ? "#38bdf8" : "rgba(2, 7, 18, 0.85)",
                     color: isActive ? "#000000" : "#7dd3fc",
-                    boxShadow: isActive ? "0 0 20px rgba(0, 240, 255, 0.6)" : "none",
+                    boxShadow: isActive ? "0 0 20px rgba(56, 189, 248, 0.6)" : "none",
                     fontWeight: isActive ? 900 : 500,
                     cursor: "pointer",
                     whiteSpace: "nowrap",
@@ -1397,7 +1397,7 @@ export function ComicExperience() {
                   jurisdiction: "BookFunnel & Magnet Delivery",
                   power: "99.8%",
                   latency: "18ms",
-                  color: "#00f0ff",
+                  color: "#38bdf8",
                   action: "Deliver EPUB/PDF to Kindle with 0 friction",
                 },
                 {
@@ -1415,7 +1415,7 @@ export function ComicExperience() {
                   jurisdiction: "Kindle KDP & Telegram Feeds",
                   power: "98.4%",
                   latency: "250ms",
-                  color: "#ff8800",
+                  color: "#ff9b21",
                   action: "Bypass congested categories to capture Amazon page 1",
                 },
                 {
@@ -1424,7 +1424,7 @@ export function ComicExperience() {
                   jurisdiction: "ARC Screening & Review Legion",
                   power: "96.5%",
                   latency: "80ms",
-                  color: "#00f0ff",
+                  color: "#38bdf8",
                   action: "Screen advance readers. A review is never bought.",
                 },
                 {
@@ -1631,24 +1631,24 @@ export function ComicExperience() {
                 style={{
                   marginTop: 20,
                   padding: 16,
-                  backgroundColor: "rgba(0, 240, 255, 0.12)",
-                  border: "1.5px solid #00f0ff",
+                  backgroundColor: "rgba(56, 189, 248, 0.12)",
+                  border: "1.5px solid #38bdf8",
                   borderRadius: 12,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  boxShadow: "0 0 20px rgba(0, 240, 255, 0.3)",
+                  boxShadow: "0 0 20px rgba(56, 189, 248, 0.3)",
                 }}
               >
                 <div>
-                  <h4 style={{ margin: 0, color: "var(--color-primary, #00f0ff)", fontSize: "1.2rem", fontWeight: 800 }}>
+                  <h4 style={{ margin: 0, color: "var(--color-primary, #38bdf8)", fontSize: "1.2rem", fontWeight: 800 }}>
                     ★ AUTHOR IDENTITY REGISTERED: {penName || authorName || authorEmail}
                   </h4>
                   <p style={{ margin: 0, color: "#e0f2fe", fontSize: "0.9rem", fontWeight: 700 }}>
                     Holographic Access Token: #LOYAL-2026-X. Welcome to author sovereignty!
                   </p>
                 </div>
-                <div className="dc-onomatopoeia" style={{ backgroundColor: "#00f0ff", color: "#000000", fontWeight: 900, border: "1px solid #ffffff", boxShadow: "0 0 15px rgba(0, 240, 255, 0.6)" }}>*REGISTERED!*</div>
+                <div className="dc-onomatopoeia" style={{ backgroundColor: "#38bdf8", color: "#000000", fontWeight: 900, border: "1px solid #ffffff", boxShadow: "0 0 15px rgba(56, 189, 248, 0.6)" }}>*REGISTERED!*</div>
               </div>
             ) : (
               <form
@@ -1743,7 +1743,7 @@ export function ComicExperience() {
               <div
                 style={{
                   display: "inline-block",
-                  backgroundColor: "#ff8800",
+                  backgroundColor: "#ff9b21",
                   color: "#000000",
                   fontFamily: "var(--font-comic-title)",
                   fontSize: "1.4rem",
@@ -1751,7 +1751,7 @@ export function ComicExperience() {
                   padding: "4px 20px",
                   border: "1px solid #ffaa44",
                   transform: "rotate(-1.5deg)",
-                  boxShadow: "0 0 20px rgba(255, 136, 0, 0.6)",
+                  boxShadow: "0 0 20px rgba(255, 155, 33, 0.6)",
                   marginBottom: 12,
                 }}
               >
@@ -1941,8 +1941,8 @@ export function ComicExperience() {
                   fontSize: "1.05rem",
                   fontWeight: 700,
                   letterSpacing: "0.02em",
-                  border: "1.5px solid rgba(0, 240, 255, 0.6)",
-                  boxShadow: "0 0 20px rgba(0, 240, 255, 0.25)",
+                  border: "1.5px solid rgba(56, 189, 248, 0.6)",
+                  boxShadow: "0 0 20px rgba(56, 189, 248, 0.25)",
                 }}
               >
                 Browse All 13 Specialized Author Modules & Desks →
@@ -1955,10 +1955,10 @@ export function ComicExperience() {
                 style={{
                   marginTop: 28,
                   padding: 18,
-                  backgroundColor: "rgba(0, 240, 255, 0.12)",
-                  border: "1.5px solid #00f0ff",
+                  backgroundColor: "rgba(56, 189, 248, 0.12)",
+                  border: "1.5px solid #38bdf8",
                   borderRadius: 14,
-                  boxShadow: "0 0 25px rgba(0, 240, 255, 0.4)",
+                  boxShadow: "0 0 25px rgba(56, 189, 248, 0.4)",
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
@@ -1967,7 +1967,7 @@ export function ComicExperience() {
                 }}
               >
                 <div>
-                  <h4 style={{ margin: 0, color: "var(--color-primary, #00f0ff)", fontSize: "1.3rem", fontWeight: 800 }}>
+                  <h4 style={{ margin: 0, color: "var(--color-primary, #38bdf8)", fontSize: "1.3rem", fontWeight: 800 }}>
                     ★ YOUR CART HOLDS {cart.count} ITEM(S)
                   </h4>
                   <p style={{ margin: 0, color: "#e0f2fe", fontWeight: 700, fontSize: "0.95rem" }}>

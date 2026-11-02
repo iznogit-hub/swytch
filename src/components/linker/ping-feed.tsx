@@ -27,12 +27,12 @@ export function PingFeed({ pings, onActionClick }: PingFeedProps) {
         return (
           <div
             key={ping.id}
-            className="p-4 sm:p-5 rounded-2xl border-3 border-[var(--cb-line)] bg-[var(--cb-panel)] shadow-[4px_4px_0_var(--cb-gutter)] hover:border-[var(--cb-gold)] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            className="p-4 sm:p-5 rounded-3xl border border-white/20 dark:border-white/10 bg-white/75 dark:bg-[#140f0c]/85 backdrop-blur-2xl shadow-[0_4px_24px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.15)] hover:border-sky-500/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
           >
             <div className="flex items-start gap-3">
               <div
-                className="p-2.5 rounded-xl border-2 border-[var(--cb-line)] flex-shrink-0 flex items-center justify-center text-white"
-                style={{ backgroundColor: ping.badgeColor }}
+                className="p-2.5 rounded-2xl border border-white/15 flex-shrink-0 flex items-center justify-center text-white shadow-sm"
+                style={{ backgroundColor: ping.badgeColor || "var(--color-primary, #38bdf8)" }}
               >
                 <IconComponent className="w-4 h-4" />
               </div>
@@ -41,30 +41,25 @@ export function PingFeed({ pings, onActionClick }: PingFeedProps) {
                 <div className="flex items-center gap-2 mb-1 flex-wrap">
                   <SampleBadge />
                   <span
-                    className="px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider rounded border"
-                    style={{
-                      borderColor: ping.badgeColor,
-                      color: ping.badgeColor,
-                      backgroundColor: "rgba(0,0,0,0.06)",
-                    }}
+                    className="px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-500 dark:text-sky-300"
                   >
                     {ping.typeLabel}
                   </span>
-                  <strong className="text-xs font-mono font-bold text-[var(--cb-ink)]">
+                  <strong className="text-xs font-mono font-bold text-[var(--color-text)]">
                     {ping.authorName}
                   </strong>
-                  <span className="text-[11px] font-mono text-[var(--cb-ink-soft)]">
+                  <span className="text-[11px] font-mono text-[var(--st-muted)]">
                     · {ping.timeAgo}
                   </span>
                 </div>
 
-                <h4
-                  className="text-base font-bold text-[var(--cb-ink)] leading-snug mb-1"
-                  style={{ fontFamily: "var(--nz-display), Palatino, serif" }}
+                <h3
+                  className="text-base font-bold text-[var(--color-text)] leading-snug mb-1"
+                  style={{ fontFamily: "var(--font-display, var(--st-font))" }}
                 >
                   {ping.title}
-                </h4>
-                <p className="text-xs text-[var(--cb-ink-soft)] leading-relaxed max-w-2xl">
+                </h3>
+                <p className="text-xs text-[var(--st-muted)] leading-relaxed max-w-2xl">
                   {ping.detail}
                 </p>
               </div>
@@ -72,7 +67,7 @@ export function PingFeed({ pings, onActionClick }: PingFeedProps) {
 
             <button
               onClick={() => onActionClick(ping)}
-              className="flex-shrink-0 flex items-center justify-center gap-1.5 py-2 px-4 rounded-lg border-2 border-[var(--cb-line)] bg-[var(--cb-crimson)] text-white text-xs font-mono font-bold uppercase tracking-wider shadow-[2px_2px_0_var(--cb-gutter)] hover:translate-y-[-1px] transition-transform"
+              className="btn-ice flex-shrink-0 flex items-center justify-center gap-1.5 py-2 px-4 rounded-xl text-xs font-mono font-bold uppercase tracking-wider"
             >
               <span>{ping.actionLabel}</span>
               <ArrowRight className="w-3.5 h-3.5" />
