@@ -59,21 +59,21 @@ export async function HomeStage() {
         <div className="mt-8 p-6 md:p-8 rounded-3xl apple-glass border border-white/60 dark:border-white/10 shadow-[0_8px_32px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.6)] flex flex-wrap items-center justify-between gap-6 relative overflow-hidden">
           {/* Subtle Realm Ambient Aura inside card */}
           <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-sky-400/15 dark:bg-sky-400/10 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-amber-400/15 dark:bg-[#ff5500]/15 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-amber-400/15 dark:bg-[#ff9b21]/15 blur-3xl pointer-events-none" />
 
           <div className="max-w-xl relative z-10">
             <div className="flex items-center gap-2 mb-2.5">
               <span className="text-[10px] font-mono font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-400/30 dark:shadow-[0_0_10px_rgba(56,189,248,0.25)]">
                 // SYS.DUAL_READER
               </span>
-              <span className="text-[11px] font-mono font-semibold text-amber-600 dark:text-[#ff8800] tracking-wide">
+              <span className="text-[11px] font-mono font-semibold text-amber-700 dark:text-[#ff9b21] tracking-wide">
                 56 Interactive Panels + Clean Book Rails
               </span>
             </div>
-            <h2 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+            <h2 className="text-2xl md:text-3xl font-black text-[#1c2321] dark:text-white tracking-tight">
               Experience the Sagas in Cinema Comic Mode
             </h2>
-            <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+            <p className="text-sm md:text-base text-[#46504a] dark:text-slate-300 mt-1.5 leading-relaxed">
               Read free books with character dialogue bubbles, dynamic sound effect bursts, or switch to clean editorial reading anytime.
             </p>
           </div>

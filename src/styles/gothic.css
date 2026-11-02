@@ -86,47 +86,47 @@
 html[data-comic-theme="light"] body,
 html[data-theme="light"] body,
 html[data-theme="light"] .ls {
-  --bg-page: #f6f8fb;
-  --bg-subtle: #eef2f7;
-  --bg-card: rgba(255, 255, 255, 0.82);
-  --ink-primary: #0f172a;
-  --ink-secondary: #334155;
-  --ink-muted: #64748b;
-  --border-ink: rgba(56, 189, 248, 0.35);
-  --border-light: rgba(255, 255, 255, 0.85);
+  --bg-page: #fbf9f4;
+  --bg-subtle: #f3efe6;
+  --bg-card: rgba(255, 254, 250, 0.86);
+  --ink-primary: #1c2321;
+  --ink-secondary: #46504a;
+  --ink-muted: #727d76;
+  --border-ink: rgba(56, 189, 248, 0.38);
+  --border-light: rgba(255, 255, 255, 0.92);
 
-  --dc-navy: #f6f8fb;
-  --dc-ink: #0f172a;
+  --dc-navy: #fbf9f4;
+  --dc-ink: #1c2321;
   --dc-blue: #0284c7;
   --dc-blue-light: #38bdf8;
   --dc-red: #d97706;
-  --dc-red-light: #f59e0b;
+  --dc-red-light: #f8db9a;
   --dc-yellow: #0284c7;
-  --dc-gold: #d97706;
-  --dc-green: #0284c7;
+  --dc-gold: #f8db9a;
+  --dc-green: #6c867d;
   --dc-purple: #d97706;
 
   --wash-coral: rgba(217, 119, 6, 0.08);
   --wash-blue: rgba(56, 189, 248, 0.08);
-  --wash-amber: rgba(217, 119, 6, 0.08);
-  --wash-emerald: rgba(56, 189, 248, 0.06);
+  --wash-amber: rgba(248, 219, 154, 0.15);
+  --wash-emerald: rgba(108, 134, 125, 0.08);
   --wash-violet: rgba(2, 132, 199, 0.06);
-  --wash-neutral: rgba(15, 23, 42, 0.03);
+  --wash-neutral: rgba(28, 35, 33, 0.03);
 
-  --shadow-comic-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
-  --shadow-comic: 0 8px 30px -4px rgba(15, 23, 42, 0.08);
-  --shadow-comic-lg: 0 16px 40px -6px rgba(15, 23, 42, 0.1);
-  --shadow-comic-xl: 0 24px 48px -8px rgba(15, 23, 42, 0.12);
+  --shadow-comic-sm: 0 4px 12px rgba(28, 35, 33, 0.05);
+  --shadow-comic: 0 8px 30px -4px rgba(28, 35, 33, 0.08);
+  --shadow-comic-lg: 0 16px 40px -6px rgba(28, 35, 33, 0.1);
+  --shadow-comic-xl: 0 24px 48px -8px rgba(28, 35, 33, 0.12);
   --shadow-comic-hover: 0 12px 36px -4px rgba(56, 189, 248, 0.22);
 
-  background-color: #f6f8fb;
+  background-color: #fbf9f4;
   background-image: 
-    radial-gradient(1200px 600px at 50% -80px, rgba(255, 200, 100, 0.12), transparent 70%),
-    radial-gradient(800px 500px at 90% 10%, rgba(56, 189, 248, 0.08), transparent 60%),
-    linear-gradient(rgba(15, 23, 42, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.02) 1px, transparent 1px);
+    radial-gradient(1200px 600px at 80% 0px, rgba(248, 219, 154, 0.25), transparent 70%),
+    radial-gradient(800px 500px at 20% 90%, rgba(108, 134, 125, 0.1), transparent 60%),
+    linear-gradient(rgba(28, 35, 33, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28, 35, 33, 0.02) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-  color: #0f172a;
+  color: #1c2321;
 }
 
 [data-comic-theme="light"] .ls h1,
@@ -134,7 +134,7 @@ html[data-theme="light"] .ls h1,
 [data-comic-theme="light"] :is(h1, h2, h3, h4, h5, h6),
 html[data-theme="light"] :is(h1, h2, h3, h4, h5, h6) {
   text-shadow: none !important;
-  color: #0f172a !important;
+  color: #1c2321 !important;
 }
 
 [data-comic-theme="light"] .ls-top,
@@ -368,36 +368,36 @@ html[data-theme="light"] .ls-cart-pill {
 
 /* ==========================================================================
    DARK THEME OVERRIDES: 90s CYBERPUNK OBSIDIAN & MAGMA FLAME
-   Volcanic Ash Void #06080d · Magma Flame #ff6600 · Ice Blue #38bdf8
+   Volcanic Ash Void #09090b · Magma Flame #ff9b21 · Lava Red #cc2f0e · Ice Blue #38bdf8
    ========================================================================== */
 
 [data-comic-theme="dark"] .ls,
 html[data-comic-theme="dark"] body {
-  --bg-page: #06080d;
-  --bg-subtle: #0b0f19;
-  --bg-card: rgba(13, 18, 30, 0.75);
+  --bg-page: #09090b;
+  --bg-subtle: #140f0c;
+  --bg-card: rgba(18, 14, 12, 0.82);
   --ink-primary: #ffffff;
-  --ink-secondary: #cbd5e1;
-  --ink-muted: #64748b;
+  --ink-secondary: #e2e8f0;
+  --ink-muted: #94a3b8;
   --border-ink: rgba(255, 255, 255, 0.12);
   --border-light: rgba(255, 255, 255, 0.08);
 
-  --dc-navy: #06080d;
+  --dc-navy: #09090b;
   --dc-ink: #ffffff;
   --dc-blue: #38bdf8;
   --dc-blue-light: #7dd3fc;
-  --dc-red: #ff6600;
-  --dc-red-light: #ffaa44;
+  --dc-red: #ff9b21;
+  --dc-red-light: #fff885;
   --dc-yellow: #38bdf8;
-  --dc-gold: #ff6600;
+  --dc-gold: #ff9b21;
   --dc-green: #38bdf8;
-  --dc-purple: #ff6600;
+  --dc-purple: #cc2f0e;
 
-  --wash-coral: rgba(255, 102, 0, 0.08);
+  --wash-coral: rgba(255, 155, 33, 0.08);
   --wash-blue: rgba(56, 189, 248, 0.08);
-  --wash-amber: rgba(255, 102, 0, 0.08);
+  --wash-amber: rgba(255, 155, 33, 0.08);
   --wash-emerald: rgba(56, 189, 248, 0.06);
-  --wash-violet: rgba(255, 102, 0, 0.06);
+  --wash-violet: rgba(204, 47, 14, 0.06);
   --wash-neutral: rgba(255, 255, 255, 0.03);
 
   --shadow-comic-sm: 0 4px 16px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.15);

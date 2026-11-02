@@ -11,10 +11,10 @@ const badgeVariants = cva(
       variant: {
         /* 🧊 Tinted Light Blue Ice Chip */
         default:
-          "bg-sky-400/15 border-sky-400/40 text-sky-400 dark:text-sky-300 text-sky-700 shadow-[0_2px_12px_rgba(56,189,248,0.2)]",
-        /* 🔥 Volcanic Magma Flame Chip */
+          "bg-sky-400/15 border-sky-400/40 text-sky-800 dark:text-sky-300 shadow-[0_2px_12px_rgba(56,189,248,0.2)]",
+        /* 🔥 Exact Volcanic Magma Flame Chip (Sampled from image lava river) */
         secondary:
-          "bg-orange-500/15 border-orange-500/40 text-amber-400 dark:text-amber-300 text-amber-700 shadow-[0_2px_12px_rgba(255,102,0,0.2)]",
+          "bg-[#ff9b21]/15 border-[#ff9b21]/40 text-amber-800 dark:text-[#ff9b21] shadow-[0_2px_12px_rgba(255,155,33,0.25)]",
         destructive:
           "bg-red-500/20 border-red-500/40 text-red-300 shadow-[0_2px_12px_rgba(239,68,68,0.2)]",
         /* Apple Frosted Glass Outline */

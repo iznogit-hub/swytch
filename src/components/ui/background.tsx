@@ -91,20 +91,20 @@ export function Background() {
       {/* ============================================================ */}
       <div className="absolute inset-0 hidden dark:block transition-opacity duration-1000">
         
-        {/* 1. Volcanic Molten Magma River (Bottom-Left Chasm) */}
+        {/* 1. Volcanic Molten Magma River (Bottom-Left Chasm - Sampled #ff9b21 & #cc2f0e) */}
         <div 
           className={cn(
-            "absolute -bottom-[20%] -left-[15%] w-[65vw] h-[65vw] rounded-full blur-[130px] opacity-40 mix-blend-screen transition-opacity duration-700",
-            "bg-[radial-gradient(circle,rgba(255,85,0,0.45)_0%,rgba(255,40,0,0.22)_45%,transparent_75%)]",
+            "absolute -bottom-[20%] -left-[15%] w-[65vw] h-[65vw] rounded-full blur-[130px] opacity-45 mix-blend-screen transition-opacity duration-700",
+            "bg-[radial-gradient(circle,rgba(255,155,33,0.52)_0%,rgba(204,47,14,0.28)_45%,transparent_75%)]",
             isFocusMode && "opacity-20"
           )} 
         />
 
-        {/* 2. Fiery Center Vortex / Magma Spire (Artwork Dividing Pillar) */}
+        {/* 2. Fiery Center Vortex / Magma Spire (Artwork Dividing Pillar - Sampled #ff9b21 & #fff885) */}
         <div 
           className={cn(
-            "absolute top-[-10%] left-[28%] w-[38vw] h-[120vh] blur-[150px] opacity-35 mix-blend-screen transition-opacity duration-700",
-            "bg-[radial-gradient(ellipse_at_center,rgba(255,120,0,0.35)_0%,rgba(245,158,11,0.18)_50%,transparent_80%)]",
+            "absolute top-[-10%] left-[28%] w-[38vw] h-[120vh] blur-[150px] opacity-40 mix-blend-screen transition-opacity duration-700",
+            "bg-[radial-gradient(ellipse_at_center,rgba(255,155,33,0.4)_0%,rgba(255,248,133,0.2)_50%,transparent_80%)]",
             isFocusMode && "opacity-15"
           )} 
         />
@@ -147,27 +147,27 @@ export function Background() {
       {/* ============================================================ */}
       <div className="absolute inset-0 block dark:hidden transition-opacity duration-1000">
         
-        {/* 1. Radiant Dawn Sunlight (Top Right Artwork God-Rays) */}
+        {/* 1. Radiant Dawn Sunlight (Top Right Artwork God-Rays - Sampled #fcfcf0 & #f8db9a) */}
         <div 
-          className="absolute -top-[15%] right-[5%] w-[60vw] h-[60vw] rounded-full blur-[120px] opacity-65 pointer-events-none"
+          className="absolute -top-[15%] right-[5%] w-[60vw] h-[60vw] rounded-full blur-[120px] opacity-75 pointer-events-none"
           style={{
-            background: "radial-gradient(circle, rgba(254, 240, 138, 0.45) 0%, rgba(253, 230, 138, 0.28) 40%, rgba(255, 255, 255, 0) 75%)",
+            background: "radial-gradient(circle, rgba(252, 252, 240, 0.65) 0%, rgba(248, 219, 154, 0.4) 35%, rgba(255, 255, 255, 0) 75%)",
           }}
         />
 
-        {/* 2. Ethereal Mountain Mist & Lake Cyan (Bottom Center-Left) */}
+        {/* 2. Ethereal Mountain Mist & Lake Cyan (Bottom Center-Left - Sampled #6c867d & #dce6dd) */}
         <div 
-          className="absolute -bottom-[15%] left-[5%] w-[65vw] h-[60vw] rounded-full blur-[130px] opacity-55 pointer-events-none"
+          className="absolute -bottom-[15%] left-[5%] w-[65vw] h-[60vw] rounded-full blur-[130px] opacity-60 pointer-events-none"
           style={{
-            background: "radial-gradient(circle, rgba(224, 242, 254, 0.65) 0%, rgba(186, 230, 253, 0.35) 45%, rgba(255, 255, 255, 0) 75%)",
+            background: "radial-gradient(circle, rgba(220, 230, 221, 0.7) 0%, rgba(186, 230, 253, 0.35) 45%, rgba(255, 255, 255, 0) 75%)",
           }}
         />
 
-        {/* 3. Subtle Warm Gold Cloud Halo (Center Spine) */}
+        {/* 3. Subtle Warm Gold Cloud Halo (Center Spine - Sampled #fee89f & #fde4ab) */}
         <div 
-          className="absolute top-[20%] left-[25%] w-[45vw] h-[70vh] blur-[150px] opacity-40 pointer-events-none"
+          className="absolute top-[20%] left-[25%] w-[45vw] h-[70vh] blur-[150px] opacity-45 pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse, rgba(254, 215, 170, 0.3) 0%, rgba(255, 237, 213, 0.15) 50%, transparent 80%)",
+            background: "radial-gradient(ellipse, rgba(254, 232, 159, 0.35) 0%, rgba(253, 228, 171, 0.18) 50%, transparent 80%)",
           }}
         />
 
@@ -192,9 +192,9 @@ export function Background() {
             "flex items-center gap-2 h-8 px-3.5 rounded-full transition-all duration-500",
             "backdrop-blur-2xl border shadow-lg",
             // Dark Mode: Apple Dark Frosted Glass with Cyan Neon Telemetry
-            "dark:bg-[#06080d]/80 dark:border-sky-400/40 dark:shadow-[0_4px_20px_rgba(56,189,248,0.25)]",
+            "dark:bg-[#09090b]/88 dark:border-sky-400/40 dark:shadow-[0_4px_20px_rgba(56,189,248,0.25)]",
             // Light Mode: Apple Luminous Glass with Glacial Ice Cyan Accent
-            "bg-white/85 border-sky-200/80 shadow-[0_4px_16px_rgba(14,165,233,0.12)]",
+            "bg-[#fbf9f4]/90 border-sky-200/80 shadow-[0_4px_16px_rgba(14,165,233,0.12)]",
             isMuted ? "opacity-0 translate-y-3 pointer-events-none" : "opacity-100 translate-y-0"
           )}
         >
@@ -223,9 +223,9 @@ export function Background() {
             "flex items-center gap-2 p-1.5 rounded-full transition-all duration-300",
             "backdrop-blur-3xl border shadow-2xl",
             // Dark Mode: Deep obsidian frosted glass with specular top hairline
-            "dark:bg-[#06080d]/85 dark:border-white/15 dark:shadow-[0_12px_40px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.18)] dark:hover:border-sky-400/50",
+            "dark:bg-[#09090b]/90 dark:border-white/15 dark:shadow-[0_12px_40px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.18)] dark:hover:border-sky-400/50",
             // Light Mode: Apple ultra-pure frosted glass with radiant edge
-            "bg-white/80 border-white/90 shadow-[0_12px_36px_rgba(15,23,42,0.1),inset_0_1px_0_rgba(255,255,255,0.95)] hover:border-sky-300 hover:shadow-[0_12px_36px_rgba(56,189,248,0.18)]"
+            "bg-[#fbf9f4]/88 border-white/95 shadow-[0_12px_36px_rgba(28,35,33,0.1),inset_0_1px_0_rgba(255,255,255,0.98)] hover:border-sky-300 hover:shadow-[0_12px_36px_rgba(56,189,248,0.18)]"
           )}
         >
           {/* TINTED LIGHT BLUE ICE BUTTON: Unmute */}

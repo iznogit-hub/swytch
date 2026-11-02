@@ -10,12 +10,12 @@ export const buttonVariants = cva(
       variant: {
         /* 🧊 Tinted Light Blue Ice Button (Default) */
         default:
-          "bg-gradient-to-br from-sky-400/25 to-sky-600/15 hover:from-sky-400/40 hover:to-sky-600/25 text-sky-100 hover:text-white border border-sky-300/40 hover:border-sky-300/70 shadow-[0_4px_20px_rgba(56,189,248,0.25),inset_0_1px_0_rgba(255,255,255,0.4)] hover:shadow-[0_6px_28px_rgba(56,189,248,0.45),inset_0_1px_0_#ffffff] backdrop-blur-xl dark:text-sky-100 text-sky-800 dark:bg-gradient-to-br dark:from-sky-400/25 dark:to-sky-600/15 light:bg-sky-100/80 light:border-sky-300",
-        /* 🔥 Volcanic Magma Flame Button */
+          "bg-gradient-to-br from-sky-400/25 to-sky-600/15 hover:from-sky-400/40 hover:to-sky-600/25 text-sky-800 dark:text-sky-100 hover:text-sky-950 dark:hover:text-white border border-sky-400/40 hover:border-sky-400/70 shadow-[0_4px_20px_rgba(56,189,248,0.22),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_4px_20px_rgba(56,189,248,0.25),inset_0_1px_0_rgba(255,255,255,0.4)] backdrop-blur-xl",
+        /* 🔥 Exact Volcanic Magma Flame Button (Sampled from image lava river) */
         amber:
-          "bg-gradient-to-br from-orange-500/35 to-orange-600/20 hover:from-orange-500/55 hover:to-orange-600/35 text-amber-200 hover:text-white border border-orange-400/50 hover:border-orange-400/80 shadow-[0_4px_20px_rgba(255,102,0,0.3),inset_0_1px_0_rgba(255,200,100,0.35)] hover:shadow-[0_6px_30px_rgba(255,102,0,0.5),inset_0_1px_0_#ffffff] backdrop-blur-xl",
+          "bg-gradient-to-br from-[#ff9b21]/30 to-[#cc2f0e]/20 hover:from-[#ff9b21]/50 hover:to-[#cc2f0e]/35 text-[#b45309] dark:text-[#fff885] hover:text-white border border-[#ff9b21]/50 hover:border-[#ff9b21]/80 shadow-[0_4px_20px_rgba(255,155,33,0.3),inset_0_1px_0_rgba(255,248,133,0.35)] backdrop-blur-xl",
         pink:
-          "bg-gradient-to-br from-orange-500/35 to-orange-600/20 hover:from-orange-500/55 hover:to-orange-600/35 text-amber-200 hover:text-white border border-orange-400/50 hover:border-orange-400/80 shadow-[0_4px_20px_rgba(255,102,0,0.3),inset_0_1px_0_rgba(255,200,100,0.35)] hover:shadow-[0_6px_30px_rgba(255,102,0,0.5),inset_0_1px_0_#ffffff] backdrop-blur-xl",
+          "bg-gradient-to-br from-[#ff9b21]/30 to-[#cc2f0e]/20 hover:from-[#ff9b21]/50 hover:to-[#cc2f0e]/35 text-[#b45309] dark:text-[#fff885] hover:text-white border border-[#ff9b21]/50 hover:border-[#ff9b21]/80 shadow-[0_4px_20px_rgba(255,155,33,0.3),inset_0_1px_0_rgba(255,248,133,0.35)] backdrop-blur-xl",
         /* Apple Frosted Glass Outline */
         outline:
           "border border-white/15 dark:border-white/15 border-slate-300 bg-white/10 dark:bg-white/5 hover:bg-white/20 dark:hover:bg-white/10 text-foreground shadow-sm backdrop-blur-xl hover:border-sky-400/40",

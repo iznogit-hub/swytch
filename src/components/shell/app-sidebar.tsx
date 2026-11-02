@@ -283,12 +283,12 @@ function SideLink({ link, path }: { link: ShellLink; path: string }) {
         <Icon aria-hidden="true" className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" />
         {isLinker && (
           <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff5500] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#ff8800]"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff9b21] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#fff885]"></span>
           </span>
         )}
       </span>
-      <span className="st-side-name flex-1 text-sm font-medium tracking-tight text-slate-700 dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors">
+      <span className="st-side-name flex-1 text-sm font-medium tracking-tight text-[#1c2321] dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors">
         {link.label}
       </span>
       {isSagas && (
@@ -297,7 +297,7 @@ function SideLink({ link, path }: { link: ShellLink; path: string }) {
         </span>
       )}
       {isLinker && (
-        <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-amber-500/10 text-amber-700 border border-amber-400/30 dark:bg-[#ff5500]/15 dark:text-[#ffaa44] dark:border-[#ff5500]/40 dark:shadow-[0_0_8px_rgba(255,85,0,0.3)]">
+        <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-amber-500/10 text-amber-700 border border-amber-400/30 dark:bg-[#ff9b21]/15 dark:text-[#ff9b21] dark:border-[#ff9b21]/40 dark:shadow-[0_0_8px_rgba(255,155,33,0.35)]">
           Live
         </span>
       )}

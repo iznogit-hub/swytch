@@ -13,62 +13,64 @@
   --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
   /* 🌌 DARK SCHEME: 90s CYBERPUNK OBSIDIAN & MAGMA FLAME */
-  --color-bg-primary: #06080d;
-  --color-bg-secondary: #0b0f19;
-  --color-bg-card: rgba(13, 18, 30, 0.75);
-  --color-bg-glass: rgba(11, 15, 25, 0.82);
+  /* Exact sampled palette from artwork left half: Void #09090b, Basalt #140f0c, Magma Orange #ff9b21, Lava Red #cc2f0e, White-Hot #fff885 */
+  --color-bg-primary: #09090b;
+  --color-bg-secondary: #140f0c;
+  --color-bg-card: rgba(18, 14, 12, 0.82);
+  --color-bg-glass: rgba(14, 10, 8, 0.88);
 
   /* High-Contrast Luminous Typography */
   --color-text-primary: #ffffff;
-  --color-text-secondary: #cbd5e1;
-  --color-text-muted: #64748b;
-  --color-text-amber: #ffaa44;
+  --color-text-secondary: #e2e8f0;
+  --color-text-muted: #94a3b8;
+  --color-text-amber: #ff9b21;
 
-  /* 🧊 TINTED LIGHT BLUE ICE BUTTONS & ACCENTS */
+  /* 🧊 TINTED LIGHT BLUE ICE BUTTONS & ACCENTS (Interactive Ice Control) */
   --color-primary: #38bdf8;
   --color-primary-dark: #0284c7;
-  --color-primary-glow: rgba(56, 189, 248, 0.4);
+  --color-primary-glow: rgba(56, 189, 248, 0.45);
   --color-accent: #38bdf8;
   --color-accent-light: #e0f2fe;
 
-  /* 🔥 VOLCANIC MAGMA FLAME ACCENTS (From Left Side of Theme Artwork) */
-  --color-amber: #ff6600;
-  --color-amber-dark: #ea580c;
-  --color-amber-light: #ffaa44;
-  --color-amber-glow: rgba(255, 102, 0, 0.45);
-  --color-magma: #ff3c00;
+  /* 🔥 EXACT VOLCANIC MAGMA FLAME ACCENTS (Sampled from artwork left lava river & pillar) */
+  --color-amber: #ff9b21;          /* Vibrant molten orange river flow (x: 498, y: 144) */
+  --color-amber-dark: #cc2f0e;     /* Deep volcanic ember bank (x: 290, y: 774) */
+  --color-amber-light: #fff885;    /* White-hot magma core (x: 440, y: 500) */
+  --color-amber-glow: rgba(255, 155, 33, 0.5);
+  --color-magma: #ff8513;          /* River surge (x: 440, y: 314) */
+  --color-lava-red: #cc2f0e;       /* Deep volcanic red flow */
 
   /* Apple Glassmorphism Borders & Specular Inner Rims */
-  --color-border-cyan: rgba(56, 189, 248, 0.35);
-  --color-border-amber: rgba(255, 102, 0, 0.4);
+  --color-border-cyan: rgba(56, 189, 248, 0.4);
+  --color-border-amber: rgba(255, 155, 33, 0.45);
   --color-border-glass: rgba(255, 255, 255, 0.12);
   --color-border-subtle: rgba(255, 255, 255, 0.08);
 
   /* Ice Button Glassmorphism */
-  --ice-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.22) 0%, rgba(14, 165, 233, 0.12) 100%);
-  --ice-bg-hover: linear-gradient(135deg, rgba(56, 189, 248, 0.38) 0%, rgba(14, 165, 233, 0.24) 100%);
-  --ice-border: rgba(125, 211, 252, 0.45);
-  --ice-border-hover: rgba(125, 211, 252, 0.75);
+  --ice-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.24) 0%, rgba(14, 165, 233, 0.14) 100%);
+  --ice-bg-hover: linear-gradient(135deg, rgba(56, 189, 248, 0.4) 0%, rgba(14, 165, 233, 0.26) 100%);
+  --ice-border: rgba(125, 211, 252, 0.5);
+  --ice-border-hover: rgba(125, 211, 252, 0.85);
   --ice-text: #e0f2fe;
-  --ice-shadow: 0 4px 20px rgba(56, 189, 248, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  --ice-shadow-hover: 0 6px 28px rgba(56, 189, 248, 0.5), inset 0 1px 0 #ffffff;
+  --ice-shadow: 0 4px 20px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --ice-shadow-hover: 0 6px 28px rgba(56, 189, 248, 0.55), inset 0 1px 0 #ffffff;
 
   /* Washes */
   --wash-blue: rgba(56, 189, 248, 0.08);
-  --wash-amber: rgba(255, 102, 0, 0.08);
+  --wash-amber: rgba(255, 155, 33, 0.09);
   --wash-neutral: rgba(255, 255, 255, 0.04);
 
   /* Apple Glass Elevation Shadows */
   --text-glow-cyan: none;
   --text-glow-amber: none;
   --card-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  --card-shadow-amber: 0 12px 36px -8px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 102, 0, 0.35), inset 0 1px 0 rgba(255, 170, 68, 0.2);
-  --card-shadow-glow: 0 16px 44px -8px rgba(0, 0, 0, 0.9), 0 0 30px -4px rgba(56, 189, 248, 0.3), 0 0 0 1px rgba(56, 189, 248, 0.5);
+  --card-shadow-amber: 0 12px 36px -8px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 155, 33, 0.4), inset 0 1px 0 rgba(255, 248, 133, 0.25);
+  --card-shadow-glow: 0 16px 44px -8px rgba(0, 0, 0, 0.9), 0 0 30px -4px rgba(56, 189, 248, 0.35), 0 0 0 1px rgba(56, 189, 248, 0.5);
 
   /* Depth Tones */
-  --color-blue-deep: #06080d;
-  --color-blue-navy: #0b0f19;
-  --color-blue-cobalt: #0e1424;
+  --color-blue-deep: #09090b;
+  --color-blue-navy: #140f0c;
+  --color-blue-cobalt: #1a1410;
   --color-blue-azure: #0284c7;
   --color-blue-sky: #38bdf8;
   --color-blue-cyan: #7dd3fc;
@@ -77,67 +79,67 @@
 
 /* ==========================================================================
    LIGHT MODE: CELESTIAL CLOUD SANCTUARY & SUNLIT DAWN
-   (From Right Side of Theme Artwork: Radiant Sky, Ethereal Dawn, Misty Water & Classical Arch)
+   (Exact sampled palette from artwork right half: Sunburst #fcfcf0 / #f8db9a, Cloud Sanctuary #fbf9f4, Lake Cyan #6c867d, Monolith Slate Ink #1c2321)
    ========================================================================== */
 html[data-theme="light"],
 html.light,
 html[data-comic-theme="light"],
 [data-theme="light"] {
   color-scheme: light;
-  --color-bg-primary: #f6f8fb;
-  --color-bg-secondary: #eef2f7;
-  --color-bg-card: rgba(255, 255, 255, 0.82);
-  --color-bg-glass: rgba(255, 255, 255, 0.9);
+  --color-bg-primary: #fbf9f4;      /* Pure Celestial Sunlit Alabaster Canvas */
+  --color-bg-secondary: #f3efe6;    /* Soft Cloud Sanctuary Mist */
+  --color-bg-card: rgba(255, 254, 250, 0.85); /* Apple Frosted Pearl Glass */
+  --color-bg-glass: rgba(255, 255, 255, 0.92);
 
-  /* High-Contrast Obsidian Slate Ink */
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #334155;
-  --color-text-muted: #64748b;
+  /* Deep Monolith Slate Ink (Sampled from right foreground stones x: 780, y: 840) */
+  --color-text-primary: #1c2321;
+  --color-text-secondary: #46504a;
+  --color-text-muted: #727d76;
   --color-text-amber: #b45309;
 
-  /* Tinted Light Blue Ice Controls */
+  /* 🧊 TINTED LIGHT BLUE ICE CONTROLS (Contrasting Glacial Cyan on Warm Cloud Sanctuary) */
   --color-primary: #0284c7;
   --color-primary-dark: #0369a1;
-  --color-primary-glow: rgba(2, 132, 199, 0.25);
+  --color-primary-glow: rgba(2, 132, 199, 0.28);
   --color-accent: #0284c7;
   --color-accent-light: #e0f2fe;
 
-  /* Golden Celestial Dawn Accents */
+  /* ☀️ RADIANT DAWN GOLD ACCENTS (Sampled from right-half sun rays #f8db9a & amber clouds #c99d61) */
   --color-amber: #d97706;
-  --color-amber-dark: #b45309;
-  --color-amber-light: #fef3c7;
-  --color-amber-glow: rgba(217, 119, 6, 0.25);
+  --color-amber-dark: #92400e;
+  --color-amber-light: #f8db9a;
+  --color-amber-glow: rgba(248, 219, 154, 0.5);
   --color-magma: #d97706;
 
   /* Apple Glass Hairlines */
-  --color-border-cyan: rgba(56, 189, 248, 0.35);
-  --color-border-amber: rgba(217, 119, 6, 0.3);
-  --color-border-glass: rgba(255, 255, 255, 0.85);
-  --color-border-subtle: rgba(15, 23, 42, 0.08);
+  --color-border-cyan: rgba(56, 189, 248, 0.38);
+  --color-border-amber: rgba(217, 119, 6, 0.35);
+  --color-border-glass: rgba(255, 255, 255, 0.9);
+  --color-border-subtle: rgba(28, 35, 33, 0.08);
 
   /* Ice Button Glassmorphism (Light Mode) */
-  --ice-bg: linear-gradient(135deg, rgba(224, 242, 254, 0.85) 0%, rgba(186, 230, 253, 0.45) 100%);
-  --ice-bg-hover: linear-gradient(135deg, rgba(186, 230, 253, 0.95) 0%, rgba(125, 211, 252, 0.65) 100%);
-  --ice-border: rgba(56, 189, 248, 0.5);
-  --ice-border-hover: rgba(2, 132, 199, 0.7);
+  --ice-bg: linear-gradient(135deg, rgba(224, 242, 254, 0.88) 0%, rgba(186, 230, 253, 0.48) 100%);
+  --ice-bg-hover: linear-gradient(135deg, rgba(186, 230, 253, 0.96) 0%, rgba(125, 211, 252, 0.7) 100%);
+  --ice-border: rgba(56, 189, 248, 0.55);
+  --ice-border-hover: rgba(2, 132, 199, 0.75);
   --ice-text: #0369a1;
-  --ice-shadow: 0 4px 16px rgba(56, 189, 248, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --ice-shadow-hover: 0 6px 24px rgba(56, 189, 248, 0.35), inset 0 1px 0 #ffffff;
+  --ice-shadow: 0 4px 16px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --ice-shadow-hover: 0 6px 24px rgba(56, 189, 248, 0.38), inset 0 1px 0 #ffffff;
 
   /* Celestial Washes */
   --wash-blue: rgba(56, 189, 248, 0.08);
   --wash-amber: rgba(217, 119, 6, 0.08);
-  --wash-neutral: rgba(15, 23, 42, 0.03);
+  --wash-neutral: rgba(28, 35, 33, 0.03);
 
   /* Apple Frosted Glass Shadows */
   --text-glow-cyan: none;
   --text-glow-amber: none;
-  --card-shadow: 0 8px 30px -4px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff;
+  --card-shadow: 0 8px 30px -4px rgba(28, 35, 33, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff;
   --card-shadow-amber: 0 8px 30px -4px rgba(217, 119, 6, 0.12), 0 0 0 1px rgba(217, 119, 6, 0.25), inset 0 1px 0 #ffffff;
   --card-shadow-glow: 0 12px 36px -4px rgba(56, 189, 248, 0.25), 0 0 0 1px rgba(56, 189, 248, 0.4), inset 0 1px 0 #ffffff;
 
-  --color-blue-deep: #f6f8fb;
-  --color-blue-navy: #eef2f7;
+  --color-blue-deep: #fbf9f4;
+  --color-blue-navy: #f3efe6;
   --color-blue-cobalt: #e0f2fe;
   --color-blue-azure: #0284c7;
   --color-blue-sky: #38bdf8;
@@ -202,16 +204,16 @@ html[data-comic-theme="light"],
   transform: translateY(0.5px);
 }
 
-/* Volcanic Magma Flame Button */
+/* Volcanic Magma Flame Button (Sampled from image lava river) */
 .btn-magma {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: linear-gradient(135deg, rgba(255, 102, 0, 0.3) 0%, rgba(234, 88, 12, 0.2) 100%);
-  color: #ffaa44;
-  border: 1px solid rgba(255, 102, 0, 0.5);
-  box-shadow: 0 4px 20px rgba(255, 102, 0, 0.25), inset 0 1px 0 rgba(255, 200, 100, 0.3);
+  background: linear-gradient(135deg, rgba(255, 155, 33, 0.32) 0%, rgba(204, 47, 14, 0.22) 100%);
+  color: #ff9b21;
+  border: 1px solid rgba(255, 155, 33, 0.55);
+  box-shadow: 0 4px 20px rgba(255, 155, 33, 0.28), inset 0 1px 0 rgba(255, 248, 133, 0.35);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-radius: 9999px;
@@ -219,10 +221,10 @@ html[data-comic-theme="light"],
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .btn-magma:hover {
-  background: linear-gradient(135deg, rgba(255, 102, 0, 0.5) 0%, rgba(234, 88, 12, 0.35) 100%);
-  border-color: #ff8800;
+  background: linear-gradient(135deg, rgba(255, 155, 33, 0.55) 0%, rgba(204, 47, 14, 0.4) 100%);
+  border-color: #ff9b21;
   color: #ffffff;
-  box-shadow: 0 6px 28px rgba(255, 102, 0, 0.5), inset 0 1px 0 #ffffff;
+  box-shadow: 0 6px 28px rgba(255, 155, 33, 0.55), inset 0 1px 0 #fff885;
   transform: translateY(-1.5px);
 }
 
