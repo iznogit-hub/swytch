@@ -276,8 +276,8 @@ function SideLink({ link, path }: { link: ShellLink; path: string }) {
       <span
         className={`relative flex items-center justify-center w-8 h-8 rounded-xl transition-all duration-200 ${
           current
-            ? "bg-gradient-to-br from-sky-400 to-sky-600 text-white shadow-[0_4px_16px_rgba(56,189,248,0.35)] dark:from-sky-300 dark:to-cyan-400 dark:text-black dark:shadow-[0_0_18px_rgba(56,189,248,0.7)]"
-            : "bg-slate-900/5 dark:bg-white/5 group-hover:bg-sky-500/15 group-hover:text-sky-600 dark:group-hover:text-sky-300 text-slate-600 dark:text-slate-300"
+            ? "bg-gradient-to-br from-[#f8db9a] to-[#d97706] text-amber-950 shadow-[0_4px_16px_rgba(217,119,6,0.25)] dark:from-[#ff6a00] dark:to-[#cc2f0e] dark:text-white dark:shadow-[0_0_18px_rgba(255,106,0,0.6)]"
+            : "bg-black/5 dark:bg-white/5 group-hover:bg-amber-500/15 group-hover:text-amber-700 dark:group-hover:text-[#ff9b21] text-foreground/70"
         }`}
       >
         <Icon aria-hidden="true" className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" />
@@ -288,7 +288,7 @@ function SideLink({ link, path }: { link: ShellLink; path: string }) {
           </span>
         )}
       </span>
-      <span className="st-side-name flex-1 text-sm font-medium tracking-tight text-[#1c2321] dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors">
+      <span className="st-side-name flex-1 text-sm font-medium tracking-tight text-foreground group-hover:text-amber-600 dark:group-hover:text-[#ff9b21] transition-colors">
         {link.label}
       </span>
       {isSagas && (

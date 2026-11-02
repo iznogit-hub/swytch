@@ -31,7 +31,7 @@ export function ReaderModeSwitch({ mode, onChange, className = "" }: ReaderModeS
     <div
       role="group"
       aria-label="Reader experience mode"
-      className={`relative inline-flex items-center p-1.5 rounded-full backdrop-blur-3xl bg-[#fbf9f4]/88 dark:bg-[#09090b]/88 border border-white/80 dark:border-white/15 shadow-[0_8px_30px_rgba(28,35,33,0.08)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.85)] ${className}`}
+      className={`relative inline-flex items-center p-1.5 rounded-full backdrop-blur-3xl bg-[#fbf9f4]/88 dark:bg-[#0e0806]/88 border border-black/8 dark:border-white/12 shadow-[0_8px_30px_rgba(24,28,27,0.08)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.85)] ${className}`}
     >
       {/* Comic Mode Button */}
       <button
@@ -40,10 +40,10 @@ export function ReaderModeSwitch({ mode, onChange, className = "" }: ReaderModeS
         aria-checked={mode === "comic"}
         onClick={() => selectMode("comic")}
         onMouseEnter={() => play("hover")}
-        className={`relative z-10 flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 ${
+        className={`relative z-10 flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer ${
           mode === "comic"
             ? "text-sky-950 dark:text-black font-black"
-            : "text-[#46504a] dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300"
+            : "text-muted-foreground hover:text-sky-600 dark:hover:text-sky-300"
         }`}
       >
         <Clapperboard className="w-3.5 h-3.5" />
@@ -60,10 +60,10 @@ export function ReaderModeSwitch({ mode, onChange, className = "" }: ReaderModeS
         aria-checked={mode === "book"}
         onClick={() => selectMode("book")}
         onMouseEnter={() => play("hover")}
-        className={`relative z-10 flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 ${
+        className={`relative z-10 flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer ${
           mode === "book"
-            ? "text-white font-black"
-            : "text-[#46504a] dark:text-slate-400 hover:text-amber-600 dark:hover:text-[#ff9b21]"
+            ? "text-amber-950 dark:text-white font-black"
+            : "text-muted-foreground hover:text-amber-600 dark:hover:text-[#ff9b21]"
         }`}
       >
         <BookOpen className="w-3.5 h-3.5" />
@@ -78,7 +78,7 @@ export function ReaderModeSwitch({ mode, onChange, className = "" }: ReaderModeS
         className={`absolute top-1.5 bottom-1.5 rounded-full transition-all duration-300 ease-out pointer-events-none ${
           mode === "comic"
             ? "left-1.5 w-[calc(50%-6px)] bg-gradient-to-r from-sky-400 to-cyan-500 border border-sky-300/60 shadow-[0_4px_20px_rgba(56,189,248,0.5),inset_0_1px_0_rgba(255,255,255,0.7)]"
-            : "left-[calc(50%+3px)] w-[calc(50%-6px)] bg-gradient-to-r from-[#ff9b21] to-[#cc2f0e] border border-[#ff9b21]/70 shadow-[0_4px_20px_rgba(255,155,33,0.5),inset_0_1px_0_rgba(255,248,133,0.4)]"
+            : "left-[calc(50%+3px)] w-[calc(50%-6px)] bg-gradient-to-r from-amber-400 to-amber-600 dark:from-[#ff6a00] dark:to-[#cc2f0e] border border-amber-300/60 dark:border-[#ff9b21]/70 shadow-[0_4px_20px_rgba(217,119,6,0.4),inset_0_1px_0_rgba(255,255,255,0.5)] dark:shadow-[0_4px_20px_rgba(255,106,0,0.5),inset_0_1px_0_rgba(255,248,133,0.4)]"
         }`}
       />
     </div>

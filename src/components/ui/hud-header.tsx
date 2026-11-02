@@ -66,7 +66,7 @@ export function HudHeader({
           </span>
           <Icon className={cn("h-3 w-3", textColor)} />
         </div>
-        <div className="flex items-center gap-2 text-[10px] font-mono text-slate-600 dark:text-muted-foreground/80 bg-white/80 dark:bg-black/50 px-3 py-1 rounded-full border border-black/5 dark:border-white/10 backdrop-blur-xl shadow-sm">
+        <div className="flex items-center gap-2 text-[10px] font-mono text-slate-600 dark:text-muted-foreground/80 bg-white/80 dark:bg-[#0e0806]/80 px-3 py-1 rounded-full border border-black/8 dark:border-white/12 backdrop-blur-xl shadow-sm">
           {telemetry}
         </div>
       </div>

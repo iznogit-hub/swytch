@@ -149,7 +149,7 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "data-[selected=true]:bg-sky-500/15 data-[selected=true]:text-sky-700 dark:data-[selected=true]:text-sky-200 data-[selected=true]:border-sky-400/30 border border-transparent [&_svg:not([class*='text-'])]:text-muted-foreground relative flex cursor-default items-center gap-2 rounded-xl px-2.5 py-2 text-sm outline-hidden select-none transition-all duration-150 data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "data-[selected=true]:bg-amber-500/15 dark:data-[selected=true]:bg-[#ff6a00]/20 data-[selected=true]:text-amber-900 dark:data-[selected=true]:text-[#ffea79] data-[selected=true]:border-amber-500/30 dark:data-[selected=true]:border-[#ff9b21]/40 border border-transparent [&_svg:not([class*='text-'])]:text-muted-foreground relative flex cursor-default items-center gap-2 rounded-xl px-2.5 py-2 text-sm outline-hidden select-none transition-all duration-150 data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}

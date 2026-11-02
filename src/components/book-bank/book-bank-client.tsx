@@ -134,7 +134,7 @@ export function BookBankClient({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by title, author, detective, vampire, or mood..."
-              className="w-full pl-10 pr-10 py-3 rounded-2xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-black/40 text-sm font-sans focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-[var(--color-text)] shadow-sm"
+              className="w-full pl-10 pr-10 py-3 rounded-2xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-[#080504]/70 backdrop-blur-xl text-sm font-sans focus:outline-none focus:border-[#ff9b21]/50 focus:ring-2 focus:ring-[#ff9b21]/20 text-[var(--color-text)] shadow-sm"
             />
             {query && (
               <button

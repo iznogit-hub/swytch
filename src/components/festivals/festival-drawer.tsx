@@ -211,7 +211,7 @@ export function FestivalDrawer({ festivalId, preview, onClose }: FestivalDrawerP
       aria-modal="true"
       aria-labelledby="festival-drawer-title"
     >
-      <div className="relative w-full max-w-lg h-full overflow-y-auto bg-white/90 dark:bg-[#09090b]/95 text-[var(--color-text)] border-l border-white/20 dark:border-white/10 backdrop-blur-2xl shadow-2xl p-6 sm:p-8 flex flex-col justify-between">
+      <div className="relative w-full max-w-lg h-full overflow-y-auto bg-[#fbf9f4]/95 dark:bg-[#080504]/95 text-[var(--color-text)] border-l border-black/5 dark:border-white/10 backdrop-blur-2xl shadow-2xl p-6 sm:p-8 flex flex-col justify-between">
         <div>
           <div className="flex items-start justify-between gap-4 mb-4 pb-4 border-b border-black/5 dark:border-white/10">
             <div>

@@ -73,9 +73,9 @@ export function StorefrontShell({ children, locale = "en" }: { children: ReactNo
             <div className="app-row">
               <AppSidebar links={shellLinks} houseName={HOUSE_NAME} />
               <div className="app-column">
-                <header className="st-top flex items-center justify-between gap-3 px-4 md:px-6 py-3 sticky top-0 z-40 bg-[var(--color-bg-primary)]/80 backdrop-blur-2xl border-b border-[var(--color-border-cyan)] shadow-sm">
+                <header className="st-top flex items-center justify-between gap-3 px-4 md:px-6 py-3 sticky top-0 z-40 bg-[var(--color-bg-primary)]/85 backdrop-blur-3xl border-b border-[var(--color-border-glass)] shadow-[0_4px_24px_rgba(24,28,27,0.04)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
                   <Link href="/" className="st-brand st-brand-mobile flex items-center gap-2 text-[var(--color-text-primary)] font-black tracking-tight text-base hover:opacity-90 transition-opacity">
-                    <span className="w-2 h-2 rounded-full bg-[var(--color-primary)] shadow-[0_0_8px_var(--color-primary)]" />
+                    <span className="w-2 h-2 rounded-full bg-amber-500 dark:bg-[#ff9b21] shadow-[0_0_10px_rgba(255,106,0,0.8)]" />
                     <strong>{HOUSE_NAME}</strong>
                   </Link>
                   <div className="flex-1 max-w-lg min-w-0">

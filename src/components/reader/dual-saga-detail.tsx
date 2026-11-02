@@ -16,7 +16,7 @@ export function DualSagaDetail({ slug, saga }: DualSagaDetailProps) {
   return (
     <div className="relative min-h-screen">
       {/* Floating Mode Switcher Header */}
-      <div className="sticky top-20 z-40 flex items-center justify-center py-3 px-4 bg-slate-950/40 backdrop-blur-md border-b border-sky-500/20 mb-4">
+      <div className="sticky top-20 z-40 flex items-center justify-center py-3 px-4 bg-[#fbf9f4]/80 dark:bg-[#080504]/80 backdrop-blur-3xl border-b border-black/8 dark:border-white/10 shadow-[0_4px_20px_rgba(24,28,27,0.04)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.6)] mb-4">
         <ReaderModeSwitch mode={mode} onChange={setMode} />
       </div>
 

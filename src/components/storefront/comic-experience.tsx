@@ -2091,9 +2091,9 @@ export function ComicExperience() {
                 </button>
               ))}
 
-              <div style={{ height: 1, backgroundColor: "#e2e8f0", marginBlock: 8 }} />
+              <div style={{ height: 1, backgroundColor: "var(--color-border-glass, rgba(255, 255, 255, 0.1))", marginBlock: 8 }} />
 
-              <div style={{ fontSize: "0.85rem", fontWeight: 800, color: "#64748b", textTransform: "uppercase" }}>
+              <div style={{ fontSize: "0.85rem", fontWeight: 800, color: "var(--color-text-muted, #727d76)", textTransform: "uppercase" }}>
                 Author Ecosystem & Community Hubs:
               </div>
 
@@ -2144,7 +2144,7 @@ export function ComicExperience() {
                 )}
               </div>
 
-              <div style={{ fontSize: "0.85rem", fontWeight: 800, color: "#64748b", textTransform: "uppercase", marginTop: 6 }}>
+              <div style={{ fontSize: "0.85rem", fontWeight: 800, color: "var(--color-text-muted, #727d76)", textTransform: "uppercase", marginTop: 6 }}>
                 Special Destinations & Desks:
               </div>
 

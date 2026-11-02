@@ -60,7 +60,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var s=localStorage.getItem('ls-theme')||localStorage.getItem('ls-comic-theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.setAttribute('data-theme',t);r.setAttribute('data-comic-theme',t);r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content',t==='dark'?'#000000':'#fffbfa');}catch(e){}",
+              "try{var s=localStorage.getItem('theme')||localStorage.getItem('ls-theme')||localStorage.getItem('ls-comic-theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.setAttribute('data-theme',t);r.setAttribute('data-comic-theme',t);r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content',t==='dark'?'#080504':'#fbf9f4');}catch(e){}",
           }}
         />
       </head>
@@ -79,17 +79,7 @@ export default function RootLayout({
                   theme="system"
                   toastOptions={{
                     duration: 4000,
-                    style: {
-                      background: 'rgba(17, 17, 21, 0.95)',
-                      backdropFilter: 'blur(20px)',
-                      border: '1px solid rgba(125, 211, 252, 0.35)',
-                      color: '#f8fafc',
-                      fontFamily: 'var(--font-sans)',
-                      fontSize: '13px',
-                      fontWeight: '600',
-                      borderRadius: '12px',
-                      boxShadow: '0 20px 40px -10px rgba(0,0,0,0.35), 0 0 25px -5px rgba(56,189,248,0.25)',
-                    },
+                    className: "apple-glass border text-foreground font-sans text-xs font-semibold rounded-2xl shadow-2xl backdrop-blur-3xl",
                   }} 
                 />
 

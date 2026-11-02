@@ -50,7 +50,7 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
         </div>
 
         {/* Issue Cover Banner */}
-        <div className="relative p-6 sm:p-8 md:p-10 rounded-3xl bg-[var(--color-bg-card,#ffffff)] border border-[var(--color-border-cyan,rgba(56,189,248,0.35))] shadow-2xl mb-8">
+        <div className="relative p-6 sm:p-8 md:p-10 rounded-3xl apple-glass border border-white/80 dark:border-white/10 shadow-2xl mb-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-2.5 mb-4">
@@ -62,10 +62,10 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-[#1c2321] dark:text-white tracking-tight mb-3 leading-[1.05]">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-foreground tracking-tight mb-3 leading-[1.05]">
                 {saga.romanNumeral}: {saga.title}
               </h1>
-              <p className="text-xl sm:text-2xl font-bold text-[#46504a] dark:text-[#e2e8f0] italic mb-4 leading-snug">
+              <p className="text-xl sm:text-2xl font-bold text-muted-foreground italic mb-4 leading-snug">
                 {saga.subtitle}
               </p>
             </div>
@@ -73,7 +73,7 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
             <div className="flex flex-col items-center justify-center p-4 rounded-2xl apple-glass border border-sky-400/30 text-center shadow-lg">
               <span className="text-[10px] font-mono font-black uppercase text-sky-600 dark:text-sky-300 tracking-wider">APPROVED DESK</span>
               <span className="text-sm text-sky-600 dark:text-sky-300 my-0.5">★ ★ ★</span>
-              <span className="text-[11px] font-bold text-[#727d76] dark:text-slate-400">IZNO &amp; HUSH</span>
+              <span className="text-[11px] font-bold text-muted-foreground">IZNO &amp; HUSH</span>
             </div>
           </div>
 
@@ -83,7 +83,7 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
                 <span>⚠️</span>
                 <span>The Author Crisis:</span>
               </strong>
-              <p className="text-sm sm:text-base font-semibold text-[#1c2321] dark:text-white mt-2.5 leading-relaxed">
+              <p className="text-sm sm:text-base font-semibold text-foreground mt-2.5 leading-relaxed">
                 {saga.crisisSummary}
               </p>
             </div>
@@ -93,7 +93,7 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
                 <span>★</span>
                 <span>The Sovereign Solution:</span>
               </strong>
-              <p className="text-sm sm:text-base font-semibold text-[#1c2321] dark:text-white mt-2.5 leading-relaxed">
+              <p className="text-sm sm:text-base font-semibold text-foreground mt-2.5 leading-relaxed">
                 {houseVoice(saga.swarmSolutionSummary)}
               </p>
             </div>
@@ -102,7 +102,7 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
 
         {/* 8 Comic Panels Section */}
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-3xl sm:text-4xl font-black text-[#1c2321] dark:text-white tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-black text-foreground tracking-tight">
             The 8-Panel Story Sequence
           </h2>
           <span className="text-xs font-mono font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-300 border border-sky-400/30">
@@ -131,7 +131,7 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
                     PANEL {idx + 1}/8
                   </span>
                 </div>
-                <div className="flex items-center justify-between mt-3 text-xs text-[#727d76] dark:text-slate-400 font-semibold">
+                <div className="flex items-center justify-between mt-3 text-xs text-muted-foreground font-semibold">
                   <span>Illustration #{p.panelNumber} of 56</span>
                   <span className="px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-300 border border-sky-400/30 font-bold">
                     {houseVoice(p.agentInCharge.name)}
@@ -145,10 +145,10 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
                   <span className="text-xs font-mono font-black uppercase tracking-wider text-sky-600 dark:text-sky-300">
                     ★ NARRATIVE DIALOGUE
                   </span>
-                  <h3 className="text-2xl font-black text-[#1c2321] dark:text-white mt-1.5 mb-2 leading-tight">
+                  <h3 className="text-2xl font-black text-foreground mt-1.5 mb-2 leading-tight">
                     {p.title}
                   </h3>
-                  <p className="text-base sm:text-lg text-[#1c2321] dark:text-white font-medium leading-relaxed italic">
+                  <p className="text-base sm:text-lg text-foreground font-medium leading-relaxed italic">
                     &ldquo;{houseVoice(p.storyProse)}&rdquo;
                   </p>
                 </div>
@@ -158,7 +158,7 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
                     <span>⚠️</span>
                     <span>The Gatekeeper Toll:</span>
                   </strong>
-                  <p className="text-sm text-[#1c2321] dark:text-white mt-1 font-medium">
+                  <p className="text-sm text-foreground mt-1 font-medium">
                     {p.problem}
                   </p>
                 </div>
@@ -168,14 +168,21 @@ export function ForensicComicViewer({ saga }: { saga: DetailedSaga }) {
                     <span>★</span>
                     <span>Sovereign Protocol:</span>
                   </strong>
-                  <ul className="mt-1.5 space-y-1 text-sm text-[#1c2321] dark:text-white font-medium list-disc list-inside">
+                  <ul className="mt-1.5 space-y-1 text-sm text-foreground font-medium list-disc list-inside">
                     {p.howWeTackleIt.map((step, sIdx) => (
                       <li key={sIdx}>{houseVoice(step)}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-black/5 dark:border-white/10 text-xs text-[#727d76] dark:text-slate-400">
+                <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-black/5 dark:border-white/10 text-xs text-muted-foreground">
+                  <div>
+                    Mechanism: <strong className="text-sky-600 dark:text-sky-300">{p.technicalMechanism}</strong>
+                  </div>
+                  <div>
+                    Time Saved: <strong className="text-emerald-500 dark:text-emerald-400 font-bold">{p.timeSaved}</strong>
+                  </div>
+                </div>
                   <div>
                     Mechanism: <strong className="text-sky-600 dark:text-sky-300">{p.technicalMechanism}</strong>
                   </div>

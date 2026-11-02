@@ -70,10 +70,10 @@ export async function HomeStage() {
                 56 Interactive Panels + Clean Book Rails
               </span>
             </div>
-            <h2 className="text-2xl md:text-3xl font-black text-[#1c2321] dark:text-white tracking-tight">
+            <h2 className="text-2xl md:text-3xl font-black text-foreground tracking-tight">
               Experience the Sagas in Cinema Comic Mode
             </h2>
-            <p className="text-sm md:text-base text-[#46504a] dark:text-slate-300 mt-1.5 leading-relaxed">
+            <p className="text-sm md:text-base text-muted-foreground mt-1.5 leading-relaxed">
               Read free books with character dialogue bubbles, dynamic sound effect bursts, or switch to clean editorial reading anytime.
             </p>
           </div>

@@ -17,8 +17,8 @@ export default function GlobalError({
 
   return (
     <html lang="en">
-      <body className="bg-[#09090b] text-[#ff9b21] font-mono overflow-hidden h-screen w-screen flex flex-col items-center justify-center p-4 selection:bg-[#ff9b21]/30 selection:text-white">
-        <div className="max-w-2xl w-full border border-white/10 p-8 md:p-12 relative rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.15)] bg-[#140f0c]/90 backdrop-blur-2xl">
+      <body className="bg-[#080504] text-[#ff9b21] font-mono overflow-hidden h-screen w-screen flex flex-col items-center justify-center p-4 selection:bg-[#ff9b21]/30 selection:text-white">
+        <div className="max-w-2xl w-full border border-white/10 p-8 md:p-12 relative rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.15)] bg-[#0e0806]/95 backdrop-blur-2xl">
           {/* Cyber Scanline Overlay */}
           <div className="absolute inset-0 pointer-events-none opacity-15 rounded-3xl bg-[linear-gradient(rgba(56,189,248,0)_50%,rgba(0,0,0,0.4)_50%),linear-gradient(90deg,rgba(255,155,33,0.08),rgba(56,189,248,0.04),rgba(255,155,33,0.08))] bg-size-[100%_2px,3px_100%]" />
 
@@ -46,7 +46,7 @@ export default function GlobalError({
             </button>
             <button
               onClick={() => window.location.reload()}
-              className="px-6 py-3 bg-gradient-to-r from-sky-400 to-cyan-500 text-slate-950 font-bold hover:brightness-110 active:scale-95 transition-all shadow-[0_4px_20px_rgba(56,189,248,0.4),inset_0_1px_0_rgba(255,255,255,0.5)] uppercase tracking-wider rounded-2xl"
+              className="px-6 py-3 bg-gradient-to-r from-sky-400 to-cyan-500 text-[#080504] font-bold hover:brightness-110 active:scale-95 transition-all shadow-[0_4px_20px_rgba(56,189,248,0.4),inset_0_1px_0_rgba(255,255,255,0.5)] uppercase tracking-wider rounded-2xl"
             >
               System Reboot
             </button>

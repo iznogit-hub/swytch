@@ -85,16 +85,16 @@ ${senderName || "[Your name]"}`;
       aria-modal="true"
       aria-labelledby="swap-modal-title"
     >
-      <div className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl apple-glass border border-white/80 dark:border-white/15 shadow-[0_24px_64px_rgba(0,0,0,0.6)] p-6 md:p-8 text-[#1c2321] dark:text-white">
+      <div className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl apple-glass border border-white/80 dark:border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.6)] p-6 md:p-8 text-foreground">
         <div className="flex items-start justify-between pb-4 mb-4 border-b border-black/5 dark:border-white/10">
           <div>
             <p className="text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-400/30 inline-block mb-2">
               // A NOTE, NOT A LIST
             </p>
-            <h3 id="swap-modal-title" className="text-3xl font-black leading-tight tracking-tight text-[#1c2321] dark:text-white">
+            <h3 id="swap-modal-title" className="text-3xl font-black leading-tight tracking-tight text-foreground">
               Write to {author.penName}
             </h3>
-            <p className="text-xs font-mono text-[#727d76] dark:text-slate-400 mt-1">
+            <p className="text-xs font-mono text-muted-foreground mt-1">
               Send it through their form or site. This desk does not keep an inbox address.
             </p>
           </div>
@@ -104,44 +104,44 @@ ${senderName || "[Your name]"}`;
             className="w-9 h-9 rounded-full border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/5 hover:border-sky-400/40 flex items-center justify-center transition-all cursor-pointer" 
             aria-label="Close"
           >
-            <X className="w-4 h-4 text-[#727d76] dark:text-slate-300" />
+            <X className="w-4 h-4 text-muted-foreground" />
           </button>
         </div>
 
         <div className="space-y-3 mb-4 text-xs font-mono">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label className="text-[#1c2321] dark:text-slate-200 font-semibold">
+            <label className="text-foreground font-semibold">
               Your pen name
               <input 
                 value={senderName} 
                 onChange={(event) => setSenderName(event.target.value)} 
-                className="mt-1 w-full px-3 py-2.5 rounded-2xl border border-black/10 dark:border-white/15 bg-white/70 dark:bg-white/5 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 text-sm" 
+                className="mt-1 w-full px-3 py-2.5 rounded-2xl border border-black/10 dark:border-white/15 bg-white/70 dark:bg-white/5 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 text-sm text-foreground" 
               />
             </label>
-            <label className="text-[#1c2321] dark:text-slate-200 font-semibold">
+            <label className="text-foreground font-semibold">
               Your book
               <input 
                 value={senderBook} 
                 onChange={(event) => setSenderBook(event.target.value)} 
-                className="mt-1 w-full px-3 py-2.5 rounded-2xl border border-black/10 dark:border-white/15 bg-white/70 dark:bg-white/5 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 text-sm" 
+                className="mt-1 w-full px-3 py-2.5 rounded-2xl border border-black/10 dark:border-white/15 bg-white/70 dark:bg-white/5 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 text-sm text-foreground" 
               />
             </label>
           </div>
-          <label className="text-[#1c2321] dark:text-slate-200 font-semibold block">
+          <label className="text-foreground font-semibold block">
             Window
             <input 
               value={proposedDate} 
               onChange={(event) => setProposedDate(event.target.value)} 
-              className="mt-1 w-full px-3 py-2.5 rounded-2xl border border-black/10 dark:border-white/15 bg-white/70 dark:bg-white/5 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 text-sm" 
+              className="mt-1 w-full px-3 py-2.5 rounded-2xl border border-black/10 dark:border-white/15 bg-white/70 dark:bg-white/5 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 text-sm text-foreground" 
             />
           </label>
-          <label className="text-[#1c2321] dark:text-slate-200 font-semibold block">
+          <label className="text-foreground font-semibold block">
             Note
             <textarea 
               rows={2} 
               value={customNote} 
               onChange={(event) => setCustomNote(event.target.value)} 
-              className="mt-1 w-full px-3 py-2.5 rounded-2xl border border-black/10 dark:border-white/15 bg-white/70 dark:bg-white/5 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 text-sm" 
+              className="mt-1 w-full px-3 py-2.5 rounded-2xl border border-black/10 dark:border-white/15 bg-white/70 dark:bg-white/5 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 text-sm text-foreground" 
             />
           </label>
         </div>
@@ -160,10 +160,10 @@ ${senderName || "[Your name]"}`;
               {copied ? "Copied!" : "Copy text"}
             </button>
           </div>
-          <pre className="text-xs whitespace-pre-wrap font-sans text-[#46504a] dark:text-slate-300 leading-relaxed max-h-36 overflow-y-auto">{bodyText}</pre>
+          <pre className="text-xs whitespace-pre-wrap font-sans text-muted-foreground leading-relaxed max-h-36 overflow-y-auto">{bodyText}</pre>
         </div>
 
-        <div className="mb-5 p-3 rounded-2xl border border-black/5 dark:border-white/10 bg-slate-900/5 dark:bg-white/5 text-[11px] font-mono text-[#727d76] dark:text-slate-400 flex items-center gap-2">
+        <div className="mb-5 p-3 rounded-2xl border border-black/5 dark:border-white/10 bg-black/5 dark:bg-white/5 text-[11px] font-mono text-muted-foreground flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-emerald-500 flex-shrink-0" />
           <span>One letter at a time. No harvested lists. Direct sovereign exchange.</span>
         </div>

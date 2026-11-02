@@ -86,7 +86,7 @@ export function SyndicateBuilderModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/20 dark:border-white/10 bg-white/85 dark:bg-[#09090b]/90 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.15)] p-6 sm:p-8 text-[var(--color-text)]">
+      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl apple-glass border border-black/5 dark:border-white/10 bg-[#fbf9f4]/85 dark:bg-[#080504]/90 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.15)] p-6 sm:p-8 text-[var(--color-text)]">
         {/* Header */}
         <div className="flex items-start justify-between pb-4 mb-4 border-b border-black/5 dark:border-white/10">
           <div>

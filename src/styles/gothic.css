@@ -368,21 +368,21 @@ html[data-theme="light"] .ls-cart-pill {
 
 /* ==========================================================================
    DARK THEME OVERRIDES: 90s CYBERPUNK OBSIDIAN & MAGMA FLAME
-   Volcanic Ash Void #09090b · Magma Flame #ff9b21 · Lava Red #cc2f0e · Ice Blue #38bdf8
+   Volcanic Ash Void #080504 · Magma Flame #ff9b21 · Lava Red #cc2f0e · Ice Blue #38bdf8
    ========================================================================== */
 
 [data-comic-theme="dark"] .ls,
 html[data-comic-theme="dark"] body {
-  --bg-page: #09090b;
-  --bg-subtle: #140f0c;
-  --bg-card: rgba(18, 14, 12, 0.82);
+  --bg-page: #080504;
+  --bg-subtle: #140c09;
+  --bg-card: rgba(14, 8, 6, 0.82);
   --ink-primary: #ffffff;
   --ink-secondary: #e2e8f0;
   --ink-muted: #94a3b8;
   --border-ink: rgba(255, 255, 255, 0.12);
   --border-light: rgba(255, 255, 255, 0.08);
 
-  --dc-navy: #09090b;
+  --dc-navy: #080504;
   --dc-ink: #ffffff;
   --dc-blue: #38bdf8;
   --dc-blue-light: #7dd3fc;

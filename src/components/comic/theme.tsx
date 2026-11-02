@@ -10,9 +10,10 @@ function applyTheme(theme: "light" | "dark") {
   root.classList.add(theme);
   root.style.colorScheme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#fffbfa");
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#080504" : "#fbf9f4");
   try {
     localStorage.setItem(STORAGE_KEY, theme);
+    localStorage.setItem("theme", theme);
     localStorage.setItem("loyalties-theme", theme);
     localStorage.setItem("ls-theme", theme);
   } catch {

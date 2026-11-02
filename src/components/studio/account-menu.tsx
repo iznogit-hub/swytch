@@ -40,13 +40,13 @@ export function AccountMenu() {
           play("click");
           setOpen((v) => !v);
         }}
-        className="flex items-center gap-2 p-1.5 pr-3 rounded-full backdrop-blur-2xl bg-[#fbf9f4]/88 dark:bg-[#09090b]/88 border border-white/80 dark:border-white/15 text-[#1c2321] dark:text-white shadow-sm hover:border-sky-400/50 transition-all duration-200 cursor-pointer active:scale-95"
+        className="flex items-center gap-2 p-1.5 pr-3 rounded-full backdrop-blur-2xl bg-[#fbf9f4]/88 dark:bg-[#0e0806]/88 border border-black/8 dark:border-white/12 text-foreground shadow-sm hover:border-amber-500/50 dark:hover:border-[#ff9b21]/50 transition-all duration-200 cursor-pointer active:scale-95"
       >
-        <span className="relative flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-br from-sky-400 to-cyan-500 text-white dark:text-black font-black text-xs shadow-[0_2px_10px_rgba(56,189,248,0.4)]">
+        <span className="relative flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 dark:from-[#ff6a00] dark:to-[#cc2f0e] text-white font-black text-xs shadow-[0_2px_10px_rgba(255,106,0,0.4)]">
           {initial}
-          <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-sky-400 border border-white dark:border-black shadow-[0_0_6px_#38bdf8]" />
+          <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-amber-400 dark:bg-[#ffea79] border border-white dark:border-black shadow-[0_0_6px_#ff9b21]" />
         </span>
-        <span className="text-xs font-semibold text-[#1c2321] dark:text-slate-200 max-w-[90px] truncate hidden sm:inline">
+        <span className="text-xs font-semibold text-foreground max-w-[90px] truncate hidden sm:inline">
           {displayName}
         </span>
       </button>
@@ -56,16 +56,16 @@ export function AccountMenu() {
         <div
           role="menu"
           aria-label="Account options"
-          className="absolute right-0 mt-2 w-64 p-2 rounded-2xl apple-glass border border-white/80 dark:border-white/15 shadow-2xl backdrop-blur-2xl z-50 animate-in fade-in zoom-in-95 duration-150 text-[#1c2321] dark:text-white"
+          className="absolute right-0 mt-2 w-64 p-2 rounded-2xl apple-glass border border-black/8 dark:border-white/12 shadow-2xl backdrop-blur-2xl z-50 animate-in fade-in zoom-in-95 duration-150 text-foreground"
         >
           {/* User Profile Mini Header */}
-          <div className="p-3 mb-1 rounded-xl bg-slate-900/5 dark:bg-white/5 border border-black/5 dark:border-white/10">
+          <div className="p-3 mb-1 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10">
             <div className="flex items-center gap-2.5">
-              <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-cyan-500 text-white dark:text-black font-black text-sm shadow-[0_2px_10px_rgba(56,189,248,0.4)]">
+              <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 dark:from-[#ff6a00] dark:to-[#cc2f0e] text-white font-black text-sm shadow-[0_2px_10px_rgba(255,106,0,0.4)]">
                 {initial}
               </span>
               <div className="flex flex-col min-w-0">
-                <span className="text-xs font-bold text-[#1c2321] dark:text-white truncate">{displayName}</span>
+                <span className="text-xs font-bold text-foreground truncate">{displayName}</span>
                 <span className="text-[10px] text-sky-600 dark:text-sky-300 flex items-center gap-1 font-mono">
                   {isGuest ? (
                     <>

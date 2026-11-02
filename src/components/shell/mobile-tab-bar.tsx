@@ -77,7 +77,7 @@ export function MobileTabBar({ links }: { links: ShellLink[] }) {
                 {link.href === "/sagas" ? "Cinema" : link.href === "/linker" ? "Linker" : link.label}
               </span>
               {current && (
-                <span className="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-sky-500 shadow-[0_0_8px_rgba(14,165,233,0.6)] dark:bg-sky-400 dark:shadow-[0_0_10px_#38bdf8]"></span>
+                <span className="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(217,119,6,0.6)] dark:bg-[#ff9b21] dark:shadow-[0_0_10px_rgba(255,106,0,0.8)]"></span>
               )}
             </Link>
           );

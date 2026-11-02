@@ -68,7 +68,7 @@ export function SystemContextMenu() {
     <div
       ref={menuRef}
       style={{ top: position.y, left: position.x }}
-      className="fixed z-[9999] min-w-[210px] overflow-hidden rounded-2xl border border-white/80 dark:border-white/15 bg-white/85 dark:bg-[#06080d]/92 p-2 shadow-[0_16px_40px_rgba(15,23,42,0.12)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.85)] backdrop-blur-3xl animate-in fade-in zoom-in-95 duration-100"
+      className="fixed z-[9999] min-w-[210px] overflow-hidden rounded-2xl border border-black/8 dark:border-white/12 bg-[#fbf9f4]/92 dark:bg-[#0e0806]/92 p-2 shadow-[0_16px_40px_rgba(180,130,60,0.12),inset_0_1px_0_#ffffff] dark:shadow-[0_20px_50px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,200,120,0.2)] backdrop-blur-3xl animate-in fade-in zoom-in-95 duration-100"
     >
       <div className="px-2.5 py-1.5 text-[10px] font-mono font-bold text-slate-800 dark:text-cyan-300 uppercase tracking-widest border-b border-black/5 dark:border-white/10 mb-1 flex justify-between items-center">
         <span>LOYALTIES.SPACE</span>

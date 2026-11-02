@@ -177,7 +177,7 @@ export function LinkerClient({
       </header>
 
       {/* 2. NAVIGATION TABS BAR */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 border border-white/20 dark:border-white/10 bg-white/70 dark:bg-[#09090b]/80 backdrop-blur-xl rounded-2xl shadow-sm mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 border border-black/5 dark:border-white/10 apple-glass bg-[#fbf9f4]/80 dark:bg-[#080504]/80 backdrop-blur-xl rounded-2xl shadow-sm mb-8">
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => setActiveTab("stores")}

@@ -61,7 +61,7 @@ export default async function SyndicateStorePage({
       </nav>
 
       {/* Hero Banner Plate */}
-      <header className="p-8 sm:p-10 rounded-3xl border border-white/20 dark:border-white/10 bg-gradient-to-br from-[#140f0c] via-[#09090b] to-black text-white shadow-[0_20px_50px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] mb-10 relative overflow-hidden backdrop-blur-2xl">
+      <header className="p-8 sm:p-10 rounded-3xl border border-white/20 dark:border-white/10 bg-gradient-to-br from-[#140c09] via-[#0e0806] to-[#080504] text-white shadow-[0_20px_50px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.15)] mb-10 relative overflow-hidden backdrop-blur-2xl">
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-3 flex-wrap">
             <SampleBadge />
